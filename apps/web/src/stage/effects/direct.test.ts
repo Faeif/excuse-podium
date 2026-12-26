@@ -15,6 +15,15 @@ const says = (say: string, more: Partial<SoloBeat> = {}): SoloBeat => ({
 })
 
 describe('how a turn is directed', () => {
+  test('a line makes room for a strong one the writer put after it', () => {
+    const loud = says('Correct. Pork neck. Wrong answers get morning glory.', {
+      pose: 'roast-laugh',
+    })
+    const struck = says('ไม่!', { stage: { effects: [{ id: 'bang', power: 'strong' }] } })
+    expect(isStrong(direct([loud])[0]?.effects ?? [])).toBe(true)
+    expect(isStrong(direct([loud, struck])[0]?.effects ?? [])).toBe(false)
+  })
+
   test('the player sees at once whether they were believed', () => {
     const reply = [says('ฉันแอบกินเค้ก', { who: 'you' }), says('อืม ก็ได้')]
     const effectsWhen = (believed: boolean) =>

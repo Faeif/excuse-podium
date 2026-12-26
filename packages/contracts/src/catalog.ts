@@ -158,7 +158,13 @@ const CatalogEpisodeBase = z.object({
     .strict(),
 })
 
-export const PublicCatalogEpisode = CatalogEpisodeBase.strict()
+/** An ending as the page of a story shows it. */
+export const PublicEnding = CatalogEnding.omit({ kind: true, badgeTh: true, badgeEn: true })
+export type PublicEnding = z.infer<typeof PublicEnding>
+
+export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
+  endings: z.array(PublicEnding).min(3).max(8),
+}).strict()
 export type PublicCatalogEpisode = z.infer<typeof PublicCatalogEpisode>
 
 export const CatalogEpisode = CatalogEpisodeBase.extend({
@@ -195,7 +201,7 @@ export const CatalogSummaryItem = z
     /** What the main character says from the poster. */
     leadLineTh: cleanSingleLineText(1, 200),
     leadLineEn: cleanSingleLineText(1, 200),
-    endingCount: z.number().int().min(1).max(6),
+    endingCount: z.number().int().min(1).max(8),
     chapterCount: z.number().int().min(1).max(6),
   })
   .strict()

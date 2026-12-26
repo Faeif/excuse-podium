@@ -2,7 +2,8 @@ import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'wouter'
+import { Link, Redirect, useParams } from 'wouter'
+import { loginPath } from '../features/entry/returnPath.ts'
 import { Bag } from '../features/solo/Bag.tsx'
 import { MapDialog } from '../features/solo/PlaceMap.tsx'
 import { MyPhone } from '../features/solo/phone/MyPhone.tsx'
@@ -10,7 +11,7 @@ import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { StoryTeller } from '../features/solo/StoryTeller.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
-import { bagOf, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
+import { bagOf, metSoFar, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
@@ -41,6 +42,10 @@ export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
         )}
       </>
     )
+  }
+  if (game.status === 'signedOut') {
+    const here = `${window.location.pathname}${window.location.search}`
+    return <Redirect to={loginPath(here)} replace />
   }
   return (
     <StageFrame>
@@ -92,8 +97,13 @@ function Playing({
       onReadTo={readTo}
       onFind={find}
       carried={(what, onClose, search) => {
-        if (what === 'phone')
-          return <MyPhone storyId={id} turn={turn} onNoted={note} onWalk={walk} onClose={onClose} />
+        if (what === 'phone') {
+          const met = metSoFar(game)
+          const known = { ...turn, cast: turn.cast.filter((person) => met.has(person.id)) }
+          return (
+            <MyPhone storyId={id} turn={known} onNoted={note} onWalk={walk} onClose={onClose} />
+          )
+        }
         if (what === 'map') return map && <MapDialog places={map} onWalk={walk} onClose={onClose} />
         return (
           <Bag
@@ -128,6 +138,7 @@ function Playing({
               </p>
             )}
             <SoloAnswer
+              meters={turn.meters}
               key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
               story={{ id, version: state.version }}
               answer={next}

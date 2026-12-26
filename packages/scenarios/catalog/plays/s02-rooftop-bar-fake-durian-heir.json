@@ -1,0 +1,3385 @@
+{
+  "title": {
+    "th": "ทายาทพันไร่",
+    "en": "A Thousand Acres of Durian"
+  },
+  "tagline": {
+    "th": "ชั้นสามสิบสอง คุณคือทายาท ชั้นหนึ่ง คุณคือลูกแม่",
+    "en": "On floor 32 you are an heir. On floor 1 you are somebody’s child"
+  },
+  "synopsis": {
+    "th": "คุณบอกแม่แฟนว่าบ้านมีสวนทุเรียนพันไร่ คืนนี้เธอขอชิมสักลูก แม่คุณขายทุเรียนอยู่ในตลาดข้างล่าง ตรงใต้โต๊ะพอดี",
+    "en": "You told your girlfriend’s mother that your family owns a thousand acres of durian. Tonight she would like to taste one. Your mum sells durian in the market, straight down."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "madam-pen",
+      "name": {
+        "th": "คุณนายเพ็ญ",
+        "en": "Madam Pen"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "แม่ของไอริน พูดช้า เย็น เกลียดคนโม้ กลัวความสูง แต่เลือกนั่งโต๊ะติดขอบตึก",
+        "en": "Irin’s mother. Slow and icy. Can’t bear boasting. Afraid of heights, and has booked the table at the very edge"
+      },
+      "secret": {
+        "th": "ทั้งโลกนี้ เธอติดค้างคนอยู่คนเดียว และหามาสองปีแล้ว",
+        "en": "There is only one person in the world she owes anything. She has been looking for two years"
+      }
+    },
+    {
+      "id": "irin-girlfriend",
+      "name": {
+        "th": "ไอริน",
+        "en": "Irin"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "แฟนคุณ ส่งสัญญาณด้วยการเตะขาใต้โต๊ะ ทีเดียวแปลว่าหยุด สองทีแปลว่าหยุดเดี๋ยวนี้",
+        "en": "Your girlfriend. Signals by kicking you under the table. One kick: stop. Two kicks: stop NOW"
+      },
+      "secret": {
+        "th": "วันพฤหัสไม่เคยว่าง และไม่เคยบอกว่าไปไหน",
+        "en": "Is never free on Thursdays, and has never told you why"
+      }
+    },
+    {
+      "id": "tom-waiter",
+      "name": {
+        "th": "ต้อม",
+        "en": "Tom"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "พนักงานเสิร์ฟ และลูกพี่ลูกน้องคุณ ตกใจทีไรสำเนียงจันท์หลุดทุกที",
+        "en": "The waiter, and your cousin. Whenever he panics he drops the posh voice and talks like home"
+      },
+      "secret": {
+        "th": "ลืมปล่อยปุ่มวิทยุเป็นประจำ",
+        "en": "Always forgets to let go of the radio button"
+      }
+    },
+    {
+      "id": "mae-nuan",
+      "name": {
+        "th": "แม่นวล",
+        "en": "Mum Nuan"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "แม่ของคุณ ขายทุเรียนมายี่สิบหกปี เคาะลูกเดียวรู้ว่าหวานวันไหน",
+        "en": "Your mother. Twenty-six years of selling durian. One knock, and she can tell you which day it will be sweet"
+      },
+      "secret": {
+        "th": "ได้ยินทุกคำจากชั้นสามสิบสอง และไม่ได้บอกใคร",
+        "en": "Has heard every word from the thirty-second floor, and has told nobody"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "ease",
+      "label": {
+        "th": "คุณนายเพ็ญละลาย",
+        "en": "Madam Pen thaws"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อโม้เรื่องสวนได้น่ารัก",
+        "en": "Rises when your orchard stories are charming"
+      }
+    },
+    {
+      "id": "home",
+      "label": {
+        "th": "ใกล้แผงแม่",
+        "en": "How close to Mum’s stall you are"
+      },
+      "start": 2,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อพูดถึงแม่แบบไม่อาย",
+        "en": "Rises when you speak of Mum without shame"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "edge",
+      "name": {
+        "th": "โต๊ะติดขอบตึก",
+        "en": "The table at the edge"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ตุบ ไอรินเตะขาคุณใต้โต๊ะ คุณยังไม่ได้พูดอะไรเลย",
+            "en": "Thud. Irin has kicked you under the table. You haven’t said anything yet."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "card": {
+              "th": "ชั้น 32 · 19:05 น.",
+              "en": "Floor 32 · 7:05 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กันไว้ก่อน",
+            "en": "That was in advance."
+          },
+          "who": "irin-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พันไร่... นี่มันกี่ต้นคะ",
+            "en": "A thousand acres... How many trees would that be?"
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นับไม่ถ้วนเลย คนนับเพิ่งลาออก",
+            "en": "Nobody knows. The man who counts them has just resigned."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตุบ ตุบ",
+            "en": "Thud, thud."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันไม่ชอบคนโม้ค่ะ ฉันชอบคนที่มือหยาบ (มองมือคุณ แล้วจิบน้ำ)",
+            "en": "I don’t care for boasting. I like people with rough hands. (looks at yours, and sips her water)"
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอกลัวความสูง มือข้างหนึ่งเกาะโต๊ะแน่น แต่ตาเธอมองลงไปที่ตลาดข้างล่างตลอดเวลา",
+            "en": "She is afraid of heights; one hand is clamped to the table. And yet she keeps looking down at the market, thirty-two floors below."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "ms": 5400
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณนายเพ็ญวางแก้ว รอฟังเรื่องสวน ช้อนยังไม่แตะอาหาร",
+          "en": "Madam Pen sets down her glass. She is waiting to hear about the estate. She has not touched her food."
+        },
+        "options": [
+          {
+            "id": "own-weather",
+            "label": {
+              "th": "สวนเราใหญ่จนฝนตกไม่ทั่ว ต้องแบ่งเวรกัน",
+              "en": "It’s so big that the rain can’t do all of it at once. It works in shifts"
+            },
+            "next": "your-mother",
+            "reply": {
+              "say": {
+                "th": "แล้ววันนี้เวรใครคะ",
+                "en": "And whose shift is it today?"
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "heavy-work",
+            "label": {
+              "th": "จริงๆ มันคืองานหนัก ตื่นตีสาม แบกทีละเข่ง",
+              "en": "To be honest, it’s hard work. Up at three, one basket at a time"
+            },
+            "next": "your-mother",
+            "reply": {
+              "say": {
+                "th": "...ตีสาม (วางช้อนลงเลย) เล่าต่อค่ะ",
+                "en": "...Three o’clock. (puts down her spoon) Go on."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "durian-names",
+            "label": {
+              "th": "ทุกต้นมีชื่อ ต้นที่ดื้อสุดชื่อไอริน",
+              "en": "Every tree has a name. The stubborn one’s called Irin"
+            },
+            "next": "your-mother",
+            "reply": {
+              "say": {
+                "th": "(ตุบ)",
+                "en": "(thud)"
+              },
+              "who": "irin-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "madam-pen",
+          "believed": {
+            "next": "your-mother",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจค่ะ เล่าเหมือนคนเคยแบกจริง",
+                "en": "Interesting. You tell it like somebody who has carried them."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            }
+          },
+          "doubted": {
+            "next": "your-mother",
+            "reply": {
+              "say": {
+                "th": "น้ำเสียงคุณเหมือนโบรชัวร์ค่ะ",
+                "en": "You sound like a brochure."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "your-mother",
+      "name": {
+        "th": "คำถามเรื่องแม่",
+        "en": "A question about your mother"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุเรียนมาร์ตินี่ครับ ทุเรียนทางร้าน สั่งตรงจาก... (เห็นหน้าคุณ) ...จาก... ไกลมากครับ",
+            "en": "Your durian martini. Our durian comes straight from... (sees your face) ...from... a long way off."
+          },
+          "who": "tom-waiter",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "night",
+            "music": "tense",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "glass"
+              }
+            ],
+            "stand": [
+              {
+                "who": "tom-waiter",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้อมเป็นลูกพี่ลูกน้องคุณ ที่เอวเขามีวิทยุเครื่องเล็ก ไฟแดงติดอยู่",
+            "en": "Tom is your cousin. There is a small radio on his belt. Its red light is on."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วคุณแม่ของคุณล่ะคะ คืนนี้ทำไมไม่มาด้วย",
+            "en": "And your mother? Why isn’t she with us tonight?"
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่คุณอยู่ข้างล่างนี้เอง ใต้โต๊ะพอดี ลงไปสามสิบสองชั้น",
+            "en": "Your mother is right here. She is exactly under this table, thirty-two floors down."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "วิทยุที่เอวต้อมส่งเสียงซ่าเบาๆ คุณนายเพ็ญรออยู่",
+          "en": "The radio on Tom’s belt hisses softly. Madam Pen waits."
+        },
+        "options": [
+          {
+            "id": "abroad",
+            "label": {
+              "th": "แม่อยู่ต่างประเทศ ไปดูงาน",
+              "en": "She’s abroad. On business"
+            },
+            "next": "taste",
+            "reply": {
+              "say": {
+                "th": "ประเทศไหนคะ",
+                "en": "Which country?"
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "busy-harvest",
+            "label": {
+              "th": "แม่งานยุ่ง หน้าทุเรียนพอดี",
+              "en": "She’s very busy. It’s durian season"
+            },
+            "next": "taste",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... คนทำงานก็อย่างนี้",
+                "en": "Yes... That’s how it is for people who work."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dislikes-heights",
+            "label": {
+              "th": "แม่ไม่ชอบที่สูง",
+              "en": "She doesn’t like high places"
+            },
+            "next": "taste",
+            "reply": {
+              "say": {
+                "th": "(ปล่อยมือจากขอบโต๊ะทันที) ...ใครจะไม่ชอบคะ",
+                "en": "(lets go of the table at once) ...Who wouldn’t like them?"
+              },
+              "who": "madam-pen",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "white-envelope",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองสีขาวข้างจานคุณนายเพ็ญ",
+            "en": "The white envelope by her plate"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "หนา ปิดผนึก มุมซองมีตัวเลขเขียนด้วยดินสอ 2,400 ไม่มีชื่อคุณ ไม่มีชื่อใครเลย",
+            "en": "Thick, and sealed. In one corner, in pencil: 2,400. Your name isn’t on it. Nobody’s is"
+          },
+          "as": "paper",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "taste",
+      "name": {
+        "th": "ขอชิมสักลูก",
+        "en": "Just one, to taste"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณนายเพ็ญเลื่อนซองสีขาวออกมากลางโต๊ะ แล้ววางมือทับไว้",
+            "en": "Madam Pen slides the white envelope to the middle of the table, and rests her hand on it."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              },
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แม่... ซองอะไร",
+            "en": "Mum... What’s that for?"
+          },
+          "who": "irin-girlfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวก็รู้ค่ะ... ก่อนอื่น ฉันอยากชิมทุเรียนจากสวนคุณ คืนนี้ สักลูก",
+            "en": "You’ll see... But first, I should like to taste a durian from your estate. Tonight. Just one."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่! สวนเขาอยู่ตั้งไกล!",
+            "en": "Mum! The estate is miles away!"
+          },
+          "who": "irin-girlfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พันไร่นะคะ ต้องมีสักลูกที่อยู่ใกล้ๆ",
+            "en": "A thousand acres, dear. One of them must be nearby."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไอรินเตะสามที ไม่มีในรหัส คุณต้องพูดอะไรสักอย่าง",
+          "en": "Irin kicks you three times. That is not in the code. You have to say something."
+        },
+        "options": [
+          {
+            "id": "helicopter",
+            "label": {
+              "th": "ได้เลย เดี๋ยวให้คนที่สวนส่งมาทางอากาศ",
+              "en": "Of course. I’ll have the estate fly one in"
+            },
+            "next": "lift-down",
+            "reply": {
+              "say": {
+                "th": "ทางอากาศ... (มองลิฟต์) ใช้เวลากี่ชั้นคะ",
+                "en": "By air... (glances at the lift) And how many floors does that take?"
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pick-myself",
+            "label": {
+              "th": "ขอเวลาสิบห้านาที ฉันจะไปเลือกเอง",
+              "en": "Give me fifteen minutes. I’ll pick it myself"
+            },
+            "next": "lift-down",
+            "reply": {
+              "say": {
+                "th": "เลือกเอง... ดีค่ะ",
+                "en": "Yourself... Good."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bathroom",
+            "label": {
+              "th": "ขอไปห้องน้ำก่อน",
+              "en": "I just need the bathroom"
+            },
+            "next": "lift-down",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ห้องน้ำอยู่ชั้นนี้นะ เผื่อไม่รู้",
+                "en": "(whispers) The bathroom’s on this floor. In case you were wondering."
+              },
+              "who": "irin-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift-down",
+      "name": {
+        "th": "ลิฟต์ขาลง",
+        "en": "The lift, going down"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ซวยแล้วฮิ! พันไร่! น้านวลมีอยู่สองโต๊ะพับฮิ!",
+            "en": "We’re done for, we are! A thousand acres! Auntie Nuan’s got two folding tables!"
+          },
+          "who": "tom-waiter",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "tom-waiter",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูดภาษากรุงเทพฯ ก่อน",
+            "en": "Bangkok voice, Tom."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออภัยครับ เราซวยแล้วครับ",
+            "en": "I do beg your pardon. We’re done for."
+          },
+          "who": "tom-waiter",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในลิฟต์มีป้าย \"ห้ามนำทุเรียนเข้าลิฟต์\" ข้างป้ายมีคนเขียนด้วยปากกาว่า \"เห็นใจกันหน่อย\"",
+            "en": "There is a sign in the lift: NO DURIANS. Under it somebody has written in biro: “Have a heart”."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เอาจริงนะ... บอกเขาไปเถอะฮิ น้านวลไม่เคยทำอะไรให้ต้องอาย",
+            "en": "Honestly, though... Just tell them. Auntie Nuan never did a thing to be ashamed of."
+          },
+          "who": "tom-waiter",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชั้นสิบเก้า สิบแปด สิบเจ็ด คุณถอดสูทออกพาดแขน",
+          "en": "Nineteen. Eighteen. Seventeen. You take off your jacket and hang it over your arm."
+        },
+        "options": [
+          {
+            "id": "not-ashamed",
+            "label": {
+              "th": "ฉันไม่ได้อายแม่ ฉันอายที่ตัวเองโม้ไปแล้ว",
+              "en": "I’m not ashamed of her. I’m ashamed of what I’ve said"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "งั้นก็อายให้ถูกคนนะ",
+                "en": "Then mind you’re ashamed in front of the right person."
+              },
+              "who": "tom-waiter",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "after-tonight",
+            "label": {
+              "th": "คืนเดียวเอง ต้อม พรุ่งนี้ฉันบอก",
+              "en": "It’s only tonight, Tom. I’ll tell them tomorrow"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "เมื่อห้าเดือนก่อนก็พูดในลิฟต์นี้แหละ",
+                "en": "You said that five months ago. In this lift."
+              },
+              "who": "tom-waiter",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "turn-radio-off",
+            "label": {
+              "th": "วิทยุแกไฟแดงติดอยู่นะ",
+              "en": "That red light’s on. On your radio"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "อ๋อ แปลว่าแบตเต็ม... มั้ง",
+                "en": "Oh, that means the battery’s full... I think."
+              },
+              "who": "tom-waiter",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stall",
+      "name": {
+        "th": "แผงหลังสุด",
+        "en": "The stall in the back row"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "กินข้าวยัง",
+            "en": "Have you eaten?"
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "ชั้น 1 · 19:54 น.",
+              "en": "Floor 1 · 7:54 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไม่รอคำตอบ แม่ยัดข้าวเหนียวใส่มือคุณแล้ว อุ่นๆ ห่อใบตอง เหมือนรู้ว่าจะลงมา",
+            "en": "She does not wait for an answer. The sticky rice is already in your hand, warm, in its banana leaf, as if she had known you were coming."
+          },
+          "stage": {
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่เชิ้ตขาวเชียว ไปสมัครงานเหรอลูก ดูดีจนแม่นึกคำไม่ออกเลย",
+            "en": "A white shirt! Is it an interview? You look so... so... Oh, I can’t find the word!"
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ ขอหมอนทองลูกนึง ลูกที่ดีที่สุด ให้... ลูกค้าข้างบน",
+            "en": "Mum, I need a golden pillow. The best you’ve got. It’s for... a customer upstairs."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกนี้ (เคาะสองที เอียงหูฟัง) แม่กะเก็บไว้ให้หนูพฤหัส",
+            "en": "This one. (knocks twice, listens) I was saving it for the Thursday girl."
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มากินทุกวันพฤหัส ขอแต่ชิ้นที่ไม่สวย แล้วก็ถามถึงลูกแม่ทุกที แม่ก็คุยให้ฟังใหญ่เลย",
+            "en": "She comes every Thursday. Only wants the ugly pieces. And she always asks about my child. Well, I go on and on."
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ดึงมีดออกจากผ้ากันเปื้อน เล่มเดิมตั้งแต่คุณจำความได้ ยื่นด้ามให้",
+          "en": "From her apron Mum draws the knife, the same one for as long as you can remember, and holds it out, handle first."
+        },
+        "options": [
+          {
+            "id": "what-say-me",
+            "label": {
+              "th": "แม่เล่าอะไรเรื่องฉันบ้าง",
+              "en": "What do you tell her about me?"
+            },
+            "next": "lift-up",
+            "reply": {
+              "say": {
+                "th": "ก็เรื่องจริงทั้งนั้นแหละ... เสียงดังกว่าความจริงนิดเดียว",
+                "en": "Nothing but the truth... Only a bit louder."
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pay-full",
+            "label": {
+              "th": "คิดราคาเต็มนะแม่ ลูกค้าเขามีเยอะ",
+              "en": "Charge full price, Mum. They can afford it"
+            },
+            "next": "lift-up",
+            "reply": {
+              "say": {
+                "th": "แผงแม่มีราคาเดียวลูก คนไม่มีก็เซ็นไว้ก่อน",
+                "en": "There’s only one price here, dear. And whoever hasn’t got it can owe me."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "eat-first",
+            "label": {
+              "th": "กินข้าวเหนียวให้หมดก่อน แม่มองอยู่",
+              "en": "Finish the sticky rice first. She’s watching"
+            },
+            "next": "lift-up",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าทีเดียว เหมือนปิดบัญชีของวันนี้)",
+                "en": "(nods once, as if that settled the day’s accounts)"
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "credit-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเซ็นของแม่",
+            "en": "Mum’s little credit book"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ขีดฆ่าไปเกือบหมด เหลือบรรทัดเดียว สองปีแล้ว \"คุณผู้หญิงลืมกระเป๋าตังค์ 2,400 เดี๋ยวเขาก็มา\"",
+            "en": "Nearly everything is crossed out. One line is left, two years old: “Lady who forgot her purse. 2,400. She’ll come”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "knife-label",
+          "asset": "prop.stamp",
+          "name": {
+            "th": "ด้ามมีด",
+            "en": "The knife’s handle"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ไม้ลื่นเป็นมัน ตรงปลายด้ามมีสติกเกอร์ชื่อนักเรียนเก่าๆ ชื่อคุณ \"ป.1/3\" แม่แปะไว้ จะได้หยิบไม่ผิดเล่ม",
+            "en": "The wood is worn to a shine. At the end is an old school label with your name: “Class 1/3”. She stuck it there, so as never to pick up the wrong one"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "lift-up",
+      "name": {
+        "th": "ลิฟต์ขาขึ้น",
+        "en": "The lift, going up"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์จอดชั้นห้า แขกชุดราตรีเข้ามาหกคน ทุเรียนอยู่ใต้สูทของคุณ",
+            "en": "The lift stops at five. Six people in evening dress get in. The durian is under your jacket."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นเจ็ด คนหนึ่งสูดจมูก ชั้นแปด ทุกคนสูดจมูก",
+            "en": "At seven, somebody sniffs. At eight, everybody does."
+          },
+          "stage": {
+            "shots": ["sway"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้ำหอมรุ่นใหม่ครับ... ของฝรั่งเศส... ชื่อ \"มองตง\"",
+            "en": "It’s a new perfume... French... It’s called “Mon Thong”."
+          },
+          "who": "tom-waiter",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "tom-waiter",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนามตำสีข้างคุณทุกชั้นที่ลิฟต์ขึ้น เหลืออีกยี่สิบสี่ชั้น",
+            "en": "With every floor the spikes dig deeper into your ribs. There are twenty-four to go."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผู้หญิงใส่ต่างหูมุกหันมามองพุงของสูทคุณ แล้วเลิกคิ้ว",
+          "en": "A woman in pearl earrings turns to look at the bulge in your jacket. She raises an eyebrow."
+        },
+        "options": [
+          {
+            "id": "expecting",
+            "label": {
+              "th": "ใกล้ครบกำหนดแล้ว ขอทางหน่อย",
+              "en": "It’s due any minute. Please stand back"
+            },
+            "next": "cutting",
+            "reply": {
+              "say": {
+                "th": "ทั้งลิฟต์ถอยไปหนึ่งก้าว มีคนปรบมือให้เบาๆ",
+                "en": "The whole lift steps back. Somebody claps, softly."
+              }
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "own-up-lift",
+            "label": {
+              "th": "ทุเรียน แม่ฉันเลือกเอง หอมใช่ไหม",
+              "en": "It’s a durian. My mum picked it. Doesn’t it smell good?"
+            },
+            "next": "cutting",
+            "reply": {
+              "say": {
+                "th": "ผู้หญิงต่างหูมุกหลับตาสูดเข้าไปเต็มปอด \"...บ้านฉันอยู่ระยอง\"",
+                "en": "The woman with the pearls shuts her eyes and breathes it all in. “...I’m from Rayong,” she says."
+              }
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "blame-tom",
+            "label": {
+              "th": "คนนี้ไม่ได้อาบน้ำมาสามวัน (ชี้ต้อม)",
+              "en": "He hasn’t washed for three days (point at Tom)"
+            },
+            "next": "cutting",
+            "reply": {
+              "say": {
+                "th": "สี่วันครับ (เพื่อครอบครัว)",
+                "en": "Four. (for the family)"
+              },
+              "who": "tom-waiter",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tom-radio",
+          "asset": "prop.walkie-talkie",
+          "name": {
+            "th": "วิทยุที่เอวต้อม",
+            "en": "The radio on Tom’s belt"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ปุ่มพูดค้างอยู่ เสียบด้วยไม้จิ้มฟัน มีเสียงกระทะซู่ๆ กับเสียงผู้หญิงฮัมเพลง ดังมาจากอีกฝั่ง",
+            "en": "The talk button is wedged down with a toothpick. From the other end come a frying pan, and a woman humming"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "cutting",
+      "name": {
+        "th": "มีดเล่มนั้น",
+        "en": "That knife"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบสี่นาที... สวนคุณอยู่ใกล้ดีนะคะ",
+            "en": "Fourteen minutes... How very near your estate is."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              },
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            },
+            "card": {
+              "th": "ชั้น 32 · 20:05 น.",
+              "en": "Floor 32 · 8:05 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณวางหมอนทองลง เคาะสองที เอียงหูฟัง แล้วมือก็ทำเอง กรีดตามพู ไม่มองด้วยซ้ำ",
+            "en": "You set the golden pillow down. You knock twice, and listen. Then your hands do it by themselves. They find the seams. You are not even looking."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ทายาทเขาปอกเองเป็นด้วยเหรอ",
+            "en": "(whispers) Do heirs do their own cutting?"
+          },
+          "who": "irin-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กินหนึ่งคำ แล้วหยุด)",
+            "en": "(takes one bite, and stops)"
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ทุเรียนลูกนี้ ใครเลือกคะ",
+            "en": "...Who chose this durian?"
+          },
+          "who": "madam-pen",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "mystery",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอหยิบมีดขึ้นมาพลิกดูปลายด้าม แล้ววางลงเบาๆ คว่ำด้านนั้นไว้",
+            "en": "She picks up the knife, looks at the end of its handle, and lays it down again, gently, that side underneath."
+          },
+          "stage": {
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไอรินหยุดเตะ ทั้งโต๊ะเงียบ คุณนายเพ็ญยังไม่กลืน",
+          "en": "Irin has stopped kicking. The table is silent. Madam Pen has not swallowed."
+        },
+        "options": [
+          {
+            "id": "expert-chose",
+            "label": {
+              "th": "คนที่เก่งที่สุดในสวนเรา",
+              "en": "The best we have on the estate"
+            },
+            "next": "irin-rail",
+            "reply": {
+              "say": {
+                "th": "เชื่อค่ะ... คำนี้ฉันเชื่อ",
+                "en": "I believe you... That, I believe."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "i-chose",
+            "label": {
+              "th": "ฉันเคาะเอง ฟังเป็นตั้งแต่เจ็ดขวบ",
+              "en": "I did. I’ve known how to listen since I was seven"
+            },
+            "next": "pen-rail",
+            "reply": {
+              "say": {
+                "th": "เจ็ดขวบ... ปอหนึ่งพอดี",
+                "en": "Seven... That would be Class One."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "secret-recipe",
+            "label": {
+              "th": "ความลับทางการค้า",
+              "en": "That’s a trade secret"
+            },
+            "next": "pen-rail",
+            "reply": {
+              "say": {
+                "th": "ฉันก็มีค่ะ (แตะซอง)",
+                "en": "I have one of those, too. (touches the envelope)"
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "irin-rail",
+      "name": {
+        "th": "ริมราว ไอริน",
+        "en": "At the rail with Irin"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "มือเธอมีกลิ่นใบตอง",
+            "en": "Your hand smells of banana leaf."
+          },
+          "who": "irin-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "romantic",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าวเหนียว... ข้างทาง",
+            "en": "Sticky rice... From some stall."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อืม ร้านนั้นอร่อย (หยุด) ...ท่าทางนะ ฉันไม่เคยกิน",
+            "en": "Mm, they’re good, those. (stops) ...I mean, I suppose they are."
+          },
+          "who": "irin-girlfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ไหม ฉันไม่เคยถามเธอสักครั้งเลยนะ ว่าสวนกี่ไร่ คนที่ถามคือแม่",
+            "en": "You know, I’ve never once asked you how big the estate was. It was Mum who asked."
+          },
+          "who": "irin-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันถามแค่ว่า เธอกินข้าวยัง",
+            "en": "All I ever asked was whether you’d eaten."
+          },
+          "who": "irin-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลมพัดแรง เธอไม่หันมา ให้เวลาคุณเต็มที่",
+          "en": "The wind is strong. She does not turn round. She is giving you all the time you need."
+        },
+        "options": [
+          {
+            "id": "if-smaller",
+            "label": {
+              "th": "ถ้ามันเล็กกว่าพันไร่ล่ะ",
+              "en": "What if it were smaller than a thousand acres?"
+            },
+            "next": "open-radio",
+            "reply": {
+              "say": {
+                "th": "เล็กแค่ไหนก็ได้ ขอให้มีที่นั่ง",
+                "en": "As small as you like. So long as there’s somewhere to sit."
+              },
+              "who": "irin-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-thursday",
+            "label": {
+              "th": "เธอหายไปไหนทุกวันพฤหัส",
+              "en": "Where do you go every Thursday?"
+            },
+            "next": "open-radio",
+            "reply": {
+              "say": {
+                "th": "(ตุบ) ...โยคะ",
+                "en": "(thud) ...Yoga."
+              },
+              "who": "irin-girlfriend",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "almost-tell",
+            "label": {
+              "th": "ไอริน ฉันมีเรื่อง... เดี๋ยวค่อยบอก",
+              "en": "Irin, there’s something... I’ll tell you later"
+            },
+            "next": "open-radio",
+            "reply": {
+              "say": {
+                "th": "ฉันรอเก่ง (ยิ้มนิดเดียว) พฤหัสหน้าก็ยังว่าง... ไม่ว่าง!",
+                "en": "I’m good at waiting. (a very small smile) I’m free on Thursday... I’m NOT free!"
+              },
+              "who": "irin-girlfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pen-rail",
+      "name": {
+        "th": "ริมราว คุณนายเพ็ญ",
+        "en": "At the rail with Madam Pen"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าเข้าใจผิดนะคะ ฉันไม่ได้กลัวความสูง (เกาะแขนคุณ) ฉันกลัวพื้น",
+            "en": "Don’t misunderstand me. I am not afraid of heights. (takes hold of your arm) I am afraid of the ground."
+          },
+          "who": "madam-pen",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมเลือกร้านนี้",
+            "en": "Then why did you choose this place?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันมองเห็นตลาดทั้งตลาด ข้างล่างฉันเดินหามาสองปี เวียนหัวทุกแถว",
+            "en": "One can see the whole market from here. I’ve been walking round it for two years. All the rows look alike."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หาอะไร",
+            "en": "What are you looking for?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งชีวิต ฉันติดค้างคนอยู่คนเดียวค่ะ เขาพูดกับฉันว่า \"เดี๋ยวผ่านมาค่อยให้\" แล้วฉันก็หาเขาไม่เจออีกเลย",
+            "en": "In all my life I have owed only one person. “Whenever you’re passing,” she said to me. And I never found her again."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างล่างไฟตลาดเรียงเป็นแถว เธอยังนับอยู่ในใจ",
+          "en": "Below you the lights of the market lie in rows. She is still counting them under her breath."
+        },
+        "options": [
+          {
+            "id": "count-with-her",
+            "label": {
+              "th": "แถวหลังสุดคนไม่ค่อยเดินไป ลองนับจากข้างหลังสิ",
+              "en": "Hardly anyone goes to the back row. Try counting from there"
+            },
+            "next": "open-radio",
+            "reply": {
+              "say": {
+                "th": "...ข้างหลัง (นับใหม่) ...ฉันนับจากข้างหน้ามาตลอดเลยค่ะ",
+                "en": "...The back. (starts again) ...I have always counted from the front."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hold-arm",
+            "label": {
+              "th": "เกาะไว้เถอะ แขนฉันแบกมาเยอะแล้ว",
+              "en": "Hold on tight. This arm’s used to carrying things"
+            },
+            "next": "open-radio",
+            "reply": {
+              "say": {
+                "th": "รู้สึกได้ค่ะ... ไม่ใช่แขนคนมีคนรับใช้",
+                "en": "I can tell... It isn’t the arm of someone with servants."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "how-much-owed",
+            "label": {
+              "th": "ติดเขาเท่าไหร่",
+              "en": "How much do you owe?"
+            },
+            "next": "open-radio",
+            "reply": {
+              "say": {
+                "th": "มันไม่เคยเป็นเรื่องเท่าไหร่ค่ะ",
+                "en": "It never was a matter of how much."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "market-map",
+          "asset": "prop.map-folded",
+          "name": {
+            "th": "แผนที่วาดมือ",
+            "en": "A hand-drawn map"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ตลาดข้างล่าง วาดด้วยปากกาหมึกซึม กากบาททิ้งไปแล้วสิบเอ็ดแถว ไม่มีแถวที่สิบสอง เธอไม่รู้ว่ามี",
+            "en": "The market below, drawn in fountain pen. Eleven rows, all crossed off. There is no twelfth. She doesn’t know there is one"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "open-radio",
+      "name": {
+        "th": "วิทยุ",
+        "en": "The radio"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณนายเพ็ญขออีกลูก คุณลงมาอีกรอบ แม่ไม่อยู่หน้าแผง แม่กำลังล้างมืออยู่หลังร้าน",
+            "en": "Madam Pen wants another. Down you go again. Mum is not at the front. She is round the back, washing her hands."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "ชั้น 1 · 20:50 น.",
+              "en": "Floor 1 · 8:50 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนโต๊ะพับมีวิทยุเครื่องเล็ก เหมือนเครื่องที่เอวต้อม แล้วมันก็พูด",
+            "en": "On the folding table is a small radio, just like the one on Tom’s belt. And then it speaks."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วคุณแม่ของเขาล่ะไอริน ที่ว่ามาไม่ได้น่ะ จริงเหรอ",
+            "en": "Tell me, Irin. That mother who couldn’t come tonight. Is it true?"
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชัดทุกคำ วิทยุเครื่องนี้เปิดไว้ตั้งแต่ร้านข้างบนเปิด",
+            "en": "Every word, as clear as a bell. This radio has been on since the bar opened."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว ลงมาอีกแล้วเหรอ (เอาผ้าคลุมวิทยุ เบาๆ) ...ข้างบนเขาชอบไหมลูก",
+            "en": "Oh, back again? (drops a cloth over the radio, quite gently) ...Did they like it, up there?"
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือเปียก แม่เช็ดแป๊บ (เช็ดอยู่นาน ทั้งที่แห้งแล้ว)",
+            "en": "My hands are wet. Just a moment. (dries them for a long time, though they are dry)"
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่เลือกลูกใหม่ให้ หันหลังให้คุณ เคาะแล้วเคาะอีก",
+          "en": "She is choosing another one, with her back to you. She knocks, and knocks again."
+        },
+        "options": [
+          {
+            "id": "mum-heard",
+            "label": {
+              "th": "แม่... วิทยุนั่นเปิดไว้นานหรือยัง",
+              "en": "Mum... How long has that radio been on?"
+            },
+            "next": "she-comes",
+            "reply": {
+              "say": {
+                "th": "หูแม่ไม่ค่อยดีลูก ได้ยินแต่ทุเรียน",
+                "en": "My ears aren’t what they were, dear. I only hear durians."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-nothing",
+            "label": {
+              "th": "เขาชอบมากเลยแม่",
+              "en": "They loved it, Mum"
+            },
+            "next": "she-comes",
+            "reply": {
+              "say": {
+                "th": "ดีแล้ว... ดีแล้วลูก",
+                "en": "Good... That’s good, dear."
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "carry-for-her",
+            "label": {
+              "th": "แม่นั่งก่อน เดี๋ยวฉันยกเข่งให้",
+              "en": "Sit down, Mum. I’ll shift those baskets"
+            },
+            "next": "she-comes",
+            "reply": {
+              "say": {
+                "th": "เชิ้ตเปื้อนหมด! ...เดี๋ยวเขาก็รู้กันพอดี",
+                "en": "You’ll spoil your shirt! ...And then they’ll know."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "she-comes",
+      "name": {
+        "th": "ลิฟต์เปิด",
+        "en": "The lift opens"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "มีดเล่มนี้คมดีนะคะ ใครลับ... ต้อม เชิญคนขายขึ้นมาทีค่ะ",
+            "en": "This is a good sharp knife. Somebody looks after it... Tom, would you ask the person who sold you the durian to come up?"
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "ชั้น 32 · 21:15 น.",
+              "en": "Floor 32 · 9:15 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขึ้น... ขึ้นมาบนนี้เหรอฮิ... ครับ!",
+            "en": "Up... Up HERE, d’you mean, like... Madam!"
+          },
+          "who": "tom-waiter",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "tom-waiter",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์เปิด แม่ยืนอยู่ในนั้น ผ้ากันเปื้อนผืนเดิม ผมหวีใหม่ มือถือเข่งใบเล็ก แม่มองคุณ แล้วมองผ่านไป",
+            "en": "The lift opens. There stands Mum, in the same apron. She has combed her hair. She is carrying a small basket. She looks at you, and then past you."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 6400,
+            "stand": [
+              {
+                "who": "tom-waiter",
+                "spot": "away"
+              },
+              {
+                "who": "mae-nuan",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีค่ะ มาส่งของให้คุณลูกค้าค่ะ",
+            "en": "Good evening. A delivery for this dear customer."
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลูกค้า แม่หมายถึงคุณ",
+            "en": "The dear customer. She means you."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลูกค้าเขาใจดีมากนะคะ อุดหนุนประจำ... เห็นว่าคุณแม่ของเขามาไม่ได้ เสียดายแทนค่ะ",
+            "en": "Such a kind customer. Comes to me all the time... I hear the mother couldn’t be here tonight. What a pity, for her."
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 6400,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ยิ้มอยู่ ยิ้มแบบที่ยิ้มให้ลูกค้าทุกคน คุณนายเพ็ญหันมาหาคุณ \"รู้จักกันเหรอคะ\"",
+          "en": "Mum is smiling, the way she smiles at every customer. Madam Pen turns to you. “Do you two know each other?”"
+        },
+        "options": [
+          {
+            "id": "this-is-her",
+            "label": {
+              "th": "นี่คุณแม่ที่มาไม่ได้... เขามาแล้ว",
+              "en": "This is the mother who couldn’t come... She’s come"
+            },
+            "next": "told",
+            "reply": {
+              "say": {
+                "th": "(เข่งหลุดมือ) ...ลูก... เดี๋ยวเขารู้",
+                "en": "(drops the basket) ...Hush, dear... They’ll hear you."
+              },
+              "who": "mae-nuan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "best-in-town",
+            "label": {
+              "th": "รู้จัก... เขาเป็นคนขายทุเรียนที่เก่งที่สุดในกรุงเทพฯ",
+              "en": "Yes... She’s the best durian seller in Bangkok"
+            },
+            "next": "going-down",
+            "reply": {
+              "say": {
+                "th": "คุณลูกค้าปากหวานจังเลยค่ะ (ถอยไปหนึ่งก้าว)",
+                "en": "What a flatterer you are, dear customer. (takes one step back)"
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-delivers",
+            "label": {
+              "th": "ก็... เขามาส่งของ",
+              "en": "Well... She does the deliveries"
+            },
+            "next": "going-down",
+            "reply": {
+              "say": {
+                "th": "ใช่ค่ะ แค่มาส่งของ",
+                "en": "That’s right. I only do the deliveries."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "madam-pen",
+          "believed": {
+            "next": "told",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืน ไม่เกาะโต๊ะแล้ว) ...พูดอีกทีค่ะ ให้คุณแม่ได้ยินชัดๆ",
+                "en": "(stands up; she is not holding the table any more) ...Say it again. So that your mother can hear it."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            }
+          },
+          "doubted": {
+            "next": "going-down",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... (หันไปมองแม่) เหนื่อยแย่เลยนะคะ ขึ้นมาตั้งไกล",
+                "en": "I see... (looks at Mum) You must be tired. You’ve come such a long way up."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "told",
+      "name": {
+        "th": "เก้าอี้ตัวที่สี่",
+        "en": "The fourth chair"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอโทษนะคะ ฉันตัวมีแต่กลิ่น เดี๋ยวแขกท่านอื่น...",
+            "en": "I’m so sorry, I smell of the stall, the other guests will..."
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่งค่ะ",
+            "en": "Sit down."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พันไร่... ฉันรู้ตั้งแต่ไร่แรกแล้วค่ะ คนมีพันไร่เขาไม่เคาะฟังเสียงทีละลูก",
+            "en": "A thousand acres... I knew from the first of them. Nobody with a thousand acres listens to one durian at a time."
+          },
+          "who": "madam-pen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกฉันไม่ได้โกหกนะคะ มันก็... ตั้งใจจะมีน่ะค่ะ",
+            "en": "It wasn’t a fib, Madam. It was... It’s what we’re going to have."
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณป้า... ชิ้นที่ไม่สวย ยังเหลือไหมคะ",
+            "en": "Auntie... Are there any of the ugly pieces left?"
+          },
+          "who": "irin-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนูพฤหัส!",
+            "en": "...The THURSDAY girl!"
+          },
+          "who": "mae-nuan",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่มองไอริน มองคุณ มองไอรินอีกที แล้วนึกออกว่าเคยเล่าอะไรให้เธอฟังไปบ้าง",
+          "en": "Mum looks at Irin, at you, at Irin again. It is coming back to her, everything she has ever told that girl."
+        },
+        "options": [
+          {
+            "id": "what-told",
+            "label": {
+              "th": "แม่เล่าเรื่องไหนไป... อย่าบอกว่าเรื่องงานกีฬาสี",
+              "en": "What did you tell her, Mum... Not the school sports day"
+            },
+            "next": "lift-with-mum",
+            "reply": {
+              "say": {
+                "th": "ชุดกล้วย ฉันมีรูปด้วย",
+                "en": "The banana costume. I’ve got a photo."
+              },
+              "who": "irin-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "you-knew",
+            "label": {
+              "th": "ไอริน... เธอรู้มานานแค่ไหน",
+              "en": "Irin... How long have you known?"
+            },
+            "next": "lift-with-mum",
+            "reply": {
+              "say": {
+                "th": "เดือนที่สาม ฉันรอให้เธอชวนฉันไปกินข้าวบ้านเอง",
+                "en": "Since the third month. I was waiting for you to ask me home."
+              },
+              "who": "irin-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sorry-mum",
+            "label": {
+              "th": "แม่... ฉันขอโทษที่บอกว่าแม่มาไม่ได้",
+              "en": "Mum... I’m sorry I said you couldn’t come"
+            },
+            "next": "lift-with-mum",
+            "reply": {
+              "say": {
+                "th": "ก็มาแล้วนี่ไง ลิฟต์เร็วจะตาย",
+                "en": "Well, here I am. It’s a very fast lift."
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "going-down",
+      "name": {
+        "th": "ประตูลิฟต์",
+        "en": "The lift doors"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "งั้นขอตัวนะคะ ทานให้อร่อยค่ะ คุณลูกค้า",
+            "en": "I’ll be going, then. Enjoy your meal, dear customer."
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "mae-nuan",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.8,
+                    "x": 60,
+                    "y": 0,
+                    "size": 88
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ก้มหัวให้คุณ ก้มต่ำกว่าที่ก้มให้คุณนายเพ็ญ แล้วประตูลิฟต์ก็ปิด",
+            "en": "She bows to you, lower than she did to Madam Pen. And the lift doors close."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "away"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่เตะ ไม่มองคุณ) ...ฉันหวังว่าจะไม่ต้องเห็นอันนี้นะ",
+            "en": "(no kick; she does not look at you) ...I’d hoped I’d never have to see that."
+          },
+          "who": "irin-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนโต๊ะ มีดของแม่ยังอยู่ แม่ลืมไว้ แม่ไม่เคยลืมมีด",
+            "en": "On the table lies Mum’s knife. She has left it behind. She has never left it anywhere."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["drop"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตัวเลขบนลิฟต์กำลังลง สามสิบ ยี่สิบเก้า ยี่สิบแปด",
+          "en": "The number above the lift is falling. Thirty. Twenty-nine. Twenty-eight."
+        },
+        "options": [
+          {
+            "id": "run-stairs",
+            "label": {
+              "th": "คว้ามีด วิ่งลงบันได สามสิบสองชั้น",
+              "en": "Take the knife, and run. Thirty-two floors"
+            },
+            "next": "behind-stall",
+            "reply": {
+              "say": {
+                "th": "ไปสิ! ...ถือปลายลงนะ!",
+                "en": "Well, go on! ...Point it DOWN!"
+              },
+              "who": "irin-girlfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "confess-table",
+            "label": {
+              "th": "คุณเพ็ญ คนเมื่อกี้คือแม่ฉันเอง ขอตัวก่อนนะ",
+              "en": "Madam Pen, that was my mother. Please excuse me"
+            },
+            "next": "behind-stall",
+            "reply": {
+              "say": {
+                "th": "ฉันรอประโยคนี้มาตั้งแต่ทุ่มนึงค่ะ ไปสิคะ",
+                "en": "I have been waiting for that since seven o’clock. Go."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stay-seated",
+            "label": {
+              "th": "นั่งต่อ เดี๋ยวกลับบ้านค่อยคุยกับแม่",
+              "en": "Stay where you are. You’ll talk to her at home"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เก็บซองใส่กระเป๋า ไม่พูดอะไรอีกทั้งคืน)",
+                "en": "(puts the envelope back in her bag, and does not speak again all evening)"
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift-with-mum",
+      "name": {
+        "th": "แม่กับคุณ ในลิฟต์",
+        "en": "You and Mum in the lift"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่ชวนทุกคนลงไปกินข้างล่าง ลิฟต์รอบแรกมีแค่คุณกับแม่ แม่ยืนชิดมุม ไม่อยากให้ผ้ากันเปื้อนโดนผนัง",
+            "en": "Mum has asked everybody down to eat. The first lift holds only the two of you. She stands in the corner, so that her apron won’t touch the wall."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "ms": 5800
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ชอบเรื่องฝนนะ ที่ลูกเล่าให้เขาฟัง ตอนหัวค่ำ",
+            "en": "I did like the things you told her about the estate, early on."
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แม่ได้ยินตั้งแต่ตอนนั้นเลยเหรอ",
+            "en": "...You heard that, too?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้ยินหมดแหละ แม่ยังคิดเลย สวนนั้นน่าอยู่ดี... ไม่รู้ว่าในนั้นมีแม่หรือเปล่า",
+            "en": "All of it. I thought, what a lovely place that must be... I did wonder if I was in it."
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชั้นยี่สิบ สิบเก้า แม่มองตัวเลข ไม่มองคุณ รอคำตอบแบบไม่ให้รู้ว่ารอ",
+          "en": "Twenty. Nineteen. She watches the numbers and not you. She is waiting for an answer, and hoping you won’t notice."
+        },
+        "options": [
+          {
+            "id": "you-are-estate",
+            "label": {
+              "th": "แม่คือสวน ที่เหลือฉันแต่งเติม",
+              "en": "You ARE the estate, Mum. I made up the rest"
+            },
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "...พันไร่เลยเหรอ แม่ว่าแม่ลดน้ำหนักแล้วนะ",
+                "en": "...All thousand acres? And I thought I’d lost weight."
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "was-coward",
+            "label": {
+              "th": "ฉันกลัวเขาดูถูกแม่ แล้วฉันก็ทำเสียเอง",
+              "en": "I was afraid they’d look down on you. And then I did it myself"
+            },
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "(ปัดไหล่เชิ้ตคุณ ทั้งที่ไม่มีอะไรติด) เชิ้ตตัวนี้แม่รีดเอง ใครจะดูถูกได้",
+                "en": "(brushes your shoulder; there is nothing on it) I ironed this shirt. Let them try."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "gate-keeper",
+            "label": {
+              "th": "แม่เป็นเจ้าของ ฉันแค่ไปเปิดประตูสวน",
+              "en": "You own it, Mum. I only open the gate"
+            },
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "งั้นพรุ่งนี้ตีสาม มาเปิดด้วยล่ะ",
+                "en": "Then be there to open it. Three o’clock tomorrow morning."
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mae-nuan",
+          "believed": {
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า พยักหน้าอีกที) ...แม่ขอยืมเชิ้ตเช็ดตาหน่อย",
+                "en": "(nods, and nods again) ...Let me borrow that sleeve a minute."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            }
+          },
+          "doubted": {
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องหาคำสวยๆ ให้แม่ก็ได้ลูก... เอาคำที่ใช้ที่บ้านก็พอ",
+                "en": "You needn’t look for fine words, dear... The ones we use at home will do."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "behind-stall",
+      "name": {
+        "th": "หลังแผง",
+        "en": "Behind the stall"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่ไม่ได้ร้องไห้ แม่กำลังนับเข่ง ในเข่งไม่มีอะไรเลย",
+            "en": "She is not crying. She is counting what is in her basket. There is nothing in it."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "far-right"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว คุณลูก... (หยุด) ลูก ลงมาทำไม เดี๋ยวเขาสงสัย",
+            "en": "Oh, dear cus... (stops) Dear. What are you doing down here? They’ll wonder."
+          },
+          "who": "mae-nuan",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่พูดเป็นไหม เมื่อกี้ แม่ซ้อมในลิฟต์มา กลัวหลุดเรียกชื่อเล่น",
+            "en": "Did I do it right, just now? I practised in the lift. I was so afraid I’d call you by your pet name."
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "right"
+              }
+            ],
+            "ms": 5800,
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเด็กที่นั่งข้างลูกน่ะ... นั่นมันหนูพฤหัสของแม่นี่",
+            "en": "And that girl sitting next to you... That was my Thursday girl."
+          },
+          "who": "mae-nuan",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แม่",
+            "en": "...Mum."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณยังหอบอยู่ มีดอยู่ในมือ ปลายชี้ลง แม่รอฟัง ยังยิ้มให้อยู่เลย",
+          "en": "You are out of breath. The knife is in your hand, point down. She is waiting for you to speak. She is still smiling at you."
+        },
+        "options": [
+          {
+            "id": "call-me-name",
+            "label": {
+              "th": "เรียกชื่อเล่นฉันสิแม่ ดังๆ ให้ถึงชั้นสามสิบสอง",
+              "en": "Say my pet name, Mum. So loud they can hear it on floor thirty-two"
+            },
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "(เรียก) ...ทั้งตลาดหันมา แม่เขินจนต้องหัวเราะ",
+                "en": "(she says it; the whole market turns round) ...Oh, now look what you’ve made me do!"
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "did-too-well",
+            "label": {
+              "th": "แม่แสดงดีเกินไป ฉันเกือบเชื่อว่าไม่มีแม่",
+              "en": "You did it too well. For a moment I had no mother"
+            },
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "พูดอะไรอย่างนั้น... มานี่ เหงื่อท่วมแล้ว (เช็ดหน้าให้)",
+                "en": "What a thing to say... Come here, you’re soaked. (wipes your face)"
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "return-knife",
+            "label": {
+              "th": "แม่ลืมมีด... (ยื่นให้) ฉันลืมมากกว่านั้น",
+              "en": "You forgot your knife... (hold it out) I forgot more than that"
+            },
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "แม่ไม่ได้ลืม แม่กลัวเขาเห็นชื่อตรงด้าม ตอนแม่ไปหยิบ",
+                "en": "I didn’t forget it. I was afraid they’d see the name on it if I picked it up."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mae-nuan",
+          "believed": {
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "พอแล้วลูก พอแล้ว... กินน้ำก่อน บันไดตั้งสามสิบสองชั้น",
+                "en": "That’s enough, dear, that’s enough... Drink some water. All those stairs."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            }
+          },
+          "doubted": {
+            "next": "plastic-stools",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไรลูก... แม่เข้าใจตั้งแต่ก่อนลูกจะพูดแล้ว",
+                "en": "It’s all right, dear... I’d understood before you said anything."
+              },
+              "who": "mae-nuan",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "plastic-stools",
+      "name": {
+        "th": "เก้าอี้พลาสติก",
+        "en": "Plastic stools"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ตลาดเริ่มเก็บของ แม่กางเก้าอี้พลาสติกห้าตัว เช็ดทีละตัว ตัวที่ขาหักแม่เอาไปนั่งเอง",
+            "en": "The market is packing up. Mum puts out five plastic stools and wipes every one. The one with the bad leg she keeps for herself."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5800,
+            "card": {
+              "th": "ชั้น 1 · 22:10 น.",
+              "en": "Floor 1 · 10:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวยัง",
+            "en": "Have you eaten?"
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังเลยแม่",
+            "en": "Not yet, Mum."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณป้าคะ ขอใช้สิทธิ์วันพฤหัสตอนนี้เลยได้ไหมคะ",
+            "en": "Auntie, may I have my Thursday today, please?"
+          },
+          "who": "irin-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "irin-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มาถึงเป็นคนสุดท้าย ส้นสูงจมร่องท่อ) ...แถวหลังสุด ทำไมไม่มีใครบอกฉันว่ามีแถวหลังสุด",
+            "en": "(arrives last, one heel stuck in a drain) ...The back row. Why did nobody ever tell me there was a back row?"
+          },
+          "who": "madam-pen",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ตักทุเรียนใส่จานพลาสติกสี่จาน ชิ้นสวยให้แขก ชิ้นที่ไม่สวยให้ตัวเอง ไอรินสลับจานตอนแม่เผลอ",
+            "en": "Mum fills four plastic plates. The guests get the pretty pieces and she takes the ugly ones. When she isn’t looking, Irin swaps the plates."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "chill",
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ซองสีขาวโผล่จากกระเป๋าคุณนายเพ็ญครึ่งหนึ่ง เธอจ้องหน้าแม่ไม่กะพริบ",
+          "en": "Half of the white envelope is sticking out of Madam Pen’s bag. She is staring at Mum and does not blink."
+        },
+        "options": [
+          {
+            "id": "ask-envelope",
+            "label": {
+              "th": "คุณเพ็ญ ซองนั้น... คุณไม่ได้เอามาให้ฉันใช่ไหม",
+              "en": "Madam Pen, that envelope... It was never meant for me, was it?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...สองพันสี่ร้อยค่ะ (เสียงสั่น) ฉันซ้อมพูดมาสองปี",
+                "en": "...Two thousand four hundred. (her voice shakes) I’ve been practising this for two years."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["white-envelope", "credit-book"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-apron",
+            "label": {
+              "th": "แม่ ถอดผ้ากันเปื้อนมา คืนนี้แม่เป็นลูกค้า",
+              "en": "Give me the apron, Mum. Tonight you’re the customer"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ลูกค้าอะไร ไม่เห็นมีใครเรียกฉันว่าคุณลูกค้าเลย",
+                "en": "Me, a customer? Nobody’s ever called me “dear customer”."
+              },
+              "who": "mae-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "three-am",
+            "label": {
+              "th": "คุณเพ็ญชอบคนมือหยาบ พรุ่งนี้ตีสามมาแบกเข่งด้วยกันไหม",
+              "en": "Madam Pen, you like rough hands. Care to carry baskets with us at three tomorrow?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ใส่ส้นสูงได้ไหมคะ",
+                "en": "...May one wear heels?"
+              },
+              "who": "madam-pen",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "keep-seed",
+            "label": {
+              "th": "เม็ดนี้ฉันขอนะ จะเอาไปปลูก ไร่แรก",
+              "en": "Can I keep this seed? I’m going to plant it. That’s acre number one"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เหลืออีกเก้าร้อยเก้าสิบเก้าค่ะ ฉันจะนับ",
+                "en": "Nine hundred and ninety-nine to go. I shall be counting."
+              },
+              "who": "madam-pen",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "mae-nuan",
+    "backdrop": "backdrop.night-market"
+  },
+  "endings": [
+    {
+      "id": "whenever-passing",
+      "title": {
+        "th": "เดี๋ยวผ่านมาค่อยให้",
+        "en": "Whenever You’re Passing"
+      },
+      "text": {
+        "th": "คุณนายเพ็ญยื่นซองให้แม่ด้วยสองมือ แม่รับมางงๆ เปิดสมุดเซ็น ไล่นิ้วลงมาจนถึงบรรทัดสุดท้าย แล้วเงยหน้า \"คุณผู้หญิงลืมกระเป๋าตังค์!\" เธอเดินหาแผงนี้มาสองปี แม่แค่ย้ายไปอยู่แถวหลัง เพราะค่าที่ถูกกว่า",
+        "en": "Madam Pen holds out the envelope to Mum with both hands. Mum takes it, puzzled. She opens the credit book and runs a finger down to the last line. She looks up. “The lady with no purse!” Two years of searching for this stall. Mum had only moved to the back row, where the rent was lower."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "เห็นไหมลูก แม่บอกแล้ว... เดี๋ยวเขาก็มา (ขีดบรรทัดสุดท้ายทิ้ง)",
+            "en": "You see? What did I tell you... She’ll come. (crosses out the last line)"
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-envelope"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "dear-customer",
+      "title": {
+        "th": "คุณลูกค้า",
+        "en": "Dear Customer"
+      },
+      "text": {
+        "th": "คุณกลับถึงบ้านตีหนึ่ง ไฟครัวเปิดทิ้งไว้ มีข้าวครอบฝาชีไว้หนึ่งจาน เชิ้ตตัวสำรองรีดแขวนอยู่ แม่หลับแล้ว หรือทำเป็นหลับ คุณยืนถือมีดอยู่หน้าประตูห้องแม่ ซ้อมคำขอโทษจนฟ้าสาง",
+        "en": "You get home at one in the morning. The kitchen light is on. There is a plate of rice under a cover, and your other shirt, ironed. Mum is asleep, or pretending to be. You stand at her door with the knife in your hand, practising how to say it, until it gets light."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ตื่นแล้วเหรอคะ... คุณลูกค้า (หยุดนิดหนึ่ง แล้วเลื่อนจานให้) ล้อเล่นลูก กินข้าว",
+            "en": "Good morning... dear customer. (a pause; she pushes the plate across) I’m only teasing. Eat."
+          },
+          "who": "mae-nuan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["stay-seated"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "acre-one",
+      "title": {
+        "th": "ไร่ที่หนึ่ง",
+        "en": "Acre Number One"
+      },
+      "text": {
+        "th": "เม็ดนั้นงอกในกระถางโยเกิร์ต บนระเบียงห้องคุณ ไอรินทำป้ายเล็กๆ ปักไว้ว่า \"ที่ดินส่วนบุคคล\" คุณนายเพ็ญส่งคนมาตรวจสวนทุกเดือน ต้อมวิทยุรายงานให้แม่ฟัง ตอนนี้มีสามใบ ทายาทกำลังไปได้สวย",
+        "en": "The seed comes up in a yoghurt pot on your balcony. Irin makes a tiny sign for it: PRIVATE ESTATE. Madam Pen has it inspected every month. Tom reports to Mum by radio. It has three leaves so far. The heir is doing very nicely."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ใบที่สี่ขึ้นเมื่อไหร่... ค่อยมาคุยเรื่องแต่งงานค่ะ",
+            "en": "When there’s a fourth leaf... we may discuss a wedding."
+          },
+          "who": "madam-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["keep-seed"]
+      },
+      "backdrop": "backdrop.rooftop-bar"
+    },
+    {
+      "id": "gloves-on",
+      "title": {
+        "th": "ตีสาม",
+        "en": "Three in the Morning"
+      },
+      "text": {
+        "th": "ตีสามตรง รถเก๋งสีดำจอดหน้าแผง คุณนายเพ็ญลงมาในรองเท้าบูตคู่ใหม่ ป้ายราคายังห้อยอยู่ เธอแบกได้หนึ่งเข่ง เดินไปได้สี่ก้าว แล้วไม่ยอมให้ใครช่วย ตอนฟ้าสางเธอนั่งดูมือตัวเองพองอยู่นาน แม่คุณเอายาหม่องมาทาให้",
+        "en": "At three on the dot a black car stops at the stall. Madam Pen gets out in brand-new boots, the price tag still on. She lifts one basket, manages four steps, and won’t let anybody help. At dawn she sits looking at the blisters on her hands. Your mum rubs balm into them."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "พรุ่งนี้ฉันมาอีกค่ะ... ใครก็ได้ ช่วยโทรหาคนขับรถให้ที ฉันงอนิ้วไม่ลง",
+            "en": "I shall come again tomorrow... Would somebody dial my driver? I can’t bend my fingers."
+          },
+          "who": "madam-pen",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "dawn",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "madam-pen",
+                "spot": "left"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["three-am"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "ugly-pieces",
+      "title": {
+        "th": "ชิ้นที่ไม่สวย",
+        "en": "The Ugly Pieces"
+      },
+      "text": {
+        "th": "คุณใส่ผ้ากันเปื้อนของแม่ ปอกให้ทุกคนจนตลาดปิดไฟ แม่นั่งเก้าอี้ลูกค้าเป็นครั้งแรกในยี่สิบหกปี ไม่รู้จะเอามือไปวางไว้ไหน คุณเลือกพูที่สวยที่สุดใส่จานแม่ แม่แอบเลื่อนมาคืนให้คุณ คุณเลื่อนกลับไป",
+        "en": "You put on Mum’s apron and cut durian for everyone until the lights go out. For the first time in twenty-six years she is sitting on the customers’ side. She doesn’t know what to do with her hands. You put the finest piece on her plate. She slides it back to you. You slide it back to her."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กินชิ้นสวยหนึ่งคำ) ...อ๋อ... มันหวานอย่างนี้นี่เอง",
+            "en": "(takes one bite of the fine piece) ...Oh... So that’s what they taste like."
+          },
+          "who": "mae-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mae-nuan",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.night-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ทุเรียน",
+        "en": "durian"
+      },
+      {
+        "th": "ซอง",
+        "en": "envelope"
+      },
+      {
+        "th": "หมอนทอง",
+        "en": "pillow"
+      },
+      {
+        "th": "ตลาด",
+        "en": "market"
+      },
+      {
+        "th": "ทายาท",
+        "en": "heir"
+      }
+    ],
+    "banned": [
+      {
+        "th": "รวย",
+        "en": "rich"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "เงิน",
+        "en": "money"
+      },
+      {
+        "th": "ยากจน",
+        "en": "poor"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "whenever-passing": {
+      "th": "มีคนติดค้างแค่คนเดียว และมีบรรทัดเดียวที่ยังไม่ได้ขีดฆ่า",
+      "en": "One person is owed, and one line has not been crossed out"
+    },
+    "dear-customer": {
+      "th": "บอกตัวเองว่าเดี๋ยวค่อยคุย",
+      "en": "Tell yourself it can wait till you get home"
+    },
+    "acre-one": {
+      "th": "เริ่มพันไร่จากไร่แรก",
+      "en": "Every thousand acres begins with one"
+    },
+    "gloves-on": {
+      "th": "ชวนคนที่ชอบมือหยาบ ให้ลองมีเอง",
+      "en": "She likes rough hands. Offer her a pair"
+    },
+    "ugly-pieces": {
+      "th": "ให้คนที่ยืนมายี่สิบหกปี ได้นั่งบ้าง",
+      "en": "Let the person who has been standing for twenty-six years sit down"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-golden-durian-trial",
+    "line": {
+      "th": "เช้าวันรุ่งขึ้น ทุเรียนลูกละแสนห้าหายไปจากตู้กระจก บนมีดที่ตกอยู่มีลายนิ้วมือคุณ และชื่อคุณ ชั้น ป.1/3",
+      "en": "The next morning a durian worth 150,000 baht is missing from its glass case. The knife on the floor has your fingerprints on it. And your name, Class 1/3"
+    }
+  }
+}

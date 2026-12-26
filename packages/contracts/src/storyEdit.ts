@@ -119,12 +119,14 @@ function fitStory(
   { cast, effects = [] }: CreatedStory,
 ): StoryLine {
   const isHere = (id: string) => cast.some((member) => member.id === id)
-  const { moves, own, ...kept } = stage ?? {}
+  const { moves, stand, own, ...kept } = stage ?? {}
   const left = moves?.filter((move) => isHere(move.who)) ?? []
+  const standing = stand?.filter(({ who }) => isHere(who)) ?? []
   const known = own?.filter(({ id }) => effects.some((effect) => effect.id === id)) ?? []
   const next = {
     ...kept,
     ...(left.length > 0 && { moves: left }),
+    ...(standing.length > 0 && { stand: standing }),
     ...(known.length > 0 && { own: known }),
   }
   const speaks = who !== undefined && (who === 'you' || isHere(who))
@@ -479,9 +481,14 @@ export const removeCast =
     const unvoice = <T extends { who?: string | undefined }>({ who, ...line }: T) =>
       ({ ...line, ...(who && who !== id && { who }) }) as T
     const leaves = ({ stage, ...line }: StoryLine): StoryLine => {
-      const { moves, ...kept } = stage ?? {}
+      const { moves, stand, ...kept } = stage ?? {}
       const left = moves?.filter((move) => move.who !== id) ?? []
-      const next = { ...kept, ...(left.length > 0 && { moves: left }) }
+      const standing = stand?.filter(({ who }) => who !== id) ?? []
+      const next = {
+        ...kept,
+        ...(left.length > 0 && { moves: left }),
+        ...(standing.length > 0 && { stand: standing }),
+      }
       return unvoice({ ...line, ...(Object.keys(next).length > 0 && { stage: next }) })
     }
     const scenes = story.scenes.map((scene) => {

@@ -61,6 +61,9 @@ const RawEnv = z
     LIVEKIT_URL: z.string().trim().optional(),
     LIVEKIT_API_KEY: z.string().trim().optional(),
     LIVEKIT_API_SECRET: z.string().trim().optional(),
+    /** Who confirmation mail comes from, and the key to send it. Without them nobody is asked to confirm. */
+    EMAIL_FROM: z.string().trim().optional(),
+    RESEND_API_KEY: z.string().trim().optional(),
     GOOGLE_CLIENT_ID: z.string().trim().optional(),
     GOOGLE_CLIENT_SECRET: z.string().trim().optional(),
     STRIPE_SECRET_KEY: z.string().trim().optional(),
@@ -76,6 +79,13 @@ const RawEnv = z
         code: 'custom',
         path: ['SONIOX_API_KEY'],
         message: 'SONIOX_API_KEY is required when VOICE_MODE=soniox',
+      })
+    }
+    if (Boolean(data.EMAIL_FROM) !== Boolean(data.RESEND_API_KEY)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['EMAIL_FROM'],
+        message: 'EMAIL_FROM and RESEND_API_KEY must be set together',
       })
     }
     const gcsParts = [

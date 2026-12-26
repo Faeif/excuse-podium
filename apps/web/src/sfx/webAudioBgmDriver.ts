@@ -2,6 +2,7 @@ import type { EpisodeBgmSpec } from '@ep/contracts'
 import type { ExternalBgmDriver } from './bgmController.ts'
 import type { MusicTrack } from './mix.ts'
 import { resolveBgmUrl, StageAudioBank } from './music.ts'
+import { pageAudio } from './speakers.ts'
 
 const TRACK_SET = new Set<MusicTrack>(['lobby', 'tension', 'bed', 'ending'])
 
@@ -31,19 +32,6 @@ export interface PresetBgmDriverDeps {
   createHtmlAudio?: (url: string) => HTMLAudioElement | null
 }
 
-function defaultCreateAudioContext(): AudioContext | null {
-  if (typeof window === 'undefined') return null
-  const Ctor =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-  if (!Ctor) return null
-  try {
-    return new Ctor()
-  } catch {
-    return null
-  }
-}
-
 function defaultCreateHtmlAudio(url: string): HTMLAudioElement | null {
   if (typeof Audio === 'undefined') return null
   const audio = new Audio(url)
@@ -58,7 +46,7 @@ function defaultCreateHtmlAudio(url: string): HTMLAudioElement | null {
  */
 export function createWebAudioPresetBgmDriver(deps: PresetBgmDriverDeps = {}): ExternalBgmDriver {
   const bank = deps.audioBank ?? new StageAudioBank()
-  const makeContext = deps.createAudioContext ?? defaultCreateAudioContext
+  const makeContext = deps.createAudioContext ?? pageAudio
   const makeHtmlAudio = deps.createHtmlAudio ?? defaultCreateHtmlAudio
 
   let currentUrl: string | null = null
@@ -97,7 +85,7 @@ export function createWebAudioPresetBgmDriver(deps: PresetBgmDriverDeps = {}): E
   const startWebAudioLoop = () => {
     if (disposed || !wantsPlay || !ctx || !gainNode || !decodedBuffer) return
     if (sourceNode) return
-    if (ctx.state === 'suspended') {
+    if (ctx.state !== 'running') {
       void ctx.resume().catch(() => undefined)
     }
     const nextSource = ctx.createBufferSource()
@@ -127,7 +115,7 @@ export function createWebAudioPresetBgmDriver(deps: PresetBgmDriverDeps = {}): E
     }
 
     if (ctx && gainNode) {
-      if (ctx.state === 'suspended') {
+      if (ctx.state !== 'running') {
         void ctx.resume().catch(() => undefined)
       }
       const gen = loadGeneration
@@ -225,10 +213,7 @@ export function createWebAudioPresetBgmDriver(deps: PresetBgmDriverDeps = {}): E
         }
         gainNode = null
       }
-      if (ctx) {
-        void ctx.close().catch(() => undefined)
-        ctx = null
-      }
+      ctx = null
       decodedBuffer = null
       currentUrl = null
     },

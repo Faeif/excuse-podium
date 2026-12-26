@@ -2,9 +2,7 @@ import type { SoloBeat } from '@ep/contracts'
 import { expect, test } from 'vitest'
 import { heardFrom } from './heardFrom.ts'
 
-const people = (...ids: string[]) => ({
-  cast: ids.map((id) => ({ id, name: id, portrait: 'character.monk' })),
-})
+const people = (...ids: string[]) => ids.map((id) => ({ id }))
 const line = (who: string) => ({ who, say: 'x', place: { backdrop: '' } }) as unknown as SoloBeat
 
 test('two people are heard from the side each stands on', () => {
@@ -14,9 +12,9 @@ test('two people are heard from the side each stands on', () => {
   expect(right).toBe(-(left ?? 0))
 })
 
-test('in a larger cast whoever speaks steps to the middle and is heard there', () => {
-  for (const who of ['a', 'b', 'c'])
-    expect(heardFrom(people('a', 'b', 'c'), line(who)).pan).toBeCloseTo(0)
+test('a voice comes from where the story put its owner', () => {
+  const far = [{ id: 'a', spot: 'far-right' as const }, { id: 'b' }]
+  expect(heardFrom(far, line('a')).pan).toBeGreaterThan(heardFrom(people('b', 'a'), line('a')).pan)
 })
 
 test('the storyteller is heard from the middle', () => {

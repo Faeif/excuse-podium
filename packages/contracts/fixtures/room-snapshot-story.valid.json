@@ -81,11 +81,13 @@
         "options": [
           {
             "index": 0,
-            "label": "หนีเลย"
+            "label": "หนีเลย",
+            "stirs": [0]
           },
           {
             "index": 1,
-            "label": "อบเอง"
+            "label": "อบเอง",
+            "stirs": [0]
           }
         ]
       }

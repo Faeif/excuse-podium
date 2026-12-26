@@ -1,4 +1,4 @@
-import { type PublicCatalogEpisode, soloEndingId } from '@ep/contracts'
+import type { PublicCatalogEpisode } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
@@ -128,7 +128,10 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
           </ol>
         </section>
 
-        <EndingList endings={episode.endings} found={save.endings} />
+        <EndingList
+          endings={episode.endings}
+          found={save.endings.filter((id) => episode.endings.some((ending) => ending.id === id))}
+        />
       </StoryColumns>
       <MoreLikeThis episode={episode} />
     </>
@@ -200,7 +203,7 @@ function EndingList({
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2">
         {endings.map((ending) => {
-          const seen = found.includes(soloEndingId(ending.kind))
+          const seen = found.includes(ending.id)
           const mystery = ending.secret && !seen
           return (
             <li

@@ -1,0 +1,3311 @@
+{
+  "title": {
+    "th": "คาราโอเกะห้อง 9 ไปห้องน้ำกันหมด",
+    "en": "Karaoke Room 9: Everyone’s in the Loo"
+  },
+  "tagline": {
+    "th": "ร้องหนึ่งเพลง ได้เพื่อนคืนหนึ่งคน",
+    "en": "One song brings back one friend"
+  },
+  "synopsis": {
+    "th": "วันเกิดเพื่อนในห้องคาราโอเกะ ทุกคนขอไปห้องน้ำทีละคนแล้วหายไป เหลือคุณ เจ้าของวันเกิดที่เสียงหาย และบิล 8,900 บาท",
+    "en": "A birthday in a karaoke room. One by one, everybody went to the loo and never came back. That leaves you, a birthday boy with no voice, and a bill for 8,900 baht."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "boss-tukta",
+      "name": {
+        "th": "เจ๊ตุ๊กตา",
+        "en": "Auntie Tukta"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "เจ้าของคาราโอเกะยี่สิบห้อง อดีตนักร้องประกวดระดับจังหวัด คืนนี้ม้วนผมเต็มหัว จดบิลด้วยดินสอเขียนคิ้ว",
+        "en": "Owns twenty karaoke rooms, once sang in provincial contests. Has a head full of curlers tonight and does her bills with an eyebrow pencil"
+      },
+      "secret": {
+        "th": "คืนนี้วันเกิดเธอ จองโต๊ะไว้ห้าที่ให้เพื่อนวงเก่า ไม่มีใครมา เค้กที่ห้อง 9 กินไปครึ่งก้อนเป็นของเธอ",
+        "en": "Tonight is her birthday. She laid a table for five old friends and nobody came. The cake room 9 has half eaten was hers"
+      }
+    },
+    {
+      "id": "ally-ball",
+      "name": {
+        "th": "บอล",
+        "en": "Ball"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "เจ้าของวันเกิด ร้องร็อกสามชั่วโมงจนเสียงหาย คุยด้วยทิชชู ใช้ไปแล้วสองกล่อง",
+        "en": "The birthday boy. Sang rock for three hours until his voice was gone. Talks by tissue, and is on his third box"
+      },
+      "secret": {
+        "th": "ไม่มีเงินสักบาทเหมือนกัน อยากไปห้องน้ำใจจะขาด แต่เกรงใจเพราะเป็นวันเกิดตัวเอง",
+        "en": "Has not a single baht either. Was dying to “go to the loo” too, but it seemed rude on his own birthday"
+      }
+    },
+    {
+      "id": "gossip-mind",
+      "name": {
+        "th": "มายด์ ไลฟ์ไว",
+        "en": "Mind, Always Live"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "เพื่อนที่ไลฟ์ทุกอย่าง พูดเร็วเหมือนพากย์มวย สั่งกุ้งทอดไปสามจาน",
+        "en": "The friend who livestreams everything. Talks like a boxing commentator. Ordered three plates of fried shrimp"
+      },
+      "secret": {
+        "th": "บัตรไม่ผ่านตั้งแต่กุ้งจานที่สาม เลยหนีไปร้องเพลงตามขอในไลฟ์ เพลงละยี่สิบบาท",
+        "en": "Her card was refused at the third plate. She slipped out to sing requests on her stream, twenty baht each"
+      }
+    },
+    {
+      "id": "joe-rider",
+      "name": {
+        "th": "โจ้ ส่งไว",
+        "en": "Joe, Fast Delivery"
+      },
+      "portrait": "cast.case.rider.neutral",
+      "about": {
+        "th": "พูดน้อย ทำก่อนคิด ส่งของไม่เคยผิดบ้าน",
+        "en": "Says little, acts first and thinks later, has never delivered to the wrong door"
+      },
+      "secret": {
+        "th": "เห็นบิลแล้วออกไปวิ่งงานห้าเที่ยวกลางฝน ไม่ได้บอกใคร",
+        "en": "Saw the bill, went out and rode five deliveries in the rain, and told nobody"
+      }
+    },
+    {
+      "id": "te-treats",
+      "name": {
+        "th": "เต้ เดี๋ยวเลี้ยงเอง",
+        "en": "Te, It’s On Me"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "คนที่จ่ายให้ทุกคนทุกปี เท่ตลอดเวลา แม้ตอนไม่มีใครมอง",
+        "en": "The one who pays for everybody, every year. Always cool, even when nobody is looking"
+      },
+      "secret": {
+        "th": "ตกงานมาสองเดือนแล้ว ไม่ได้บอกใครเลย",
+        "en": "Lost his job two months ago and has told no one"
+      }
+    },
+    {
+      "id": "uncle-tails",
+      "name": {
+        "th": "คุณลุงหางยาว",
+        "en": "The Gentleman in Tails"
+      },
+      "portrait": "cast.case.butler.neutral",
+      "about": {
+        "th": "แต่งเต็มยศมาคาราโอเกะ สุภาพมาก แม้จะพูดผ่านประตู",
+        "en": "Came to a karaoke bar in white gloves and full tails. Beautifully polite, even through a door"
+      },
+      "secret": {
+        "th": "นักร้องประสานวงน้ำค้าง เพื่อนเก่าเจ๊ตุ๊กตา ติดเงินสามร้อยบาทมาสิบปี อยู่ในห้องน้ำตั้งแต่สามทุ่ม",
+        "en": "Sang harmony in the Dewdrops, Tukta’s old group. Has owed her three hundred baht for ten years, and has been in the loo since nine"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "heart",
+      "label": {
+        "th": "เจ๊ใจอ่อน",
+        "en": "Auntie softens"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสนใจเจ๊มากกว่าบิล",
+        "en": "Rises when you care about the owner more than the bill"
+      }
+    },
+    {
+      "id": "crowd",
+      "label": {
+        "th": "ร้านแตก",
+        "en": "The house goes wild"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อชวนทั้งร้านมาร้อง",
+        "en": "Rises when the whole bar sings"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "room-nine",
+      "name": {
+        "th": "ห้อง 9",
+        "en": "Room 9"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "(เขียนบนทิชชู ชูให้ดู) ทุกคนไปห้องน้ำนานไปไหม",
+            "en": "(writes on a tissue, holds it up) Isn’t everyone taking rather long in the loo?"
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ball",
+                "spot": "left"
+              }
+            ],
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "วันเกิดบอล · 00:40 น.",
+              "en": "Ball’s birthday · 00:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบนาทีแล้ว",
+            "en": "Forty minutes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เขียนอีกแผ่น) ร้านนี้ห้องน้ำมีห้องเดียวนะ",
+            "en": "(another tissue) You know there’s only one toilet in this place."
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูเปิดออก ผู้หญิงโรลผมเต็มหัวยืนเต็มกรอบประตู ในมือมีบิลยาวถึงหัวเข่า",
+            "en": "The door opens. A woman with a head full of curlers fills the frame. The bill in her hand reaches down to her knee."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "music": "tense",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แปดพันเก้า ใครจ่ายจ๊ะหนู",
+            "en": "Eight thousand nine hundred. And who’s paying, sweetie?"
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "moves": [
+              {
+                "who": "boss-tukta",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 82
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ในกระเป๋าคุณมีสามร้อยสิบสองบาท กับบัตรชานมที่อีกแก้วเดียวจะได้ฟรี",
+            "en": "You have three hundred and twelve baht in your pocket, and a bubble tea card that is one stamp short of a free cup."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ๊ไม่ได้ขวางประตู แค่ยืนพิงมันอยู่ ทั้งตัว",
+          "en": "She is not blocking the door. She is only leaning on it. With all of her."
+        },
+        "options": [
+          {
+            "id": "toilet-too",
+            "label": {
+              "th": "ขอไปเข้าห้องน้ำแป๊บ",
+              "en": "I’m just popping to the loo"
+            },
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "คิวยาวจ้ะ เข้าไปสามคนแล้ว ยังไม่มีใครออก",
+                "en": "There’s a queue, love. Three went in. Nobody’s come out."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "cake-deposit",
+            "label": {
+              "th": "เค้กเหลือครึ่งก้อน รับเป็นมัดจำไหม",
+              "en": "There’s half a cake left. Would you take it as a deposit?"
+            },
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "(มองเค้กนานไปนิด) ...ใครเอาเค้กนี่มาให้",
+                "en": "(looks at the cake a moment too long) ...Who brought you that cake?"
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "three-twelve",
+            "label": {
+              "th": "มีสามร้อยสิบสอง กับเพื่อนหนึ่งคนที่พูดไม่ได้",
+              "en": "I’ve got 312 baht, and one friend who can’t speak"
+            },
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "แล้วพวกที่พูดได้ล่ะ",
+                "en": "And the ones who can?"
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "boss-tukta",
+          "believed": {
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "พูดเก่งนี่ แล้วร้องเก่งไหม",
+                "en": "You talk well. Can you sing?"
+              },
+              "who": "boss-tukta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            }
+          },
+          "doubted": {
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "เจ๊ฟังคนแก้ตัวมาสามสิบปี อันนี้ได้หกคะแนน",
+                "en": "Thirty years I’ve been listening to excuses. That one’s a six."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cake",
+          "asset": "prop.cake-eaten",
+          "name": {
+            "th": "เค้กวันเกิด",
+            "en": "The birthday cake"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "หน้าเค้กเหลือตัวหนังสือครึ่งเดียว \"สุขสันต์วันเกิด ตุ๊ก...\" ทุกคนนึกว่าร้านเขียนชื่อบอลผิด",
+            "en": "Half the icing is left: “Happy Birthday Tuk...” Everybody thought the shop had got Ball’s name wrong"
+          }
+        },
+        {
+          "id": "bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "บิลห้อง 9",
+            "en": "The bill for room 9"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ห้องหกชั่วโมง กุ้งทอดสาม น้ำแข็งสิบสองถัง บรรทัด \"เค้ก\" ถูกขีดฆ่าด้วยดินสอเขียนคิ้ว ก่อนเดินมาถึงห้อง",
+            "en": "Six hours, three plates of shrimp, twelve buckets of ice. The line “cake” was crossed out in eyebrow pencil before it ever got here"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "my-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 33,
+          "y": 93,
+          "size": 6,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ห้อง 9 สายไม่กลับบ้าน",
+                  "en": "Room 9, Not Going Home"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "เต้: คืนนี้เราเลี้ยงเอง สั่งเต็มที่",
+                      "en": "Te: Tonight’s on me. Order anything"
+                    },
+                    "at": {
+                      "th": "19:02",
+                      "en": "19:02"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "มายด์: กุ้งสองแถมหนึ่ง!!",
+                      "en": "Mind: Shrimp! Buy two, get one!!"
+                    },
+                    "at": {
+                      "th": "21:15",
+                      "en": "21:15"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "มายด์: ไปห้องน้ำแป๊บนะ",
+                      "en": "Mind: Just popping to the loo"
+                    },
+                    "at": {
+                      "th": "23:58",
+                      "en": "23:58"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "โจ้: เหมือนกัน",
+                      "en": "Joe: Same"
+                    },
+                    "at": {
+                      "th": "00:01",
+                      "en": "00:01"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "เต้: เหมือนกัน",
+                      "en": "Te: Same"
+                    },
+                    "at": {
+                      "th": "00:03",
+                      "en": "00:03"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "deal",
+      "name": {
+        "th": "ข้อเสนอของเจ๊",
+        "en": "Auntie’s offer"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ไมค์ห้องนี้ต่อลำโพงหน้าร้าน ร้องในนี้ ได้ยินทั้งซอย",
+            "en": "This microphone is wired to the speaker out front. Sing in here, and the whole street hears it."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-ball",
+                "spot": "left"
+              }
+            ],
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อนหนูอยู่แถวนี้แหละ คนมันอาย เดินไปไม่ไกลหรอก ...เจ๊รู้",
+            "en": "Your friends are somewhere close by. People who are ashamed never go far. ...I should know."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้องเรียกกลับมา ได้หนึ่งคน เจ๊ขีดออกหนึ่งอย่าง ไม่มาสักคน ล้างแก้ว สองร้อยใบ",
+            "en": "Sing them back. For every one that walks through that door, I cross something off. If nobody comes, you wash glasses. Two hundred."
+          },
+          "who": "boss-tukta",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทิชชูแผ่นใหม่) เพื่อนเราหูดี แต่ใจเสาะ",
+            "en": "(a fresh tissue) Our friends have good ears and weak hearts."
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เริ่มที่มายด์ หนีไปเป็นคนแรก หูแพงที่สุดในกลุ่ม",
+          "en": "Start with Mind. First to go, and the most expensive ears in the group."
+        },
+        "options": [
+          {
+            "id": "off-key",
+            "label": {
+              "th": "ร้องเพลงโปรดมายด์ ให้เพี้ยนที่สุดเท่าที่มนุษย์ทำได้",
+              "en": "Sing Mind’s favourite song, as badly as a human being can"
+            },
+            "next": "mind-back",
+            "reply": {
+              "say": {
+                "th": "(ทิชชูอุดหูสองข้าง ชูนิ้วโป้ง) สุดยอด",
+                "en": "(a tissue in each ear, thumbs up) Magnificent."
+              },
+              "who": "ally-ball",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "shrimp-news",
+            "label": {
+              "th": "ประกาศตามหาเจ้าของกุ้งทอดสามจาน ออกลำโพง",
+              "en": "Page the owner of three plates of shrimp, over the speaker"
+            },
+            "next": "mind-back",
+            "reply": {
+              "say": {
+                "th": "ซอยนี้ไม่เคยมีประกาศดีขนาดนี้ ตั้งแต่หมาหาย",
+                "en": "Best announcement this street’s had since somebody lost their dog."
+              },
+              "who": "boss-tukta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "soft-birthday",
+            "label": {
+              "th": "ร้องเพลงวันเกิดให้บอล เบาๆ คนเดียว",
+              "en": "Sing Happy Birthday to Ball. Softly. On your own"
+            },
+            "next": "mind-back",
+            "reply": {
+              "say": {
+                "th": "(หันหลังให้) ...ห้องนี้ฝุ่นเยอะ",
+                "en": "(turns her back) ...It’s dusty in here."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mind-back",
+      "name": {
+        "th": "คนที่หนึ่ง",
+        "en": "The first one"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "หยุด! หยุดเดี๋ยวนี้! คนดูไลฟ์ฉันกดออกหมดแล้ว!",
+            "en": "Stop! Stop it! Everybody’s leaving my livestream!"
+          },
+          "who": "gossip-mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "right"
+              },
+              {
+                "who": "boss-tukta",
+                "spot": "back"
+              },
+              {
+                "who": "ally-ball",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "cut": "none",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "เพลงที่ 1 · ค้าง 8,900",
+              "en": "Song 1 · 8,900 to go"
+            },
+            "moves": [
+              {
+                "who": "gossip-mind",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 120,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.25,
+                    "x": 12,
+                    "y": 0,
+                    "size": 106,
+                    "tilt": 4
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูทิชชู) กลับจากห้องน้ำแล้วเหรอ",
+            "en": "(holds up a tissue) Nice time in the loo?"
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันอยู่ร้านสะดวกซื้อตรงข้าม ไลฟ์ร้องเพลงตามขอ เพลงละยี่สิบ",
+            "en": "...I was in the shop across the road. Singing requests, live. Twenty baht a song."
+          },
+          "who": "gossip-mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บัตรฉันไม่ผ่านตั้งแต่กุ้งจานที่สาม ...ฉันนึกว่าพวกแกมี",
+            "en": "My card bounced at the third plate of shrimp. ...I thought the rest of you had money."
+          },
+          "who": "gossip-mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอวางเงินลงบนโต๊ะ หนึ่งร้อยหกสิบบาท กับหัวใจในไลฟ์อีกสองพันดวง",
+            "en": "She puts it on the table: a hundred and sixty baht, and two thousand livestream hearts."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ขีด) กุ้งทอด สามจาน",
+            "en": "(crosses it out) Shrimp. Three plates."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "cash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มายด์ยังยืนอยู่ เหมือนคนที่ยังไม่แน่ใจว่านั่งได้ไหม",
+          "en": "Mind is still on her feet, like somebody who isn’t sure she may sit down."
+        },
+        "options": [
+          {
+            "id": "same-here",
+            "label": {
+              "th": "ฉันมีสามร้อยสิบสอง เมื่อกี้ก็เกือบไปห้องน้ำแล้วเหมือนกัน",
+              "en": "I’ve got 312. I was this close to the loo myself"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ห้องน้ำมีห้องเดียวนะแก... เราจะไปนั่งกันตรงไหน",
+                "en": "There’s one toilet... Where were we all going to sit?"
+              },
+              "who": "gossip-mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-live",
+            "label": {
+              "th": "เปิดไลฟ์ต่อเลย หันกล้องมาทางนี้",
+              "en": "Keep the stream going. Point it at us"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ! ข่าวด่วน! เพื่อนฉันติดหนี้! ฝากกดหัวใจด้วยนะคะ!",
+                "en": "Breaking news, everyone! My friends are broke! Don’t forget to tap that heart!"
+              },
+              "who": "gossip-mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "three-plates",
+            "label": {
+              "th": "สามจานเลยนะมายด์ ...สามจาน",
+              "en": "Three plates, Mind. ...Three"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ก็มันสองแถมหนึ่ง! ฉันช่วยประหยัด!",
+                "en": "It was buy two, get one free! I was saving us money!"
+              },
+              "who": "gossip-mind",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-mind",
+          "believed": {
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "...เออ ขยับไปหน่อย ฉันจะนั่ง",
+                "en": "...Fine. Shove up. I’m sitting down."
+              },
+              "who": "gossip-mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            }
+          },
+          "doubted": {
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนแคปชันเลยแก ...แต่ฉันนั่งก็ได้",
+                "en": "You sound like a caption. ...I’ll sit down, though."
+              },
+              "who": "gossip-mind",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "crowd": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "queue",
+      "name": {
+        "th": "หน้าห้องน้ำ",
+        "en": "Outside the loo"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าห้องน้ำมีคนต่อคิวสิบเอ็ดคน หน้าเดียวกันหมด หน้าของคนที่ดื่มน้ำแข็งละลายมาสามชั่วโมง",
+            "en": "Eleven people are queuing for the loo. They all have the same face: the face of three hours of iced drinks."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["drop"],
+            "card": {
+              "th": "ห้องน้ำห้องเดียวของร้าน",
+              "en": "The only loo in the place"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โจ้! เต้! ออกมาเลยนะ! คนเขาจะแย่กันหมดแล้ว!",
+            "en": "Joe! Te! Come out of there! These people are suffering!"
+          },
+          "who": "gossip-mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "strong"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบไปพักหนึ่ง แล้วมีเสียงผู้ชายตอบกลับมา สุภาพมาก อายุราวหกสิบ",
+            "en": "A pause. Then a man’s voice answers. Very polite. About sixty years old."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เต้ครับ",
+            "en": "...This is Te."
+          },
+          "who": "uncle-tails",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-tails",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) เสียงมันเปลี่ยนไปนะ",
+            "en": "(whispers) His voice has changed."
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้ายบนประตูบอกว่า \"ไม่ว่าง\" มาตั้งแต่สามทุ่ม",
+          "en": "The sign on the door has said “engaged” since nine o’clock."
+        },
+        "options": [
+          {
+            "id": "who-pays",
+            "label": {
+              "th": "ถ้าเป็นเต้จริง คืนนี้ใครเลี้ยง",
+              "en": "If you’re Te, who’s paying tonight?"
+            },
+            "next": "pick-two",
+            "reply": {
+              "say": {
+                "th": "...เรา เลี้ยงเอง ...มั้งครับ",
+                "en": "...It’s on me. ...Possibly."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hungry-door",
+            "label": {
+              "th": "อยู่ในนั้นสี่ชั่วโมง หิวไหม",
+              "en": "Four hours in there. Aren’t you hungry?"
+            },
+            "next": "pick-two",
+            "reply": {
+              "say": {
+                "th": "...เตรียมขนมปังมาครับ ขอบคุณที่ถาม",
+                "en": "...I brought a bun. Thank you for asking."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "count-three",
+            "label": {
+              "th": "นับสามแล้วพังประตูนะ หนึ่ง...",
+              "en": "I’m breaking it down on three. One..."
+            },
+            "next": "pick-two",
+            "reply": {
+              "say": {
+                "th": "ประตูเปิดออกข้างนอกครับ เดี๋ยวจะเจ็บไหล่",
+                "en": "It opens outwards. You’ll hurt your shoulder."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "uncle-tails",
+          "believed": {
+            "next": "pick-two",
+            "reply": {
+              "say": {
+                "th": "...ใจดีจังครับ ขออีกห้านาทีนะครับ",
+                "en": "...How kind. Might I have five more minutes?"
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            }
+          },
+          "doubted": {
+            "next": "pick-two",
+            "reply": {
+              "say": {
+                "th": "...เต้ไม่อยู่ครับ ฝากข้อความได้",
+                "en": "...Te isn’t in. May I take a message?"
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "keyhole",
+          "asset": "prop.role-witness",
+          "name": {
+            "th": "รูกุญแจห้องน้ำ",
+            "en": "The keyhole"
+          },
+          "x": 80,
+          "y": 60,
+          "size": 9,
+          "note": {
+            "th": "ข้างในมีคนซ้อมพูดคำว่า \"ขอโทษที่มาช้า\" เบาๆ แปดแบบ แบบที่แปดเป็นทำนองเพลง",
+            "en": "Somebody in there is softly practising “Sorry I’m late”, in eight different ways. The eighth one is sung"
+          },
+          "act": "listen"
+        },
+        {
+          "id": "loo-note",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ป้ายแปะข้างประตู",
+            "en": "A note by the door"
+          },
+          "x": 20,
+          "y": 60,
+          "size": 8,
+          "note": {
+            "th": "\"ห้องน้ำมีห้องเดียว เข้าแล้วกรุณาออก — ตุ๊กตา\" คำว่า \"กรุณาออก\" ขีดเส้นใต้สามเส้น",
+            "en": "“One loo only. If you go in, kindly come out. Tukta.” The words “come out” are underlined three times"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "pick-two",
+      "name": {
+        "th": "คนต่อไปคือโจ้",
+        "en": "Next up: Joe"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คนต่อไป คนที่กอดหมวกกันน็อกร้องเพลงใช่ไหม งั้นเปิดเวทีใหญ่",
+            "en": "The next one’s the boy who sang hugging a crash helmet, isn’t he? Then we’ll open the big stage."
+          },
+          "who": "boss-tukta",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-mind",
+                "spot": "right"
+              },
+              {
+                "who": "ally-ball",
+                "spot": "left"
+              }
+            ],
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โจ้ไม่ค่อยฟังใครค่ะเจ๊ ต้องดังระดับแผ่นดินไหว",
+            "en": "He’s not much of a listener, Auntie. We need earthquake levels."
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บอลยกมือ เจ๊ก็ขยับโรลผม ทั้งคู่ทำเหมือนไม่ได้อยาก",
+          "en": "Ball raises a hand. Auntie touches her curlers. Both pretend not to want it."
+        },
+        "options": [
+          {
+            "id": "mute-rock",
+            "label": {
+              "th": "บอล ขึ้นไป ร็อกแบบไม่มีเสียงก็คือร็อก",
+              "en": "Ball, get up there. Rock without a voice is still rock"
+            },
+            "next": "mime",
+            "reply": {
+              "say": {
+                "th": "(เขียนตัวเบ้อเริ่ม) รอคำนี้มาทั้งคืน",
+                "en": "(in huge letters) I HAVE WAITED ALL NIGHT FOR THIS"
+              },
+              "who": "ally-ball",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sing-with-me",
+            "label": {
+              "th": "เจ๊ ร้องด้วยกันสักเพลงไหม",
+              "en": "Auntie, would you sing one with me?"
+            },
+            "next": "duet",
+            "reply": {
+              "say": {
+                "th": "เจ๊ไม่ได้ร้องมาสิบปีแล้ว ...เอาคีย์อะไร",
+                "en": "I haven’t sung in ten years. ...What key?"
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mime",
+      "name": {
+        "th": "เวทีใหญ่ ไม่มีเสียง",
+        "en": "The big stage, without a sound"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "บอลกระโดดขึ้นเวที แหงนหน้า อ้าปากร้องสุดชีวิต ไม่มีเสียงออกมาสักโน้ต",
+            "en": "Ball leaps on stage, throws back his head, and sings with everything he has. Not one note comes out."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ball",
+                "spot": "back"
+              }
+            ],
+            "cut": "curtain",
+            "mood": "night",
+            "music": "epic",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เหมือนลมยางรั่ว) ฮ้าาาาา...",
+            "en": "(like a leaking tyre) Haaaaaa..."
+          },
+          "who": "ally-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "ally-ball",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -6,
+                    "y": 6,
+                    "size": 112,
+                    "tilt": -8
+                  },
+                  {
+                    "at": 1,
+                    "x": 4,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 6
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนคะ นี่คือความเงียบที่ดังที่สุดในซอย!",
+            "en": "Ladies and gentlemen, the loudest silence on the street!"
+          },
+          "who": "gossip-mind",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "near"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crickets"
+              }
+            ],
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกค้าโผล่หน้าออกมาทุกห้อง โต๊ะหน้าเวทีมีป้ายจอง ห้าที่ ห้าแก้ว น้ำแข็งละลายหมดแล้ว ไม่มีใครนั่ง",
+            "en": "Faces appear at every door. In front of the stage is a reserved table. Five places, five glasses, the ice long melted. Nobody is sitting there."
+          },
+          "stage": {
+            "shots": ["pull"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "joe-back"
+      }
+    },
+    {
+      "id": "duet",
+      "name": {
+        "th": "เวทีใหญ่ สองเสียง",
+        "en": "The big stage, two voices"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ๊ตุ๊กตาจับไมค์ เหมือนจับมือเพื่อนเก่า",
+            "en": "She takes hold of the microphone as if it were the hand of an old friend."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "back"
+              }
+            ],
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ร้อง) น้ำค้างหยดเดียว... ยังรอได้ทั้งคืน...",
+            "en": "(sings) One small drop of dew... can wait the whole night through..."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกค้าโผล่หน้าออกมาทุกห้อง หน้าเวทีมีโต๊ะจองไว้ห้าที่ น้ำแข็งละลายหมดแล้ว ไม่มีใครนั่ง",
+            "en": "Faces appear at every door. In front of the stage a table is laid for five. The ice has melted in the glasses. Nobody is sitting there."
+          },
+          "stage": {
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "ท่อนต่อไปเป็นท่อนประสาน ...เจ๊ร้องคนเดียวไม่ได้",
+            "en": "The next bit is the harmony. ...I can’t do that one alone."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "near"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "joe-back"
+      }
+    },
+    {
+      "id": "joe-back",
+      "name": {
+        "th": "คนที่สอง",
+        "en": "The second one"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ผัดไทยห้อง 9 ครับ! ...อ้าว พวกแกยังอยู่กันเหรอ",
+            "en": "Pad thai for room nine! ...Oh. You lot are still here?"
+          },
+          "who": "joe-rider",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "joe-rider",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-mind",
+                "spot": "right"
+              }
+            ],
+            "cut": "none",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "เพลงที่ 2 · ค้าง 8,360",
+              "en": "Song 2 · 8,360 to go"
+            },
+            "moves": [
+              {
+                "who": "joe-rider",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -120,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.3,
+                    "x": -12,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แกไปห้องน้ำแล้วกลับมาพร้อมผัดไทยเหรอโจ้",
+            "en": "You went to the loo and came back with pad thai?"
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไปวิ่งงานมา ห้าเที่ยว ได้สามร้อยสี่สิบ ทิปเป็นมะม่วงหนึ่งลูก",
+            "en": "I went out riding. Five deliveries. Three hundred and forty baht. One mango, as a tip."
+          },
+          "who": "joe-rider",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วบอกว่าไปห้องน้ำทำไมเล่า",
+            "en": "Then why did you say you were going to the loo?"
+          },
+          "who": "gossip-mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็แกพูดก่อน ฉันนึกว่าเป็นรหัส",
+            "en": "You said it first. I thought it was a code."
+          },
+          "who": "joe-rider",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขีด) น้ำแข็ง สิบสองถัง ...มะม่วงเอามานี่",
+            "en": "(crosses it out) Ice, twelve buckets. ...Give me that mango."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "back"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "mango"
+      }
+    },
+    {
+      "id": "mango",
+      "name": {
+        "th": "พักยก",
+        "en": "Half-time"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้อง 9 ปิดเพลง ทุกคนนั่งพื้น เจ๊ตุ๊กตาปอกมะม่วงลูกเดียว แบ่งได้ห้าชิ้นเท่ากันเป๊ะ แล้วเก็บเม็ดไว้แทะเอง",
+            "en": "Room 9 turns the music off. Everybody sits on the floor. Out of one mango she cuts five perfectly equal pieces, and keeps the stone for herself."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-mind",
+                "spot": "left"
+              },
+              {
+                "who": "joe-rider",
+                "spot": "right"
+              }
+            ],
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "กินซะ ร้องเพลงตอนหิว เสียงมันแบน",
+            "en": "Eat. You go flat on an empty stomach."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โรลผมหลุดลงมาหนึ่งอัน เธอหยิบใส่กระเป๋า ไม่ม้วนกลับ",
+            "en": "One of her curlers falls out. She puts it in her pocket. She does not put it back."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊ม้วนผมจะไปงานไหนคะ",
+            "en": "Where are you off to with those curlers in, Auntie?"
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้ไปไหน ...ม้วนไว้เผื่อมีใครมา",
+            "en": "Nowhere. ...I put them in in case somebody came."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหลือเต้คนเดียว คนที่บอกว่า \"คืนนี้เราเลี้ยงเอง\"",
+            "en": "That just leaves Te. Mister “tonight’s on me”."
+          },
+          "who": "joe-rider",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชิ้นที่ห้ายังวางอยู่บนจาน ไม่มีใครหยิบ",
+          "en": "The fifth piece is still on the plate. Nobody touches it."
+        },
+        "options": [
+          {
+            "id": "te-song",
+            "label": {
+              "th": "ร้องเพลงที่เต้ร้องทุกปี ในวันเกิดทุกคน",
+              "en": "Sing the one Te does every year, at everybody’s birthday"
+            },
+            "next": "te-back",
+            "reply": {
+              "say": {
+                "th": "ท่อนแร็ปฉันเอง",
+                "en": "I’ll take the rap."
+              },
+              "who": "joe-rider",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-find",
+            "label": {
+              "th": "พอแล้วเพลง ฉันเดินไปหาเอง",
+              "en": "Enough songs. I’ll go and find him"
+            },
+            "next": "te-alley",
+            "reply": {
+              "say": {
+                "th": "(ยื่นมะม่วงชิ้นสุดท้ายให้) เอาไปด้วย",
+                "en": "(hands you the last piece of mango) Take him this."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "table-five",
+            "label": {
+              "th": "เจ๊... โต๊ะจองห้าที่ข้างนอกนั่น ของใคร",
+              "en": "Auntie... that table for five out there. Who’s it for?"
+            },
+            "next": "te-alley",
+            "reply": {
+              "say": {
+                "th": "ลูกค้าเก่า ...สงสัยติดห้องน้ำ",
+                "en": "Old regulars. ...Must be in the loo."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ledger",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดหนี้ของเจ๊",
+            "en": "Auntie’s book of debts"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ห้าชื่อ \"วงน้ำค้าง\" ห้ายอด ขีดฆ่าหมดด้วยดินสอเขียนคิ้ว ข้างล่างเขียนว่า \"เลิกหลบเจ๊ได้แล้ว อีพวกบ้า\" ไม่เคยฉีกส่งให้ใคร",
+            "en": "Five names, “The Dewdrops”, five sums, all crossed out in eyebrow pencil. Under them: “You can stop hiding from me, you idiots.” She never sent it"
+          },
+          "as": "paper",
+          "act": "open"
+        },
+        {
+          "id": "cake-half",
+          "asset": "prop.cake-eaten",
+          "name": {
+            "th": "เค้กครึ่งก้อน",
+            "en": "Half a cake"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เทียนปักอยู่ห้าเล่ม ยังไม่มีใครจุด วันนี้บอลอายุยี่สิบสี่",
+            "en": "There are five candles in it. Nobody has lit them. Ball turned twenty-four today"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "te-back",
+      "name": {
+        "th": "คนที่สาม",
+        "en": "The third one"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ถึงท่อนฮุก มีเสียงที่ห้าประสานเข้ามาจากนอกประตู เป๊ะทุกคำ แล้วเงียบกึก เพราะเพิ่งรู้ตัว",
+            "en": "At the chorus a fifth voice joins in from behind the door, word perfect. Then it stops dead. It has noticed itself."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["closer"],
+            "card": {
+              "th": "เพลงที่ 3 · ค้าง 7,880",
+              "en": "Song 3 · 7,880 to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันแค่เดินผ่าน",
+            "en": "...I was just passing."
+          },
+          "who": "te-treats",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "back-left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            },
+            "moves": [
+              {
+                "who": "te-treats",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 88
+                  },
+                  {
+                    "at": 1,
+                    "x": 26,
+                    "y": 0,
+                    "size": 98
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันโทรหาทุกคนในเครื่อง สามสิบเก้าคน ตีหนึ่งไม่มีใครรับ",
+            "en": "I rang everyone in my phone. Thirty-nine people. Nobody picks up at one in the morning."
+          },
+          "who": "te-treats",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันตกงานมาสองเดือนแล้ว ...เมื่อหัวค่ำปากมันพูดไปก่อน เลี้ยงทุกปีจนชิน",
+            "en": "I lost my job two months ago. ...This evening my mouth just said it. I’ve paid every year. It’s a habit."
+          },
+          "who": "te-treats",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "te-treats",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขีด) ไก่ทอด ห้าจาน",
+            "en": "(crosses it out) Fried chicken. Five plates."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "door"
+      }
+    },
+    {
+      "id": "te-alley",
+      "name": {
+        "th": "ซอยข้างร้าน",
+        "en": "The alley next door"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถือมะม่วงชิ้นสุดท้ายออกมา เต้นั่งอยู่บนมอเตอร์ไซค์ของคนอื่น มีแค่กำแพงกั้นจากห้อง 9 เขาได้ยินทุกเพลง",
+            "en": "You bring the last piece of mango. Te is sitting on somebody else’s motorbike. There is only a wall between him and room 9. He has heard every song."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าเพิ่งมองหน้า ...พูดไม่ออก",
+            "en": "Don’t look at me yet. ...I can’t say it if you do."
+          },
+          "who": "te-treats",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "te-treats",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันตกงานมาสองเดือนแล้ว เมื่อหัวค่ำปากมันพูดไปก่อน เลี้ยงทุกปีจนชิน",
+            "en": "I lost my job two months ago. This evening my mouth just said it. I’ve paid every year. It’s a habit."
+          },
+          "who": "te-treats",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณนั่งลงบนเบาะอีกคัน ของคนอื่นเหมือนกัน",
+          "en": "You sit down on the next motorbike. Also somebody else’s."
+        },
+        "options": [
+          {
+            "id": "elbow-grease",
+            "label": {
+              "th": "ปีนี้เลี้ยงเป็นแรงก็ได้ แก้วสองร้อยใบรออยู่",
+              "en": "Then treat us to some elbow grease. There are two hundred glasses waiting"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "ล้างแบบเท่ๆ ได้ไหม",
+                "en": "Can I wash them in a cool way?"
+              },
+              "who": "te-treats",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "two-months",
+            "label": {
+              "th": "สองเดือนที่ไม่ได้บอกใคร เหนื่อยไหม",
+              "en": "Two months of telling nobody. Aren’t you tired?"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "...ทุกเช้าฉันยังใส่เสื้อเชิ้ตออกจากบ้านอยู่เลย",
+                "en": "...I still put on a shirt and leave the house every morning."
+              },
+              "who": "te-treats",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "te-treats",
+          "believed": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(หยิบมะม่วงไปกิน) ...เปรี้ยวว่ะ ไป กลับกัน",
+                "en": "(eats the mango) ...That’s sour. Come on. Let’s go back."
+              },
+              "who": "te-treats",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            }
+          },
+          "doubted": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "ฟังดูเหมือนคำคมแก้วกาแฟ ...แต่ขอบใจ",
+                "en": "You sound like a coffee mug. ...Thanks, though."
+              },
+              "who": "te-treats",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "ฉุกเฉิน",
+        "en": "An emergency"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "(ทิชชูแผ่นเดียว ตัวเดียว ใหญ่มาก) ฉุกเฉิน",
+            "en": "(one tissue, one word, enormous) EMERGENCY"
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าของวันเกิดอั้นมาทั้งคืนเพราะเกรงใจ คิวหายไปหมดแล้ว แต่ประตูยังล็อกอยู่",
+            "en": "The birthday boy has been holding it all night, out of politeness. The queue has given up. The door is still locked."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เต้ครับ",
+            "en": "This is Te."
+          },
+          "who": "uncle-tails",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-tails",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เต้อยู่นี่",
+            "en": "...I’m Te."
+          },
+          "who": "te-treats",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "te-treats",
+                "spot": "right"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังประตูเงียบไปสิบวินาที แล้วกลอนก็เลื่อน",
+            "en": "Behind the door, ten seconds of silence. Then the bolt slides back."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมมาตั้งแต่สามทุ่มครับ เข้าไปซ้อมพูดคำว่าขอโทษ แล้ว... ไม่กล้าออกมา",
+            "en": "I arrived at nine. I went in to practise saying sorry. And then... I couldn’t come out."
+          },
+          "who": "uncle-tails",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-tails",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บอลพุ่งผ่านเขาเข้าไป เสียงถอนหายใจดังถึงหน้าร้าน",
+            "en": "Ball shoots past him. The sigh of relief can be heard from the street."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door"
+              },
+              {
+                "id": "splash",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-ball",
+                "spot": "away"
+              }
+            ],
+            "music": "playful"
+          }
+        },
+        {
+          "say": {
+            "th": "ผมติดเงินตุ๊กตาสามร้อยบาท สิบปีแล้ว ...ยิ่งนาน มันยิ่งแพง",
+            "en": "I owe Tukta three hundred baht. For ten years now. ...The longer you leave it, the more it costs."
+          },
+          "who": "uncle-tails",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "stand": [
+              {
+                "who": "uncle-tails",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาใส่ถุงมือขาว ถือขนมปังครึ่งก้อน โบว์เบี้ยวไปข้างหนึ่ง \"อย่าบอกเธอนะครับ\"",
+          "en": "White gloves, half a bun, and his bow tie crooked. “Please don’t tell her,” he says."
+        },
+        "options": [
+          {
+            "id": "same-boat",
+            "label": {
+              "th": "คืนนี้เพื่อนเราก็หายไปสามคน ...กลับมาครบแล้ว",
+              "en": "Three of our friends ran off tonight. ...They’re all back"
+            },
+            "next": "total",
+            "reply": {
+              "say": {
+                "th": "...โดนดุไหมครับ",
+                "en": "...Were they told off?"
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fix-bow",
+            "label": {
+              "th": "โบว์เบี้ยวนะ มา เดี๋ยวจัดให้",
+              "en": "Your bow tie’s crooked. Come here"
+            },
+            "next": "total",
+            "reply": {
+              "say": {
+                "th": "(ยืนนิ่งให้จัด) ...ตุ๊กเคยจัดให้ ก่อนขึ้นเวทีทุกคืน",
+                "en": "(stands quite still) ...Tuk used to do that. Every night, before we went on."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "still-booked",
+            "label": {
+              "th": "โต๊ะห้าที่ข้างนอก ยังไม่มีใครนั่งเลยนะ",
+              "en": "That table for five out there. Nobody’s sat down at it yet"
+            },
+            "next": "total",
+            "reply": {
+              "say": {
+                "th": "...เธอยังจองไว้อีกเหรอครับ",
+                "en": "...She still books it?"
+              },
+              "who": "uncle-tails",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "uncle-tails",
+          "believed": {
+            "next": "total",
+            "reply": {
+              "say": {
+                "th": "...จำไว้พูดบ้างได้ไหมครับ ดีกว่าที่ผมซ้อมมาทั้งแปดแบบ",
+                "en": "...May I borrow that? It’s better than all eight of mine."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            }
+          },
+          "doubted": {
+            "next": "total",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ ...ผมขอซ้อมแบบที่เก้าก่อน",
+                "en": "Thank you. ...I’ll just practise a ninth."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "total",
+      "name": {
+        "th": "ห้าคน ครบแล้ว",
+        "en": "All five of you"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณลุงขออีกห้านาที เดินกลับเข้าห้องน้ำ แล้วล็อกประตู อย่างสุภาพที่สุด",
+            "en": "The old gentleman asks for five more minutes, goes back into the loo, and locks the door as politely as a door can be locked."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รวมทั้งโต๊ะ... แปดร้อยหกสิบเจ็ดบาท กับหัวใจสองพันดวง",
+            "en": "All together... eight hundred and sixty-seven baht. And two thousand hearts."
+          },
+          "who": "gossip-mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "back"
+              },
+              {
+                "who": "gossip-mind",
+                "spot": "left"
+              },
+              {
+                "who": "te-treats",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "ค้าง 6,900 · มี 867",
+              "en": "Owed: 6,900 · In hand: 867"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทิชชูแผ่นสุดท้าย) เราก็ไม่มี ...ตอนแรกจะไป \"ห้องน้ำ\" เหมือนกัน แต่วันเกิดเรา มันเสียมารยาท",
+            "en": "(the last tissue) I haven’t got any either. ...I was going to go “to the loo” as well. But it’s my birthday. It seemed rude."
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าคน... ไม่มีใครมีเงินสักคน",
+            "en": "Five of us... and not one of us had any money."
+          },
+          "who": "te-treats",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะพรืด) ห้องน้ำแทบแตก!",
+            "en": "(bursts out laughing) That poor toilet!"
+          },
+          "who": "gossip-mind",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนมันไม่ได้หนีบิลหรอกหนู ...มันหนีหน้ากัน",
+            "en": "It’s never the bill people run from, sweetie. ...It’s each other’s faces."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "centre"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือถือของเธอสั่น บนจอขึ้นว่า \"ตัดเค้ก 21:00\" เธอกดเลื่อนเตือน เป็นครั้งที่เก้า",
+            "en": "Her phone buzzes. The screen says: “Cut the cake, 21:00.” She presses snooze, for the ninth time."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "ms": 4200
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนมองบิล คุณมองเค้ก",
+          "en": "Everybody looks at the bill. You look at the cake."
+        },
+        "options": [
+          {
+            "id": "your-cake",
+            "label": {
+              "th": "เค้กก้อนนี้ของเจ๊ใช่ไหม ...พวกเรากินวันเกิดเจ๊ไปครึ่งก้อน",
+              "en": "This was your cake, wasn’t it. ...We ate half your birthday"
+            },
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "อีกครึ่งก็ยังเป็นวันเกิดอยู่นี่",
+                "en": "The other half’s still a birthday."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "five-names",
+            "label": {
+              "th": "ห้าชื่อในสมุดเล่มนั้น อยู่ไม่ไกลหรอก เจ๊พูดเอง",
+              "en": "Those five names in your book. They won’t have gone far. You said so yourself"
+            },
+            "next": "dewdrops",
+            "reply": {
+              "say": {
+                "th": "...หนี้น่ะเจ๊ขีดทิ้งไปนานแล้ว แค่ไม่รู้จะบอกพวกมันยังไง",
+                "en": "...I crossed those debts out years ago. I just never knew how to tell them."
+              },
+              "who": "boss-tukta",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["ledger"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wash-up",
+            "label": {
+              "th": "ล้างแก้วให้หมดร้านเลย ห้าคน สิบมือ ขอแค่เปิดเพลง",
+              "en": "We’ll wash every glass in the place. Five people, ten hands. Just put some music on"
+            },
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "ฟองอย่าเยอะ น้ำยาเจ๊แพง",
+                "en": "Go easy on the suds. That stuff’s expensive."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1,
+              "crowd": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "whole-band",
+            "label": {
+              "th": "มายด์ หันกล้อง ...ทุกคนขึ้นเวทีใหญ่ เดี๋ยวนี้",
+              "en": "Mind, camera. ...Everybody on the big stage. Now"
+            },
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ! วงนี้ไม่มีเงิน ไม่มีเสียง และไม่มีทางถอย!",
+                "en": "Ladies and gentlemen! No money, no voice, and no way out!"
+              },
+              "who": "gossip-mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 4
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "boss-tukta",
+          "believed": {
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "...พูดแบบนี้ เจ๊ใจเสียหมด",
+                "en": "...Don’t say things like that. You’ll ruin my reputation."
+              },
+              "who": "boss-tukta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 3
+            }
+          },
+          "doubted": {
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "เก็บปากไว้ร้องเพลงเถอะหนู",
+                "en": "Save that mouth for singing, sweetie."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dewdrops",
+      "name": {
+        "th": "ประกาศหน้าร้าน",
+        "en": "Over the street speaker"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณอ่านห้าชื่อออกลำโพงหน้าร้าน แล้วบอกทั้งซอยว่า บัญชีปิดแล้ว ตั้งแต่ปีมะโว้",
+            "en": "You read five names out over the speaker, and tell the whole street that the account is closed. It has been for years."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "centre"
+              }
+            ],
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 4400,
+            "card": {
+              "th": "เพลงที่ 4",
+              "en": "Song 4"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ร้อง) น้ำค้างหยดเดียว... ยังรอได้ทั้งคืน...",
+            "en": "(sings) One small drop of dew... can wait the whole night through..."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถึงท่อนประสาน ไม่มีใครร้อง หนึ่งวินาที สองวินาที",
+            "en": "Here comes the harmony. Nobody sings it. One second. Two."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ร้องประสาน) ...จนกว่าฟ้าจะสาง...",
+            "en": "(sings the harmony) ...until the morning comes..."
+          },
+          "who": "uncle-tails",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "stand": [
+              {
+                "who": "uncle-tails",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงนั้นแหบกว่าเมื่อก่อน แต่คีย์เดิม และมันดังมาจากทางห้องน้ำ",
+            "en": "The voice is rougher than it used to be, but it is in the old key. And it is coming from the loo."
+          },
+          "stage": {
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่หันไปมอง) ...มาช้านะ",
+            "en": "(does not turn round) ...You’re late."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "near"
+              },
+              {
+                "who": "uncle-tails",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาตั้งแต่สามทุ่มแล้วตุ๊ก ...พี่ติดห้องน้ำ",
+            "en": "I’ve been here since nine, Tuk. ...I was in the loo."
+          },
+          "who": "uncle-tails",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูหน้าร้านเปิดอีกครั้ง มีคนยืนลังเลอยู่ใต้ไฟนีออน คนหนึ่ง สอง สาม",
+          "en": "The street door opens again. Somebody is hesitating under the neon sign. One. Two. Three of them."
+        },
+        "options": [
+          {
+            "id": "more-chairs",
+            "label": {
+              "th": "เจ๊ เอาเก้าอี้มาเพิ่มไหม",
+              "en": "Shall I bring some more chairs?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้อง ...จองไว้ครบแล้ว",
+                "en": "No need. ...I booked for five."
+              },
+              "who": "boss-tukta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "read-it",
+            "label": {
+              "th": "เจ๊ บรรทัดสุดท้ายในสมุด อ่านให้เขาฟังเองสิ",
+              "en": "The last line in your book. Read it to them yourself"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "\"เลิกหลบเจ๊ได้แล้ว อีพวกบ้า\" ...ได้ยินไหม",
+                "en": "“You can stop hiding from me, you idiots.” ...Did you hear that?"
+              },
+              "who": "boss-tukta",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "off-stage",
+            "label": {
+              "th": "ลงจากเวที เบาๆ ลากเพื่อนลงไปด้วยทุกคน",
+              "en": "Tiptoe off the stage, and drag your friends along"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ทิชชูเปียกๆ) ร้องไห้จนเขียนไม่ออก",
+                "en": "(a very wet tissue) Crying too hard to write"
+              },
+              "who": "ally-ball",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-song",
+      "name": {
+        "th": "เพลงสุดท้าย",
+        "en": "The last song"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "โรลผมยังอยู่เต็มหัวเธอ ผมข้างใต้ป่านนี้คงลอนสวยมาก ม้วนไว้ตั้งแต่บ่าย รอให้มีใครสักคนมาก่อน ค่อยถอด",
+            "en": "The curlers are still in. The hair underneath must be lovely by now. She put them in this afternoon, and was going to take them out as soon as somebody came."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "back"
+              }
+            ],
+            "cut": "black",
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["pull"],
+            "ms": 4600,
+            "card": {
+              "th": "02:10 น.",
+              "en": "02:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่มีทิชชูแล้ว เสียงแหบกลับมานิดเดียว) สุข...สันต์...",
+            "en": "(out of tissues, a rag of a voice coming back) Hap...py..."
+          },
+          "who": "ally-ball",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ball",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันพูดได้แล้ว! คำแรกเลย!",
+            "en": "He can talk! That’s his first word!"
+          },
+          "who": "joe-rider",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "joe-rider",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชู่ว ...ให้มันร้องให้จบ",
+            "en": "Shh. ...Let him finish."
+          },
+          "who": "te-treats",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "te-treats",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงชักโครกดังมาจากทางเดิน ทุกคนนับหัวกันเอง ...อยู่ครบ",
+            "en": "From the corridor comes the sound of a flush. Everybody counts heads. ...Everybody is here."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บิลเหลือบรรทัดเดียวแล้วนะ \"ค่าห้อง 9 หกชั่วโมง\" ว่าไง",
+            "en": "There’s one line left on this bill. “Room 9, six hours.” Well?"
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "near"
+              },
+              {
+                "who": "ally-ball",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดินสอเขียนคิ้วจ่ออยู่เหนือกระดาษ เหลือแท่งสั้นนิดเดียว",
+          "en": "The eyebrow pencil hangs above the paper. There is hardly any of it left."
+        },
+        "options": [
+          {
+            "id": "instalments",
+            "label": {
+              "th": "บรรทัดนี้ไม่ต้องขีด เดี๋ยวผ่อน ปีละวันเกิด",
+              "en": "Leave that one in. We’ll pay it off, one birthday a year"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ดอกเบี้ยคิดเป็นเพลงนะ",
+                "en": "Interest is payable in songs."
+              },
+              "who": "boss-tukta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "empty-chair",
+            "label": {
+              "th": "คนในห้องน้ำน่ะ เพื่อนเจ๊ ...มาตั้งแต่สามทุ่มแล้ว",
+              "en": "That’s your friend in the loo. ...He’s been here since nine"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โผล่หน้ามาครึ่งเดียว) ...มาแล้วตุ๊ก พี่ติดห้องน้ำ",
+                "en": "(half a face round the corner) ...I’m here, Tuk. I was in the loo."
+              },
+              "who": "uncle-tails",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "encore",
+            "label": {
+              "th": "ฟังดิเจ๊ ทั้งร้านขออังกอร์",
+              "en": "Listen to that, Auntie. They want an encore"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ใครใช้ให้หยุดล่ะ! ดนตรี!",
+                "en": "Well, who told you to stop? Music!"
+              },
+              "who": "boss-tukta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "boss-tukta",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ขีด ช้าๆ) ...ดินสอหมดพอดี",
+                "en": "(crosses it out, slowly) ...That’s the end of the pencil."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "พรุ่งนี้มาล้างแก้วตอนบ่ายสามนะหนู",
+                "en": "Three o’clock tomorrow, sweetie. Bring rubber gloves."
+              },
+              "who": "boss-tukta",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": -2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "boss-tukta",
+    "backdrop": "backdrop.karaoke"
+  },
+  "endings": [
+    {
+      "id": "table-for-five",
+      "title": {
+        "th": "โต๊ะจองห้าที่",
+        "en": "A Table for Five"
+      },
+      "text": {
+        "th": "วงน้ำค้างกลับมาครบทั้งห้า แต่ละคนเดินเข้ามาพร้อมข้อแก้ตัวคนละข้อ ไม่มีข้อไหนฟังขึ้น เจ๊ให้คะแนนทุกข้อเต็มสิบ แล้วบังคับให้ทุกคนไปเข้าห้องน้ำก่อนนั่ง ยกเว้นคนหนึ่ง ที่ห้ามเข้าใกล้ห้องน้ำอีกตลอดชีวิต",
+        "en": "All five Dewdrops come back, each with an excuse, none of them any good. She gives every one of them ten out of ten, and makes them all use the loo before they sit down. All but one, who is never to go near it again."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ใครกินเค้กเจ๊ไปครึ่งก้อน ...อ๋อ เพื่อนใหม่เจ๊เอง",
+            "en": "Who ate half my cake? ...Oh, that was my new friends."
+          },
+          "who": "boss-tukta",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["five-names"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "two-hundred-glasses",
+      "title": {
+        "th": "แก้วสองร้อยใบ",
+        "en": "Two Hundred Glasses"
+      },
+      "text": {
+        "th": "ห้าคนล้างแก้วถึงหกโมงเช้า เต้ล้างอย่างเท่ โจ้ส่งแก้วไม่ผิดชั้นสักใบ มายด์ไลฟ์ฟองสบู่ คนดูสามหมื่น มากกว่าตอนร้องเพลงสิบเท่า",
+        "en": "The five of you wash until six in the morning. Te does it coolly. Joe never puts a glass on the wrong shelf. Mind streams the suds: thirty thousand viewers, ten times what her singing gets."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ๊จ้างฉันแล้วนะ เริ่มวันจันทร์ ...ข้าวเช้ามื้อนี้ เราเลี้ยงเอง",
+            "en": "She’s hired me. I start on Monday. ...Breakfast is on me."
+          },
+          "who": "te-treats",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันขอไปห้องน้ำแป๊บ",
+            "en": "I’m just popping to the loo."
+          },
+          "who": "joe-rider",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["wash-up"]
+      },
+      "backdrop": "backdrop.karaoke"
+    },
+    {
+      "id": "loudest-silence",
+      "title": {
+        "th": "วงร็อกที่เงียบที่สุดในประเทศ",
+        "en": "The Quietest Rock Band in the Country"
+      },
+      "text": {
+        "th": "ทั้งร้านโยนทิปจนเต็มถังน้ำแข็ง ได้ 6,901 บาท เจ๊คืนให้หนึ่งบาท บอกว่าร้านนี้ไม่เอาเปรียบใคร เดือนหน้าบอลมีคอนเสิร์ต บัตรเขียนว่า \"กรุณาอย่าเงียบ\"",
+        "en": "They fill an ice bucket with tips: 6,901 baht. Auntie hands back the one, because she runs an honest house. Next month Ball has a concert. The tickets say: “Please do not be quiet.”"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงกลับมาแล้ว) เทส... เทส... เอ่อ ไม่ชินว่ะ ขอทิชชูหน่อย",
+            "en": "(his voice is back) Testing... testing... No, this feels wrong. Can I have a tissue?"
+          },
+          "who": "ally-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "epic",
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "crowd",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "two-birthdays",
+      "title": {
+        "th": "วันเกิดสองคน เค้กครึ่งก้อน",
+        "en": "Two Birthdays, Half a Cake"
+      },
+      "text": {
+        "th": "บอลเป็นคนอ่านหน้าเค้กออก เทียนห้าเล่ม คนเป่าสองคน บิลใบนั้นเจ๊ใส่กรอบแขวนไว้ห้อง 9 ทุกบรรทัดถูกขีดฆ่า ยกเว้นบรรทัดที่เธอเขียนเพิ่มเอง: \"เพื่อน 5\"",
+        "en": "It is Ball who finally reads the icing properly. Five candles, blown out by two people. The bill hangs framed in room 9 with every line crossed out, except one she added herself: “Friends: 5.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ปีหน้าสั่งก้อนใหญ่กว่านี้ ...แล้วใครปวดฉี่ ไปทีละคนนะ",
+            "en": "Next year we’ll get a bigger one. ...And if anybody needs the loo: one at a time."
+          },
+          "who": "boss-tukta",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "heart",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.karaoke"
+    },
+    {
+      "id": "zoom-in",
+      "title": {
+        "th": "ซูมเข้าไปที่เค้ก",
+        "en": "Zooming In on the Cake"
+      },
+      "text": {
+        "th": "เจ๊ขีดบรรทัดสุดท้ายให้ แล้วปิดไฟร้านเอง ใต้ประตูห้องน้ำมีแบงก์ร้อยสอดไว้สามใบ บ่ายวันรุ่งขึ้น มายด์เปิดไลฟ์ย้อนหลัง ซูมที่หน้าเค้ก \"สุขสันต์วันเกิด ตุ๊กตา\" ไม่มีใครในกลุ่มพิมพ์อะไรเลย สี่สิบนาที",
+        "en": "She crosses out the last line and turns off the lights herself. Three hundred-baht notes have been pushed under the door of the loo. The next afternoon Mind replays the stream and zooms in on the icing: “Happy Birthday Tukta.” Nobody in the group chat types a word. For forty minutes."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "พวกแก... คืนนี้เจอกันที่ร้านเจ๊ เอาเค้กมาคนละก้อน ห้ามใครไปห้องน้ำ",
+            "en": "You lot... Tonight, at Auntie’s. Everybody brings a cake. Nobody goes to the loo."
+          },
+          "who": "gossip-mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.karaoke"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไมค์",
+        "en": "microphone"
+      },
+      {
+        "th": "ห้องน้ำ",
+        "en": "loo"
+      },
+      {
+        "th": "เค้ก",
+        "en": "cake"
+      },
+      {
+        "th": "ทิชชู",
+        "en": "tissue"
+      },
+      {
+        "th": "มะม่วง",
+        "en": "mango"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หนีบิล",
+        "en": "run away"
+      },
+      {
+        "th": "ยืมเงิน",
+        "en": "lend"
+      },
+      {
+        "th": "ตำรวจ",
+        "en": "police"
+      },
+      {
+        "th": "ชักดาบ",
+        "en": "skip the bill"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "table-for-five": {
+      "th": "มีสมุดอีกเล่มที่ถูกขีดฆ่า และเพื่อนอีกกลุ่มที่ไปไม่ไกล",
+      "en": "There is another book with things crossed out, and other friends who never went far"
+    },
+    "two-hundred-glasses": {
+      "th": "เสนอแรงแทนเงิน",
+      "en": "Offer hands instead of money"
+    },
+    "loudest-silence": {
+      "th": "ทำให้ทั้งร้านแตก",
+      "en": "Bring the house down"
+    },
+    "two-birthdays": {
+      "th": "มองเค้ก ไม่ใช่มองบิล และใจดีกับเจ๊",
+      "en": "Look at the cake, not the bill, and be kind to her"
+    },
+    "zoom-in": {
+      "th": "รอดบิลไปได้ โดยไม่ได้มองอะไรอย่างอื่น",
+      "en": "Get past the bill without looking at anything else"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-karaoke-ghost-fake-footage",
+    "line": {
+      "th": "ใต้ประตูห้อง 7 ที่เจ๊ไม่เคยเปิดให้เช่า มีใบขอเพลงสอดออกมา หมายเลข 7 หมึกยังไม่แห้ง",
+      "en": "A request slip slides out from under the door of room 7, the one Auntie never rents out. Song number 7. The ink is still wet"
+    }
+  }
+}

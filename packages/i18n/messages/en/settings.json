@@ -240,5 +240,40 @@
       "clip-ai": "AI clip"
     },
     "noLimit": "{{used}} used · no limit"
+  },
+  "security": {
+    "heading": "Sign-in and security",
+    "loadFailed": "Could not load your account",
+    "retry": "Try again",
+    "password": "Password",
+    "passwordSet": "You can sign in with your email and password",
+    "passwordNone": "This account has no password",
+    "change": "Change password",
+    "changed": "Password changed. Your other devices have to sign in again.",
+    "oldPassword": "Current password",
+    "save": "Save new password",
+    "cancel": "Cancel",
+    "wrongPassword": "That is not your current password",
+    "googleOn": "Connected. You can use the Google button to sign in.",
+    "googleOff": "Connect it to get in even without your password. It has to be the same email.",
+    "googleConnect": "Connect Google",
+    "googleFailed": "That did not work. Use the Google account with the same email as this one.",
+    "devices": "Where you are signed in",
+    "here": "This device",
+    "endOthers": "Sign out all other devices",
+    "endFailed": "Could not sign them out. Try again.",
+    "device": {
+      "iphone": "iPhone",
+      "ipad": "iPad",
+      "android": "Android phone or tablet",
+      "mac": "Mac or iPad",
+      "windows": "Windows computer",
+      "other": "Another device"
+    },
+    "delete": "Delete account",
+    "deleteDetail": "Removes your account and everything in it",
+    "deleteCta": "See how",
+    "devices_stale": "Sign in again to see the list of devices.",
+    "devices_failed": "Could not load the list of devices."
   }
 }

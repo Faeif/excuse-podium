@@ -1,0 +1,3021 @@
+{
+  "title": {
+    "th": "กระดาษเหลืองสี่สิบเจ็ดแผ่น",
+    "en": "Forty-Seven Yellow Notes"
+  },
+  "tagline": {
+    "th": "คุณเขียนถึงเธอทุกวันที่ฝนตก แล้วบ่นว่าเธอไม่เคยตอบ",
+    "en": "You wrote to her every time it rained, and wondered why she never wrote back"
+  },
+  "synopsis": {
+    "th": "ทุกวันที่ฝนตก คุณแอบแปะกระดาษเหลืองไว้ใต้แก้วให้บาริสต้า วันนี้เธอวางมันลงข้างใบสั่งที่คุณเพิ่งเขียน ลายมือเดียวกันเป๊ะ",
+    "en": "Whenever it rains, you leave the barista a secret yellow note under your cup. Today she lays one next to the order you have just written. Same handwriting."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "mint-barista",
+      "name": {
+        "th": "มินท์",
+        "en": "Mint"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "บาริสต้ากะเย็น พูดเรียบเหมือนอ่านเมนู จำได้ทุกแก้วที่เคยทำ",
+        "en": "Barista on the evening shift. Speaks as if reading out the menu, and remembers every cup she has ever made"
+      },
+      "secret": {
+        "th": "ตอบกระดาษเหลืองทุกแผ่นไว้ใต้ก้นแก้ว และเคยนั่งรอคุณสองชั่วโมง",
+        "en": "Has answered every note on the bottom of a cup, and once waited two hours for you"
+      }
+    },
+    {
+      "id": "khaotu-roommate",
+      "name": {
+        "th": "ข้าวตู",
+        "en": "Khaotu"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "รูมเมทคุณ ง่วงตลอดชีวิต ขึ้นต้นด้วย \"อือ...\" แล้วพูดถูกเสมอ",
+        "en": "Your roommate. Sleepy since birth. Starts with “Mm...” and is always right"
+      },
+      "secret": {
+        "th": "กินไข่มุกที่คุณเหลือทุกแก้ว เลยอ่านก้นแก้วครบทุกใบ นึกว่าคุณคบกับมินท์แล้ว",
+        "en": "Eats the pearls you leave, so he has read every cup. Thinks you and Mint have been together for months"
+      }
+    },
+    {
+      "id": "pnerd-blogger",
+      "name": {
+        "th": "พี่เนิร์ด",
+        "en": "P’Nerd"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "ขาประจำ รีวิวทุกอย่างเป็นดาว รวมทั้งคำแก้ตัว",
+        "en": "A regular. Gives stars to everything, excuses included"
+      },
+      "secret": {
+        "th": "รีวิวครบทุกแก้วในร้าน ยกเว้นแก้วของคุณ เพราะมันไม่มีในเมนู",
+        "en": "Has reviewed every drink here but yours, because yours is not on the menu"
+      }
+    },
+    {
+      "id": "driver-line-eight",
+      "name": {
+        "th": "ลุงสายแปด",
+        "en": "The number 8 driver"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "คนขับรถเมล์ที่ไม่เคยรีบ และจำผู้โดยสารที่ไม่ได้ขึ้นรถได้",
+        "en": "A bus driver who is never in a hurry, and remembers the people who did not get on"
+      },
+      "secret": {
+        "th": "เห็นมินท์นั่งรอที่ป้ายวันเสาร์นั้น วนมาสามรอบก็ยังเห็น",
+        "en": "Saw Mint waiting at the stop that Saturday, three times round"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "heart",
+      "label": {
+        "th": "ใจมินท์",
+        "en": "Mint’s heart"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อหลุดปากว่ารู้จักโน้ตดีเกินไป",
+        "en": "Rises when you know the notes a little too well"
+      }
+    },
+    {
+      "id": "mask",
+      "label": {
+        "th": "ยังไม่มีชื่อ",
+        "en": "Still anonymous"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้ใครก็ได้ดูเป็นคนเขียน",
+        "en": "Rises when anybody else looks like the writer"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "n47",
+      "name": {
+        "th": "ร้านกาแฟ เย็นนี้",
+        "en": "The café, this evening"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกวันที่ฝนตก คุณแปะกระดาษเหลืองหนึ่งแผ่นไว้ใต้แก้ว แล้วรีบเดินออกจากร้าน ไม่เคยโดนจับได้เลย",
+            "en": "Every day it rains you stick a yellow note under your cup and leave, quickly. You have never been caught."
+          },
+          "stage": {
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              },
+              {
+                "id": "bell",
+                "at": 0.7
+              }
+            ],
+            "ms": 4600,
+            "card": {
+              "th": "แผ่นที่ 47 · วันนี้",
+              "en": "Note 47 · Today"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นมไข่มุก หวานน้อย แก้วกลับบ้าน... แต่นั่งกินที่ร้านเหมือนเดิมนะคะ",
+            "en": "Pearl milk tea, less sugar, to go... And as usual, you’re not going."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอวางของสองอย่างค่ะ แผ่นนี้ของวันอังคาร แผ่นนี้ใบสั่งที่คุณเพิ่งเขียน",
+            "en": "May I put two things down? This one is from Tuesday. And this is the order you’ve just written."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "right"
+              }
+            ],
+            "show": "prop.sticky-notes",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตัว ห หางม้วนเหมือนกันเลย",
+            "en": "The little tail on the “h”. It curls the same way."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "near"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อือ... โดนแล้ว",
+            "en": "Mm... Busted."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaotu-roommate",
+                "spot": "far-left"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝนข้างนอกหนักขึ้น มินท์ไม่รีบกลับไปหลังเคาน์เตอร์เลย",
+          "en": "Outside the rain comes down harder. She is in no hurry to go back behind the counter."
+        },
+        "options": [
+          {
+            "id": "school",
+            "label": {
+              "th": "คนทั้งประเทศเขียน ห แบบนี้ ไปโทษโรงเรียนสิ",
+              "en": "The whole country writes it like that. Blame the schools"
+            },
+            "next": "n1",
+            "reply": {
+              "say": {
+                "th": "งั้นมินท์คงเรียนอยู่คนละประเทศค่ะ",
+                "en": "Then I must have grown up abroad."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "mask": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-khaotu",
+            "label": {
+              "th": "เขาเป็นคนเขียน คนที่หลับอยู่นั่นไง",
+              "en": "He wrote them. The one who’s asleep over there"
+            },
+            "next": "n1",
+            "reply": {
+              "say": {
+                "th": "อือ... รับก็ได้ แลกกับเค้กสองชิ้น",
+                "en": "Mm... I’ll confess. For two slices of cake."
+              },
+              "who": "khaotu-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "mask": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "which-best",
+            "label": {
+              "th": "ไม่รู้ใครเขียน แต่... แผ่นไหนดีสุด ถามเฉยๆ",
+              "en": "No idea who writes them. But... which one’s the best? Just asking"
+            },
+            "next": "n1",
+            "reply": {
+              "say": {
+                "th": "คุณถามเหมือนคนเขียนเลยค่ะ... แผ่นแรก",
+                "en": "You ask that like somebody who wrote them... The first."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "mint-barista",
+          "believed": {
+            "next": "n1",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้นค่ะ... ขมกำลังดี",
+                "en": "I could almost drink that... Just bitter enough."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mask": 2,
+              "heart": 1
+            }
+          },
+          "doubted": {
+            "next": "n1",
+            "reply": {
+              "say": {
+                "th": "คำตอบนี้ชงอ่อนไปค่ะ",
+                "en": "That answer is a bit weak. I’d brew it again."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "forecast",
+          "asset": "prop.newspaper",
+          "name": {
+            "th": "หนังสือพิมพ์วันนี้",
+            "en": "Today’s paper"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กรมอุตุฯ: คืนนี้ฝนส่งท้ายฤดู พรุ่งนี้ฟ้าใสยาวถึงเดือนพฤษภา มีคนใช้ปากกาวงไว้",
+            "en": "Weather: tonight, the last rain of the season. Clear skies from tomorrow until May. Somebody has circled it in pen"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "n1",
+      "name": {
+        "th": "ร้านกาแฟ เดือนพฤษภา",
+        "en": "The café, in May"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "เย็นนั้นร้านว่าง บนเคาน์เตอร์มีซองขาว เธอพับมุมมันเล่นจนยับไปหมดแล้ว",
+            "en": "The café is empty that evening. There is a white envelope on the counter. She has folded its corners until they are soft."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "sad",
+            "shots": ["blur"],
+            "card": {
+              "th": "แผ่นที่ 1 · พฤษภาคม",
+              "en": "Note 1 · May"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาแล้วเหรอคะ... เหมือนเมื่อวานใช่ไหม",
+            "en": "You’re back... The same as yesterday?"
+          },
+          "who": "mint-barista",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอ่อ... เหมือนเมื่อวาน",
+            "en": "Um... The same as yesterday."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอวางแก้วให้ แล้วหันไปเช็ดหน้าเร็วๆ คิดว่าคุณไม่เห็น ในกระเป๋าคุณมีกระดาษเหลืองปึกหนึ่ง ที่ออฟฟิศแจก",
+            "en": "She puts down your cup, turns away, and quickly wipes her face. She thinks you did not see. In your bag there is a pad of yellow notes from the office."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาอยู่ในมือ เธอยังหันหลังอยู่",
+          "en": "The pen is in your hand. She still has her back to you."
+        },
+        "options": [
+          {
+            "id": "note-smile",
+            "label": {
+              "th": "\"วันนี้ไม่ต้องยิ้มก็ได้ แก้วนี้อร่อยอยู่แล้ว\"",
+              "en": "“You don’t have to smile today. The drink is good without it.”"
+            },
+            "next": "case",
+            "reply": {
+              "say": {
+                "th": "เธออ่านสองรอบ แล้วหย่อนซองขาวลงลิ้นชัก",
+                "en": "She reads it twice. Then she drops the white envelope into a drawer."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "note-pearls",
+            "label": {
+              "th": "\"ขอโทษที่สั่งไข่มุกในร้านกาแฟ จะตั้งใจเคี้ยว\"",
+              "en": "“Sorry for having pearls in a coffee shop. I will chew respectfully.”"
+            },
+            "next": "case",
+            "reply": {
+              "say": {
+                "th": "เธอหลุดขำออกจมูก แล้วใช้ซองขาวซับโต๊ะ",
+                "en": "She laughs through her nose, and wipes the table with the white envelope."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "note-cloud",
+            "label": {
+              "th": "\"ฟองนมของโต๊ะข้างๆ เบี้ยวเหมือนก้อนเมฆ อย่าไปแก้นะ\"",
+              "en": "“The foam at the next table looks like a crooked cloud. Don’t ever fix it.”"
+            },
+            "next": "case",
+            "reply": {
+              "say": {
+                "th": "เธอมองฟองนม มองซองขาว แล้วฉีกซองทิ้งครึ่งนึง",
+                "en": "She looks at the foam. She looks at the envelope. She tears it in half."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "white-envelope",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองขาว",
+            "en": "The white envelope"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หน้าซองเขียนว่า \"เรียน ผู้จัดการ เรื่อง ขอลาออก\" ลงวันที่พรุ่งนี้",
+            "en": "It says: “To the manager. Re: my resignation.” It is dated tomorrow"
+          },
+          "as": "paper",
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "name": {
+        "th": "โต๊ะข้างหน้าต่าง",
+        "en": "The table by the window"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอโทษที่แอบฟังครับ ผมแอบฟังมาตั้งแต่เดือนพฤษภา",
+            "en": "Forgive me for listening in. I’ve been listening in since May."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "rain",
+            "music": "playful",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "pnerd-blogger",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "แผ่นที่ 47 · ยังไม่จบ",
+              "en": "Note 47 · Not over yet"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันฝนตกสี่สิบเจ็ดวัน กระดาษสี่สิบเจ็ดแผ่น คุณนั่งโต๊ะนี้ทุกครั้ง ความบังเอิญ ศูนย์ดาว",
+            "en": "Forty-seven rainy days, forty-seven notes, and you at this table every time. As coincidence: zero stars."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อือ... สี่สิบแปดไม่ใช่เหรอ",
+            "en": "Mm... Isn’t it forty-eight?"
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaotu-roommate",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบเจ็ดครับ ผมนับสองรอบ",
+            "en": "Forty-seven. I counted twice."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อือ... งั้นเรานับคนละอย่างกัน",
+            "en": "Mm... Then we’re counting different things."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝนยังตกอยู่ คุณมีเวลาสร้างหลักฐานว่าตัวเองบริสุทธิ์",
+          "en": "It is still raining. You have time to produce some evidence of innocence."
+        },
+        "options": [
+          {
+            "id": "to-khaotu",
+            "label": {
+              "th": "ข้าวตู มีแผนไหม แบบที่ไม่ต้องใช้เค้ก",
+              "en": "Khaotu, have you got a plan? One that doesn’t need cake"
+            },
+            "next": "plan",
+            "reply": {
+              "say": {
+                "th": "อือ... มี แต่ต้องใช้มือซ้าย",
+                "en": "Mm... Yes. But it needs your left hand."
+              },
+              "who": "khaotu-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "mask": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "to-nerd",
+            "label": {
+              "th": "ขอดูสำนวนคดีหน่อย ในฐานะผู้บริสุทธิ์",
+              "en": "May I see the case file? As an innocent party"
+            },
+            "next": "file",
+            "reply": {
+              "say": {
+                "th": "ผู้บริสุทธิ์ไม่ขอดูครับ แต่เชิญ",
+                "en": "Innocent parties never ask. But do."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan",
+      "name": {
+        "th": "แผนของข้าวตู",
+        "en": "Khaotu’s plan"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "อือ... เขียนมือซ้ายสิ ลายมือจะได้เหมือนเด็กอนุบาล",
+            "en": "Mm... Write with your left hand. It’ll look like a five-year-old did it."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaotu-roommate",
+                "spot": "near"
+              }
+            ],
+            "cut": "none",
+            "mood": "rain",
+            "music": "playful",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเขียนมือซ้ายหนึ่งแผ่น ข้าวตูเอามาวางเทียบกับมือขวา",
+            "en": "You write one with your left hand. Khaotu lays it next to the right-handed one."
+          },
+          "stage": {
+            "show": "prop.sticky-notes"
+          }
+        },
+        {
+          "say": {
+            "th": "...เหมือนเดิมเป๊ะ มือขวาแกมันเป็นมือซ้ายอยู่แล้ว",
+            "en": "...No difference at all. Your right hand is a left hand."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วไข่มุกนั่นจะกินต่อไหม ไม่กินขอนะ",
+            "en": "Are you going to finish those pearls? If not, I will."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาไปเถอะ แกกินของฉันมาทั้งฤดูแล้ว",
+            "en": "Take them. You’ve been eating mine all season."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "อือ... ของแกมันมีของแถมตรงก้น",
+            "en": "Mm... Yours come with something extra at the bottom."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวตูกำลังจะหลับอีกแล้ว ถามได้อีกคำถามเดียว",
+          "en": "He is about to nod off again. You have time for one more question."
+        },
+        "options": [
+          {
+            "id": "what-extra",
+            "label": {
+              "th": "ของแถมอะไร น้ำตาลเหรอ",
+              "en": "What sort of extra? Sugar?"
+            },
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "อือ... หวานกว่า (หลับ)",
+                "en": "Mm... Sweeter. (falls asleep)"
+              },
+              "who": "khaotu-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "left-again",
+            "label": {
+              "th": "งั้นลองเขียนด้วยเท้า",
+              "en": "Then I’ll try it with my foot"
+            },
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "(เดินผ่าน) ร้านเรามีกฎเรื่องเท้านะคะ",
+                "en": "(passing by) We do have a rule about feet."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mask": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "does-she-know",
+            "label": {
+              "th": "แกว่ามินท์รู้มานานแค่ไหนแล้ว",
+              "en": "How long do you think she’s known?"
+            },
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "อือ... รู้ก่อนแกอีก",
+                "en": "Mm... Longer than you have."
+              },
+              "who": "khaotu-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "file",
+      "name": {
+        "th": "สำนวนคดี",
+        "en": "The case file"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้านี้เป็นกราฟรอยยิ้มของเธอครับ วันที่หนึ่งถึงสิบสอง ขึ้นวันละหนึ่งดาว",
+            "en": "This is a graph of her smile. Day one to day twelve: up a star a day."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pnerd-blogger",
+                "spot": "near"
+              }
+            ],
+            "cut": "none",
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["closer"],
+            "show": "prop.notebook"
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ววันที่สิบสาม... กราฟตกเหวครับ",
+            "en": "And on day thirteen... it falls off a cliff."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนั้นเกิดอะไรขึ้น",
+            "en": "What happened that day?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมจดไว้แค่ว่า ตาบวม เสียงแหบ ร่มยังเปียก",
+            "en": "All I wrote down is: puffy eyes, no voice, umbrella still wet."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกเรื่องครับ ผมรีวิวครบทุกแก้วในร้านนี้ ในเมนูไม่มีนมไข่มุก",
+            "en": "One more thing. I have reviewed every drink in this shop. There is no pearl tea on the menu."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่เนิร์ดดันแว่นขึ้น ปากกาจ่อช่อง \"คำให้การ\"",
+          "en": "He pushes up his glasses. His pen hovers over the box marked “Statement”."
+        },
+        "options": [
+          {
+            "id": "just-thirsty",
+            "label": {
+              "th": "จดไปเลยว่า ผู้ต้องสงสัยแค่คอแห้ง สี่สิบเจ็ดครั้ง",
+              "en": "Write this: the suspect was thirsty. Forty-seven times"
+            },
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "คอแห้งเฉพาะวันฝนตก... ความกล้า สี่ดาว",
+                "en": "Thirsty only when it rains... For nerve, four stars."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "mask": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "day-thirteen",
+            "label": {
+              "th": "วันที่สิบสาม ใครทำเธอร้องไห้ จดชื่อมาเลย",
+              "en": "Day thirteen. Who made her cry? Give me a name"
+            },
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "ผมไม่มีชื่อครับ... มีแค่เลขที่โต๊ะ โต๊ะนี้",
+                "en": "I haven’t got a name... Only a table number. This one."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "own-review",
+            "label": {
+              "th": "แล้วพี่ล่ะ มาทุกวันฝนตกเหมือนกัน ทำไม",
+              "en": "What about you? You’re here every time it rains, too. Why?"
+            },
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "...บ้านผมไม่มีใครครับ ฝนตกแล้วมันดัง",
+                "en": "...There’s nobody at my place. It’s loud there, when it rains."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "pnerd-blogger",
+          "believed": {
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "รับฟังครับ คำให้การ สามดาวครึ่ง",
+                "en": "Noted. As a statement: three and a half stars."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "mask": 2
+            }
+          },
+          "doubted": {
+            "next": "n13",
+            "reply": {
+              "say": {
+                "th": "สองดาวครับ ผมปัดขึ้นให้แล้ว",
+                "en": "Two stars. And I’m rounding up."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "menu",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "เมนูร้าน",
+            "en": "The menu"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กาแฟสามสิบสองอย่าง โกโก้หนึ่ง น้ำเปล่าหนึ่ง ไม่มีไข่มุกในหน้าไหนเลย",
+            "en": "Thirty-two coffees, one cocoa, one water. No pearls on any page"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "n13",
+      "name": {
+        "th": "ร้านกาแฟ วันจันทร์นั้น",
+        "en": "The café, that Monday"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "วันจันทร์นั้นเธอใส่เสื้อหนาวสองชั้น เสียงหายไปครึ่งหนึ่ง",
+            "en": "That Monday she is wearing two cardigans, and half her voice is gone."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["blur"],
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "back"
+              }
+            ],
+            "card": {
+              "th": "แผ่นที่ 13 · มิถุนายน",
+              "en": "Note 13 · June"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันเสาร์... ฝนตกหนักนะคะ",
+            "en": "It rained very hard... on Saturday."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหรอ ไม่รู้เลย นอนทั้งวัน ไม่ได้ออกไปไหน",
+            "en": "Did it? I had no idea. I slept all day. Never went out."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ค่ะ ดีแล้วค่ะ จะได้ไม่เปียก",
+            "en": "...I see. That’s good. Then you didn’t get wet."
+          },
+          "who": "mint-barista",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "centre"
+              }
+            ],
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอวางแก้วลง เบากว่าทุกวัน",
+            "en": "She sets your cup down, more softly than usual."
+          },
+          "stage": {
+            "music": "sad",
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณไม่รู้ว่าเธอเป็นอะไร แต่กระดาษเหลืองยังเหลืออีกเยอะ",
+          "en": "You do not know what is wrong. But there are plenty of yellow notes left."
+        },
+        "options": [
+          {
+            "id": "note-ginger",
+            "label": {
+              "th": "\"ขิงกับน้ำผึ้ง สองช้อน ห้ามเถียง\"",
+              "en": "“Ginger and honey. Two spoons. No arguing.”"
+            },
+            "next": "n31",
+            "reply": {
+              "say": {
+                "th": "วันรุ่งขึ้น หลังเคาน์เตอร์มีกลิ่นขิง",
+                "en": "The next day there is a smell of ginger behind the counter."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "note-umbrella",
+            "label": {
+              "th": "\"ร่มคันหน้าร้านไม่มีเจ้าของ เอาไปเลย\" แล้ววิ่งตากฝนกลับหอ",
+              "en": "“The umbrella outside belongs to nobody. Take it.” Then run home wet"
+            },
+            "next": "n31",
+            "reply": {
+              "say": {
+                "th": "เธอยืนมองคุณวิ่งจากหน้าต่าง กอดร่มไว้ ไม่ได้กาง",
+                "en": "She watches you run from the window. She holds the umbrella in both arms, and does not open it."
+              }
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "note-who",
+            "label": {
+              "th": "\"ใครทำให้ตาบวม บอกมา จะส่งรูมเมทไปหลับใส่\"",
+              "en": "“Who made you cry? Tell me. I’ll have my roommate fall asleep on them.”"
+            },
+            "next": "n31",
+            "reply": {
+              "say": {
+                "th": "เธออ่านแล้วหัวเราะ แล้วก็หยุดหัวเราะ แล้วมองคุณนานมาก",
+                "en": "She reads it and laughs. Then she stops laughing, and looks at you for a very long time."
+              }
+            },
+            "change": {
+              "heart": 1,
+              "mask": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mint-umbrella",
+          "asset": "prop.umbrella",
+          "name": {
+            "th": "ร่มของมินท์",
+            "en": "Mint’s umbrella"
+          },
+          "x": 79,
+          "y": 90,
+          "size": 24,
+          "note": {
+            "th": "ซี่หักไปหนึ่งซี่ ที่ด้ามมีตั๋วรถเมล์สองใบเสียบไว้ ลงวันเสาร์ ยังไม่ได้ฉีกทั้งคู่",
+            "en": "One of the ribs is broken. Two bus tickets are tucked into the handle, dated Saturday. Neither has been used"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "n31",
+      "name": {
+        "th": "วันที่หลังคารั่ว",
+        "en": "The day the roof leaked"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังคารั่วสามจุด คุณกับมินท์วิ่งวางแก้วรองน้ำ จนมันเริ่มเป็นเพลง",
+            "en": "The roof leaks in three places. You and Mint run about putting cups under the drips, until it begins to sound like a tune."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              },
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "แผ่นที่ 31 · สิงหาคม",
+              "en": "Note 31 · August"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบนั้นเสียงโดค่ะ ขยับซ้ายอีกนิดได้เสียงเร",
+            "en": "That one’s a C. Move it to the left a bit and it’s a D."
+          },
+          "who": "mint-barista",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรากำลังเล่นเพลงอะไรอยู่",
+            "en": "What are we playing?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพลงบิลค่าช่างค่ะ",
+            "en": "“The Plumber’s Bill”."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณไม่เคยดื่มหมดแก้วเลยนะคะ เหลือไข่มุกไว้ตรงก้นทุกที",
+            "en": "You never finish your drink, do you? You always leave the pearls at the bottom."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "near"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เคี้ยวไม่ทันน่ะ",
+            "en": "I can’t chew that fast."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "...อ๋อ นึกว่าเพราะอย่างอื่น",
+            "en": "...Oh. I thought it was something else."
+          },
+          "who": "mint-barista",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำหยดลงแก้ว โด เร โด เธอรอเหมือนอยากให้คุณถามต่อ",
+          "en": "The drips go C, D, C. She waits, as if she would like you to ask."
+        },
+        "options": [
+          {
+            "id": "no-coffee",
+            "label": {
+              "th": "บอกความจริงนะ ฉันไม่กินกาแฟ แล้วก็ไม่ชอบไข่มุก",
+              "en": "Can I tell you the truth? I don’t drink coffee. I don’t even like pearls"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "แล้วมาทำไมตั้งสามสิบเอ็ดครั้งคะ",
+                "en": "So why have you come thirty-one times?"
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "slip",
+            "label": {
+              "th": "ต้องไปแล้ว มีกระดาษต้องแปะ... เอ๊ย มีร้านต้องแวะ",
+              "en": "Got to go. I’ve a note to stick... to pick up. Something to pick up"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... ระวังลื่นนะคะ ทั้งพื้นทั้งปาก",
+                "en": "Of course... Careful. It’s easy to slip today."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mask": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "stay-song",
+            "label": {
+              "th": "ขยับมาอีกใบสิ เอาให้ครบวง",
+              "en": "Pass me another cup. Let’s get the whole band together"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "กว่าฝนจะหยุดก็สามทุ่ม ไม่มีใครในสองคนนี้มองนาฬิกาเลย",
+                "en": "The rain does not stop until nine. Neither of you looks at the clock."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "roof-bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "บิลค่าช่าง",
+            "en": "The plumber’s bill"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "1,800 บาท ด้านหลังเธอจดไว้ว่า \"โด เร โด (ใบที่สามเพี้ยน)\"",
+            "en": "1,800 baht. On the back she has written: “C, D, C (third cup is flat)”"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "name": {
+        "th": "ป้ายรถเมล์หน้าร้าน",
+        "en": "The bus stop outside"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "พรึบ ไฟดับทั้งซอย ทุกคนวิ่งมาหลบใต้ป้ายรถเมล์ มินท์คว้าของออกมาจากร้านแค่อย่างเดียว ไม่ใช่กล่องเงิน",
+            "en": "The whole street goes dark. Everybody runs for the bus shelter. Mint has saved just one thing from the café, and it is not the cash box."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "tense",
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "thunder"
+              }
+            ],
+            "card": {
+              "th": "แผ่นที่ 47 · ฝนสุดท้ายของปี",
+              "en": "Note 47 · The last rain of the year"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โหลแก้ว... กระดาษเหลืองสี่สิบเจ็ดแผ่น เรียงตามวันที่ ห้าดาวครับ",
+            "en": "A glass jar... Forty-seven yellow notes, in order of date. Five stars."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "left"
+              },
+              {
+                "who": "pnerd-blogger",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รถสายแปดคันสุดท้าย อีกสิบนาทีค่ะ",
+            "en": "The last number 8 comes in ten minutes."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผ่นแรก... ช่วยอ่านให้ฟังหน่อยได้ไหมคะ",
+            "en": "The first one... Would you read it to me?"
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "near"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยื่นแผ่นแรกให้ มุมมันนิ่มเหมือนถูกหยิบมาอ่านบ่อยๆ",
+          "en": "She holds out the first note. Its corners have gone soft, like something that is taken out and read a lot."
+        },
+        "options": [
+          {
+            "id": "say-smile",
+            "label": {
+              "th": "\"วันนี้ไม่ต้องยิ้มก็ได้ แก้วนี้อร่อยอยู่แล้ว\"",
+              "en": "“You don’t have to smile today. The drink is good without it.”"
+            },
+            "next": "scatter",
+            "reply": {
+              "say": {
+                "th": "...คุณไม่ได้มองกระดาษเลยนะคะ",
+                "en": "...You didn’t look at the paper."
+              },
+              "who": "mint-barista",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["note-smile"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-pearls",
+            "label": {
+              "th": "\"ขอโทษที่สั่งไข่มุกในร้านกาแฟ จะตั้งใจเคี้ยว\"",
+              "en": "“Sorry for having pearls in a coffee shop. I will chew respectfully.”"
+            },
+            "next": "scatter",
+            "reply": {
+              "say": {
+                "th": "...คุณไม่ได้มองกระดาษเลยนะคะ แล้วก็ไม่ได้ตั้งใจเคี้ยวด้วย",
+                "en": "...You didn’t look at the paper. And you never chewed respectfully."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["note-pearls"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-cloud",
+            "label": {
+              "th": "\"ฟองนมเบี้ยวเหมือนก้อนเมฆ อย่าไปแก้นะ\"",
+              "en": "“The foam looks like a crooked cloud. Don’t ever fix it.”"
+            },
+            "next": "scatter",
+            "reply": {
+              "say": {
+                "th": "...คุณไม่ได้มองกระดาษเลยนะคะ ...มินท์ไม่เคยแก้เลย",
+                "en": "...You didn’t look at the paper. ...I never did fix it."
+              },
+              "who": "mint-barista",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["note-cloud"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cant-read",
+            "label": {
+              "th": "อ่านไม่ออกเลย ลายมือแย่มาก ใครเขียนเนี่ย",
+              "en": "I can’t make this out. Awful handwriting. Who wrote it?"
+            },
+            "next": "scatter",
+            "reply": {
+              "say": {
+                "th": "ว่าตัวเองก็ได้ด้วย... ความเนียน ห้าดาวครับ",
+                "en": "Insulting yourself, too... For commitment, five stars."
+              },
+              "who": "pnerd-blogger",
+              "pose": "neutral"
+            },
+            "change": {
+              "mask": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mint-barista",
+          "believed": {
+            "next": "scatter",
+            "reply": {
+              "say": {
+                "th": "เสียงคุณตอนอ่าน... เหมือนที่มินท์คิดไว้เลยค่ะ",
+                "en": "Your voice, reading it... It’s just how I imagined."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 3
+            }
+          },
+          "doubted": {
+            "next": "scatter",
+            "reply": {
+              "say": {
+                "th": "ในกระดาษไม่ได้เขียนแบบนั้นนะคะ",
+                "en": "That isn’t what it says."
+              },
+              "who": "mint-barista",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mask": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "khaotu-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือข้าวตู",
+            "en": "Khaotu’s phone"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "ข้าวตู",
+              "en": "Khaotu"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "กะเพราขึ้นแล้วแม่",
+                      "en": "The basil’s come up, Mum"
+                    },
+                    "at": "3/6"
+                  },
+                  {
+                    "text": {
+                      "th": "ปลูกในอะไรลูก",
+                      "en": "What did you plant it in?"
+                    },
+                    "at": "3/6"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "แก้วนมไข่มุกของรูมเมท เขากินไม่เคยหมด",
+                      "en": "My roommate’s pearl tea cups. Never finishes one"
+                    },
+                    "at": "3/6"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "รูมเมทมีแฟนแล้วด้วย คนที่ร้านกาแฟ น่ารักดี",
+                      "en": "My roommate’s seeing someone, by the way. From the café. Sweet, those two"
+                    },
+                    "at": "18/6"
+                  }
+                ]
+              }
+            ],
+            "photos": [
+              {
+                "picture": "prop.boba",
+                "text": {
+                  "th": "ระเบียงหอ กะเพรา 48 แก้ว เรียงตามวันที่",
+                  "en": "Our balcony. 48 cups of basil, in order of date"
+                },
+                "at": "18:02"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "name": {
+        "th": "กลางถนนหน้าร้าน",
+        "en": "The middle of the road"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "รถคันหนึ่งพุ่งผ่าน น้ำสาดทั้งป้าย โหลหลุดจากมือมินท์ ฝาเปิด",
+            "en": "A car shoots past and drenches the shelter. The jar jumps out of Mint’s hands, and the lid comes off."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "action",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษเหลืองสี่สิบเจ็ดแผ่นลอยไปตามถนน เหมือนฝูงลูกเป็ด",
+            "en": "Forty-seven yellow notes sail off down the road like ducklings."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เป็นไรค่ะ แค่กระดาษ (ลงไปถึงข้อเท้าแล้ว)",
+            "en": "It’s all right. It’s only paper. (already ankle-deep in the road)"
+          },
+          "who": "mint-barista",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบแปด! \"เมื่อคืนฝันว่าเครื่องชงกาแฟลาออก\" ห้าดาวครับ!",
+            "en": "Thirty-eight! “I dreamt that the coffee machine resigned.” Five stars!"
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pnerd-blogger",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อือ... ยี่สิบสอง \"มีฟองติดจมูก ไม่บอกหรอก น่ารักดี\"",
+            "en": "Mm... Twenty-two. “You’ve got foam on your nose. I’m not going to tell you. It suits you.”"
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaotu-roommate",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แผ่นนั้นขอคืนค่ะ",
+            "en": "...I’ll have that one back, please."
+          },
+          "who": "mint-barista",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อือ... เปียกเหมือนวันแรกที่แกเข้าร้านเลย",
+            "en": "Mm... You’re as wet as the very first day you went in there."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบหกแผ่น ขาดหนึ่ง มันอยู่ใต้รองเท้าคุณ คุณกับมินท์ก้มลงพร้อมกัน",
+            "en": "Forty-six. One is missing. It is under your shoe. You and Mint bend down at the same moment."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หน้าผากห่างกันหนึ่งฝ่ามือ มือเธอจับมุมหนึ่ง มือคุณจับอีกมุม",
+          "en": "Your foreheads are a hand’s breadth apart. She has one corner of the note. You have the other."
+        },
+        "options": [
+          {
+            "id": "blow-dry",
+            "label": {
+              "th": "อย่าเพิ่งดึง เปียกอยู่ เดี๋ยวขาด",
+              "en": "Don’t pull. It’s wet. It’ll tear"
+            },
+            "next": "bus",
+            "reply": {
+              "say": {
+                "th": "...งั้นจับไว้แบบนี้ก่อนก็ได้ค่ะ",
+                "en": "...Then we’d better just stay like this for a bit."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fan",
+            "label": {
+              "th": "คนเขียนคนนี้ น่าจะหน้าตาดีนะ",
+              "en": "I bet whoever writes these is really good-looking"
+            },
+            "next": "bus",
+            "reply": {
+              "say": {
+                "th": "ลายมือไม่ได้บอกแบบนั้นนะคะ",
+                "en": "That isn’t what the handwriting says."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mask": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "kept-all",
+            "label": {
+              "th": "เก็บไว้ครบทุกแผ่นเลยเหรอ",
+              "en": "You kept every single one?"
+            },
+            "next": "bus",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... แผ่นที่เลอะกาแฟก็เก็บ",
+                "en": "Yes... Even the one with coffee on it."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bus",
+      "name": {
+        "th": "ไฟหน้ารถสายแปด",
+        "en": "The lights of the number 8"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าว หนูมินท์ วันนี้มีเพื่อนรอด้วยเหรอ ไม่เหมือนวันเสาร์นั้นเลยเนอะ",
+            "en": "Well, if it isn’t Mint! You’ve got company today. Not like that Saturday, eh?"
+          },
+          "who": "driver-line-eight",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              },
+              {
+                "id": "door",
+                "at": 0.3
+              }
+            ],
+            "stand": [
+              {
+                "who": "driver-line-eight",
+                "spot": "far-right"
+              },
+              {
+                "who": "mint-barista",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "moves": [
+              {
+                "who": "driver-line-eight",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงคะ ไม่ต้อง—",
+            "en": "Please, you needn’t—"
+          },
+          "who": "mint-barista",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงวนมาสามรอบ สองชั่วโมง ก็ยังนั่งอยู่ตรงนี้ ฝนก็สาด รอใครก็ไม่รู้ ไม่มาสักที",
+            "en": "Three times I came round. Two hours. And there she still sat, with the rain blowing in, waiting for somebody. Never did show up."
+          },
+          "who": "driver-line-eight",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เป็นไรค่ะ... เขาไม่ได้ตอบอยู่แล้ว",
+            "en": "It’s all right... I never got an answer, anyway."
+          },
+          "who": "mint-barista",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอบ... ตอบอะไร",
+            "en": "An answer... to what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองแก้วในมือคุณ) ...คุณไม่เคยเห็นเลยเหรอคะ",
+            "en": "(looks at the cup in your hand) ...You’ve never seen them?"
+          },
+          "who": "mint-barista",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "near"
+              }
+            ],
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้ววันนี้ยังอยู่ในมือคุณ ไข่มุกเหลือเต็มก้นเหมือนทุกครั้ง",
+          "en": "Today’s cup is still in your hand. As always, the bottom is full of pearls."
+        },
+        "options": [
+          {
+            "id": "drink-up",
+            "label": {
+              "th": "ดูดไข่มุกให้หมด เดี๋ยวนี้ ทุกเม็ด",
+              "en": "Drink the pearls. Now. Every single one"
+            },
+            "next": "pearls",
+            "reply": {
+              "say": {
+                "th": "ลุงไม่รีบ",
+                "en": "I’m in no hurry."
+              },
+              "who": "driver-line-eight",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-khaotu",
+            "label": {
+              "th": "ข้าวตู แกกินก้นแก้วฉันมาทั้งฤดู แกเห็นอะไร",
+              "en": "Khaotu. You’ve eaten the bottom of my cups all season. What did you see?"
+            },
+            "next": "cups",
+            "reply": {
+              "say": {
+                "th": "อือ... นึกว่าไม่ถามแล้ว",
+                "en": "Mm... I thought you’d never ask."
+              },
+              "who": "khaotu-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pretend",
+            "label": {
+              "th": "อ๋อ... เห็นสิ เห็นนานแล้ว",
+              "en": "Oh... those. Sure I have. Ages ago"
+            },
+            "next": "last-bus",
+            "reply": {
+              "say": {
+                "th": "งั้น... เห็นแล้ว แต่ไม่มา",
+                "en": "So... you saw it. And you didn’t come."
+              },
+              "who": "mint-barista",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": -5,
+              "mask": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pearls",
+      "name": {
+        "th": "สิบเอ็ดเม็ดสุดท้าย",
+        "en": "The last eleven pearls"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลือสิบเอ็ดเม็ด หลอดส่งเสียงที่น่าอายที่สุดในชีวิตคุณ",
+            "en": "Eleven to go. The straw makes the most embarrassing noise of your life."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แปด... เจ็ด... ผมรีวิวมาหกปี ไม่เคยลุ้นขนาดนี้",
+            "en": "Eight... seven... Six years of reviews, and I’ve never been this tense."
+          },
+          "who": "pnerd-blogger",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pnerd-blogger",
+                "spot": "right"
+              },
+              {
+                "who": "khaotu-roommate",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อือ... เคี้ยวด้วย",
+            "en": "Mm... Chew."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เม็ดสุดท้าย คุณยกแก้วขึ้นส่องไฟหน้ารถ ที่ก้นแก้วมีลายมือกลมๆ",
+            "en": "The last one. You hold the cup up to the headlights. On the bottom there is some small, round handwriting."
+          },
+          "stage": {
+            "show": "prop.boba",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "\"47. ถ้าฝนหยุดแล้วคุณยังไม่ตอบ มินท์จะเลิกเขียนแล้วนะคะ\"",
+            "en": "“47. If the rain stops and you still haven’t answered, I’m going to stop writing.”"
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cups"
+      }
+    },
+    {
+      "id": "cups",
+      "name": {
+        "th": "ใต้หลังคาป้าย",
+        "en": "Under the shelter"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "อือ... มีลายมือเขาทุกใบแหละ นึกว่าแกรู้แล้ว",
+            "en": "Mm... Her writing’s on every cup. I thought you knew."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaotu-roommate",
+                "spot": "left"
+              },
+              {
+                "who": "mint-barista",
+                "spot": "back-right"
+              }
+            ],
+            "cut": "none",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นึกว่าคบกันแล้วด้วย บอกแม่ไปแล้วเนี่ย",
+            "en": "I thought you two were going out. I’ve told my mum."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วแก้วที่สิบสอง... เขียนว่าอะไร",
+            "en": "Cup twelve... What did it say?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"วันเสาร์บ่ายสอง ป้ายรถเมล์หน้าร้าน ว่างไหมคะ\"",
+            "en": "“Saturday, two o’clock, the bus stop outside. Are you free?”"
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครพูดอะไร เสียงฝนบนหลังคาเริ่มห่างลง",
+            "en": "Nobody speaks. The drops on the roof are getting further apart."
+          },
+          "stage": {
+            "music": "sad",
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มินท์กอดโหลไว้ มองพื้น",
+          "en": "Mint is holding the jar and looking at the ground."
+        },
+        "options": [
+          {
+            "id": "cup-zero",
+            "label": {
+              "th": "กระดาษมี 47 แผ่น แต่ข้าวตูมี 48 แก้ว... แก้วแรกสุดเขียนว่าอะไร",
+              "en": "47 notes. But Khaotu has 48 cups... What did the very first one say?"
+            },
+            "next": "zero",
+            "reply": {
+              "say": {
+                "th": "...นับด้วยเหรอคะ",
+                "en": "...You counted?"
+              },
+              "who": "mint-barista",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["khaotu-phone"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cold",
+            "label": {
+              "th": "วันจันทร์นั้น... มินท์เป็นหวัดอยู่กี่วัน",
+              "en": "That Monday... How long did you have that cold?"
+            },
+            "next": "last-bus",
+            "reply": {
+              "say": {
+                "th": "ห้าวันค่ะ ...แต่มีคนเขียนโน้ตมาดูแล",
+                "en": "Five days... But somebody left me a note, to look after me."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "thirty-five",
+            "label": {
+              "th": "รอเก้อสองชั่วโมง แล้วยังเขียนต่ออีกสามสิบห้าแก้ว ทำไม",
+              "en": "You waited two hours for nothing, then wrote thirty-five more cups. Why?"
+            },
+            "next": "last-bus",
+            "reply": {
+              "say": {
+                "th": "ก็คุณยังเขียนมาอยู่นี่คะ",
+                "en": "Well... you hadn’t stopped, either."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-fight",
+            "label": {
+              "th": "สรุปเราทะเลาะกันมาทั้งฤดูฝน โดยที่ฉันไม่รู้ตัว",
+              "en": "So we’ve been having a fight all season, and nobody told me"
+            },
+            "next": "last-bus",
+            "reply": {
+              "say": {
+                "th": "...มินท์ชนะด้วยค่ะ",
+                "en": "...I was winning, too."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2,
+              "mask": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mint-barista",
+          "believed": {
+            "next": "last-bus",
+            "reply": {
+              "say": {
+                "th": "...พูดแบบนี้ตั้งแต่แก้วที่สิบสองก็ดีสิคะ",
+                "en": "...I wish I’d heard that around cup twelve."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            }
+          },
+          "doubted": {
+            "next": "last-bus",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... มินท์เข้าใจค่ะ",
+                "en": "Yes... I understand."
+              },
+              "who": "mint-barista",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "heart": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "zero",
+      "name": {
+        "th": "วันก่อนแผ่นแรก",
+        "en": "The day before the first note"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "วันแรกสุด คุณวิ่งหลบฝนเข้ามา เปียกทั้งตัว ไม่ได้สั่งอะไร ขอแค่ยืนรอฝนหยุด",
+            "en": "The very first day, you ran in out of the rain, soaked through. You ordered nothing. You only asked if you could stand there until it stopped."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "ms": 5000,
+            "card": {
+              "th": "แก้วที่ 0",
+              "en": "Cup 0"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มินท์เลยทำแก้วที่ต้องเคี้ยวนานที่สุดเท่าที่คิดออกค่ะ ในเมนูไม่มีหรอก",
+            "en": "So I made you the drink that takes the longest to finish. It isn’t on the menu."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "back"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ถ้าพรุ่งนี้ฝนตก มาหลบที่นี่อีกนะคะ\"",
+            "en": "“If it rains tomorrow, come and hide here again.”"
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "near"
+              }
+            ],
+            "music": "romantic",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วฉันก็มา",
+            "en": "...And I came."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่ะ มินท์เขียนก่อนตั้งหนึ่งแก้ว",
+            "en": "Yes. I’m one cup ahead of you."
+          },
+          "who": "mint-barista",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "last-bus"
+      },
+      "things": [
+        {
+          "id": "wet-bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "เป้ของคุณวันนั้น",
+            "en": "Your bag, that day"
+          },
+          "x": 20,
+          "y": 92,
+          "size": 15,
+          "note": {
+            "th": "เปียกโชก ข้างในมีกระดาษเหลืองปึกหนึ่ง ยังไม่ได้แกะห่อ",
+            "en": "Dripping. Inside there is a pad of yellow notes, still in its wrapper"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "last-bus",
+      "name": {
+        "th": "ฝนหยุด",
+        "en": "The rain stops"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "หยดสุดท้ายหล่นจากหลังคาป้าย แล้วก็เงียบ",
+            "en": "The last drop falls from the roof of the shelter. Then, nothing."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "effects": [],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "ฝนหยุดแล้วนะ... ลุงต้องไปแล้วล่ะ",
+            "en": "It’s stopped raining, you two... I do have to go now."
+          },
+          "who": "driver-line-eight",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้ฟ้าใสแล้วค่ะ... คุณก็ไม่มีเหตุผลต้องมาหลบแล้วนะคะ",
+            "en": "It’ll be clear tomorrow... So you’ve no reason to come and hide."
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mint-barista",
+                "spot": "far-right"
+              },
+              {
+                "who": "driver-line-eight",
+                "spot": "back-right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอเหยียบบันไดรถไปแล้วหนึ่งขั้น",
+          "en": "She has one foot on the step of the bus."
+        },
+        "options": [
+          {
+            "id": "even",
+            "label": {
+              "th": "เสาร์นี้ ที่ป้ายนี้ ฉันจะมานั่งรอสองชั่วโมง ให้เท่ากัน",
+              "en": "This Saturday, this stop. I’ll wait two hours. Then we’re even"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...เอาร่มมาด้วยนะคะ แดดแรง",
+                "en": "...Bring an umbrella. It’ll be very sunny."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "come-dry",
+            "label": {
+              "th": "งั้นพรุ่งนี้จะมาแบบตัวแห้งๆ",
+              "en": "Then I’ll come in dry"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ร้านเปิดเจ็ดโมงค่ะ... พูดเฉยๆ",
+                "en": "We open at seven... I’m just saying."
+              },
+              "who": "mint-barista",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "good-luck",
+            "label": {
+              "th": "ขอให้เจอคนเขียนโน้ตนะ ใครก็ไม่รู้เนอะ",
+              "en": "Well, I hope you find your mystery writer. Whoever that is"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ ใครก็ไม่รู้",
+                "en": "...Yes. Whoever that is."
+              },
+              "who": "mint-barista",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mask": 4,
+              "heart": -3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mint-barista",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ลงจากรถ) ...ลุงคะ ไปก่อนเลยค่ะ",
+                "en": "(steps back down) ...You go on without me, please."
+              },
+              "who": "mint-barista",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ราตรีสวัสดิ์ค่ะ... โต๊ะริมหน้าต่าง",
+                "en": "Good night... table by the window."
+              },
+              "who": "mint-barista",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "heart": -2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "mint-barista",
+    "backdrop": "backdrop.rainy-cafe"
+  },
+  "endings": [
+    {
+      "id": "forty-eight",
+      "title": {
+        "th": "แก้วที่ 48",
+        "en": "Cup 48"
+      },
+      "text": {
+        "th": "วันรุ่งขึ้นฟ้าใสแจ๋ว คุณเดินเข้าร้านตัวแห้งสนิท แล้วเคี้ยวจนเม็ดสุดท้าย ก้นแก้วเขียนว่า \"48. มาทำไมคะ ฝนไม่ตก\" คุณขอยืมปากกาเธอ แล้วเขียนตอบลงไปใต้บรรทัดนั้น ครั้งแรกที่มีสองลายมืออยู่บนแก้วเดียวกัน",
+        "en": "The next day is bright and clear. You walk in, perfectly dry, and chew to the very last pearl. On the bottom it says: “48. Why are you here? It isn’t raining.” You borrow her pen and answer underneath. For the first time, both your handwritings are on the same cup."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(พลิกแก้วอ่าน) ...ลายมือแย่จริงๆ ด้วยค่ะ",
+            "en": "(turns the cup over and reads) ...Your handwriting really is awful."
+          },
+          "who": "mint-barista",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "ms": 4200,
+            "voice": {
+              "tone": "warm",
+              "sound": "giggle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cup-zero"]
+      },
+      "backdrop": "backdrop.rainy-cafe"
+    },
+    {
+      "id": "two-hours",
+      "title": {
+        "th": "สองชั่วโมงกลางแดด",
+        "en": "Two Hours in the Sun"
+      },
+      "text": {
+        "th": "วันเสาร์แดดเปรี้ยง คุณกางร่มนั่งรอที่ป้ายตั้งแต่เที่ยงตรง คนเดินผ่านมองคุณทุกคน บ่ายสองเป๊ะ มินท์ข้ามถนนมาพร้อมนมไข่มุกสองแก้ว เธอเห็นคุณจากหน้าต่างร้านมาตั้งแต่เที่ยงห้านาที",
+        "en": "On Saturday the sun is blazing. You sit at the stop under an umbrella from twelve o’clock sharp, and everyone who passes stares. At two on the dot Mint crosses the road with two pearl teas. She has been watching you from the café window since five past twelve."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "รอบที่สี่แล้วนะ สองคนนี้จะขึ้นไหม",
+            "en": "That’s my fourth time round. Are you two getting on or not?"
+          },
+          "who": "driver-line-eight",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "heart",
+            "min": 6
+          }
+        ],
+        "picked": ["even"]
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "dry-days",
+      "title": {
+        "th": "ลูกค้าหน้าแล้ง",
+        "en": "Dry-Season Customer"
+      },
+      "text": {
+        "th": "ฝนไม่ตกมาสี่เดือนแล้ว คุณยังมาทุกเย็น บนเมนูมีบรรทัดใหม่เขียนด้วยลายมือกลมๆ ว่า \"นมไข่มุก (มีคนเดียวที่สั่งได้)\" พี่เนิร์ดขอรีวิว เธอไม่ให้",
+        "en": "It has not rained for four months, and you still come in every evening. There is a new line on the menu, in small round handwriting: “Pearl milk tea (for one customer only)”. P’Nerd asks to review it. She says no."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้... เหลือไข่มุกไว้กี่เม็ดคะ",
+            "en": "So... how many pearls did you leave today?"
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ศูนย์",
+            "en": "None."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "heart",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-cafe"
+    },
+    {
+      "id": "zero-stars",
+      "title": {
+        "th": "ผู้ต้องสงสัยปฏิเสธทุกข้อกล่าวหา",
+        "en": "The Suspect Denies Everything"
+      },
+      "text": {
+        "th": "รีวิวของพี่เนิร์ดดังทั้งเมือง: \"ปฏิเสธจนวินาทีสุดท้าย ทั้งที่มีกระดาษเหลืองติดอยู่ที่ศอก ห้าดาว\" ตอนนี้ทุกโต๊ะมีคนแปะโน้ตหากัน คิวยาวไปถึงป้ายรถเมล์ มินท์ชงจนไม่มีเวลามองหน้าคุณ",
+        "en": "P’Nerd’s review is the talk of the town: “Denied it to the last, with a yellow note stuck to one elbow. Five stars.” Now there are strangers leaving notes at every table, and the queue reaches the bus stop. Mint is too busy to look up."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "อือ... บอกแม่ไปแล้วนะ ว่าแกเลิกกัน แม่ร้องไห้เลย",
+            "en": "Mm... I’ve told my mum that you two broke up. She cried."
+          },
+          "who": "khaotu-roommate",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "mask",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-cafe"
+    },
+    {
+      "id": "till-may",
+      "title": {
+        "th": "เจอกันเดือนพฤษภา",
+        "en": "See You in May"
+      },
+      "text": {
+        "th": "รถสายแปดออกไปแล้ว บนม้านั่งมีโหลแก้ววางลืมไว้ หรือไม่ได้ลืม คุณมาไม่ได้ เพราะฝนไม่ตก จนเย็นวันหนึ่งของเดือนพฤษภา ฟ้าครึ้ม คุณวิ่งเข้าร้านตัวเปียก บนโต๊ะริมหน้าต่างมีปากกาวางรออยู่หนึ่งด้าม",
+        "en": "The number 8 has gone. There is a glass jar on the bench, forgotten, or not. You cannot go in, because it does not rain. Then one evening in May the sky turns dark, and you run in, dripping. On the table by the window somebody has put out a pen."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...นมไข่มุก หวานน้อย ใช่ไหมคะ",
+            "en": "...Pearl milk tea, less sugar. Is that right?"
+          },
+          "who": "mint-barista",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "quiet",
+            "ms": 4400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rainy-cafe"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไข่มุก",
+        "en": "pearls"
+      },
+      {
+        "th": "ฝน",
+        "en": "rain"
+      },
+      {
+        "th": "แก้ว",
+        "en": "cup"
+      },
+      {
+        "th": "รถเมล์",
+        "en": "bus"
+      },
+      {
+        "th": "วันเสาร์",
+        "en": "saturday"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แอบชอบ",
+        "en": "crush"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "บังเอิญ",
+        "en": "coincidence"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "forty-eight": {
+      "th": "มีใครบางคนนับได้มากกว่าคุณอยู่หนึ่ง",
+      "en": "Somebody has counted one more than you"
+    },
+    "two-hours": {
+      "th": "หนี้สองชั่วโมง ต้องคืนเป็นสองชั่วโมง",
+      "en": "A debt of two hours is paid in hours"
+    },
+    "dry-days": {
+      "th": "ทำให้มินท์เชื่อว่าคุณไม่ได้มาเพราะฝน",
+      "en": "Let her see that you never came for the rain"
+    },
+    "zero-stars": {
+      "th": "ไม่ยอมรับ ไม่ยอมรับ และไม่ยอมรับ",
+      "en": "Admit nothing, nothing, and nothing"
+    },
+    "till-may": {
+      "th": "ปล่อยให้ฝนหยุดก่อนที่จะพูดอะไรจริงๆ",
+      "en": "Let the rain stop before you have said one true thing"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-rainy-bus-stop-no-show",
+    "line": {
+      "th": "มีร่มคันหนึ่งพิงอยู่ที่ป้ายรถเมล์ฝั่งตรงข้าม ไม่มีใครกาง ลุงสายแปดบอกว่ามันรอใครบางคนมาสองชั่วโมงแล้ว",
+      "en": "An umbrella is leaning at the stop across the road, and nobody opens it. The driver says it has been waiting for someone for two hours"
+    }
+  }
+}

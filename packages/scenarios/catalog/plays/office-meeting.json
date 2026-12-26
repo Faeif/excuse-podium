@@ -1,0 +1,3092 @@
+{
+  "title": {
+    "th": "ข้อมูลบริษัทหายตอนเที่ยงตรง",
+    "en": "The Company Data Vanished at Noon"
+  },
+  "tagline": {
+    "th": "ทุกคนในชั้นนี้มั่นใจว่าตัวเองเป็นคนทำ",
+    "en": "Everybody on this floor is quite sure that they did it"
+  },
+  "synopsis": {
+    "th": "เที่ยงตรง คุณกดไมโครเวฟ แล้วข้อมูลทั้งบริษัทก็หายไป ประตูล็อก ไม่มีใครออกได้ แล้วคนทั้งชั้นก็ผลัดกันลากคุณไปหลบมุม เพื่อสารภาพเรื่องเดียวกัน",
+    "en": "At noon you press the microwave button, and the whole company’s data disappears. The doors lock. One by one, everybody pulls you aside to confess to the same thing."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "hr-head",
+      "name": {
+        "th": "พี่นก หัวหน้าฝ่ายบุคคล",
+        "en": "Nok, Head of HR"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "เสียบดินสอไว้ในผม จำวันเกิดได้ทุกคน ทั้งบริษัทเรียกเธอว่า \"เอชอาร์\"",
+        "en": "Keeps a pencil in her hair and everyone’s birthday in her head. The whole company calls her “HR”"
+      },
+      "secret": {
+        "th": "บ่ายสามวันนี้มีสัมภาษณ์งานรอบสุดท้าย ที่ตึกตรงข้าม",
+        "en": "At three today she has a final job interview, in the building opposite"
+      }
+    },
+    {
+      "id": "senior-hype",
+      "name": {
+        "th": "พี่บอล รุ่นพี่ตัวชง",
+        "en": "Ball, the Hype Senior"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "พากย์ทุกอย่างเป็นมวย รวมถึงคนต่อคิวเข้าห้องน้ำ",
+        "en": "Does boxing commentary on everything, including the queue for the toilet"
+      },
+      "secret": {
+        "th": "ส่งรหัสผ่านบริษัทให้คนสองร้อยคน ตอนสิบเอ็ดโมงห้าสิบแปด",
+        "en": "Sent the company password to two hundred people at 11:58"
+      }
+    },
+    {
+      "id": "vip-client",
+      "name": {
+        "th": "คุณวิคตอเรีย ลูกค้า VIP",
+        "en": "Victoria, the VIP Client"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "ลูกค้ารายใหญ่ที่สุด รวยเงียบ พูดน้อย กลั้นขำไม่เก่ง",
+        "en": "The biggest client. Quiet money, few words, very bad at keeping a straight face"
+      },
+      "secret": {
+        "th": "งวดหน้าไม่มีเงินจ่าย และไม่ได้หัวเราะมาหลายเดือนแล้ว",
+        "en": "She cannot pay the next instalment. And she has not laughed for months"
+      }
+    },
+    {
+      "id": "auntie-sa",
+      "name": {
+        "th": "ป้าสา แม่บ้าน",
+        "en": "Auntie Sa, the Cleaner"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "ถือไม้ถูพื้นเหมือนไม้เท้าของกษัตริย์ รู้ทุกปลั๊กในตึก",
+        "en": "Carries her mop like a sceptre and knows every socket in the building"
+      },
+      "secret": {
+        "th": "เข้างานวันเดียวกับพี่นก เมื่อสิบปีที่แล้ว วันนี้",
+        "en": "Started on the same day as Nok. Ten years ago today"
+      }
+    },
+    {
+      "id": "tae",
+      "name": {
+        "th": "เต้ ฝ่ายไอที",
+        "en": "Tae from IT"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "ยิ้มตลอด ติดอยู่ในลิฟต์ แก้ได้ทุกปัญหาด้วยประโยคเดียว",
+        "en": "Always smiling, stuck in the lift, solves every problem with one sentence"
+      },
+      "secret": {
+        "th": "ประโยคนั้นถูกต้องมาตั้งแต่แรก แต่ไม่มีใครฟัง",
+        "en": "The sentence was right from the start. Nobody listened"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "พี่นกไว้ใจ",
+        "en": "Nok trusts you"
+      },
+      "start": -4,
+      "goal": 4,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อรับว่าเป็นคุณเอง ลงเมื่อโยนให้พี่นก",
+        "en": "Rises when you own up, falls when you blame Nok"
+      }
+    },
+    {
+      "id": "giggle",
+      "label": {
+        "th": "ลูกค้ากลั้นขำไม่อยู่",
+        "en": "The client cracks up"
+      },
+      "start": -3,
+      "goal": 5,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อพาไข่เจียวเข้าที่ประชุมหน้าตาเฉย",
+        "en": "Rises when you bring the omelette into the meeting with a straight face"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ding",
+      "name": {
+        "th": "ออฟฟิศ เที่ยงตรง",
+        "en": "The office, noon"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "เที่ยงตรง คุณกดปุ่มไมโครเวฟ ติ๊ง แล้วจอคอมพิวเตอร์ทั้งชั้นก็ดับพร้อมกัน",
+            "en": "Noon. You press the button on the microwave. Ding. Every screen on the floor goes black."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "at": 0.35
+              }
+            ],
+            "card": {
+              "th": "12:00:00 น.",
+              "en": "12:00:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินมาช้าๆ) น้องทดลองงาน... นิ้วนั้นน่ะ อย่าเพิ่งยกออก",
+            "en": "(walks up slowly) New person... That finger. Do not move it."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "right"
+              },
+              {
+                "who": "senior-hype",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มุมแดง! เด็กใหม่ แปดสิบเก้าวัน! มุมน้ำเงิน! ข้อมูลทั้งบริษัท! ...น็อกครับ! น็อกตั้งแต่ยกแรก!",
+            "en": "In the red corner! The new kid, eighty-nine days! In the blue! All the company’s data!... And it’s a knockout! In the first round!"
+          },
+          "who": "senior-hype",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "bars"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูอัตโนมัติล็อกดังแกร๊ก คนสี่สิบคนมองนิ้วเดียวกัน",
+            "en": "The automatic doors lock: click. Forty people are looking at one finger."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "strong"
+              }
+            ],
+            "shots": ["whip"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในไมโครเวฟ ข้าวไข่เจียวของคุณยังหมุนอยู่ ช้าลงเรื่อยๆ",
+          "en": "Inside the microwave your omelette is still turning, slower and slower."
+        },
+        "options": [
+          {
+            "id": "again",
+            "label": {
+              "th": "งั้นลองกดอีกที เผื่อมันกลับมา",
+              "en": "Shall I press it again? Maybe it all comes back"
+            },
+            "next": "client",
+            "reply": {
+              "say": {
+                "th": "(จับข้อมือคุณไว้) ห้าม. กด.",
+                "en": "(has you by the wrist) Do. Not. Press."
+              },
+              "who": "hr-head",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "giggle": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "omelette",
+            "label": {
+              "th": "ฉันแค่อุ่นข้าวไข่เจียวเอง",
+              "en": "I was only warming up an omelette"
+            },
+            "next": "client",
+            "reply": {
+              "say": {
+                "th": "สิบปีที่พี่อยู่มา... ไม่เคยมีใครล้มบริษัทด้วยไข่",
+                "en": "Ten years I’ve been here... Nobody has ever brought us down with an egg."
+              },
+              "who": "hr-head",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "drill",
+            "label": {
+              "th": "ซ้อมหนีไฟ ทุกคนผ่านหมด ยกเว้นคอมพิวเตอร์",
+              "en": "It’s a fire drill. Everyone passed except the computers"
+            },
+            "next": "client",
+            "reply": {
+              "say": {
+                "th": "กรรมการนับถึงแปดแล้วครับ! น้องยังยืนอยู่!",
+                "en": "The referee counts to eight! And the kid’s still standing!"
+              },
+              "who": "senior-hype",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "hr-head",
+          "believed": {
+            "next": "client",
+            "reply": {
+              "say": {
+                "th": "พูดหน้าตายขนาดนี้... ตามมา ลูกค้านั่งรออยู่",
+                "en": "With a face as straight as that... Come with me. There’s a client waiting."
+              },
+              "who": "hr-head",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            }
+          },
+          "doubted": {
+            "next": "client",
+            "reply": {
+              "say": {
+                "th": "พี่สัมภาษณ์คนมาสามพันคน น้อง... พี่ดูออก",
+                "en": "I’ve interviewed three thousand people... I can tell."
+              },
+              "who": "hr-head",
+              "pose": "neutral"
+            },
+            "change": {
+              "giggle": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "badge",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "บัตรพนักงานของคุณ",
+            "en": "Your staff card"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ทดลองงาน วันที่ 89 จาก 90\" มีคนเขียนดินสอตัวเล็กๆ ไว้ข้างหลัง \"คนนี้ถามชื่อเรา\"",
+            "en": "“On trial, day 89 of 90.” On the back someone has written in small pencil letters: “This one asked my name”"
+          }
+        },
+        {
+          "id": "cv",
+          "asset": "prop.contract",
+          "name": {
+            "th": "กระดาษค้างในเครื่องพิมพ์",
+            "en": "A page stuck in the printer"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ใบสมัครงาน ไม่ใช่ของคุณ \"ประสบการณ์ 10 ปี ความสามารถพิเศษ จำวันเกิดได้ทุกคน เหตุผลที่ลาออก\" ช่องนั้นว่างไว้",
+            "en": "A CV. Not yours. “Experience: ten years. Special skills: remembers everyone’s birthday. Reason for leaving:” It stops there"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "name": {
+        "th": "ห้องประชุมใหญ่",
+        "en": "The big meeting room"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สไลด์แผ่นนี้... เขียนว่า ข้อมูลของคุณปลอดภัย หนึ่งร้อยเปอร์เซ็นต์",
+            "en": "This slide says... your data is one hundred percent safe."
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "vip-client",
+                "spot": "right"
+              },
+              {
+                "who": "senior-hype",
+                "spot": "back-left"
+              },
+              {
+                "who": "hr-head",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "ลูกค้ารายใหญ่ที่สุด",
+              "en": "The biggest client"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลขศูนย์ตัวท้ายหลุดจากจอ เงียบ แล้วศูนย์อีกตัวก็หลุดตาม",
+            "en": "The last zero drops off the screen. Silence. Then the other one goes too."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนึ่งเปอร์เซ็นต์ แต่เป็นหนึ่งเปอร์เซ็นต์ที่มีหัวใจนักสู้ครับ!",
+            "en": "...One percent! But what a fighter, that one percent!"
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เม้มปาก ไหล่สั่น) ดิฉัน... ไม่ได้ขำค่ะ",
+            "en": "(lips pressed together, shoulders shaking) I am... not laughing."
+          },
+          "who": "vip-client",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนหันมาหาคุณ เพราะคุณเป็นคนเดียวที่ยังไม่ได้พูดอะไร",
+          "en": "Everybody turns to you. You are the only one who has not said anything."
+        },
+        "options": [
+          {
+            "id": "zero-lunch",
+            "label": {
+              "th": "ศูนย์สองตัวนั้นพักเที่ยง เดี๋ยวบ่ายโมงกลับมา",
+              "en": "Those two zeros are on lunch. Back at one"
+            },
+            "next": "pantry",
+            "reply": {
+              "say": {
+                "th": "(หันไปมองหน้าต่าง) ...วิวสวยนะคะ ขอดูวิวแป๊บนึง",
+                "en": "(turns to the window) ...What a lovely view. Give me a moment with the view."
+              },
+              "who": "vip-client",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "giggle": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "true-one",
+            "label": {
+              "th": "ที่อื่นบอกร้อยหมด เราบอกตามจริง",
+              "en": "Everybody else says a hundred. We’re telling the truth"
+            },
+            "next": "blinds",
+            "reply": {
+              "say": {
+                "th": "คนที่บอกตัวเลขจริง... ดิฉันไม่ได้เจอมานานแล้วค่ะ",
+                "en": "Somebody with a true number... It has been a while."
+              },
+              "who": "vip-client",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "tea",
+            "label": {
+              "th": "รับกาแฟไหม ฉันไปชงให้ ขออยู่ห่างปุ่มทุกชนิด",
+              "en": "Coffee? I’ll make it. I’d like to be away from buttons"
+            },
+            "next": "pantry",
+            "reply": {
+              "say": {
+                "th": "เครื่องชงมีหกปุ่ม... บอล ไปเฝ้าน้อง",
+                "en": "The coffee machine has six buttons... Ball, go with them."
+              },
+              "who": "hr-head",
+              "pose": "neutral"
+            },
+            "change": {
+              "giggle": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "vip-client",
+          "believed": {
+            "next": "blinds",
+            "reply": {
+              "say": {
+                "th": "คุณ... ขอคุยด้วยสองคนได้ไหมคะ",
+                "en": "You... May I have a word with you alone?"
+              },
+              "who": "vip-client",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            }
+          },
+          "doubted": {
+            "next": "pantry",
+            "reply": {
+              "say": {
+                "th": "ดิฉัน... ขอดูสไลด์ต่อค่ะ (ศูนย์ไม่มีเหลือให้หลุดแล้ว)",
+                "en": "I shall... go on looking at the slide. (there are no zeros left to fall)"
+              },
+              "who": "vip-client",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "giggle": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "group-chat",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ทั้งบริษัท (200)",
+                  "en": "Whole company (200)"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "พี่บอล: รหัสเข้าระบบอยู่นี่ครับ ใครลืมมาเอาไป ยกที่หนึ่ง!",
+                      "en": "Ball: Here’s the system password, for anyone who forgot! Round one!"
+                    },
+                    "at": "11:58"
+                  },
+                  {
+                    "text": {
+                      "th": "ป้าสา: ใครใช้ปลั๊กหลังห้องเก็บของ ป้าขอยืมหน่อยนะ",
+                      "en": "Auntie Sa: Is anyone using the socket in the store room? I need it a while"
+                    },
+                    "at": "11:59"
+                  },
+                  {
+                    "text": {
+                      "th": "เต้: ผมติดลิฟต์ครับ ไม่รีบ",
+                      "en": "Tae: I’m stuck in the lift. No rush"
+                    },
+                    "at": "12:01"
+                  },
+                  {
+                    "text": {
+                      "th": "เต้: ลองปิดแล้วเปิดใหม่หรือยังครับ",
+                      "en": "Tae: Have you tried turning it off and on again?"
+                    },
+                    "at": "12:02"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "name": {
+        "th": "มุมกาแฟ",
+        "en": "The coffee corner"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองซ้าย มองขวา เลิกพากย์) น้อง... พี่ทำเอง",
+            "en": "(looks left, looks right, stops the commentary) Listen... It was me."
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ผู้สารภาพคนที่หนึ่ง",
+              "en": "Confession number one"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองนาทีก่อนเที่ยง พี่ส่งรหัสเข้าระบบ ให้คนสองร้อยคน พร้อมสติกเกอร์นักมวย",
+            "en": "Two minutes to twelve. I sent the password to two hundred people. With a sticker of a boxer."
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รหัสว่าอะไร",
+            "en": "What’s the password?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...\"รหัสผ่าน\"",
+            "en": "...“Password.”"
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดปีแล้วที่พี่เชียร์คนทั้งชั้น ไม่เคยมีใครถามพี่ว่าเหนื่อยไหม... เออ ไม่เกี่ยวกับรหัสหรอก",
+            "en": "Eight years I’ve been cheering this floor on. Nobody ever asked if I was tired... Not that it’s got to do with the password."
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้วกาแฟในมือพี่บอลสั่นนิดๆ น้ำแข็งดังกริ๊ก",
+          "en": "The iced coffee in Ball’s hand is shaking. The ice goes clink."
+        },
+        "options": [
+          {
+            "id": "tired",
+            "label": {
+              "th": "พี่เหนื่อยไหม",
+              "en": "Are you tired?"
+            },
+            "next": "demo",
+            "reply": {
+              "say": {
+                "th": "(น้ำแข็งหยุดดัง) ...ยกนี้พี่ขอพัก",
+                "en": "(the ice stops) ...I’ll sit this round out."
+              },
+              "who": "senior-hype",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "call-it",
+            "label": {
+              "th": "(พากย์ให้) มุมแดง! เขาลุกขึ้นมาแล้ว! เขายังไม่แพ้!",
+              "en": "(do his voice) The red corner! He’s getting up! He’s not beaten!"
+            },
+            "next": "demo",
+            "reply": {
+              "say": {
+                "th": "ใครสอนน้องพากย์เนี่ย... อ๋อ พี่เอง",
+                "en": "Who taught you to do that?... Oh. I did."
+              },
+              "who": "senior-hype",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 1,
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "new-word",
+            "label": {
+              "th": "เปลี่ยนรหัสก่อนดีไหม",
+              "en": "Shouldn’t we change it first?"
+            },
+            "next": "demo",
+            "reply": {
+              "say": {
+                "th": "เปลี่ยนแล้ว เป็น \"รหัสผ่านใหม่\"",
+                "en": "I have. It’s “New Password”."
+              },
+              "who": "senior-hype",
+              "pose": "neutral"
+            },
+            "change": {
+              "giggle": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blinds",
+      "name": {
+        "th": "ห้องประชุม ปิดม่าน",
+        "en": "The meeting room, blinds down"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ปิดประตูก่อนนะคะ... ดิฉันคิดว่า ดิฉันเป็นคนทำค่ะ",
+            "en": "Do close the door... I believe that I did it."
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "vip-client",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ผู้สารภาพคนที่หนึ่ง",
+              "en": "Confession number one"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เที่ยงตรง มีกล่องเด้งขึ้นมาบนจอ ถามว่า \"แน่ใจหรือไม่\" ดิฉันก็กดว่าแน่ใจ",
+            "en": "At noon a box came up on the screen. “Are you sure?” I pressed “I am sure”."
+          },
+          "who": "vip-client",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันถามว่าแน่ใจเรื่องอะไร",
+            "en": "Sure about what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้อ่านค่ะ... หลายเดือนแล้วที่ดิฉันไม่แน่ใจอะไรเลย เห็นปุ่มนั้นแล้วมันสบายใจ",
+            "en": "I didn’t read it... I haven’t been sure of anything for months. It was such a comfortable button."
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บริษัทดิฉันไม่มีเงินจ่ายงวดหน้า วันนี้ตั้งใจจะมาบอก... แล้วศูนย์มันก็หล่น",
+            "en": "My company can’t pay the next instalment. I came here today to say so... And then the zeros fell off."
+          },
+          "who": "vip-client",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยังกลั้นอยู่ แต่ดูไม่ออกว่ากลั้นอะไร",
+          "en": "She is still holding something in. It is hard to tell what."
+        },
+        "options": [
+          {
+            "id": "laptop-asks",
+            "label": {
+              "th": "เครื่องนั้นมันถามทุกคน ทุกวัน มันขาดความมั่นใจ",
+              "en": "That laptop asks everybody, every day. It’s insecure"
+            },
+            "next": "demo",
+            "reply": {
+              "say": {
+                "th": "(หลุดขำ แล้วรีบปิดปาก) คุณคะ... อย่าค่ะ",
+                "en": "(a laugh gets out, she claps a hand on it) Please... Don’t."
+              },
+              "who": "vip-client",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bust-together",
+            "label": {
+              "th": "งั้นเจ๊งพร้อมกัน ประชุมรอบเดียวจบ",
+              "en": "Then we go bust together. It’ll only take one meeting"
+            },
+            "next": "demo",
+            "reply": {
+              "say": {
+                "th": "เป็นข้อเสนอ... ที่ดีที่สุดในไตรมาสนี้ค่ะ",
+                "en": "That is... the best offer I’ve had this quarter."
+              },
+              "who": "vip-client",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-nok",
+            "label": {
+              "th": "บอกพี่นกสิ ข่าวร้ายผ่านมือเขาแล้วนุ่มลงทุกเรื่อง",
+              "en": "Tell Nok. Bad news gets softer when she handles it"
+            },
+            "next": "demo",
+            "reply": {
+              "say": {
+                "th": "คุณเอชอาร์... ชื่อนกเหรอคะ ไม่เห็นมีใครบอก",
+                "en": "HR is called... Nok? Nobody told me."
+              },
+              "who": "vip-client",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "name": {
+        "th": "ออฟฟิศ บ่ายโมงสิบนาที",
+        "en": "The office, ten past one"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกค้าขอดูระบบ แผนมีอยู่ว่า... ถ้าคอมพิวเตอร์ไม่มา เราเป็นคอมพิวเตอร์เองครับ",
+            "en": "The client wants to see the system. Here’s the plan... No computer? Then we are the computer."
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "13:10 น.",
+              "en": "1:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดใส่หน้าพี่บอล ช้าๆ ชัดๆ) ขอดู ยอดขาย สามปี ย้อนหลังค่ะ",
+            "en": "(into Ball’s face, slowly and clearly) Show me. Sales. Last three years."
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "vip-client",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่บอลยื่นแขนออกมาข้างหน้า แล้วหมุนเป็นวงกลม หมุน แล้วก็หมุน",
+            "en": "Ball stretches out one arm and begins to draw a circle in the air. Round it goes. And round."
+          },
+          "stage": {
+            "shots": ["sway"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กำลังโหลดครับ",
+            "en": "Loading."
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เครื่องนี้ เหนื่อยไหมคะ",
+            "en": "...Does this computer get tired?"
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แขนหยุด) ...ไม่เคยมีใครถามเครื่องเลยครับ",
+            "en": "(the arm stops) ...Nobody has ever asked it."
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถูพื้นผ่านกลางจอ) ยกเท้าหน่อยลูก... คอมพิวเตอร์ก็ยก",
+            "en": "(mopping right across the screen) Lift your feet, dears... You too, computer."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "moves": [
+              {
+                "who": "auntie-sa",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 1,
+                    "x": -12,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณวิคตอเรียหันมาหาคุณ คุณเป็นเมาส์",
+          "en": "Victoria turns to you. You are the mouse."
+        },
+        "options": [
+          {
+            "id": "cookies",
+            "label": {
+              "th": "(ยื่นจานคุกกี้) ยอมรับคุกกี้ทั้งหมดไหม",
+              "en": "(hold out the biscuits) Accept all cookies?"
+            },
+            "next": "store",
+            "reply": {
+              "say": {
+                "th": "(หยิบหนึ่งชิ้น ปากสั่น) ยอมรับค่ะ... ยอมรับทั้งหมดเลย",
+                "en": "(takes one, her mouth trembling) I accept... I accept them all."
+              },
+              "who": "vip-client",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blue-screen",
+            "label": {
+              "th": "(นอนลงกับพื้น) จอฟ้า กรุณารอ",
+              "en": "(lie down on the floor) Blue screen. Please wait"
+            },
+            "next": "store",
+            "reply": {
+              "say": {
+                "th": "(ถูอ้อมตัวคุณ) เครื่องนี้ตายบ่อยลูก... ลุกแล้วตามป้ามาหน่อย",
+                "en": "(mops round you) That one dies a lot... When you’re up, come with me a minute."
+              },
+              "who": "auntie-sa",
+              "pose": "neutral"
+            },
+            "change": {
+              "giggle": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "come-clean",
+            "label": {
+              "th": "ปิดเครื่อง... ข้อมูลหายจริง แต่เรากำลังตามอยู่",
+              "en": "Shutting down... The data’s really gone. We’re looking for it"
+            },
+            "next": "store",
+            "reply": {
+              "say": {
+                "th": "ดิฉันทราบตั้งแต่ศูนย์ตัวแรกแล้วค่ะ... แต่อยากดูต่อ",
+                "en": "I’ve known since the first zero... But I wanted to see the rest."
+              },
+              "who": "vip-client",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "store",
+      "name": {
+        "th": "ห้องเก็บของ หลังชั้นเอกสาร",
+        "en": "The store room, behind the files"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "เครื่องใหญ่ที่เก็บข้อมูลทั้งบริษัท มืดสนิท ปลั๊กของมันนอนอยู่บนพื้น รูปลั๊กเดียวในห้อง มีตู้เย็นเล็กเสียบอยู่แทน",
+            "en": "The machine that holds the whole company’s data is dark. Its plug is lying on the floor. In the room’s only socket is a small fridge."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["hand"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เบาๆ ลูก เค้กเพิ่งแข็งตัว",
+            "en": "Softly, dear. The icing’s only just set."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "card": {
+              "th": "ผู้สารภาพคนที่สอง",
+              "en": "Confession number two"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า... ป้าถอดปลั๊กอะไรออก",
+            "en": "Auntie... What did you unplug?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไอ้กล่องไฟกะพริบน่ะ ป้าเช็ดฝุ่นให้มันทุกวัน ไม่เคยเห็นใครมาหามันเลย",
+            "en": "That box with the blinking lights. I dust it every day. Nobody ever comes to see it."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้คุณนกอยู่ครบสิบปี ป้าจำได้ ป้าเข้างานวันเดียวกัน... ทั้งตึกไม่มีใครพูดสักคำ",
+            "en": "Nok’s been here ten years today. I know, I started the same day... Not one person in this building has said a word."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปลั๊กสองเส้น รูเดียว เส้นหนึ่งคือบริษัท อีกเส้นคือเค้ก",
+          "en": "Two plugs, one socket. One is the company. The other is the cake."
+        },
+        "options": [
+          {
+            "id": "swap-plug",
+            "label": {
+              "th": "(สลับปลั๊ก) เค้กไปอยู่กับน้ำอัดลมก่อน",
+              "en": "(swap the plugs) The cake can move in with the soft drinks"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ค่อยๆ อุ้มนะลูก หน้าเค้กมีชื่อเขาอยู่",
+                "en": "Carry it gently, dear. It’s got her name on it."
+              },
+              "who": "auntie-sa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "how-long",
+            "label": {
+              "th": "ข้อมูลรอได้ แล้วเค้กรอได้อีกกี่นาที",
+              "en": "The data can wait. How long has the cake got?"
+            },
+            "next": "paper",
+            "reply": {
+              "say": {
+                "th": "สี่ชั่วโมง ถ้าไม่มีใครเปิดดู... ป้าเปิดไปหกรอบแล้ว",
+                "en": "Four hours, if nobody opens the door... I’ve opened it six times."
+              },
+              "who": "auntie-sa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "our-secret",
+            "label": {
+              "th": "เรื่องปลั๊กนี่ รู้กันแค่สองคนนะป้า",
+              "en": "About the plug. Only you and I know"
+            },
+            "next": "paper",
+            "reply": {
+              "say": {
+                "th": "สาม... (ลูบกล่องไฟกะพริบ) มันก็รู้ลูก",
+                "en": "Three of us... (pats the machine) It knows too, dear."
+              },
+              "who": "auntie-sa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "small-fridge",
+          "asset": "prop.fridge",
+          "name": {
+            "th": "ตู้เย็นเล็ก",
+            "en": "The small fridge"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ลมเย็นออกมาหนึ่งวูบ เค้กหนึ่งก้อน น้ำอัดลมหกกระป๋อง กับกระดาษโน้ต \"ของนก ป้าเก็บเงินซื้อเอง อย่าเพิ่งบอก\"",
+            "en": "A breath of cold air. One cake, six cans, and a note: “For Nok. I saved up for it myself. Don’t tell her yet”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ลิฟต์ ค้างระหว่างชั้น",
+        "en": "The lift, between two floors"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูลิฟต์เปิดได้แค่คืบเดียว ข้างในมีรอยยิ้มหนึ่งรอยยิ้ม",
+            "en": "The lift door opens the width of a hand. Inside there is a smile."
+          },
+          "stage": {
+            "cut": "doors",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "tae",
+                "spot": "back"
+              }
+            ],
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ ลองปิดแล้วเปิดใหม่หรือยังครับ",
+            "en": "Hi there. Have you tried turning it off and on again?"
+          },
+          "who": "tae",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            },
+            "card": {
+              "th": "ผู้สารภาพคนที่สาม",
+              "en": "Confession number three"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมายถึงลิฟต์เหรอ",
+            "en": "Do you mean the lift?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกอย่างเลยพี่",
+            "en": "I mean everything."
+          },
+          "who": "tae",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่รอบนี้ผมเองแหละ ผมตั้งให้ระบบอัปเดตตอนเที่ยงตรง ตั้งชื่องานไว้ว่า \"ไม่น่ามีอะไร\"",
+            "en": "But this time it was me. I set an update for noon. I named it “Should Be Fine”."
+          },
+          "who": "tae",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาอยู่ในนั้นมาตั้งแต่สิบเอ็ดโมง ท้องร้องเป็นจังหวะเดียวกับไฟฉุกเฉิน",
+          "en": "He has been in there since eleven. His stomach growls in time with the emergency light."
+        },
+        "options": [
+          {
+            "id": "feed-him",
+            "label": {
+              "th": "(สอดข้าวไข่เจียวเข้าไปในช่อง) อุ่นแล้วนะ",
+              "en": "(slide your omelette through the gap) It’s warm"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "พี่... มื้อเดียวกับที่ล้มบริษัทเลยเหรอครับ เป็นเกียรติมาก",
+                "en": "Is this... the omelette that brought down the company? I’m honoured."
+              },
+              "who": "tae"
+            },
+            "change": {
+              "giggle": 1,
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "odd-thing",
+            "label": {
+              "th": "ก่อนเที่ยงมีอะไรแปลกๆ ไหม",
+              "en": "Anything strange just before noon?"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "มีคนลบไฟล์ตัวเองไฟล์เดียวครับ ชื่อไฟล์ลงท้ายว่า \"ล่าสุด จริงๆ แล้ว\"",
+                "en": "Someone deleted one file. Their own. The name ended in “final, really this time”."
+              },
+              "who": "tae"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paper",
+      "name": {
+        "th": "ห้องประชุม กับกระดาษสามเมตร",
+        "en": "The meeting room, and three metres of paper"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึกของระบบพิมพ์ออกมาทีเดียวสามเมตร คุณวิคตอเรียช่วยถือปลายอีกข้าง",
+            "en": "The system’s log comes out in one go, three metres long. Victoria is holding the other end."
+          },
+          "stage": {
+            "cut": "page",
+            "stand": [
+              {
+                "who": "vip-client",
+                "spot": "far-right"
+              },
+              {
+                "who": "senior-hype",
+                "spot": "back-left"
+              }
+            ],
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเอ็ดโมงห้าสิบแปด รหัสถูกส่งให้คนสองร้อยคน... ห้าสิบเก้า มีไฟล์หนึ่งไฟล์ ถูกเจ้าของลบเอง",
+            "en": "11:58, the password goes to two hundred people... 11:59, one file is deleted by its owner."
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เที่ยงตรง... \"ไมโครเวฟ\"",
+            "en": "Noon... “Microwave”."
+          },
+          "who": "vip-client",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันต่ออินเทอร์เน็ตได้ครับ ไม่มีใครรู้ว่าทำไม",
+            "en": "It’s connected to the internet. Nobody knows why."
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บรรทัด 11:59 มีตัวย่อของเจ้าของไฟล์อยู่ท้ายบรรทัด",
+          "en": "At the end of the 11:59 line are the owner’s initials."
+        },
+        "options": [
+          {
+            "id": "tear-off",
+            "label": {
+              "th": "(ฉีกบรรทัด 11:59 ใส่กระเป๋า)",
+              "en": "(tear off 11:59 and put it in your pocket)"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "(มองเพดาน) เพดานสวยนะคะ... ดิฉันไม่เห็นอะไรเลย",
+                "en": "(looks up) What a nice ceiling... I didn’t see a thing."
+              },
+              "who": "vip-client",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "lawyer",
+            "label": {
+              "th": "ไมโครเวฟขอไม่ให้การ จนกว่าทนายจะมา",
+              "en": "The microwave won’t talk without a lawyer"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "(ปล่อยปลายกระดาษ มันม้วนกลับมาตีหน้าพี่บอล) อุ๊ย",
+                "en": "(lets go: the paper rolls up and hits Ball in the face) Oops."
+              },
+              "who": "vip-client",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chair",
+      "name": {
+        "th": "ห้องสัมภาษณ์งาน",
+        "en": "The interview room"
+      },
+      "backdrop": "backdrop.job-interview",
+      "lines": [
+        {
+          "say": {
+            "th": "แปดสิบเก้าวันก่อน คุณนั่งเก้าอี้ตัวนี้มาสมัครงาน วันนี้คนที่นั่งอยู่คือพี่นก",
+            "en": "Eighty-nine days ago you sat in this chair and asked for a job. Today Nok is sitting in it."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "ผู้สารภาพคนสุดท้าย",
+              "en": "The last confession"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาทีสุดท้ายก่อนเที่ยง พี่ลบไฟล์ของพี่ไฟล์เดียว... แล้วทั้งบริษัทก็หายไป",
+            "en": "One minute to twelve. I deleted one file. My own... And the whole company disappeared."
+          },
+          "who": "hr-head",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ่ายสาม ตึกตรงข้าม พี่มีสัมภาษณ์รอบสุดท้าย... แต่พี่ทิ้งที่นี่ไปในสภาพนี้ไม่ได้",
+            "en": "Three o’clock, across the street. My final interview... But I can’t leave them like this."
+          },
+          "who": "hr-head",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่นกบอกฉันทำไม",
+            "en": "Why are you telling me, Nok?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สิบปี ทุกคนที่นี่เรียกพี่ว่าเอชอาร์ มีน้องคนเดียว ที่วันแรกถามว่าพี่ชื่ออะไร",
+            "en": "...Ten years, and everyone here calls me HR. You’re the only one who asked my name on the first day."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แฟ้มประวัติของคุณวางอยู่บนโต๊ะ เธอหันมันมาทางคุณ",
+          "en": "Your file lies on the desk. She has turned it to face you."
+        },
+        "options": [
+          {
+            "id": "weakness",
+            "label": {
+              "th": "(หยิบแฟ้ม) คุณนก ข้อเสียของคุณคืออะไร",
+              "en": "(pick up the file) So, Nok. What would you call your weakness?"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "(หลุดขำ แล้วเงียบ) ...จำวันเกิดทุกคนได้ แต่ไม่เคยบอกใครว่าของตัวเองวันไหน",
+                "en": "(laughs, then stops) ...I know everybody’s birthday. I never told anyone mine."
+              },
+              "who": "hr-head",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-now",
+            "label": {
+              "th": "ไปเถอะ ที่นี่พังอยู่แล้ว พังเพิ่มอีกนิดไม่มีใครเห็น",
+              "en": "Go. It’s broken already. Nobody will notice a bit more"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "ประตูยังล็อกอยู่... แล้วพี่ก็ยังไม่ได้บอกลาใคร",
+                "en": "The doors are still locked... And I haven’t said goodbye to anyone."
+              },
+              "who": "hr-head",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "not-you",
+            "label": {
+              "th": "ไม่ใช่พี่นกหรอก มีคนยืมปลั๊กไปแช่เค้ก",
+              "en": "It wasn’t you. Somebody borrowed the plug to chill a cake"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "...เค้กของใคร",
+                "en": "...Whose cake?"
+              },
+              "who": "hr-head",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 1,
+              "giggle": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "hr-head",
+          "believed": {
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "สามพันคนที่พี่สัมภาษณ์มา... ไม่มีใครพูดแบบนี้เลย",
+                "en": "Three thousand interviews... Nobody ever said that."
+              },
+              "who": "hr-head",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "เก็บไว้พูดตอนน้องลาออกนะ... มันเพราะดี",
+                "en": "Save that for the day you leave... It’s a nice line."
+              },
+              "who": "hr-head",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "giggle": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "birthdays",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินของพี่นก",
+            "en": "Nok’s calendar"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "วันเกิดคนสี่สิบคน เขียนด้วยปากกาสี่สิบชื่อ วันนี้วงแดงไว้ ข้างในเขียนดินสอจางๆ ว่า \"10 ปี\" แล้วลบออก",
+            "en": "Forty people’s birthdays, all in ink. Today has a red circle. Inside, in faint pencil, somebody wrote “10 years” and rubbed it out"
+          },
+          "flat": true
+        },
+        {
+          "id": "at-the-door",
+          "asset": "prop.door-ajar",
+          "name": {
+            "th": "ประตูที่แง้มอยู่",
+            "en": "The door, left ajar"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เสียงคนทั้งชั้นเถียงกันอยู่ข้างนอก \"ใครจะไปบอกเอชอาร์\" \"เอชอาร์ชื่ออะไรนะ\" แล้วก็เงียบไปนาน",
+            "en": "The whole floor is arguing outside. “Who’s going to tell HR?” “What’s HR’s name again?” Then a long silence"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "drawer",
+      "name": {
+        "th": "โต๊ะพี่นก บ่ายสองโมงครึ่ง",
+        "en": "Nok’s desk, half past two"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้ามาหาเทียนปักเค้กลูก... ในลิ้นชักเขาไม่มีเทียน มีแต่นี่",
+            "en": "I was looking for candles, dear... There aren’t any in her drawer. There’s only this."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "14:30 น.",
+              "en": "2:30 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "การ์ดวันเกิดสี่สิบใบ มัดยางไว้ เขียนเสร็จครบทุกชื่อแล้ว ยาวไปจนถึงปลายปีหน้า",
+            "en": "Forty birthday cards with a rubber band round them. Every one is written already, right to the end of next year."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5000,
+            "show": "prop.envelope-sealed",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมต้องเขียนล่วงหน้า... พี่เขาจะไปไหน",
+            "en": "Why write them now?... Where’s she going?"
+          },
+          "who": "senior-hype",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ่านของเราสิลูก",
+            "en": "Read yours, dear."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"บอล... ปีนี้หยุดเชียร์คนอื่นสักวันนะ แล้วให้ใครสักคนเชียร์แกบ้าง\"",
+            "en": "“Ball... This year, take one day off from cheering. Let somebody cheer for you.”"
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฝุ่นเยอะนะ ห้องนี้",
+            "en": "...It’s dusty in here."
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "sound": "sniffle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเพิ่งถู",
+            "en": "I’ve just mopped."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงส้นสูงของพี่นกเดินใกล้เข้ามา",
+          "en": "Nok’s heels are coming nearer."
+        },
+        "options": [
+          {
+            "id": "put-back",
+            "label": {
+              "th": "(มัดยางคืน) เราไม่เห็นอะไรเลยนะ",
+              "en": "(put the band back on) We never saw these"
+            },
+            "next": "bar",
+            "reply": {
+              "say": {
+                "th": "เห็นเต็มๆ สองตาเลย... แต่ได้ เงียบก็เงียบ",
+                "en": "I saw them with both eyes... But all right. Not a word."
+              },
+              "who": "senior-hype",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-wrote-hers",
+            "label": {
+              "th": "สี่สิบใบ... แล้วใครเขียนให้เขา",
+              "en": "Forty cards... Who’s written one for her?"
+            },
+            "next": "bar",
+            "reply": {
+              "say": {
+                "th": "(มองหน้าคุณนาน) ...นั่นสิลูก",
+                "en": "(looks at you for a long time) ...That’s just it, dear."
+              },
+              "who": "auntie-sa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pencils",
+            "label": {
+              "th": "ไม่มีเทียน... ดินสอพี่นกก็มีเยอะนะ",
+              "en": "No candles... Nok has got plenty of pencils"
+            },
+            "next": "bar",
+            "reply": {
+              "say": {
+                "th": "(ตาโต) ไม้เหมือนกันลูก",
+                "en": "(her eyes grow wide) Well, wood’s wood, dear."
+              },
+              "who": "auntie-sa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "your-card",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองใบล่างสุด",
+            "en": "The one at the bottom"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ถึงน้องทดลองงาน พี่ยังไม่รู้วันเกิดน้อง ถ้าพี่ไม่อยู่แล้ว ฝากใครสักคนถามแทนพี่ด้วย\"",
+            "en": "“To our new one. I don’t know your birthday yet. If I’m not here, somebody please ask for me”"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "name": {
+        "th": "ออฟฟิศ สองโมงสี่สิบเอ็ด",
+        "en": "The office, 2:41"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าสิบเก้าเปอร์เซ็นต์ ประตูปลดล็อกดังแกร๊ก ไม่มีใครเดินออก ทุกคนรอฟังว่าใครเป็นคนทำ",
+            "en": "Ninety-nine percent. The doors unlock: click. Nobody leaves. They are all waiting to hear who did it."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "door",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "centre"
+              },
+              {
+                "who": "senior-hype",
+                "spot": "far-left"
+              },
+              {
+                "who": "auntie-sa",
+                "spot": "far-right"
+              }
+            ],
+            "card": {
+              "th": "14:41 น.",
+              "en": "2:41 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเอง!",
+            "en": "It was me!"
+          },
+          "who": "senior-hype",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันเองค่ะ",
+            "en": "It was me."
+          },
+          "who": "vip-client",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "vip-client",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเองลูก",
+            "en": "It was me, dear."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมด้วยครับ จากในลิฟต์",
+            "en": "Me too! From the lift!"
+          },
+          "who": "tae",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอ... บุคคลทำผิด ฝ่ายบุคคลรับเอง",
+            "en": "Enough... If a human did it, Human Resources takes the blame."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟล์สุดท้ายค่อยๆ ขึ้นบนจอใหญ่ ทีละตัวอักษร \"ใบสมัครงาน_น...\" พี่นกหน้าซีด",
+            "en": "The last file is coming up on the big screen, one letter at a time: “CV_N...” Nok turns white."
+          },
+          "stage": {
+            "music": "spooky",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 4800,
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สี่สิบคนเงยหน้ามองจอ ปุ่มไมโครเวฟอยู่ห่างจากนิ้วคุณหนึ่งคืบ",
+          "en": "Forty faces turn to the screen. The microwave button is a hand’s width from your finger."
+        },
+        "options": [
+          {
+            "id": "ding-again",
+            "label": {
+              "th": "(กดไมโครเวฟ) ติ๊ง",
+              "en": "(press the microwave button) Ding"
+            },
+            "next": "dark",
+            "reply": {
+              "say": {
+                "th": "ไฟดับครับท่านผู้ชม! ไม่มีใครเห็นอะไรทั้งนั้น!",
+                "en": "And the lights are out, ladies and gentlemen! Nobody saw a thing!"
+              },
+              "who": "senior-hype",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 10
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["cv"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-egg",
+            "label": {
+              "th": "ฉันเอง ข้าวไข่เจียวกล่องเดียว ไม่มีใครช่วย",
+              "en": "It was me. One omelette. I acted alone"
+            },
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "(เอื้อมไปปิดจอ) ...ใครอนุญาตให้รับผิดแทนคนอื่น",
+                "en": "(reaches over and turns the screen off) ...Who said you could take the blame for everyone?"
+              },
+              "who": "hr-head",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 10
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "six-ways",
+            "label": {
+              "th": "หกคนรับหมด งั้นหารหก",
+              "en": "Six people did it? Then we split it six ways"
+            },
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "ดิฉันขอ... ผ่อนได้ไหมคะ",
+                "en": "Could I... pay mine in instalments?"
+              },
+              "who": "vip-client",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 10,
+              "giggle": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "whose-file",
+            "label": {
+              "th": "ไฟล์นั้น... ของพี่นกไม่ใช่เหรอ",
+              "en": "That file... Isn’t that Nok’s?"
+            },
+            "next": "silence",
+            "reply": {
+              "say": {
+                "th": "...ใช่ ของพี่เอง",
+                "en": "...Yes. It’s mine."
+              },
+              "who": "hr-head",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -10,
+              "giggle": -10
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "hr-head",
+          "believed": {
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "(ปิดจอ) เชื่อน้องก็ได้... ทุกคน เลิกแย่งกันผิดสักที",
+                "en": "(turns off the screen) All right, I believe you... Everyone, stop fighting to be guilty."
+              },
+              "who": "hr-head",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 10
+            }
+          },
+          "doubted": {
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "(ปิดจอ) ไม่เชื่อสักคำ... แต่ขอบใจที่พยายาม",
+                "en": "(turns off the screen) I don’t believe a word... But thank you for trying."
+              },
+              "who": "hr-head",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dark",
+      "name": {
+        "th": "ออฟฟิศ ไฟดับ",
+        "en": "The office, lights out"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "มืดทั้งชั้น เสียงส้นสูงวิ่งมา หยุดข้างคุณหนึ่งวินาที",
+            "en": "The whole floor is dark. A pair of heels comes running, and stops beside you for one second."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "steps",
+                "at": 0.4
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...แปดสิบเก้าวันก็พอแล้ว น้องผ่าน",
+            "en": "...Eighty-nine days will do. You’ve passed."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิ่งเลยพี่นก! ...เอ่อ ผมหมายถึง ใครก็ได้ที่กำลังวิ่งอยู่ครับ!",
+            "en": "Run, Nok!... I mean, whoever that is that’s running!"
+          },
+          "who": "senior-hype",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "away"
+              },
+              {
+                "who": "senior-hype",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูอยู่ทางซ้ายค่ะ คุณนก",
+            "en": "The door is on your left, Nok."
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vip-client",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบปี นี่เป็นวันแรกที่ทั้งชั้นเรียกชื่อเธอ",
+            "en": "Ten years. It is the first day that the whole floor has used her name."
+          },
+          "stage": {
+            "music": "quiet",
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "window"
+      }
+    },
+    {
+      "id": "window",
+      "name": {
+        "th": "หน้าต่างชั้นสิบสอง บ่ายสามโมง",
+        "en": "The twelfth-floor window, three o’clock"
+      },
+      "backdrop": "backdrop.job-interview",
+      "lines": [
+        {
+          "say": {
+            "th": "ตึกตรงข้าม ห้องกระจก พี่นกนั่งหลังตรง หันหน้ามาทางนี้พอดี",
+            "en": "In the glass room across the street Nok sits up very straight, facing this way."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "far-left"
+              },
+              {
+                "who": "senior-hype",
+                "spot": "right"
+              },
+              {
+                "who": "vip-client",
+                "spot": "far-right"
+              }
+            ],
+            "card": {
+              "th": "15:00 น.",
+              "en": "3:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เค้กเอาไปให้ไม่ทัน... ใครมีกระดาษกับปากกาเมจิกบ้างลูก",
+            "en": "Too late to take her the cake... Who’s got paper and a marker pen?"
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษคนละแผ่น แผ่นละตัว! นักชกทุกท่าน เข้าประจำหน้าต่าง!",
+            "en": "One sheet each, one letter each! Fighters, to your windows!"
+          },
+          "who": "senior-hype",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "epic",
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันได้ตัวการันต์ค่ะ... มันสำคัญไหมคะ",
+            "en": "I’ve been given the full stop... Is that an important one?"
+          },
+          "who": "vip-client",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนยกปากการอ คุณเป็นคนบอกว่าให้เขียนอะไร",
+          "en": "They all hold up their pens and wait. You decide what it says."
+        },
+        "options": [
+          {
+            "id": "write-go",
+            "label": {
+              "th": "สู้ๆ พี่นก",
+              "en": "GO ON, NOK"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตา) เขาเอามือปิดปาก... เราเขียน \"สุ้ๆ\" ลูก สระผิด",
+                "en": "(squinting) She’s got her hand over her mouth... Dears, we’ve written “GO NO”."
+              },
+              "who": "auntie-sa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "write-ten",
+            "label": {
+              "th": "สิบปีแล้ว ขอบคุณนะ นก",
+              "en": "TEN YEARS. THANK YOU, NOK"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตา) เขาถอดแว่นเช็ด... คนสัมภาษณ์เขาหันมาดูด้วยลูก",
+                "en": "(squinting) She’s taken her glasses off to wipe them... The interviewer’s turned round to read it too."
+              },
+              "who": "auntie-sa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cake",
+      "name": {
+        "th": "ออฟฟิศ กับเค้กหนึ่งก้อน",
+        "en": "The office, and one cake"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "เทียนสิบเล่ม ป้าหาได้สาม ที่เหลือเป็นดินสอนะลูก",
+            "en": "It should be ten candles. I found three. The rest are pencils."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "right"
+              },
+              {
+                "who": "hr-head",
+                "spot": "centre"
+              },
+              {
+                "who": "vip-client",
+                "spot": "far-left"
+              }
+            ],
+            "show": "prop.candle-red",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนหน้าเค้กเขียนไว้คำเดียว \"นก\" ไม่มีคำว่าเอชอาร์ พี่นกอ่านคำนั้นอยู่นานมาก",
+            "en": "There is one word on the cake: “Nok”. It does not say HR. She takes a long time to read it."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงหาย) ...ดินสอติดไฟแล้วค่ะป้า",
+            "en": "(her voice has gone) ...The pencils are on fire, Auntie."
+          },
+          "who": "hr-head",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะที่กลั้นมาตั้งแต่เที่ยงหลุดออกมาหมด) ไม่ไหวแล้วค่ะ ไม่ไหวแล้ว",
+            "en": "(lets out the laugh she has been holding since noon) Oh, no. Oh, I can’t..."
+          },
+          "who": "vip-client",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "sound": "laugh"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สองโมงห้าสิบ ตึกตรงข้ามอยู่แค่ข้ามถนน",
+          "en": "Ten to three. The building opposite is only across the street."
+        },
+        "options": [
+          {
+            "id": "still-time",
+            "label": {
+              "th": "อีกสิบนาที ยังทันนะพี่นก",
+              "en": "Ten minutes. You could still make it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองประตู มองเค้ก) ...ขอโทรไปเลื่อนก่อน เค้กมันเลื่อนไม่ได้",
+                "en": "(looks at the door, looks at the cake) ...I’ll ring and move it. You can’t move a cake."
+              },
+              "who": "hr-head",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "giggle": -3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "slide-two",
+            "label": {
+              "th": "คุณวิคตอเรีย สไลด์แผ่นต่อไป... เค้ก ปลอดภัยร้อยเปอร์เซ็นต์",
+              "en": "Victoria, next slide: cake. One hundred percent safe"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เช็ดน้ำตา) เอาค่ะ... เซ็นตรงไหนคะ",
+                "en": "(wiping her eyes) Yes... Where do I sign?"
+              },
+              "who": "vip-client",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "giggle": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "first-slice",
+            "label": {
+              "th": "ชิ้นแรกให้พี่นก ชิ้นสองให้ไมโครเวฟ",
+              "en": "First slice for Nok. Second for the microwave"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "มันไม่กินเค้กหรอก... มันกินบริษัท",
+                "en": "It doesn’t eat cake... It eats companies."
+              },
+              "who": "hr-head",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "silence",
+      "name": {
+        "th": "ออฟฟิศ เงียบ",
+        "en": "The office, very quiet"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่มีใครพูดอะไร พี่บอลก็ไม่พากย์",
+            "en": "Nobody says a word. Not even Ball."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "hr-head",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บดินสอจากผมใส่ลิ้นชัก) ข้อมูลกลับมาครบแล้ว... ทุกคนทำงานต่อได้",
+            "en": "(takes the pencil out of her hair and puts it in a drawer) The data’s all back... You can get on with your work."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ป้ามาผิดเวลาเหรอลูก",
+            "en": "...Have I come at a bad time, dear?"
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าสาถือเค้กยืนอยู่ตรงประตู แล้วก็ค่อยๆ ถือกลับไป",
+            "en": "Auntie Sa stands in the doorway with the cake. Then, slowly, she carries it away again."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["shade"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "cover": {
+    "who": "hr-head",
+    "backdrop": "backdrop.office-meeting"
+  },
+  "endings": [
+    {
+      "id": "three-oclock",
+      "title": {
+        "th": "บ่ายสาม ตึกตรงข้าม",
+        "en": "Three O’Clock, Across the Street"
+      },
+      "text": {
+        "th": "พี่นกได้งาน ตั้งแต่นั้นทุกเที่ยงตรง หน้าต่างตึกตรงข้ามจะมีกระดาษแปะหนึ่งแผ่น เขียนว่า \"กินข้าวยัง\" แล้วคนทั้งชั้นก็แย่งปากกากันตอบ",
+        "en": "Nok gets the job. Ever since, at noon exactly, a sheet of paper goes up in a window across the street: “Eaten yet?” And the whole floor fights over the marker pen to answer."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "สะกดผิดอีกแล้วนะ ทั้งชั้นเลย",
+            "en": "You’ve spelt it wrong again. All of you."
+          },
+          "who": "hr-head",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เที่ยงตรงครับพี่นก! ยกใหม่!",
+            "en": "It’s noon, Nok! New round!"
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ding-again"]
+      },
+      "backdrop": "backdrop.job-interview"
+    },
+    {
+      "id": "no-rehearsal",
+      "title": {
+        "th": "ห้ามซ้อม",
+        "en": "No Rehearsals"
+      },
+      "text": {
+        "th": "คุณวิคตอเรียต่อสัญญาสองปี ขอผ่อนเป็นงวดเล็กๆ มีเงื่อนไขเดียว คุณต้องเป็นคนพรีเซนต์ทุกครั้ง ห้ามซ้อม และต้องมีอะไรหล่นจากจออย่างน้อยหนึ่งอย่าง",
+        "en": "Victoria renews for two years, in small instalments. She has one condition: you do every presentation, without rehearsing, and at least one thing must fall off the screen."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "รอบหน้า... ขอศูนย์สามตัวได้ไหมคะ",
+            "en": "Next time... could there be three zeros?"
+          },
+          "who": "vip-client",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "giggle",
+            "min": 4
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "ask-first",
+      "title": {
+        "th": "ถามน้องก่อน",
+        "en": "Ask the New One First"
+      },
+      "text": {
+        "th": "วันที่เก้าสิบ พี่นกเซ็นให้คุณผ่าน บนไมโครเวฟมีป้ายใหม่ \"ถามน้องก่อน\" ใบสมัครงานใบนั้นกลับเข้าลิ้นชัก เธอไม่ได้ล็อก และทั้งชั้นเลิกเรียกเธอว่าเอชอาร์",
+        "en": "On day ninety Nok signs you on. The microwave has a new notice: “Ask the new one first.” The CV goes back in its drawer. She does not lock it. And nobody on the floor calls her HR any more."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นปากกา) ตรงนี้ช่องเหตุผลที่รับเข้าทำงาน... พี่เขียนว่า \"ถามชื่อ\"",
+            "en": "(hands you the pen) Here’s “reason for hiring”... I’ve put: “Asks names.”"
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 0
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.job-interview"
+    },
+    {
+      "id": "two-boxes",
+      "title": {
+        "th": "กล่องสองใบ",
+        "en": "Two Boxes"
+      },
+      "text": {
+        "th": "คุณไม่ผ่านทดลองงาน พี่นกเซ็นใบนั้นเป็นใบสุดท้าย แล้วเก็บของของตัวเองใส่กล่องอีกใบ ลิฟต์ลงสิบสองชั้น มีกล่องสองใบ ไม่มีใครลงมาส่ง",
+        "en": "You do not pass your trial. It is the last form Nok signs. Then she packs a box of her own. The lift goes down twelve floors with two boxes in it. Nobody has come to see them off."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...ข้าวไข่เจียวน่ะ ได้กินหรือยัง",
+            "en": "...That omelette. Did you ever get to eat it?"
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.elevator-inside"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไมโครเวฟ",
+        "en": "microwave"
+      },
+      {
+        "th": "ปลั๊ก",
+        "en": "plug"
+      },
+      {
+        "th": "เที่ยงตรง",
+        "en": "noon"
+      },
+      {
+        "th": "ข้าวกล่อง",
+        "en": "lunch box"
+      },
+      {
+        "th": "ซ้อมหนีไฟ",
+        "en": "fire drill"
+      },
+      {
+        "th": "ตู้เย็น",
+        "en": "fridge"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ลบ",
+        "en": "delete"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ลาออก",
+        "en": "resign"
+      },
+      {
+        "th": "ไม่รู้",
+        "en": "no idea"
+      },
+      {
+        "th": "หลับ",
+        "en": "asleep"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "three-oclock": {
+      "th": "กระดาษในเครื่องพิมพ์เป็นของใคร ปฏิทินวันนี้วงแดงเพราะอะไร แล้วปุ่มแรกที่คุณกด ยังใช้ได้อยู่",
+      "en": "Whose page was in the printer? Why is today circled? And the first button you pressed still works"
+    },
+    "no-rehearsal": {
+      "th": "ลูกค้ากลั้นขำมาตั้งแต่เที่ยง ช่วยเธอหน่อย",
+      "en": "The client has been holding it in since noon. Help her"
+    },
+    "ask-first": {
+      "th": "หยุดไฟล์สุดท้ายไว้ ก่อนที่ทั้งชั้นจะอ่านจบ",
+      "en": "Stop that last file before the whole floor has read it"
+    },
+    "two-boxes": {
+      "th": "อ่านชื่อบนจอให้ทั้งชั้นฟัง",
+      "en": "Read out the name on the screen for the whole floor to hear"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-rooftop-headhunter-whistleblower",
+    "line": {
+      "th": "เย็นนั้นมีข้อความจากเบอร์แปลก \"ได้ยินว่าคุณล้มบริษัทด้วยไข่เจียว สนใจขึ้นมาคุยเรื่องงานบนดาดฟ้าไหม\"",
+      "en": "That evening a strange number texts you: “I hear you brought down a company with an omelette. Care to come up to the roof and talk about a job?”"
+    }
+  }
+}

@@ -1,0 +1,2921 @@
+{
+  "title": {
+    "th": "คิสแคมจับผิดคู่",
+    "en": "The Kiss Cam Caught the Wrong Couple"
+  },
+  "tagline": {
+    "th": "ขึ้นจอยักษ์กับคนที่ไม่ใช่แฟน และเรื่องนี้ต้องเล่าถอยหลัง",
+    "en": "On the big screen with somebody else. This one has to be told backwards"
+  },
+  "synopsis": {
+    "th": "คุณบอกแฟนว่าเฝ้าไข้ยายอยู่บ้าน แล้วหน้าคุณก็ขึ้นจอสูงสิบเมตรในหัวใจสีชมพู ข้างคนที่ไม่ใช่เธอ เรื่องนี้ต้องเล่าถอยหลัง",
+    "en": "You told your girlfriend that you were at home, nursing Granny. Then your face appears ten metres high in a pink heart, next to somebody else. This one has to be told backwards."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "opal-girlfriend",
+      "name": {
+        "th": "โอปอ",
+        "en": "Opal"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "แฟนคุณ ปากไวและตลก แต่พอเสียใจจริงจะพิมพ์ทีละคำ",
+        "en": "Your girlfriend. Quick and funny, but when she’s really hurt she texts one word at a time"
+      },
+      "secret": {
+        "th": "เป็นคนพายายคุณไปหาหมอทุกเดือน",
+        "en": "She’s the one who takes your granny to the doctor every month"
+      }
+    },
+    {
+      "id": "taengthai-bestfriend",
+      "name": {
+        "th": "แตงไทย",
+        "en": "Taengthai"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "เพื่อนสมัยมัธยม ขอโทษทุกประโยค รวมทั้งประโยคที่ขอโทษไปแล้ว",
+        "en": "A friend from school. Apologises in every sentence, including for the last apology"
+      },
+      "secret": {
+        "th": "เรียนพยาบาลปีสี่ ในกระเป๋ามีเครื่องวัดชีพจร",
+        "en": "In her last year of nursing school. There’s a pulse meter in her bag"
+      }
+    },
+    {
+      "id": "granny-jaew",
+      "name": {
+        "th": "ยายแจ๋ว",
+        "en": "Granny Jaew"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "อายุเจ็ดสิบสี่ แซวเก่ง ร้องเพลงได้ทุกท่อน ยกเว้นท่อนเดียว",
+        "en": "Seventy-four, a tease, and knows every line of every song. Except for one"
+      },
+      "secret": {
+        "th": "ซื้อตั๋วสองใบ ทั้งที่ชวนใครไปไม่ได้แล้ว",
+        "en": "Bought two tickets, though there’s nobody left to take"
+      }
+    },
+    {
+      "id": "mike-ex",
+      "name": {
+        "th": "ไมค์",
+        "en": "Mike"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "แฟนเก่าแตงไทย พูดเหมือนพิธีกร ถ่ายคลิปตลอดเวลา",
+        "en": "Taengthai’s ex. Talks like a TV host, and never stops filming"
+      },
+      "secret": {
+        "th": "คลิปของเขาไม่เคยมีคนดูเกินสี่สิบคน",
+        "en": "None of his clips has ever had more than forty views"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "faith",
+      "label": {
+        "th": "โอปอยังฟังอยู่",
+        "en": "Opal is still listening"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อบอกเธอก่อนที่เธอจะไปรู้เอง",
+        "en": "Rises when you tell her things before she finds out"
+      }
+    },
+    {
+      "id": "promise",
+      "label": {
+        "th": "คำสัญญาของยาย",
+        "en": "Granny’s promise"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้คืนนี้เป็นของยาย",
+        "en": "Rises when you make tonight hers"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "kiss",
+      "name": {
+        "th": "สนามกีฬา แถว F",
+        "en": "The stadium, row F"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าคุณสูงสิบเมตร อยู่ในหัวใจสีชมพู คนสามหมื่นคนกรี๊ด",
+            "en": "Your face is ten metres high, inside a pink heart. Thirty thousand people are screaming."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "neon",
+            "music": "romantic",
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "love",
+                "power": "strong"
+              },
+              {
+                "id": "confetti"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ],
+            "ms": 5000,
+            "card": {
+              "th": "22:14 น.",
+              "en": "10:14 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือมือถือถ่าย) มาแล้วครับทุกคน! คู่รักแถว F! จะจูบ หรือไม่จูบ!",
+            "en": "(filming on his phone) HERE they are, everybody! The lovebirds of row F! WILL they kiss? WON’T they?"
+          },
+          "who": "mike-ex",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mike-ex",
+                "spot": "far-right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตัวแข็ง) ขอโทษนะ ขอโทษจริงๆ ขอโทษที่ตัวแข็ง",
+            "en": "(frozen) Sorry. I’m so sorry. Sorry for freezing."
+          },
+          "who": "taengthai-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "taengthai-bestfriend",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในใจ) ยิ้มไว้ก่อน ...ไม่สิ ยิ้มแล้วยิ่งเหมือนคู่รัก ...ทำหน้าเศร้าดีไหม ...ไม่สิ เหมือนทะเลาะกัน",
+            "en": "(thinking) Smile. ...No, that makes us look like a couple. ...Look sad? ...No, now it looks like a lovers’ tiff."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "ms": 7600,
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือถือคุณสั่น โอปอ: \"เฝ้าไข้\" ...โอปอ: \"ยาย\" ...โอปอ: \"ที่\" ...โอปอ: \"คอนเสิร์ต\"",
+            "en": "Your phone buzzes. Opal: “Nursing”. ...Opal: “Granny”. ...Opal: “at a”. ...Opal: “concert”."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "message"
+              },
+              {
+                "id": "message",
+                "at": 0.35
+              },
+              {
+                "id": "message",
+                "at": 0.6
+              },
+              {
+                "id": "message",
+                "at": 0.85
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 7000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนสามหมื่นคนตะโกนว่า จูบ จูบ กล้องไม่ขยับ โอปอกำลังดูไลฟ์อยู่",
+          "en": "Thirty thousand people are chanting: kiss, kiss. The camera isn’t moving. And Opal is watching the live stream."
+        },
+        "options": [
+          {
+            "id": "wave-opal",
+            "label": {
+              "th": "(โบกมือให้กล้อง ทำปากว่า \"โอปอ\")",
+              "en": "(Wave to the camera, and mouth “Opal”)"
+            },
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "โอปอ: \"อย่า\" ...โอปอ: \"โบก\"",
+                "en": "Opal: “Don’t”. ...Opal: “wave”."
+              }
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hide-light",
+            "label": {
+              "th": "(เอาที่คาดผมไฟกะพริบบังหน้า)",
+              "en": "(Hide behind the blinking hair band)"
+            },
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "เขินครับ! น่ารักมากครับทุกคน!",
+                "en": "SHY! Isn’t that ADORABLE, everybody!"
+              },
+              "who": "mike-ex",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "point-back",
+            "label": {
+              "th": "(ชี้ไปที่แถวข้างหลัง) ผิดคู่!",
+              "en": "(Point at the row behind) Wrong couple!"
+            },
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "ขอโทษนะ เขาคิดว่าเราทะเลาะกันแล้วน่ะ ขอโทษ",
+                "en": "Sorry, I think they think we’re having a fight. Sorry."
+              },
+              "who": "taengthai-bestfriend",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "band",
+          "asset": "prop.hologram",
+          "name": {
+            "th": "ที่คาดผมไฟกะพริบ",
+            "en": "The blinking hair band"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หลอดไฟเล็กๆ เรียงเป็นตัวหนังสือ เก่าจนติดบ้างดับบ้าง ปี 1979 ชื่อวงเดียวกับที่อยู่บนเวทีตอนนี้",
+            "en": "Tiny bulbs spell out some letters. It’s so old that half of them flicker. 1979, and the name of the band that is on the stage right now"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "rewind",
+      "name": {
+        "th": "ถอยหลังไปหนึ่งนาที",
+        "en": "One minute earlier"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ภาพถอยหลัง หัวใจสีชมพูหุบกลับ เสียงกรี๊ดไหลย้อนลงคอคนสามหมื่นคน",
+            "en": "Everything runs backwards. The pink heart folds itself up. The scream slides back down thirty thousand throats."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "mystery",
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5200,
+            "card": {
+              "th": "22:13 น.",
+              "en": "10:13 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โอ๊ย เท้ายายบวมเป็นขนมปัง ที่นั่งนี้แคบ แลกกันหน่อยเร็ว ไปนั่งตรงนั้น",
+            "en": "Ooh, my feet are swollen up like bread rolls. This seat’s too narrow. Quick, swap with me. You sit over there."
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "left"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "sound": "groan",
+              "tone": "playful"
+            },
+            "moves": [
+              {
+                "who": "granny-jaew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -22,
+                    "y": 0,
+                    "size": 98
+                  },
+                  {
+                    "at": 1,
+                    "x": -30,
+                    "y": 0,
+                    "size": 96
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกไปนั่งที่ 42 ข้างแตงไทย) ยายโอเคนะ",
+            "en": "(moves to seat 42, next to Taengthai) Are you all right, Granny?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โอเค้! ...(มองเบาะว่างที่ตัวเองเพิ่งลุก แล้วลูบมันหนึ่งที)",
+            "en": "Oh-KAY! ...(looks at the seat she has just left, and strokes it, once)"
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องคอนเสิร์ตกำลังกวาดมาทางนี้ช้าๆ เหมือนมันรู้ว่าจะไปไหน",
+          "en": "The big camera is sweeping this way, slowly, as if it knew where it was going."
+        },
+        "options": [
+          {
+            "id": "ask-seat",
+            "label": {
+              "th": "ยาย ทำไมลูบเบาะ",
+              "en": "Granny, why did you stroke that seat?"
+            },
+            "next": "mike-hour",
+            "reply": {
+              "say": {
+                "th": "ปัดฝุ่น ...ปัดฝุ่นเฉยๆ",
+                "en": "Dust. ...It was only dust."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "rub-feet",
+            "label": {
+              "th": "(ถอดรองเท้าตัวเองให้ยายใส่)",
+              "en": "(Give her your own shoes)"
+            },
+            "next": "mike-hour",
+            "reply": {
+              "say": {
+                "th": "ใหญ่เป็นเรือเลย! ...อุ่นดี",
+                "en": "They’re like BOATS! ...Nice and warm, though."
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 1,
+              "faith": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "text-now",
+            "label": {
+              "th": "(เปิดแชตโอปอ เริ่มพิมพ์ความจริง)",
+              "en": "(Open the chat with Opal, and begin to type the truth)"
+            },
+            "next": "mike-hour",
+            "reply": {
+              "say": {
+                "th": "พิมพ์ได้คำว่า \"คือว่า\" แล้วหัวใจสีชมพูก็ขึ้นจอ",
+                "en": "You get as far as “So, the thing is”. Then the pink heart comes up."
+              }
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stub",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วที่นั่ง 41 และ 42",
+            "en": "The tickets for seats 41 and 42"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ซื้อเมื่อเดือนมีนาคม สองใบ ใบหนึ่งเขียนด้วยดินสอว่า \"แจ๋ว\" อีกใบเขียนว่า \"คุณ\"",
+            "en": "Bought in March. Two of them. On one is written, in pencil, “Jaew”. On the other: “Him”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "mike-hour",
+      "name": {
+        "th": "ถอยหลังไปหนึ่งชั่วโมง",
+        "en": "One hour earlier"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "แตงไทย! บังเอิญจัง! นี่เหรอคนใหม่ เบิกความต่อหน้ากล้องหน่อยครับ คบกันนานหรือยัง",
+            "en": "TAENGTHAI! What a coincidence! And this is the new one? Tell the camera: how long have you two been together?"
+          },
+          "who": "mike-ex",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "mike-ex",
+                "spot": "right"
+              },
+              {
+                "who": "taengthai-bestfriend",
+                "spot": "left"
+              }
+            ],
+            "shots": ["whip"],
+            "ms": 6800,
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "21:10 น.",
+              "en": "9:10 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะ เราไม่ได้— นี่คือ— ขอโทษ— ใช่! แฟน! ขอโทษ!",
+            "en": "Sorry, we’re not— this is— sorry— YES! We’re together! SORRY!"
+          },
+          "who": "taengthai-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในใจ) ...อะไรนะ",
+            "en": "(thinking) ...What?"
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ขอร้อง เขาบอกทุกคนว่าเราเลิกแล้วร้องไห้มาหกเดือน ...เราร้องแค่สี่",
+            "en": "(whispering) PLEASE. He tells everybody that I cried for six months. ...It was only four."
+          },
+          "who": "taengthai-bestfriend",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6200,
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกมาระหว่างคุณสองคน) สี่เดือนก็เยอะแล้วลูก ยายร้องให้คนที่ดีกว่านี้ตั้งเยอะ ยังไม่ถึงอาทิตย์เลย",
+            "en": "(leaning in between the two of you) Four is plenty, dear. I’ve cried over far better men, and never for as much as a week."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "near"
+              }
+            ],
+            "ms": 7400,
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์ยื่นมือถือมาใกล้จนเห็นขนจมูกคุณ เขาไลฟ์อยู่ คนดูสามสิบเก้าคน",
+          "en": "Mike pushes the phone up your nose. He’s live. Thirty-nine people are watching."
+        },
+        "options": [
+          {
+            "id": "play-along",
+            "label": {
+              "th": "หกปีแล้ว นี่ลูกคนที่สอง (ชี้ยาย)",
+              "en": "Six years. This is our second child (point at Granny)"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "แม่ หิวข้าว",
+                "en": "Mama, I’m HUNGRY."
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-friend",
+            "label": {
+              "th": "เพื่อนกัน และเพื่อนคนนี้เก่งที่สุดที่รู้จัก",
+              "en": "We’re friends. She’s the best person I know"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(หยุดขอโทษไปสามวินาทีเต็ม)",
+                "en": "(stops apologising for three whole seconds)"
+              },
+              "who": "taengthai-bestfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "views-count",
+            "label": {
+              "th": "สามสิบเก้าคนนี่ รวมแม่ด้วยหรือเปล่า",
+              "en": "Thirty-nine. Does that include your mum?"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "...แม่กดดูสองเครื่อง",
+                "en": "...She watches on two phones."
+              },
+              "who": "mike-ex",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "promise": 1,
+              "faith": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mike-ex",
+          "believed": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "โอเคครับ ...แตงไทยดูดีขึ้นนะ (ลดมือถือลงนิดหนึ่ง)",
+                "en": "Okay. ...You look well, Taengthai. (lowers the phone a little)"
+              },
+              "who": "mike-ex",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            }
+          },
+          "doubted": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "ฟังดูไม่จริงเลยครับทุกคน! ผมจะตามคู่นี้ทั้งคืน!",
+                "en": "I’m not CONVINCED, everybody! I’ll be on these two all night!"
+              },
+              "who": "mike-ex",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "ถอยหลังไปสามชั่วโมง",
+        "en": "Three hours earlier"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "(วัดชีพจรยาย) แปดสิบสอง ความดันปกติค่ะ ขอโทษนะคะที่มือเย็น",
+            "en": "(taking Granny’s pulse) Eighty-two. Blood pressure’s normal. Sorry about my cold hands."
+          },
+          "who": "taengthai-bestfriend",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "evening",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "taengthai-bestfriend",
+                "spot": "left"
+              },
+              {
+                "who": "granny-jaew",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "ms": 6200,
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "19:20 น.",
+              "en": "7:20 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่ไม่ใช่ไปรบ ไปฟังเพลง! (คาดที่คาดผม กดสวิตช์ ติดครึ่งเดียว) ยังใช้ได้!",
+            "en": "I’m not going to WAR, I’m going to hear some music! (puts on the hair band, and presses the switch; half of it lights up) Still works!"
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sparks",
+                "power": "soft"
+              }
+            ],
+            "ms": 6800,
+            "voice": {
+              "tone": "happy",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โอปอโทรเข้า จอขึ้นรูปเธอทำหน้าหมู ยายเห็น ยายส่ายหน้าแรงมาก",
+            "en": "Opal is calling. The screen shows her with a pig’s nose. Granny sees it, and shakes her head very hard."
+          },
+          "stage": {
+            "effects": [],
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับสาย) ฮัลโหล... อยู่บ้าน... เฝ้ายาย",
+            "en": "(picks up) Hello... I’m at home... with Granny."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายเป็นไงบ้าง ให้โอปอไปช่วยไหม ต้มข้าวต้มไว้แล้วนะ",
+            "en": "How is she? Shall I come over? I’ve made her some rice soup."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "opal-girlfriend",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายพนมมือไหว้คุณ เงียบๆ ใต้ไฟกะพริบครึ่งดวง",
+          "en": "Granny puts her hands together, and begs you without a sound. Half her hair band blinks."
+        },
+        "options": [
+          {
+            "id": "half-true",
+            "label": {
+              "th": "ยายมีไข้นิดหน่อย แต่อารมณ์ดีมาก",
+              "en": "She’s a bit feverish. But she’s in very good spirits"
+            },
+            "next": "dress",
+            "reply": {
+              "say": {
+                "th": "ดีแล้ว ...บอกยายนะว่าโอปอคิดถึง",
+                "en": "Good. ...Tell her I miss her."
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 2,
+              "faith": -1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-later",
+            "label": {
+              "th": "มีเรื่องอยากเล่า แต่ขอเล่าพรุ่งนี้ได้ไหม",
+              "en": "There’s something I want to tell you. Can it wait until tomorrow?"
+            },
+            "next": "dress",
+            "reply": {
+              "say": {
+                "th": "...ได้ ...เรื่องดีหรือไม่ดี",
+                "en": "...All right. ...Is it good or bad?"
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bad-line",
+            "label": {
+              "th": "ฮัลโหล? ไม่ได้ยินเลย ครอก ครอก",
+              "en": "Hello? I can’t hear you. Kkkrrrk"
+            },
+            "next": "dress",
+            "reply": {
+              "say": {
+                "th": "ทำเสียงคลื่นแทรกด้วยปากเหรอ",
+                "en": "Are you making that noise with your mouth?"
+              },
+              "who": "opal-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 1,
+              "faith": -1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pillbox",
+          "asset": "prop.pill-bottle",
+          "name": {
+            "th": "กล่องยาในกระเป๋าแตงไทย",
+            "en": "The pill box in Taengthai’s bag"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ยาหัวใจแบ่งไว้ตามชั่วโมง ข้างในฝาเขียนด้วยลายมือโอปอ \"เม็ดสีขาวหลังอาหารนะยาย รัก โอปอ\"",
+            "en": "Heart pills, sorted by the hour. Inside the lid, in Opal’s handwriting: “White one after food, Granny! Love, Opal”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "dress",
+      "name": {
+        "th": "ถอยหลังไปอีกสองชั่วโมง",
+        "en": "Two hours before that"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "บนเตียงยายมีชุดกองอยู่เก้าชุด ทุกชุดถูกลองแล้ว และทุกชุดถูกว่าแล้ว",
+            "en": "There are nine dresses in a heap on Granny’s bed. She has tried on every one of them, and told every one of them off."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 6200,
+            "card": {
+              "th": "17:30 น.",
+              "en": "5:30 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หมุนตัวหน้ากระจก) ชุดนี้แก่ไปไหม",
+            "en": "(turning round at the mirror) Does this one make me look old?"
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายเจ็ดสิบสี่",
+            "en": "Granny, you’re seventy-four."
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "gap": "none",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ใช่ไง! แล้วถ้าเขาจำไม่ได้ล่ะ!",
+            "en": "EXACTLY! What if he doesn’t recognise me!"
+          },
+          "who": "granny-jaew",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายเงียบไป เหมือนเพิ่งได้ยินตัวเองพูด",
+            "en": "She stops, as if she had only just heard herself."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือยายยังจับกระดุมเม็ดบนอยู่ กลัดไม่เข้าสักที",
+          "en": "Her fingers are still on the top button. It won’t go in."
+        },
+        "options": [
+          {
+            "id": "do-button",
+            "label": {
+              "th": "(กลัดกระดุมให้) จำได้สิ ใครจะลืม",
+              "en": "(Do up the button) Of course he will. Who could forget you?"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "...ปากหวานเหมือนใครนะ",
+                "en": "...Now, where do you get THAT from?"
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-he",
+            "label": {
+              "th": "ยาย ...เขาไหน",
+              "en": "Granny. ...Who’s “he”?"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "นักร้องไง! นักร้อง! (หันหนีไปหารองเท้า)",
+                "en": "The SINGER! I mean the singer! (turns away to look for her shoes)"
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-opal-dress",
+            "label": {
+              "th": "เรื่องชุดต้องถามโอปอ โอปอเก่งกว่า",
+              "en": "You need Opal for this. She’s better at dresses"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "...เด็กคนนั้นจะเลือกชุดที่มีกระเป๋า ใส่ยา",
+                "en": "...That girl would pick one with pockets. For the pills."
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter",
+      "name": {
+        "th": "ถอยหลังไปหนึ่งอาทิตย์",
+        "en": "One week earlier"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "บ้านยาย บ่ายวันเสาร์ ยายนั่งเขียนจดหมาย ลบ เขียนใหม่ ลบ ข้างๆ มีรูปชายหนุ่มถือกีตาร์ไม่เป็น",
+            "en": "Granny’s house, on a Saturday afternoon. She’s writing a letter. She rubs it out, writes it again, rubs it out. Beside her is the picture of a young man who’s holding a guitar the wrong way round."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 9000,
+            "card": {
+              "th": "เจ็ดวันก่อน",
+              "en": "Seven days ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตาแกจีบยายที่คอนเสิร์ตวงนี้ ปีสองสองนู่น เขาบอกว่า \"สักวันพี่จะพาแจ๋วขึ้นจอ\" ...สมัยนั้นยังไม่มีจอเลย",
+            "en": "Your grandpa courted me at this band’s concert. Way back in ’79. “One day I’ll get you up on the big screen, Jaew,” he said. ...They didn’t even have screens in those days."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "centre"
+              }
+            ],
+            "ms": 10000,
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาก็ไปเสียก่อน เดือนมีนา ...ตั๋วเพิ่งมาถึงวันรุ่งขึ้น",
+            "en": "And then he went and left. In March. ...The tickets came the day after."
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 7000,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าบอกใครนะ พ่อแกจะห้าม โอปอยิ่งห้ามใหญ่ เด็กคนนั้นนับยายายเป็นเม็ดๆ",
+            "en": "Don’t tell anybody. Your father would forbid it. Opal even more: that girl counts my pills one by one."
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6200,
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายยื่นจดหมายให้ บนซองเขียนถึงวงดนตรี ยายขอแค่ \"ช่วยส่งให้หน่อย\"",
+          "en": "She holds out the letter. It’s addressed to the band. “Just post it for me,” she says."
+        },
+        "options": [
+          {
+            "id": "promise-no",
+            "label": {
+              "th": "สัญญา ไม่บอกใคร",
+              "en": "I promise. Nobody"
+            },
+            "next": "march",
+            "reply": {
+              "say": {
+                "th": "(ถอนใจยาว เหมือนวางตะกร้าหนัก) ...ขอบใจ",
+                "en": "(a long sigh, like somebody putting down a heavy basket) ...Thank you."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-one",
+            "label": {
+              "th": "บอกโอปอคนเดียวได้ไหม เธอไม่ห้ามหรอก เธอจะไปด้วย",
+              "en": "Can I tell Opal? Only her. She won’t forbid it. She’ll want to come"
+            },
+            "next": "march",
+            "reply": {
+              "say": {
+                "th": "...ตั๋วมีสองใบเอง (มองรูป) ...ให้ยายคิดก่อน",
+                "en": "...There are only two tickets. (looks at the picture) ...Let me think about it."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2,
+              "promise": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hold-guitar",
+            "label": {
+              "th": "ตาถือกีตาร์กลับด้านนี่",
+              "en": "He’s got that guitar upside down"
+            },
+            "next": "march",
+            "reply": {
+              "say": {
+                "th": "เล่นไม่เป็นหรอก! ยืมเขามาจีบสาว! ...เล่นไม่เป็นจนวันตาย",
+                "en": "He couldn’t play! He’d borrowed it to impress the girls! ...He couldn’t play it to his dying day."
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "band-letter",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "จดหมายถึงวงดนตรี",
+            "en": "The letter to the band"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ที่นั่ง F41 กับ F42 สี่ทุ่มสิบสี่ เพลงที่สาม ช่วยหันกล้องมาหน่อยได้ไหม คนข้างฉันจะไม่อยู่ แต่เขาเคยสัญญาไว้\"",
+            "en": "“Row F, seats 41 and 42, at fourteen minutes past ten, in the third song. Would you turn the camera our way? The one beside me won’t be there. But he did promise”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "name": {
+        "th": "ถอยหลังไปเมื่อเช้า",
+        "en": "That morning"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(นับเม็ดยาใส่กล่อง) จันทร์ อังคาร พุธ ...ยายชอบแอบทิ้งเม็ดสีขาว ต้องเขียนไว้ในฝา",
+            "en": "(counting pills into a box) Monday, Tuesday, Wednesday... Granny likes to throw the white ones away. I have to write it in the lid."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "rain",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "opal-girlfriend",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 7600,
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "09:00 น. เช้าวันเดียวกัน",
+              "en": "9 a.m. the same day"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องทำก็ได้ เป็นยายเรา",
+            "en": "You don’t have to do that. She’s my granny."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายโอปอไม่อยู่แล้วนี่ ...ขอยืมหน่อย",
+            "en": "Mine’s gone. ...Let me borrow yours."
+          },
+          "who": "opal-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้ว่างไหม มีคอนเสิร์ตวงเก่าๆ ที่ยายชอบ โอปอจองไม่ทัน เสียดาย อยากพายายไป",
+            "en": "Are you free tonight? That old band Granny loves is playing. I was too late for tickets. Such a shame. I’d have loved to take her."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "ms": 7400,
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝนตกเบาๆ ตั๋วสองใบอยู่ในกระเป๋าเสื้อคุณ มันร้อนเหมือนเตารีด",
+          "en": "Soft rain. There are two tickets in your shirt pocket. They’re as hot as an iron."
+        },
+        "options": [
+          {
+            "id": "swallow-it",
+            "label": {
+              "th": "คืนนี้... เฝ้ายายน่ะ ไม่ค่อยสบาย",
+              "en": "Tonight... I’m looking after Granny. She isn’t very well"
+            },
+            "next": "march",
+            "reply": {
+              "say": {
+                "th": "เป็นอะไร?! ทำไมไม่บอกโอปอ!",
+                "en": "What’s wrong with her? Why didn’t you TELL me?"
+              },
+              "who": "opal-girlfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "promise": 1,
+              "faith": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "nearly-told",
+            "label": {
+              "th": "โอปอ... ถ้ามีคนขอให้เก็บความลับไว้ เธอจะโกรธไหม",
+              "en": "Opal... if somebody asked me to keep a secret, would you be angry?"
+            },
+            "next": "march",
+            "reply": {
+              "say": {
+                "th": "...ขึ้นอยู่กับว่า เขาขอเพราะกลัวโอปอ หรือเพราะห่วงโอปอ",
+                "en": "...It depends. Are they afraid of me, or afraid for me?"
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "change-topic",
+            "label": {
+              "th": "เม็ดสีขาวรสอะไร",
+              "en": "What do the white ones taste like?"
+            },
+            "next": "march",
+            "reply": {
+              "say": {
+                "th": "ห้ามชิม!",
+                "en": "Do NOT try them!"
+              },
+              "who": "opal-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "march",
+      "name": {
+        "th": "ถอยหลังไปเก้าเดือน",
+        "en": "Nine months earlier"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "เดือนมีนาคม บ้านยังมีรองเท้าแตะผู้ชายอยู่หน้าประตู ยังไม่มีใครกล้าเก็บ",
+            "en": "March. There’s still a pair of men’s sandals by the door. Nobody has dared to put them away."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 7000,
+            "card": {
+              "th": "เดือนมีนาคม",
+              "en": "In March"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กริ่งดัง บุรุษไปรษณีย์ยื่นซองให้ \"ของคุณตาครับ เซ็นรับด้วย\"",
+            "en": "The bell rings. The postman holds out an envelope. “For your husband. Sign here, please.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เซ็นชื่อ เซ็นเป็นชื่อเขา เหมือนที่เซ็นมาห้าสิบปี)",
+            "en": "(signs for it; she signs his name, as she has for fifty years)"
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั๋วสองใบ ...ไอ้แก่ มันแอบซื้อไว้ (หัวเราะ แล้วนั่งลงตรงบันได) ...ซื้อแล้วไม่รอไปด้วยกัน",
+            "en": "Two tickets. ...The old rascal. He bought them behind my back. (laughs, and sits down on the steps) ...And then he didn’t wait to go with me."
+          },
+          "who": "granny-jaew",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 9200,
+            "voice": {
+              "sound": "laugh",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณนั่งลงข้างยาย ลมพัดรองเท้าแตะข้างหนึ่งพลิก",
+          "en": "You sit down beside her. The wind turns over one of the sandals."
+        },
+        "options": [
+          {
+            "id": "set-sandal",
+            "label": {
+              "th": "(ลุกไปวางรองเท้าแตะให้คู่กันเหมือนเดิม)",
+              "en": "(Get up, and put the sandals side by side again)"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "...ขอบใจลูก วางไว้งั้นแหละ",
+                "en": "...Thank you, love. Leave them just like that."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-with",
+            "label": {
+              "th": "งั้นไปกัน ที่นั่งเขาไม่ต้องให้ใคร",
+              "en": "Then let’s go. His seat needn’t go to anybody"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "...เออ ไปบอกเขาด้วย ว่ามาแล้วนะ",
+                "en": "...Yes. I’ll tell him I came."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "which-song",
+            "label": {
+              "th": "เพลงไหนที่ตาร้องเพี้ยนที่สุด",
+              "en": "Which song did he murder the worst?"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "ทุกเพลง! ...แต่เพลงที่สามนี่ หมาหอนทั้งซอย",
+                "en": "ALL of them! ...But the third one set every dog in the street howling."
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 1,
+              "faith": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "envelope",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองจดหมายของตา",
+            "en": "Grandpa’s envelope"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หลังซองมีลายมือโย้เย้ \"ห้ามแจ๋วเปิดก่อนวันเกิด\" วันเกิดยายอยู่ในเดือนธันวา ตรงกับวันบนตั๋วพอดี",
+            "en": "On the back, in a shaky hand: “Jaew is NOT to open this before her birthday.” Her birthday is in December. It’s the date on the tickets"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": {
+        "th": "เดินหน้า",
+        "en": "Forward again"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ภาพหมุนกลับมาข้างหน้า หัวใจสีชมพูกางออก สามหมื่นคนกรี๊ด ...แล้วกล้องก็เลื่อนผ่านไป เพลงที่สามจบ",
+            "en": "Time runs forwards. The pink heart opens. Thirty thousand people scream. ...And the camera moves on. The third song is over."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "love",
+                "power": "soft"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 7000,
+            "card": {
+              "th": "22:15 น.",
+              "en": "10:15 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อ้าว (ยังยิ้มค้าง มือยังจัดผมอยู่) ...ผ่านไปแล้วเหรอ",
+            "en": "...Oh. (still smiling; her hand’s still on her hair) ...Has it gone already?"
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "left"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 6400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) เมื่อกี้กล้องหาที่นั่ง 41 กับ 42 ...ที่เราแลกกับยาย ...ขอโทษ ขอโทษจริงๆ",
+            "en": "(whispering) That camera was looking for 41 and 42. ...The ones we swapped with her. ...I’m sorry. I really am."
+          },
+          "who": "taengthai-bestfriend",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "taengthai-bestfriend",
+                "spot": "right"
+              }
+            ],
+            "ms": 7400,
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองตั๋วในมือยาย 41 ...42 ...แล้วมองที่นั่งที่ตัวเองเพิ่งลุกมา)",
+            "en": "(looks at the tickets in her hand: 41... 42... and then at the seat you have just got up from)"
+          },
+          "who": "you",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดที่คาดผม กดปิดไฟ) เอาเถอะ เขาคงติดธุระ ...กลับบ้านกัน",
+            "en": "(takes off the hair band, and switches it off) Never mind. I expect he was busy. ...Let’s go home."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 6000,
+            "voice": {
+              "tone": "soft",
+              "sound": "sigh",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลืออีกสองเพลง โอปอเลิกพิมพ์แล้ว จอแชตขึ้นว่า \"อ่านแล้ว\" เฉยๆ",
+          "en": "There are two songs left. Opal has stopped texting. It only says “Read”."
+        },
+        "options": [
+          {
+            "id": "call-opal",
+            "label": {
+              "th": "(โทรหาโอปอ เดี๋ยวนี้)",
+              "en": "(Ring Opal. Right now)"
+            },
+            "next": "opal-here",
+            "reply": {
+              "say": {
+                "th": "เสียงรอสาย ...แล้วเสียงริงโทนของโอปอดังขึ้น ข้างหลังคุณ",
+                "en": "It rings. ...And Opal’s ringtone starts to play, just behind you."
+              }
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "run-camera",
+            "label": {
+              "th": "(วิ่งไปหาห้องควบคุมกล้อง)",
+              "en": "(Run for the camera control room)"
+            },
+            "next": "control",
+            "reply": {
+              "say": {
+                "th": "ยายอยู่กับเรา! ไปเลย! ไม่ขอโทษแล้ว!",
+                "en": "I’ve got her! GO! And I’m NOT sorry!"
+              },
+              "who": "taengthai-bestfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sit-with",
+            "label": {
+              "th": "(นั่งลงที่ 42 จับมือยาย) อีกสองเพลง ฟังให้จบก่อน",
+              "en": "(Sit down in 42, and take her hand) Two more songs. Let’s hear them first"
+            },
+            "next": "opal-here",
+            "reply": {
+              "say": {
+                "th": "...มือเหมือนตาแกเลย",
+                "en": "...You’ve got his hands."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "control",
+      "name": {
+        "th": "ห้องควบคุมภาพ",
+        "en": "The control room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูเขียนว่า ห้ามเข้า คุณเข้า มีจอสี่สิบจอ และชายคนหนึ่งกำลังกินบะหมี่",
+            "en": "The door says No Entry. You enter. There are forty screens, and a man eating noodles."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "(อยู่ข้างหลังคุณ หอบ ยังไลฟ์อยู่) ผมตามมา... คู่นี้มีพิรุธครับทุกคน",
+            "en": "(behind you, out of breath, still live) I followed you... There’s something FISHY here, everybody..."
+          },
+          "who": "mike-ex",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mike-ex",
+                "spot": "right"
+              }
+            ],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "sound": "gasp",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอที่สิบเจ็ด ยายกำลังคืนแท่งไฟให้คนข้างๆ แล้วขอบคุณเขา บนจอที่สิบแปด โอปอกำลังวิ่งฝ่าฝน",
+            "en": "On screen seventeen Granny is giving her light stick back to the person beside her, and thanking them. On screen eighteen Opal is running through the rain."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 7800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนกินบะหมี่ไม่หันมา \"จดหมายคุณยายแถว F ใช่ไหม พี่หันกล้องให้แล้วนะ ...แต่เห็นเป็นวัยรุ่นสองคน พี่ก็ว่าแปลก\"",
+            "en": "The man doesn’t turn round. “The old lady’s letter, right? Row F? I did turn it. ...Only I got two kids. I thought that was funny.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 8400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์ลดมือถือลง เขาอ่านจดหมายที่แปะอยู่บนจอ อ่านจนจบ ปากเขาปิดเป็นครั้งแรก",
+          "en": "Mike lowers his phone. The letter is taped to one of the screens. He reads it to the end. For the first time his mouth is shut."
+        },
+        "options": [
+          {
+            "id": "ask-mike",
+            "label": {
+              "th": "ไมค์ ขอยืมมือถือหน่อย กล้องนายดีที่สุดในแถว F",
+              "en": "Mike, lend me your phone. You’ve got the best camera in row F"
+            },
+            "next": "opal-here",
+            "reply": {
+              "say": {
+                "th": "...สี่สิบคนเองนะที่ดู ...แต่เอาไปเลย",
+                "en": "...I’ve only got forty people watching. ...But take it."
+              },
+              "who": "mike-ex",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-more",
+            "label": {
+              "th": "ขออีกครั้งเดียว ที่นั่งเดิม คราวนี้ถูกคน",
+              "en": "Once more, please. The same seats. The right people this time"
+            },
+            "next": "opal-here",
+            "reply": {
+              "say": {
+                "th": "\"เพลงสุดท้าย สี่สิบวินาที ไปนั่งให้ทัน\"",
+                "en": "“Last song. Forty seconds. Be in your seats.”"
+              }
+            },
+            "change": {
+              "promise": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "noodle-deal",
+            "label": {
+              "th": "บะหมี่กล่องนั้น อัปเกรดเป็นหมูกระทะได้",
+              "en": "I could upgrade those noodles to a barbecue"
+            },
+            "next": "opal-here",
+            "reply": {
+              "say": {
+                "th": "\"สำหรับกี่คน\" ...เขาหันมาแล้ว",
+                "en": "“For how many?” ...He has turned round."
+              }
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "taped",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โน้ตใต้จดหมาย",
+            "en": "The note under the letter"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายมือคนละคน \"นักร้องนำอ่านแล้ว ร้องไห้ บอกว่าจำผู้ชายถือกีตาร์กลับด้านได้\"",
+            "en": "In somebody else’s hand: “Lead singer has read this. Cried. Says he remembers the man with the guitar upside down”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "opal-here",
+      "name": {
+        "th": "แถว F",
+        "en": "Row F"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "โอปอยืนอยู่ตรงบันได เสื้อเปียกฝน มือข้างหนึ่งถือหม้อข้าวต้ม",
+            "en": "Opal is standing on the steps. Her shirt is wet with rain. She’s carrying a pot of rice soup."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "quiet",
+            "shots": ["whip"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ้านยายมืด ...โอปอเคาะอยู่ครึ่งชั่วโมง นึกว่ายายล้ม",
+            "en": "Your granny’s house was dark. ...I knocked for half an hour. I thought she’d had a fall."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "opal-girlfriend",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 7000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โทรหาโรงพยาบาลสามที่ แล้วมีเพื่อนส่งคลิปมาให้ดู",
+            "en": "I rang three hospitals. And then a friend sent me a clip."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5400,
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครในแถว F ขยับ แม้แต่ไมค์ก็ลืมกดบันทึก ที่นั่งข้างยายยังว่างอยู่ โอปอมองมันแวบหนึ่ง แล้วมองกลับมาที่คุณ",
+            "en": "Nobody in row F moves. Even Mike has forgotten to press record. The seat beside Granny is still empty. Opal glances at it, and then back at you."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 7600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นช้าๆ ไฟบนหัวดับสนิท) หนูโอปอ... ยายเอง ยายขอเขาไว้",
+            "en": "(gets up slowly; the lights on her head are out) Opal, dear... it was me. I asked for it to be kept quiet."
+          },
+          "who": "granny-jaew",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "left"
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โอปอไม่ได้มองแตงไทยเลย เธอมองแต่คุณ",
+          "en": "Opal doesn’t so much as glance at Taengthai. She’s only looking at you."
+        },
+        "options": [
+          {
+            "id": "my-fault",
+            "label": {
+              "th": "ยายขอไม่ให้บอก แต่คนที่ทำให้เธอเคาะประตูครึ่งชั่วโมง คือเราเอง",
+              "en": "She asked me not to tell. But you stood at that door for half an hour because of me"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "(กะพริบตาเร็วๆ) ...ข้าวต้มเย็นหมดแล้ว",
+                "en": "(blinks fast) ...The soup’s gone cold."
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "three-people",
+            "label": {
+              "th": "กลัวเธอห้าม ...ซึ่งโง่มาก เธอเป็นคนเดียวที่ไม่ห้าม",
+              "en": "I was afraid you’d say no. ...Which was stupid. You’re the only one who wouldn’t have"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "โอปอจองตั๋วไม่ทัน! โอปออยากพายายมา! โอปอพูดเมื่อเช้า!",
+                "en": "I TRIED to get tickets! I WANTED to bring her! I SAID so, this MORNING!"
+              },
+              "who": "opal-girlfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "band-on-her",
+            "label": {
+              "th": "(ยื่นที่คาดผมให้) ซ่อมไฟเป็นไหม ยายจะขึ้นจอ",
+              "en": "(Hold out the hair band) Can you mend this? She’s going on the big screen"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "...(รับไป พลิกดู) ...ถ่านกลับขั้ว ...ใครใส่เนี่ย",
+                "en": "...(takes it, turns it over) ...The battery’s in the wrong way round. ...Who DID this?"
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 2,
+              "faith": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "opal-girlfriend",
+          "believed": {
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "...โกรธอยู่นะ (นั่งลงข้างยาย) ...แต่โกรธแบบนั่งข้างๆ",
+                "en": "...I’m still angry. (sits down next to Granny) ...But it’s the kind of angry that sits next to you."
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4
+            }
+          },
+          "doubted": {
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "...ขอโอปออยู่กับยายก่อน เรื่องเรา ไว้ทีหลัง",
+                "en": "...Let me see to Granny first. You and I can wait."
+              },
+              "who": "opal-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "soup",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "หม้อข้าวต้มของโอปอ",
+            "en": "Opal’s pot of soup"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เย็นแล้ว แต่มีถ้วยเล็กสามใบห่อผ้ามาด้วย สาม ไม่ใช่หนึ่ง",
+            "en": "It has gone cold. But she has brought three little bowls, wrapped in a cloth. Three. Not one"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินหลังอัฒจันทร์",
+        "en": "The passage behind the stand"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(กดเครื่องวัดที่ปลายนิ้วยาย) ร้อยสิบแปด ...สูงไปค่ะ ...ครั้งนี้ไม่ขอโทษนะคะ ต้องพูดจริงๆ",
+            "en": "(clips the meter to Granny’s finger) A hundred and eighteen. ...That’s too high. ...And I’m not going to say sorry for telling you."
+          },
+          "who": "taengthai-bestfriend",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "taengthai-bestfriend",
+                "spot": "right"
+              },
+              {
+                "who": "granny-jaew",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 8600,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดกล่องยา หยิบเม็ดสีขาวออกมาโดยไม่ต้องมอง) อ้าปากค่ะยาย",
+            "en": "(opens the pill box, and takes out a white one without looking) Open wide, Granny."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "opal-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 5600,
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กลืน) ...พอแล้วแหละ กลับกันเถอะ ยายทำให้ทุกคนลำบาก แค่อยากให้คนที่ไม่อยู่ ได้เห็น",
+            "en": "(swallows) ...That’s enough. Let’s go. I’ve put you all to so much trouble. And only so that somebody who isn’t here could see."
+          },
+          "who": "granny-jaew",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 9400,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผ่านกำแพงมา เสียงคนสามหมื่นคนร้องเพลงที่ยายสอนคุณตอนห้าขวบ",
+            "en": "Through the wall, thirty thousand people are singing the song she taught you when you were five."
+          },
+          "stage": {
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายยืนอยู่ตรงทางแยก ซ้ายคือทางออก ขวาคือแสงไฟ ชีพจรเริ่มลดลง คุณจะพูดอะไรกับยาย",
+          "en": "Granny stands where the passage divides. On the left is the way out. On the right are the lights. Her pulse is coming down. What do you say to her?"
+        },
+        "options": [
+          {
+            "id": "slow-walk",
+            "label": {
+              "th": "เดินช้าๆ ไปด้วยกัน เหนื่อยเมื่อไรหยุดเมื่อนั้น",
+              "en": "We’ll walk slowly, all of us. We stop whenever you’re tired"
+            },
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "เก้าสิบหก ...ลงแล้วค่ะ ไปได้ ถ้านั่งตลอด",
+                "en": "Ninety-six. ...It’s coming down. You can go in, if you stay in your seat."
+              },
+              "who": "taengthai-bestfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 2,
+              "faith": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "your-choice",
+            "label": {
+              "th": "ยายเลือก ทางไหนก็ไม่มีใครลำบาก",
+              "en": "You choose. Whichever it is, it’s no trouble to anyone"
+            },
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "(มองซ้าย มองขวา แล้วจัดผม) ...ผมยายเป็นไงบ้าง",
+                "en": "(looks left, looks right, and pats her hair) ...How’s my hair?"
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "he-is-loud",
+            "label": {
+              "th": "ตาคงร้องเพี้ยนรออยู่ รีบไปเถอะ สงสารคนข้างๆ เขา",
+              "en": "He’ll be in there singing already. Quick, think of the people next to him"
+            },
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนต้องจับราวบันได)",
+                "en": "(laughs so hard that she has to hold on to the rail)"
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "granny-jaew",
+          "believed": {
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "(กดสวิตช์ที่คาดผม ติดทุกดวง) ...ไป ก่อนที่ยายจะเปลี่ยนใจ",
+                "en": "(presses the switch on her hair band, and every bulb lights up) ...Come on. Before I change my mind."
+              },
+              "who": "granny-jaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 3
+            }
+          },
+          "doubted": {
+            "next": "last-song",
+            "reply": {
+              "say": {
+                "th": "...ยืนดูตรงประตูก็พอ ...สักท่อนเดียว",
+                "en": "...I’ll only stand at the door. ...Just for one verse."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "last-song",
+      "name": {
+        "th": "เพลงสุดท้าย",
+        "en": "The last song"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "เวทีมืด นักร้องนำผมขาวทั้งหัวเดินออกมาคนเดียว ถือกีตาร์ ...กลับด้าน",
+            "en": "The stage is dark. The lead singer comes out by himself. His hair is quite white. He’s holding his guitar... upside down."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["drop"],
+            "ms": 6800,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "22:41 น.",
+              "en": "10:41 p.m."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กำที่คาดผม) ...บ้า ...ไอ้แก่บ้า",
+            "en": "(clutching the hair band) ...Silly. ...Silly old fool."
+          },
+          "who": "granny-jaew",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "granny-jaew",
+                "spot": "centre"
+              },
+              {
+                "who": "opal-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่อนนี้แหละ ที่ยายไม่เคยร้องออกมา เพราะเป็นท่อนของเขา",
+            "en": "This is the bit I never sing. This bit was his."
+          },
+          "who": "granny-jaew",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5400,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหูคุณ ยังไม่หันมา) ...เมื่อเช้าโอปอพูดเรื่องคอนเสิร์ต แล้วหูแดงขึ้นมาทันทีเลย ...น่าจะเอะใจตั้งแต่ตอนนั้น",
+            "en": "(whispering, close to your ear, still not looking) ...When I talked about the concert this morning, your ears went bright red. ...I should have known right then."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "ms": 8200,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอ หัวใจสีชมพูเริ่มกางออก ยังว่างเปล่า มันกำลังเลื่อนมา",
+            "en": "On the screen the pink heart begins to open. It’s still empty. It’s coming this way."
+          },
+          "stage": {
+            "mood": "neon",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าสิบปีไม่เคยบอกใครเลยเหรอยาย",
+            "en": "Fifty years, and you never told anybody?"
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4000,
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครถาม ...มีแต่คนถามว่ากินยาหรือยัง",
+            "en": "Nobody ever asked. ...They only ask me if I’ve taken my pills."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 6400,
+            "voice": {
+              "sound": "chuckle",
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ที่นั่ง 41 มียาย ที่นั่ง 42 ว่าง มีเวลาหายใจครั้งเดียว",
+          "en": "Granny is in 41. Seat 42 is empty. There’s time for one breath."
+        },
+        "options": [
+          {
+            "id": "leave-empty",
+            "label": {
+              "th": "(วางตั๋วที่เขียนว่า \"คุณ\" ไว้บนเบาะ แล้วถอยออกมา)",
+              "en": "(Lay the ticket marked “Him” on the seat, and step back)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองเบาะว่าง แล้วหันไปหอมอากาศ ตรงที่แก้มเคยอยู่)",
+                "en": "(looks at the empty seat, then turns, and kisses the air, just where a cheek used to be)"
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "promise",
+                  "min": 5
+                }
+              ],
+              "picked": [],
+              "found": ["stub"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "opal-in",
+            "label": {
+              "th": "(ดันโอปอลงที่ 42) หลานสะใภ้มาแทนก่อน",
+              "en": "(Push Opal into 42) Let her granddaughter-in-law stand in"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ใครหลานสะใภ้! (หอมแก้มยายเสียงดังฟอด)",
+                "en": "WHO’s her granddaughter-in-law? (gives Granny a great smacking kiss)"
+              },
+              "who": "opal-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-light",
+            "label": {
+              "th": "(ชูแท่งไฟ ตะโกนชื่อตา)",
+              "en": "(Hold up a light stick, and shout Grandpa’s name)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ตะโกนตาม) ไม่ขอโทษนะคะะะะ!",
+                "en": "(shouting, too) I am NOT SORRYYYY!"
+              },
+              "who": "taengthai-bestfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "promise": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-myself",
+            "label": {
+              "th": "(รีบนั่งลงเอง กลัวมันจะว่าง)",
+              "en": "(Sit down there yourself, so that it isn’t empty)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...(ยิ้มให้คุณ แบบใจดีมาก) ...ไม่เป็นไรลูก",
+                "en": "...(smiles at you, very kindly) ...That’s all right, love."
+              },
+              "who": "granny-jaew",
+              "pose": "neutral"
+            },
+            "change": {
+              "promise": -3,
+              "faith": -3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "granny-jaew",
+    "backdrop": "backdrop.concert-stage"
+  },
+  "endings": [
+    {
+      "id": "seat-42",
+      "title": {
+        "th": "ที่นั่ง 42",
+        "en": "Seat 42"
+      },
+      "text": {
+        "th": "คนสามหมื่นคนไม่ได้กรี๊ด เงียบเหมือนรู้กัน บนจอสูงสิบเมตรมียายคนหนึ่ง ที่คาดผมติดครบทุกดวง กับตั๋วใบหนึ่งบนเบาะว่าง นักร้องร้องท่อนนั้นไม่จบ ยายเลยร้องต่อให้ ข้างล่างจอมีตัวหนังสือเล็กๆ ที่ใครไม่รู้พิมพ์ขึ้นไป \"ขึ้นจอแล้วนะ แจ๋ว\"",
+        "en": "Thirty thousand people don’t scream. They’re quiet, as if they had agreed on it. Ten metres high there’s an old lady, with every light on her hair band shining, and a ticket on an empty seat. The singer can’t finish that line. So she sings it for him. Under the picture somebody has typed, very small: “Told you, Jaew.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปิดสวิตช์ที่คาดผม แล้วเปิดใหม่) ...ยังใช้ได้",
+            "en": "(switches the hair band off, and on again) ...Still works."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["leave-empty"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "forty-one",
+      "title": {
+        "th": "คนดูคนที่สี่สิบเอ็ด",
+        "en": "The Forty-First Viewer"
+      },
+      "text": {
+        "th": "คลิปของไมค์มีคนดูแปดล้าน ไม่มีเสียงเขาพูดเลยสักคำ เห็นแต่ยายกับโอปอหอมแก้มกันกลางหัวใจสีชมพู คอมเมนต์แรกมาจากแม่ไมค์ \"ทำไมไม่โทรหาแม่บ้าง\" เขาโทร แตงไทยเลิกขอโทษได้สองวัน แล้วขอโทษที่เลิก",
+        "en": "Mike’s clip gets eight million views. You can’t hear him say a single word. There’s only Granny and Opal, cheek to cheek in a pink heart. The first comment is by his mother: “Why don’t you ever ring me?” He rings her. Taengthai doesn’t apologise for two whole days. Then she apologises for that."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "หลานสะใภ้คนนี้ ยายจองแล้ว จองทันด้วย",
+            "en": "I’ve booked this one for a granddaughter. And I wasn’t too late, either."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "neon",
+            "music": "festival",
+            "effects": [
+              {
+                "id": "love"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "sound": "laugh",
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["opal-in"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "wrong-again",
+      "title": {
+        "th": "ผิดคู่ อีกครั้ง",
+        "en": "The Wrong Couple, Again"
+      },
+      "text": {
+        "th": "หน้าคุณสูงสิบเมตรเป็นครั้งที่สองของคืนนี้ ข้างยายที่ยิ้มสู้กล้อง ทุกคนบอกว่าน่ารักมาก หลานกตัญญู บนรถไฟขบวนสุดท้ายยายหลับ มือยังกำตั๋วใบที่ไม่มีใครนั่ง โอปอหยิบตั๋วขึ้นมาอ่านชื่อ แล้วมองออกไปนอกหน้าต่างจนถึงสถานีปลายทาง",
+        "en": "Your face is ten metres high for the second time tonight, next to Granny, who smiles bravely for the camera. Everybody says how sweet. On the last train she falls asleep, holding the ticket that nobody used. Opal reads the name on it. Then she looks out of the window all the way to the end of the line."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...ที่นั่งนั้น มีคนนั่งอยู่แล้วนะ",
+            "en": "...That seat was taken, you know."
+          },
+          "who": "opal-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sit-myself"]
+      },
+      "backdrop": "backdrop.skytrain-platform"
+    },
+    {
+      "id": "three-bowls",
+      "title": {
+        "th": "ถ้วยสามใบ",
+        "en": "Three Bowls"
+      },
+      "text": {
+        "th": "คุณสามคนนั่งกินข้าวต้มเย็นๆ บนชานชาลา โอปอตักหมูให้ยายหมด ตักขิงให้คุณหมด นั่นคือบทลงโทษ \"คราวหน้า\" เธอพูด \"ความลับของยาย ให้โอปออยู่ในนั้นด้วย\" ยายล้วงกระเป๋า หยิบตั๋วของปีหน้าออกมา สามใบ จองไว้ตั้งแต่มีนา",
+        "en": "The three of you eat cold rice soup on the platform. Opal gives all the pork to Granny, and all the ginger to you. That’s your sentence. “Next time Granny has a secret,” she says, “I want to be in it.” Granny feels in her bag, and brings out next year’s tickets. There are three. She has had them since March."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...ขิงหมดหม้อนะ ห้ามเหลือ",
+            "en": "...ALL of the ginger. Don’t you dare leave any."
+          },
+          "who": "opal-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "faith",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.skytrain-platform"
+    },
+    {
+      "id": "row-f",
+      "title": {
+        "th": "แถว F ร้องพร้อมกัน",
+        "en": "Row F Sings"
+      },
+      "text": {
+        "th": "กล้องไม่ได้หยุดที่แถว F แต่ทั้งแถวร้องท่อนนั้นให้ยาย สี่สิบคนที่ไม่รู้จักกัน เพี้ยนทุกคน ยายบอกว่าเพี้ยนเหมือนตาเป๊ะ ขากลับโอปอเดินข้างยาย ไม่ได้เดินข้างคุณ แต่ตรงบันไดเลื่อนเธอยื่นมือมาข้างหลัง โดยไม่หันมอง",
+        "en": "The camera doesn’t stop at row F. But the whole row sings that line for Granny: forty strangers, all of them out of tune. Exactly like your grandpa, she says. On the way back Opal walks beside Granny, and not beside you. But on the escalator she holds out a hand behind her, without looking round."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ปีหน้าเอาใหม่ ...เขารอได้",
+            "en": "We’ll try again next year. ...He can wait."
+          },
+          "who": "granny-jaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.skytrain-platform"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ยาย",
+        "en": "granny"
+      },
+      {
+        "th": "จอยักษ์",
+        "en": "screen"
+      },
+      {
+        "th": "ที่นั่ง",
+        "en": "seat"
+      },
+      {
+        "th": "สัญญา",
+        "en": "promise"
+      },
+      {
+        "th": "ตา",
+        "en": "grandpa"
+      },
+      {
+        "th": "ข้าวต้ม",
+        "en": "soup"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แฟนปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "โกหก",
+        "en": "lied"
+      },
+      {
+        "th": "ป่วย",
+        "en": "sick"
+      },
+      {
+        "th": "เดต",
+        "en": "date"
+      },
+      {
+        "th": "จูบ",
+        "en": "kiss"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "seat-42": {
+      "th": "ตั๋วสองใบนั้น มีชื่อเขียนด้วยดินสอ",
+      "en": "There are names on those two tickets, in pencil"
+    },
+    "forty-one": {
+      "th": "บางทีคนที่ควรขึ้นจอ คือคนที่ถือหม้อข้าวต้มมา",
+      "en": "Perhaps the one who brought the soup belongs up there"
+    },
+    "wrong-again": {
+      "th": "เบาะว่างบางตัว ไม่ได้ว่าง",
+      "en": "Some empty seats aren’t empty"
+    },
+    "three-bowls": {
+      "th": "บอกเธอก่อน ก่อนที่เธอจะเคาะประตูบ้านมืดๆ",
+      "en": "Tell her before she knocks at a dark house"
+    },
+    "row-f": {
+      "th": "ถ้าไม่ได้ขึ้นจอ ก็ยังมีคนข้างๆ",
+      "en": "If you don’t get the screen, you still have the people beside you"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-sleeper-train-berth-13",
+    "line": {
+      "th": "ยายดึงแขนคุณ \"ขากลับอย่าขึ้นตู้เจ็ดนะ เตียงสิบสามมีคนรออยู่ รอนานกว่ายายอีก\"",
+      "en": "Granny pulls at your sleeve. “Don’t take carriage seven home. There’s somebody waiting in berth thirteen. She has been waiting longer than me.”"
+    }
+  }
+}

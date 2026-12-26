@@ -1,3 +1,5 @@
+import type { StagedSound } from '@ep/contracts'
+import { playFoley } from './foley.ts'
 import {
   computeEffectiveMusicGain,
   computeEffectiveSfxGain,
@@ -9,6 +11,7 @@ import {
 import { resolveBgmUrl, StageAudioBank } from './music.ts'
 import { playPcmStream } from './pcmStream.ts'
 import { type Cue, playSfxOnBus, setMuted as setSfxMuted } from './sfx.ts'
+import { pageAudio, wake } from './speakers.ts'
 import { openRoom, type VoiceRoom } from './voiceRoom.ts'
 
 export interface MixerState {
@@ -60,7 +63,7 @@ export class HostAudioMixer {
   }
 
   constructor(
-    private readonly createContext: () => AudioContext | null = defaultCreateContext,
+    private readonly createContext: () => AudioContext | null = pageAudio,
     private readonly audioBank: Pick<StageAudioBank, 'loadBuffer'> = new StageAudioBank(),
   ) {}
 
@@ -143,9 +146,7 @@ export class HostAudioMixer {
       this.voiceAnalyser.connect(this.masterGain)
       this.masterGain.connect(ctx.destination)
     }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume().catch(() => {})
-    }
+    void wake(this.ctx)
     return this.ctx
   }
 
@@ -169,10 +170,13 @@ export class HostAudioMixer {
 
   playSfx(cue: Cue): void {
     if (!this.ctx || !this.sfxGain || !this.canPlaySfx()) return
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume().catch(() => {})
-    }
+    void wake(this.ctx)
     playSfxOnBus(cue, this.ctx, this.sfxGain)
+  }
+
+  playSound({ id, power }: StagedSound): void {
+    const ctx = this.ensureUnlocked()
+    if (ctx && this.sfxGain && this.canPlaySfx()) playFoley(id, ctx, this.sfxGain, power)
   }
 
   private async updatePhaseMusic(): Promise<void> {
@@ -414,7 +418,8 @@ export class HostAudioMixer {
     this.stopMusic()
     this.stopVoice()
     if (this.ctx) {
-      void this.ctx.close().catch(() => {})
+      // The engine belongs to the page and goes on for whoever plays next.
+      this.masterGain?.disconnect()
       this.ctx = null
       this.masterGain = null
       this.musicGain = null
@@ -492,15 +497,4 @@ async function waitUntilAudible(ctx: AudioContext): Promise<void> {
     setTimeout(() => reject(new Error('sound is blocked')), UNLOCK_TIMEOUT_MS)
   })
   await Promise.race([ctx.resume(), timeout])
-}
-
-function defaultCreateContext(): AudioContext | null {
-  try {
-    if (typeof AudioContext !== 'undefined') return new AudioContext()
-    const WebkitCtx = (globalThis as { webkitAudioContext?: new () => AudioContext })
-      .webkitAudioContext
-    return WebkitCtx ? new WebkitCtx() : null
-  } catch {
-    return null
-  }
 }

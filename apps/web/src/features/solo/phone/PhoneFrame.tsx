@@ -31,7 +31,8 @@ export function PhoneFrame({
   return (
     <div
       data-phone
-      className="relative aspect-[9/19.3] h-[min(82dvh,46rem)] max-w-full rounded-device bg-linear-to-br from-cream/80 via-muted to-ink-soft p-press text-cream shadow-float"
+      // Safari on a tablet made this as thin as its rim when the width had to follow from the height.
+      className="relative h-(--phone-tall) w-[min(calc(var(--phone-tall)*9/19.3),calc(100dvw-1.5rem))] [--phone-tall:min(82dvh,46rem)] rounded-device bg-linear-to-br from-cream/80 via-muted to-ink-soft p-press text-cream shadow-float"
     >
       <span aria-hidden="true" className={`${SIDE} top-[18%] -left-1 h-7 rounded-l-sm`} />
       <span aria-hidden="true" className={`${SIDE} top-[26%] -left-1 h-13 rounded-l-sm`} />
@@ -236,7 +237,7 @@ export function PhoneOverlay({
         initial={{ y: '60%', rotate: 8 }}
         animate={{ y: 0, rotate: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-        className="relative max-w-full"
+        className="relative"
       >
         {children}
       </motion.div>

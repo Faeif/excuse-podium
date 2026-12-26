@@ -1,0 +1,3003 @@
+{
+  "title": {
+    "th": "เพชรชมพูหายกลางงานวันเกิดอาม่า",
+    "en": "The Pink Diamond Vanishes at Ama’s Birthday"
+  },
+  "tagline": {
+    "th": "สามสิบแปดคนตามหาของหนึ่งชิ้น และมองข้ามเก้าอี้หนึ่งตัว",
+    "en": "Thirty-eight people search for one stone, and walk past one chair"
+  },
+  "synopsis": {
+    "th": "ไฟดับสิบวินาที เพชรบนเค้กหายไป และนิ้วโป้งคุณเปื้อนครีมสีชมพู ทั้งตระกูลจ้องพิธีกรคนเดียวในห้อง ไม่มีใครสังเกตเลยว่ายังมีอีกอย่างที่หายไป",
+    "en": "Ten seconds of darkness. The diamond on the cake is gone and there is pink icing on your thumb. The whole family stares at you, the MC. Nobody notices what else is missing."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "detective-olan",
+      "name": {
+        "th": "นักสืบโอฬาร",
+        "en": "Detective Olan"
+      },
+      "portrait": "character.detective",
+      "about": {
+        "th": "นักสืบใต้ผู้ไม่เคยรีบ เปรียบทุกคดีกับแกงไตปลา ลงท้ายว่า \"หนิ\" ยิ้มเหมือนรู้อยู่แล้ว",
+        "en": "A southern detective who never hurries. Every case is a fish-kidney curry to him. Smiles as if he already knew"
+      },
+      "secret": {
+        "th": "อาม่าจ้างเขามาตั้งแต่อาทิตย์ก่อน พร้อมบอกว่าคืนนี้จะมีของหาย",
+        "en": "Ama hired him last week, and told him that something would go missing tonight"
+      }
+    },
+    {
+      "id": "grandson-tonkla",
+      "name": {
+        "th": "ต้นกล้า หลานคนโปรด",
+        "en": "Tonkla, the Favourite"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "พูดไทยคำธุรกิจคำ หน้านิ่งทุกสถานการณ์ จนมุมเมื่อไหร่จะชวน \"อไลน์\"",
+        "en": "Speaks fluent boardroom. His face never moves. Cornered, he suggests that everybody “align”"
+      },
+      "secret": {
+        "th": "รู้มาสองปีแล้วว่าเพชรเป็นแก้ว ไม่กล้าบอกเพราะกลัวอาม่าเสียใจ",
+        "en": "Has known for two years that the stone is glass, and has told nobody, for fear of breaking Ama’s heart"
+      }
+    },
+    {
+      "id": "maid-boonmee",
+      "name": {
+        "th": "ลุงบุญมี พ่อบ้านสี่สิบปี",
+        "en": "Boonmee, Butler for 40 Years"
+      },
+      "portrait": "cast.case.butler.neutral",
+      "about": {
+        "th": "ถุงมือขาว หลังตรง ขึ้นต้นว่า \"ผมไม่ควรพูดนะครับ แต่...\" แล้วก็พูด",
+        "en": "White gloves, straight back. Begins with “It is not my place to say, but...” and then says it"
+      },
+      "secret": {
+        "th": "ผ่อนเพชรเม็ดจริงคืนมาจากเงินเดือนตัวเอง 480 งวด งวดสุดท้ายเดือนนี้",
+        "en": "Bought the real diamond back out of his wages, in 480 instalments. The last one was this month"
+      }
+    },
+    {
+      "id": "linlin",
+      "name": {
+        "th": "หลิน หลานคนกลาง",
+        "en": "Lin, the Middle Grandchild"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "เคี้ยวอะไรสักอย่างตลอดเวลา และปฏิเสธก่อนมีคนถาม",
+        "en": "Always chewing something. Denies it before anybody asks"
+      },
+      "secret": {
+        "th": "ห่อฮ่อยจ๊อใส่กระเป๋าสิบเอ็ดชิ้น เพราะไม่มีใครทำอร่อยเท่าอาม่า",
+        "en": "Has eleven crab rolls in her handbag, because nobody makes them like Ama"
+      }
+    },
+    {
+      "id": "ama",
+      "name": {
+        "th": "อาม่า",
+        "en": "Ama"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "เจ้าของวันเกิด แปดสิบปี ปากคม พัดไม่เคยหยุด นับทุกอย่าง",
+        "en": "The birthday girl, eighty. Sharp tongue, restless fan, counts everything"
+      },
+      "secret": {
+        "th": "พนันไว้ยี่สิบบาทว่าจะไม่มีหลานคนไหนตามหาเธอ",
+        "en": "Has bet twenty baht that no grandchild will come looking for her"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "bet",
+      "label": {
+        "th": "เดิมพันของใครบางคน",
+        "en": "Somebody’s bet"
+      },
+      "start": 0,
+      "goal": 3,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเห็นว่าใครกำลังจะเสียทุกอย่าง",
+        "en": "Rises when you notice who stands to lose everything"
+      }
+    },
+    {
+      "id": "hunch",
+      "label": {
+        "th": "นักสืบถูกใจ",
+        "en": "The detective likes you"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อให้นักสืบได้คำตอบที่คาดไม่ถึง",
+        "en": "Rises when you surprise the detective"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "candles",
+      "name": {
+        "th": "ก่อนจุดเทียน",
+        "en": "Before the candles"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ไมค์ห่างปากหนึ่งกำปั้น หลานฉันจ้างเธอมาพูด ไม่ได้จ้างมาหายใจใส่คน แล้วไฟแดงนั่น เปิดทิ้งไว้ อย่าปิด",
+            "en": "One fist from your mouth. My grandson hired you to talk, not to breathe on people. And that red light stays on. Don’t you touch it."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "ama",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "งานวันเกิดปีที่ 80 · 18:25 น.",
+              "en": "An eightieth birthday · 18:25"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพชรอยู่บนยอดเค้กแล้วครับ (มือยังไม่ยอมปล่อยผ้ากำมะหยี่)",
+            "en": "The diamond is on the cake, madam. (his hand has not quite let go of the velvet)"
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "maid-boonmee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าขยับนิดนึงค่ะ บังเพชร",
+            "en": "Ama, could you move a bit? You’re in front of the diamond."
+          },
+          "who": "linlin",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "stand": [
+              {
+                "who": "linlin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ได้สิ",
+            "en": "...Of course."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สุขสันต์วันเกิดครับอาม่า รายละเอียดคำอวยพร ผมส่งเข้าอีเมลแล้วนะครับ",
+            "en": "Happy birthday, Ama. I’ve e-mailed you the wishes in full."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "far-right"
+              },
+              {
+                "who": "linlin",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดสิบปีเป่าเทียนมาแปดสิบรอบ เธอว่ารอบนี้ควรขออะไร",
+            "en": "Eighty years, eighty cakes. What would you wish for this time?"
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ama",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหันมาถามคุณคนเดียว คนอื่นกำลังถ่ายรูปเค้ก",
+          "en": "She is asking you, and nobody else. The others are taking pictures of the cake."
+        },
+        "options": [
+          {
+            "id": "wish-cake",
+            "label": {
+              "th": "ขอให้เค้กเหลือถึงพิธีกร",
+              "en": "That there’s cake left for the MC"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ได้ แต่เคี้ยวเบาๆ นะ คนเรามีฟันจำกัด",
+                "en": "Granted. But chew gently. One only has so many teeth."
+              },
+              "who": "ama",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wish-visit",
+            "label": {
+              "th": "ขอให้มีคนมาหา โดยไม่ต้องมีเค้ก",
+              "en": "That people come round when there isn’t any cake"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "(พัดหยุดไปจังหวะหนึ่ง) ...ใครสอนเธอพูด",
+                "en": "(the fan misses a beat) ...Who taught you to talk?"
+              },
+              "who": "ama",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wish-secret",
+            "label": {
+              "th": "อย่าบอกใครนะ บอกแล้วไม่เป็นจริง",
+              "en": "Don’t tell anybody, or it won’t come true"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ไม่บอกหรอก ฉันเขียนใส่คิวงานไว้แล้ว",
+                "en": "I’m not telling. I’ve put it in the running order."
+              },
+              "who": "ama",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackout",
+      "name": {
+        "th": "ล็อบบี้โรงแรม งานวันเกิดอาม่า",
+        "en": "The hotel lobby, Ama’s birthday"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "(ใส่ไมค์) เอาละ ทุกท่าน แปดสิบปีของอาม่า ร้องพร้อมกันนะ สาม... สอง...",
+            "en": "(into the microphone) All right, everybody, eighty years of Ama! All together now! Three... two..."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "cut": "none",
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "none"
+            },
+            "card": {
+              "th": "18:40 น.",
+              "en": "18:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟดับ สิบวินาที มีเสียงแก้วหล่นหนึ่งใบ เสียงคนกรี๊ดหกคน และเสียงคุณแอบป้ายครีมเค้กเข้าปาก",
+            "en": "The lights go out. Ten seconds. One glass falls, six people scream, and you, in the dark, help yourself to a thumb of icing."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "shots": ["shade"],
+            "ms": 5200,
+            "sounds": [
+              {
+                "id": "glass",
+                "at": 0.3
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟมา บนยอดเค้กห้าชั้น ตรงที่เคยมีเพชรชมพู เหลือแค่หลุมครีม",
+            "en": "The lights come back. On top of the five-tier cake, where the pink diamond used to be, there is a dent in the icing."
+          },
+          "stage": {
+            "mood": "clear",
+            "shots": ["closer"],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "เพชร!!! เพชรอาม่า!!!",
+            "en": "The DIAMOND! Ama’s DIAMOND!"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "shots": ["manga"],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบแปดคนวิ่งเข้าหาเค้ก เก้าอี้ล้มสี่ตัว ไม่มีใครหันไปเก็บ",
+            "en": "Thirty-eight people run at the cake. Four chairs go over. Nobody turns round to pick them up."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โอเคครับ เดี๋ยวเรามาอไลน์กันก่อน ใครเอาไป รบกวน follow up ภายในคืนนี้นะครับ",
+            "en": "Okay. Let’s align. Whoever took it, kindly circle back by end of day."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "far-right"
+              },
+              {
+                "who": "linlin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องรีบหนิ... คนรีบน่ะ ไตปลาไหม้หม้อทุกราย (ชี้ปากกา) พิธีกร นิ้วโป้งชมพูสวยดีนะ",
+            "en": "No hurry, now... It’s the hurrying that burns the curry. (points his pencil) Pretty pink thumb you’ve got there, friend."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "detective-olan",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 94
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 6,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สามสิบแปดคู่สายตาเลื่อนจากเค้ก มาที่นิ้วคุณ ไมค์ยังอยู่ในมือ ไฟแดงยังติด",
+          "en": "Thirty-eight pairs of eyes travel from the cake to your thumb. The microphone is still in your hand, its little red light still on."
+        },
+        "options": [
+          {
+            "id": "licked-it",
+            "label": {
+              "th": "ฉันแอบชิม ไฟดับทั้งที เป็นคุณก็ทำ",
+              "en": "I had a taste. It was dark. You’d have done the same"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "คำสารภาพแรกของคืนนี้ ยังไม่ทันตั้งหม้อเลย",
+                "en": "First confession of the night, and I’ve not even put the pot on."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "shielded-it",
+            "label": {
+              "th": "ฉันเอามือบังเพชรไว้ให้ ช้าไปนิดเดียว",
+              "en": "I was shielding the diamond with my own hand. A moment too late"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "วีรบุรุษ! ...แล้วทำไมมุมปากก็ชมพูอะ",
+                "en": "What a hero! ...Why is your mouth pink too, though?"
+              },
+              "who": "linlin",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "grip",
+            "label": {
+              "th": "เทคนิคพิธีกร ครีมช่วยให้จับไมค์แน่นขึ้น",
+              "en": "Professional technique. Icing gives you a better grip on the mic"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจครับ ใส่ในใบเสนอราคาหรือยัง",
+                "en": "Interesting. Was that in the quotation?"
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "detective-olan",
+          "believed": {
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "หรอยหนิ คำตอบนี้ได้กะปิดี",
+                "en": "Tasty, that. Good shrimp paste in that answer."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            }
+          },
+          "doubted": {
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "จืดหนิ... เดี๋ยวค่อยชิมใหม่",
+                "en": "Bland, that... I’ll taste it again later."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "หน้าเค้กห้าชั้น",
+        "en": "By the five-tier cake"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "(เคี้ยวอยู่) หลินไม่ได้กินอะไรนะ! ช็อกโกแลตนี่เอามาจากบ้าน!",
+            "en": "(chewing) I’m not eating anything! I brought this chocolate from home!"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "linlin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระเป๋าถือของเธอใบเท่าแตงโม และมีกลิ่นฮ่อยจ๊อ",
+            "en": "Her handbag is the size of a watermelon, and smells of crab rolls."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วใครเขาเชิญนักสืบมางานวันเกิดกันยะ!",
+            "en": "And who on earth invites a detective to a birthday party?"
+          },
+          "who": "linlin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "annoyed",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าจ้างผมเองครับ มัดจำตั้งแต่อาทิตย์ก่อน บอกว่าคืนนี้จะมีของหาย",
+            "en": "Your Ama hired me. Paid the deposit last week. Told me something would go missing tonight."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-olan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อาม่านี่รอบคอบจัง",
+            "en": "...She thinks of everything, doesn’t she."
+          },
+          "who": "linlin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นักสืบคนชาในถ้วยช้าๆ เหมือนรอให้ใครสักคนได้ยินสิ่งที่เขาเพิ่งพูด",
+          "en": "The detective stirs his tea, slowly, as if waiting for somebody to hear what he has just said."
+        },
+        "options": [
+          {
+            "id": "the-bag",
+            "label": {
+              "th": "หลิน ในกระเป๋านั่นเพชร หรือฮ่อยจ๊อ",
+              "en": "Lin. In the bag. Is it the diamond or crab rolls?"
+            },
+            "next": "fuses",
+            "reply": {
+              "say": {
+                "th": "ฮ่อย— เพชร! เอ้ย! ไม่ใช่ทั้งคู่!",
+                "en": "Crab r— the diamond! No! Neither!"
+              },
+              "who": "linlin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-hired",
+            "label": {
+              "th": "อาม่ารู้ล่วงหน้าว่าของจะหาย... ไม่มีใครว่าแปลกเหรอ",
+              "en": "She knew beforehand it would go missing... Nobody finds that odd?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างขึ้น) คุณเป็นคนแรกที่เปิดฝาหม้อหนิ",
+                "en": "(the smile grows) You’re the first to lift the lid, friend."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "line-up",
+            "label": {
+              "th": "ขอเชิญผู้ต้องสงสัยทุกท่านมายืนเรียงหน้าเค้กค่า... ว่าไป",
+              "en": "Would all suspects please form a line by the cake... Ahem"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "มีวาระการประชุมไหมครับ",
+                "en": "Is there an agenda?"
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cake",
+          "asset": "prop.cake-eaten",
+          "name": {
+            "th": "เค้กชั้นที่สาม",
+            "en": "The cake, third tier"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ครีมตรงนี้ยุบเป็นรอยนิ้วโป้ง แล้วมีคนปาดปิดให้เรียบ นิ้วเล็กกว่านิ้วคุณ",
+            "en": "A thumb went in here, deep, and somebody smoothed the icing over it. The thumb was smaller than yours"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "tea",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "ถ้วยชาหน้าเก้าอี้ประธาน",
+            "en": "The cup at the head of the table"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "รอยลิปสติกสีแดง ชายังอุ่นอยู่ เก้าอี้ว่าง",
+            "en": "Red lipstick on the rim. The tea is still warm. The chair is empty"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fuses",
+      "name": {
+        "th": "ห้องไฟหลังเคาน์เตอร์",
+        "en": "The fuse room behind reception"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(พับผ้าเช็ดมือ) ผมไม่ควรพูดนะครับ แต่... สวิตช์ใหญ่ตัวนั้นแข็งมาก ต้องใช้สองมือ",
+            "en": "(folding a napkin) It is not my place to say, but... that main switch is very stiff. One needs both hands."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "maid-boonmee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขามองมือตัวเอง แล้วเอาไปไว้ข้างหลังเงียบๆ",
+            "en": "He looks at his own hands, and quietly puts them behind his back."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีสองแปดไฟก็เคยดับครับ คืนนั้นดับนานกว่านี้มาก",
+            "en": "The lights went out in ’85 as well. That night they stayed out a good deal longer."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีสองแปดเกิดอะไรขึ้นเหรอ",
+            "en": "What happened in ’85?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ควรพูดครับ",
+            "en": "It is not my place to say."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คืนนี้มีคนมาถามผมเรื่องเพชรสามสิบเจ็ดคนแล้วครับ ยังเหลือคำถามหนึ่ง ที่ไม่มีใครถามผมเลย",
+            "en": "...Thirty-seven people have come to me about the diamond tonight. There is one question nobody has asked."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถุงมือขาวของเขาปะไว้สามแห่ง ฝีเข็มเรียบกริบ",
+          "en": "His white gloves have been darned in three places, with very neat stitches."
+        },
+        "options": [
+          {
+            "id": "which-question",
+            "label": {
+              "th": "คำถามอะไร",
+              "en": "Which question?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ถ้าผมบอก มันก็ไม่นับสิครับ",
+                "en": "If I told you, it wouldn’t count."
+              },
+              "who": "maid-boonmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "you-switched",
+            "label": {
+              "th": "ลุงเป็นคนสับสวิตช์ใช่ไหม",
+              "en": "You pulled that switch, didn’t you?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ผมไม่ควรพูดครับ ...ใช่ครับ",
+                "en": "It is not my place to say. ...Yes."
+              },
+              "who": "maid-boonmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "red-light",
+            "label": {
+              "th": "ไมค์ฉันไฟแดงค้างอยู่ มันแปลว่าอะไร",
+              "en": "My mic’s got a red light stuck on. What’s that mean?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "แปลว่าเปิดอยู่ครับ ทั้งล็อบบี้... แล้วก็ดาดฟ้า ตั้งแต่หกโมง",
+                "en": "It means it’s live. In the lobby... and on the roof. Since six o’clock."
+              },
+              "who": "maid-boonmee",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lift-camera",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "กล้องในลิฟต์",
+            "en": "The lift camera"
+          },
+          "x": 16,
+          "y": 60,
+          "size": 10,
+          "note": {
+            "th": "18:41 น. ภาพมืด เห็นแค่แผ่นหลังคนตัวเล็กๆ ถือถ้วยชาเปล่า ยืนฮัมเพลงวันเกิดอยู่คนเดียว",
+            "en": "18:41. A dark picture. One small back, and somebody humming the birthday song all alone"
+          },
+          "act": "watch"
+        },
+        {
+          "id": "running-order",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "คิวงาน",
+            "en": "The running order"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"18:40 ดับไฟ 10 วินาที\" เขียนเพิ่มด้วยลายมือสวย ลงชื่อ: เจ้าของวันเกิด",
+            "en": "“18:40, lights out, 10 sec.” Added by hand, in beautiful writing. Signed: the birthday girl"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "green-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดของอาม่า",
+            "en": "Ama’s notebook"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ต้นกล้า: ไข่พะโล้ เบอร์ 42 ไม่โทรมา 41 วัน / หลิน: ฮ่อยจ๊อ เบอร์ 37 ไม่โทรมา 63 วัน\" มีครบทุกคน",
+            "en": "“Tonkla: stewed eggs, shoe size 42, no call for 41 days. Lin: crab rolls, size 37, no call for 63 days.” All of them are in it"
+          },
+          "act": "read"
+        },
+        {
+          "id": "slip-480",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบผ่อนชำระ",
+            "en": "An instalment slip"
+          },
+          "x": 86,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ร้านเพชรเก่า \"งวดที่ 480 จาก 480 ชำระครบ\" ผู้ผ่อน: บุญมี หล่นอยู่ใต้ชั้น",
+            "en": "An old jeweller’s. “Instalment 480 of 480. Paid in full.” Customer: Boonmee. It has fallen under the shelf"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ในลิฟต์",
+        "en": "In the lift"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์เปิด ต้นกล้ายืนอยู่ข้างใน ไฟติดทุกปุ่ม เขากดทุกชั้น แต่ไม่ออกสักชั้น",
+            "en": "The doors open. Tonkla is inside. Every button is lit. He has pressed all the floors and got out at none."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "back"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผมแค่มา brainstorm กับตัวเองครับ",
+            "en": "I’m just having a one-on-one. With myself."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเขาเจอเพชร เขาต้องส่งตรวจใช่ไหมครับ แบบ... ส่องกล้อง ไม่ดีมั้ง ผมว่าอันนั้น out of scope",
+            "en": "If they find it, they’ll have it examined, won’t they? With, like, a lens... No. I’d call that out of scope."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมถึงไม่ดี",
+            "en": "Why?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ค่าจ้างคุณน่ะครับ เดี๋ยวผมเคลียร์ให้เลย สิ้นเดือน... ไตรมาสหน้า",
+            "en": "...About your fee. I’ll settle that right away. End of the month... Next quarter."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลิฟต์จอดชั้นสี่ ประตูเปิด ไม่มีใคร ประตูปิด ทั้งสองคนทำเป็นอ่านป้ายน้ำหนัก",
+          "en": "The lift stops on four. The doors open on nobody, and close. You both pretend to read the weight limit."
+        },
+        "options": [
+          {
+            "id": "go-up",
+            "label": {
+              "th": "กดชั้นดาดฟ้า ปุ่มเดียวที่มีครีมติดอยู่",
+              "en": "Press for the roof. It’s the only button with icing on it"
+            },
+            "next": "bar",
+            "reply": {
+              "say": {
+                "th": "ผมขอลงก่อนนะครับ ผมกลัวความสูง... กับอีกหลายอย่าง",
+                "en": "I’ll get off here. I’m afraid of heights... among other things."
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["thumb"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "my-fee",
+            "label": {
+              "th": "ไตรมาสหน้า? พูดอีกทีสิ ไมค์เปิดอยู่นะ",
+              "en": "Next quarter? Say that again. The mic’s on, by the way"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "...คุณรู้ไหมครับ ว่าบัตรสีดำมันก็มีวงเงินเหมือนกัน",
+                "en": "...Did you know that black cards have a limit too?"
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "afraid-of",
+            "label": {
+              "th": "คุณกลัวเขาไม่เจอเพชร หรือกลัวเขาเจอ",
+              "en": "Are you afraid they won’t find it, or that they will?"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "...ผมกลัวอาม่าเจอครับ",
+                "en": "...I’m afraid Ama will."
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "thumb",
+          "asset": "prop.handprint-wet",
+          "name": {
+            "th": "รอยบนแผงปุ่ม",
+            "en": "A mark by the buttons"
+          },
+          "x": 85,
+          "y": 52,
+          "size": 9,
+          "note": {
+            "th": "ครีมสีชมพู นิ้วโป้งเล็กๆ บนปุ่มดาดฟ้า ข้างๆ มีรอยขีดของแหวนหยก",
+            "en": "Pink icing. A small thumb, on the button for the roof, and beside it the scratch of a jade ring"
+          },
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "name": {
+        "th": "บาร์ดาดฟ้า",
+        "en": "The rooftop bar"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งดาดฟ้ามีคนนั่งอยู่โต๊ะเดียว ข้างตัวเธอมีลำโพงตัวเล็ก และในลำโพงนั้น คือเสียงลมหายใจของคุณ",
+            "en": "One table on the whole roof is taken. Beside her stands a small loudspeaker, and coming out of it is the sound of you, breathing."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4800,
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "19:20 น.",
+              "en": "19:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไมค์เธอเปิดอยู่นะ ตั้งแต่หกโมง",
+            "en": "Your microphone is on, you know. It has been since six."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ama",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบนาที พูดคำว่า \"เพชร\" หกสิบสองครั้ง ฉันนับ",
+            "en": "Forty minutes. They said “diamond” sixty-two times. I counted."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูดคำว่า \"อาม่า\" สี่ครั้ง... \"เพชรอาม่า\" ทั้งสี่ครั้งเลย",
+            "en": "They said “Ama” four times... “Ama’s diamond”. All four."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 4400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันพนันกับบุญมีไว้ยี่สิบบาท ว่าคืนนี้จะมีหลานสักคนไหม ที่ตามหาฉัน ไม่ใช่ตามหาเพชร",
+            "en": "I have a bet on with Boonmee. Twenty baht. Will a single grandchild come looking for me tonight, and not for that stone?"
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าแทงว่ามี?",
+            "en": "And you bet they would?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บุญมีแทงว่ามี... ฉันแทงว่าไม่",
+            "en": "Boonmee bet they would... I bet they wouldn’t."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหรี่ลำโพงลง \"แล้วเธอล่ะ ขึ้นมาหาอะไร\"",
+          "en": "She turns the loudspeaker down. “And you? What did you come up here to find?”"
+        },
+        "options": [
+          {
+            "id": "your-chair",
+            "label": {
+              "th": "เก้าอี้อาม่าว่างอยู่ ชายังอุ่นๆ",
+              "en": "Your chair was empty. Your tea was still warm"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "(พัดหยุดไปจังหวะหนึ่ง) ...คนนอกแท้ๆ",
+                "en": "(the fan misses a beat) ...And you’re not even family."
+              },
+              "who": "ama",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "the-stone",
+            "label": {
+              "th": "พูดตรงๆ นะ มาหาเพชร",
+              "en": "Honestly? The diamond"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "ซื่อดี เอาชาไปถ้วยนึง แล้วอย่าบอกใครว่าเจอฉัน",
+                "en": "Honest. Have some tea. And tell nobody you found me."
+              },
+              "who": "ama",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "side-bet",
+            "label": {
+              "th": "ขอลงด้วยยี่สิบบาท ข้างลุงบุญมี",
+              "en": "Put me down for twenty. On Boonmee’s side"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "พิธีกรที่หลานฉันจ้าง จะเอายี่สิบบาทมาจากไหน",
+                "en": "My grandson hired you. Where would you get twenty baht?"
+              },
+              "who": "ama",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search",
+      "name": {
+        "th": "ค้นทั้งโรงแรม",
+        "en": "Searching the hotel"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "สามสิบแปดคนค้นทั้งล็อบบี้ ใต้พรม ในกระถาง ในวิกของอาเจ็ก",
+            "en": "Thirty-eight people search the lobby. Under the carpets, in the flowerpots, in Great-Uncle’s wig."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "shots": ["whip", "pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ตัวนี้ก็ไม่มี! (ยกเก้าอี้ประธานขึ้นทั้งตัว ผ้าคลุมไหล่หล่นลงพื้น)",
+            "en": "Not under this one either! (lifts the chair at the head of the table; a shawl slides to the floor)"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "linlin",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอแขวนผ้าคลุมไหล่กลับบนเก้าอี้ว่างอย่างเรียบร้อย แล้ววิ่งไปค้นที่อื่น",
+            "en": "She hangs the shawl neatly back on the empty chair, and runs off to look somewhere else."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "linlin",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค้นครบทุกที่แล้วหนิ... ดาดฟ้าล่ะ",
+            "en": "So that’s everywhere, is it... What about the roof?"
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-olan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หน้าออกจากลิฟต์) บนนั้นไม่มีอะไรมีค่าครับ ผมเช็กแล้ว",
+            "en": "(puts his head out of the lift) There’s nothing of value up there. I’ve checked."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์ปิด ลำโพงตรงมุมห้องดังซ่า แล้วมีเสียงเหมือนใครวางถ้วยชาแรงไปนิดหนึ่ง",
+            "en": "The lift closes. The loudspeaker in the corner hisses, and there is a sound as if somebody had put down a teacup a little too hard."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "effects": [],
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "away"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นักสืบมองลำโพง มองคุณ แล้วคนชาต่อ เขาดูไม่เหมือนคนที่กำลังหาเพชรเลย",
+          "en": "The detective looks at the loudspeaker, at you, and goes back to stirring his tea. He does not look like a man in search of a diamond."
+        },
+        "options": [
+          {
+            "id": "head-count",
+            "label": {
+              "th": "นับคนก่อนไหม เผื่อมีใครหายไปด้วย",
+              "en": "Shall we count heads? In case somebody’s gone too"
+            },
+            "next": "gather",
+            "reply": {
+              "say": {
+                "th": "สามสิบแปด ครบค่ะ! ...ไม่รวมเจ้าภาพ",
+                "en": "Thirty-eight, all here! ...Not counting the host."
+              },
+              "who": "linlin",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "search-me",
+            "label": {
+              "th": "ค้นฉันก่อนเลย จะได้จบๆ",
+              "en": "Search me first and get it over with"
+            },
+            "next": "gather",
+            "reply": {
+              "say": {
+                "th": "ขนมปังกรอบสามชิ้น... กับช้อนของโรงแรม",
+                "en": "Three canapés... and one of the hotel’s spoons."
+              },
+              "who": "linlin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wig-back",
+            "label": {
+              "th": "คืนวิกให้อาเจ็กก่อนเถอะ คดีนี้มีคนเสียหายพอแล้ว",
+              "en": "Give Great-Uncle his wig back. There are enough victims"
+            },
+            "next": "gather",
+            "reply": {
+              "say": {
+                "th": "พูดถูกหนิ... แล้วนับผู้เสียหายครบหรือยังล่ะ",
+                "en": "Quite right... And have you counted all the victims?"
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gather",
+      "name": {
+        "th": "รวมผู้ต้องสงสัย",
+        "en": "The gathering of the suspects"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ครบหม้อแล้วหนิ คดีนี้เหมือนแกงไตปลา ยิ่งเคี่ยวนาน ยิ่งรู้ว่าใครใส่อะไรลงไป",
+            "en": "Everybody’s in the pot. A case like this is a kidney curry, see. The longer it simmers, the better you can taste who put in what."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "detective-olan",
+                "spot": "centre"
+              },
+              {
+                "who": "linlin",
+                "spot": "left"
+              },
+              {
+                "who": "grandson-tonkla",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหลิน เปิดกระเป๋าครับ",
+            "en": "Miss Lin. The bag, please."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ได้! ฮ่อยจ๊อสิบเอ็ดชิ้น! หลินผิดไปแล้ว! แต่ไม่มีใครทำเหมือนอาม่าอะ!",
+            "en": "ALL RIGHT! Eleven crab rolls! I’m a monster! But nobody makes them like Ama does!"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "shots": ["manga"],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตัดไปหนึ่ง เหลือคนที่กดลิฟต์เล่นมาสี่สิบนาที",
+            "en": "That’s one down. Which leaves the gentleman who’s been riding the lift for forty minutes."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราแยกไปคุยห้องย่อยกันได้ไหมครับ",
+            "en": "Could we take this into a breakout room?"
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิธีกร ถือไมค์อยู่ก็ช่วยงานกันหน่อย คิวต่อไป ใครดีหนิ",
+            "en": "You with the microphone, make yourself useful. Who’s on next?"
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สามสิบแปดคนยืนครึ่งวงกลมรอบเค้ก เป็นงานใหญ่สุดในชีวิตพิธีกรของคุณ",
+          "en": "Thirty-eight people in a half circle round a cake. It is the biggest show of your career."
+        },
+        "options": [
+          {
+            "id": "cut-cake",
+            "label": {
+              "th": "ตัดเค้กเลย ทุกคนเคี้ยวเบาๆ นะ",
+              "en": "Cut the cake. And everybody, chew gently"
+            },
+            "next": "bite",
+            "reply": {
+              "say": {
+                "th": "ในที่สุดก็มีคนคิดถึงของกิน",
+                "en": "At last, somebody’s thinking about food."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["cake"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "tonkla-next",
+            "label": {
+              "th": "ต้นกล้า เชิญบนเวที ไม่ต้องอไลน์ พูดเลย",
+              "en": "Tonkla, the stage is yours. No aligning. Just say it"
+            },
+            "next": "glass",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปสามวินาที) ...ไม่มีสไลด์นะครับ",
+                "en": "(three seconds of silence) ...I haven’t got slides."
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "arrest-me",
+            "label": {
+              "th": "ฉันเองก็ได้ จะได้ตัดเค้กกันสักที",
+              "en": "Fine, it was me. Can we have the cake now?"
+            },
+            "next": "bite",
+            "reply": {
+              "say": {
+                "th": "จริงเหรอ! ...เดี๋ยว เค้กชั้นไหนอะ",
+                "en": "REALLY? ...Wait, which tier do we get?"
+              },
+              "who": "linlin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hunch": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "detective-olan",
+          "believed": {
+            "next": "glass",
+            "reply": {
+              "say": {
+                "th": "หรอย... งั้นผมขอชิมคุณต้นกล้าต่อเลย",
+                "en": "Tasty... Then I’ll try a spoonful of Mr Tonkla next."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            }
+          },
+          "doubted": {
+            "next": "bite",
+            "reply": {
+              "say": {
+                "th": "ผมหิวจนคิดไม่ออกแล้วหนิ ตัดเค้กก่อนเถอะ",
+                "en": "I’m too hungry to think, friend. Let’s cut that cake."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bite",
+      "name": {
+        "th": "เค้กชั้นที่สาม",
+        "en": "The third tier"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "(คำแรก) อื้มมม... (คำที่สอง) โอ๊ย!!!",
+            "en": "(first bite) Mmmm... (second bite) OW!"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "shots": ["cuts"],
+            "voice": {
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนฝ่ามือเธอ มีเพชรชมพูเปื้อนครีมหนึ่งเม็ด กับเศษฟันของเธออีกนิดหนึ่ง",
+            "en": "In her palm lie one pink diamond, covered in icing, and a small piece of her tooth."
+          },
+          "stage": {
+            "show": "prop.diamond-pink",
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แข็งดีหนิ",
+            "en": "Hard little thing, that."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจอแล้ว! จบแล้ว! ...ใครมีเบอร์หมอฟันบ้าง!",
+            "en": "FOUND IT! It’s over! ...Has anybody got a dentist?"
+          },
+          "who": "linlin",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "glass"
+      }
+    },
+    {
+      "id": "glass",
+      "name": {
+        "th": "คนที่รู้มาสองปี",
+        "en": "Two years of knowing"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่ต้องหาแล้วครับ... มันเป็นแก้ว",
+            "en": "You can all stop. It’s glass."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองปีก่อนบริษัทผมจะล้ม ผมเอาไปให้เขาตีราคา เขาคืนมาพร้อมน้ำเปล่าหนึ่งแก้ว ผมไม่กล้าบอกอาม่า... กลัวแกเสียใจ",
+            "en": "Two years ago my firm was going under. I took it to be valued. They handed it back, with a glass of water. I couldn’t tell Ama... It would have broken her heart."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ควรพูดนะครับ แต่... ปีสองแปดร้านจะโดนยึด อาม่าขายเม็ดจริงไป ได้ค่าเทอมลูกเจ็ดคน",
+            "en": "It is not my place to say, but... in ’85 the shop was to be seized. She sold the real one. It paid seven children’s school fees."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "maid-boonmee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนนึงปิดมาสี่สิบปี คนนึงปิดมาสองปี ต่างคนต่างกลัวอีกคนเสียใจ... หม้อนี้ไม่มีคนร้ายหนิ มีแต่คนเติมเกลือซ้ำกัน",
+            "en": "She’s hidden it for forty years. He’s hidden it for two. Each to spare the other... There’s no villain in this pot. Just two cooks, both adding salt."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "detective-olan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "quarrel"
+      }
+    },
+    {
+      "id": "quarrel",
+      "name": {
+        "th": "หลานคนโปรด",
+        "en": "The favourite grandchild"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "แก้วก็แก้วสิ! อาม่าบอกว่าจะให้หลิน!",
+            "en": "So it’s glass! Ama said I could have it!"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "linlin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในไฟล์มรดกปีหกสอง มันอยู่ในคอลัมน์ผมครับ",
+            "en": "In the 2019 inheritance file it is in my column."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนก็รู้ว่าอาม่ารักใครที่สุด!",
+            "en": "Everybody knows who Ama loves best!"
+          },
+          "who": "linlin",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบไปทั้งล็อบบี้ แล้วสามสิบแปดคนก็ยกมือขึ้น ชี้ที่ตัวเอง",
+            "en": "The lobby goes silent. Then thirty-eight people raise a hand, and each of them points at himself."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["pull"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางถ้วยชา) ...เก่งหนิ คนที่ทำได้ขนาดนี้",
+            "en": "(puts down his tea) ...Now that takes some doing. Whoever managed that."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-olan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สามสิบแปดคนมองหน้ากัน มือยังชี้ตัวเองอยู่ ลุงบุญมีมองคุณ เหมือนรออะไรบางอย่าง",
+          "en": "Thirty-eight people look at one another, still pointing. Boonmee looks at you, as if he were waiting for something."
+        },
+        "options": [
+          {
+            "id": "where-is-she",
+            "label": {
+              "th": "อาม่าล่ะ... มีใครเห็นอาม่าบ้าง",
+              "en": "Where’s Ama? ...Has anybody seen Ama?"
+            },
+            "next": "missing",
+            "reply": {
+              "say": {
+                "th": "(หลับตา ถอนหายใจยาว) ...ขอบคุณครับ",
+                "en": "(closes his eyes, lets out a long breath) ...Thank you."
+              },
+              "who": "maid-boonmee",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "instalment",
+            "label": {
+              "th": "ลุงบุญมี... งวดที่ 480 นั่นค่าอะไร",
+              "en": "Boonmee... instalment 480. What was it for?"
+            },
+            "next": "missing",
+            "reply": {
+              "say": {
+                "th": "...ผมไม่ควรพูดครับ (เป็นครั้งแรกที่เขาไม่พูดต่อ)",
+                "en": "...It is not my place to say. (and for the first time, he does not go on)"
+              },
+              "who": "maid-boonmee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["slip-480"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "finish-song",
+            "label": {
+              "th": "เดี๋ยวก่อน เพลงวันเกิดยังร้องไม่จบเลยนะ",
+              "en": "Hold on. We never finished the birthday song"
+            },
+            "next": "missing",
+            "reply": {
+              "say": {
+                "th": "เออ จริง! แฮปปี้เบิร์ธเดย์ทู... (มองรอบห้อง) ...ทูใครอะ",
+                "en": "Oh, true! Happy birthday to... (looks around) ...to who?"
+              },
+              "who": "linlin",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "smash-it",
+            "label": {
+              "th": "แก้วหารสามสิบแปดได้นะ มีค้อนไหม",
+              "en": "You can split glass thirty-eight ways. Got a hammer?"
+            },
+            "next": "missing",
+            "reply": {
+              "say": {
+                "th": "คุณเข้าใจตระกูลนี้เร็วดีหนิ",
+                "en": "You’ve got the measure of this family fast."
+              },
+              "who": "detective-olan",
+              "pose": "neutral"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing",
+      "name": {
+        "th": "เก้าอี้ประธาน",
+        "en": "The chair at the head of the table"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนหันไปทางเดียวกัน เก้าอี้ประธานว่างเปล่า ชาในถ้วยเย็นแล้ว",
+            "en": "Everybody turns the same way. The chair at the head is empty. The tea has gone cold."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าไปห้องน้ำมั้ง... ตั้งแต่... เมื่อไหร่นะ",
+            "en": "She’s probably in the bathroom... since... when was it?"
+          },
+          "who": "linlin",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าสิบสามนาทีครับ",
+            "en": "Fifty-three minutes."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมนั่งข้างอาม่า... ผมนั่งข้างแกเลยนะครับ",
+            "en": "I was sitting next to her... I was right next to her."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าจ้างผมมาหาของที่หาย (ปิดสมุด) ท่านไม่เคยบอกเลยหนิ ว่าของนั้นคือเพชร",
+            "en": "She hired me to find what went missing. (closes his notebook) She never did say it was the diamond."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นกล้ามองคุณ เป็นครั้งแรกทั้งคืนที่เขาไม่มีคำภาษาอังกฤษ ไมค์ในมือคุณ ไฟแดงยังติด",
+          "en": "Tonkla looks at you. For the first time tonight he has no jargon left. The red light on your microphone is still on."
+        },
+        "options": [
+          {
+            "id": "go-find",
+            "label": {
+              "th": "เลิกหาเพชรเถอะ ไปหาคน",
+              "en": "Stop looking for a stone. Go and look for a person"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "(วิ่งไปแล้ว) ...ลิฟต์ช้า! ผมไปบันได!",
+                "en": "(already running) ...The lift’s too slow! I’ll take the stairs!"
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "bet": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "give-mic",
+            "label": {
+              "th": "(ยื่นไมค์ให้) พูดใส่นี่เลย ข้างบนมีลำโพง",
+              "en": "(holds out the mic) Talk into this. There’s a speaker upstairs"
+            },
+            "next": "speaker",
+            "reply": {
+              "say": {
+                "th": "(จับไมค์สองมือ) ...พูดว่าอะไรดีครับ",
+                "en": "(takes it in both hands) ...What do I say?"
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "i-will-go",
+            "label": {
+              "th": "ทุกคนกินเค้กไปก่อน เดี๋ยวฉันขึ้นไปนั่งเป็นเพื่อนแกเอง",
+              "en": "You all have your cake. I’ll go up and sit with her"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "แต่... แต่นั่นอาม่าเรานะ",
+                "en": "But... but she’s OUR Ama."
+              },
+              "who": "linlin",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "kidnapped",
+            "label": {
+              "th": "อาม่าโดนลักพาตัว! ผ้าคลุมไหล่ยังไม่ทันหยิบ!",
+              "en": "Ama has been KIDNAPPED! They didn’t even let her take her shawl!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ปิดโรงแรม!! ปิดถนน!! ปิดประเทศ!!",
+                "en": "CLOSE THE HOTEL! CLOSE THE ROAD! CLOSE THE COUNTRY!"
+              },
+              "who": "linlin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hunch": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "grandson-tonkla",
+          "believed": {
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "ครับ... ผมไปเอง ไม่ต้องส่งใครไปแทน",
+                "en": "Yes... I’ll go myself. Nobody goes for me."
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "bet": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยว... เดี๋ยวผมโทรให้เลขาไปดูครับ",
+                "en": "I’ll... I’ll have my assistant look into it."
+              },
+              "who": "grandson-tonkla",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้า สิบเก้าชั้นถัดมา",
+        "en": "The roof, nineteen floors later"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบเก้าชั้น รองเท้าเบอร์ 42 หลุดไปข้างหนึ่งที่ชั้นสิบเอ็ด เขาไม่ได้กลับไปเก็บ",
+            "en": "Nineteen floors. A shoe, size 42, comes off on the eleventh. He does not go back for it."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไง เจอเพชรหรือยังล่ะ",
+            "en": "Well? Have they found the diamond?"
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ama",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ) ...เพชรอะไรครับ",
+            "en": "(gasping for breath) ...What diamond?"
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "grandson-tonkla",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 14,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "พัดในมืออาม่าหยุดนิ่ง",
+            "en": "Ama’s fan stops moving."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 3800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บุญมีพนันว่าจะมีหลานขึ้นมาหาฉัน... (เสียงแหบ) เธอทำฉันเสียยี่สิบบาทแล้วเนี่ย",
+            "en": "Boonmee bet that one of you would come up for me... (hoarse) That’s twenty baht you’ve cost me."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    },
+    {
+      "id": "speaker",
+      "name": {
+        "th": "ทั้งโรงแรมได้ยิน",
+        "en": "The whole hotel can hear"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไมค์หวีด) ...อาม่าครับ ต้นกล้าเอง",
+            "en": "(feedback) ...Ama? It’s Tonkla."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้โทรหา... กี่วันแล้วก็ไม่รู้",
+            "en": "I haven’t called you in... I don’t even know how many days."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงจากลำโพง) สี่สิบเอ็ด",
+            "en": "(from the loudspeaker) Forty-one."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...กินข้าวยังครับ",
+            "en": "...Have you had your dinner?"
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandson-tonkla",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยัง",
+            "en": "...No."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4000,
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "map": [
+    {
+      "scene": "lobby"
+    },
+    {
+      "scene": "fuses"
+    },
+    {
+      "scene": "lift"
+    }
+  ],
+  "cover": {
+    "who": "detective-olan",
+    "backdrop": "backdrop.hotel-lobby"
+  },
+  "endings": [
+    {
+      "id": "instalment-480",
+      "title": {
+        "th": "งวดที่ 480",
+        "en": "Instalment 480"
+      },
+      "text": {
+        "th": "แขกกลับหมดแล้ว บนถาดเค้กกระจก ตรงที่เม็ดนั้นเคยวาง มีรอยขีดยาวหนึ่งรอย แก้วขีดกระจกไม่เข้า ลุงบุญมีกำลังพับผ้าปูโต๊ะ อาม่ายืนอยู่ข้างหลังเขา ในมือมีใบผ่อนใบเล็กๆ สี่สิบปี เดือนละครั้ง",
+        "en": "The guests have gone. Across the glass cake stand, where the stone has lain, runs one long scratch. Glass does not do that to glass. Boonmee is folding the tablecloth, corner to corner. Ama stands behind him with a small slip of paper. Forty years. Once a month."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่สิบปี เธอไม่เคยพูดสักคำ",
+            "en": "Forty years. You never said a word."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ควรพูดครับ",
+            "en": "It is not my place to say."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูดเถอะ",
+            "en": "Say it."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สุขสันต์วันเกิดครับ",
+            "en": "...Happy birthday."
+          },
+          "who": "maid-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "ms": 4600,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["instalment"]
+      },
+      "backdrop": "backdrop.rooftop-bar"
+    },
+    {
+      "id": "what-diamond",
+      "title": {
+        "th": "เพชรอะไรครับ",
+        "en": "What Diamond?"
+      },
+      "text": {
+        "th": "ทั้งตระกูลตามขึ้นมาทีละลิฟต์ พร้อมเค้กที่เหลือ ไม่มีใครถามเรื่องแก้วเม็ดนั้นอีก อาม่าให้คุณเอาไปติดด้ามไมค์ เธอว่าไฟแดงมันสวยดี แต่ต้องหัดปิดบ้าง",
+        "en": "The whole family comes up, one liftload after another, with what is left of the cake. Nobody mentions the stone again. Ama has it set into your microphone. A pretty thing, she says, that red light. But do learn to switch it off."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ใส่รองเท้าข้างเดียวขึ้นมาเหรอ... มานี่ กินไข่พะโล้ก่อน",
+            "en": "You came up in one shoe?... Come here. Have some stewed egg."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "mood": "night",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "bet",
+            "min": 1
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rooftop-bar"
+    },
+    {
+      "id": "forty-one-days",
+      "title": {
+        "th": "สี่สิบเอ็ดวัน",
+        "en": "Forty-One Days"
+      },
+      "text": {
+        "th": "อาม่าลงมาเอง ลิฟต์เปิดออก สามสิบแปดคนร้องเพลงวันเกิดเพี้ยนที่สุดในประวัติศาสตร์โรงแรม ตั้งแต่คืนนั้น โทรศัพท์บ้านอาม่าดังทุกสองทุ่ม ในสมุดเธอ ตัวเลขข้างชื่อทุกคนเหลือศูนย์",
+        "en": "She comes down by herself. The lift opens, and thirty-eight people sing the worst birthday song in the history of the hotel. From then on her telephone rings every night at eight. In her notebook the number beside every name is zero."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อาม่าครับ วันนี้ไม่มีเรื่องอะไรเลย แค่โทรมา",
+            "en": "Ama, I’ve got nothing to say today. I’m just calling."
+          },
+          "who": "grandson-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "through": "phone",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นก็พูดนานๆ",
+            "en": "Then take your time."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["give-mic"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "temp-grandchild",
+      "title": {
+        "th": "หลานชั่วคราว คิดเป็นชั่วโมง",
+        "en": "Grandchild for Hire"
+      },
+      "text": {
+        "th": "อาม่าจ้างคุณเป็นหลานรายชั่วโมง ทุกอาทิตย์ จ่ายสดตรงเวลา ผ่านไปสองอาทิตย์ หลานตัวจริงเริ่มโผล่มาทีละคน แค่จะมาดูว่าใครนั่งเก้าอี้ของเขา สัปดาห์ที่ห้า ไม่มีที่ให้คุณนั่งแล้ว",
+        "en": "Ama engages you as a grandchild by the hour, every Sunday, cash, on time. Two weeks later the real ones start turning up, only to see who is in their chair. By the fifth Sunday there is no room left for you."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เธอตกงานแล้วนะ (ยื่นซอง) ...ฉันจ้างเธอมาเพื่อตกงานนี่แหละ",
+            "en": "You’re fired. (hands you an envelope) ...That is what I hired you for."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["i-will-go"]
+      },
+      "backdrop": "backdrop.mansion-hall"
+    },
+    {
+      "id": "kidnapped-with-tea",
+      "title": {
+        "th": "ปฏิบัติการชิงตัวอาม่า",
+        "en": "Operation Ama"
+      },
+      "text": {
+        "th": "ตำรวจสองคันรถ นักประดาน้ำหนึ่งคน และหลานสามสิบแปดคนตะโกนคำว่า \"อาม่า\" ทั่วทั้งย่าน เธอนั่งฟังจากดาดฟ้า นับถึงสี่ร้อยยี่สิบสองครั้ง แล้วถึงยอมกดลิฟต์ลงมา",
+        "en": "Two police vans, one diver, and thirty-eight grandchildren shouting “AMA!” through the whole district. She listens from the roof and counts to four hundred and twenty-two before she consents to press the button."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ลักพาตัวเหรอ... (นิ่งคิด) ปีหน้าเอาอีกนะ",
+            "en": "Kidnapped, was I?... (thinks it over) Let’s do that again next year."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["kidnapped"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "curry-shop",
+      "title": {
+        "th": "ร้านแกงโอฬารกับพิธีกร",
+        "en": "Olan & MC, Fine Curries"
+      },
+      "text": {
+        "th": "ไม่มีใครขึ้นไปดู นอกจากนักสืบ เขาเอาแกงขึ้นไปให้อาม่าหนึ่งหม้อ แล้วไม่กลับมาทำคดีอีกเลย สามเดือนต่อมาร้านแกงเปิดบนดาดฟ้า คุณเป็นคนประกาศเมนู ลูกค้าประจำโต๊ะหนึ่งไม่เคยจ่าย เพราะเป็นเจ้าของตึก",
+        "en": "Nobody goes up to look, except the detective. He takes Ama a pot of curry and never works a case again. Three months later there is a curry house on the roof. You announce the menu. One regular never pays. She owns the building."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะหนึ่ง เผ็ดน้อย บ่นมาก",
+            "en": "Table one. Mild curry, strong opinions."
+          },
+          "who": "detective-olan",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "hunch",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rooftop-bar"
+    },
+    {
+      "id": "sixty-two-times",
+      "title": {
+        "th": "หกสิบสองครั้ง",
+        "en": "Sixty-Two Times"
+      },
+      "text": {
+        "th": "ตำรวจพาคุณไปสอบเรื่องครีมที่นิ้ว งานเลิกตอนสามทุ่ม แขกกลับกันหมด พนักงานเก็บจานถอดปลั๊กลำโพงบนดาดฟ้า แล้วถามผู้หญิงที่โต๊ะริมสุดว่า รอใครอยู่หรือเปล่าครับ",
+        "en": "The police take you in about your thumb. The party breaks up at nine. On the roof, a waiter unplugs the loudspeaker, and asks the lady at the last table whether she is waiting for somebody."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เปล่า... แค่มานั่งฟังวิทยุ",
+            "en": "No... I was only listening to the radio."
+          },
+          "who": "ama",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rooftop-bar"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เพชร",
+        "en": "diamond"
+      },
+      {
+        "th": "อาม่า",
+        "en": "Ama"
+      },
+      {
+        "th": "ไฟดับ",
+        "en": "blackout"
+      },
+      {
+        "th": "แกงไตปลา",
+        "en": "curry"
+      },
+      {
+        "th": "ไมค์",
+        "en": "microphone"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "stole"
+      },
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "ซ่อน",
+        "en": "hid"
+      },
+      {
+        "th": "รวย",
+        "en": "rich"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "instalment-480": {
+      "th": "มีคนจ่ายไปแล้วเงียบๆ และทำใบเสร็จหล่น",
+      "en": "Somebody has quietly paid, and dropped the receipt"
+    },
+    "what-diamond": {
+      "th": "บอกคนที่วิ่งเร็วที่สุดว่าควรวิ่งไปหาอะไร",
+      "en": "Tell the fastest runner what is worth running for"
+    },
+    "forty-one-days": {
+      "th": "ไมค์ของคุณเปิดอยู่ตลอด ใช้มันสักที",
+      "en": "Your microphone has been on all along. Put it to use"
+    },
+    "temp-grandchild": {
+      "th": "ไปนั่งแทนที่คนที่ควรไป",
+      "en": "Take the seat of somebody who ought to be in it"
+    },
+    "kidnapped-with-tea": {
+      "th": "ทำให้ทั้งตระกูลตะโกนคำที่ถูก แม้จะด้วยเหตุผลที่ผิด",
+      "en": "Get them all to shout the right word, for the wrong reason"
+    },
+    "curry-shop": {
+      "th": "ทำให้นักสืบติดใจรสมือคุณ",
+      "en": "Give the detective a taste for you"
+    },
+    "sixty-two-times": {
+      "th": "พูดแต่เรื่องเพชรให้ครบหกสิบสองครั้ง",
+      "en": "Talk about nothing but the diamond"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-skipped-training-arc",
+    "line": {
+      "th": "ในกระเป๋าอาม่ามีบัตรร้านกาแฟของอาจารย์เก่าที่สอนเธอหนีเรียน บนบัตรเขียนว่า \"ลูกศิษย์ที่โดดฝึก ยินดีต้อนรับเสมอ\"",
+      "en": "In Ama’s handbag is the card of an old master who once taught her to play truant. It says: “Pupils who skip training are always welcome. Coffee inside”"
+    }
+  }
+}

@@ -1,0 +1,3001 @@
+{
+  "title": {
+    "th": "ครัวรวมหอ: ไข่อยู่บนเพดาน",
+    "en": "Dorm Kitchen: Eggs on the Ceiling"
+  },
+  "tagline": {
+    "th": "คดีที่ต้องสืบถอยหลัง จากเพดานลงมาหาไข่",
+    "en": "A case that has to be solved backwards, from the ceiling down to the egg"
+  },
+  "synopsis": {
+    "th": "กาต้มน้ำของเพื่อนยิงไข่สามฟองขึ้นเพดาน ไฟดับทั้งหอ ทุกคนยืนกลางสนามในชุดนอน นักสืบเพลิงขอให้คุณเล่าถอยหลัง ว่าก่อนหน้านั้นเกิดอะไรขึ้น",
+    "en": "Your friend’s kettle has fired three eggs into the ceiling. The whole dorm is out on the field in pyjamas, and the fire investigator wants it told backwards."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "ploy-president",
+      "name": {
+        "th": "พลอย ประธานหอ",
+        "en": "Ploy the Dorm President"
+      },
+      "portrait": "character.gen-1c00f7",
+      "about": {
+        "th": "ใส่ชุดนอน พกแว่นขยาย ร้อง \"อ๊ะฮ้า!\" ก่อนสรุปผิดทุกครั้ง แต่เก็บหลักฐานถูกทุกชิ้น",
+        "en": "Pyjamas and a magnifying glass. Cries “Aha!” before every wrong conclusion. Has never picked up the wrong clue"
+      },
+      "secret": {
+        "th": "เขียนรายงานหอพักมาสองปี ไม่เคยมีใครอ่าน",
+        "en": "Has written the dorm reports for two years. Nobody has ever read one"
+      }
+    },
+    {
+      "id": "phum-engineer",
+      "name": {
+        "th": "ภูมิ วิศวะไฟฟ้า",
+        "en": "Phum the Engineer"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "ขึ้นต้นว่า \"ตามทฤษฎีนะครับ\" พูดเรื่องยากเป็นตัวเลขหมด โดยเฉพาะเรื่องที่ไม่ใช่ตัวเลข",
+        "en": "Begins with “In theory”. Says everything hard in numbers, above all what isn’t a number"
+      },
+      "secret": {
+        "th": "กินบะหมี่แห้งไม่ใส่น้ำมาสองอาทิตย์",
+        "en": "Has eaten his noodles dry for two weeks"
+      }
+    },
+    {
+      "id": "cream-live",
+      "name": {
+        "th": "ครีม สายไลฟ์",
+        "en": "Cream the Streamer"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ไลฟ์ทำอาหารในครัวรวมทุกเย็น คนดูประจำสิบเอ็ดคน เรียกทุกคนว่า \"ทุกคนคะ\" แม้มีอยู่คนเดียว",
+        "en": "Streams her cooking from the dorm kitchen every evening. Has eleven regular viewers and calls them “everybody”"
+      },
+      "secret": {
+        "th": "ในไลฟ์ของเธอมีคนเดิมเดินผ่านข้างหลังทุกคืน เธอไม่เคยสังเกต",
+        "en": "The same person walks past behind her in every video. She has never noticed"
+      }
+    },
+    {
+      "id": "king-fire",
+      "name": {
+        "th": "หมวดกิ่ง นักสืบเพลิง",
+        "en": "Lieutenant King, Fire Investigator"
+      },
+      "portrait": "cast.case.inspector.neutral",
+      "about": {
+        "th": "สอบสวนถอยหลังเสมอ เริ่มจากเพดาน เพราะเพดานไม่เคยโกหก เกลียดช่องว่างในแบบฟอร์มยิ่งกว่าไฟ",
+        "en": "Always works backwards, from the ceiling, because ceilings never lie. Hates an empty box on a form more than any fire"
+      },
+      "secret": {
+        "th": "ยังไม่ได้กินอะไรตั้งแต่หกโมงเช้า",
+        "en": "Has not eaten since six this morning"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "report",
+      "label": {
+        "th": "หมวดกิ่งเชื่อ",
+        "en": "King believes you"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อรับว่าเป็นฝีมือคน ไม่ใช่กา",
+        "en": "Rises when you admit people did it, not the kettle"
+      }
+    },
+    {
+      "id": "viewers",
+      "label": {
+        "th": "คนดูไลฟ์ (พัน)",
+        "en": "Viewers (thousands)"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อยิ่งเละยิ่งไม่หยุดไลฟ์",
+        "en": "Rises when the mess grows and the stream goes on"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ceiling",
+      "name": {
+        "th": "ครัวรวม ไฟดับ",
+        "en": "The kitchen, lights out"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ปุ้ง! ปุ้ง! ... ปุ้ง! แล้วไฟก็ดับทั้งหอ เหลือแต่แสงตู้เย็น กับไข่สามฟองที่เพดาน",
+            "en": "BANG! Bang! ...Bang! Then every light in the building goes out. All that is left is the glow of the fridge, and three eggs on the ceiling."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "boom",
+                "at": 0.02
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "card": {
+              "th": "18:31 น.",
+              "en": "18:31"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนคะ... วันนี้เมนูไข่ค่ะ",
+            "en": "Everybody... today we’re doing eggs."
+          },
+          "who": "cream-live",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cream-live",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตามทฤษฎีนะครับ มันควรไปถึงแค่ตู้เย็น",
+            "en": "In theory, they should only have reached the fridge."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๊ะฮ้า! ไก่! มีไก่อยู่ชั้นบน!",
+            "en": "Aha! A hen! There’s a hen upstairs!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ploy-president",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กริ๊งงง นาฬิกาจับเวลารูปไข่บนโต๊ะยังดังไม่หยุด ไม่มีใครรู้วิธีปิด ภูมิรู้ แต่มองพื้น",
+            "en": "Rrrring. An egg timer on the table will not stop. Nobody knows how to turn it off. Phum does. He is looking at the floor."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ควันลอยลงมาถึงคิ้ว พลอยส่องแว่นขยายมาที่คุณ",
+          "en": "The smoke has come down as far as your eyebrows. Ploy’s magnifying glass swings round to you."
+        },
+        "options": [
+          {
+            "id": "art",
+            "label": {
+              "th": "มันอยู่ตรงนั้นตั้งแต่ก่อนฉันเข้ามา",
+              "en": "They were up there when I came in"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "งั้นตึกนี้... สร้างทับไข่!",
+                "en": "Then this building... was built UNDER eggs!"
+              },
+              "who": "ploy-president",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mine",
+            "label": {
+              "th": "ฝีมือฉันเอง ออกไปก่อน เดี๋ยวเล่า",
+              "en": "It was me. Everybody out. I’ll explain outside"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ คนร้ายพูดเพราะมากค่ะ",
+                "en": "Everybody, the culprit has lovely manners."
+              },
+              "who": "cream-live",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "catch",
+            "label": {
+              "th": "ฟองที่สองกำลังจะหล่น! ใครมีชาม!",
+              "en": "The second one’s coming down! Who’s got a bowl?"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "อีกสามวินาทีครับ... สอง... (แผละ) บนมือถือครีมครับ",
+                "en": "Three seconds... two... (splat) That was Cream’s phone."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "timer",
+          "asset": "prop.alarm-clock",
+          "name": {
+            "th": "นาฬิกาที่ปิดไม่ได้",
+            "en": "The timer that won’t stop"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ตั้งไว้ 18:30 ทุกวัน ใต้ฐานมีสายไฟเส้นบางลอดลงไปที่เก้าอี้ว่างตัวหนึ่ง",
+            "en": "Set for 18:30, every day. A thin wire runs from the base of it down to an empty chair"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คนทั้งหอเดินลงบันไดมืดๆ ตามเสียงเดียวที่ได้ยิน คือนาฬิกาไข่ในอ้อมแขนภูมิ",
+            "en": "The whole dorm feels its way down the dark stairs, following the only sound there is: the egg timer in Phum’s arms."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "alarm",
+            "music": "action",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "steps"
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "18:33 น.",
+              "en": "18:33"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นำหน้า) อ๊ะฮ้า! ทางออก! (เปิดประตู) ...ตู้ไม้กวาดค่ะ",
+            "en": "(leading the way) Aha! The exit! (opens a door) ...Brooms."
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "ploy-president",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "ploy-president",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -70,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "มีอะไรลื่นๆ ไถลผ่านคุณไปตามราวบันได กลิ่นมะลิ ฟองเต็มหัว ไม่พูดสักคำ",
+            "en": "Something slippery slides past you down the banister. It smells of jasmine, has foam all over its head, and does not say a word."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles",
+                "at": 0.2
+              }
+            ],
+            "shots": ["drop"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "(นับหัว) สองร้อยสิบ... สองร้อยสิบเอ็ด... ขาดหนึ่งครับ",
+            "en": "(counting heads) Two hundred and ten... two hundred and eleven... One missing."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับแขนเสื้อคุณ) ...อ๋อ อยู่นี่",
+            "en": "(takes hold of your sleeve) ...Oh. Here you are."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังไม่ปล่อยแขนเสื้อคุณ นาฬิกายังดังอยู่ระหว่างคุณสองคน",
+          "en": "He has not let go of your sleeve. The timer rings on between the two of you."
+        },
+        "options": [
+          {
+            "id": "why-timer",
+            "label": {
+              "th": "ไฟไหม้อยู่ แกหอบนาฬิกาลงมาทำไม",
+              "en": "There’s a fire, and you rescued a timer?"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "มันยังทำงานไม่เสร็จครับ",
+                "en": "It hasn’t finished its job."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-sleeve",
+            "label": {
+              "th": "(ปล่อยให้จับไว้ จนถึงข้างล่าง)",
+              "en": "(let him hold on, all the way down)"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "บันไดสี่สิบแปดขั้นครับ... ผมเคยวัดแล้ว",
+                "en": "Forty-eight steps... I measured them once."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sing",
+            "label": {
+              "th": "ครีม เปิดเพลง! เดินลงแบบมีสไตล์",
+              "en": "Cream, music! Let’s go down in style"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ! ขบวนพาเหรดชุดนอนค่ะ!",
+                "en": "Everybody! It’s the pyjama parade!"
+              },
+              "who": "cream-live",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "viewers": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "name": {
+        "th": "สนามฟุตบอล จุดรวมพล",
+        "en": "The football field, assembly point"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "คนทั้งหอยืนกลางสนามในชุดนอน คนหนึ่งมีแชมพูเต็มหัว เขาไม่พูดอะไรเลย แต่เขามองคุณ",
+            "en": "The whole dorm stands on the field in pyjamas. One of them has a head full of shampoo. He says nothing. He is looking at you."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 4800,
+            "sounds": [
+              {
+                "id": "siren",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "card": {
+              "th": "18:50 น.",
+              "en": "18:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูกาไหม้ๆ) ใครเป็นญาติของกาใบนี้คะ",
+            "en": "(holding up a charred kettle) Who is the next of kin?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกมือครึ่งเดียว) ...ผมเป็นผู้ปกครองครับ",
+            "en": "(half raising his hand) ...I’m its guardian."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "left"
+              },
+              {
+                "who": "phum-engineer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันสอบสวนถอยหลังนะคะ เริ่มจากเพดาน เพดานไม่เคยโกหก... แล้วใครช่วยปิดนาฬิกานี่ที",
+            "en": "I work backwards. I begin with the ceiling. Ceilings never lie... And will somebody please turn off this timer?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดไม่ได้ครับ ต้อง... (เงียบ) ...ปิดไม่ได้ครับ",
+            "en": "You can’t turn it off. You have to... (stops) ...You can’t."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมวดกิ่งเปิดแบบฟอร์ม ช่องสุดท้ายเขียนว่า \"สาเหตุ\" เธอเอานิ้วบังไว้",
+          "en": "King opens her form. The last box says “Cause”. She covers it with her finger: not yet."
+        },
+        "options": [
+          {
+            "id": "one-touch",
+            "label": {
+              "th": "ฉันเป็นคนกดปุ่ม กาไม่เกี่ยว",
+              "en": "I pressed the button. Leave the kettle out of it"
+            },
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "กายังไม่ได้รับอนุญาตให้พูดค่ะ คุณก็ด้วย ย้อนไปทีละก้าว",
+                "en": "The kettle hasn’t been asked yet, and neither have you. One step back at a time."
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "it-flew",
+            "label": {
+              "th": "ไข่มันอยากเป็นนก หมวด เราแค่ช่วย",
+              "en": "The eggs wanted to be birds, Lieutenant. We only helped"
+            },
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "(จด) \"ผู้ต้องสงสัยสนับสนุนความฝันของไข่\"",
+                "en": "(writing) “Suspect encouraged the eggs in their ambitions.”"
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "shampoo",
+            "label": {
+              "th": "ให้พี่แชมพูกลับไปล้างหัวก่อนได้ไหม",
+              "en": "Can the shampoo man go and rinse first?"
+            },
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "น้ำอุ่นใช้ไฟค่ะ ไฟอยู่บนเพดานหมดแล้ว",
+                "en": "Hot water needs power. The power is all on the ceiling."
+              },
+              "who": "king-fire",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "report": 1,
+              "viewers": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "king-fire",
+          "believed": {
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้นค่ะ... ดิฉันฟังเรื่องไฟมาสิบสองปี ไม่เคยมีใครพูดถึงไข่ด้วยความรักขนาดนี้",
+                "en": "I follow you... Twelve years of fires, and nobody has ever spoken so fondly of an egg."
+              },
+              "who": "king-fire",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "report": 3
+            }
+          },
+          "doubted": {
+            "next": "rewind",
+            "reply": {
+              "say": {
+                "th": "นั่นคือตอนต้นค่ะ ดิฉันยังไม่ถึงตอนต้น",
+                "en": "That is the beginning. I haven’t got to the beginning."
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rewind",
+      "name": {
+        "th": "ย้อนไลฟ์",
+        "en": "Scrubbing back"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "หมวดคะ... ครีมไลฟ์อยู่ตลอดเลยค่ะ ทุกอย่างอยู่ในนี้ ย้อนดูได้",
+            "en": "Lieutenant... I was live the whole time. It’s all in here. We can scroll back."
+          },
+          "who": "cream-live",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "cream-live",
+                "spot": "left"
+              },
+              {
+                "who": "king-fire",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอเล็กๆ ไข่สามฟองลอยลงจากเพดาน กลับเข้ากา ฝาปิดเองอย่างสุภาพ ควันไหลกลับเข้าไปเหมือนเสียดาย",
+            "en": "On the little screen three eggs float down from the ceiling and climb back into the kettle. The lid shuts itself politely. The smoke goes in after them, as if it were sorry."
+          },
+          "stage": {
+            "mood": "memory",
+            "shots": ["pull"],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "สวยค่ะ... ไฟทุกครั้ง ถ้าดูถอยหลัง มันคือการเก็บบ้าน",
+            "en": "Lovely... Played backwards, every fire is somebody tidying the house."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนดูขึ้นเป็นสี่พันแล้วค่ะ! เมื่อวานสิบเอ็ดคน! สองคนในนั้นคือแม่!",
+            "en": "There’s four thousand watching! Yesterday it was eleven! Two of them were my mum!"
+          },
+          "who": "cream-live",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "love"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิ้วของครีมอยู่บนแถบเวลา หมวดกิ่งให้คุณเลือกว่าจะหยุดตรงไหน",
+          "en": "Cream’s finger is on the time bar. King lets you say where to stop."
+        },
+        "options": [
+          {
+            "id": "stop-button",
+            "label": {
+              "th": "หยุดที่หนึ่งนาทีก่อนหน้า ตอนฉันกดปุ่ม",
+              "en": "One minute earlier. When I pressed the button"
+            },
+            "next": "turbo",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ เตรียมปิดตาเด็กค่ะ",
+                "en": "Everybody, cover the children’s eyes."
+              },
+              "who": "cream-live",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "stop-behind",
+            "label": {
+              "th": "ย้อนไปอีก... คนที่เดินผ่านหลังครีมคือใคร",
+              "en": "Further back... Who’s that behind Cream?"
+            },
+            "next": "footage",
+            "reply": {
+              "say": {
+                "th": "หลังครีมเหรอคะ ไม่มีใครนะ มีแต่... เอ๊ะ",
+                "en": "Behind me? There’s nobody, just... Oh."
+              },
+              "who": "cream-live",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "viewers": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "turbo",
+      "name": {
+        "th": "หนึ่งนาทีก่อนหน้า",
+        "en": "One minute earlier"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณยืนหน้ากา มือหนึ่งถือหนังสือแคลคูลัส อีกมือถือไข่ ตาอยู่ที่หนังสือ",
+            "en": "You stand at the kettle, a calculus book in one hand and an egg in the other. You are looking at the book."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "card": {
+              "th": "18:30 น. กับอีกนิดเดียว",
+              "en": "18:30, and a little bit"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนคะ วันนี้ครีมทำไข่ดาวค่ะ... ข้างหลังนั่นไม่เกี่ยวกันนะคะ",
+            "en": "Everybody, today I’m frying an egg... That behind me is nothing to do with us."
+          },
+          "who": "cream-live",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cream-live",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าจอกาขึ้นว่า \"1 ฟอง?\" คุณใส่ไปสาม กาคิดอยู่นาน แล้วขึ้นว่า \"...ครับ\"",
+            "en": "The kettle’s display asks: “1 egg?” You put in three. It thinks about this for some time. Then it says: “...ok.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แป๊บเดียวนะ",
+            "en": "One second, all right?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กาเริ่มสั่นเบาๆ เหมือนหมาที่ได้ยินเสียงรถกลับบ้าน",
+          "en": "The kettle has begun to tremble, like a dog that hears the car coming home."
+        },
+        "options": [
+          {
+            "id": "book-on-lid",
+            "label": {
+              "th": "เอาแคลคูลัสทับฝาไว้ ฝามันเปิดเอง",
+              "en": "Put the calculus book on the lid. It keeps popping up"
+            },
+            "next": "shells",
+            "reply": {
+              "say": {
+                "th": "(กลับมาที่สนาม จดเร็ว) อธิบายหนังสือที่ค้างอยู่บนต้นไม้ได้แล้วค่ะ",
+                "en": "(back on the field, writing) Then that explains the book in the tree."
+              },
+              "who": "king-fire",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "viewers": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "three-taps",
+            "label": {
+              "th": "กดเทอร์โบสามที เผื่อมันไม่ได้ยิน",
+              "en": "Press Turbo three times, in case it didn’t hear"
+            },
+            "next": "shells",
+            "reply": {
+              "say": {
+                "th": "(กลับมาที่สนาม) สามที... คือเก้าพันวัตต์ครับ ตามทฤษฎี",
+                "en": "(back on the field) Three times... In theory, that’s nine thousand watts."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 1,
+              "viewers": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "walk-off",
+            "label": {
+              "th": "เดินกลับไปอ่านต่อ เดี๋ยวมันก็เรียก",
+              "en": "Go back to your reading. It’ll call you"
+            },
+            "next": "shells",
+            "reply": {
+              "say": {
+                "th": "(กลับมาที่สนาม) มันเรียกแล้วค่ะ ได้ยินไปถึงซอยข้างๆ",
+                "en": "(back on the field) It did call. They heard it in the next street."
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "phum-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือภูมิที่ลืมไว้",
+            "en": "Phum’s phone, left behind"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "ภูมิ",
+              "en": "Phum"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "คุณ",
+                  "en": "You"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "18:30 แล้วครับ",
+                      "en": "It’s 18:30"
+                    },
+                    "at": "18:30"
+                  },
+                  {
+                    "text": {
+                      "th": "แป๊บ",
+                      "en": "one sec"
+                    },
+                    "at": "18:52"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "18:30 แล้วครับ",
+                      "en": "It’s 18:30"
+                    },
+                    "at": "18:30"
+                  },
+                  {
+                    "text": {
+                      "th": "แป๊บเดียวว",
+                      "en": "one seccc"
+                    },
+                    "at": "21:14"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "18:30 แล้วครับ",
+                      "en": "It’s 18:30"
+                    },
+                    "at": "18:30"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "ข้อมูลผู้ใช้",
+                  "en": "User data"
+                },
+                "text": {
+                  "th": "จ. 64 วิ / อ. 71 วิ / พ. 58 วิ / พฤ. ไม่มา / ศ. 87 วิ (หาช้อน) เฉลี่ย 70 วินาที สรุป: 800 วัตต์ไม่ทัน",
+                  "en": "Mon 64 s / Tue 71 s / Wed 58 s / Thu no show / Fri 87 s (looking for a spoon). Average 70 seconds. Conclusion: 800 watts is too slow"
+                }
+              }
+            ]
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "footage",
+      "name": {
+        "th": "สิบสี่คืนก่อนหน้า",
+        "en": "Fourteen evenings earlier"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "(เลื่อนย้อนทีละคืน) คืนนี้ เมื่อวาน วันจันทร์... คนเดิมค่ะ หลังครีมทุกคืนเลย",
+            "en": "(scrolling back, night by night) Tonight. Yesterday. Monday... It’s the same person. Behind me, every single night."
+          },
+          "who": "cream-live",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "cream-live",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "18:30 น. ของทุกคืน",
+              "en": "18:30, every night"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในภาพ ภูมิเปิดตู้เย็น ดูกล่องข้าวใบหนึ่ง ปิดตู้ แล้วจดอะไรลงสมุด คืนถัดไปก็เปิดอีก กล่องใบเดิม",
+            "en": "In the picture Phum opens the fridge, looks at a lunch box, shuts the door, and writes something down. The next night he opens it again. It is the same box."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "อ๊ะฮ้า! คนร้ายแอบชอบตู้เย็น!",
+            "en": "Aha! The culprit is in love with the fridge!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่ได้มองตู้เย็นค่ะ... เขามองกล่องที่ไม่มีใครเปิด",
+            "en": "He isn’t looking at the fridge... He’s looking at a box that nobody opens."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครีมซูมเข้าไปที่กล่อง บนฝามีชื่อคุณ",
+          "en": "Cream zooms in on the box. Your name is on the lid."
+        },
+        "options": [
+          {
+            "id": "not-read",
+            "label": {
+              "th": "ฉันไม่เคยเปิดตู้เย็นเลย... ไม่รู้ว่ามี",
+              "en": "I never open that fridge... I didn’t know"
+            },
+            "next": "shells",
+            "reply": {
+              "say": {
+                "th": "(เบามาก) ...ไม่เป็นไรครับ มันแค่ข้าวผัด สิบสี่กล่อง",
+                "en": "(very quietly) ...It’s all right. It was only fried rice. Fourteen boxes."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "ภูมิ แกจดอะไร",
+              "en": "Phum. What were you writing down?"
+            },
+            "next": "shells",
+            "reply": {
+              "say": {
+                "th": "อุณหภูมิครับ (หันไปทางอื่น) ...ตู้เย็นน่ะครับ",
+                "en": "Temperatures. (looks away) ...The fridge’s."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "zoom-out",
+            "label": {
+              "th": "ครีม ปิดไลฟ์แป๊บนึง",
+              "en": "Cream, stop the stream a minute"
+            },
+            "next": "shells",
+            "reply": {
+              "say": {
+                "th": "...คนดูหมื่นนึงนะ (กดปิด) เออ ช่างมันเถอะ",
+                "en": "...There’s ten thousand of them. (switches it off) Oh, never mind them."
+              },
+              "who": "cream-live",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "report": 1,
+              "viewers": -2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shells",
+      "name": {
+        "th": "พลอยต่อเปลือกไข่",
+        "en": "Ploy pieces it together"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "อ๊ะฮ้า! พลอยต่อเปลือกไข่เสร็จแล้วค่ะ! ใช้กาวติดขนตา!",
+            "en": "Aha! I’ve put the shells back together! With eyelash glue!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "ploy-president",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "19:05 น.",
+              "en": "19:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คุณประธานคะ ดิฉันทำงานนี้มาสิบสองปี ไม่เคยมีใครต่อไข่ให้",
+            "en": "...Madam President. In twelve years nobody has ever rebuilt me an egg."
+          },
+          "who": "king-fire",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีตัวหนังสือดินสอด้วยนะคะ ฟองนี้ \"ครีม\" ฟองนี้มีแค่ \"...มิ\" พลอยสรุปว่า... ไข่ชื่อมิมิ!",
+            "en": "There’s pencil on them! This one says “Cream”. This one only says “...um”. I conclude... that the egg wasn’t sure!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดหายใจ) ...ขอดูหน่อยครับ",
+            "en": "(has stopped breathing) ...May I see that?"
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่ได้หนึ่ง แต่มีสาม... แล้วกาใบเดียวดับไฟทั้งหอไม่ได้หรอกค่ะ ต้องมีคนต่อไฟไว้ก่อน",
+            "en": "It takes one, and there were three... And one kettle can’t black out a building. Somebody had wired it up beforehand."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภูมิมองไปสองทาง ทางตู้ไฟ กับทางห้องแล็บ แล้วรีบมองรองเท้าตัวเอง",
+          "en": "Phum glances two ways: at the fuse box, and at the lab. Then, quickly, at his shoes."
+        },
+        "options": [
+          {
+            "id": "go-fuse",
+            "label": {
+              "th": "ไปดูตู้ไฟ หลังห้องซักผ้า",
+              "en": "Let’s see the fuse box, behind the laundry"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "อ๊ะฮ้า! พลอยมีกุญแจค่ะ! (ค้นอยู่นาน) ...มันไม่ได้ล็อก",
+                "en": "Aha! I have the key! (searches for some time) ...It isn’t locked."
+              },
+              "who": "ploy-president",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-lab",
+            "label": {
+              "th": "ไปดูห้องแล็บของภูมิ",
+              "en": "Let’s see Phum’s corner of the lab"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "ห้องแล็บ... รกนะครับ อย่าไปเลย มีแต่... อดีต",
+                "en": "It’s... untidy. I wouldn’t. There’s nothing there but... the past."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "shell-label",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "เปลือกไข่ในถุงหลักฐาน",
+            "en": "Eggshell in an evidence bag"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เปลือกสามฟอง ลายมือคุณทั้งหมด \"ครีม\" \"ภูมิ\" ส่วนฟองที่สามเขียนชื่อคุณเอง ตัวเล็กที่สุด",
+            "en": "Three shells, all in your writing. “Cream.” “Phum.” The third has your own name on it, in the smallest letters"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": {
+        "th": "ตู้ไฟหลังเครื่องซักผ้า",
+        "en": "The fuse box behind the washers"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเครื่องซักผ้าเครื่องที่สี่มีตู้ไฟ ข้างตู้มีกระดาษแปะไว้แผ่นหนึ่ง ยาวลงไปถึงพื้น",
+            "en": "Behind the fourth washing machine is the fuse box. Beside it is a sheet of paper so long that it reaches the floor."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "at": 0.05
+              }
+            ],
+            "ms": 5000,
+            "card": {
+              "th": "19:10 น.",
+              "en": "19:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่องไฟฉาย) \"ขอยืมไฟทั้งหอ วันละเจ็ดสิบวินาที ตอนหกโมงครึ่ง\"... เซ็นแล้วสองร้อยสิบเอ็ดชื่อ",
+            "en": "(by torchlight) “May I borrow everybody’s electricity, seventy seconds a day, at half past six?”... Two hundred and eleven signatures."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๊ะฮ้า! พลอยก็เซ็น! พลอยนึกว่าเป็นค่าน้ำ!",
+            "en": "Aha! I signed it too! I thought it was the water bill!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ploy-president",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่แชมพูยืนอยู่ที่ประตู เขาชี้ชื่อตัวเองบนกระดาษ ชี้หัวตัวเอง ชูนิ้วสิบสี่นิ้ว แล้วยกนิ้วโป้งให้",
+            "en": "The shampoo man is in the doorway. He points at his name on the list, points at his head, counts off fourteen on his fingers, and gives a thumbs-up."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หอนี้มีสองร้อยสิบสองคนค่ะ... ขาดอยู่ชื่อเดียว",
+            "en": "Two hundred and twelve people live here... There is one name missing."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนในห้องหันมามองคุณพร้อมกัน แล้วรีบมองเครื่องซักผ้า",
+          "en": "Everybody in the room looks at you. Then everybody looks at the washing machines."
+        },
+        "options": [
+          {
+            "id": "never-saw",
+            "label": {
+              "th": "ฉันไม่เคยเห็นกระดาษแผ่นนี้เลย",
+              "en": "I’ve never seen this before"
+            },
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "(อ่านบรรทัดเล็กสุด) \"กรุณาอย่าให้ห้อง 215 รู้\"... คุณอยู่ห้องไหนคะ",
+                "en": "(reading the small print) “Please do not tell room 215”... Which room are you in?"
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sign-now",
+            "label": {
+              "th": "เอาปากกามา เซ็นให้เดี๋ยวนี้เลย",
+              "en": "Give me a pen. I’ll sign it now"
+            },
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "อ๊ะฮ้า! ผู้ต้องสงสัยเซ็นย้อนหลัง! ...เขียนตัวบรรจงนะคะ",
+                "en": "Aha! The suspect is signing after the fact! ...Neatly, please."
+              },
+              "who": "ploy-president",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-shampoo",
+            "label": {
+              "th": "พี่แชมพู ยอมน้ำเย็นมาสิบสี่วันเพื่ออะไร",
+              "en": "Fourteen cold showers. What for?"
+            },
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "เขาอ้าปากจะตอบ ฟองลูกหนึ่งลอยออกมา แตกตรงหน้าคุณ แล้วเขาก็ยิ้ม",
+                "en": "He opens his mouth to tell you. A single bubble floats out and bursts in front of your nose. He smiles."
+              }
+            },
+            "change": {
+              "viewers": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "list",
+          "asset": "prop.scroll",
+          "name": {
+            "th": "กระดาษที่ยาวถึงพื้น",
+            "en": "The very long list"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ช่อง \"เหตุผล\" โดนฟองแชมพูจนอ่านไม่ออก แต่ข้างชื่อมีคนเขียนไว้ \"ห้อง 103: เอาไปเลย\" \"ห้อง 309: เดือนหน้าเซ็นให้อีกก็ได้\" \"ห้อง 120: เขากินหรือยัง\"",
+            "en": "Shampoo has washed out the box marked “reason”. But people have written beside their names. “Room 103: take it.” “Room 309: I’ll sign again next month.” “Room 120: any luck yet?”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": {
+        "th": "สุสานกาต้มน้ำ",
+        "en": "The kettle graveyard"
+      },
+      "backdrop": "backdrop.science-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะหลังสุดของห้องแล็บ กาสิบสี่ใบเรียงกันเป็นแถว ทุกใบมีป้าย มีรอยไหม้ และมีโบว์",
+            "en": "On the last bench in the lab stand fourteen kettles in a row. Each has a label, a scorch mark, and a bow."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "at": 0.05
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "19:10 น.",
+              "en": "19:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านป้าย) \"รุ่น 4 เบามาก ลอยได้... ไม่ควรลอยได้\"",
+            "en": "(reading a label) “Version 4. Very light. It can fly... It should not be able to fly.”"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดสมุด) รุ่นหนึ่ง \"ผู้ใช้ไม่อยู่แล้ว\" รุ่นสอง \"ผู้ใช้ไม่อยู่แล้ว\"... อ๊ะฮ้า! ตายสิบสี่ศพ!",
+            "en": "(opening his notebook) Version 1: “User gone.” Version 2: “User gone.”... Aha! FOURTEEN BODIES!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ploy-president",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คนเดียวกันครับ",
+            "en": "...It’s all the same person."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตายสิบสี่รอบเหรอคะ",
+            "en": "They died fourteen times?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปล่าครับ แค่... เดินกลับห้อง",
+            "en": "No. They just... went back to their room."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภูมิยืนบังกล่องใบหนึ่งไว้ข้างหลัง พูดกับเขาสิ",
+          "en": "Phum is standing in front of a box, so that nobody will see it. Say something to him."
+        },
+        "options": [
+          {
+            "id": "new-user",
+            "label": {
+              "th": "ผู้ใช้คนนี้ไม่ไหวแล้ว เปลี่ยนคนเถอะ",
+              "en": "This user’s hopeless. Find another one"
+            },
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "ผมคำนวณดูแล้วครับ... เปลี่ยนไม่ได้",
+                "en": "I’ve done the sums... There isn’t another one."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "best-one",
+            "label": {
+              "th": "รุ่นไหนเกือบสำเร็จที่สุด",
+              "en": "Which one came closest?"
+            },
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "รุ่น 11 ครับ ผู้ใช้หันมามอง... สองวินาที",
+                "en": "Version 11. The user turned round and looked at it... For two seconds."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "what-box",
+            "label": {
+              "th": "ในกล่องข้างหลังมีอะไร",
+              "en": "What’s in the box?"
+            },
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "...ชามครับ สองใบ ยังไม่มีรุ่นไหนได้ใช้",
+                "en": "...Bowls. Two. No version has needed them yet."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "phum-engineer",
+          "believed": {
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "(ขยับออก ในกล่องมีชามสองใบ ยังไม่แกะพลาสติก) ...เผื่อไว้น่ะครับ",
+                "en": "(steps aside: in the box are two bowls, still wrapped) ...They were just in case."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            }
+          },
+          "doubted": {
+            "next": "egg",
+            "reply": {
+              "say": {
+                "th": "กล่องเปล่าครับ (กล่องดังกริ๊งเหมือนชาม) ...เกือบเปล่า",
+                "en": "It’s empty. (the box clinks, as bowls do) ...Nearly empty."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "version-seven",
+          "asset": "prop.map-folded",
+          "name": {
+            "th": "แผนที่ของรุ่น 7",
+            "en": "Version 7’s map"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "รุ่นนี้มีล้อ เดินเองได้ แผนที่เป็นทางจากครัวไปห้อง 215 วัดทุกก้าว ปลายทางเขียนด้วยดินสอว่า \"ไปถึงแล้ว แต่ประตูปิด\"",
+            "en": "This one had wheels, and could walk by itself. The way from the kitchen to room 215, measured to the last step. At the end, in pencil: “Got there. Door was shut.”"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "egg",
+      "name": {
+        "th": "ก่อนไข่ลงกา",
+        "en": "Before the eggs went in"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเปิดตู้เย็นรวมเป็นครั้งแรกของเทอม หาไข่ ข้างใต้ชั้นวางมีซองบะหมี่ของภูมิ ฉีกแล้ว แทะไปครึ่งก้อน ไม่มีชาม ไม่มีน้ำ",
+            "en": "You open the shared fridge for the first time this term, looking for eggs. Phum’s noodles lie on the shelf below. The packet is torn and half the block is gnawed away. No bowl. No water."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 6000,
+            "card": {
+              "th": "18:27 น.",
+              "en": "18:27"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ ภูมิเหรอ เขาแทะบะหมี่แห้งมาสองอาทิตย์แล้ว ก็เขาเอากาของหอไปผ่านี่ ไม่มีใครมีน้ำร้อนเลย",
+            "en": "Oh, Phum? He’s been eating it dry for two weeks. Well, he took the dorm kettle to bits, didn’t he? None of us has had hot water."
+          },
+          "who": "cream-live",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วแกล่ะ กินอะไรยัง",
+            "en": "...What about you? Have you eaten?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครีมเหรอ ครีมทำกับข้าวออกไลฟ์ทุกวันนะ... (เบาลง) ปิดกล้องแล้วมันเย็นหมดแล้วอะ",
+            "en": "Me? I cook on camera every day... (quieter) By the time I’ve switched it off, it’s always cold."
+          },
+          "who": "cream-live",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กริ๊งงง 18:30 พอดี นาฬิกาบนโต๊ะดัง เหมือนทุกเย็น คุณหยิบดินสอ",
+            "en": "Rrrring. 18:30 exactly. The timer goes off, as it does every evening. You pick up a pencil."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "ring",
+                "at": 0.02
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในมือคุณมีไข่สามฟอง หน้าจอกาเขียนว่าใส่ได้หนึ่ง",
+          "en": "You have three eggs in your hands. The kettle says it takes one."
+        },
+        "options": [
+          {
+            "id": "for-phum",
+            "label": {
+              "th": "เขียนชื่อภูมิก่อน ฟองใหญ่สุด",
+              "en": "Write Phum’s name first. On the biggest one"
+            },
+            "next": "watts",
+            "reply": {
+              "say": {
+                "th": "ทำไมไม่ต้มทีละฟองล่ะ... อ๋อ จะได้สุกพร้อมกัน",
+                "en": "Why not one at a time?... Oh. So they’ll be ready together."
+              },
+              "who": "cream-live",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "save-time",
+            "label": {
+              "th": "สามฟองรอบเดียว ประหยัดเวลาอ่านหนังสือ",
+              "en": "Three at once. It saves on reading time"
+            },
+            "next": "watts",
+            "reply": {
+              "say": {
+                "th": "ประหยัดจริง... ประหยัดหลอดไฟทั้งหอเลย",
+                "en": "It did save... every light bulb in the building."
+              },
+              "who": "cream-live",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "viewers": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "kettle-can",
+            "label": {
+              "th": "กาภูมิทำเอง มันต้องเก่งกว่าที่เขียนสิ",
+              "en": "Phum built it. It must be better than it says"
+            },
+            "next": "watts",
+            "reply": {
+              "say": {
+                "th": "ถ้าภูมิได้ยินนะ เขาจะร้องไห้เป็นแอมป์",
+                "en": "If he ever hears that he’ll weep. In amps."
+              },
+              "who": "cream-live",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "report": 1,
+              "viewers": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "manual",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "คู่มือที่แปะใต้เก้าอี้",
+            "en": "The manual, stuck beneath a chair"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"รุ่นที่ 15 วิธีปิดเสียง: ให้ผู้ใช้นั่งเก้าอี้ตัวนี้ครบห้านาที (ยังไม่เคยทดสอบได้)\"",
+            "en": "“Version 15. To stop the alarm: user must sit on this chair for five full minutes. (Never yet tested successfully.)”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "lunch-box",
+          "asset": "prop.fridge",
+          "name": {
+            "th": "กล่องข้าวในตู้เย็นรวม",
+            "en": "Lunch boxes in the shared fridge"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "สิบสี่กล่อง ชื่อคุณทุกฝา กล่องแรกเขียนว่า \"กินด้วยนะ\" กล่องสุดท้ายเขียนแค่ว่า \"ด้วย\"",
+            "en": "Fourteen boxes, all with your name. The first says “please eat this”. The last one only says “please”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "watts",
+      "name": {
+        "th": "คำถามเรื่องวัตต์",
+        "en": "The question about the watts"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลืออย่างเดียวที่ดิฉันไม่เข้าใจค่ะ ไข่ใบเดียว แปดร้อยวัตต์ก็สุก... คุณใส่สามพันทำไม",
+            "en": "There is only one thing I don’t understand. Eight hundred watts will boil an egg... Why did you build it with three thousand?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "19:12 น.",
+              "en": "19:12"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๊ะฮ้า! เพราะเขาเกลียดไก่!",
+            "en": "Aha! Because he hates hens!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดร้อยวัตต์... ใช้แปดนาทีครับ",
+            "en": "Eight hundred watts... takes eight minutes."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วแปดนาทีมันนานไปตรงไหนคะ",
+            "en": "And what is wrong with eight minutes?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อนผมคนนี้... ไม่เคยอยู่ในครัวเกินเจ็ดสิบวินาทีครับ",
+            "en": "This friend of mine... has never stayed in a kitchen for more than seventy seconds."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาฬิกาในถุงหลักฐานยังดังอยู่ คราวนี้ไม่มีใครบ่น",
+            "en": "The timer is still ringing in its evidence bag. This time nobody complains."
+          },
+          "stage": {
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lobby"
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้ ก่อนกลับขึ้นไป",
+        "en": "The lobby, before going back up"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "หมวดกิ่งนั่งอยู่คนเดียวในล็อบบี้มืดๆ ถอดหมวกวางบนตัก มือถือในมือสว่างขึ้น หน้าจอเขียนว่า \"ลูก\"",
+            "en": "Lieutenant King is sitting by herself in the dark lobby with her cap on her knee. The phone in her hand lights up. The screen says: “My girl”."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "19:20 น.",
+              "en": "19:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับสาย) จ้ะ... กินก่อนเลยลูก แม่ใกล้เสร็จแล้ว แป๊บเดียว",
+            "en": "(answering) Yes, darling... You go ahead and eat. I’m nearly done. One second."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอวางสาย แล้วมองหน้าจอที่ดับไปแล้ว อยู่นานกว่าแป๊บเดียว",
+            "en": "She hangs up, and looks at the dark screen for a good deal longer than one second."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมวดกินอะไรยัง",
+            "en": "Have you eaten, Lieutenant?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่หกโมงเช้าค่ะ... คำถามน่ะ ดิฉันเป็นคนถามนะคะ",
+            "en": "At six this morning... And I’m the one who asks the questions."
+          },
+          "who": "king-fire",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอขยับที่ให้คุณนั่งข้างๆ แบบฟอร์มวางอยู่ระหว่างคุณสองคน",
+          "en": "She moves along to make room for you. The form lies on the bench between you."
+        },
+        "options": [
+          {
+            "id": "call-back",
+            "label": {
+              "th": "โทรกลับไปสิหมวด เราไม่หนีหรอก",
+              "en": "Ring her back. I won’t run away"
+            },
+            "next": "nurse",
+            "reply": {
+              "say": {
+                "th": "(กดโทร) ...ลูก วันนี้ที่โรงเรียนเป็นไงบ้าง ...ไม่ แม่ไม่รีบ",
+                "en": "(rings) ...Darling, how was school? ...No. No, I’m not in a hurry."
+              },
+              "who": "king-fire",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "report": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-finger",
+            "label": {
+              "th": "ช่องสาเหตุน่ะ ทำไมหมวดต้องเอานิ้วบัง",
+              "en": "Why do you keep your finger over “Cause”?"
+            },
+            "next": "nurse",
+            "reply": {
+              "say": {
+                "th": "เพราะคนชอบรีบเขียนค่ะ \"ไฟฟ้าลัดวงจร\" ง่ายดี... ไม่ต้องมองหน้าใคร",
+                "en": "Because people can’t wait to fill it in. “Short circuit.” So easy... You needn’t look anybody in the face."
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "half-bag",
+            "label": {
+              "th": "มีขนมเหลือครึ่งถุง เอาไหม",
+              "en": "I’ve got half a bag of crisps. Want some?"
+            },
+            "next": "nurse",
+            "reply": {
+              "say": {
+                "th": "เจ้าหน้าที่รับของไม่ได้ค่ะ (ถุงว่างแล้ว) ...ของกลางหายค่ะ",
+                "en": "An officer may not accept gifts. (the bag is empty) ...The evidence has gone missing."
+              },
+              "who": "king-fire",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "viewers": 1,
+              "report": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nurse",
+      "name": {
+        "th": "เทอมที่แล้ว ห้องพยาบาล",
+        "en": "Last term, the nurse’s room"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ตื่นแล้วเหรอครับ... ผมแค่ผ่านมา",
+            "en": "You’re awake... I was just passing."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "chill",
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "เทอมที่แล้ว หลังสอบวิชาที่สอง",
+              "en": "Last term, after the second exam"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาใส่รองเท้าข้างเดียว อีกข้างหลุดอยู่ในห้องสอบ ตรงที่คุณล้ม",
+            "en": "He is wearing one shoe. The other is still in the exam hall, next to where you fell."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวครั้งสุดท้ายเมื่อไหร่ครับ",
+            "en": "When did you last eat?"
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันอังคารมั้ง",
+            "en": "Tuesday, I think."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้วันศุกร์ครับ",
+            "en": "It’s Friday."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไขนาฬิกาจับเวลารูปไข่) งั้น... หกโมงครึ่งนะครับ ทุกวัน",
+            "en": "(winding up an egg timer) Then... half past six. Every day."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เออๆ แป๊บเดียว ขออ่านหน้านี้ก่อน",
+            "en": "Yeah, yeah. One second. Just let me finish this page."
+          },
+          "who": "you",
+          "stage": {
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "last-box"
+      },
+      "things": [
+        {
+          "id": "shoe",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าข้างเดียว",
+            "en": "One shoe"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ข้างซ้าย พื้นหลุดตรงส้น เหมือนคนที่วิ่งลงบันไดสี่ชั้นโดยแบกอะไรหนักๆ",
+            "en": "A left one, split at the heel, as if somebody had run down four floors with something heavy in his arms"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "last-box",
+      "name": {
+        "th": "กลับมาที่ครัว",
+        "en": "Back in the kitchen"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "หมวดกิ่งส่องไฟฉายขึ้นเพดาน เหลือไข่อยู่ฟองเดียว นาฬิกาวางบนโต๊ะข้างเก้าอี้ว่าง มันยังดังอยู่",
+            "en": "King shines her torch on the ceiling. One egg is left. The timer is on the table by the empty chair. It is still ringing."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 5200,
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "19:40 น.",
+              "en": "19:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่องสุดท้ายค่ะ... \"สาเหตุ\"",
+            "en": "The last box... “Cause”."
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-fire",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนชื่อผมครับ ผมออกแบบผิดเอง ผมไม่ได้คิดเผื่อ... ว่าจะมีคนใส่ไข่ให้คนอื่น",
+            "en": "Put my name. It’s a design fault. I never allowed for... somebody putting eggs in for other people."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "phum-engineer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณล่ะคะ คนกดปุ่ม... สาเหตุคืออะไร",
+            "en": "And you, who pressed the button... What was the cause?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท้องใครบางคนร้อง มันคือท้องของหมวดกิ่ง",
+          "en": "Somebody’s stomach rumbles. It is the Lieutenant’s."
+        },
+        "options": [
+          {
+            "id": "one-second",
+            "label": {
+              "th": "เขียนว่า \"แป๊บเดียว\" ฉันพูดคำนี้ทุกวัน",
+              "en": "Write “one second”. I say it every day"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียนช้าๆ) ...ดิฉันก็พูดค่ะ กับลูกสาว",
+                "en": "(writing slowly) ...So do I. To my daughter."
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "three-names",
+            "label": {
+              "th": "มีคนยังไม่ได้กินสามคน กาใส่ได้ใบเดียว",
+              "en": "Three people hadn’t eaten, and the kettle only took one egg"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ตามทฤษฎีนะครับ (พูดต่อไม่ได้)",
+                "en": "...In theory... (cannot go on)"
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["for-phum"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sit",
+            "label": {
+              "th": "(ลากเก้าอี้ตัวนั้นออกมา แล้วนั่งลง)",
+              "en": "(pull out that chair, and sit down)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ไม่กล้าหายใจ) ...อย่าเพิ่งลุกนะครับ",
+                "en": "(hardly daring to breathe) ...Please don’t get up."
+              },
+              "who": "phum-engineer",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["manual"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "low-ceiling",
+            "label": {
+              "th": "เพดานเตี้ยไป ถ้าสูงกว่านี้ก็ไม่มีใครรู้",
+              "en": "The ceiling’s too low. A higher one and nobody would have known"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อ๊ะฮ้า! ในที่สุดก็มีคนกล้าพูดเรื่องเพดาน!",
+                "en": "Aha! At last, somebody dares to blame the ceiling!"
+              },
+              "who": "ploy-president",
+              "pose": "neutral"
+            },
+            "change": {
+              "viewers": 5
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "king-fire",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(แผละ! ไข่หล่นลงบนช่องสุดท้ายพอดี) ...เพดานเห็นด้วยค่ะ",
+                "en": "(SPLAT: the last egg lands in the box) ...The ceiling concurs."
+              },
+              "who": "king-fire",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "report": 3,
+              "viewers": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ช่องนี้ต้องใส่คำเดียวค่ะ... ดิฉันขอเก็บนาฬิกาไว้เป็นของกลางก่อน",
+                "en": "The box only takes one word... I shall have to keep the timer as evidence."
+              },
+              "who": "king-fire",
+              "pose": "neutral"
+            },
+            "change": {
+              "report": -4,
+              "viewers": -4
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "ploy-president",
+    "backdrop": "backdrop.dorm-kitchen"
+  },
+  "endings": [
+    {
+      "id": "five-minutes",
+      "title": {
+        "th": "รุ่นที่ 15 ทดสอบสำเร็จ",
+        "en": "Version 15: Test Successful"
+      },
+      "text": {
+        "th": "หนึ่งนาที สองนาที ครีมปอกไข่ฟองสุดท้าย หมวดกิ่งหาเกลือ เจ็ดสิบวินาทีผ่านไปนานแล้ว และคุณยังนั่งอยู่ พอครบห้านาที นาฬิกาก็หยุดเอง ในครัวเงียบจนได้ยินคนเคี้ยว",
+        "en": "One minute. Two. Cream peels the last egg. King looks for the salt. The seventy seconds are long gone, and you are still there. After five minutes the timer stops by itself. The kitchen is so quiet that you can hear people chewing."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...ผมไม่เคยรู้เลยครับ ว่ามันใช้ได้จริง",
+            "en": "...I never knew if it worked."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้หกโมงครึ่งใช่ไหม",
+            "en": "Half past six tomorrow, was it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sit"]
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "min-three",
+      "title": {
+        "th": "ขั้นต่ำสามฟอง",
+        "en": "Minimum Three Eggs"
+      },
+      "text": {
+        "th": "กาใบใหม่ใช้แปดร้อยวัตต์ ใช้เวลาแปดนาที บนฝาเขียนว่า \"ขั้นต่ำ 3 ฟอง\" ภูมิเลิกแทะบะหมี่แห้ง ครีมปิดกล้องก่อนกินข้าว พี่แชมพูมานั่งด้วยทุกเย็น เขาชื่ออาร์ม เขาพูดเก่งมาก",
+        "en": "The new kettle has eight hundred watts and takes eight minutes. The lid says: “Minimum 3 eggs”. Phum no longer gnaws dry noodles. Cream turns off the camera before she eats. The shampoo man joins you every evening. His name is Arm. He never stops talking."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ตามทฤษฎีนะครับ แปดนาที... สั้นไปด้วยซ้ำ",
+            "en": "In theory, eight minutes... is actually rather short."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["three-names"]
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "cause-one-second",
+      "title": {
+        "th": "สาเหตุ: แป๊บเดียว",
+        "en": "Cause: “One Second”"
+      },
+      "text": {
+        "th": "รายงานฉบับนั้นติดไว้หน้าครัวรวมทุกหอ เป็นรายงานฉบับแรกของพลอยที่มีคนอ่าน คุณมาหกโมงครึ่งทุกวัน ภูมิยังจดเวลาอยู่ วันที่สี่สิบเขียนว่า \"19 นาที (เถียงกันเรื่องซีอิ๊ว)\"",
+        "en": "The report hangs in every dorm kitchen on campus. It is the first of Ploy’s that anybody has read. You come at half past six. Phum still writes down the times. Day forty says: “19 minutes (argument about soy sauce).”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อ๊ะฮ้า! ...มีคนอ่าน!",
+            "en": "Aha! ...Somebody READ it!"
+          },
+          "who": "ploy-president",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "report",
+            "min": 3
+          }
+        ],
+        "picked": ["one-second"]
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "ceiling-tour",
+      "title": {
+        "th": "เพดานที่มีคนดูมากที่สุดในประเทศ",
+        "en": "The Most Watched Ceiling in the Country"
+      },
+      "text": {
+        "th": "ครีมไลฟ์เพดานเปล่าๆ ยี่สิบสี่ชั่วโมง คนดูสองหมื่นรอว่าคราบจะหล่นเมื่อไหร่ หอเก็บค่าเข้าชมได้พอซื้อกาใหม่สิบใบ พี่แชมพูล้างหัวออกอากาศ ได้หัวใจมากกว่าไข่",
+        "en": "Cream streams the bare ceiling round the clock. Twenty thousand people wait for the stain to fall. The entrance fees buy ten new kettles. The shampoo man rinses his hair live on air, and gets more hearts than the eggs did."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ... มันขยับ!",
+            "en": "Everybody... it MOVED!"
+          },
+          "who": "cream-live",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "viewers",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "case-closed",
+      "title": {
+        "th": "ปิดคดีไข่",
+        "en": "The Egg Case Is Closed"
+      },
+      "text": {
+        "th": "หมวดกิ่งลงว่า \"อุบัติเหตุจากความหวังดีเกินกำลังไฟ\" แล้วนั่งกินไข่ฟองสุดท้ายจนหมด พลอยได้แว่นขยายอันใหม่จากกรม ทุกเย็นหกโมงครึ่ง มีรถดับเพลิงแวะมาจอดหน้าหอ ไม่ได้เปิดไซเรน",
+        "en": "King writes: “Accident. Good intentions exceeded the wiring.” Then she sits down and eats the last egg. The brigade sends Ploy a new magnifying glass. And at half past six every evening a fire engine stops outside the dorm, with its siren off."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ดิฉันมาตรวจเพดานค่ะ... มีไข่ไหมคะ",
+            "en": "I’m here to inspect the ceiling... Are there any eggs?"
+          },
+          "who": "king-fire",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "report",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-lobby"
+    },
+    {
+      "id": "no-ring",
+      "title": {
+        "th": "หกโมงครึ่ง ที่ไม่มีเสียง",
+        "en": "Half Past Six, and No Bell"
+      },
+      "text": {
+        "th": "ช่อง \"สาเหตุ\" ว่างไว้ กากับนาฬิกาถูกเก็บเป็นของกลาง เย็นวันต่อมาคุณอ่านหนังสือถึงหน้าสองร้อยสิบ เงยหน้าอีกทีสามทุ่ม แล้วรู้สึกว่ามีอะไรหายไป คิดอยู่ตั้งนานว่าคือเสียงอะไร",
+        "en": "The box marked “Cause” stays empty. Kettle and timer are taken away as evidence. The next evening you read as far as page two hundred and ten. When you look up it is nine o’clock, and something is missing. It takes you a long time to think what sound it was."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(หน้าประตู ไม่มีนาฬิกาในมือ) ...หกโมงครึ่งแล้วครับ เมื่อสามชั่วโมงก่อน",
+            "en": "(at your door, with nothing in his hand) ...It was half past six. Three hours ago."
+          },
+          "who": "phum-engineer",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไข่",
+        "en": "egg"
+      },
+      {
+        "th": "เพดาน",
+        "en": "ceiling"
+      },
+      {
+        "th": "กาต้มน้ำ",
+        "en": "kettle"
+      },
+      {
+        "th": "แป๊บเดียว",
+        "en": "one second"
+      },
+      {
+        "th": "นาฬิกา",
+        "en": "timer"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ระเบิด",
+        "en": "explode"
+      },
+      {
+        "th": "ประมาท",
+        "en": "careless"
+      },
+      {
+        "th": "ไฟไหม้",
+        "en": "on fire"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "five-minutes": {
+      "th": "นาฬิกามีวิธีปิด คู่มืออยู่ในที่ที่คุณไม่เคยนั่ง",
+      "en": "There is a way to stop the timer. The manual is somewhere you never sit"
+    },
+    "min-three": {
+      "th": "บอกหมวดกิ่งว่าไข่สามฟองเป็นของใคร",
+      "en": "Tell the Lieutenant whose the three eggs were"
+    },
+    "cause-one-second": {
+      "th": "สาเหตุบางอย่างสั้นแค่สองคำ และเป็นคำของคุณเอง",
+      "en": "Some causes are only two words long, and they are yours"
+    },
+    "ceiling-tour": {
+      "th": "ทำให้คนดูรักเพดานนี้",
+      "en": "Make the viewers fall in love with a ceiling"
+    },
+    "case-closed": {
+      "th": "เล่าถอยหลังให้หมวดกิ่งเชื่อทุกก้าว",
+      "en": "Have the Lieutenant believe you, every step back"
+    },
+    "no-ring": {
+      "th": "ปล่อยให้ช่องสุดท้ายว่างไว้",
+      "en": "Leave the last box empty"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-r301-robot-demo-crash",
+    "line": {
+      "th": "มือถือภูมิสั่น คนจากห้อง R301 พิมพ์มาว่า \"พรุ่งนี้เดโมหุ่นยนต์เสิร์ฟน้ำ มันเริ่มพูดเองแล้ว นายพอมีฟิวส์ไหม\"",
+      "en": "Phum’s phone buzzes. It’s somebody from room R301: “We demo the waiter robot tomorrow. It’s started talking by itself. Have you got a spare fuse?”"
+    }
+  }
+}

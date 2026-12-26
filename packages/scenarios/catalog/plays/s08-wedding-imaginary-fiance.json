@@ -1,0 +1,3179 @@
+{
+  "title": {
+    "th": "กัปตันกรมาถึงแล้ว",
+    "en": "Captain Korn Has Landed"
+  },
+  "tagline": {
+    "th": "แขกสองร้อยคน เจอเขาแล้วทุกคน ยกเว้นคุณ",
+    "en": "Two hundred guests. Everybody has met him, except you"
+  },
+  "synopsis": {
+    "th": "ป้าถามว่าเมื่อไหร่จะแต่ง เป็นครั้งที่สี่ของคืน คุณเลยหลุดปากว่าหมั้นกับนักบิน แล้วลุงโต๊ะข้างๆ ก็บอกว่า \"อ๋อ กัปตันกร เจอแล้ว\"",
+    "en": "Auntie asks when you’ll get married, for the fourth time tonight, and out it comes: you’re engaged to a pilot. Then an uncle at the next table says, “Oh, Captain Korn? I’ve met him.”"
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "auntie-wannee",
+      "name": {
+        "th": "ป้าวรรณี",
+        "en": "Auntie Wannee"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "จัดงานแต่งมาสิบเจ็ดงาน ไม่เคยแต่งเอง พกไม้บรรทัดวัดระยะช้อน ถามทุกเรื่อง ลงท้ายว่า \"ป้าถามเพราะห่วงนะ\"",
+        "en": "Has organised seventeen weddings, none of them her own. Carries a ruler to measure the gap between spoons. Asks about everything, “only because I worry”"
+      },
+      "secret": {
+        "th": "คู่หมั้นนักบินที่หายไปเมื่อสี่สิบปีก่อน ไม่เคยมีตัวตน",
+        "en": "The pilot she lost forty years ago was never there"
+      }
+    },
+    {
+      "id": "ally-film",
+      "name": {
+        "th": "ฟิล์ม คู่ควงจำเป็น",
+        "en": "Film, Your Plus-One"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "เพื่อนซี้ในสูทสวย ตอบเร็วกว่าคิด เติมรายละเอียดที่ไม่มีใครขอ มางานแต่งเพื่อของหวาน",
+        "en": "Your best friend in a very good suit. Answers before he thinks, adds details nobody asked for, and is only here for dessert"
+      },
+      "secret": {
+        "th": "มีรูปพี่ชายใส่ชุดนักบินจากงานแฟนซี ใช้ได้ครั้งเดียว",
+        "en": "Has a photo of his brother at a fancy-dress party in a pilot’s uniform. It will work exactly once"
+      }
+    },
+    {
+      "id": "gossip-benz",
+      "name": {
+        "th": "เบนซ์ พิธีกร",
+        "en": "Benz, Master of Ceremonies"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "ลูกพี่ลูกน้องที่ได้ถือไมค์ครั้งแรกในชีวิต และจะไม่ยอมวาง",
+        "en": "A cousin who has been given a microphone for the first time in his life, and will not be putting it down"
+      },
+      "secret": {
+        "th": "กลัวความเงียบ ถ้าเวทีเงียบเกินสามวินาทีเขาจะประกาศอะไรก็ได้",
+        "en": "Is terrified of silence. After three seconds of it he will announce anything at all"
+      }
+    },
+    {
+      "id": "bride-pam",
+      "name": {
+        "th": "แพม เจ้าสาว",
+        "en": "Pam the Bride"
+      },
+      "portrait": "character.bride",
+      "about": {
+        "th": "ยิ้มไม่ออกตั้งแต่ตีสี่ เกลียดคำถามว่า \"เมื่อไหร่\" ทุกชนิด",
+        "en": "Has not smiled since four this morning. Hates every question that begins with “when”"
+      },
+      "secret": {
+        "th": "โดนถามว่าเมื่อไหร่จะมีลูก ตั้งแต่ยังไม่ทันสวมแหวน",
+        "en": "Was asked when the baby is due before the ring was on her finger"
+      }
+    },
+    {
+      "id": "captain-thee",
+      "name": {
+        "th": "กัปตันธีร์ เพื่อนเจ้าบ่าว",
+        "en": "Captain Thee, Best Man"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "พูดเหมือนประกาศบนเครื่อง สุภาพ นิ่ง และเพิ่งย้ายสายการบินมาได้สามเดือน",
+        "en": "Talks like an announcement from the cockpit. Polite, steady, and three months into a new airline"
+      },
+      "secret": {
+        "th": "ไม่กล้าบอกใครว่าไม่รู้จักใครเลยในที่ทำงานใหม่",
+        "en": "Has not dared to tell anyone that he knows nobody at his new job"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "aunt",
+      "label": {
+        "th": "ป้าวรรณีกับคุณ",
+        "en": "Auntie and you"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อถามเรื่องของป้าบ้าง",
+        "en": "Rises when you ask about Auntie for once"
+      }
+    },
+    {
+      "id": "korn",
+      "label": {
+        "th": "กัปตันกรมีตัวตนแค่ไหน",
+        "en": "How real Captain Korn is"
+      },
+      "start": 1,
+      "goal": 8,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อเล่าจนกัปตันเหมือนมีจริง",
+        "en": "Rises when the captain starts to sound real"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fourth-time",
+      "name": {
+        "th": "ครั้งที่สี่",
+        "en": "The fourth time"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "แล้วเราล่ะ เมื่อไหร่จะแต่ง ...ป้าถามเพราะห่วงนะ",
+            "en": "And what about you? When is it your turn? ...I only ask because I worry."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "งานแต่งแพม · 17:40 น.",
+              "en": "Pam’s wedding · 17:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมั้นแล้ว กับนักบิน",
+            "en": "I’m engaged. To a pilot."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช้อนของป้าวรรณีตกลงในถ้วยซุป ไม่มีใครรู้ว่าคำว่านักบินมาจากไหน รวมทั้งคุณ",
+            "en": "Auntie Wannee’s spoon falls into her soup. Nobody knows where “pilot” came from, you least of all."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นักบิน ชื่ออะไร",
+            "en": "...A pilot. What’s his name?"
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านป้าย \"กรุณาอย่าจับเค้ก\") กร! กัปตันกร! กรุ๊ปเลือดโอครับ!",
+            "en": "(reading the menu: “Cream of corn”) Korn! Captain Korn! Blood group O!"
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-film",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -60,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าหยิบไม้บรรทัดขึ้นมาวัดระยะช้อนใหม่ มือไม่ค่อยนิ่ง รอฟังเรื่องของกัปตันกร",
+          "en": "Auntie takes out her ruler and measures the spoons again. Her hand is not quite steady. She wants to hear about Captain Korn."
+        },
+        "options": [
+          {
+            "id": "met-in-air",
+            "label": {
+              "th": "เจอกันบนเครื่อง เขาบอกให้คาดเข็มขัด ฉันก็คาด",
+              "en": "We met on a plane. He told me to fasten my seat belt, and I did"
+            },
+            "next": "everyone-knows",
+            "reply": {
+              "say": {
+                "th": "...เขาพูดเพราะไหม",
+                "en": "...Has he a nice voice?"
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "never-home",
+            "label": {
+              "th": "เขาดีทุกอย่าง ข้อเสียอย่างเดียวคือไม่เคยอยู่",
+              "en": "He’s perfect. His only fault is that he’s never here"
+            },
+            "next": "everyone-knows",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้ามาก) ...นักบินก็อย่างนี้แหละ",
+                "en": "(nods very slowly) ...That’s pilots for you."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "count-four",
+            "label": {
+              "th": "ป้าถามสี่รอบแล้ว ฉันเลยต้องมีคำตอบ",
+              "en": "You’ve asked me four times. I had to have an answer"
+            },
+            "next": "everyone-knows",
+            "reply": {
+              "say": {
+                "th": "สี่รอบเองเหรอ ...สมัยป้า เขาถามกันแปดรอบ",
+                "en": "Only four? ...In my day they asked eight."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "auntie-wannee",
+          "believed": {
+            "next": "everyone-knows",
+            "reply": {
+              "say": {
+                "th": "...ฟังแล้วเหมือนมีตัวตนจริงๆ เลยนะ",
+                "en": "...You make him sound quite real."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1,
+              "aunt": 1
+            }
+          },
+          "doubted": {
+            "next": "everyone-knows",
+            "reply": {
+              "say": {
+                "th": "พูดช้าลงหน่อย รายละเอียดน้อยลงหน่อย ...ป้าแนะนำเฉยๆ",
+                "en": "A little slower. A little less detail. ...Just a suggestion."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "gacha-ring",
+          "asset": "prop.ring-box",
+          "name": {
+            "th": "แหวนหมั้นของคุณ",
+            "en": "Your engagement ring"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "แหวนพลาสติกจากตู้หยอดเหรียญหน้าร้านสะดวกซื้อ เรืองแสงในที่มืด",
+            "en": "A plastic ring from the toy machine outside a convenience store. It glows in the dark"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "everyone-knows",
+      "name": {
+        "th": "ใครๆ ก็เจอแล้ว",
+        "en": "Everyone has met him"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผ่านไมค์) ลุงสมานโต๊ะห้าแจ้งว่า เคยเจอกัปตันกรแล้วครับ! ตัวจริงหล่อกว่าในรูป!",
+            "en": "(over the microphone) Uncle Saman at table five says he’s met Captain Korn! Even better-looking than his photo!"
+          },
+          "who": "gossip-benz",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-benz",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังไม่มีรูป",
+            "en": "There isn’t a photo."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะเจ็ดบอกว่าเคยนั่งเครื่องที่เขาขับ! โต๊ะเก้าบอกว่าเขายืมเงินไปห้าร้อย!",
+            "en": "Table seven has flown with him! Table nine says he owes them five hundred baht!"
+          },
+          "who": "gossip-benz",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) เฮ้ย ...ฉันเริ่มจำหน้าเขาได้แล้วว่ะ",
+            "en": "(whispers) Mate... I’m starting to remember his face."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แขกสองร้อยคนหันมายิ้มให้คุณ ไม่มีใครอยากเป็นคนเดียวที่ยังไม่เคยเจอเขา",
+          "en": "Two hundred guests turn and smile at you. Nobody wants to be the only one who hasn’t met him."
+        },
+        "options": [
+          {
+            "id": "pay-debt",
+            "label": {
+              "th": "ฝากบอกโต๊ะเก้า เดี๋ยวฉันคืนแทนให้",
+              "en": "Tell table nine I’ll pay it back for him"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "รับผิดชอบแทนกันด้วยครับ! ขอเสียงปรบมือหน่อยค้าบบบ!",
+                "en": "They cover each other’s debts! Let’s hear it for them!"
+              },
+              "who": "gossip-benz",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-saman",
+            "label": {
+              "th": "ลุงสมานเจอเขาที่ไหน ฉันยังไม่ค่อยได้เจอเลย",
+              "en": "Where did Uncle Saman meet him? I hardly ever do"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "ลุงบอกว่า... \"ที่สนามบิน\" แล้วรีบไปตักข้าวครับ",
+                "en": "He says... “at the airport”. And now he’s gone to get rice."
+              },
+              "who": "gossip-benz",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hush-benz",
+            "label": {
+              "th": "เบนซ์ นี่งานแพมนะ อย่าแย่งซีนเจ้าสาว",
+              "en": "Benz, it’s Pam’s day. Don’t upstage the bride"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "จริง! ...งั้นเดี๋ยวประกาศให้ทั้งคู่เลย",
+                "en": "True! ...I’ll announce you both, then."
+              },
+              "who": "gossip-benz",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bride",
+      "name": {
+        "th": "เจ้าสาว",
+        "en": "The bride"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยิ้มไม่ขยับปาก) เขามาจริงใช่ไหม บอกว่าใช่ คืนนี้ทุกคนจะได้เลิกถามฉันว่าเมื่อไหร่จะมีลูก",
+            "en": "(through her teeth) He’s really coming, isn’t he? Say yes. Then perhaps they’ll stop asking me when the baby’s due."
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "bride-pam",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพิ่งแต่งไปสี่สิบนาทีเอง",
+            "en": "You’ve only been married forty minutes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าคนแล้ว! คนที่เก้าคือช่างภาพ!",
+            "en": "Nine people! Number nine was the photographer!"
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "anger"
+              }
+            ],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "shutter",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใจเย็นครับ พี่กรมาแน่ เขาไม่เคยผิดนัด ถุงเท้าโปรดสีเขียวครับ",
+            "en": "Don’t worry, Korn never lets anyone down. His favourite socks are green."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพมจ้องคุณเหนือช่อดอกไม้ เธอต้องการหลักฐาน เดี๋ยวนี้",
+          "en": "Pam glares at you over her bouquet. She wants proof, and she wants it now."
+        },
+        "options": [
+          {
+            "id": "call-him",
+            "label": {
+              "th": "เดี๋ยวโทรหาเขาให้ฟังเลย ฟิล์ม ...ไปห้องน้ำไหม",
+              "en": "I’ll ring him right now. Film... don’t you need the loo?"
+            },
+            "next": "phone-call",
+            "reply": {
+              "say": {
+                "th": "...ปวดมากครับ เพิ่งรู้",
+                "en": "...Desperately. I hadn’t noticed."
+              },
+              "who": "ally-film",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "show-photo",
+            "label": {
+              "th": "มีรูป อยู่ในมือถือฟิล์ม",
+              "en": "There’s a photo. It’s on Film’s phone"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "มีเหรอ ...มี! มีครับ รูปเดียวในโลก",
+                "en": "Is there? ...There is! The only one in the world."
+              },
+              "who": "ally-film",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "tell-pam",
+            "label": {
+              "th": "แพม ...ระหว่างเรานะ เขายังไม่แน่ว่าจะมีตัวตน",
+              "en": "Pam... between us, his existence isn’t confirmed"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "...ฉันไม่ได้ยิน ฉันเลือกที่จะไม่ได้ยิน รูปล่ะ",
+                "en": "...I didn’t hear that. I’m choosing not to have heard that. Photo?"
+              },
+              "who": "bride-pam",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "phone-call",
+      "name": {
+        "th": "สายจากฟากฟ้า",
+        "en": "A call from the sky"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงต่ำ มีเสียงกดชักโครก) สวัสดีครับ นี่กัปตันกร ขณะนี้เราบินอยู่ที่ความสูงสามหมื่นฟุต",
+            "en": "(a very deep voice, and a flush) Good evening, this is Captain Korn. We are currently at thirty thousand feet."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "splash",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "away"
+              },
+              {
+                "who": "bride-pam",
+                "spot": "right"
+              },
+              {
+                "who": "auntie-wannee",
+                "spot": "left"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "through": "phone",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนเครื่องมีเสียงน้ำไหลด้วยเหรอ",
+            "en": "Is that running water?"
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผ่านเมฆฝนครับ!",
+            "en": "Rain cloud!"
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "gap": "quick",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงโทรศัพท์ไป เสียงเบามาก) กัปตันคะ ...ที่นั่นหนาวไหมคะ",
+            "en": "(takes the phone; very quietly) Captain... is it cold up there?"
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบไป) ...หนาวครับ แต่วิวดี",
+            "en": "(a pause) ...It is. But there’s a lovely view."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าวรรณียังไม่ยอมคืนโทรศัพท์",
+          "en": "Auntie Wannee has not given the phone back."
+        },
+        "options": [
+          {
+            "id": "hang-up-gentle",
+            "label": {
+              "th": "ป้า ...เดี๋ยวเขาต้องลงจอดแล้ว",
+              "en": "Auntie... he’ll have to land soon"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "...ใช่ บางคนก็ต้องลงจอด",
+                "en": "...Yes. Some of them have to."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-window",
+            "label": {
+              "th": "กัปตัน มองลงมาเห็นงานแต่งไหม โบกมือหน่อย",
+              "en": "Captain, can you see the wedding? Give us a wave"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "ทุกท่านครับ! โบกมือขึ้นฟ้าหน่อยค้าบบบ!",
+                "en": "Everybody! Wave at the sky!"
+              },
+              "who": "gossip-benz",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bad-signal",
+            "label": {
+              "th": "สัญญาณไม่ดี ซ่า ซ่า (ทำเสียงเอง)",
+              "en": "Bad line. Kssh. Kssh. (Make the noise yourself)"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "นั่นปากแก",
+                "en": "That’s your mouth."
+              },
+              "who": "bride-pam",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "photo",
+      "name": {
+        "th": "รูปเดียวในโลก",
+        "en": "The only photo in the world"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ในจอเป็นผู้ชายใส่ชุดนักบิน ยิ้มสวย ข้างหลังมีแดร็กคูลากับมัมมี่ถือแก้วน้ำแดง",
+            "en": "On the screen is a man in a pilot’s uniform with a lovely smile. Behind him are Dracula and a mummy, holding soft drinks."
+          },
+          "stage": {
+            "cut": "iris",
+            "music": "playful",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "bride-pam",
+                "spot": "right"
+              },
+              {
+                "who": "ally-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกเรือเหรอ",
+            "en": "Is that the crew?"
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เที่ยวบินฮาโลวีนครับ ทุกคนต้องแต่ง ...บริษัทเข้มงวด",
+            "en": "A Halloween flight. Everyone had to dress up. ...It’s a strict airline."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขอมือถือไปดูใกล้ๆ แล้วซูมที่หมวก) ...เขาใส่หมวกเอียงขวา ...ของจริงต้องเอียงซ้าย",
+            "en": "(holds the phone close, and zooms in on the cap) ...He wears it tilted to the right. ...They tilt it to the left."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าเอานิ้วแตะหมวกในรูปเบาๆ เหมือนจะขยับให้ตรง",
+          "en": "She touches the cap in the photo with one finger, as if to set it straight."
+        },
+        "options": [
+          {
+            "id": "how-know",
+            "label": {
+              "th": "ป้ารู้เรื่องหมวกนักบินได้ยังไง",
+              "en": "How do you know about pilots’ caps, Auntie?"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "ป้าจัดงานแต่งมาสิบเจ็ดงาน ...รู้ทุกหมวกแหละ",
+                "en": "Seventeen weddings. ...I know hats."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fix-cap",
+            "label": {
+              "th": "เจอกันคราวหน้า ป้าช่วยจัดให้เขาหน่อยนะ",
+              "en": "Next time you see him, would you put it straight for him?"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มนิดเดียว) ...ป้าเคยจัดให้ทุกครั้ง",
+                "en": "(the smallest smile) ...I always used to."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dracula",
+            "label": {
+              "th": "แดร็กคูลาเป็นหัวหน้าพนักงานต้อนรับ",
+              "en": "Dracula’s the head steward"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "เสิร์ฟน้ำมะเขือเทศล่ะสิ",
+                "en": "Serves the tomato juice, I suppose."
+              },
+              "who": "bride-pam",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chair",
+      "name": {
+        "th": "เก้าอี้ตัวที่สิบ",
+        "en": "The tenth chair"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าวรรณียกเก้าอี้มาวางข้างคุณเอง ปูผ้า วางจาน เอาไม้บรรทัดวัดช้อน สองเซนติเมตรเป๊ะ",
+            "en": "Auntie Wannee brings a chair and puts it next to yours. She lays a cloth and a plate, and measures the spoon. Two centimetres exactly."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอากุ้งออก เขาแพ้ แล้วช้อนอยู่ซ้าย เขาถนัดซ้าย",
+            "en": "No prawns. They bring him out in spots. And the spoon on the left. He’s left-handed."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันบอกป้าเหรอ ว่าเขาแพ้กุ้ง",
+            "en": "...Did I tell you about the prawns?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม้บรรทัดหยุด) ...นักบินแพ้กุ้งกันทุกคนแหละ",
+            "en": "(the ruler stops) ...All pilots are allergic to prawns."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "fast",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จานว่างเงาวับ มีชื่อเขาเขียนอยู่บนการ์ด ลายมือสวยมาก เหมือนเคยเขียนมาก่อน",
+          "en": "The empty plate shines. His name is on a card, in a beautiful hand, as if it had been written many times before."
+        },
+        "options": [
+          {
+            "id": "sit-with-him",
+            "label": {
+              "th": "ขอบคุณที่เผื่อที่ให้เขานะ",
+              "en": "Thank you for keeping a place for him"
+            },
+            "next": "flowers",
+            "reply": {
+              "say": {
+                "th": "คนไม่อยู่ ก็ต้องมีเก้าอี้ ไม่งั้นคนอื่นเขาลืม",
+                "en": "If somebody’s away they need a chair. Or people forget."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "eat-prawns",
+            "label": {
+              "th": "งั้นกุ้งของเขา ฉันเหมานะ",
+              "en": "Then I’ll have his prawns"
+            },
+            "next": "flowers",
+            "reply": {
+              "say": {
+                "th": "ครึ่งหนึ่ง ในฐานะน้องชายเขา",
+                "en": "Halves. I’m his brother."
+              },
+              "who": "ally-film",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "all-pilots",
+            "label": {
+              "th": "ป้ารู้จักนักบินเยอะเหรอ",
+              "en": "Do you know many pilots, Auntie?"
+            },
+            "next": "flowers",
+            "reply": {
+              "say": {
+                "th": "...คนเดียว",
+                "en": "...One."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wedding-album",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปครอบครัวบนโต๊ะรับแขก",
+            "en": "A family photo at the door"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "งานแต่งเมื่อสี่สิบปีก่อน ป้าวรรณีตอนสาวๆ ยืนริมสุด ข้างเธอเว้นที่ว่างไว้หนึ่งคน พอดีตัว",
+            "en": "A wedding forty years ago. Auntie Wannee as a girl, at the very end of the row. Beside her there is a space, exactly one man wide"
+          },
+          "act": "look"
+        },
+        {
+          "id": "uncle-gossip",
+          "asset": "prop.wall-phone",
+          "name": {
+            "th": "เสียงลุงสมานคุยโทรศัพท์",
+            "en": "Uncle Saman on the telephone"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"...เปล่า ไม่เคยเจอหรอก แต่เขาเจอกันทั้งงานแล้ว จะให้ฉันบอกว่าไม่รู้จักอยู่คนเดียวได้ไง\"",
+            "en": "“...No, never met the man. But the whole wedding has. How can I be the only one who doesn’t know him?”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "name": {
+        "th": "หลังซุ้มดอกไม้",
+        "en": "Behind the flower arch"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "มาช่วยป้าเด็ดใบเหลือง งานแต่งทุกงานมีใบเหลือง หน้าที่เราคืออย่าให้เจ้าสาวเห็น",
+            "en": "Come and pull off the yellow leaves. Every wedding has them. Our job is that the bride never sees one."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "music": "quiet",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของป้าก็มีคนหนึ่ง กัปตันวีระ ชอบผิวปาก เพลงเดียวทั้งชีวิต ...เครื่องหายไปในทะเล ก่อนแต่งสามเดือน",
+            "en": "I had one too, you know. Captain Weera. Always whistling, the same tune all his life. ...His plane was lost at sea. Three months before the wedding."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า...",
+            "en": "Auntie..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่นั้นไม่มีใครถามป้าอีกเลย ว่าเมื่อไหร่จะแต่ง ...ไม่มีใครถามอะไรป้าเลย",
+            "en": "Nobody ever asked me again when it would be my turn. ...Nobody ever asked me anything."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้ายื่นใบเหลืองให้คุณถือ หนึ่งกำมือ ไม่มองหน้า",
+          "en": "She gives you the yellow leaves to hold, a whole handful, without looking at you."
+        },
+        "options": [
+          {
+            "id": "ask-tune",
+            "label": {
+              "th": "เพลงที่เขาผิวปาก ...เพลงอะไร",
+              "en": "The tune he whistled... what was it?"
+            },
+            "next": "cap",
+            "reply": {
+              "say": {
+                "th": "(ผิวปากเบาๆ สี่โน้ต แล้วหยุด) ...สี่สิบปีแล้ว เพิ่งมีคนถาม",
+                "en": "(whistles four soft notes, and stops) ...Forty years. You’re the first to ask."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-her",
+            "label": {
+              "th": "แล้วป้าล่ะ ชอบเพลงอะไร",
+              "en": "What about you? What tune do you like?"
+            },
+            "next": "cap",
+            "reply": {
+              "say": {
+                "th": "...ป้าเหรอ (นิ่งไปนาน) ...ป้าไม่เคยเลือกไว้เลย",
+                "en": "...Me? (a long pause) ...I never picked one."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hide-leaves",
+            "label": {
+              "th": "(ยัดใบเหลืองใส่กระเป๋าสูทฟิล์ม)",
+              "en": "(Stuff the leaves into Film’s jacket pocket)"
+            },
+            "next": "cap",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย สูทเช่า!",
+                "en": "Oi, this suit’s hired!"
+              },
+              "who": "ally-film",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "auntie-wannee",
+          "believed": {
+            "next": "cap",
+            "reply": {
+              "say": {
+                "th": "(แตะแก้มคุณด้วยไม้บรรทัด เบามาก) ...ปากหวานเหมือนนักบิน",
+                "en": "(touches your cheek with the ruler, very lightly) ...You’ve a tongue like a pilot’s."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            }
+          },
+          "doubted": {
+            "next": "cap",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องสงสารป้า สงสารใบเหลืองพวกนี้ดีกว่า",
+                "en": "Don’t feel sorry for me. Feel sorry for the leaves."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cap",
+      "name": {
+        "th": "ของที่ลืมไว้",
+        "en": "Something left behind"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "(วิ่งมา ชูของขึ้นสุดแขน) พี่กรมาแล้วครับ! ลืมหมวกไว้บนเก้าอี้!",
+            "en": "(runs up, holding something over his head) Captain Korn’s been here! He left his cap on the chair!"
+          },
+          "who": "gossip-benz",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "fanfare"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-benz",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "gossip-benz",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 70,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.35,
+                    "x": 0,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หมวกกัปตันของจริง ผ้าเก่านิดหน่อย ขัดตราไว้เงาวับ",
+            "en": "It is a real captain’s cap. The cloth is a little old. The badge has been polished till it shines."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ เสียงสั่น) ฉันไม่ได้เอามา ...แกเอามาเหรอ",
+            "en": "(whispers, shaking) I didn’t bring that. ...Did you bring that?"
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เปล่า",
+            "en": "...No."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นใครวะ",
+            "en": "Then who did?"
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แขกสองร้อยคนชะเง้อมอง เบนซ์จ่อไมค์มาที่คุณ",
+          "en": "Two hundred guests crane their necks. Benz points the microphone at you."
+        },
+        "options": [
+          {
+            "id": "wear-it",
+            "label": {
+              "th": "(ใส่หมวกเอง) ขออนุญาตนำเครื่องขึ้น",
+              "en": "(Put it on) Permission to take off"
+            },
+            "next": "real-pilot",
+            "reply": {
+              "say": {
+                "th": "อนุมัติครับ! ขอเสียงเครื่องยนต์หน่อยค้าบบบ!",
+                "en": "Permission granted! Give us some engine noise, ladies and gentlemen!"
+              },
+              "who": "gossip-benz",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tilt-left",
+            "label": {
+              "th": "(วางหมวกคืนบนเก้าอี้ เอียงซ้าย)",
+              "en": "(Put it back on the chair, tilted to the left)"
+            },
+            "next": "real-pilot",
+            "reply": {
+              "say": {
+                "th": "ที่สุดปลายห้อง ป้าวรรณีหันหลังไปจัดดอกไม้ที่จัดเสร็จแล้ว",
+                "en": "At the far end of the room Auntie Wannee turns away, to arrange some flowers that have already been arranged."
+              }
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-put-it",
+            "label": {
+              "th": "ใครเห็นไหม ว่าใครเอามาวาง",
+              "en": "Did anybody see who put it there?"
+            },
+            "next": "real-pilot",
+            "reply": {
+              "say": {
+                "th": "โต๊ะห้าเห็นกัปตันเองกับตา! โต๊ะเจ็ดก็เห็น! คนละประตูกันครับ!",
+                "en": "Table five saw the captain himself! So did table seven! By a different door!"
+              },
+              "who": "gossip-benz",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "korn": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cap-lining",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "กระดาษในซับหมวก",
+            "en": "A paper in the lining of the cap"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ใบเช่า ร้านสมชายเช่าชุด เมื่อสี่สิบปีก่อน มัดจำ 40 บาท ผู้เช่า: วรรณี หมายเหตุ \"คืนเมื่อไหร่ก็ได้ ขอแค่มาคืนเอง — สมชาย\"",
+            "en": "Somchai’s Costume Hire, forty years ago. Deposit: 40 baht. Hired by: Wannee. Note: “Bring it back whenever you like, as long as you bring it yourself. — Somchai”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "real-pilot",
+      "name": {
+        "th": "เพื่อนเจ้าบ่าว",
+        "en": "The best man"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลากเพื่อนเจ้าบ่าวมาทั้งตัว) นี่กัปตันธีร์ นักบินตัวจริง สายเดียวกัน พวกเธอต้องรู้จักกันแน่ๆ",
+            "en": "(dragging the best man by the sleeve) This is Captain Thee. A real pilot, same airline. You two must know each other."
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "bride-pam",
+                "spot": "right"
+              },
+              {
+                "who": "captain-thee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            },
+            "moves": [
+              {
+                "who": "captain-thee",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 50,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...จบแล้วเพื่อน ฉันไปเอาของหวานก่อนนะ",
+            "en": "...That’s it, then. I’ll go and get my dessert while I still can."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองหมวก มองคุณ มองแขกสองร้อยคน) ...กร ครับ แน่นอน กร ...บินด้วยกันบ่อย",
+            "en": "(looks at the cap, at you, at two hundred guests) ...Korn. Of course. Korn. ...We often fly together."
+          },
+          "who": "captain-thee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณ ฟิล์ม และกัปตันธีร์ มองหน้ากันสามคน ต่างคนต่างไม่เชื่อว่าอีกฝ่ายพูดอะไรออกมา",
+            "en": "You, Film and Captain Thee look at one another. None of you can believe what the others have just said."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pan"],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กัปตันธีร์กลืนน้ำลาย เขากำลังรอให้คุณช่วยเขา",
+          "en": "Captain Thee swallows hard. He seems to be waiting for you to rescue him."
+        },
+        "options": [
+          {
+            "id": "hows-korn",
+            "label": {
+              "th": "กรเป็นไงบ้าง เขาไม่ค่อยเล่าเรื่องงาน",
+              "en": "How is Korn? He never tells me about work"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "เขา... ลงจอดนุ่มมากครับ ทุกคนพูดถึง",
+                "en": "He... has a very soft landing. Everyone says so."
+              },
+              "who": "captain-thee",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "help-thee",
+            "label": {
+              "th": "กัปตัน ...ไปตักซุปด้วยกันไหม ไกลๆ",
+              "en": "Captain... shall we go and get some soup? Over there. Far over there"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "(โล่งอกมาก) ครับ ไปครับ ซุปครับ",
+                "en": "(hugely relieved) Yes. Let’s. Soup."
+              },
+              "who": "captain-thee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "green-socks",
+            "label": {
+              "th": "จำถุงเท้าเขาได้ใช่ไหม สีอะไร",
+              "en": "You’ll remember his socks, then. What colour?"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "...เขียว?",
+                "en": "...Green?"
+              },
+              "who": "captain-thee",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ประตูผู้โดยสารขาเข้า",
+        "en": "Arrivals"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไมค์ลอย) ลูกเรือกำลังเช็กอินครับ! ทุกท่านครับ เราลงมารับกัปตันกันเลย!",
+            "en": "(cordless) The crew’s just checking in! Ladies and gentlemen, let’s all go down and welcome the captain!"
+          },
+          "who": "gossip-benz",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "music": "festival",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "steps",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-benz",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-wannee",
+                "spot": "right"
+              },
+              {
+                "who": "captain-thee",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "ล็อบบี้โรงแรม · 19:05 น.",
+              "en": "The hotel lobby · 19:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แขกยืนเรียงสองแถว มีป้ายเขียนมือว่า \"ยินดีต้อนรับกัปตันกร\" ใครทำทันก็ไม่รู้ ลูกเรือลากกระเป๋าผ่านมาทีละคน ไม่มีใครชื่อกร",
+            "en": "The guests line up in two rows. There is even a handmade sign: “Welcome Captain Korn”. The crew wheel their bags past, one by one. Not one of them is called Korn."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงสมานถามว่า ...แปลกนะครับ แพ้กุ้ง ถนัดซ้าย หมวกก็เอียงซ้าย",
+            "en": "Uncle Saman says... funny, isn’t it? No prawns, left-handed, cap on the left."
+          },
+          "who": "gossip-benz",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "gossip-benz",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหมือนกัปตันวีระของป้าวรรณีเป๊ะเลย ...คนที่ไม่มีใครเคยเจอน่ะครับ",
+            "en": "Just like Auntie Wannee’s Captain Weera. ...The one nobody ever met."
+          },
+          "who": "gossip-benz",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไมค์ยังเปิดอยู่ ล็อบบี้เงียบกริบ ทุกคนหันไปมองป้าวรรณี เธอกำไม้บรรทัดไว้ด้วยสองมือ",
+            "en": "The microphone is still on. The lobby falls silent. Everybody turns to look at Auntie Wannee. She is holding her ruler with both hands."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สองร้อยคนกำลังคิดเลขในใจพร้อมกัน เหลือเวลาอีกประมาณสองวินาที",
+          "en": "Two hundred people are doing the same sum in their heads. You have about two seconds."
+        },
+        "options": [
+          {
+            "id": "my-copy",
+            "label": {
+              "th": "ฉันลอกมาเอง ป้าเล่าเรื่องเขาบ่อย ฉันเลยอยากได้แบบนั้นบ้าง",
+              "en": "That was me. She’s told me about him so often that I wanted one just like that"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "(ไม่พูด แต่ไม้บรรทัดค่อยๆ ลดลง) ...",
+                "en": "(says nothing, but slowly the ruler comes down) ..."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "thee-saves",
+            "label": {
+              "th": "กัปตันธีร์! นักบินแพ้กุ้งกันกี่คน",
+              "en": "Captain Thee! How many pilots are allergic to prawns?"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "ทุกคนครับ เป็นข้อกำหนดของสายการบิน ขออภัยในความไม่สะดวก",
+                "en": "All of us. It’s company policy. We apologise for any inconvenience."
+              },
+              "who": "captain-thee",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "look-at-me",
+            "label": {
+              "th": "(เหยียบสายไมค์ ล้มใส่ป้ายต้อนรับเต็มแรง)",
+              "en": "(Fall over the welcome sign, as loudly as possible)"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "ช่างภาพ! ไม่ต้องถ่าย! ...ถ่ายก็ได้",
+                "en": "Photographer! Don’t you dare! ...Oh, go on."
+              },
+              "who": "bride-pam",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "gossip-benz",
+          "believed": {
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "(ลดไมค์ลง เป็นครั้งแรกของคืน) ...โอเค ผมว่าเราขึ้นไปกินเค้กกันดีกว่าครับ",
+                "en": "(lowers the microphone, for the first time tonight) ...Right. I think it’s time for cake."
+              },
+              "who": "gossip-benz",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 3
+            }
+          },
+          "doubted": {
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "...เอ่อ ทุกท่านครับ ...เค้ก!",
+                "en": "...Er, ladies and gentlemen... cake!"
+              },
+              "who": "gossip-benz",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "aunt": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้า",
+        "en": "The roof"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าวรรณียืนอยู่คนเดียวบนดาดฟ้า ใส่หมวกใบนั้น เอียงซ้าย เครื่องบินลำหนึ่งผ่านไปช้าๆ",
+            "en": "Auntie Wannee is alone on the roof. She has the cap on, tilted to the left. A plane goes slowly over."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "effects": [],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลำนั้นไปเชียงใหม่ ...ป้าจำตารางบินได้หมด สี่สิบปี เผื่อมีคนถาม",
+            "en": "That one’s for Chiang Mai. ...I know every timetable by heart. Forty years of them, in case somebody asked."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีเครื่องลำไหนตกหรอกลูก ไม่มีเครื่อง ...ไม่มีใครเลย",
+            "en": "No plane ever came down, dear. There wasn’t a plane. ...There wasn’t anybody."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเหนื่อยมากเลย ที่ต้องเป็นคนคิดถึงเขาอยู่คนเดียว",
+            "en": "I got so tired, being the only one who missed him."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "near"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างล่างมีเสียงเพลง ป้าถอดหมวกออก ลูบตราที่ขัดไว้ทุกปี",
+          "en": "There is music downstairs. She takes off the cap, and rubs the badge she has polished every year."
+        },
+        "options": [
+          {
+            "id": "missed-him-too",
+            "label": {
+              "th": "คืนนี้ฉันก็เกือบคิดถึงกัปตันกรเหมือนกัน",
+              "en": "I nearly missed Captain Korn tonight, too"
+            },
+            "next": "how-it-ends",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) ...เขามาไม่ถึงสองชั่วโมงเองนะ",
+                "en": "(laughs, in tears) ...He’s only been around two hours."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "you-put-cap",
+            "label": {
+              "th": "หมวกนั่น ...ป้าเป็นคนเอาไปวาง",
+              "en": "The cap. ...It was you who put it there"
+            },
+            "next": "how-it-ends",
+            "reply": {
+              "say": {
+                "th": "ป้าเห็นหน้าเราคืนนี้ ก็รู้เลย ...หน้าเดียวกับป้าเมื่อสี่สิบปีก่อน",
+                "en": "I saw your face tonight, and I knew it. ...It was mine, forty years ago."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-now",
+            "label": {
+              "th": "ป้า ...แล้วป้าอยากให้คนถามว่าอะไร",
+              "en": "Auntie... what do you wish they’d ask you?"
+            },
+            "next": "how-it-ends",
+            "reply": {
+              "say": {
+                "th": "(นานมาก) ...\"เหนื่อยไหม\" ...แค่นั้นแหละ",
+                "en": "(a very long pause) ...“Are you tired?” ...That would do."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 3
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "auntie-wannee",
+          "believed": {
+            "next": "how-it-ends",
+            "reply": {
+              "say": {
+                "th": "...เอาละ (จัดคอเสื้อให้คุณ) กัปตันของเราสองคน ต้องลงจอดแล้ว",
+                "en": "...Well, then. (straightens your collar) It’s time we got our two captains down."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            }
+          },
+          "doubted": {
+            "next": "how-it-ends",
+            "reply": {
+              "say": {
+                "th": "พูดอะไรก็ได้ ป้าฟังหมดแหละ วันนี้",
+                "en": "Say what you like, dear. I’m listening to everything today."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "polish-rag",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ผ้าขัดในกระเป๋าป้า",
+            "en": "A rag in Auntie’s bag"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "กลิ่นน้ำยาขัดทองเหลือง สี่สิบรอย พับไว้ปีละรอย",
+            "en": "It smells of brass polish. Forty creases. One fold for every year"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "how-it-ends",
+      "name": {
+        "th": "วิธีลงจอด",
+        "en": "How to land"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "(โผล่มาพร้อมของหวานสามจาน) ผมคิดมาสามแบบ เขาตกงาน เขาย้ายไปดาวอังคาร หรือเขาถูกจับ",
+            "en": "(appears with three desserts) I’ve got three versions. He’s fired, he’s moved to Mars, or he’s been arrested."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-wannee",
+                "spot": "right"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของป้าหายในทะเล ...อย่าทำแบบนั้นนะ มันเงียบเกินไป",
+            "en": "Mine was lost at sea. ...Don’t do that one. It’s too quiet afterwards."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่หลังประตู ยกมือ) ขออนุญาตครับ ผม... ไม่เคยรู้จักกรเลย ผมนึกว่ามีผมคนเดียวที่ไม่รู้จัก",
+            "en": "(from behind the door, with his hand up) Excuse me. I... don’t actually know Korn. I thought it was only me."
+          },
+          "who": "captain-thee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-thee",
+                "spot": "back"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตักของหวานสิลูก แล้วเข้ามา",
+            "en": "...Take a dessert, dear, and come in."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้ายื่นหมวกให้คุณ ข้างล่างเบนซ์กำลังนับถอยหลังตัดเค้ก",
+          "en": "Auntie hands you the cap. Downstairs Benz is counting down to the cake."
+        },
+        "options": [
+          {
+            "id": "thee-plays",
+            "label": {
+              "th": "กัปตันธีร์ ...ว่างคืนนี้ไหม ค่าจ้างเป็นเค้กสองชิ้น",
+              "en": "Captain Thee... are you free tonight? I pay in cake. Two slices"
+            },
+            "next": "dress-up",
+            "reply": {
+              "say": {
+                "th": "...ผมไม่มีเพื่อนในสายการบินเลยครับ ตกลง",
+                "en": "...I’ve got no friends at the airline at all. Yes."
+              },
+              "who": "captain-thee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "korn": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "own-it",
+            "label": {
+              "th": "ฉันจะขึ้นไปพูดเอง ชื่อป้าจะไม่อยู่ในประโยคไหนเลย",
+              "en": "I’ll go up and say it myself. Your name won’t be in a single sentence"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "...เราโตตั้งแต่เมื่อไหร่",
+                "en": "...When did you grow up?"
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "lost-too",
+            "label": {
+              "th": "ให้เขาหายไปในทะเลเถอะ คนจะได้เลิกถาม",
+              "en": "Let him be lost at sea. Then they’ll stop asking"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "(ไม่พูดอะไร แค่ขยับเก้าอี้ข้างตัวให้คุณนั่ง) ...",
+                "en": "(says nothing, and moves the chair beside her for you) ..."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "korn": 1,
+              "aunt": -1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dress-up",
+      "name": {
+        "th": "ใครคือกร",
+        "en": "Who is Korn?"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่องนะครับ กรุ๊ปเลือดโอ ถุงเท้าเขียว แพ้กุ้ง เป็นหนี้โต๊ะเก้า",
+            "en": "Repeat after me. Blood group O, green socks, no prawns, owes table nine."
+          },
+          "who": "ally-film",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "action",
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "ally-film",
+                "spot": "left"
+              },
+              {
+                "who": "captain-thee",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเป็นคนตลกไหมครับ ...ผมไม่ค่อยตลก",
+            "en": "Is he funny? ...I’m not very funny."
+          },
+          "who": "captain-thee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่ตลก แต่ฟังคนอื่นจนจบประโยค",
+            "en": "He isn’t funny. But he lets people finish their sentences."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าช้าๆ) ...อันนั้นผมทำได้",
+            "en": "(nods slowly) ...That I can do."
+          },
+          "who": "captain-thee",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "captain-thee",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cake"
+      }
+    },
+    {
+      "id": "whistle",
+      "name": {
+        "th": "สี่โน้ต",
+        "en": "Four notes"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "เพลงของวีระ มีแค่สี่โน้ต ป้าคิดเองตอนล้างจาน ไม่เคยมีโน้ตที่ห้า",
+            "en": "Weera’s tune has only four notes. I made it up while I was washing dishes. There never was a fifth."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลองผิวปาก ออกมาแต่ลม ป้าหัวเราะจนต้องจับราวระเบียง",
+            "en": "You try to whistle it. Nothing comes out but air. Auntie laughs so much that she has to hold on to the railing."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาละ ลงไปกันเถอะ เบนซ์ทนความเงียบได้ไม่เกินสามวินาที",
+            "en": "Come along, then. Benz can’t stand more than three seconds of silence."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cake"
+      }
+    },
+    {
+      "id": "cake",
+      "name": {
+        "th": "สามวินาที",
+        "en": "Three seconds"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนตัดเค้ก ขอเชิญคู่หมั้นของกัปตันกร กล่าวอะไรหน่อยครับ!",
+            "en": "Before we cut the cake, a few words from the lucky one who’s marrying Captain Korn!"
+          },
+          "who": "gossip-benz",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-benz",
+                "spot": "left"
+              },
+              {
+                "who": "bride-pam",
+                "spot": "right"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "20:15 น.",
+              "en": "20:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไมค์อยู่ในมือคุณ หนึ่งวินาที สองวินาที เบนซ์เริ่มเหงื่อออก",
+            "en": "The microphone is in your hand. One second. Two. Benz begins to sweat."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปาดเหงื่อเบนซ์ด้วยช่อดอกไม้) ปล่อยให้เขาพูด",
+            "en": "(shuts Benz up with the bouquet) Let them speak."
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่โต๊ะสิบ ป้าวรรณีนั่งอยู่ข้างเก้าอี้ว่าง หมวกวางอยู่บนตัก",
+            "en": "At table ten Auntie Wannee is sitting beside the empty chair, the cap in her lap."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สองร้อยคนรอฟังว่ากัปตันกรอยู่ที่ไหน",
+          "en": "Two hundred people are waiting to hear where Captain Korn is."
+        },
+        "options": [
+          {
+            "id": "not-real",
+            "label": {
+              "th": "กัปตันกรไม่มีจริง ฉันแค่เหนื่อยกับคำว่า \"เมื่อไหร่\"",
+              "en": "There is no Captain Korn. I just got so tired of “when”"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(ยกช่อดอกไม้ขึ้นเหนือหัว) ฉันด้วย!",
+                "en": "(raises the bouquet over her head) So am I!"
+              },
+              "who": "bride-pam",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "enter-thee",
+            "label": {
+              "th": "เชิญพบ... กัปตันกร!",
+              "en": "May I present... Captain Korn!"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(ใส่หมวกเอียงขวา โบกมือ) ขออภัยที่ล่าช้าครับ สภาพอากาศ",
+                "en": "(cap on, tilted to the right, waving) We apologise for the delay. Weather."
+              },
+              "who": "captain-thee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "korn": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["thee-plays"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "last-flight",
+            "label": {
+              "th": "คืนนี้กัปตันกรบินเที่ยวสุดท้าย กับเพื่อนเก่าชื่อวีระ",
+              "en": "Tonight Captain Korn is on his last flight, with an old friend called Weera"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืนช้าๆ แล้วผิวปากสี่โน้ต) ...",
+                "en": "(stands up slowly, and whistles four notes) ..."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 2
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "aunt",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sea",
+            "label": {
+              "th": "เมื่อสักครู่ ...เครื่องของเขาขาดการติดต่อ",
+              "en": "A moment ago... we lost contact with his plane"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครพูดอะไร มีแต่เสียงช้อนวางลงบนจาน สองร้อยคัน",
+                "en": "Nobody speaks. There is only the sound of spoons being put down. Two hundred of them."
+              }
+            },
+            "change": {
+              "aunt": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after",
+      "name": {
+        "th": "เก็บโต๊ะ",
+        "en": "Clearing the tables"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "แขกกลับหมดแล้ว เหลือใบเหลืองเต็มพื้น ไม่มีเจ้าสาวให้ต้องซ่อนอีก",
+            "en": "The guests have gone. There are yellow leaves all over the floor, and no bride to hide them from."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "auntie-wannee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดไมค์ เสียงจริงเบากว่ามาก) ป้าครับ ...เหนื่อยไหม",
+            "en": "(switches off the microphone; his real voice is much smaller) Auntie... are you tired?"
+          },
+          "who": "gossip-benz",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-benz",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม้บรรทัดหยุดกลางอากาศ) ...เหนื่อยสิ",
+            "en": "(the ruler stops in mid-air) ...I am, rather."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาหาคุณ) แล้วเราล่ะ ...เมื่อไหร่จะ...",
+            "en": "(turns to you) And what about you? ...When will you..."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...กินข้าว ป้าถามเพราะห่วงนะ",
+            "en": "...have something to eat? I only ask because I worry."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนเก้าอี้ตัวที่สิบ มีหมวกหนึ่งใบ ไม่มีใครรู้จะเอาไปไว้ที่ไหน",
+          "en": "On the tenth chair lies a cap. Nobody quite knows where it should go."
+        },
+        "options": [
+          {
+            "id": "give-back",
+            "label": {
+              "th": "ป้า ...ร้านสมชายเช่าชุด ยังเปิดอยู่ไหม",
+              "en": "Auntie... is Somchai’s Costume Hire still open?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หน้าแดง เป็นครั้งแรกในรอบสี่สิบปี) ...ค่าปรับคงแพงน่าดู",
+                "en": "(blushes, for the first time in forty years) ...The late fee must be terrible."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["cap-lining", "polish-rag"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "prawns-now",
+            "label": {
+              "th": "กินกุ้งกันไหม ไม่มีใครแพ้แล้ว",
+              "en": "Shall we have the prawns? Nobody’s allergic any more"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ป้าไม่ได้กินกุ้งมาสี่สิบปี",
+                "en": "...I haven’t eaten a prawn in forty years."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "keep-chair",
+            "label": {
+              "th": "เก็บเก้าอี้ไว้นะ เผื่อใครอยากนั่ง",
+              "en": "Leave the chair out. Somebody might want to sit down"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ไม่ต้องเป็นนักบินก็ได้",
+                "en": "...They needn’t be a pilot."
+              },
+              "who": "auntie-wannee",
+              "pose": "neutral"
+            },
+            "change": {
+              "aunt": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "auntie-wannee",
+    "backdrop": "backdrop.wedding"
+  },
+  "endings": [
+    {
+      "id": "late-fee",
+      "title": {
+        "th": "ค่าปรับสี่สิบปี",
+        "en": "Forty Years Overdue"
+      },
+      "text": {
+        "th": "ร้านยังเปิดอยู่ ลุงสมชายเปิดสมุดเช่าหน้าแรก ชื่อวรรณียังไม่ถูกขีด เขารู้มาตลอดว่าไม่มีกัปตันคนไหน เพราะเขาเป็นคนให้เช่าหมวก เขาคืนเงินมัดจำสี่สิบบาท แล้วถามว่า \"เสาร์นี้ว่างไหม\" ไม่ได้ถามว่าเมื่อไหร่",
+        "en": "The shop is still open. Somchai turns to page one of his ledger, where Wannee’s name was never crossed out. He always knew there was no captain; he had hired out the cap. He gives her back her forty baht and asks, “Are you free on Saturday?” He doesn’t say “when”."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผิวปาก คนละเพลงกับเดิม)",
+            "en": "(whistles. It is a different tune)"
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["give-back"]
+      },
+      "backdrop": "backdrop.antique-shop"
+    },
+    {
+      "id": "two-captains",
+      "title": {
+        "th": "เที่ยวบินของสองกัปตัน",
+        "en": "Two Captains, One Flight"
+      },
+      "text": {
+        "th": "แขกทั้งงานออกไปยืนโบกมือให้ฟ้า เครื่องลำหนึ่งผ่านมาพอดี ไม่มีใครถามว่าจริงไหม ตั้งแต่นั้นบ้านนี้มีกล่องใบหนึ่ง ใครพูดคำว่า \"เมื่อไหร่\" ปรับห้าร้อย ปีแรกได้เงินพอพาป้าวรรณีขึ้นเครื่องบินครั้งแรกในชีวิต",
+        "en": "The whole wedding goes outside to wave at the sky, and a plane happens to pass. Nobody asks if it’s true. Since then the family has kept a box: anyone who says “when” pays five hundred. In a year there is enough to take Auntie Wannee up in an aeroplane, for the first time in her life."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ที่นี่หนาวจริงด้วย ...แต่วิวดี",
+            "en": "It is cold up here. ...But there’s a lovely view."
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["last-flight"]
+      },
+      "backdrop": "backdrop.airport-gate"
+    },
+    {
+      "id": "korn-on-call",
+      "title": {
+        "th": "กัปตันกรรับงานทั่วราชอาณาจักร",
+        "en": "Captain Korn, Available for All Occasions"
+      },
+      "text": {
+        "th": "ทุกคนเชื่อสนิท ปัญหาคือตอนนี้ทุกคนถามว่าเมื่อไหร่จะแต่งกับเขา กัปตันธีร์มากินข้าวบ้านคุณทุกตรุษ ทุกสงกรานต์ มีเพื่อนแล้วสามสิบเจ็ดคน และยังใส่ถุงเท้าสีเขียว",
+        "en": "They all believe it. The trouble is that now they all ask when you’re marrying him. Captain Thee comes to every New Year and every birthday, has made thirty-seven friends, and still wears the green socks."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะเก้าทวงห้าร้อยครับ ...ผมจ่ายไปแล้วนะ",
+            "en": "Table nine asked for the five hundred. ...I’ve paid it."
+          },
+          "who": "captain-thee",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["enter-thee"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "bouquet-up",
+      "title": {
+        "th": "ช่อดอกไม้ไม่ได้โยน",
+        "en": "The Bouquet That Wasn’t Thrown"
+      },
+      "text": {
+        "th": "แพมไม่โยนช่อดอกไม้ เธอเดินเอาไปวางบนตักป้าวรรณี แล้วประกาศว่าใครอยากถามคำว่า \"เมื่อไหร่\" ให้มาถามเธอ ไม่มีใครกล้า ป้าไม่เคยเล่าเรื่องกัปตันวีระให้ใครฟังอีก และคุณก็ไม่เคยเล่าแทน",
+        "en": "Pam doesn’t throw the bouquet. She puts it in Auntie Wannee’s lap, and announces that anyone who wants to ask “when” may ask her. Nobody dares. Auntie never speaks of Captain Weera again. Nor, for her sake, do you."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนที่สิบถามแล้ว ...คุณแม่สามี",
+            "en": "Number ten has asked me. ...My mother-in-law."
+          },
+          "who": "bride-pam",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["not-real"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "two-chairs",
+      "title": {
+        "th": "เก้าอี้ว่างสองตัว",
+        "en": "Two Empty Chairs"
+      },
+      "text": {
+        "th": "ไม่มีใครถามคุณอีกเลยว่าเมื่อไหร่จะแต่ง ได้ผลดีมาก งานแต่งปีถัดมา คุณนั่งโต๊ะเดียวกับป้าวรรณี มีเก้าอี้ว่างคนละตัว จานเงาวับสองใบ ไม่มีใครถามอะไรเลย จนของหวานมา",
+        "en": "Nobody ever asks you again when you’ll get married. It works beautifully. At next year’s wedding you sit beside Auntie Wannee, with an empty chair each and two shining plates. Nobody asks you anything at all, until dessert."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(เลื่อนจานมาให้คุณ) ...เหนื่อยไหม ลูก",
+            "en": "(slides her plate across to you) ...Are you tired, dear?"
+          },
+          "who": "auntie-wannee",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.wedding"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กัปตัน",
+        "en": "captain"
+      },
+      {
+        "th": "หมวก",
+        "en": "cap"
+      },
+      {
+        "th": "กุ้ง",
+        "en": "prawns"
+      },
+      {
+        "th": "เค้ก",
+        "en": "cake"
+      },
+      {
+        "th": "เที่ยวบิน",
+        "en": "flight"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โสด",
+        "en": "single"
+      },
+      {
+        "th": "แฟนปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "โกหก",
+        "en": "lied"
+      },
+      {
+        "th": "แต่งเรื่อง",
+        "en": "made up"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "late-fee": {
+      "th": "หมวกทุกใบมีเจ้าของ ลองดูข้างใน",
+      "en": "Every cap belongs to somebody. Look inside"
+    },
+    "two-captains": {
+      "th": "ให้ป้าไว้ใจคุณ ก่อนถึงเวลาตัดเค้ก",
+      "en": "Win Auntie’s trust before the cake is cut"
+    },
+    "korn-on-call": {
+      "th": "ถ้าไม่มีกัปตัน ก็จ้างมาสักคน",
+      "en": "If there is no captain, hire one"
+    },
+    "bouquet-up": {
+      "th": "พูดเรื่องของตัวเอง และเก็บเรื่องของคนอื่นไว้ให้ดี",
+      "en": "Tell your own story, and take good care of somebody else’s"
+    },
+    "two-chairs": {
+      "th": "ทางออกที่ป้าเคยใช้ ยังใช้ได้ผลอยู่",
+      "en": "The way out that Auntie took still works"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-mecha-pilot-snack-run",
+    "line": {
+      "th": "กัปตันธีร์ลืมกระเป๋าไว้ ข้างในมีชุดนักบินอีกแบบ ตัวใหญ่กว่า มีป้ายว่า \"หุ่นหมายเลขศูนย์\"",
+      "en": "Captain Thee has left his bag behind. In it is another kind of pilot’s suit, with a label: “Giant Robot No. 0”"
+    }
+  }
+}

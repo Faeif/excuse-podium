@@ -1,9 +1,10 @@
 import type { SoloBeat } from '@ep/contracts'
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { play } from '../../sfx/sfx.ts'
+import { play, playSound } from '../../sfx/sfx.ts'
 import type { Direction } from '../../stage/effects/direct.ts'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
+import { useStageSounds } from '../../stage/effects/useStageSounds.ts'
 import { lineLength } from '../solo/lineReveal.ts'
 
 /** Effects that start on the last letter still need time to be seen. */
@@ -39,6 +40,8 @@ export function useLinePreview(
   const ms = lineLength(line, false)
   const start = useCallback(() => setTake({ direction, ms }), [direction, ms])
   const stop = useCallback(() => setTake(null), [])
+
+  useStageSounds(take && line ? line : undefined, ms, playSound)
 
   const { effects, shots, cut, opening } = direction
   const look = JSON.stringify([effects, shots, cut, opening, own])

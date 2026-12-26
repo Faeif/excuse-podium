@@ -1,4 +1,4 @@
-import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
+import type { SoloBeat, SoloTurnResponse, ThingAct } from '@ep/contracts'
 import { useReducedMotion } from 'motion/react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -104,6 +104,8 @@ export function SoloReader({
 interface Search {
   open: () => void
   unseen: number
+  /** What there is to do, when it is the same for everything. */
+  act?: ThingAct | undefined
 }
 
 function ReaderTools({
@@ -130,10 +132,15 @@ function ReaderTools({
             size="sm"
             onClick={search.open}
             variant={search.unseen > 0 ? 'primary' : 'secondary'}
-            className="absolute bottom-0 left-0"
+            // A phone has no room for it beside the reading tools, and nobody looks around in mid-sentence.
+            className={`absolute bottom-0 left-0 ${onSkip ? 'max-sm:hidden' : ''}`}
           >
             <Sticker id="sticker.search" size="xs" />
-            {t(search.unseen > 0 ? 'search.open' : 'search.again', { count: search.unseen })}
+            {search.unseen === 0
+              ? t('search.again')
+              : search.act
+                ? `${t(`verb.${search.act}`)} (${search.unseen})`
+                : t('search.open', { count: search.unseen })}
           </Button>
         )}
         <div className="absolute right-0 bottom-0 flex gap-2">

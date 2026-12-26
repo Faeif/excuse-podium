@@ -7,6 +7,8 @@ const SoloSave = z.object({
   endings: z.array(Slug).max(8),
   /** Where the player stopped, when the story is not finished. */
   turn: SoloTurnResponse.optional(),
+  /** Whom they have met by then. */
+  met: z.array(Slug).optional(),
 })
 export type SoloSave = z.infer<typeof SoloSave>
 
@@ -31,9 +33,10 @@ function writeSoloSave(id: string, save: SoloSave): void {
 
 /** Remembers the latest turn and says whether it reached an ending seen for the first time. */
 export function saveSoloTurn(id: string, turn: SoloTurnResponse): boolean {
-  const { endings } = readSoloSave(id)
+  const { endings, met = [] } = readSoloSave(id)
   if (turn.next.kind !== 'ending') {
-    writeSoloSave(id, { endings, turn })
+    const spoke = turn.cast.filter((person) => turn.beats.some(({ who }) => who === person.id))
+    writeSoloSave(id, { endings, turn, met: [...new Set([...met, ...spoke.map((p) => p.id)])] })
     return false
   }
   const isNew = !endings.includes(turn.next.id)

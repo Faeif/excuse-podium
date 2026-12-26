@@ -203,7 +203,11 @@ function EpisodeHero({ stage }: { stage: StageView }) {
           </Pill>
           {endings.length > 0 && (
             <Pill tone="marquee">
-              {t('found', { ns: 'solo', found: endings.length, total: SOLO_ENDINGS })}
+              {t('found', {
+                ns: 'solo',
+                found: Math.min(endings.length, SOLO_ENDINGS),
+                total: SOLO_ENDINGS,
+              })}
             </Pill>
           )}
         </div>

@@ -1,0 +1,3468 @@
+{
+  "title": {
+    "th": "จอมมารเกษียณ ขอใช้ชีวิตเงียบๆ ในโรงเตี๊ยม",
+    "en": "The Retired Demon Lord Just Wants a Quiet Tavern Life"
+  },
+  "tagline": {
+    "th": "คืนนี้ครบสามปีวันตายของคุณ คนที่ฆ่าคุณแวะมาดื่ม",
+    "en": "It is three years since you died. The man who killed you has dropped in for a drink"
+  },
+  "synopsis": {
+    "th": "คุณคือจอมมารที่แกล้งตาย แล้วมาเปิดร้านขายน้ำผึ้งกับถั่ว ผู้กล้าที่ปราบคุณมานั่งที่เดิมทุกปี สั่งสองแก้ว คืนนี้มีผู้ตรวจการหลวงตามมาด้วย",
+    "en": "You are the demon lord who faked death to sell mead and peanuts. The hero who slew you comes every year and orders two mugs. Tonight the royal auditor is right behind him."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "hero-arthit",
+      "name": {
+        "th": "อาทิตย์ ผู้กล้าแห่งแสง",
+        "en": "Arthit, Hero of Light"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "เสียงดัง ใจซื่อ สาบานด้วยดาบทุกเรื่อง และดูเหมือนจะไม่สังเกตอะไรเลยสักอย่าง",
+        "en": "Loud, honest, swears by his sword about everything, and never seems to notice a thing"
+      },
+      "secret": {
+        "th": "นั่งหันหลังให้เคาน์เตอร์ทุกปี ไม่เคยพลาดสักปี",
+        "en": "Sits with his back to the counter, every single year"
+      }
+    },
+    {
+      "id": "general-lin",
+      "name": {
+        "th": "ลิน พนักงานเสิร์ฟ",
+        "en": "Lin, Who Serves"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "อดีตแม่ทัพ เสิร์ฟถั่วเหมือนเคลื่อนพล เรียกคุณว่า \"ท่านจอม...\" แล้วเบรกทันบ้างไม่ทันบ้าง",
+        "en": "A former general. Serves peanuts like troop movements. Calls you “My Lo...” and usually brakes in time"
+      },
+      "secret": {
+        "th": "กลัววันที่ไม่มีคำสั่งให้ทำอีกแล้ว",
+        "en": "Is afraid of the day there will be no more orders"
+      }
+    },
+    {
+      "id": "bard-sing",
+      "name": {
+        "th": "สิงห์ กวีพเนจร",
+        "en": "Sing the Wandering Poet"
+      },
+      "portrait": "character.detective",
+      "about": {
+        "th": "พูดเป็นกลอน จดทุกอย่าง ค้างค่าน้ำผึ้งมาหกเดือน",
+        "en": "Speaks in rhyme, writes everything down, and has not paid for his mead in six months"
+      },
+      "secret": {
+        "th": "มีเพลงหนึ่งที่แต่งเสร็จแล้ว แต่ไม่เคยร้องให้ใครฟัง",
+        "en": "Has finished one song that he has never sung to anybody"
+      }
+    },
+    {
+      "id": "auditor-ratri",
+      "name": {
+        "th": "ราตรี ผู้ตรวจการหลวง",
+        "en": "Ratri, Royal Auditor"
+      },
+      "portrait": "character.shark-legal",
+      "about": {
+        "th": "พูดเป็นข้อๆ ตามแบบฟอร์ม ไม่เคยปิดแฟ้มผิดเล่ม",
+        "en": "Speaks in numbered clauses and has never closed the wrong file"
+      },
+      "secret": {
+        "th": "เขียนรายงานมาสิบปี ไม่เคยมีใครอ่านถึงหน้าสุดท้าย",
+        "en": "Ten years of reports, and nobody has ever read one to the last page"
+      }
+    },
+    {
+      "id": "cook-tong",
+      "name": {
+        "th": "โต้ง พ่อครัว",
+        "en": "Tong the Cook"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "ตกใจง่าย ถือตะหลิวตลอดเวลา เวลากลัว หางจะฟาดของตก",
+        "en": "Easily frightened, never without his spatula. When he is scared his tail knocks things over"
+      },
+      "secret": {
+        "th": "เคยถือธงในกองทัพ ถือกลับหัวทั้งศึก",
+        "en": "Used to carry the flag in the army. Held it upside down for the whole war"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "cover",
+      "label": {
+        "th": "เถ้าแก่ธรรมดา",
+        "en": "Just a landlord"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อทำตัวเป็นคนขายเหล้าธรรมดา",
+        "en": "Rises when you act like an ordinary innkeeper"
+      }
+    },
+    {
+      "id": "mug",
+      "label": {
+        "th": "แก้วใบที่สอง",
+        "en": "The second mug"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อยอมให้ใครสักคนนั่งด้วย",
+        "en": "Rises when you let somebody sit with you"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "dusk",
+      "name": {
+        "th": "ก่อนเปิดร้าน",
+        "en": "Before opening time"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ถั่วทอดสองร้อยเม็ด เข้าแถวพร้อมรบแล้วค่ะ ท่านจอม... เถ้าแก่!",
+            "en": "Two hundred peanuts, lined up and ready for battle, My Lo... landlord!"
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "general-lin",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "โรงเตี๊ยมตีนเขา ใต้ปราสาทร้าง",
+              "en": "The tavern at the foot of the cliff"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ผูกผ้าโพกหัวลายดอกให้แน่น) วันนี้วันอะไรนะ",
+            "en": "(tying the flowered headscarf tighter) What day is it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครบรอบวันตายของท่านค่ะ สุขสันต์วันตายค่ะ",
+            "en": "The anniversary of your death. Many happy returns."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดิ่งประตูดัง ชายผมสีไฟคนหนึ่งเดินถอยหลังเข้ามาในร้าน",
+            "en": "The bell over the door rings. A man with hair like fire walks in, backwards."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "shots": ["whip"],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "ฝนสาดหน้า! ข้าขอสาบานด้วยดาบแห่งแสง ว่าเดินแบบนี้แห้งกว่า!",
+            "en": "The rain’s blowing in my face! I swear by the Sword of Light, one stays drier this way!"
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "right"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "hero-arthit",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.8,
+                    "x": 14,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลง หันหลังให้เคาน์เตอร์) สองแก้ว ของข้าหนึ่ง อีกแก้ว... ขอใบที่บิ่น",
+            "en": "(sits down with his back to the counter) Two mugs. One for me. And the other... the chipped one, please."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบที่พิงโต๊ะเขา คุณจำได้ดี มันเคยแทงคุณ",
+          "en": "The sword leaning on his table is an old acquaintance. It has been inside you."
+        },
+        "options": [
+          {
+            "id": "broom",
+            "label": {
+              "th": "หมอบใต้เคาน์เตอร์ แล้วเอาไม้กวาดดันแก้วไปให้",
+              "en": "Duck under the counter and push the mugs over with a broom"
+            },
+            "next": "bow",
+            "reply": {
+              "say": {
+                "th": "(ไม่หันมา) แก้วเดินเองได้! ร้านนี้ก้าวหน้ามาก!",
+                "en": "(without turning) The mugs walk by themselves! What a modern place!"
+              },
+              "who": "hero-arthit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "husky",
+            "label": {
+              "th": "ดัดเสียงแหบ \"ใบนั้นไม่ให้ใครใช้\"",
+              "en": "Put on a hoarse voice. “Nobody uses that one”"
+            },
+            "next": "bow",
+            "reply": {
+              "say": {
+                "th": "ข้ารู้ ข้าไม่ได้จะใช้ แค่อยากให้มันได้ออกมานั่งบ้าง",
+                "en": "I know. I won’t use it. I only thought it might like to sit out here for a while."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "send-lin",
+            "label": {
+              "th": "พยักหน้าให้ลินยกไปแทน",
+              "en": "Nod to Lin to take them over"
+            },
+            "next": "bow",
+            "reply": {
+              "say": {
+                "th": "รับทราบ! เคลื่อนพลสองแก้ว!",
+                "en": "Order received! Two mugs, forward!"
+              },
+              "who": "general-lin",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "chipped-mug",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "แก้วที่ห้ามใครใช้",
+            "en": "The mug nobody may use"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ขอบแก้วบิ่นไปหนึ่งชิ้น เท่าเล็บนิ้วก้อย คุณทาชาดแดงทับรอยไว้เอง ก้นแก้วมีตราประทับที่คุณขูดออกไม่หมด",
+            "en": "There is a chip in the rim the size of a little fingernail. You painted over it yourself, in red. On the bottom is a crest that you never quite managed to scrape off"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "name": {
+        "th": "โค้งเก้าสิบองศา",
+        "en": "Ninety degrees"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ลินวางแก้วเสร็จ เดินกลับมาหาคุณ แล้วโค้งคำนับเก้าสิบองศา ตามความเคยชินสามร้อยปี",
+            "en": "Lin sets down the mugs, marches back to you, and bows to ninety degrees. It is a habit of three hundred years."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "scratch",
+                "at": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แม่หญิงโค้งให้เถ้าแก่ ลึกแท้ๆ แลหน้าขัน ข้าเคยเห็นเขาก้มกัน ให้จักรพรรดิเท่านั้นเอง",
+            "en": "She bowed so low to the one who pours. I’ve only seen that for emperors."
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bard-sing",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉัน... ทำเหรียญตกค่ะ",
+            "en": "I... dropped a coin."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "general-lin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเหรียญอยู่ไหนเล่าเธอ",
+            "en": "And where’s the coin, my dear?"
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้านดีๆ เขาโค้งกันแบบนี้ทั้งนั้นแหละ! ในวังโค้งลึกกว่านี้อีก! หัวโขกพื้นดังโป๊ก!",
+            "en": "They bow like that in all the best places! At the palace they go even lower! You can hear the heads hit the floor!"
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาพูดโดยไม่ได้หันมาดูเลยว่าใครโค้งให้ใคร",
+            "en": "He says it without having turned to see who bowed to whom."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กวีเลียปลายดินสอ มองผ้าโพกหัวของคุณ ตรงที่มันนูนสองข้าง",
+          "en": "The poet licks his pencil. He is looking at your headscarf, where it bulges on both sides."
+        },
+        "options": [
+          {
+            "id": "six-months",
+            "label": {
+              "th": "หกเดือนที่ค้างไว้ จ่ายวันนี้เลยไหม",
+              "en": "About those six months. Would you like to pay now?"
+            },
+            "next": "storm-guest",
+            "reply": {
+              "say": {
+                "th": "ข้าพลันตาพร่ามัว ไม่เห็นหัวเห็นหางใด",
+                "en": "My sight is failing. I declare, I never saw a thing up there."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "big-hair",
+            "label": {
+              "th": "ฉันผมเยอะ มัดเป็นมวยสองข้าง",
+              "en": "I’ve got a lot of hair. Two buns"
+            },
+            "next": "storm-guest",
+            "reply": {
+              "say": {
+                "th": "มวยคู่! ปีนี้กำลังฮิตมาก! ข้าขอสาบานด้วยถั่วเม็ดนี้!",
+                "en": "Two buns! All the rage this year! I swear by this peanut!"
+              },
+              "who": "hero-arthit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "she-was-soldier",
+            "label": {
+              "th": "เธอเคยเป็นทหาร เลิกไม่ได้ ฉันก็ไม่อยากให้เลิก",
+              "en": "She was a soldier. She can’t stop, and I don’t want her to"
+            },
+            "next": "storm-guest",
+            "reply": {
+              "say": {
+                "th": "...รับทราบค่ะ (หันไปทางอื่นเร็วมาก)",
+                "en": "...Understood. (turns away very quickly)"
+              },
+              "who": "general-lin",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "bard-sing",
+          "believed": {
+            "next": "storm-guest",
+            "reply": {
+              "say": {
+                "th": "ฟังดูดีมีเหตุผล จะแต่งกลอนก็คล้องจอง",
+                "en": "It sounds quite true, and what is more, it rhymes."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "storm-guest",
+            "reply": {
+              "say": {
+                "th": "เรื่องนี้เก็บไว้ก่อน ค่อยลงกลอนเมื่อฝนซา",
+                "en": "I’ll put this by. Some verses need to wait until they’re dry."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "storm-guest",
+      "name": {
+        "th": "แขกคนที่สาม",
+        "en": "The third guest"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง สะพานขาดแล้วค่ะ ข้อสอง ไม่มีใครออกจากร้านนี้ได้จนกว่าจะเช้า ข้อสาม ขอที่แห้งๆ",
+            "en": "One: the bridge has gone. Two: nobody will leave this house before morning. Three: a dry seat, please."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "storm",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "thunder"
+              },
+              {
+                "id": "door",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันเป็นผู้ตรวจการหลวง มาปิดแฟ้มค่ะ (วางแฟ้มแดงลงบนโต๊ะ) \"การตายของจอมมาร\"",
+            "en": "I am the royal auditor. I have come to close a file. (lays a red folder on the table) “The Death of the Demon Lord.”"
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตายแล้ว! ตายสนิท! ข้าเป็นคนฆ่าเอง!",
+            "en": "Dead! Stone dead! I did it myself!"
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "sound": "laugh",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เคยพบศพค่ะ ท่านผู้กล้า ตามกฎหมาย ครบสามปีแล้วยังพิสูจน์ไม่ได้ ถือว่าผู้รายงานพูดเท็จ",
+            "en": "No body was ever found, sir. By law, if a death is not proven after three years, the one who reported it has lied."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วคนที่พูดเท็จ...",
+            "en": "And if he has..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลงไปอยู่ใต้ปราสาทแทนค่ะ ตลอดชีวิต ครบกำหนดพระอาทิตย์ขึ้น",
+            "en": "He goes under the castle, in the other’s place. For life. The term ends at sunrise."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้ายกแก้วขึ้นดื่ม มือไม่สั่นเลย เขารู้มาก่อนแล้ว",
+            "en": "The hero lifts his mug and drinks. His hand is quite steady. He knew."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผู้ตรวจการเปิดปากกา \"เถ้าแก่อยู่ใกล้ที่สุดคืนนั้น ได้ยินอะไรบ้างคะ\"",
+          "en": "The auditor uncaps her pen. “You were closest, that night, landlord. What did you hear?”"
+        },
+        "options": [
+          {
+            "id": "big-splash",
+            "label": {
+              "th": "ได้ยินเสียงตกน้ำ ดังมาก ต้องตายแน่ๆ",
+              "en": "A splash. A huge one. Nobody could have survived it"
+            },
+            "next": "loft",
+            "reply": {
+              "say": {
+                "th": "แม่น้ำอยู่คนละฝั่งกับหน้าผาค่ะ",
+                "en": "The river is on the other side of the hill."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "asleep",
+            "label": {
+              "th": "คืนนั้นฉันหลับ มีคนมาซื้อถั่วถุงเดียว",
+              "en": "I was asleep. Someone had bought a bag of peanuts, that’s all"
+            },
+            "next": "backroom",
+            "reply": {
+              "say": {
+                "th": "(สำลัก)",
+                "en": "(chokes on his mead)"
+              },
+              "who": "hero-arthit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fetch-more",
+            "label": {
+              "th": "ขอไปดูในครัวก่อน มีอะไรไหม้",
+              "en": "Excuse me. Something’s burning in the kitchen"
+            },
+            "next": "loft",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้กลิ่นค่ะ แต่เชิญ",
+                "en": "I can’t smell anything. But do go."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "auditor-ratri",
+          "believed": {
+            "next": "backroom",
+            "reply": {
+              "say": {
+                "th": "บันทึกไว้แล้วค่ะ ขอบคุณที่ตอบเป็นลำดับ",
+                "en": "Noted. Thank you for answering in the right order."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 4
+            }
+          },
+          "doubted": {
+            "next": "loft",
+            "reply": {
+              "say": {
+                "th": "คำตอบน่าสนใจค่ะ ดิฉันจะถามใหม่ตอนเที่ยงคืน",
+                "en": "An interesting answer. I shall ask again at midnight."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "red-file",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "แฟ้มแดงของผู้ตรวจการ",
+            "en": "The auditor’s red folder"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าแรก \"ผู้ตาย: จอมมาร อายุ 612 ปี\" หน้าสุดท้ายเหลือช่องเดียวที่ยังว่าง \"สาเหตุการตาย\" ดินสอเขียนไว้เบาๆ ข้างๆ ว่า ใครเห็นบ้าง",
+            "en": "Page one: “Deceased: Demon Lord, aged 612.” On the last page a single box is still empty: “Cause of death”. Next to it, faintly, in pencil: “Did anyone see?”"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "loft",
+      "name": {
+        "th": "ใต้หลังคา",
+        "en": "Up in the loft"
+      },
+      "backdrop": "backdrop.attic",
+      "lines": [
+        {
+          "say": {
+            "th": "พ่อครัวไม่ได้อยู่ในครัว เขานั่งอยู่ใต้หลังคาหลังหีบใบใหญ่ เห็นแต่ตะหลิวกับปลายหาง",
+            "en": "The cook is not in his kitchen. He is up in the loft, behind a big trunk. All one can see is a spatula and the tip of a tail."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่แทงท่านอยู่ข้างล่าง! แล้วเขาสั่งถั่วเพิ่ม!",
+            "en": "The man who ran you through is DOWNSTAIRS! And he wants more peanuts!"
+          },
+          "who": "cook-tong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "cook-tong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หางเขาฟาดกล่องหล่นสามใบ",
+            "en": "His tail knocks over three boxes."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft"
+              }
+            ],
+            "shots": ["whip"]
+          }
+        },
+        {
+          "say": {
+            "th": "ในครัวมีพวกผมสิบสองคนนะครับ ถ้าท่านโดนจับ... พวกผมต้องกลับไปเป็นมารไหม",
+            "en": "There are twelve of us in that kitchen. If they take you... do we have to go back to being demons?"
+          },
+          "who": "cook-tong",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเพิ่งทำแกงไม่ไหม้ เมื่อวันอังคาร",
+            "en": "I made a curry that wasn’t burnt. On Tuesday. My first."
+          },
+          "who": "cook-tong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขากอดหางตัวเองไว้ ไม่ให้มันฟาดอะไรอีก",
+          "en": "He is hugging his own tail, to keep it from doing more harm."
+        },
+        "options": [
+          {
+            "id": "curry-tonight",
+            "label": {
+              "th": "งั้นคืนนี้ทำแกงให้แขกกิน เอาแบบวันอังคาร",
+              "en": "Then make our guests a curry. The Tuesday one"
+            },
+            "next": "holy-water",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืนตรง ตะหลิวแนบอก) ครับ! แบบวันอังคารครับ!",
+                "en": "(jumps up, spatula to his heart) YES! THE TUESDAY ONE!"
+              },
+              "who": "cook-tong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "never-back",
+            "label": {
+              "th": "ไม่มีใครต้องกลับไปเป็นอะไรทั้งนั้น",
+              "en": "Nobody has to go back to being anything"
+            },
+            "next": "holy-water",
+            "reply": {
+              "say": {
+                "th": "...สัญญาไหมครับ (หางหยุดนิ่ง)",
+                "en": "...Promise? (the tail lies still)"
+              },
+              "who": "cook-tong",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "tuck-tail",
+            "label": {
+              "th": "เก็บหางไว้ในกางเกงก่อน เธอชอบนับอะไรเป็นข้อๆ",
+              "en": "Tuck your tail in. That woman counts things"
+            },
+            "next": "holy-water",
+            "reply": {
+              "say": {
+                "th": "มันไม่ยอมเข้าครับ มันมีความคิดของมันเอง",
+                "en": "It won’t go. It has a mind of its own."
+              },
+              "who": "cook-tong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-trunk",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "หีบใบใหญ่",
+            "en": "The big trunk"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "เสื้อคลุมจอมมารพับอยู่ในนี้ มอดกินจนเหลือแต่ปกคอ มีคนเย็บกระเป๋าใส่ถั่วเพิ่มไว้ข้างใน",
+            "en": "The Cloak of Darkness is folded up in here. The moths have left little but the collar. Somebody has sewn in a pocket for peanuts"
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "backroom",
+      "name": {
+        "th": "ห้องหลังชั้นหนังสือ",
+        "en": "The room behind the shelves"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "ลินดึงคุณเข้าห้องลับหลังชั้นหนังสือ ที่นี่เก็บของสามอย่างจากปราสาท เก้าอี้ แผนที่ กับแม่ทัพหนึ่งคน",
+            "en": "Lin pulls you into the room behind the shelves. Three things from the castle are kept here: a chair, a map, and a general."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอคำสั่งเดียวค่ะ ดิฉันจะล้อมร้านนี้ไว้ด้วยคนสิบสองคนกับกระทะหกใบ",
+            "en": "Give me one order. I can surround this house with twelve men and six frying pans."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "general-lin",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีรบแล้ว ลิน",
+            "en": "There’s no more war, Lin."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...งั้นดิฉันมีไว้ทำอะไรคะ",
+            "en": "...Then what am I for?"
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสิร์ฟถั่ว",
+            "en": "Serving peanuts."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองร้อยเม็ดค่ะ ดิฉันนับทุกคืน (นิ่งไปนาน) ...ไม่เคยเสียสักเม็ด",
+            "en": "Two hundred. I count them every night. (a long pause) ...I have never lost one."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างนอก ผู้ตรวจการเรียกหาอ่างใบหนึ่ง",
+          "en": "Outside, the auditor is asking for a bowl."
+        },
+        "options": [
+          {
+            "id": "best-general",
+            "label": {
+              "th": "แม่ทัพที่ดีที่สุด คือคนที่ไม่เสียถั่วเลยสักเม็ด",
+              "en": "The best general is the one who never loses a peanut"
+            },
+            "next": "holy-water",
+            "reply": {
+              "say": {
+                "th": "(โค้งเก้าสิบองศา แล้วหยุดค้าง) ...ดิฉันทำเหรียญตกค่ะ",
+                "en": "(bows to ninety degrees, and stays there) ...I dropped a coin."
+              },
+              "who": "general-lin",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "order-calm",
+            "label": {
+              "th": "คำสั่งคือ ห้ามเรียกฉันว่า \"ท่านจอม\" จนถึงเช้า",
+              "en": "Here’s an order. No “My Lord” until morning"
+            },
+            "next": "holy-water",
+            "reply": {
+              "say": {
+                "th": "รับทราบค่ะ ท่านจ... อิ่มไหมคะ",
+                "en": "Yes, My Lo... My, look at the time."
+              },
+              "who": "general-lin",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-me",
+            "label": {
+              "th": "ถ้าเช้านี้ฉันไม่อยู่ ร้านเป็นของเธอ",
+              "en": "If I’m not here in the morning, the tavern’s yours"
+            },
+            "next": "holy-water",
+            "reply": {
+              "say": {
+                "th": "ปฏิเสธคำสั่งค่ะ ครั้งแรกในสามร้อยปี",
+                "en": "Order refused. The first in three hundred years."
+              },
+              "who": "general-lin",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "salt-notes",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "กระดาษที่ผู้กล้าทิ้งไว้",
+            "en": "Notes the hero left behind"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ปีแรก \"ถั่วอร่อย แต่เค็มไปนิด\" ปีที่สอง \"เค็มน้อยลง ขอบใจ\" ไม่ได้เขียนถึงใคร แต่ทั้งสองแผ่นเสียบไว้ใต้แก้วบิ่น",
+            "en": "The first year: “Good peanuts. A little too salty.” The second: “Less salt. Thank you.” They are addressed to nobody. Both were tucked under the chipped mug"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "holy-water",
+      "name": {
+        "th": "ทดสอบทีละคน",
+        "en": "One at a time"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง นี่คือน้ำศักดิ์สิทธิ์ ข้อสอง ทุกคนจุ่มนิ้ว ข้อสาม ใครมีควันขึ้น ดิฉันจะเชิญคุยค่ะ",
+            "en": "One: this is holy water. Two: everybody dips a finger. Three: should anybody start to smoke, I’d like a word."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "storm",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าก่อน! (เดินสะดุดเก้าอี้ที่อยู่ห่างไปสามวา) อุ๊ย!",
+            "en": "Me first! (trips over a chair on the other side of the room) Whoops!"
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "splash"
+              },
+              {
+                "id": "trombone",
+                "at": 0.6
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มีอ่างสำรองค่ะ",
+            "en": "...I have a second bowl."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คว้าไปดื่มหมดในอึกเดียว) ข้าขอสาบาน ข้ากระหายมาก!",
+            "en": "(snatches it and drinks it in one go) I swear I was SO thirsty!"
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นอุปกรณ์ราชการค่ะ ท่านผู้กล้า",
+            "en": "That was government property, sir."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "angry",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ่างที่สาม ใบเล็กสุด เหลือน้ำก้นอ่างนิดเดียว เธอวางมันลงตรงหน้าคุณ",
+            "en": "The third bowl is the smallest, with hardly a mouthful left. She puts it down in front of you."
+          },
+          "stage": {
+            "effects": [],
+            "music": "tense",
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลินกำถาด โต้งกอดตะหลิว ผู้กล้ามองเพดาน",
+          "en": "Lin grips her tray. Tong hugs his spatula. The hero studies the ceiling."
+        },
+        "options": [
+          {
+            "id": "ladle",
+            "label": {
+              "th": "จุ่มด้วยทัพพี \"มือฉันเปื้อนน้ำผึ้ง\"",
+              "en": "Dip the ladle in. “My hands are sticky”"
+            },
+            "next": "ballad",
+            "reply": {
+              "say": {
+                "th": "(มองทัพพี) ...ทัพพีบริสุทธิ์ค่ะ",
+                "en": "(inspects the ladle) ...The ladle is innocent."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "soup",
+            "label": {
+              "th": "เทลงหม้อแกงเลย \"ของดี อย่าให้เสีย\"",
+              "en": "Pour it into the curry. “Shame to waste it”"
+            },
+            "next": "ballad",
+            "reply": {
+              "say": {
+                "th": "แกงศักดิ์สิทธิ์! ข้าขอสามชาม!",
+                "en": "HOLY CURRY! Three bowls for me!"
+              },
+              "who": "hero-arthit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dip-it",
+            "label": {
+              "th": "จุ่มนิ้วลงไปเลย",
+              "en": "Just put your finger in"
+            },
+            "next": "ballad",
+            "reply": {
+              "say": {
+                "th": "ควันบางๆ ลอยขึ้น ผู้กล้าจุดกล้องยาสูบทันที ทั้งที่เขาไม่สูบ แล้วไอจนน้ำตาไหล",
+                "en": "A thin thread of smoke goes up. At once the hero lights a pipe. He does not smoke. He coughs until he cries."
+              }
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "third-bowl",
+          "asset": "prop.holy-water",
+          "name": {
+            "th": "อ่างใบที่สาม",
+            "en": "The third bowl"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กลิ่นธูปจางๆ กับกลิ่นน้ำผึ้ง มีคนผสมน้ำผึ้งลงไปครึ่งหนึ่งแล้ว ตั้งแต่ก่อนเธอยกออกมา",
+            "en": "It smells faintly of incense, and of mead. Somebody has already watered it down with half a mug, before she ever brought it out"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "ballad",
+      "name": {
+        "th": "เพลงศึกเจ็ดคืน",
+        "en": "The ballad of the seven nights"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ็ดคืนฟาดฟันกันไป ไฟลุกไหม้ทั่วปราสาท คืนที่เจ็ดผู้กล้าองอาจ แทงพิฆาตดับชีพมาร!",
+            "en": "Seven nights they fought and bled, until the very sky was red! And on the seventh, thrust on thrust, the demon lord was laid to dust!"
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "epic",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "bard-sing",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ใช่",
+            "en": "No."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "right"
+              }
+            ],
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนที่เจ็ดฝนตก ...ไม่มีใครฟันใครเลย",
+            "en": "It rained on the seventh night. ...Nobody hit anybody."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากกาหยุด) แล้วทำอะไรกันคะ",
+            "en": "(her pen stops) Then what did you do?"
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นั่ง",
+            "en": "...We sat."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งร้านเงียบ ฝนข้างนอกดังเหมือนฝนคืนนั้น",
+          "en": "The house is silent. The rain outside sounds just like the rain that night."
+        },
+        "options": [
+          {
+            "id": "what-talked",
+            "label": {
+              "th": "คุยอะไรกัน",
+              "en": "What did you talk about?"
+            },
+            "next": "seventh-night",
+            "reply": {
+              "say": {
+                "th": "(ลูบขอบแก้วบิ่น) ...ถั่ว",
+                "en": "(runs a thumb round the chipped mug) ...Peanuts."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "next-verse",
+            "label": {
+              "th": "เพลงเพราะดี จบแล้วใช่ไหม",
+              "en": "Lovely song. Is that the end of it?"
+            },
+            "next": "seventh-night",
+            "reply": {
+              "say": {
+                "th": "เพลงจบแต่เรื่องไม่จบ มันยังกลบอยู่ใต้ฝน",
+                "en": "The song is done. But not the tale: there’s more of it beneath the hail."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "roof-leaks",
+            "label": {
+              "th": "หลังคาปราสาทนั้นมันรั่วนี่",
+              "en": "Well, that castle roof did leak"
+            },
+            "next": "seventh-night",
+            "reply": {
+              "say": {
+                "th": "เถ้าแก่ทราบได้ยังไงคะ",
+                "en": "And how would you know that, landlord?"
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seventh-night",
+      "name": {
+        "th": "คืนที่เจ็ด",
+        "en": "The seventh night"
+      },
+      "backdrop": "backdrop.fantasy-throne",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังคาท้องพระโรงรั่วสิบสี่จุด ที่แห้งมีที่เดียว ใต้โต๊ะ",
+            "en": "The roof of the throne hall leaks in fourteen places. There is one dry spot, under the table."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600,
+            "card": {
+              "th": "สามปีก่อน",
+              "en": "Three years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าหิว",
+            "en": "I’m hungry."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "mutter",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีถั่วอยู่ถุงหนึ่ง",
+            "en": "I’ve got a bag of peanuts."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณสองคนชนแก้วกันแรงไป ขอบแก้วคุณบิ่น เศษกระเด็นหาย จอมมารกับผู้กล้าคลานหาอยู่ใต้โต๊ะทั้งชั่วโมง",
+            "en": "You clink your mugs too hard. A chip flies off yours. For an hour the hero and the demon lord crawl about under the table, looking for it."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass"
+              }
+            ],
+            "music": "playful",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าไม่ต้องเป็นจอมมาร จะเป็นอะไร",
+            "en": "If you didn’t have to be the demon lord, what would you be?"
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปิดร้าน... เล็กๆ มีถั่ว ...แล้วนายล่ะ",
+            "en": "I’d have a little place... With peanuts. ...And you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาอ้าปากจะตอบ แล้วพระอาทิตย์ก็ขึ้น",
+            "en": "He opened his mouth to answer. And then the sun came up."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pull"],
+            "mood": "dawn",
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "crest"
+      }
+    },
+    {
+      "id": "crest",
+      "name": {
+        "th": "ก้นแก้ว",
+        "en": "The bottom of the mug"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง แก้วใบนี้ห้ามใครใช้ ข้อสอง ท่านผู้กล้าขอใบนี้ทุกปี (พลิกก้นแก้ว) ข้อสาม นี่ตราปราสาทค่ะ",
+            "en": "One: nobody may use this mug. Two: our hero asks for it every year. (turns it over) Three: this is the crest of the castle."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "อีกหนึ่งชั่วโมงเที่ยงคืน",
+              "en": "An hour to midnight"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าขายเอง! ข้า... เปิดแผง! ของที่ระลึก!",
+            "en": "I sold it! I had... a stall! With souvenirs!"
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้าแห่งแสง เปิดแผงขายแก้วของศัตรู",
+            "en": "The Hero of Light kept a stall and sold his enemy’s crockery."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าขอสาบานด้วยดาบ... ด้วยถั่ว... ข้าขายไม่ดีเลย",
+            "en": "I swear by my sword... by this peanut... business was very bad."
+          },
+          "who": "hero-arthit",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เถ้าแก่คะ แก้วใบนี้มาจากไหน",
+            "en": "Landlord. Where does this mug come from?"
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้วบิ่นอยู่ในมือเธอ คุณเพิ่งรู้ตัวว่ากลั้นหายใจอยู่",
+          "en": "The chipped mug is in her hand. You notice that you are holding your breath."
+        },
+        "options": [
+          {
+            "id": "from-stall",
+            "label": {
+              "th": "ซื้อจากแผงเขานั่นแหละ ต่อราคาไปครึ่งหนึ่ง",
+              "en": "From his stall, of course. I got it for half price"
+            },
+            "next": "guest-room",
+            "reply": {
+              "say": {
+                "th": "ใช่! คนนี้แหละ! ต่อโหดมาก!",
+                "en": "YES! That’s the one! Drove a terrible bargain!"
+              },
+              "who": "hero-arthit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "a-friend",
+            "label": {
+              "th": "ของเพื่อน เขาไม่อยู่แล้ว ขอคืนด้วย",
+              "en": "It belonged to a friend who’s gone. May I have it back?"
+            },
+            "next": "guest-room",
+            "reply": {
+              "say": {
+                "th": "(วางแก้วลงเบากว่าตอนหยิบ) ...ค่ะ",
+                "en": "(puts it down more gently than she picked it up) ...Of course."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "washed-up",
+            "label": {
+              "th": "ลอยน้ำมา",
+              "en": "It floated down the river"
+            },
+            "next": "jetty",
+            "reply": {
+              "say": {
+                "th": "แม่น้ำไหลจากร้านนี้ไปทางปราสาทค่ะ ไม่ได้ไหลกลับ",
+                "en": "The river runs from here to the castle. Not back."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "auditor-ratri",
+          "believed": {
+            "next": "guest-room",
+            "reply": {
+              "say": {
+                "th": "มีเหตุผลค่ะ ดิฉันจะเขียนว่า \"แก้ว\" เฉยๆ",
+                "en": "That is reasonable. I shall simply put “mug”."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "jetty",
+            "reply": {
+              "say": {
+                "th": "เถ้าแก่ออกไปสูดอากาศก่อนค่ะ แล้วคิดคำตอบใหม่",
+                "en": "Take a breath of air, landlord. And think of another answer."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "guest-room",
+      "name": {
+        "th": "หน้าห้องพักผู้กล้า",
+        "en": "Outside the hero’s room"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณยกผ้าห่มขึ้นไปให้แขก ประตูแง้มอยู่ เขานั่งหันหลังให้ประตู เหมือนรู้ว่าใครจะมา",
+            "en": "You take a blanket up to your guest. The door is ajar. He is sitting with his back to it, as if he knew who would come."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "วางไว้ตรงนั้นแหละ เถ้าแก่ ...อย่าเข้ามานะ ข้าหน้าตาไม่ดีตอนกลางคืน",
+            "en": "Just leave it there, landlord. ...Don’t come in. I’m not much to look at, at night."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระเป๋าของเขาเก็บเรียบร้อยแล้ว มีเสื้อตัวเดียว กับถั่วหนึ่งถุง",
+            "en": "His bag is packed. It holds one shirt and a bag of peanuts."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ปราสาทหนาวไหม เถ้าแก่เคยได้ยินคนเล่าบ้างไหม",
+            "en": "Is it cold under the castle? Did you ever hear anybody say?"
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนาว แต่มีหน้าต่างบานหนึ่ง ฝั่งตะวันออก",
+            "en": "...Cold. But there’s a window. On the east side."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ดีจัง",
+            "en": "...That’s nice."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบแห่งแสงพิงอยู่ข้างประตู ใกล้มือคุณ",
+          "en": "The Sword of Light leans by the door, within your reach."
+        },
+        "options": [
+          {
+            "id": "extra-blanket",
+            "label": {
+              "th": "เอาผ้าห่มไปสองผืน",
+              "en": "Take two blankets"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "(ไม่หันมา) ปีหน้าใครจะใช้ห้องนี้ บอกเขาด้วย ว่าพื้นตรงหน้าต่างลั่น",
+                "en": "(without turning) Whoever has this room next year: tell them the board by the window creaks."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "run-now",
+            "label": {
+              "th": "หลังร้านมีทางลงเขา ไม่มีใครเฝ้า",
+              "en": "There’s a path behind the house. Nobody’s watching it"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "ถ้าข้าหนี เขาจะตามหาคนอื่นแทน",
+                "en": "If I run, they’ll go looking for somebody else."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "say-truth",
+            "label": {
+              "th": "เล่าความจริงให้เธอฟังสิ ว่าคืนนั้นเกิดอะไร",
+              "en": "Tell her what really happened that night"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "ข้าเล่าหมดแล้ว ข้าฆ่าจอมมาร ข้าจำได้แม่นมาก",
+                "en": "I have. I killed the demon lord. I remember it perfectly."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "hilt",
+          "asset": "prop.sword",
+          "name": {
+            "th": "ด้ามดาบแห่งแสง",
+            "en": "The hilt of the Sword of Light"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ตรงที่ควรมีอัญมณี นิ้วคุณเจอเศษกระเบื้องชิ้นเล็ก เท่าเล็บนิ้วก้อย ขอบโค้งเหมือนปากแก้ว ฝังไว้อย่างดี",
+            "en": "Where there ought to be a jewel, your finger finds a bit of glazed clay, the size of a little fingernail, curved like the rim of a mug. It has been set with great care"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "statement",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "กระดาษที่ขยำทิ้ง",
+            "en": "A crumpled sheet"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ข้าพเจ้ารายงานเท็จแต่ผู้เดียว ไม่มีผู้ใดรู้เห็น โดยเฉพาะเถ้าแก่ร้านถั่ว\" ประโยคหลังขีดฆ่าสามครั้ง",
+            "en": "“I alone made a false report. Nobody else knew of it, least of all the landlord with the peanuts.” The last part is crossed out three times"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "jetty",
+      "name": {
+        "th": "ท่าน้ำหลังร้าน",
+        "en": "The jetty behind the house"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "หกเดือนข้าค้างค่าน้ำผึ้ง แต่ตาข้าไม่ได้ค้างด้วย",
+            "en": "For half a year I’ve owed you mead. But not my eyes. Those work, indeed."
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "fog",
+            "music": "mystery",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "bard-sing",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลว่าอะไร",
+            "en": "Meaning what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลิกพูดเป็นกลอน) ปีแรกที่เขามา ข้านั่งอยู่ใต้ชายคานี่ เขายืนตากฝนหน้าร้านสองชั่วโมง มองเข้าไปทางหน้าต่าง",
+            "en": "(stops rhyming) The first year he came, I was sitting here, under the eaves. He stood in the rain outside for two hours, looking in at the window."
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายิ้ม แล้วก็ร้องไห้ แล้วเขาก็หันหลัง แล้วเดินถอยหลังเข้าไป",
+            "en": "He smiled. Then he cried. Then he turned round, and went in backwards."
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขาบอกว่าฝนสาดหน้า",
+            "en": "...He said the rain was blowing in his face."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นลมพัดออกจากร้าน",
+            "en": "The wind was the other way that night."
+          },
+          "who": "bard-sing",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กวีปิดสมุด เป็นครั้งแรกตั้งแต่คุณรู้จักเขา",
+          "en": "The poet shuts his notebook. You have never seen him do that before."
+        },
+        "options": [
+          {
+            "id": "clear-debt",
+            "label": {
+              "th": "หนี้หกเดือน ถือว่าจ่ายแล้ว",
+              "en": "Your six months are paid"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "ข้ามีเพลงหนึ่งเรื่องนี้ แต่งไว้ดี ไม่เคยร้อง",
+                "en": "I wrote it down, that song of rain. I’ve never sung it. Shan’t explain."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-not-tell",
+            "label": {
+              "th": "รู้มาสามปี ทำไมไม่บอก",
+              "en": "You’ve known for three years. Why didn’t you say?"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "บางเรื่องพอพูดออกไป มันต้องจบ",
+                "en": "Some stories have to end as soon as somebody tells them."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "who-else",
+            "label": {
+              "th": "มีใครรู้อีกไหม",
+              "en": "Does anyone else know?"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "ทั้งหมู่บ้าน เถ้าแก่ ผ้าโพกหัวท่านมันลายดอก",
+                "en": "The whole village, landlord. It’s a FLOWERED headscarf."
+              },
+              "who": "bard-sing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "midnight",
+      "name": {
+        "th": "เที่ยงคืน",
+        "en": "Midnight"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนหลับ ผู้ตรวจการฟุบอยู่บนแฟ้ม ผู้กล้ารินน้ำผึ้งใส่แก้วบิ่น วางไว้หน้าเก้าอี้ว่าง หันหูแก้วไปทางเคาน์เตอร์",
+            "en": "Everyone is asleep, the auditor face down on her file. The hero fills the chipped mug and sets it before an empty chair. He turns the handle towards the counter."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5400,
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สุขสันต์วันตายนะ",
+            "en": "Happy death day."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดกับเก้าอี้) ร้านดีนะ คนเยอะขึ้น ...อ้วนขึ้นนิดหนึ่งด้วย ดีแล้ว",
+            "en": "(to the chair) Business is good. More people than last year. ...You’ve put on a bit of weight. It suits you."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้ตัวนั้นว่าง คุณยืนอยู่หลังเคาน์เตอร์ ข้างหลังเขา ถือผ้าเช็ดแก้ว",
+            "en": "The chair is empty. You are standing behind the counter, behind his back, with a dishcloth."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีหน้าข้าคงไม่ได้มา เลยมาบอกไว้ก่อน จะได้ไม่ต้อง... รอเก้อ",
+            "en": "I don’t suppose I’ll be here next year. So I thought I’d say. In case anybody... waits."
+          },
+          "who": "hero-arthit",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตะเกียงดังเปรี๊ยะ เขาไม่หันมา",
+          "en": "The lamp sputters. He does not turn round."
+        },
+        "options": [
+          {
+            "id": "as-the-chair",
+            "label": {
+              "th": "ตอบแทนเก้าอี้ \"ปีหน้าถั่วจะเค็มน้อยลงอีก\"",
+              "en": "Answer for the chair. “There’ll be even less salt next year”"
+            },
+            "next": "dont",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ แล้วเสียงหัวเราะก็เปลี่ยนไป) ...เก้าอี้พูดได้ ร้านนี้ก้าวหน้ามาก",
+                "en": "(laughs, and then the laugh turns into something else) ...The chairs talk. What a modern place."
+              },
+              "who": "hero-arthit",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fill-both",
+            "label": {
+              "th": "เดินไปรินเพิ่มให้ทั้งสองแก้ว ไม่พูดอะไร",
+              "en": "Go over and fill both mugs, without a word"
+            },
+            "next": "dont",
+            "reply": {
+              "say": {
+                "th": "เขาหลับตาแน่นตอนที่คุณเดินมา ลืมอีกทีตอนที่คุณกลับไปแล้ว",
+                "en": "He shuts his eyes tight as you come up. He opens them when you have gone."
+              }
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "closing",
+            "label": {
+              "th": "ร้านจะปิดแล้วนะ",
+              "en": "We’re closing"
+            },
+            "next": "dont",
+            "reply": {
+              "say": {
+                "th": "ขอนั่งอีกแก้วเดียว ...สองแก้ว",
+                "en": "One more mug. ...Two."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dont",
+      "name": {
+        "th": "อย่าพูด",
+        "en": "Don’t say it"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "อาทิตย์... ฉันมีเรื่องจะบอก",
+            "en": "Arthit... There’s something I have to tell you."
+          },
+          "who": "you",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่า",
+            "en": "Don’t."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้าสาบานไว้ข้อเดียว ถ้ารู้ว่าจอมมารยังอยู่ ต้องชักดาบ",
+            "en": "A hero swears only one oath. If he knows that the demon lord is alive, he has to draw his sword."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าก็เลยไม่รู้ ...ข้าไม่รู้มาสามปีแล้ว เก่งไหม",
+            "en": "So I don’t know. ...I haven’t known for three years. Aren’t I good at it?"
+          },
+          "who": "hero-arthit",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายังหันหลังอยู่ ไหล่สั่น แก้วบิ่นอยู่ตรงกลางระหว่างคุณสองคน",
+            "en": "He still has his back to you. His shoulders are shaking. The chipped mug stands halfway between you."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 4600,
+            "effects": []
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่งค่ะ",
+            "en": "One."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "far-right"
+              }
+            ],
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันไม่เคยหลับในหน้าที่ ข้อสอง หันมาค่ะ ท่านผู้กล้า ดูหน้าเถ้าแก่ แล้วบอกดิฉัน ว่าเห็นใคร",
+            "en": "I never sleep on duty. Two: turn round, sir. Look at the landlord’s face. And tell me whom you see."
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["rise"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "hat-stand"
+      }
+    },
+    {
+      "id": "hat-stand",
+      "name": {
+        "th": "เขาหันมา",
+        "en": "He turns round"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมพัดประตูเปิด ผ้าโพกหัวลายดอกปลิวไปเกี่ยวตะเกียง ทุกคนเห็นมันแล้ว สองข้าง โค้งสวย",
+            "en": "The wind throws the door open. The flowered headscarf flies off and lands on the lamp. Now everybody can see them. Two of them, beautifully curved."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "storm",
+            "music": "tense",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "wind"
+              },
+              {
+                "id": "door"
+              }
+            ],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้าหันมา ช้าๆ มองหน้าคุณเป็นครั้งแรกในสามปี นานมาก",
+            "en": "The hero turns round, slowly. For the first time in three years he looks you in the face. He takes his time."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เห็นเถ้าแก่",
+            "en": "...I see the landlord."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วบนหัวนั่นอะไรคะ",
+            "en": "And what is that on the landlord’s head?"
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่แขวนหมวก",
+            "en": "A hat stand."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ช่วยข้าหน่อย เถ้าแก่ ...เอาดีๆ นะ ข้าต้องเชื่อให้ได้",
+            "en": "(whispers) Help me, landlord. ...Make it a good one. I’ve got to believe it."
+          },
+          "who": "hero-arthit",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบอยู่ใกล้มือเขา ปากกาอยู่ในมือเธอ ทั้งคู่รอคุณ",
+          "en": "The sword is close to his hand. The pen is in hers. They are both waiting for you."
+        },
+        "options": [
+          {
+            "id": "small-house",
+            "label": {
+              "th": "ที่แขวนหมวกจริงๆ ร้านแคบ ต้องใช้ที่ให้คุ้ม",
+              "en": "It IS a hat stand. It’s a small place, we use every inch"
+            },
+            "next": "witnesses",
+            "reply": {
+              "say": {
+                "th": "ผู้กล้าถอดผ้าคาดหัว ยื่นมือสั่นๆ มาแขวนไว้บนเขาคุณ พอดีเป๊ะ",
+                "en": "The hero pulls off his headband, reaches out with a shaking hand, and hangs it on your horn. It is a perfect fit."
+              }
+            },
+            "change": {
+              "cover": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "he-died",
+            "label": {
+              "th": "คนที่คุณตามหาตายไปแล้วจริงๆ ฉันแค่ขายถั่ว",
+              "en": "The one you’re looking for is dead. Truly. I only sell peanuts"
+            },
+            "next": "witnesses",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าหลายครั้งมาก) ...ข้าเชื่อ ข้าเชื่อสนิทใจ",
+                "en": "(nods, many times) ...I believe it. With all my heart."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "missing-chip",
+            "label": {
+              "th": "วางแก้วบิ่นตรงหน้าเขา \"ชิ้นที่หายไป เจอหรือยัง\"",
+              "en": "Put the chipped mug before him. “Did you ever find the missing bit?”"
+            },
+            "next": "witnesses",
+            "reply": {
+              "say": {
+                "th": "...(แตะด้ามดาบ) เจอคืนนั้นเลย ข้าไม่บอก เพราะถ้าบอก เราก็ต้องเลิกหา",
+                "en": "...(touches the hilt) I found it that same night. I didn’t say. We’d have had to stop looking."
+              },
+              "who": "hero-arthit",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mug": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["hilt"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-me",
+            "label": {
+              "th": "ฉันเอง จับฉันไป แล้วปล่อยเขา",
+              "en": "It’s me. Take me, and let him go"
+            },
+            "next": "witnesses",
+            "reply": {
+              "say": {
+                "th": "ข้าไม่ได้ยิน! ลมมันแรง! ไม่ได้ยินเลย!",
+                "en": "I CAN’T HEAR YOU! IT’S THE WIND! NOT A WORD!"
+              },
+              "who": "hero-arthit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "hero-arthit",
+          "believed": {
+            "next": "witnesses",
+            "reply": {
+              "say": {
+                "th": "...ข้าขอสาบานด้วยถั่วทุกเม็ดในโลก ข้าเชื่อ",
+                "en": "...By every peanut in the world, I swear that I believe it."
+              },
+              "who": "hero-arthit",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mug": 4
+            }
+          },
+          "doubted": {
+            "next": "witnesses",
+            "reply": {
+              "say": {
+                "th": "...ไม่ค่อยเนียนเลย (ยิ้มทั้งน้ำตา) แต่ข้าไม่ฉลาดนี่นา ข้าเชื่อ",
+                "en": "...That wasn’t very good. (smiling through tears) But then, I’m not very bright. I believe it."
+              },
+              "who": "hero-arthit",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "cover": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "witnesses",
+      "name": {
+        "th": "พยานทั้งร้าน",
+        "en": "The whole house bears witness"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูครัวเปิด คนสิบสองคนเดินเรียงแถวออกมาพร้อมกระทะ ไม่มีใครซ่อนหางแล้ว",
+            "en": "The kitchen door opens. Twelve cooks file out with their frying pans. Nobody is hiding a tail any more."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "triumph",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เถ้าแก่ของพวกผมครับ! ...แกงได้ที่แล้วด้วย!",
+            "en": "That’s OUR landlord! ...And the curry’s ready!"
+          },
+          "who": "cook-tong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "cook-tong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันเคยเป็นแม่ทัพ ถ้าท่านจับเถ้าแก่ ดิฉันจะ... (คิดนานมาก) ไม่เสิร์ฟถั่วให้ท่าน",
+            "en": "I was once a general. If you lay a hand on our landlord, I shall... (thinks for a very long time) ...not serve you any peanuts."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "general-lin",
+                "spot": "centre"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกแฟ้มทีละหน้า) สามปีที่ผ่านมา มีคนตายเพราะมารกี่คนคะ",
+            "en": "(turning the pages one by one) In the past three years, how many have been killed by demons?"
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auditor-ratri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีค่ะ",
+            "en": "None."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลว่าเขาตายจริง ดิฉันเหลือช่องเดียวค่ะ \"สาเหตุการตาย\"",
+            "en": "Then the demon lord is dead indeed. I have one box left. “Cause of death.”"
+          },
+          "who": "auditor-ratri",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหันปากกามาทางคุณ ด้ามก่อน",
+          "en": "She holds the pen out to you, handle first."
+        },
+        "options": [
+          {
+            "id": "retirement",
+            "label": {
+              "th": "เกษียณ",
+              "en": "Retirement"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "(เขียน แล้วเป่าหมึก) ...ดิฉันอยากให้มีคนอ่านหน้านี้จัง",
+                "en": "(writes it, and blows on the ink) ...I do wish somebody would read this page."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "peanut",
+            "label": {
+              "th": "ถั่วติดคอ",
+              "en": "Choked on a peanut"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "ข้าเห็นกับตา! น่าสลดมาก!",
+                "en": "I SAW it! It was terribly sad!"
+              },
+              "who": "hero-arthit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "was-asked",
+            "label": {
+              "th": "มีคนถามเขาว่า อยากเป็นอะไร",
+              "en": "Somebody asked: what would you rather be?"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุดกลางคำ) ...ช่องมันเล็กค่ะ แต่ดิฉันจะเขียนตัวเล็กๆ",
+                "en": "(the pen stops in mid-word) ...It’s a small box. I shall write very small."
+              },
+              "who": "auditor-ratri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 4
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terrace",
+      "name": {
+        "th": "ระเบียงหน้าผา ตอนเช้า",
+        "en": "The terrace, at sunrise"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนหยุดแล้ว เก้าอี้สองตัวหันหน้าเข้าหากัน เป็นครั้งแรกที่คุณเห็นว่าตาเขาสีอะไร ตอนไม่มีใครถือดาบ",
+            "en": "The rain has stopped. There are two chairs, facing each other. You had never noticed the colour of his eyes. There was always a sword in the way."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5200,
+            "card": {
+              "th": "พระอาทิตย์ขึ้น",
+              "en": "Sunrise"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นมีคนถามข้า ว่าถ้าไม่ต้องเป็นผู้กล้า จะเป็นอะไร",
+            "en": "Somebody once asked me what I’d be, if I didn’t have to be a hero."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พระอาทิตย์ขึ้นพอดี",
+            "en": "The sun came up."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าคิดมาสามปี ยังคิดไม่ออกเลย ข้าทำเป็นอย่างเดียว ...เถ้าแก่ช่วยคิดหน่อยได้ไหม",
+            "en": "I’ve been thinking about it for three years. I still can’t think of anything. I only know how to do one thing. ...Could you help me, landlord?"
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "hesitant",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเลื่อนแก้วบิ่นมาให้คุณ หันหูแก้วมาทางคุณ",
+          "en": "He pushes the chipped mug across, with its handle towards you."
+        },
+        "options": [
+          {
+            "id": "waiter",
+            "label": {
+              "th": "ร้านขาดคนเสิร์ฟ เริ่มวันนี้เลย",
+              "en": "We’re short of a waiter. You could start today"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ข้าไม่เคยถืออะไรนอกจากดาบเลยนะ",
+                "en": "I’ve never carried anything but a sword."
+              },
+              "who": "hero-arthit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "once-a-year",
+            "label": {
+              "th": "เป็นผู้กล้าต่อก็ได้ ปีละวัน เก็บค่าดู",
+              "en": "Stay a hero. One day a year. We’ll sell tickets"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ตาโต) ข้า... ขอเป็นฝ่ายแพ้บ้างได้ไหม",
+                "en": "(eyes wide) Could I... be the one who loses, for a change?"
+              },
+              "who": "hero-arthit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "walk-about",
+            "label": {
+              "th": "ไปหาคำตอบดูสิ แล้วปีหน้ากลับมาบอก",
+              "en": "Go and find out. And come back next year and tell me"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...หันหน้าเข้ามาเลยได้ไหม ตอนกลับ",
+                "en": "...When I come back, may I walk in forwards?"
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "mug": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "better-not",
+            "label": {
+              "th": "ไม่รู้สิ ฉันก็แค่เถ้าแก่",
+              "en": "I couldn’t say. I’m only the landlord"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...อ๋อ ใช่ ข้าลืมไป",
+                "en": "...Oh. Yes. I forgot."
+              },
+              "who": "hero-arthit",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "hero-arthit",
+    "backdrop": "backdrop.fantasy-tavern"
+  },
+  "endings": [
+    {
+      "id": "the-chip",
+      "title": {
+        "th": "ชิ้นที่หายไป",
+        "en": "The Missing Bit"
+      },
+      "text": {
+        "th": "เขาแกะเศษกระเบื้องออกจากด้ามดาบ มันลงในขอบแก้วพอดี ดาบแห่งแสงไม่เรืองแสงอีกเลยตั้งแต่เช้านั้น ปรากฏว่าที่มันเรืองมาตลอดสามปี ไม่ใช่เพราะอยู่ใกล้ความชั่วร้าย มันแค่อยู่ใกล้ร้านนี้",
+        "en": "He works the bit of clay out of the hilt. It fits the rim exactly. From that morning on, the Sword of Light never glows again. It turns out that for three years it had not been glowing because evil was near. It was only near this house."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "เถ้าแก่ ...ชนแก้วเบาๆ นะ คราวนี้",
+            "en": "Landlord. ...Gently, this time."
+          },
+          "who": "hero-arthit",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["missing-chip"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "worst-waiter",
+      "title": {
+        "th": "คนเสิร์ฟที่แย่ที่สุดในแผ่นดิน",
+        "en": "The Worst Waiter in the Realm"
+      },
+      "text": {
+        "th": "เขาทำแก้วแตกวันละหก ลินฝึกเขาเหมือนฝึกทหารใหม่ แขกมาจากทั่วแผ่นดินเพื่อดูผู้กล้าแห่งแสงเสิร์ฟผิดโต๊ะ สิ้นปีไม่มีแก้วใบไหนในร้านที่ไม่บิ่น แก้วใบนั้นเลยไม่ต้องอยู่คนเดียวบนชั้นอีก",
+        "en": "He breaks six mugs a day. Lin drills him like a recruit. People come from all over the realm to see the Hero of Light serve the wrong table. By the end of the year there is not a mug in the house without a chip, so that one need not stand alone on the shelf any more."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียถั่วไปสามเม็ดค่ะวันนี้ ...ดิฉันอนุโลม",
+            "en": "Three peanuts lost today. ...I shall overlook it."
+          },
+          "who": "general-lin",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "general-lin",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะไหนนะ... เอ่อ... ข้าขอหันหน้าไปทางเคาน์เตอร์ก่อนได้ไหม คิดออกง่ายกว่า",
+            "en": "Which table was it... er... May I face the counter for a moment? I think better that way."
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["waiter"]
+      },
+      "backdrop": "backdrop.fantasy-tavern"
+    },
+    {
+      "id": "annual-duel",
+      "title": {
+        "th": "ศึกประจำปี ครั้งที่สี่",
+        "en": "The Fourth Annual Final Battle"
+      },
+      "text": {
+        "th": "ทุกปีในวันนี้ ผู้กล้าแห่งแสงกับเถ้าแก่ร้านถั่วจะสู้กันหน้าปราสาทร้าง บัตรใบละสามเหรียญ รวมแกง สิงห์พากย์สด จ่ายหนี้หมดในรอบเดียว ผู้ตรวจการนั่งแถวหน้า ให้คะแนนเป็นข้อๆ ผลเสมอมาแล้วทุกครั้ง",
+        "en": "Every year on this day the Hero of Light and a seller of peanuts fight before the ruined castle. Three coins a seat, curry included. Sing does the commentary and has paid off his debt. The auditor sits in the front row and gives marks, clause by clause. So far it has always been a draw."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตายซะเถอะ เถ้าแก่! ...ผ้าโพกหัวจะหลุดแล้ว เดี๋ยวข้าผูกให้",
+            "en": "DIE, LANDLORD! ...Your scarf’s coming off. Hold still, I’ll do it."
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "sword"
+              },
+              {
+                "id": "applause",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["once-a-year"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "forwards",
+      "title": {
+        "th": "เดินหน้าเข้าร้าน",
+        "en": "He Walks In Forwards"
+      },
+      "text": {
+        "th": "รายงานฉบับนั้นมีคนอ่านถึงหน้าสุดท้าย คือพระราชา พระองค์หัวเราะแล้วประทับตรา หนึ่งปีต่อมา ในวันเดิม กระดิ่งประตูดัง อาทิตย์เลี้ยงผึ้งไม่ได้ อบขนมปังไม่ขึ้น พายเรือวน แต่เขามีเรื่องเล่ายาวทั้งคืน และครั้งนี้ลมพัดทางไหนก็ไม่สำคัญ",
+        "en": "Somebody did read the report to the last page: the king. He laughed, and stamped it. A year later, on the same day, the bell over the door rings. Arthit can’t keep bees, his bread won’t rise, and he rows in circles. But he has a whole night of stories. And it does not matter which way the wind blows."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "สองแก้ว (นั่งลง หันหน้ามาทางคุณ) ...ข้าขอที่นั่งฝั่งนี้นะ",
+            "en": "Two mugs. (sits down, facing you) ...I’ll have this side, if I may."
+          },
+          "who": "hero-arthit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hero-arthit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["walk-about"]
+      },
+      "backdrop": "backdrop.fantasy-tavern"
+    },
+    {
+      "id": "only-the-landlord",
+      "title": {
+        "th": "แค่เถ้าแก่",
+        "en": "Only the Landlord"
+      },
+      "text": {
+        "th": "ผู้กล้าพ้นผิด แฟ้มปิด ทุกคนปลอดภัย เขาขี่ม้ากลับวังไปเป็นรูปปั้นต่อ ปีถัดมาเขาส่งเหรียญมาทางไปรษณีย์ พอดีค่าน้ำผึ้งสองแก้ว คุณรินทั้งสองแก้ว วางหันหูเข้าหากัน แล้วนั่งลงฝั่งที่เขาเคยนั่ง",
+        "en": "The hero is cleared. The file is closed. Everybody is safe. He rides back to the palace, to go on being a statue. The next year some coins come by post, exactly enough for two mugs. You fill them both, turn the handles towards each other, and sit down on his side of the table."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(พูดกับเก้าอี้) ...ปีนี้ถั่วไม่เค็มเลยนะ",
+            "en": "(to the chair) ...There’s hardly any salt in them this year."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.fantasy-tavern"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ถั่ว",
+        "en": "peanut"
+      },
+      {
+        "th": "เกษียณ",
+        "en": "retire"
+      },
+      {
+        "th": "เถ้าแก่",
+        "en": "landlord"
+      },
+      {
+        "th": "ที่แขวนหมวก",
+        "en": "hat stand"
+      },
+      {
+        "th": "ผ้าโพกหัว",
+        "en": "headscarf"
+      }
+    ],
+    "banned": [
+      {
+        "th": "จอมมาร",
+        "en": "demon"
+      },
+      {
+        "th": "ปราสาท",
+        "en": "castle"
+      },
+      {
+        "th": "แกล้งตาย",
+        "en": "fake death"
+      },
+      {
+        "th": "กองทัพ",
+        "en": "army"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "the-chip": {
+      "th": "ลองจับของที่เคยแทงคุณดู",
+      "en": "Lay a hand on the thing that once ran you through"
+    },
+    "worst-waiter": {
+      "th": "เขาไม่เคยถืออะไรนอกจากดาบ",
+      "en": "He has only ever carried one thing. Give him another"
+    },
+    "annual-duel": {
+      "th": "ศึกสุดท้าย ไม่จำเป็นต้องมีครั้งเดียว",
+      "en": "Who says there can only be one last battle?"
+    },
+    "forwards": {
+      "th": "ปล่อยเขาไป โดยให้เหตุผลที่จะกลับมา",
+      "en": "Let him go, and give him a reason to come back"
+    },
+    "only-the-landlord": {
+      "th": "โกหกเก่งจนไม่เหลือใครให้คุยด้วย",
+      "en": "Lie so well that there is nobody left to talk to"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-khaosan-fake-champion",
+    "line": {
+      "th": "ใต้แก้วใบที่สองมีใบปลิวพับไว้ \"ขาดแชมป์ด่วน คืนนี้ ถนนข้าวสาร ไม่ต้องชกเป็น\" ข้างหลังมีลายมืออาทิตย์: ไปแทนข้าที",
+      "en": "Under the second mug lies a folded flyer: “Champion wanted, tonight, Khaosan Road. No boxing needed.” On the back, in Arthit’s hand: “Go in my place?”"
+    }
+  }
+}

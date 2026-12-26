@@ -1,5 +1,11 @@
 import { type AssetId, assetSrcSet, assetUrl, hasAsset, sceneSoundOf } from '@ep/assets'
-import { CAST_POSES, type SoloBeat, type SoloTurnResponse, type StageMood } from '@ep/contracts'
+import {
+  CAST_POSES,
+  type SoloBeat,
+  type SoloTurnResponse,
+  type StagedSound,
+  type StageMood,
+} from '@ep/contracts'
 import { motion } from 'motion/react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { preload } from 'react-dom'
@@ -10,10 +16,12 @@ import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { useMoves } from '../../stage/effects/useMoves.ts'
 import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
+import { useStageSounds } from '../../stage/effects/useStageSounds.ts'
 import { HeldUp } from '../../stage/HeldUp.tsx'
 import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { posed } from '../../stage/posed.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
+import type { OnStage } from '../../stage/standing.ts'
 import { usePreferences } from '../settings/preferencesStore.ts'
 import { lineLength } from './lineReveal.ts'
 
@@ -39,6 +47,7 @@ export function spotlight(beats: readonly SoloBeat[], beat: number, cast: Cast):
 export function SoloStage({
   turn,
   beat,
+  present,
   directions,
   mood,
   isHeld,
@@ -47,10 +56,13 @@ export function SoloStage({
   isVoiced,
   getVoiceRmsLevel,
   onCue,
+  onSound,
   children,
 }: {
   turn: SoloTurnResponse
   beat: number
+  /** Whoever has come on in this place, and where. */
+  present: readonly OnStage[]
   directions: readonly Direction[]
   mood: StageMood | undefined
   /** Something covers the stage, so the line has not started yet. */
@@ -60,6 +72,7 @@ export function SoloStage({
   isVoiced: boolean
   getVoiceRmsLevel: () => number
   onCue: (cue: Cue) => void
+  onSound: (sound: StagedSound) => void
   header: ReactNode
   children: ReactNode
 }) {
@@ -70,7 +83,8 @@ export function SoloStage({
   const words = useCrowdWords()
   const line = turn.beats[beat]
   const { place, who } = line ?? (turn.beats.at(-1) as SoloBeat)
-  const speaker = spotlight(turn.beats, beat, turn.cast)
+  const latest = spotlight(turn.beats, beat, turn.cast)
+  const speaker = present.some(({ id }) => id === latest?.who) ? latest : null
   const direction = directions[beat]
   const isOpening = direction?.opening !== undefined
   useStageEffects(stage, isHeld ? undefined : line, {
@@ -81,6 +95,7 @@ export function SoloStage({
     words,
     onCue,
   })
+  useStageSounds(isHeld ? undefined : line, lineLength(line, isVoiced), onSound)
   const moves = line?.stage?.moves
   const poses = useMoves(stage, moves, {
     run: line,
@@ -149,10 +164,13 @@ export function SoloStage({
         {!isOpening && (
           <div data-stage="view" className="absolute inset-0 -z-10">
             <SceneCast
-              actors={turn.cast.map(({ id, name, portrait }) => {
+              actors={present.flatMap(({ id, spot }) => {
+                const member = turn.cast.find((one) => one.id === id)
+                if (!member) return []
                 const pose = poses[id] ?? poseIn(speaker, id, who)
                 const isPlaced = moves?.some((move) => move.who === id) ?? false
-                return { id, name, pose, isPlaced, asset: posed(portrait, pose) }
+                const asset = posed(member.portrait, pose)
+                return { id, name: member.name, pose, isPlaced, spot, asset }
               })}
               speakerId={speaker?.who ?? null}
               isSpeaking={isSpeaking && speaker?.who === who}

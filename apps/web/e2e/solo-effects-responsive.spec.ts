@@ -1,11 +1,11 @@
 import { SoloTurnRequest } from '@ep/contracts'
 import { expect, type Page, test } from '@playwright/test'
-import { getSoloStory, loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
+import { loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
 import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
-import { answers, next, readUntilAnswer, SOLO_ID, serveSolo } from './solo-fixture.ts'
+import { answers, next, readUntilAnswer, SOLO_ID, SOLO_STORY, serveSolo } from './solo-fixture.ts'
 
 const front = (page: Page) => page.locator('[data-stage="front"]')
-const firstPlace = getSoloStory(SOLO_ID, 'th')?.places[0]?.name ?? ''
+const firstPlace = SOLO_STORY.places[0]?.name ?? ''
 const setLevel = (page: Page, effects: string) =>
   page.addInitScript(
     (saved) => localStorage.setItem('ep.preferences.v1', saved),
@@ -82,9 +82,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     let who = ''
     await page.route('**/api/solo/*', async (route) => {
       const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
-      const story = getSoloStory(SOLO_ID, 'th')
-      if (!story) throw new Error('missing story')
-      const turn = await playSoloTurn(story, move, loadSoloRules(), async () => null)
+      const turn = await playSoloTurn(SOLO_STORY, move, loadSoloRules(), async () => null)
       who = turn.cast[0]?.id ?? ''
       const place = { size: 100, tilt: 0, y: 0 }
       const keys = [

@@ -5,7 +5,7 @@
   "withFriends": "Play with friends",
   "howTo": [
     "Talk to the characters, out loud or by typing, or tap one of the answers",
-    "Push a meter past the white line and you're safe",
+    "Get a meter to its flag and you're safe",
     "There are 4 endings, so replay and try another way"
   ],
   "found": "{{found}}/{{total}} endings found",
@@ -44,10 +44,6 @@
     "leaning": "How convinced {{name}} is",
     "left": "{{left}} tries left",
     "last": "Last try!"
-  },
-  "sound": {
-    "on": "Sound on",
-    "off": "Sound off"
   },
   "believed": "Convinced!",
   "believedWord": "Convinced! “{{word}}” helped",
@@ -239,5 +235,29 @@
     "costs": "Costs {{amount}} {{label}}",
     "gave": "Gave away {{name}}",
     "got": "Got {{name}}"
+  },
+  "verb": {
+    "look": "Look",
+    "read": "Read",
+    "listen": "Listen",
+    "smell": "Smell",
+    "touch": "Touch",
+    "open": "Open",
+    "watch": "Watch",
+    "dig": "Dig"
+  },
+  "tune": {
+    "open": "Settings",
+    "muted": "Muted",
+    "title": "Sound and pace",
+    "sound": "Sound on"
+  },
+  "meter": {
+    "left": "{{left}} to the flag",
+    "low": "{{left}} to the flag",
+    "reached": "At the flag ✓",
+    "justReached": "You reached the flag! Hold it until the end",
+    "goals": "Get the meters to their flags",
+    "stirs": "Affects {{names}}"
   }
 }

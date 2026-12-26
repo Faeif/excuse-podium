@@ -9,12 +9,14 @@ import {
   type SoloBeat,
   type SoloTurnResponse,
   type StageMood,
+  type StageSoundId,
+  type ThingAct,
   type ToolKind,
 } from '@ep/contracts'
 import { type CSSProperties, type PointerEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { type Cue, play } from '../../sfx/sfx.ts'
+import { type Cue, play, playSound } from '../../sfx/sfx.ts'
 import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { ItemPicture, THING_BOX, ThingPicture, thingStyle } from '../../stage/ThingPicture.tsx'
 import { Button } from '../../ui/Button.tsx'
@@ -35,6 +37,17 @@ const SOUND: Record<ToolKind, Cue> = {
   force: 'boom',
   listen: 'riser',
   spirit: 'heartbeat',
+}
+/** What it sounds like to find out this way. */
+const HEARD: Record<ThingAct, StageSoundId> = {
+  look: 'magic',
+  read: 'typing',
+  listen: 'static',
+  smell: 'wind',
+  touch: 'coin',
+  open: 'door',
+  watch: 'static',
+  dig: 'steps',
 }
 /** Tools that show what is there wherever they point. */
 const BEAMS: Partial<Record<ToolKind, string>> = {
@@ -129,7 +142,8 @@ export function SearchPlace({
       return reveal(thing, tool.tool?.kind)
     if (tool && isDone(thing, found)) return tryTool(thing, tool)
     const isNew = canTake(thing) && !found.includes(thing.id)
-    play(isNew ? 'sparkle' : 'tap')
+    if (isNew && thing.act) playSound({ id: HEARD[thing.act], power: 'soft' })
+    else play(isNew ? 'sparkle' : 'tap')
     // What is behind a code is only found by whoever gets past it.
     if (isNew && !phones?.[thing.id]?.lock) onFind(thing.id)
     setLooking(thing)
@@ -179,7 +193,11 @@ export function SearchPlace({
                   type="button"
                   data-look={thing.id}
                   aria-label={
-                    isFound || found.includes(thing.id) ? thing.name : t('search.something')
+                    isFound || found.includes(thing.id)
+                      ? thing.name
+                      : thing.act
+                        ? `${t('search.something')} · ${t(`verb.${thing.act}`)}`
+                        : t('search.something')
                   }
                   onClick={() => lookAt(thing)}
                   style={{ ...thingStyle(thing), aspectRatio: 1 }}
@@ -192,6 +210,11 @@ export function SearchPlace({
                       className="flex size-full justify-center drop-shadow-lg drop-shadow-marquee motion-safe:animate-pulse"
                     >
                       <ThingPicture thing={{ asset: hiddenItem.asset, flat: true }} />
+                    </span>
+                  )}
+                  {!isFound && thing.act && (
+                    <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-pill border-2 border-ink bg-cream px-2 py-0.5 font-display text-caption font-black whitespace-nowrap text-ink">
+                      {t(`verb.${thing.act}`)}
                     </span>
                   )}
                   {isFound && (
@@ -286,7 +309,7 @@ export function SearchPlace({
   )
 }
 
-const plain = ({ x, y, size, turn, flip, flat, hidden, ...item }: PlacedThing) => item
+const plain = ({ x, y, size, turn, flip, flat, act, hidden, ...item }: PlacedThing) => item
 
 function ToolBelt({
   tools,

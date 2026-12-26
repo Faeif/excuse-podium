@@ -1,5 +1,6 @@
 import { type CastPose, type MoveKey, STAGING_LIMITS, type StagedMove } from '@ep/contracts'
 import { blockScene } from '../blocking.ts'
+import type { OnStage } from '../standing.ts'
 
 /** Drawn animation usually has this many pictures a second. */
 const FRAMES_PER_SECOND = 12
@@ -66,8 +67,14 @@ const fitted = ({ x, y, size, tilt, pose }: Placing): Placing => ({
 })
 
 /** Where the stage puts somebody who has no moves. */
-export function standingAt(who: string, cast: readonly string[], speaker: string | null): Placing {
-  const mark = blockScene(cast, speaker).find(({ id }) => id === who)
+export function standingAt(
+  who: string,
+  present: readonly OnStage[],
+  speaker: string | null,
+): Placing {
+  const ids = present.map(({ id }) => id)
+  const spots = Object.fromEntries(present.map(({ id, spot }) => [id, spot]))
+  const mark = blockScene(ids, speaker, spots).find(({ id }) => id === who)
   return { x: mark?.x ?? 0, y: 0, size: (mark?.scale ?? 1) * 100, tilt: 0 }
 }
 

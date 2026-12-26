@@ -17,6 +17,8 @@ export function useSceneSound(
   // The mixer throws its audio graph away when the page closes, so the decks go with it.
   useEffect(
     () => () => {
+      void decks.current?.theme(null)
+      void decks.current?.air(null)
       decks.current = null
     },
     [],

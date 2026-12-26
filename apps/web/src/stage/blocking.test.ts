@@ -19,11 +19,21 @@ describe('blocking a scene', () => {
     expect(a?.scale).toBeLessThan(b?.scale ?? 0)
   })
 
-  test('in a group the speaker takes the centre and the rest stand behind', () => {
-    const { a, b, c } = byId(['a', 'b', 'c'], 'b')
-    expect(b).toMatchObject({ x: 0, front: true })
-    expect([a?.front, c?.front]).toEqual([false, false])
-    expect(Math.sign(a?.x ?? 0)).toBe(-Math.sign(c?.x ?? 0))
+  test('in a group the speaker steps forward from their own side and nobody changes sides', () => {
+    const [first, second] = [byId(['a', 'b', 'c'], 'a'), byId(['a', 'b', 'c'], 'b')]
+    expect(second.b).toMatchObject({ front: true, scale: 1 })
+    expect(Math.abs(second.b?.x ?? 99)).toBeLessThan(Math.abs(first.b?.x ?? 0))
+    for (const id of ['a', 'b'])
+      expect(Math.sign(first[id]?.x ?? 0)).toBe(Math.sign(second[id]?.x ?? 0))
+  })
+
+  test('whoever the story put somewhere speaks from there, and the rest make room', () => {
+    const spots = { boss: 'back', mom: 'left' } as const
+    const marks = blockScene(['son', 'boss', 'mom'], 'boss', spots)
+    const [son, boss, mom] = marks
+    expect(boss).toMatchObject({ row: 'back', front: true })
+    expect(mom?.x).toBeLessThan(0)
+    expect(son?.x).toBeGreaterThan(0)
   })
 
   test('nobody in the largest cast hides behind another', () => {

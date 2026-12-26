@@ -7,9 +7,13 @@ import {
   type CatalogSeasonId,
   type CatalogSeasonMeta,
   type CatalogSummaryItem,
+  compileCreatedStory,
   PublicCatalogEpisode,
+  type PublicEnding,
+  playMinutes,
 } from '@ep/contracts'
 import { z } from 'zod'
+import { playInBoth } from './plays.ts'
 
 export const CATALOG_DIR = fileURLToPath(new URL('../catalog', import.meta.url))
 
@@ -140,9 +144,47 @@ export function loadSeasonEpisodes(
   return parsed.data
 }
 
+/** A play tells its own story, so what the catalogue says about it comes from there. */
+function asWritten(episode: CatalogEpisode): CatalogEpisode {
+  const play = playInBoth(episode.id)
+  if (!play) return episode
+  const { th, en } = play
+  return {
+    ...episode,
+    titleTh: th.story.title,
+    titleEn: en.story.title,
+    hookTh: th.story.synopsis ?? episode.hookTh,
+    hookEn: en.story.synopsis ?? episode.hookEn,
+    mood: th.story.mood ?? episode.mood,
+    minutes: playMinutes(compileCreatedStory(th.story)),
+  }
+}
+
+function endingsOf({ id, endings }: CatalogEpisode): PublicEnding[] {
+  const play = playInBoth(id)
+  if (!play) return endings.map(({ kind: _, badgeTh: __, badgeEn: ___, ...ending }) => ending)
+  const { th, en } = play
+  return th.story.endings.flatMap((ending, index) => {
+    const other = en.story.endings[index]
+    if (!other) return []
+    return {
+      id: `e-${ending.id}`,
+      titleTh: ending.title,
+      titleEn: other.title,
+      epilogueTh: ending.text,
+      epilogueEn: other.text,
+      secret: ending.tone === 'secret',
+      unlockHintTh: th.hints[ending.id] ?? '?'.repeat(4),
+      unlockHintEn: en.hints[ending.id] ?? '?'.repeat(4),
+    }
+  })
+}
+
 export function loadAllCatalogEpisodes(catalogDir = CATALOG_DIR): readonly CatalogEpisode[] {
   if (catalogDir === CATALOG_DIR && cachedEpisodes) return cachedEpisodes
-  const all = CATALOG_SEASONS.flatMap((seasonId) => loadSeasonEpisodes(seasonId, catalogDir))
+  const all = CATALOG_SEASONS.flatMap((seasonId) => loadSeasonEpisodes(seasonId, catalogDir)).map(
+    asWritten,
+  )
   all.sort((a, b) => a.episodeNumber - b.episodeNumber)
   if (catalogDir === CATALOG_DIR) {
     cachedEpisodes = all
@@ -175,14 +217,14 @@ export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
     castAssetIds: ep.cast.map(({ assetId }) => assetId),
     leadLineTh: lead.catchphraseTh,
     leadLineEn: lead.catchphraseEn,
-    endingCount: ep.endings.length,
+    endingCount: endingsOf(ep).length,
     chapterCount: ep.chapters.length,
   }
 }
 
 export function toPublicCatalogEpisode(ep: CatalogEpisode): PublicCatalogEpisode {
   const { directorSecretNotes: _stripped, ...pub } = ep
-  return PublicCatalogEpisode.parse(pub)
+  return PublicCatalogEpisode.parse({ ...pub, endings: endingsOf(ep) })
 }
 
 export function getCatalogEpisodeById(id: string, catalogDir = CATALOG_DIR): CatalogEpisode | null {

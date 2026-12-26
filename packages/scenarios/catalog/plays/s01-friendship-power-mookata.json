@@ -1,0 +1,3758 @@
+{
+  "title": {
+    "th": "พลังมิตรภาพบนดาดฟ้าหมูกระทะ",
+    "en": "The Power of Friendship at the Rooftop Barbecue"
+  },
+  "tagline": {
+    "th": "ศึกเดียวกัน สี่คนเล่า ไม่มีใครเล่าตรงกันเลย",
+    "en": "One battle, four who were there, and no two stories alike"
+  },
+  "synopsis": {
+    "th": "ทีมฮีโร่มัธยมฉลองชัยชนะศึกสุดท้าย ทุกคนมีพลาสเตอร์เต็มหน้า ยกเว้นคุณ แล้ววิทยุโรงเรียนก็ขอให้เล่าทีละคน ว่าเมื่อวานเกิดอะไรขึ้น",
+    "en": "The school’s hero team is celebrating its last battle. Everybody is covered in plasters except you. Then the school radio asks each of you to tell what happened."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "captain-guy",
+      "name": {
+        "th": "กาย หัวหน้าทีม",
+        "en": "Guy the Captain"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "พูดทุกประโยคเหมือนสุนทรพจน์ก่อนศึก ร้องไห้ทันทีที่มีใครพูดคำว่าเพื่อน",
+        "en": "Every sentence is a speech before battle. Bursts into tears at the word “friend”"
+      },
+      "secret": {
+        "th": "สั่งข้าวห้าที่ทุกครั้ง ทั้งที่ทีมมีสี่คน",
+        "en": "Always orders for five, though there are four in the team"
+      }
+    },
+    {
+      "id": "ally-palm",
+      "name": {
+        "th": "ปาล์ม นักวางแผน",
+        "en": "Palm the Strategist"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "พูดเป็นเปอร์เซ็นต์ ดันแว่นทุกครั้งที่โกหก คืนนี้ดันมาสิบเก้าครั้งแล้ว",
+        "en": "Talks in percentages. Pushes up his glasses when he lies. Nineteen times so far tonight"
+      },
+      "secret": {
+        "th": "แผนของเขามีห้าจุดยืน จุดหนึ่งถูกลบ แต่ลบไม่หมด",
+        "en": "His battle plan has five positions. One has been rubbed out, but not completely"
+      }
+    },
+    {
+      "id": "flame-fai",
+      "name": {
+        "th": "ไฟ เจ้าเปลวเพลิง",
+        "en": "Fai the Flame"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "พลังไฟประจำทีม เล่าเรื่องไหน เรื่องนั้นไหม้หมด",
+        "en": "The team’s fire power. Whatever story she tells ends in flames"
+      },
+      "secret": {
+        "th": "ใครขอดูใกล้ๆ เธอจะบอกว่าวันนี้ลมแรง",
+        "en": "If anybody asks to see it close up, it is always too windy"
+      }
+    },
+    {
+      "id": "reporter-lens",
+      "name": {
+        "th": "เลนส์ วิทยุโรงเรียน",
+        "en": "Lens of School Radio"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ถามสั้น สุภาพ และจำเลขทุกตัวที่คุณเพิ่งพูด",
+        "en": "Short, polite questions. Remembers every number you have just said"
+      },
+      "secret": {
+        "th": "ไปถึงสนามคนแรก หลังทุกอย่างจบ",
+        "en": "Was the first one on the pitch after it was all over"
+      }
+    },
+    {
+      "id": "rival-dark-tawan",
+      "name": {
+        "th": "ตะวันดำ คู่ปรับตลอดกาล",
+        "en": "Dark Tawan the Eternal Rival"
+      },
+      "portrait": "character.gen-7f37d1",
+      "about": {
+        "th": "ส่งจดหมายท้าดวลทุกวันที่หนึ่งของเดือน ไม่เคยขาดสักเดือน หัวเราะเป็นสามจังหวะ",
+        "en": "Sends a challenge on the first of every month, without fail. Laughs in three beats"
+      },
+      "secret": {
+        "th": "จำทุกศึกได้ ทุกนาที เพราะคิดถึงมันก่อนนอน",
+        "en": "Remembers every minute of every battle. He goes through them before he falls asleep"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "story",
+      "label": {
+        "th": "เรื่องเล่ายังแน่น",
+        "en": "The story holds"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อคำโกหกฟังเข้ากันทุกข้อ",
+        "en": "Rises when your lies fit together"
+      }
+    },
+    {
+      "id": "heart",
+      "label": {
+        "th": "กล้าบอกกัน",
+        "en": "Daring to say it"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อยอมบอกเพื่อนตรงๆ",
+        "en": "Rises when you tell your friends straight"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cheers",
+      "name": {
+        "th": "โต๊ะริมราว",
+        "en": "The table by the rail"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "เพื่อนคือพลัง! พลังคือเพื่อน! หมูสามชั้นคือพลังสำรอง!",
+            "en": "FRIENDS ARE POWER! POWER IS FRIENDS! PORK BELLY IS THE BACKUP POWER!"
+          },
+          "who": "captain-guy",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "หนึ่งวันหลังศึกสุดท้าย",
+              "en": "One day after the last battle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้พลาสติกรับน้ำหนักได้แปดสิบกิโลครับ สุนทรพจน์นายหนักกว่านั้น",
+            "en": "That plastic stool is good for eighty kilos. Your speech weighs more."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขาเก้าอี้ลั่นดังเอี๊ยด เด็กเติมถ่านเดินผ่าน เอามือจับไว้ให้ข้างหนึ่ง อีกมือเทถ่าน แล้วก็ไป ไม่มีใครหันมอง",
+            "en": "The stool creaks. The charcoal boy, passing by, holds it steady with one hand, feeds the fire with the other, and goes. Nobody turns to look."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "มีคนจองโต๊ะนี้ให้ฮีโร่! จ่ายแล้วด้วย! สั่งมาเลย หมูห้าชุด! ...ก็เผื่อหิว!",
+            "en": "Somebody booked this table for the heroes! Paid and all! Pork for five! ...In case we’re hungry!"
+          },
+          "who": "captain-guy",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เทปเดินแล้วค่ะ วิทยุโรงเรียนขอฟังศึกสุดท้าย จากคนที่อยู่ในสนามจริง ทั้งสี่คน",
+            "en": "The tape is running. School Radio would like to hear about the last battle. From all four who were really there."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่คนยกน้ำแดงขึ้นดื่มพร้อมกัน นานผิดปกติ",
+            "en": "All four of you raise your red pop and drink. For an unusually long time."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เลนส์ยื่นไมค์มาที่คุณ คนเดียวที่หน้าไม่มีพลาสเตอร์",
+          "en": "Lens holds the microphone out to you, the only face without a plaster."
+        },
+        "options": [
+          {
+            "id": "clear-barrier",
+            "label": {
+              "th": "ฉันอยู่ข้างหลังสุด กางบาเรียอยู่ มันใส เลยไม่มีใครเห็น",
+              "en": "At the very back, holding the barrier. It’s transparent, so nobody saw"
+            },
+            "next": "version-guy",
+            "reply": {
+              "say": {
+                "th": "บาเรียใส. (จด) ทนฝนไหมคะ",
+                "en": "A transparent barrier. (writes) Is it waterproof?"
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "four-of-me",
+            "label": {
+              "th": "ยืนทุกมุมสนามเลย ฉันมีร่างแยก",
+              "en": "In every corner of the pitch. There’s more than one of me"
+            },
+            "next": "version-guy",
+            "reply": {
+              "say": {
+                "th": "(ดันแว่น) ยืนยันครับ ค่าอาหารทีมเลยบานปลาย",
+                "en": "(pushes up his glasses) Confirmed. It does terrible things to our food budget."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "captain-first",
+            "label": {
+              "th": "ให้หัวหน้าเล่าก่อนดีกว่า",
+              "en": "Let the captain go first"
+            },
+            "next": "version-guy",
+            "reply": {
+              "say": {
+                "th": "...ฉันเหรอ? ฉัน! ใช่! ฉันอยู่แล้ว!",
+                "en": "...Me? ME! Yes! Of course me!"
+              },
+              "who": "captain-guy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "reporter-lens",
+          "believed": {
+            "next": "version-guy",
+            "reply": {
+              "say": {
+                "th": "ชัดเจนค่ะ เชิญหัวหน้าทีมต่อเลย",
+                "en": "Quite clear. Captain, if you please."
+              },
+              "who": "reporter-lens",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "story": 2
+            }
+          },
+          "doubted": {
+            "next": "version-guy",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวค่อยกลับมาถามใหม่ค่ะ. เชิญหัวหน้าทีม",
+                "en": "I’ll come back to that. Captain?"
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "group-photo",
+          "asset": "prop.photo-torn",
+          "name": {
+            "th": "รูปทีมในกระเป๋าตังค์กาย",
+            "en": "The team photo from Guy’s wallet"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "รูปวันก่อตั้งทีม คนสี่คนยืนยิ้มกลางแดด ขอบขวาถูกตัดออก แต่บนพื้นสนามมีเงาห้าเงา",
+            "en": "The day the team was founded. Four people grin into the sun. The right edge has been cut away. On the ground there are five shadows"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "version-guy",
+      "name": {
+        "th": "ศึกสุดท้าย ฉบับที่หนึ่ง",
+        "en": "The last battle, version one"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "พระอาทิตย์กำลังตก! ฉันยืนอยู่กลางสนาม คนเดียว! ข้างหน้าคือตะวันดำ สูงสามเมตร!",
+            "en": "The sun was going down! I stood in the middle of the pitch, ALONE! And facing me, three metres tall, Dark Tawan!"
+          },
+          "who": "captain-guy",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "epic",
+            "shots": ["rise", "cuts"],
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            },
+            "card": {
+              "th": "ฉบับของกาย",
+              "en": "As told by Guy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาสูงร้อยเจ็ดสิบสี่ครับ",
+            "en": "He is one metre seventy-four."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามเมตร! รวมผม!",
+            "en": "THREE! Including the hair!"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันตะโกนว่า \"เพื่อน!\" แล้วพลังก็ระเบิดออกมา สามชั่วโมงไม่หยุด! ไม่ได้เข้าห้องน้ำด้วย!",
+            "en": "I shouted “FRIENDS!” and the power burst out of me! Three hours without a break! I didn’t even go to the toilet!"
+          },
+          "who": "captain-guy",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "boom"
+              }
+            ],
+            "shots": ["manga"]
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อวานฝนตกทั้งเย็นนะคะ",
+            "en": "It rained all evening yesterday."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พระอาทิตย์ในเรื่องกะพริบหนึ่งที แล้วฝนก็รีบตกลงมา เหมือนมาสาย",
+            "en": "In the story the sun flickers once. Then rain comes pouring down in a great hurry, as if it were late."
+          },
+          "stage": {
+            "mood": "rain",
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "music": "playful"
+          }
+        },
+        {
+          "say": {
+            "th": "...ฝน! ใช่! ฝนที่ไม่กล้าโดนตัวฉัน!",
+            "en": "...Rain! Right! Rain that didn’t dare to touch me!"
+          },
+          "who": "captain-guy",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "sound": "laugh"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในเรื่อง กายหันมาชี้คุณ \"แล้วข้างหลังฉันคือใคร!\"",
+          "en": "In the story Guy spins round and points at you. “AND WHO WAS RIGHT BEHIND ME?”"
+        },
+        "options": [
+          {
+            "id": "dry-hair",
+            "label": {
+              "th": "ฉันเอง บาเรียกันฝนด้วย หัวนายเลยไม่เสียทรง",
+              "en": "Me. The barrier keeps rain off, too. That’s why your hair held"
+            },
+            "next": "sink",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาไหล) แกห่วงทรงผมฉัน... กลางศึก... มาช่วยฉันล้างผักหน่อย เดี๋ยวนี้",
+                "en": "(tears) You were thinking of my hair... in the middle of a battle... Come and help me wash the lettuce. Now."
+              },
+              "who": "captain-guy",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "clean-shoes",
+            "label": {
+              "th": "ฝนตกทั้งเย็น แล้วทำไมรองเท้านายขาวขนาดนั้น",
+              "en": "It rained all evening. So why are your shoes so white?"
+            },
+            "next": "sink",
+            "reply": {
+              "say": {
+                "th": "...เพื่อน มาช่วยฉันล้างผักหน่อย เดี๋ยวนี้",
+                "en": "...My friend. Come and help me wash the lettuce. Now."
+              },
+              "who": "captain-guy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "four-metres",
+            "label": {
+              "th": "สี่เมตรต่างหาก ฉันยืนวัดอยู่",
+              "en": "Four metres. I was there with a tape measure"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ขอคุยเรื่องหน่วยวัดเป็นการส่วนตัวครับ ที่บันไดหนีไฟ",
+                "en": "A word about units of measurement, please. In private. On the fire stairs."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sink",
+      "name": {
+        "th": "อ่างล้างผัก",
+        "en": "The kitchen sink"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังครัว กายล้างผักกาดใบเดิมเป็นรอบที่สาม",
+            "en": "In the back kitchen Guy is washing the same lettuce leaf for the third time."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าฉันบอกอะไรแกสักอย่าง แกจะยังเรียกฉันว่าหัวหน้าไหม",
+            "en": "If I told you something, would you still call me captain?"
+          },
+          "who": "captain-guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผักขาดหมดแล้ว",
+            "en": "You’ve torn the lettuce to bits."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดกะละมัง) เมื่อวานฉันไม่ได้อยู่ที่สนาม ฉันอยู่ในห้องเก็บบอล ร้องไห้ใส่ลูกวอลเลย์จนมันแฟบ",
+            "en": "(hugging the bowl) I wasn’t on the pitch yesterday. I was in the ball cupboard. I cried on a volleyball till it went flat."
+          },
+          "who": "captain-guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "sound": "sob"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้ยินเสียงตูมข้างนอก ฉันนึกว่าพวกแกสู้กันอยู่ แล้วฉันก็เปิดประตูไม่ออก...",
+            "en": "I heard a bang outside. I thought it was you lot, fighting. And I couldn’t get the door open..."
+          },
+          "who": "captain-guy",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มันไม่ได้ล็อก",
+            "en": "...It wasn’t locked."
+          },
+          "who": "captain-guy",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาส่งผักใบที่เหลือครึ่งใบมาให้คุณ",
+          "en": "He hands you what is left of the leaf."
+        },
+        "options": [
+          {
+            "id": "me-neither",
+            "label": {
+              "th": "กาย ฉันก็ไม่ได้อยู่ที่สนามเหมือนกัน",
+              "en": "Guy, I wasn’t on the pitch either"
+            },
+            "next": "version-fai",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องปลอบฉัน! บาเรียแกช่วยทุกคนไว้! ฉันได้ยินเองกับหู!",
+                "en": "Don’t try to comfort me! Your barrier saved everyone! I HEARD it!"
+              },
+              "who": "captain-guy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "still-captain",
+            "label": {
+              "th": "หัวหน้า ผักล้างพอแล้ว",
+              "en": "Captain. That’s enough lettuce"
+            },
+            "next": "version-fai",
+            "reply": {
+              "say": {
+                "th": "(สูดน้ำมูก) ...ได้ยินคำว่าหัวหน้าแล้วจะร้องอีก",
+                "en": "(sniffs) ...You said captain. I’m going to start again."
+              },
+              "who": "captain-guy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "volleyball",
+            "label": {
+              "th": "แล้วลูกวอลเลย์เป็นยังไงบ้าง",
+              "en": "And how’s the volleyball?"
+            },
+            "next": "version-fai",
+            "reply": {
+              "say": {
+                "th": "ฉันสูบลมให้มันแล้ว เมื่อเช้า ขอโทษมันด้วย",
+                "en": "I pumped it up this morning. And I said sorry."
+              },
+              "who": "captain-guy",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "plaster-box",
+          "asset": "prop.first-aid",
+          "name": {
+            "th": "กล่องพลาสเตอร์ข้างอ่าง",
+            "en": "A box of plasters by the sink"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "พลาสเตอร์ลายการ์ตูน เปิดใหม่ ใบเสร็จยังอยู่ในกล่อง ซื้อเมื่อบ่ายนี้ สี่กล่อง",
+            "en": "Cartoon plasters, just opened. The till slip is still inside: four boxes, bought this afternoon"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ตามสถิติ คนที่ชวนกันมาบันไดหนีไฟ มีเรื่องปิดอยู่ร้อยละเก้าสิบเอ็ดครับ",
+            "en": "Statistically, ninety-one per cent of people who meet on fire stairs have something to hide."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วอีกเก้าล่ะ",
+            "en": "And the other nine?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หาห้องน้ำครับ",
+            "en": "Looking for the toilet."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนเมื่อวานของผมสมบูรณ์แบบ ทุกคนมีจุดยืน ผมคำนวณโอกาสรอดได้สี่เปอร์เซ็นต์ แล้วขาผมก็เดินออกไปเอง",
+            "en": "My plan was perfect. Everybody had a position. I worked out our chance of survival: four per cent. And then my legs walked off by themselves."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดินไปไหน",
+            "en": "Where to?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้านกุ้งหลังสถานีครับ โต๊ะสิบห้า",
+            "en": "The prawn place behind the station. Table fifteen."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อวานคุณนั่งโต๊ะสิบสี่ ระหว่างสองโต๊ะนั้นมีตู้ปลาคั่นอยู่ตู้หนึ่ง",
+            "en": "Yesterday you were at table fourteen. Between those two tables stands a fish tank."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปาล์มดันแว่นขึ้น ทั้งที่มันไม่ได้เลื่อนลง",
+          "en": "Palm pushes up glasses that have not slipped."
+        },
+        "options": [
+          {
+            "id": "orange-fish",
+            "label": {
+              "th": "ตู้ปลา... มีตัวสีส้มใหญ่ๆ ใช่ไหม",
+              "en": "That tank... has it got a big orange one in it?"
+            },
+            "next": "version-fai",
+            "reply": {
+              "say": {
+                "th": "(เงียบนานมาก) ...ผมนึกว่าปลาตัวนั้นหน้าเหมือนคุณ",
+                "en": "(a very long silence) ...I thought that fish looked like you."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "retreat",
+            "label": {
+              "th": "เขียนลงแผนไปเลย \"ถอยเพื่อเติมพลัง\"",
+              "en": "Put it in the plan: “tactical retreat to refuel”"
+            },
+            "next": "version-fai",
+            "reply": {
+              "say": {
+                "th": "ผมเขียนไปแล้วครับ เมื่อคืน ร้องไห้ไปด้วย",
+                "en": "I already did. Last night. Crying."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wont-tell",
+            "label": {
+              "th": "ฉันไม่บอกใคร",
+              "en": "I won’t tell anyone"
+            },
+            "next": "version-fai",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ ...คุณเป็นคนเดียวที่อยู่ในสนาม ผมไม่กล้ามองหน้าคุณมาทั้งวัน",
+                "en": "Thank you. ...You were there. I haven’t been able to look you in the face all day."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "battle-plan",
+          "asset": "prop.blueprint",
+          "name": {
+            "th": "แผนการรบของปาล์ม",
+            "en": "Palm’s battle plan"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "สนามหนึ่งสนาม จุดยืนห้าจุด จุดที่ห้าถูกยางลบถูจนกระดาษบาง แต่ลูกศรของอีกสี่จุดยังหันไปหามัน",
+            "en": "One pitch, five positions. The fifth has been rubbed until the paper is thin. The arrows of the other four still point to it"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "version-fai",
+      "name": {
+        "th": "ศึกสุดท้าย ฉบับที่สอง",
+        "en": "The last battle, version two"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "เอาฉบับจริงดีกว่า! คืนนั้นไม่มีแดด ไม่มีฝน มีแต่ไฟ! ไฟของฉัน!",
+            "en": "Here’s what REALLY happened! There was no sun and there was no rain! There was FIRE! MINE!"
+          },
+          "who": "flame-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "page",
+            "mood": "alarm",
+            "music": "action",
+            "shots": ["whip", "rise"],
+            "effects": [
+              {
+                "id": "sparks"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "boom"
+              }
+            ],
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "ฉบับของไฟ",
+              "en": "As told by Fai"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วฉันอยู่ไหน",
+            "en": "And where was I?"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สลบ!",
+            "en": "Out cold!"
+          },
+          "who": "flame-fai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วผม...",
+            "en": "And I was..."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สลบ! ทุกคนสลบ! นอนเรียงกันเป็นระเบียบมาก! เหลือฉันคนเดียว ไฟสูงเท่าตึก!",
+            "en": "Out cold! Everyone! You were lying in a very neat row! Only I was left, with flames as high as a house!"
+          },
+          "who": "flame-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาไฟมาจากไหนคะ",
+            "en": "Where does the fire come from?"
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงโต๊ะหมูกระทะ ไฟแช็กสีชมพูอันหนึ่งร่วงจากแขนเสื้อเธอ กลิ้งไปหยุดที่เท้าคุณ เปลวไฟในเรื่องดับพรึ่บทั้งสนาม",
+            "en": "At the barbecue table a pink lighter drops out of her sleeve and rolls to your foot. In the story every flame on the pitch goes out."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "coin"
+              },
+              {
+                "id": "trombone",
+                "at": 0.7
+              }
+            ],
+            "shots": ["drop"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟมองคุณ เลนส์กำลังจะก้มมองใต้โต๊ะ",
+          "en": "Fai looks at you. Lens is about to look under the table."
+        },
+        "options": [
+          {
+            "id": "step-on-it",
+            "label": {
+              "th": "เอาเท้าเหยียบไว้ แล้วพูดว่า \"มดน่ะ\"",
+              "en": "Put your foot on it. “Just an ant”"
+            },
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "(เสียงหาย) ...มดตัวใหญ่เนอะ",
+                "en": "(hardly a voice) ...Big ant."
+              },
+              "who": "flame-fai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2,
+              "story": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "mine",
+            "label": {
+              "th": "หยิบขึ้นมา \"ของฉันเอง เอาไว้จุดเตา\"",
+              "en": "Pick it up. “That’s mine. It’s for the grill”"
+            },
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "สีชมพูน่ารักดีค่ะ. (จด)",
+                "en": "Pretty colour. (writes)"
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "how-many",
+            "label": {
+              "th": "ไฟสูงเท่าตึก ต้องใช้กี่อันนะ",
+              "en": "Flames as high as a house. How many of these does that take?"
+            },
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "(เตะขาคุณใต้โต๊ะ ตรงจุดมาก)",
+                "en": "(kicks you under the table, with great precision)"
+              },
+              "who": "flame-fai",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "post",
+      "name": {
+        "th": "มือถือสั่นพร้อมกัน",
+        "en": "All the phones at once"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือทุกเครื่องบนโต๊ะสั่นพร้อมกัน เพจร้านกุ้งหลังสถานีประกาศแชมป์ประจำสัปดาห์ ในรูปคือคุณ ยิ้มกว้าง กับจานพูนสามจาน",
+            "en": "Every phone on the table buzzes. The prawn place behind the station has announced its champion of the week. In the picture there is you, beaming, with three heaped plates."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "แปดสิบเจ็ดตัว...",
+            "en": "Eighty-seven prawns..."
+          },
+          "who": "flame-fai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวลาในรูป หกโมงสี่สิบ เมื่อวานค่ะ ศึกเริ่มหกโมง",
+            "en": "The time on it is 18:40, yesterday. The battle began at six."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปาล์มคีบหมูเข้าปาก เคี้ยวช้าๆ แล้วมองดาว",
+            "en": "Palm puts a piece of pork in his mouth, chews it slowly, and studies the stars."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อน... นี่มันแก... บอกฉันสิว่าไม่ใช่",
+            "en": "My friend... that’s you... Tell me it isn’t."
+          },
+          "who": "captain-guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กายจับไหล่คุณไว้สองข้าง น้ำตาเตรียมพร้อมแล้ว",
+          "en": "Guy takes you by both shoulders. The tears are standing by."
+        },
+        "options": [
+          {
+            "id": "the-other-me",
+            "label": {
+              "th": "นั่นร่างแยก ตัวจริงกางบาเรียอยู่ในสนาม",
+              "en": "That’s the other me. The real one was out there holding the barrier"
+            },
+            "next": "tanks",
+            "reply": {
+              "say": {
+                "th": "ร่างแยกกินแทน... ตัวจริงเลยสู้ทั้งที่หิว! เพื่อน!!!",
+                "en": "The other one ate... so YOU fought on an empty stomach! MY FRIEND!!!"
+              },
+              "who": "captain-guy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "story": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "refuel",
+            "label": {
+              "th": "บาเรียกินพลังงานมาก ต้องเติมกลางศึก",
+              "en": "A barrier burns a lot of energy. I had to refuel in mid-battle"
+            },
+            "next": "tanks",
+            "reply": {
+              "say": {
+                "th": "แปดสิบเจ็ดตัว เท่ากับบาเรียสามชั่วโมงพอดีครับ (ดันแว่น)",
+                "en": "Eighty-seven prawns. Precisely three hours of barrier. (pushes up his glasses)"
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "that-is-me",
+            "label": {
+              "th": "นั่นฉันเอง ฉันไม่ได้อยู่ที่สนาม",
+              "en": "That’s me. I wasn’t on the pitch"
+            },
+            "next": "counter",
+            "reply": {
+              "say": {
+                "th": "(ร้องไห้โฮ) ยอมรับผิดแทนร่างแยกของตัวเอง! ดูสิ! นี่แหละมิตรภาพ!!!",
+                "en": "(sobbing) Taking the blame for your own double! LOOK AT THAT! THAT is friendship!!!"
+              },
+              "who": "captain-guy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "captain-guy",
+          "believed": {
+            "next": "tanks",
+            "reply": {
+              "say": {
+                "th": "ฉันเชื่อแก! เชื่อกว่าตาตัวเองอีก!",
+                "en": "I believe you! More than my own eyes!"
+              },
+              "who": "captain-guy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "story": 2
+            }
+          },
+          "doubted": {
+            "next": "counter",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวขอคุยด้วยตรงเคาน์เตอร์นะคะ. สองนาที.",
+                "en": "May I see you at the counter. Two minutes."
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tanks",
+      "name": {
+        "th": "หลังแท็งก์น้ำ",
+        "en": "Behind the water tanks"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "เอาไฟแช็กคืนมา",
+            "en": "Give me my lighter."
+          },
+          "who": "flame-fai",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พลังไฟของฉันราคาสิบสองบาท ซื้อหน้าโรงเรียน ...ไม่มีใครรู้นะ",
+            "en": "My fire power costs twelve baht at the shop outside school. ...Nobody knows."
+          },
+          "who": "flame-fai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อวานฉันอยู่บ้านยาย ใต้ผ้าห่ม ยายถามว่าหนาวเหรอ ฉันบอกว่าหนาว ยายเลยเอามาห่มให้อีกสามผืน",
+            "en": "Yesterday I was at my gran’s, under a blanket. She asked if I was cold. I said yes. So she put three more on top."
+          },
+          "who": "flame-fai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อวานสามสิบแปดองศา",
+            "en": "It was thirty-eight degrees yesterday."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันได้ยินเสียงตูมมาจากโรงเรียน แล้วฉันก็ดึงผ้าห่มขึ้นอีก ...แกสามคนสู้แทนฉันหมดเลย",
+            "en": "I heard the bang, all the way from school. And I pulled the blankets up higher. ...You three did my share of the fighting."
+          },
+          "who": "flame-fai",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลมพัด เธอกดไฟแช็กเล่น ติดบ้างไม่ติดบ้าง",
+          "en": "There is a wind. She flicks the lighter. Sometimes it catches."
+        },
+        "options": [
+          {
+            "id": "gran-knew",
+            "label": {
+              "th": "ยายรู้ไหม",
+              "en": "Did your gran know?"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนิดหนึ่ง) ...ยายรู้ ยายแค่ห่มให้",
+                "en": "(after a moment) ...She knew. She just tucked me in."
+              },
+              "who": "flame-fai",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "my-blanket",
+            "label": {
+              "th": "ฉันก็อยู่ใต้ผ้าห่ม แต่ของฉันเป็นแป้งทอด",
+              "en": "I was under a blanket, too. Mine was batter"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) เลิกพูดตลกได้แล้ว แกอยู่ในสนาม ทุกคนรู้",
+                "en": "(laughing and crying) Stop being funny. You were out there. Everyone knows."
+              },
+              "who": "flame-fai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "lit-first-time",
+            "label": {
+              "th": "อันนี้จุดเตาติดทีเดียวนะ มีพลังจริง",
+              "en": "It lit the grill first go. That’s power"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "...สิบสองบาทเอง (แต่ยืนตัวตรงขึ้นหน่อย)",
+                "en": "...It was only twelve baht. (but she stands a little straighter)"
+              },
+              "who": "flame-fai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "name": {
+        "th": "เคาน์เตอร์น้ำ",
+        "en": "The drinks counter"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "เมื่อวานเลนส์ไปถึงสนามตอนสามทุ่มค่ะ คนแรกเลย",
+            "en": "I got to the pitch at nine last night. I was the first."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีหลุมหนึ่งหลุม เสาประตูไหม้ครึ่งต้น กับรอยเท้า",
+            "en": "There was one hole, half a goalpost burnt, and footprints."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอยเท้าใคร",
+            "en": "Whose?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คู่เดียวค่ะ",
+            "en": "One pair."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เช้านี้โรงเรียนติดประกาศ มีคนเซ็นรับทั้งหมดคนเดียว วันจันทร์เขาก็ไม่อยู่แล้ว",
+            "en": "This morning the school put up a notice. One person has signed for all of it. By Monday he’ll be gone."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เทปในเครื่องหยุดหมุน เธอกดหยุดเอง",
+          "en": "The tape has stopped. She pressed the button herself."
+        },
+        "options": [
+          {
+            "id": "very-light",
+            "label": {
+              "th": "รอยเท้าคู่เดียว... พวกเราตัวเบามาก",
+              "en": "One pair... We’re all very light on our feet"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มนิดเดียว) เลนส์จะจดไว้ว่า \"เบามาก\" ค่ะ",
+                "en": "(a very small smile) I shall put down “very light”."
+              },
+              "who": "reporter-lens",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "which-story",
+            "label": {
+              "th": "แล้วเธอจะออกอากาศเรื่องไหน",
+              "en": "So which story are you going to broadcast?"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "เรื่องที่มีคนเล่าจนจบค่ะ คืนนี้ยังไม่มีเลย",
+                "en": "The one that somebody tells to the end. I haven’t had one tonight."
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "gone-where",
+            "label": {
+              "th": "ไม่อยู่แล้ว คือไปไหน",
+              "en": "Gone where?"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "ย้ายโรงเรียนค่ะ ค่าซ่อมสนามสี่หมื่นแปด เขาขอผ่อน",
+                "en": "To another school. The pitch costs forty-eight thousand. He asked to pay by the month."
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "notice",
+          "asset": "prop.contract",
+          "name": {
+            "th": "ประกาศของโรงเรียน",
+            "en": "The school notice"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ผู้ก่อเหตุรับว่า ได้ต่อสู้กับทีมอัสนีครบทั้งสี่คน และแพ้ราบคาบ ขอรับผิดชอบแต่ผู้เดียว\" ลายเซ็นเอียงซ้าย ตัว ต. หางยาวมาก",
+            "en": "“The offender states that he fought all four members of Team Assani and was utterly beaten. He takes sole responsibility.” The signature leans to the left, and its T has a very long tail"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "name": {
+        "th": "จดหมายท้าดวล",
+        "en": "The challenge"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ฟังนะ ฉันจะอ่านให้ฟัง ว่าพวกเรากล้าแค่ไหน \"ถึงทีมอัสนี ศึกสุดท้าย พรุ่งนี้หกโมงเย็น มากันให้ครบ\"",
+            "en": "Listen. I’ll read it out, so we all know how brave we were. “To Team Assani. The last battle. Tomorrow at six. All of you come.”"
+          },
+          "who": "captain-guy",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"คืนนี้... จะไม่มีใครได้กลับบ้าน\"",
+            "en": "“Tonight... nobody goes home.”"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตะเกียบสี่คู่สั่นพร้อมกันบนขอบกระทะ เสียงเหมือนฝนตกบนสังกะสี",
+            "en": "Four pairs of chopsticks rattle on the rim of the pan. It sounds like rain on a tin roof."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "เคร้ง! เด็กเติมถ่านทำคีมหล่น เขาก้มลงเก็บ แล้ววางชามใบที่ห้าลงตรงที่ว่าง ไม่มีใครสั่ง",
+            "en": "CLANG! The charcoal boy has dropped his tongs. He picks them up. Then he puts a fifth bowl down at the empty place. Nobody asked for it."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash"
+              }
+            ],
+            "shots": ["drop"]
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะนี้ใครจองคะ",
+            "en": "Who booked this table?"
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "right"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปาล์มไง! ...ไม่ใช่เหรอ?",
+            "en": "Palm did! ...Didn’t he?"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใต้ขวดน้ำจิ้มมีบัตรจองเสียบอยู่ ตั้งแต่ต้น",
+          "en": "The booking card has been under the sauce bottle all evening."
+        },
+        "options": [
+          {
+            "id": "who-is-five",
+            "label": {
+              "th": "หมูห้าชุด ชามห้าใบ แต่พวกเรามีสี่",
+              "en": "Pork for five. Five bowls. There are four of us"
+            },
+            "next": "charcoal",
+            "reply": {
+              "say": {
+                "th": "กายก้มหน้าลงมองกระเป๋าตังค์ คีมคีบถ่านข้างหลังคุณหยุดกลางอากาศ",
+                "en": "Guy looks down at his wallet. Behind you the charcoal tongs stop in mid-air."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "closing-time",
+            "label": {
+              "th": "ไม่ได้กลับบ้าน... ร้านนี้ปิดกี่โมงนะ",
+              "en": "Nobody goes home... What time does this place close?"
+            },
+            "next": "charcoal",
+            "reply": {
+              "say": {
+                "th": "\"ตีห้า\" ใครคนหนึ่งตอบ เสียงมาจากข้างหลังคุณ",
+                "en": "“Five in the morning,” somebody says. The voice comes from behind you."
+              }
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["booking-card"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-the-boy",
+            "label": {
+              "th": "น้อง เด็กเติมถ่านน่ะ รู้ไหมใครจอง",
+              "en": "You, with the charcoal. Do you know who booked it?"
+            },
+            "next": "charcoal",
+            "reply": {
+              "say": {
+                "th": "เขาไม่ตอบ เขาวางถังถ่านลงช้าๆ แล้วเอามือจับปีกหมวก",
+                "en": "He does not answer. He sets the bucket down slowly and takes hold of the brim of his cap."
+              }
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "five-dead",
+            "label": {
+              "th": "ห้าที่... ที่หนึ่งเตรียมไว้ให้ศพหรือเปล่า",
+              "en": "Five places... Is one of them for a corpse?"
+            },
+            "next": "charcoal",
+            "reply": {
+              "say": {
+                "th": "โอกาสสี่เปอร์เซ็นต์ครับ",
+                "en": "There is a four per cent chance of that."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "booking-card",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "บัตรจองโต๊ะ",
+            "en": "The booking card"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ริมราว 5 ที่ ชื่อ ต. จ่ายแล้ว ถึงเวลาปิดร้าน (ตีห้า) หมายเหตุ เพื่อนอาจมาช้า อย่าเพิ่งเก็บโต๊ะ\" วันที่ถูกขีดฆ่า เลื่อนจากเมื่อวานมาเป็นวันนี้",
+            "en": "“By the rail, for 5. Name: T. Paid, until closing (5 a.m.). Note: my friends may be late, please don’t clear the table.” The date is crossed out: moved from yesterday to tonight"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "charcoal",
+      "name": {
+        "th": "คนเติมถ่าน",
+        "en": "The one with the charcoal"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ถ่านหมดแล้ว ...เติมไหม",
+            "en": "The fire’s low. ...More charcoal?"
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "effects": [],
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "rival-dark-tawan",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 50,
+                    "y": 60,
+                    "size": 70
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สี่คนลุกพรวด ตะเกียบสี่คู่ชี้ไปทางเดียวกัน เก้าอี้พลาสติกล้มสามตัว",
+            "en": "You all leap up. Four pairs of chopsticks point the same way. Three plastic stools fall over."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตะวันดำ!!!",
+            "en": "DARK TAWAN!!!"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮึ. ฮึ. ฮึ. ฉันยืนฟังมาทั้งคืน ฉบับที่ฉันสูงสามเมตร ฉันชอบมาก",
+            "en": "Heh. Heh. Heh. I’ve been listening all night. I loved the one where I was three metres tall."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายิ้มอยู่ เหมือนคนที่ยิ้มค้างไว้นาน จนจำไม่ได้แล้วว่าเอาลงยังไง",
+            "en": "He is grinning, like somebody who has held a grin for so long that he has forgotten how to put it down."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": []
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นขอฉบับที่สามค่ะ จากคนที่แพ้",
+            "en": "Then may I have version three? From the one who lost."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "right"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนที่โต๊ะหยุดหายใจ แต่ละคนนึกว่าหยุดอยู่คนเดียว",
+          "en": "Everybody at the table has stopped breathing. Each thinks it is only them."
+        },
+        "options": [
+          {
+            "id": "your-bowl",
+            "label": {
+              "th": "นั่งก่อน ชามใบนี้ของนายใช่ไหม",
+              "en": "Sit down first. That bowl is yours, isn’t it?"
+            },
+            "next": "version-tawan",
+            "reply": {
+              "say": {
+                "th": "(มองชามอยู่นาน) ...ฉันทำงานอยู่",
+                "en": "(looks at the bowl for a long time) ...I’m working."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-it-true",
+            "label": {
+              "th": "เล่าเลย ตามจริง",
+              "en": "Go on. Tell it as it was"
+            },
+            "next": "version-tawan",
+            "reply": {
+              "say": {
+                "th": "ตามจริง... (มองหน้าทีละคน) ได้",
+                "en": "As it was... (looks at each of you in turn) All right."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dont-tell",
+            "label": {
+              "th": "คนแพ้ไม่ต้องพูดก็ได้มั้ง",
+              "en": "The loser needn’t say anything, surely"
+            },
+            "next": "version-tawan",
+            "reply": {
+              "say": {
+                "th": "ฮึ. กลัวอะไร ฉันเป็นคนแพ้นะ",
+                "en": "Heh. What are you afraid of? I’m the one who lost."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "version-tawan",
+      "name": {
+        "th": "ศึกสุดท้าย ฉบับที่สาม",
+        "en": "The last battle, version three"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "หัวหน้าทีมยืนอยู่กลางสนาม ไม่ถอยสักก้าว",
+            "en": "The captain stood in the middle of the pitch. He never took one step back."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "through": "thought"
+            },
+            "card": {
+              "th": "ฉบับของตะวันดำ",
+              "en": "As told by Tawan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลางสนามไม่มีใคร มีแต่ฝนตกลงในแอ่งน้ำ",
+            "en": "There is nobody in the middle of the pitch. Only rain, falling into a puddle."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟของเธอสูงเท่าตึก ฉันลืมตาไม่ขึ้นเลย",
+            "en": "Her flames were as high as a house. I couldn’t keep my eyes open."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "thought",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พลุเปียกๆ ดอกเดียวพุ่งขึ้นไปสามเมตร เอียงซ้าย แล้วตกใส่เสาประตู",
+            "en": "One damp firework rises three metres, leans to the left, and comes down on the goalpost."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "boom",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แผนของเขาไม่มีช่องโหว่ บาเรียนั่น... ฉันเจาะไม่เข้าเลยสักที",
+            "en": "His plan had no gaps. And that barrier... I never once got through."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "thought",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนม้านั่งข้างสนาม มีร่มหนึ่งคันกางบังน้ำแดงห้าขวดไว้ ตัวเขาเองนั่งอยู่กลางฝน",
+            "en": "On the bench by the pitch an umbrella stands open over five bottles of red pop. He himself is sitting in the rain."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "sad",
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "มากันครบทุกคน ...ฉันแพ้ จบ",
+            "en": "They all came. ...I lost. The end."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "thought",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามทุ่มแล้ว เขายังมองประตูสนามอยู่",
+            "en": "It is nine o’clock. He is still watching the gate."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pull"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "paper"
+      },
+      "things": [
+        {
+          "id": "bench-umbrella",
+          "asset": "prop.umbrella",
+          "name": {
+            "th": "ร่มบนม้านั่ง",
+            "en": "The umbrella on the bench"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ใต้ร่มมีน้ำแดงห้าขวด เปิดแล้วขวดเดียว อีกสี่ขวดมีชื่อเขียนด้วยปากกาเมจิก ชื่อคุณเขียนตัวใหญ่สุด",
+            "en": "Five bottles under it. Only one is open. On the other four there are names in felt-tip. Yours is written the largest"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "name": {
+        "th": "หมูเริ่มไหม้",
+        "en": "The pork begins to burn"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอบคุณค่ะ ฉบับนี้เล่าจบ วันจันทร์เลนส์จะเปิดเทปนี้ พร้อมใบลาออกของคุณตะวัน",
+            "en": "Thank you. That one had an end. I’ll play it on Monday, along with Tawan’s letter to say he is leaving."
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "right"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลาออก? ลาออกอะไร",
+            "en": "Leaving? What do you mean, leaving?"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่าสนามไง คนแพ้จ่าย เป็นกฎ",
+            "en": "The pitch. The loser pays. That’s the rule."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หิ้วถังขี้เถ้า) กินกันให้หมดล่ะ จ่ายแล้ว",
+            "en": "(picks up the ash bucket) Mind you finish it all. It’s paid for."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครคีบหมู มันเริ่มไหม้ที่ขอบ ไม่มีใครมองหน้าใคร",
+            "en": "Nobody touches the pork. It is burning at the edges. Nobody looks at anybody."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "effects": [],
+            "shots": ["closer"],
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เก้าอี้พลาสติกตัวเดิมว่างอยู่ บันไดก็อยู่ตรงนั้น",
+          "en": "There is the plastic stool. And there are the stairs."
+        },
+        "options": [
+          {
+            "id": "climb-stool",
+            "label": {
+              "th": "ขึ้นไปยืนบนเก้าอี้พลาสติก",
+              "en": "Climb up on the plastic stool"
+            },
+            "next": "stool",
+            "reply": {
+              "say": {
+                "th": "ขามันโยกเหมือนเดิม คราวนี้ไม่มีใครมาจับไว้ให้",
+                "en": "It wobbles as before. This time nobody comes to hold it."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "burnt-pork",
+            "label": {
+              "th": "คีบหมูชิ้นที่ไม่ไหม้ ใส่ชามใบที่ห้า",
+              "en": "Put the one piece that isn’t burnt into the fifth bowl"
+            },
+            "next": "stool",
+            "reply": {
+              "say": {
+                "th": "(มองชาม) ...เพื่อน... ฉันมีเรื่อง... แกพูดก่อน",
+                "en": "(looks at the bowl) ...My friend... there’s something I... You go first."
+              },
+              "who": "captain-guy",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "follow-him",
+            "label": {
+              "th": "วิ่งตามเขาลงไป",
+              "en": "Run down after him"
+            },
+            "next": "ash",
+            "reply": {
+              "say": {
+                "th": "(ไม่เงยหน้า) เก้าชั้นนะคะ ลิฟต์เสีย",
+                "en": "(without looking up) It’s nine floors. The lift’s broken."
+              },
+              "who": "reporter-lens",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stool",
+      "name": {
+        "th": "บนเก้าอี้พลาสติก",
+        "en": "On the plastic stool"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "จากบนนี้คุณเห็นทุกอย่าง พลาสเตอร์ลายการ์ตูนสามหน้า ชามห้าใบ กับไฟแดงดวงเล็กที่เครื่องอัดเสียง",
+            "en": "From up here you can see it all: three faces with cartoon plasters, five bowls, and the small red light on the recorder."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "จะ... จะกล่าวสุนทรพจน์เหรอ",
+            "en": "Are you... going to make a speech?"
+          },
+          "who": "captain-guy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สั้นๆ",
+            "en": "A short one."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้... รับได้แปดสิบกิโลครับ (มาจับขาเก้าอี้ให้)",
+            "en": "That stool... is good for eighty kilos. (comes and holds the leg)"
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งโต๊ะเงยหน้ามองคุณ เหมือนรอให้ใครสักคนพูดก่อน",
+          "en": "The whole table looks up at you, as if waiting for somebody to go first."
+        },
+        "options": [
+          {
+            "id": "was-afraid",
+            "label": {
+              "th": "ไม่มีบาเรีย ฉันไม่ได้ไป ฉันกลัว",
+              "en": "There was no barrier. I didn’t go. I was scared"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครร้อง ไม่มีใครด่า กายค่อยๆ ลอกพลาสเตอร์ออกจากแก้ม ข้างใต้ไม่มีแผล",
+                "en": "Nobody shouts. Slowly Guy peels the plaster off his cheek. There is no wound under it."
+              }
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hands-up",
+            "label": {
+              "th": "เมื่อวานใครอยู่ในสนามบ้าง ยกมือ",
+              "en": "Who was on the pitch yesterday? Hands up"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "ไม่มีมือไหนยกขึ้นมาเลย หมูแตกดังเป๊าะ",
+                "en": "Not one hand goes up. A bit of pork goes pop."
+              }
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "three-heroes",
+            "label": {
+              "th": "พวกแกกล้ามาก ยกเว้นฉันคนเดียว",
+              "en": "You were all so brave. All except me"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "พอเถอะ! ฉันจะบ้าตายอยู่แล้ว!",
+                "en": "Stop it! I can’t stand it any more!"
+              },
+              "who": "flame-fai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "captain-guy",
+          "believed": {
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "(ลอกพลาสเตอร์ออก ข้างใต้ไม่มีแผล) ...แกพูดก่อนฉันได้ไง ฉันเป็นหัวหน้านะ",
+                "en": "(peels off his plaster. There is no wound) ...How could you go first? I’m the captain."
+              },
+              "who": "captain-guy",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "heart": 4
+            }
+          },
+          "doubted": {
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "หยุด! อย่าโกหกเพื่อปกป้องฉันอีก! ฉันต่างหากที่... ที่...",
+                "en": "Stop! Don’t you lie to protect me again! It was ME who... who..."
+              },
+              "who": "captain-guy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ash",
+      "name": {
+        "th": "หลังร้าน ข้างกองถ่าน",
+        "en": "Behind the shop, by the charcoal"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าชั้นข้างล่าง เขากำลังเทขี้เถ้า เงียบๆ ระวังไม่ให้ฟุ้งไปโดนผ้าที่ป้าข้างบ้านตากไว้",
+            "en": "Nine floors down he is emptying the ashes, very carefully, so that they will not blow onto the neighbour’s washing."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "at": 0.1
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องพูดหรอก ฉันรู้ ฉันนั่งดูประตูสนามอยู่สามชั่วโมง",
+            "en": "You needn’t say it. I know. I watched that gate for three hours."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ) แล้วทำไม... ถึงเล่าแบบนั้น",
+            "en": "(panting) Then why... did you tell it like that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเรื่องจริงออกไป พวกแกจะมองหน้ากันไม่ติด ฉันเคยลองแล้ว ...สองปี",
+            "en": "If it came out, you wouldn’t be able to look at each other. I’ve tried that. ...Two years of it."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังยิ้มอยู่ ขี้เถ้าติดแก้มข้างหนึ่ง",
+          "en": "He is still grinning. There is ash on one cheek."
+        },
+        "options": [
+          {
+            "id": "stay-here",
+            "label": {
+              "th": "รออยู่ตรงนี้ ห้ามไปไหน ฉันไปตามพวกนั้น",
+              "en": "Wait here. Don’t move. I’m going to fetch the others"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "...ฉันรอเก่ง",
+                "en": "...I’m good at waiting."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "not-a-loser",
+            "label": {
+              "th": "นายไม่ได้แพ้ ไม่มีใครมาสู้ด้วยซ้ำ",
+              "en": "You didn’t lose. Nobody even turned up to fight"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "ฮึ. ฟังดูแย่กว่าแพ้อีก",
+                "en": "Heh. That sounds worse than losing."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "wipe-ash",
+            "label": {
+              "th": "ขี้เถ้าติดหน้านาย (ชี้ผิดข้าง)",
+              "en": "You’ve got ash on your face. (points to the wrong side)"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "(เช็ดผิดข้าง) ...แกยังแกล้งเหมือนเดิมเลย",
+                "en": "(wipes the wrong side) ...You still do that."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landing",
+      "name": {
+        "th": "บันไดชั้นสาม",
+        "en": "The third-floor landing"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "บันไดหนีไฟชั้นสาม ทั้งทีมวิ่งมาชนกันเป็นกอง เป็นครั้งแรกที่ทุกคนวิ่งไปทางเดียวกัน",
+            "en": "On the third-floor landing the whole team runs into a heap. It is the first time you have all run in the same direction."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              },
+              {
+                "id": "crash",
+                "at": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันอยู่ในห้องเก็บบอล!",
+            "en": "I WAS IN THE BALL CUPBOARD!"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะสิบห้าครับ!",
+            "en": "TABLE FIFTEEN!"
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ผ้าห่มสี่ผืน!",
+            "en": "UNDER FOUR BLANKETS!"
+          },
+          "who": "flame-fai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "right"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกแกก็... ทุกคนเลยเหรอ?! ฉันออกไปตั้งแต่ห้าโมงครึ่งนะ!",
+            "en": "You too... ALL of you?! I was gone by half past five!"
+          },
+          "who": "captain-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมห้าโมงครับ",
+            "en": "Five o’clock."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันไม่ได้มาโรงเรียนเลย!",
+            "en": "I never came to school at all!"
+          },
+          "who": "flame-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดหัวเราะ) ...งั้นเมื่อวาน... เขารออยู่กับใคร",
+            "en": "(stops laughing) ...Then who... was he waiting there with?"
+          },
+          "who": "captain-guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "alley"
+      }
+    },
+    {
+      "id": "alley",
+      "name": {
+        "th": "กระสอบถ่าน",
+        "en": "The sacks of charcoal"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "เขานั่งอยู่บนกระสอบถ่าน พวกคุณสี่คนยืนหอบอยู่ข้างหน้า ไม่มีใครหาคำแรกเจอ",
+            "en": "He is sitting on a sack of charcoal. The four of you stand before him, out of breath. Nobody can find the first word."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "จดหมายนั่น... ฉันเขียนไม่ดีเอง",
+            "en": "That letter... I didn’t put it very well."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"คืนนี้จะไม่มีใครได้กลับบ้าน\" ...ร้านปิดตีห้า ฉันจองไว้ถึงปิดร้าน",
+            "en": "“Nobody goes home tonight.” ...They close at five. I’d booked it till closing."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดแว่น) ...โอกาสรอด ร้อยเปอร์เซ็นต์",
+            "en": "(takes off his glasses) ...Chance of survival, one hundred per cent."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ศึกแรก ฉันวิ่งหนีคนเดียว ไม่มีใครถามว่าไปไหน ฉันเลยตั้งชื่อใหม่ คนชื่อดำๆ ไม่มีใครถามว่าเสียใจไหม",
+            "en": "In the first battle I was the only one who ran. Nobody asked where to. So I got myself a new name. With a name like Dark, nobody asks if you’re sorry."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหยิบแผ่นรูปเล็กๆ ออกจากใต้หมวก แคบเท่านิ้วเดียว ขอบด้านซ้ายถูกตัดตรง",
+            "en": "From under his cap he takes a strip of a photograph, no wider than a finger. Its left edge has been cut quite straight."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "effects": []
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กายล้วงกระเป๋าตังค์ มือสั่นจนเปิดไม่ออก",
+          "en": "Guy is trying to open his wallet. His hands are shaking too much."
+        },
+        "options": [
+          {
+            "id": "plaster",
+            "label": {
+              "th": "ลอกพลาสเตอร์จากแก้มกาย มาต่อรูปสองชิ้นเข้าด้วยกัน",
+              "en": "Peel the plaster off Guy’s cheek and join the two pieces with it"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "พลาสเตอร์ลายการ์ตูนแปะทับรอยตัดพอดี ข้างหลังรูปมีลายมือกายอยู่บรรทัดหนึ่ง",
+                "en": "The cartoon plaster fits right over the cut. On the back of the photo there is a line in Guy’s handwriting."
+              }
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["group-photo"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ran-where",
+            "label": {
+              "th": "ศึกแรกวันนั้น นายวิ่งไปไหน",
+              "en": "That first battle. Where did you run to?"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...(ใช้เวลานานมาก) ...ห้องเก็บบอล",
+                "en": "...(it takes him a very long time) ...The ball cupboard."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "we-ran-worse",
+            "label": {
+              "th": "พวกเราหนีแย่กว่านายอีก นายแค่คนเดียว พวกเราหนีทั้งทีม",
+              "en": "We’re much worse. You ran on your own. We ran as a team"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ฮึ. ฮึ. ...(จังหวะที่สามไม่มา มันกลายเป็นเสียงอื่น)",
+                "en": "Heh. Heh. ...(the third beat does not come. Something else does)"
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "back-up",
+            "label": {
+              "th": "เพิ่งสี่ทุ่ม ร้านปิดตีห้านี่",
+              "en": "It’s only ten. Didn’t you say five?"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...หมูไหม้หมดแล้วมั้ง",
+                "en": "...It’ll all be burnt by now."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "rival-dark-tawan",
+          "believed": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(ดึงปีกหมวกลงมาปิดตา) ...ควันเข้าตา",
+                "en": "(pulls the cap down over his eyes) ...It’s the smoke."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            }
+          },
+          "doubted": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องขอโทษหรอก ฉันแค่อยากกินข้าว",
+                "en": "You needn’t say sorry. I only wanted dinner."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "สนามตอนเช้ามืด",
+        "en": "The pitch before sunrise"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีห้าสิบห้า ร้านปิดแล้ว ห้าคนยืนอยู่ข้างหลุม มีพลั่วสองอัน กับหม้อหมูกระทะหนึ่งใบที่ใช้ตักดิน",
+            "en": "A quarter past five. The restaurant has closed. Five people stand round a hole with two spades and a barbecue pan."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4600,
+            "card": {
+              "th": "05:15 น.",
+              "en": "05:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลุมลึกหกสิบเซนครับ ถ้าขุดด้วยหม้อ จะเสร็จวันพุธ",
+            "en": "Sixty centimetres deep. With a pan, we shall be done by Wednesday."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จุดไฟแช็กส่องให้) พลังไฟ! มาแล้ว! สิบสองบาท!",
+            "en": "(holds up the lighter so they can see) FIRE POWER! HERE! TWELVE BAHT!"
+          },
+          "who": "flame-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "sparks",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะคะ เทปวันจันทร์... จะให้เลนส์เปิดฉบับไหนดี",
+            "en": "Excuse me. About Monday... Which version would you like me to play?"
+          },
+          "who": "reporter-lens",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-lens",
+                "spot": "back"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตะวันหยุดตักดิน แต่ไม่เงยหน้า",
+          "en": "Tawan has stopped digging. He does not look up."
+        },
+        "options": [
+          {
+            "id": "tell-together",
+            "label": {
+              "th": "อัดใหม่เลย ฉบับจริง ห้าคนเล่าพร้อมกัน",
+              "en": "Start a new tape. The real one. All five of us at once"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ใส่เทปม้วนใหม่ เร็วมาก เหมือนเตรียมไว้แล้ว) พร้อมค่ะ",
+                "en": "(puts in a new tape, so fast that she must have had it ready) Whenever you like."
+              },
+              "who": "reporter-lens",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "one-word",
+            "label": {
+              "th": "ฉบับของเขา แต่แก้คำเดียว \"สู้\" เป็น \"กินข้าว\"",
+              "en": "His. But change one word. Not “battle”. “Dinner”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...งั้นฉันก็ไม่ได้แพ้น่ะสิ",
+                "en": "...Then I didn’t lose."
+              },
+              "who": "rival-dark-tawan",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "guys-version",
+            "label": {
+              "th": "ฉบับของกาย มันสนุกสุดแล้ว",
+              "en": "Guy’s. It’s the best story"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...สามเมตรนะ รวมผม (แต่เสียงไม่เหมือนเมื่อคืน)",
+                "en": "...Three metres. Including the hair. (but it does not sound as it did last night)"
+              },
+              "who": "captain-guy",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "story": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "spade",
+          "asset": "prop.shovel",
+          "name": {
+            "th": "พลั่วของโรงเรียน",
+            "en": "The school spade"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ด้ามจับยังอุ่น มีชื่อคนยืมเขียนไว้ตั้งแต่เมื่อวานซืน \"ต. ขอยืมถึงวันอาทิตย์ จะกลบเอง\"",
+            "en": "The handle is still warm. The loan slip is from the night before last: “T., until Sunday. I’ll fill it in myself”"
+          },
+          "act": "touch"
+        }
+      ]
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "captain-guy",
+    "backdrop": "backdrop.rooftop-mookata"
+  },
+  "endings": [
+    {
+      "id": "five-shadows",
+      "title": {
+        "th": "หลังรูป",
+        "en": "On the Back of the Photo"
+      },
+      "text": {
+        "th": "กายเป็นคนตัดรูปเอง ในคืนที่โกรธที่สุด แล้วเขาก็เขียนไว้ข้างหลังว่า \"ตัวจริงห้าคน\" ตั้งแต่นั้นเขาสั่งหมูห้าชุดทุกครั้ง แล้วบอกว่าเผื่อหิว สองปี ไม่มีใครถามเขาสักคำ",
+        "en": "It was Guy who cut the photo, on the angriest night of his life. Then he wrote on the back: “There are really five.” Ever since, he has ordered pork for five and said it was in case they got hungry. For two years nobody asked him, either."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(อ่านหลังรูปอยู่นาน) ...แล้วชุดที่ห้า ใครกินวะ",
+            "en": "(reads the back for a long time) ...So who’s been eating the fifth one?"
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มี... ฉันห่อกลับบ้านทุกที",
+            "en": "Nobody... I always took it home with me."
+          },
+          "who": "captain-guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "left"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["plaster"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "table-for-five",
+      "title": {
+        "th": "โต๊ะห้าคน",
+        "en": "Table for Five"
+      },
+      "text": {
+        "th": "วันจันทร์ทั้งโรงเรียนฟังเทปที่ห้าคนแย่งกันเล่าว่าใครหนีไกลกว่ากัน ไม่มีใครเรียกพวกคุณว่าฮีโร่อีก แต่มีคนมาช่วยกลบหลุมสองร้อยคน ใบลาออกหาไม่เจอ เลนส์บอกว่าคงอัดเสียงทับไปแล้ว",
+        "en": "On Monday the whole school hears five people argue over who ran the furthest. Nobody calls you heroes any more. Two hundred turn up to fill in the hole. His letter of leave cannot be found. Lens thinks she must have recorded over it."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เติมถ่าน แล้วลากเก้าอี้ตัวที่ห้ามานั่ง) คืนนี้... ไม่มีใครได้กลับบ้านนะ",
+            "en": "(feeds the fire, then pulls up the fifth stool) Tonight... nobody goes home."
+          },
+          "who": "rival-dark-tawan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "rival-dark-tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "story",
+            "max": 7
+          }
+        ],
+        "picked": ["tell-together"]
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "relay",
+      "title": {
+        "th": "ทีมวิ่งอัสนี",
+        "en": "The Assani Runners"
+      },
+      "text": {
+        "th": "ครูพละฟังเทปจบแล้วถามคำเดียวว่า ใครวิ่งจากโรงเรียนถึงร้านกุ้งในหกนาที สามเดือนต่อมา ทีมอัสนีได้แชมป์วิ่งผลัดจังหวัด ตะวันวิ่งไม้สุดท้าย เพราะมีประสบการณ์มากที่สุด",
+        "en": "The sports teacher hears the tape and has just one question: who got from the school to the prawn place in six minutes? Three months later Team Assani wins the provincial relay. Tawan runs the last leg. He has the most experience."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตามสถิติ เราวิ่งเร็วขึ้นสี่สิบเปอร์เซ็นต์ครับ ถ้ามีคนตะโกนว่า \"ศึกสุดท้าย\"",
+            "en": "Statistically, we are forty per cent faster if somebody shouts “battle”."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["tell-together"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "one-word-changed",
+      "title": {
+        "th": "แก้คำเดียว",
+        "en": "One Word Changed"
+      },
+      "text": {
+        "th": "เทปออกอากาศว่า เมื่อวันศุกร์ ทีมอัสนีกับตะวันกินข้าวกันที่สนาม แล้วทำเตาคว่ำ ค่าเสียหายหารห้า เรื่องนี้ไม่จริงสักคำ แต่ทั้งห้าคนเล่าตรงกันเป็นครั้งแรก ปาล์มวาดแผนใหม่ จุดที่ห้าใช้ปากกา",
+        "en": "The tape says that on Friday Team Assani and Tawan had dinner on the pitch and knocked over the stove. The cost is shared by five. Not a word of it is true. But for the first time all five tell the same story. Palm draws a new plan. The fifth position is in ink."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เตาที่คว่ำน่ะ ไฟของฉันเองนะ บอกไว้ก่อน",
+            "en": "And that stove? That was MY fire. Just so you know."
+          },
+          "who": "flame-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "sparks",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "flame-fai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "sound": "giggle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["one-word"]
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "three-metres",
+      "title": {
+        "th": "สูงสามเมตร",
+        "en": "Three Metres Tall"
+      },
+      "text": {
+        "th": "โรงเรียนชอบฉบับของกายมาก จนตั้งป้ายไว้หน้าสนาม ตะวันช่วยกลบหลุมจนเสร็จ แล้วย้ายไปวันจันทร์ตามกำหนด ทุกวันที่หนึ่ง ร้านหมูกระทะโทรมาบอกว่ามีคนจองโต๊ะริมราวไว้ให้ ห้าที่ จ่ายแล้ว",
+        "en": "The school likes Guy’s version so much that it puts up a plaque. Tawan stays until the hole is filled, and leaves on Monday, as arranged. On the first of every month the restaurant rings: somebody has booked you the table by the rail. For five. It’s paid for."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองเก้าอี้ว่าง) ...คราวนี้ฉันจะไม่เล่าแล้วว่าเขาสูงเท่าไหร่",
+            "en": "(looking at the empty stool) ...I’m not going to say how tall he was any more."
+          },
+          "who": "captain-guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "captain-guy",
+                "spot": "left"
+              }
+            ],
+            "effects": [],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rooftop-mookata"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "มิตรภาพ",
+        "en": "friendship"
+      },
+      {
+        "th": "บาเรีย",
+        "en": "barrier"
+      },
+      {
+        "th": "ร่างแยก",
+        "en": "double"
+      },
+      {
+        "th": "ปกป้อง",
+        "en": "protect"
+      },
+      {
+        "th": "ศึกสุดท้าย",
+        "en": "last battle"
+      }
+    ],
+    "banned": [
+      {
+        "th": "กุ้ง",
+        "en": "prawn"
+      },
+      {
+        "th": "หนี",
+        "en": "run away"
+      },
+      {
+        "th": "กลัว",
+        "en": "scared"
+      },
+      {
+        "th": "ผ้าห่ม",
+        "en": "blanket"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "five-shadows": {
+      "th": "ในรูปถ่าย เงาไม่เคยโกหก",
+      "en": "People can be cut out of a photo. Look at the ground"
+    },
+    "table-for-five": {
+      "th": "เล่าเรื่องที่ไม่มีใครเท่เลยสักคน",
+      "en": "Tell the version in which nobody looks good"
+    },
+    "relay": {
+      "th": "โกหกให้เก่งทั้งคืน แล้วค่อยเล่าเรื่องจริงตอนเช้า",
+      "en": "Lie splendidly all night, and tell the truth in the morning"
+    },
+    "one-word-changed": {
+      "th": "โกหกอีกเรื่องก็ได้ ถ้าทุกคนอยู่ในนั้นครบ",
+      "en": "One more lie won’t hurt, if everybody is in it"
+    },
+    "three-metres": {
+      "th": "เลือกเรื่องที่ทุกคนเท่ที่สุด",
+      "en": "Pick the story in which everyone looks best"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-warden-raid-mookata",
+    "line": {
+      "th": "ป้าเจ้าของร้านขายเตาเก่าใบนั้นไปแล้ว ให้นักศึกษาคนหนึ่งที่หอห้ามปิ้งย่างเด็ดขาด เขาถามแค่ว่า \"มันเข้าใต้เตียงได้ไหมครับ\"",
+      "en": "The old pan has been sold to a student whose dorm forbids grilling. He had one question: “Does it fit under a bed?”"
+    }
+  }
+}

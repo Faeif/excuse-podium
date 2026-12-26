@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 
 export interface ModalProps {
@@ -26,7 +27,8 @@ export function Modal({ open, title, onClose, isWide = false, children }: ModalP
 
   if (!open) return null
 
-  return (
+  // On the page itself, or whatever floats beside the opener would float over the dialog too.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 p-4">
       <button
         type="button"
@@ -53,6 +55,7 @@ export function Modal({ open, title, onClose, isWide = false, children }: ModalP
         </header>
         <div>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

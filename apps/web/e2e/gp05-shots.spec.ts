@@ -29,7 +29,7 @@ test.describe('GP-05 jury phone screenshots', () => {
     await expect(page.getByText(/#1/)).toHaveCount(0)
     await page.goto('/j/R327?fake=1&phase=SHOWTIME&role=jury')
     await page.getByRole('button', { name: /ลองจำลองดักคำโดน/ }).click()
-    await page.getByRole('button', { name: 'RESULTS', exact: true }).click()
+    await page.getByLabel(/ตัวสลับช่วงเวลา|Phase Switcher/).selectOption('RESULTS')
     await expect(page.getByText(/#1/).first()).toBeVisible()
     await page.waitForLoadState('networkidle')
     await page.screenshot({ path: join(OUT, 'gp05-jury-results.png'), fullPage: true })

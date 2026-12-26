@@ -85,6 +85,32 @@ const Aside = {
     .optional(),
 }
 
+/** What a meter is about, so that a player sees it before reading its name. */
+export const METER_LOOKS = [
+  'heart',
+  'trust',
+  'laugh',
+  'calm',
+  'anger',
+  'fear',
+  'secret',
+  'rumour',
+  'crowd',
+  'money',
+  'time',
+  'clue',
+  'courage',
+  'team',
+  'skill',
+] as const
+export type MeterLook = (typeof METER_LOOKS)[number]
+
+/** How a meter shows itself: a picture, and one line on what makes it rise. */
+export const MeterFace = {
+  look: z.enum(METER_LOOKS).optional(),
+  about: cleanSingleLineText(0, 90).optional(),
+}
+
 const Act = z.number().int().min(1).max(8).optional()
 
 /** Where the player stands while deciding; without it, the scene of the same act. */
@@ -213,7 +239,7 @@ export const StoryGraph = z
       .max(40),
     /** Things that rise and fall without belonging to one character. */
     meters: z
-      .array(z.object({ id: Slug, label: Label, start: Bond, goal: Bond }).strict())
+      .array(z.object({ id: Slug, label: Label, start: Bond, goal: Bond, ...MeterFace }).strict())
       .max(3)
       .optional(),
     clues: z.array(z.object({ id: Slug, text: Line }).strict()).max(100),

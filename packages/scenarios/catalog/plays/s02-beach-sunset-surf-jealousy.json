@@ -1,0 +1,3481 @@
+{
+  "title": {
+    "th": "สี่สิบสองครั้ง",
+    "en": "Forty-Two Times"
+  },
+  "tagline": {
+    "th": "เขาไม่ได้หึง เขาแค่เก็บสถิติ",
+    "en": "He isn’t jealous. He’s just collecting data"
+  },
+  "synopsis": {
+    "th": "เต้นับได้ว่าคุณหัวเราะกับครูเซิร์ฟสี่สิบสองครั้งในสามเย็น คุณบอกเขาไม่ได้ว่าทำไม จนกว่าพระอาทิตย์จะตก อีกหนึ่งชั่วโมงเจ็ดนาที",
+    "en": "Tae has counted: you have laughed with the surf coach forty-two times in three evenings. You can’t tell him why until sunset. That is an hour and seven minutes away."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "tae-boyfriend",
+      "name": {
+        "th": "เต้",
+        "en": "Tae"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "แฟนคุณ วิศวกร นับทุกอย่าง ใส่ถุงเท้ากับรองเท้าแตะทุกครั้งที่มาทะเล",
+        "en": "Your boyfriend. An engineer who counts everything, and wears socks with his flip-flops at the seaside"
+      },
+      "secret": {
+        "th": "ว่ายน้ำไม่เป็น กำลังแอบหัดตอนกลางคืน สถิติล่าสุดยี่สิบสองเมตร",
+        "en": "Cannot swim. Is learning, at night. His record is twenty-two metres"
+      }
+    },
+    {
+      "id": "coach-sun",
+      "name": {
+        "th": "ครูซัน",
+        "en": "Coach Sun"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "ครูสอนเซิร์ฟ เรียกผู้ชายทุกคนว่าพี่ชาย เก็บความลับได้แย่ที่สุดบนหาดนี้",
+        "en": "The surf coach. Calls every man “brother”. The worst secret-keeper on this beach"
+      },
+      "secret": {
+        "th": "ทำของสำคัญของคุณหายในทะเลตั้งแต่วันที่สอง",
+        "en": "Lost the most important thing you own in the sea, on day two"
+      }
+    },
+    {
+      "id": "jenny-vlogger",
+      "name": {
+        "th": "เจนนี่",
+        "en": "Jenny"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "เพื่อนสนิทของเต้ พากย์สดทุกอย่างเหมือนสารคดีสัตว์",
+        "en": "Tae’s best friend. Narrates everything, live, like a wildlife film"
+      },
+      "secret": {
+        "th": "รู้ว่าเต้กลัวน้ำมาตั้งแต่แปดขวบ และรอมาสิบปีให้เขาถอดถุงเท้า",
+        "en": "Knows Tae has been afraid of water since he was eight. Has waited ten years for him to take off his socks"
+      }
+    },
+    {
+      "id": "beam-pool-coach",
+      "name": {
+        "th": "โค้ชบีม",
+        "en": "Coach Beam"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "อายุสิบห้า สอนว่ายน้ำเด็กที่สระโรงแรม เข้มงวดมาก ต้องนอนสี่ทุ่ม",
+        "en": "Fifteen. Teaches children to swim in the hotel pool. Very strict. Has to be in bed by ten"
+      },
+      "secret": {
+        "th": "มีลูกศิษย์คนหนึ่งอายุยี่สิบเก้า ตั้งใจที่สุดในห้อง",
+        "en": "One of his pupils is twenty-nine, and the hardest worker in the class"
+      }
+    },
+    {
+      "id": "jae-orn",
+      "name": {
+        "th": "เจ๊อร",
+        "en": "Madam Orn"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "ทำทุกอย่างบนหาดนี้ เปลี่ยนแค่ป้ายชื่อ",
+        "en": "Does every job on this beach. Only the name badge changes"
+      },
+      "secret": {
+        "th": "เครื่องคาราโอเกะของเจ๊ไม่เคยให้ใครเต็มร้อย เพราะเจ๊ตั้งไว้",
+        "en": "Her karaoke machine has never given anyone a hundred, because she set it that way"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "close",
+      "label": {
+        "th": "เต้ยังรอฟังอยู่",
+        "en": "Tae is still listening"
+      },
+      "start": 2,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อบอกว่ามองอยู่ ลงเมื่อไล่ให้ไปไกล",
+        "en": "Rises when you admit you were watching, falls when you push away"
+      }
+    },
+    {
+      "id": "hidden",
+      "label": {
+        "th": "ความลับยังเป็นความลับ",
+        "en": "The secret is still a secret"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อหาข้ออ้างให้ตัวเองได้",
+        "en": "Rises when you find yourself an excuse"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "forty-two",
+      "name": {
+        "th": "ริมหาด",
+        "en": "The beach"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่สิบสองครับ",
+            "en": "Forty-two."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "splash",
+                "at": 0.4
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "17:05 น. · พระอาทิตย์ตก 18:12 น.",
+              "en": "5:05 PM · Sunset is at 6:12"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อะไรสี่สิบสอง",
+            "en": "Forty-two what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครั้งที่คุณหัวเราะครับ กับครูสอนเซิร์ฟ ในสามเย็น",
+            "en": "Times you’ve laughed. With the surfing teacher. In three evenings."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กับผม... สิบเอ็ดครับ รวมตอนที่ผมลื่นด้วย",
+            "en": "With me... eleven. That includes the time I slipped over."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้หึงนะ ผมแค่เก็บสถิติ",
+            "en": "I’m not jealous. I’m just collecting data."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาถือมะพร้าวสองลูก ใส่รองเท้าแตะ กับถุงเท้า เหมือนทุกครั้งที่มาทะเล",
+            "en": "He is holding two coconuts. He is wearing flip-flops with socks, as he always does at the seaside."
+          },
+          "stage": {
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณบอกเขาไม่ได้ คุณหัดยืนบนบอร์ดมาสามเย็น เพราะวันนี้ ตอน 18:12 น. คุณจะขอเขาแต่งงานกลางทะเล",
+            "en": "You can’t tell him. You have spent three evenings learning to stand on a surfboard, because today, at 6:12, out on the water, you are going to ask him to marry you."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["pull"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เต้เสียบหลอดให้มะพร้าวของคุณ แล้วรอคำอธิบาย อย่างสุภาพ",
+          "en": "Tae puts a straw in your coconut and waits, politely, for an explanation."
+        },
+        "options": [
+          {
+            "id": "world-average",
+            "label": {
+              "th": "ค่าเฉลี่ยโลกคือห้าสิบสามครั้ง ฉันต่ำกว่าเกณฑ์นะ",
+              "en": "The world average is fifty-three. I’m below it"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปห้าวินาที) ...กลุ่มตัวอย่างกี่คนครับ",
+                "en": "(silent for five seconds) ...What was the sample size?"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "slip-ten",
+            "label": {
+              "th": "ครั้งที่เธอลื่น ให้นับเป็นสิบ",
+              "en": "Count the time you slipped as ten"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "งั้นก็... ยี่สิบครับ (แก้ตารางทันที) ขอบคุณครับ",
+                "en": "That would make it... twenty. (corrects the table at once) Thank you."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sea-water",
+            "label": {
+              "th": "นั่นไม่ได้หัวเราะ นั่นสำลักน้ำทะเล",
+              "en": "That wasn’t laughing. That was sea water"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "สี่สิบสองครั้งเลยเหรอครับ... ไปหาหมอไหมครับ",
+                "en": "All forty-two? ...Shall we see a doctor?"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "my-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "ของคุณ",
+              "en": "Yours"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ครูซัน (เซิร์ฟ)",
+                  "en": "Coach Sun (surf)"
+                },
+                "portrait": "cast.classroom-r301.captain-joke.neutral",
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ของสำคัญยังอยู่ดีใช่ไหม ที่สลัก 2:15 ไว้ข้างใน",
+                      "en": "The important thing’s still all right, isn’t it? The one with 2:15 engraved inside"
+                    },
+                    "at": "09:10"
+                  },
+                  {
+                    "text": {
+                      "th": "ชิลๆ อยู่ดีมาก",
+                      "en": "Chill. It’s in a very good place"
+                    },
+                    "at": "10:42"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ทำไมตอบช้า",
+                      "en": "Why did that take you so long?"
+                    },
+                    "at": "10:42"
+                  },
+                  {
+                    "text": {
+                      "th": "ดำน้ำอยู่ครับ ไม่ได้หาอะไร ดำเฉยๆ",
+                      "en": "I was diving. Not looking for anything. Just diving"
+                    },
+                    "at": "11:30"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "name": {
+        "th": "ริมหาด กำลังไลฟ์",
+        "en": "The beach, live"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "และนี่คือช่วงเวลา... ที่ความรักกำลังสั่นคลอน",
+            "en": "And here we see... a love that has begun to tremble."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "jenny-vlogger",
+                "spot": "left"
+              },
+              {
+                "who": "tae-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจน ผมยืนอยู่ตรงนี้ครับ",
+            "en": "Jen, I’m standing right here."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันรู้ตัวแล้วค่ะ อย่าขยับนะคะทุกคน",
+            "en": "It has noticed us. Nobody move."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชิลๆ พี่ชาย! คลื่นมา! ไปเรียนต่อกัน!",
+            "en": "Chill, brother! Surf’s up! Lesson time!"
+          },
+          "who": "coach-sun",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "stand": [
+              {
+                "who": "jenny-vlogger",
+                "spot": "back-left"
+              },
+              {
+                "who": "coach-sun",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "coach-sun",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -80,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.35,
+                    "x": 0,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ครูซันตบกระเป๋ากางเกงตัวเองสองที เหมือนเช็กว่าอะไรบางอย่างยังอยู่ เขาทำแบบนี้ทุกครั้งที่มองหน้าคุณ",
+            "en": "Coach Sun pats his pocket, twice, as if to check that something is still in there. He does it every time he looks at you."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ในกระเป๋ามีอะไรครับ",
+            "en": "What’s in the pocket?"
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "music": "tense",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ขาครับพี่ชาย",
+            "en": "...My leg, brother."
+          },
+          "who": "coach-sun",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เต้มองกระเป๋า แล้วมองคุณ แล้วเปิดแล็ปท็อป",
+          "en": "Tae looks at the pocket. Then at you. Then he opens his laptop."
+        },
+        "options": [
+          {
+            "id": "sun-cream",
+            "label": {
+              "th": "ครีมกันแดด เขากลัวผิวไหม้",
+              "en": "Sun cream. He burns easily"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "เขาชื่อซันนะครับ",
+                "en": "His name is Sun."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "near-water",
+            "label": {
+              "th": "เต้ เย็นนี้ตอนพระอาทิตย์ตก มายืนใกล้ๆ น้ำหน่อยนะ",
+              "en": "Tae, come and stand near the water at sunset, will you?"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "...ใกล้แค่ไหนครับ เป็นเมตร",
+                "en": "...How near? In metres."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "two-legs",
+            "label": {
+              "th": "ก็ขาจริงๆ นั่นแหละ เขามีสองข้าง",
+              "en": "It is his leg. He’s got two"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "ครับ... แต่ข้างซ้ายมันเป็นสี่เหลี่ยม",
+                "en": "Yes... But the left one’s square."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "tae-boyfriend",
+          "believed": {
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "(พิมพ์) \"คำอธิบายฟังขึ้น\"... ผมขอไปล้างทรายก่อนนะครับ",
+                "en": "(typing) “Explanation: plausible”... I’ll just go and wash the sand off."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            }
+          },
+          "doubted": {
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "(พิมพ์) \"คำอธิบายที่สี่สิบสาม\"... ไปเรียนเถอะครับ",
+                "en": "(typing) “Explanation number forty-three”... Go and have your lesson."
+              },
+              "who": "tae-boyfriend"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "board",
+      "name": {
+        "th": "ในน้ำตื้น",
+        "en": "In the shallows"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ย่อเข่า! มองไกลๆ! อย่ามองเท้า เท้าไม่ช่วยอะไร!",
+            "en": "Knees! Eyes on the horizon! Don’t look at your feet, they can’t help you!"
+          },
+          "who": "coach-sun",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "action",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "coach-sun",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยืนได้แล้ว สามวินาที สี่วินาที... แล้วทะเลก็เปลี่ยนใจ",
+            "en": "You are standing. Three seconds. Four... Then the sea changes its mind."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "strong",
+                "at": 0.7
+              }
+            ],
+            "effects": [
+              {
+                "id": "tilt"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สี่วิ! สุดยอด! ขอใครแต่งงานในสี่วิ ทันสบาย!",
+            "en": "Four seconds! Amazing! You can easily propose to somebody in four seconds!"
+          },
+          "who": "coach-sun",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของสำคัญยังอยู่ใช่ไหม",
+            "en": "You’ve still got it, haven’t you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยู่ครับ! ปลอดภัยสุดๆ! ...ทะเลนี่ปลอดภัยนะครับ ว่าไหม",
+            "en": "Of course! Safest place in the world! ...The sea is safe, wouldn’t you say?"
+          },
+          "who": "coach-sun",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนหาด เต้ลุกขึ้นยืนทุกครั้งที่คุณตก วันแรกเขายืนอยู่ใต้ต้นมะพร้าว วันนี้ถุงเท้าเขาเปียก",
+            "en": "On the beach Tae stands up every time you fall. On the first day he was under the palm trees. Today his socks are wet."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูซันยังตบกระเป๋าอยู่ คราวนี้เบามือผิดปกติ",
+          "en": "Coach Sun is still patting his pocket, a little too gently."
+        },
+        "options": [
+          {
+            "id": "show-me",
+            "label": {
+              "th": "ขอดูหน่อย",
+              "en": "Let me see it"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ดูไม่ได้ครับ! โชคร้าย! ...โชคร้ายของผมเอง",
+                "en": "You can’t! It’s bad luck! ...Mine, mostly."
+              },
+              "who": "coach-sun",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "five-seconds",
+            "label": {
+              "th": "อีกรอบ ฉันต้องได้ห้าวินาที ชื่อเขายาว",
+              "en": "Again. I need five seconds. He has a long name"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ชื่อเต้... พยางค์เดียวนะครับ",
+                "en": "Tae? ...That’s one syllable."
+              },
+              "who": "coach-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "socks-wet",
+            "label": {
+              "th": "เขาใส่ถุงเท้าลงน้ำ... ทำไม",
+              "en": "He’s gone into the water in his socks... Why?"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "พี่ชายเขามายืนใกล้ขึ้นวันละเมตรเลยนะครับ ผมนึกว่าจะมาต่อยผม",
+                "en": "Your brother there gets a metre closer every day. I thought he was coming to hit me."
+              },
+              "who": "coach-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wreck-map",
+          "asset": "prop.map-folded",
+          "name": {
+            "th": "แผนที่คลื่นของครูซัน",
+            "en": "Sun’s surf map"
+          },
+          "x": 77,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ไม่มีคลื่นสักลูก มีแต่กากบาทแดงสิบสี่จุดตรงที่คลื่นแตก กับคำว่า \"ไม่ใช่ตรงนี้\" สิบสี่ครั้ง",
+            "en": "Not one wave on it. Only fourteen red crosses where the waves break, and the words “not here”, fourteen times"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้โรงแรม",
+        "en": "The hotel lobby"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "เต้ยืนรอลิฟต์ ผมเปียก ทั้งที่ยังไม่ได้ลงทะเล รอบตาทั้งสองข้างมีรอยแดง",
+            "en": "Tae is waiting for the lift. His hair is wet, though he has not been in the sea. There are red marks around both his eyes."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เต้... เธอร้องไห้เหรอ",
+            "en": "Tae... Have you been crying?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่ครับ ตาผมแค่ออกกำลังกาย",
+            "en": "...No. My eyes have been exercising."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงเต้! เป่าฟองยังครับ!",
+            "en": "Uncle Tae! Have you blown your bubbles?"
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "beam-pool-coach",
+                "spot": "left"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมอายุยี่สิบเก้าครับ",
+            "en": "I’m twenty-nine."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับลุง คืนนี้สามทุ่มตรงนะ ผมต้องนอนสี่ทุ่ม",
+            "en": "Yes, Uncle. Nine o’clock sharp tonight. I have to be in bed by ten."
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เรื่องเครื่องดื่มอัดลมครับ",
+            "en": "...It’s about fizzy drinks."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูลิฟต์เปิด เต้ไม่เข้า เขายืนบังอะไรบางอย่างไว้ข้างหลัง",
+          "en": "The lift opens. Tae does not get in. He is standing in front of something."
+        },
+        "options": [
+          {
+            "id": "believe-fizz",
+            "label": {
+              "th": "ดื่มน้อยๆ ล่ะ เดี๋ยวท้องอืด",
+              "en": "Don’t drink too many. You’ll get wind"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ครับ... ผมอยู่ที่สิบเอ็ดฟองครับ",
+                "en": "Yes... I’m up to eleven bubbles."
+              },
+              "who": "tae-boyfriend"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hug-wet",
+            "label": {
+              "th": "หัวเธอเปียก มานี่ (เช็ดให้)",
+              "en": "You’re dripping. Come here (dries his hair)"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "...คุณก็เปียกครับ เราเปียกกันคนละที่",
+                "en": "...So are you. We’ve been getting wet in different places."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-boy",
+            "label": {
+              "th": "เด็กคนนั้นใคร ทำไมมีนกหวีด",
+              "en": "Who is that boy, and why has he got a whistle?"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "เขา... น่ากลัวมากครับ",
+                "en": "He is... a very frightening person."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "one-sock",
+          "asset": "prop.sock-odd",
+          "name": {
+            "th": "ถุงเท้าของเต้",
+            "en": "Tae’s sock"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "กลิ่นคลอรีน ไม่ใช่กลิ่นทะเล",
+            "en": "It smells of chlorine. Not of the sea"
+          },
+          "flat": true,
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "name": {
+        "th": "ใต้ร่มชายหาด",
+        "en": "Under the beach umbrella"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "เต้ไปหาหลอดอันใหม่ แล็ปท็อปเปิดทิ้งไว้ เจนนี่ซูมเข้าไปทันที",
+            "en": "Tae has gone to find a new straw. His laptop is open. Jenny zooms in at once."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "evening",
+            "music": "mystery",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "jenny-vlogger",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตารางค่ะทุกคน! ช่อง \"เมตร\"... ศูนย์ สอง ห้า สิบเอ็ด ยี่สิบสอง",
+            "en": "It’s a table, everybody! One column says “metres”... Nought. Two. Five. Eleven. Twenty-two."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันคือระยะห่างค่ะ เขากำลังห่างออกไป... ทีละนิด",
+            "en": "It’s a distance. He is drifting away... little by little."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มะพร้าวลูกละห้าสิบ รู้เรื่องชาวบ้าน เรื่องละยี่สิบจ้ะ",
+            "en": "Coconuts, fifty. Other people’s business, twenty."
+          },
+          "who": "jae-orn",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "jae-orn",
+                "spot": "left"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายชื่อบนอกเธอเขียนว่า \"เจ๊อร มะพร้าว\"",
+            "en": "The badge on her chest says “Madam Orn, Coconuts”."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "แถวสุดท้าย... สามทุ่มสี่สิบ เมื่อคืนนี้เอง",
+            "en": "The last row... Nine forty. That’s last night."
+          },
+          "who": "you",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยี่สิบสองเมตร เมื่อคืน สามทุ่มสี่สิบ คุณจำได้ว่าคุณตื่นอยู่",
+          "en": "Twenty-two metres, at 9:40 last night. You remember. You were awake."
+        },
+        "options": [
+          {
+            "id": "buy-secret",
+            "label": {
+              "th": "ยี่สิบบาทนี่ ซื้อเรื่องของเต้ได้ไหม",
+              "en": "Here’s twenty. What do you know about Tae?"
+            },
+            "next": "pool",
+            "reply": {
+              "say": {
+                "th": "เขาซื้อมะพร้าววันละสองลูก กินลูกเดียว อีกลูกรอคนจ้ะ",
+                "en": "He buys two coconuts a day and drinks one. The other one’s waiting for somebody."
+              },
+              "who": "jae-orn"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "close-lid",
+            "label": {
+              "th": "พอแล้วเจนนี่ (ปิดฝาแล็ปท็อป)",
+              "en": "That’s enough, Jenny (shuts the laptop)"
+            },
+            "next": "pool",
+            "reply": {
+              "say": {
+                "th": "...เธอไม่อยากรู้เหรอ ฉันยังไม่กล้ารู้เลย",
+                "en": "...Don’t you want to know? I’m not sure I do."
+              },
+              "who": "jenny-vlogger"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "surf-metres",
+            "label": {
+              "th": "นั่นระยะเซิร์ฟของฉัน เขาภูมิใจในตัวฉัน",
+              "en": "That’s how far I’ve surfed. He’s proud of me"
+            },
+            "next": "pool",
+            "reply": {
+              "say": {
+                "th": "ยี่สิบสองเมตร... เธอไปได้ไกลสุดคือตัวเธอเองนะ",
+                "en": "Twenty-two metres... The furthest you’ve ever got is off."
+              },
+              "who": "jenny-vlogger"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "laugh-column",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "ช่อง \"หัวเราะ\"",
+            "en": "The “laughs” column"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "เมื่อวาน 42 วันนี้ก็ 42 ทั้งที่วันนี้คุณหัวเราะไปแล้วอย่างน้อยเจ็ดครั้ง คนที่นับทุกอย่าง ลืมนับ",
+            "en": "Yesterday, 42. Today, 42. But you have laughed at least seven times today. The man who counts everything has forgotten to count"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "name": {
+        "th": "สระว่ายน้ำโรงแรม",
+        "en": "The hotel pool"
+      },
+      "backdrop": "backdrop.swimming-pool-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเหนื่อยจากบอร์ดจนหลับไปตั้งแต่หัวค่ำ พอตื่นมา ที่นอนข้างๆ ว่าง มีรอยเท้าเปียกเดินออกไปถึงสระ",
+            "en": "The board had worn you out, and you had fallen asleep early. When you woke, his side of the bed was empty. Wet footprints led all the way to the pool."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "เมื่อคืน · 21:40 น.",
+              "en": "Last night · 9:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยืนอยู่หลังประตูกระจก ผ้าเช็ดตัวในมือ เต้นั่งห้อยขาริมสระ ข้างๆ เด็กคนหนึ่งที่คล้องนกหวีด",
+            "en": "You stood behind the glass door with a towel in your hand. Tae was sitting on the edge, next to a boy with a whistle round his neck."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "back"
+              },
+              {
+                "who": "beam-pool-coach",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "ไกลกว่านี้... ผมตามไม่ถึงครับ",
+            "en": "Any further than this... and I can’t reach."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงต้องปล่อยขอบก่อนครับ",
+            "en": "You’ll have to let go of the edge first, Uncle."
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมปล่อยไม่เป็น",
+            "en": "...I don’t know how to let go."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "music": "sad",
+            "ms": 4400,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณได้ยินแค่นั้น มือคุณอยู่ที่ลูกบิดประตู",
+          "en": "That was all you heard. Your hand was on the door."
+        },
+        "options": [
+          {
+            "id": "leave-towel",
+            "label": {
+              "th": "วางผ้าเช็ดตัวไว้หน้าประตู แล้วกลับไปนอน",
+              "en": "Leave the towel by the door, and go back to bed"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "เช้ามา ผ้าผืนนั้นพับอยู่ปลายเตียงฝั่งคุณ ชื้นนิดๆ ไม่มีใครพูดถึงมัน",
+                "en": "In the morning it was lying, folded, at your end of the bed, a little damp. Nobody mentioned it."
+              }
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "call-name",
+            "label": {
+              "th": "เรียกชื่อเขา เบาๆ",
+              "en": "Say his name, quietly"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "(สะดุ้ง) ผม... มาดูดาวครับ ในน้ำ",
+                "en": "(jumps) I came to look at the stars. In the water."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "play-asleep",
+            "label": {
+              "th": "กลับไปแกล้งหลับ",
+              "en": "Go back and pretend to be asleep"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "เขากลับมาตอนสี่ทุ่ม ตัวเย็น แล้วกระซิบกับหลังคุณว่า \"ยี่สิบสอง\"",
+                "en": "He came back at ten, very cold, and whispered to your back: “Twenty-two.”"
+              }
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wet-prints",
+          "asset": "prop.footprints",
+          "name": {
+            "th": "รอยเท้าเปียก",
+            "en": "The wet footprints"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ยังชื้นอยู่ เดินวนหน้าประตูสระหกรอบ ก่อนจะกล้าเข้าไป",
+            "en": "Still damp. They go round in front of the pool door six times before they dare to go in"
+          },
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "karaoke",
+      "name": {
+        "th": "คาราโอเกะริมหาด",
+        "en": "The beach karaoke"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ฟ้าถล่มลงมาในสามนาที ทุกคนวิ่งเข้าร้านเดียวบนหาดที่มีหลังคา",
+            "en": "The sky falls in, in under three minutes. Everybody runs for the only roof on the beach."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "festival",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "thunder"
+              }
+            ],
+            "card": {
+              "th": "17:28 น. · ฝนตก",
+              "en": "5:28 PM · Rain"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คาราโอเกะเชิญจ้า!",
+            "en": "Karaoke! Come in, come in!"
+          },
+          "who": "jae-orn",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-orn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊ขายมะพร้าวไม่ใช่เหรอคะ",
+            "en": "Aren’t you the coconut lady?"
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "stand": [
+              {
+                "who": "jenny-vlogger",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนละคนจ้ะ (พลิกป้ายชื่อ)",
+            "en": "Never met her. (turns her badge over)"
+          },
+          "who": "jae-orn",
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเลือกเพลงให้แล้วครับ เพลงคู่ คุณกับครูซัน ชื่อเพลง \"ว่ายไม่ถึงใจเธอ\"",
+            "en": "I’ve chosen a song. A duet, for you and Coach Sun. It’s called “I Can’t Swim to Your Heart”."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "right"
+              },
+              {
+                "who": "jae-orn",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้อยละเก้าสิบเอ็ดของคนที่ร้องเพลงนี้ เลิกกันภายในปีเดียว",
+            "en": "Ninety-one per cent of the people who sing it split up within a year."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมร้องเสียงประสานได้พี่ชาย!",
+            "en": "I can do the harmony, brother!"
+          },
+          "who": "coach-sun",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-sun",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์สองตัว เพลงขึ้นแล้ว เต้นั่งแถวหน้า กอดมะพร้าว",
+          "en": "Two microphones. The music has started. Tae sits in the front row, hugging a coconut."
+        },
+        "options": [
+          {
+            "id": "sing-to-tae",
+            "label": {
+              "th": "หันหลังให้ครูซัน ร้องให้เต้คนเดียว",
+              "en": "Turn your back on Sun, and sing it to Tae"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "(หยุดพิมพ์) ...เสียงคุณเพี้ยนสามคีย์ครับ อย่าหยุดนะครับ",
+                "en": "(stops typing) ...You’re three keys out. Please don’t stop."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sing-badly",
+            "label": {
+              "th": "ร้องให้แย่ที่สุด จะได้ไม่มีใครซึ้ง",
+              "en": "Sing it as badly as you can, so that nobody is moved"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ... สัตว์ตัวนี้กำลังเจ็บปวดค่ะ",
+                "en": "Viewers... this animal is in pain."
+              },
+              "who": "jenny-vlogger"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sun-dance",
+            "label": {
+              "th": "ครูซัน เต้นด้วย เต้นเยอะๆ",
+              "en": "Sun, dance! Dance a lot"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "จัดไป! ...เอ๊ะ เต้นไม่ได้ครับ! ...แต่เพลงมันพาไป!",
+                "en": "You got it! ...No, wait, I mustn’t! ...But the MUSIC!"
+              },
+              "who": "coach-sun",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mic-two",
+          "asset": "prop.microphone",
+          "name": {
+            "th": "ไมค์ตัวที่สอง",
+            "en": "The second microphone"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "ยังเปิดอยู่ เสียงเต้พึมพำกับมะพร้าว: \"เป่าฟอง หายใจ เป่าฟอง หายใจ\"",
+            "en": "It is still on. You can hear Tae, muttering into his coconut: “Bubbles. Breathe. Bubbles. Breathe”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "pocket",
+      "name": {
+        "th": "ท่อนฮุก",
+        "en": "The chorus"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูซันหมุนตัวตอนท่อนฮุก แล้วมีเสียง \"ก๊อก\"",
+            "en": "Coach Sun does a spin in the chorus. Something goes “tock”."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "tilt"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "coach-sun",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กล่องกำมะหยี่สีน้ำเงินกลิ้งออกมาจากขากางเกง ไปหยุดที่ปลายถุงเท้าของเต้",
+            "en": "A blue velvet box rolls out of his trouser leg, and comes to rest against the toe of Tae’s sock."
+          },
+          "stage": {
+            "show": "prop.ring-box",
+            "effects": [],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "เพลงจบ จอขึ้นคะแนน 99 พร้อมเสียงปรบมือ",
+            "en": "The song ends. The screen says 99, and applauds."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "at": 0.4
+              }
+            ],
+            "voice": {
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เต้เปิดกล่อง ข้างในมีห่วงเปิดกระป๋องหนึ่งอัน",
+            "en": "Tae opens the box. Inside it is the pull tab from a can."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของผมเองพี่ชาย! ผม... สะสม!",
+            "en": "It’s mine, brother! I... collect them!"
+          },
+          "who": "coach-sun",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวยดีครับ",
+            "en": "It’s very nice."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดฝา แล้วส่งคืนให้เบาๆ) เก็บให้ดีนะครับ ของแบบนี้ตกน้ำแล้วหายาก",
+            "en": "(shuts it, and hands it back very gently) Look after it. These are hard to find once they’ve gone in the water."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "music": "quiet",
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เต้หันมามองคุณ ไม่ได้โกรธ แค่เหมือนรอให้คุณพูดอะไรสักอย่าง",
+          "en": "Tae turns to you. He is not angry. He only looks as if he is waiting for you to say something."
+        },
+        "options": [
+          {
+            "id": "sun-proposes",
+            "label": {
+              "th": "ครูซันจะขอแต่งงาน... กับน้ำอัดลม",
+              "en": "Sun’s getting engaged... to a soft drink"
+            },
+            "next": "lost",
+            "reply": {
+              "say": {
+                "th": "ผมรักเธอมานานแล้วพี่ชาย!",
+                "en": "I’ve loved her for years, brother!"
+              },
+              "who": "coach-sun",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "not-surprised",
+            "label": {
+              "th": "เต้... ทำไมเธอไม่ตกใจเลย",
+              "en": "Tae... Why aren’t you surprised?"
+            },
+            "next": "lost",
+            "reply": {
+              "say": {
+                "th": "ตกใจครับ ข้างใน ประมาณเจ็ดเต็มสิบ",
+                "en": "I am. On the inside. About seven out of ten."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "trust-hour",
+            "label": {
+              "th": "ขอเวลาฉันถึงพระอาทิตย์ตก แล้วจะบอกทุกอย่าง",
+              "en": "Give me till sunset, and I’ll tell you everything"
+            },
+            "next": "lost",
+            "reply": {
+              "say": {
+                "th": "...สามสิบแปดนาทีครับ ผมรอได้",
+                "en": "...Thirty-eight minutes. I can wait."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "tae-boyfriend",
+          "believed": {
+            "next": "lost",
+            "reply": {
+              "say": {
+                "th": "ครับ... ฟังขึ้นกว่าของครูซันร้อยละแปดสิบ",
+                "en": "All right... That’s eighty per cent better than his."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            }
+          },
+          "doubted": {
+            "next": "lost",
+            "reply": {
+              "say": {
+                "th": "...ครับ ผมขอไปดูฝนก่อนนะครับ",
+                "en": "...I see. I think I’ll go and look at the rain."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "hidden": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lost",
+      "name": {
+        "th": "หลังร้านคาราโอเกะ",
+        "en": "Behind the karaoke"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมทำหายครับ",
+            "en": "I lost it."
+          },
+          "who": "coach-sun",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "coach-sun",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "17:40 น.",
+              "en": "5:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หายที่ไหน",
+            "en": "Lost it where?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในทะเลครับ",
+            "en": "In the sea."
+          },
+          "who": "coach-sun",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงไหนของทะเล",
+            "en": "Which part of the sea?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็... ตรงที่เปียกๆ ครับ",
+            "en": "Well... the wet part."
+          },
+          "who": "coach-sun",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมดำหามาทั้งเช้า เจอฝาขวดสิบสี่อัน กับฟันปลอมหนึ่งซี่",
+            "en": "I’ve been diving for it, all morning. I found fourteen bottle caps and a false tooth."
+          },
+          "who": "coach-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของเจ๊เอง (หยิบไป)",
+            "en": "That’s mine. (takes it)"
+          },
+          "who": "jae-orn",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "jae-orn",
+                "spot": "back-right"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห่วงกระป๋องนั่น... ผมขัดให้แล้วนะครับ ทั้งคืนเลย",
+            "en": "I did polish the pull tab, though... All night."
+          },
+          "who": "coach-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝนหยุดแล้ว เหลืออีกครึ่งชั่วโมง ไม่มีของสำคัญ และเก้าอี้ของเต้ว่างอยู่",
+          "en": "The rain has stopped. You have half an hour, no ring, and an empty chair where Tae was sitting."
+        },
+        "options": [
+          {
+            "id": "to-the-sea",
+            "label": {
+              "th": "ไปที่เปียกๆ นั่นกัน เดี๋ยวนี้",
+              "en": "Show me the wet part. Now"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "ครับ! เลี้ยวซ้ายแล้วเปียกเลยครับ!",
+                "en": "Right! It’s left, and then it’s wet!"
+              },
+              "who": "coach-sun",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "find-tae",
+            "label": {
+              "th": "ช่างมันก่อน เต้ไปไหน",
+              "en": "Forget that. Where’s Tae?"
+            },
+            "next": "camera-off",
+            "reply": {
+              "say": {
+                "th": "เจนนี่น่าจะรู้ครับ เธอถ่ายเขาไว้ทุกมุม",
+                "en": "Jenny will know. She’s got him from every angle."
+              },
+              "who": "coach-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tab-is-fine",
+            "label": {
+              "th": "ขัดทั้งคืนเลยเหรอ... งั้นใช้อันนี้แหละ",
+              "en": "All night? ...Then this is the one"
+            },
+            "next": "camera-off",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาคลอ) ...มันเงามากเลยนะครับ",
+                "en": "(tears in his eyes) ...It’s ever so shiny."
+              },
+              "who": "coach-sun",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search",
+      "name": {
+        "th": "ตรงที่เปียกๆ",
+        "en": "The wet part"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "เครื่องตรวจโลหะ ชั่วโมงละร้อย เจออะไรแบ่งครึ่งจ้ะ",
+            "en": "Metal detector, a hundred an hour. And I get half of anything we find."
+          },
+          "who": "jae-orn",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "jae-orn",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            },
+            "card": {
+              "th": "17:46 น. · ป้ายชื่อ: \"เจ๊อร กู้ภัยทางทะเล\"",
+              "en": "5:46 PM · Badge: “Madam Orn, Sea Rescue”"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจอแล้ว! ...ฝาขวดครับ อันที่สิบห้า",
+            "en": "Got it! ...It’s a bottle cap. Number fifteen."
+          },
+          "who": "coach-sun",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "buzzer",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "coach-sun",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊เอาครึ่งนึง",
+            "en": "I’ll take half."
+          },
+          "who": "jae-orn",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หาของเหรอครับ เมื่อเช้าลุงเต้ก็มายืนตรงนี้ น้ำถึงอกเลย",
+            "en": "Lost something? Uncle Tae was standing right here this morning. Up to his chest."
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "stand": [
+              {
+                "who": "beam-pool-coach",
+                "spot": "right"
+              },
+              {
+                "who": "jae-orn",
+                "spot": "away"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เต้... ลงทะเลเหรอ",
+            "en": "Tae? ...In the sea?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมสั่งให้แค่เป่าฟอง แล้วอยู่ดีๆ แกก็ยืนยิ้มคนเดียว ผมนึกว่าเป็นตะคริว",
+            "en": "I only told him to blow bubbles. Then he just stood there, smiling. I thought it was cramp."
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมสัญญาไว้ว่าจะไม่บอกครับ",
+            "en": "...I promised I wouldn’t tell."
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โค้ชบีมเอานกหวีดปิดปากตัวเองไว้ ทะเลเรียบเหมือนไม่เคยเอาอะไรของใครไป",
+          "en": "Coach Beam has put the whistle in his mouth to keep himself quiet. The sea lies there as if it had never taken anything from anyone."
+        },
+        "options": [
+          {
+            "id": "how-far",
+            "label": {
+              "th": "โค้ช ลุงแกไปได้ไกลแค่ไหนแล้ว",
+              "en": "Coach, how far has he got?"
+            },
+            "next": "coconuts",
+            "reply": {
+              "say": {
+                "th": "(ปี๊ด) ...ยี่สิบสองครับ อุ๊ย",
+                "en": "(peep) ...Twenty-two. Oops."
+              },
+              "who": "beam-pool-coach"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "enough-search",
+            "label": {
+              "th": "พอแล้ว ปล่อยให้ทะเลเก็บไว้",
+              "en": "That’s enough. The sea can keep it"
+            },
+            "next": "coconuts",
+            "reply": {
+              "say": {
+                "th": "มันไม่เคยคืนอะไรผมเลยนะครับ",
+                "en": "It’s never given me anything back."
+              },
+              "who": "coach-sun",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fizzy-beam",
+            "label": {
+              "th": "เรื่องเครื่องดื่มอัดลมสินะ",
+              "en": "Fizzy drinks, I suppose"
+            },
+            "next": "coconuts",
+            "reply": {
+              "say": {
+                "th": "(ปี๊ด!) ใช่ครับ! อัดลมมากครับ!",
+                "en": "(PEEP!) Yes! Extremely fizzy!"
+              },
+              "who": "beam-pool-coach"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camera-off",
+      "name": {
+        "th": "บันไดลงหาด",
+        "en": "The steps to the beach"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ปิดกล้องแล้วนะ... ไม่มีใครดูแล้ว",
+            "en": "I’ve switched it off... Nobody’s watching."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "jenny-vlogger",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "17:46 น.",
+              "en": "5:46 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเที่ยวทะเลกับเต้มาแปดครั้ง เขาไม่เคยเปียกเลยสักครั้ง",
+            "en": "I’ve been to the seaside with Tae eight times. He’s never once got wet."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนแปดขวบเขาจมน้ำ พี่ชายคว้าคอเสื้อไว้ทัน ตั้งแต่นั้นเขาก็ใส่ถุงเท้า บอกทุกคนว่าทรายมันร้อน",
+            "en": "He went under when he was eight. His brother got him by the collar. He’s worn socks ever since. He tells people the sand’s hot."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วฉันก็เลือก... กลางทะเล",
+            "en": "And I went and chose... the middle of the sea."
+          },
+          "who": "you",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่บอกเธอ เพราะเธอชอบทะเล... เขาบอกว่าคิดเป็นร้อยละเก้าสิบสามของรูปที่เธอยิ้ม",
+            "en": "He didn’t tell you because you love it... He says it’s ninety-three per cent of the pictures you’re smiling in."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจนนี่เช็ดเลนส์ ทั้งที่กล้องปิดอยู่",
+          "en": "Jenny is wiping the lens, though the camera is off."
+        },
+        "options": [
+          {
+            "id": "metres-swim",
+            "label": {
+              "th": "ยี่สิบสองเมตร... มันไม่ใช่ระยะห่าง",
+              "en": "Twenty-two metres... It isn’t how far away he is"
+            },
+            "next": "coconuts",
+            "reply": {
+              "say": {
+                "th": "...โอ๊ย ฉันพากย์ผิดมาทั้งวันเลย",
+                "en": "...Oh no. I’ve been narrating the wrong film all day."
+              },
+              "who": "jenny-vlogger"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-filming",
+            "label": {
+              "th": "เปิดกล้องไว้นะ ตอนหกโมงสิบสอง",
+              "en": "Have it running at 6:12"
+            },
+            "next": "coconuts",
+            "reply": {
+              "say": {
+                "th": "ฉันถ่ายทุกอย่างอยู่แล้ว ไว้ให้เธอสองคนดูตอนแก่",
+                "en": "I film all of it. It’s for you two, when you’re old."
+              },
+              "who": "jenny-vlogger"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "move-to-sand",
+            "label": {
+              "th": "งั้นย้ายมาพูดบนทราย ตรงที่ร้อนๆ",
+              "en": "Then I’ll do it on the sand. Where it’s hot"
+            },
+            "next": "coconuts",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) ...เขาจะเตรียมถุงเท้ามาให้เธอด้วยนะ",
+                "en": "(laughing, and crying a bit) ...He’ll have brought socks for you, too."
+              },
+              "who": "jenny-vlogger"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coconuts",
+      "name": {
+        "th": "ขอนไม้ริมน้ำ",
+        "en": "The log by the water"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกนี้ของคุณครับ ผมเจาะด้านที่หวานกว่าให้",
+            "en": "This one’s yours. I made the hole on the sweeter side."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "17:56 น.",
+              "en": "5:56 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มะพร้าวมีด้านที่หวานกว่าด้วยเหรอ",
+            "en": "Have coconuts got a sweeter side?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีหลักฐานครับ... แต่คุณยิ้มทุกครั้งที่ผมพูด",
+            "en": "There’s no evidence for it... But you smile every time I say so."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระหว่างคุณกับเขามีมะพร้าวหนึ่งลูก กับรอยฝนบนทราย เขาขยับมะพร้าวออกไปวางอีกข้าง",
+            "en": "Between you there is one coconut, and sand that is still marked with rain. He moves the coconut round to his other side."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "near"
+              }
+            ],
+            "music": "romantic",
+            "shots": ["closer"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "พระอาทิตย์ตกใช้เวลาสองนาทีสิบห้าวินาทีครับ ตั้งแต่แตะน้ำจนหมดดวง... ผมบอกคุณตอนเดตแรก",
+            "en": "A sunset takes two minutes and fifteen seconds. From when it touches the water till it’s gone... I told you on our first date."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหัวเราะครับ... ครั้งที่หนึ่ง",
+            "en": "You laughed... That was number one."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกสิบหกนาที บอร์ดพิงอยู่ข้างขอนไม้ ห่วงกระป๋องอยู่ในมือคุณ เงาวับ",
+          "en": "Sixteen minutes to go. The board is leaning on the log. The pull tab is in your hand, very shiny."
+        },
+        "options": [
+          {
+            "id": "watch-me",
+            "label": {
+              "th": "นั่งตรงนี้นะ แล้วดูฉันไว้",
+              "en": "Sit here. And keep your eyes on me"
+            },
+            "next": "out-there",
+            "reply": {
+              "say": {
+                "th": "ผมดูอยู่ทุกครั้งครับ... โดยเฉพาะตอนที่คุณหายไปใต้น้ำ",
+                "en": "I always do... Especially when you go under."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stop-counting",
+            "label": {
+              "th": "เย็นนี้ไม่ต้องนับนะ ดูเฉยๆ พอ",
+              "en": "Don’t count tonight. Just look"
+            },
+            "next": "out-there",
+            "reply": {
+              "say": {
+                "th": "ผมเลิกนับตั้งแต่— (ดูดมะพร้าว) ...อร่อยดีครับ",
+                "en": "I stopped counting this mor— (drinks his coconut) ...Very nice, this."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "use-the-tab",
+            "label": {
+              "th": "ไม่รอพระอาทิตย์แล้ว เต้ ยื่นมือมา",
+              "en": "I’m not waiting for the sun. Tae, give me your hand"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...มือไหนครับ ผมมีสองข้าง (ยื่นมาทั้งสองข้าง)",
+                "en": "...Which one? I’ve got two. (holds out both)"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "out-there",
+      "name": {
+        "th": "ห่างจากฝั่งยี่สิบห้าเมตร",
+        "en": "Twenty-five metres out"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ตรงนี้น้ำลึกเกินยืน ห่วงกระป๋องผูกไว้กับสายรัดข้อเท้าคุณ ครูซันลอยคอจับบอร์ดให้",
+            "en": "It is too deep to stand here. The pull tab is tied to the cord on your ankle. Coach Sun is treading water, holding the board."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "coach-sun",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "18:07 น. · 25 เมตร",
+              "en": "6:07 PM · 25 metres"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอเขามอง ยืนเลยนะครับ สี่วิ! พูดเร็วๆ!",
+            "en": "The second he looks, stand up! Four seconds! Talk fast!"
+          },
+          "who": "coach-sun",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยืนขึ้น สี่วินาที ห้า หก เจ็ด ทะเลไม่เปลี่ยนใจ",
+            "en": "You stand up. Four seconds. Five. Six. Seven. The sea does not change its mind."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีคลื่นเลย... เกิดมาผมไม่เคยขอพรแบบนี้มาก่อน",
+            "en": "Not a single wave... I’ve never prayed for THAT before."
+          },
+          "who": "coach-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนหาด เต้วางมะพร้าวลง ถอดแว่น พับขาแว่นเรียบร้อย",
+            "en": "On the beach Tae puts his coconut down. He takes off his glasses, and folds them carefully."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พี่ชายทำอะไรน่ะ",
+            "en": "...What’s brother doing?"
+          },
+          "who": "coach-sun",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายืนอยู่ตรงขอบน้ำ ตัวเล็กนิดเดียว ปลายถุงเท้าเปียกแล้ว",
+          "en": "He is standing at the edge of the water. He looks very small. The toes of his socks are wet."
+        },
+        "options": [
+          {
+            "id": "wave-big",
+            "label": {
+              "th": "โบกมือสองข้าง โดยไม่ตกบอร์ด",
+              "en": "Wave with both arms, without falling off"
+            },
+            "next": "walk-in",
+            "reply": {
+              "say": {
+                "th": "สิบเอ็ดวิ! สิบสอง! ครูร้องไห้แล้วนะ!",
+                "en": "Eleven! Twelve! Your teacher’s crying!"
+              },
+              "who": "coach-sun",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "call-tae",
+            "label": {
+              "th": "ตะโกนชื่อเขา พยางค์เดียว",
+              "en": "Shout his name. All one syllable of it"
+            },
+            "next": "walk-in",
+            "reply": {
+              "say": {
+                "th": "เขายกมือขึ้น เหมือนเด็กขออนุญาตครู",
+                "en": "He puts his hand up, like a child asking permission."
+              }
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "send-sun",
+            "label": {
+              "th": "ครูซัน ถอยไปก่อน ให้เหลือฉันคนเดียว",
+              "en": "Sun, swim off. It should be only me out here"
+            },
+            "next": "walk-in",
+            "reply": {
+              "say": {
+                "th": "ครับ ผมจะเป็นแค่... เต่าทะเล",
+                "en": "Right. I’ll just be... a turtle."
+              },
+              "who": "coach-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hidden": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "walk-in",
+      "name": {
+        "th": "ศูนย์ถึงยี่สิบสอง",
+        "en": "Nought to twenty-two"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ เขา... เขาถอดถุงเท้าค่ะ",
+            "en": "Everybody, he’s... he’s taking off his socks."
+          },
+          "who": "jenny-vlogger",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "jenny-vlogger",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เต้พับถุงเท้า วางไว้บนมะพร้าว แล้วเดินลงน้ำ",
+            "en": "Tae folds his socks. He lays them on the coconut. And he walks into the sea."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "music": "epic",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สอง... ห้า...",
+            "en": "Two... Five..."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป่าฟอง! ลุงเต้! เป่าฟองงง!",
+            "en": "Bubbles! Uncle Tae! BUBBLES!"
+          },
+          "who": "beam-pool-coach",
+          "stage": {
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "beam-pool-coach",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเอ็ด...",
+            "en": "Eleven..."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "right"
+              },
+              {
+                "who": "jenny-vlogger",
+                "spot": "away"
+              },
+              {
+                "who": "beam-pool-coach",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจนนี่ลดกล้องลง เธอลืมพากย์ เป็นครั้งแรกในรอบสิบปี",
+            "en": "Jenny has lowered the camera. For the first time in ten years she has forgotten to narrate."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบ... ยี่สิบสอง—",
+            "en": "Twenty... Twenty-two—"
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "sound": "gasp",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นคือสถิติของเขา เขาลอยอยู่ห่างจากคุณสามเมตร ใต้เท้าไม่มีพื้น ไม่มีขอบให้จับ",
+            "en": "That is his record. He is three metres from you, with nothing under his feet, and no edge to hold."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขามองคุณ ไม่ได้มองน้ำ เหลืออีกสามเมตร",
+          "en": "He is looking at you, not at the water. There are three metres left."
+        },
+        "options": [
+          {
+            "id": "my-three",
+            "label": {
+              "th": "พายไปหาเขา สามเมตรนี้ของฉัน",
+              "en": "Paddle to him. These three are mine"
+            },
+            "next": "twenty-five",
+            "reply": {
+              "say": {
+                "th": "(คว้าขอบบอร์ด) ...ยี่สิบห้าครับ",
+                "en": "(grabs the board) ...Twenty-five."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "jump-in",
+            "label": {
+              "th": "กระโดดลงไปหาเขา",
+              "en": "Jump in"
+            },
+            "next": "twenty-five",
+            "reply": {
+              "say": {
+                "th": "(คว้ามือคุณ) เมื่อกี้คุณยืนได้สิบสองวินาที! ทำไมครับ!",
+                "en": "(grabs your hand) You were up for twelve seconds! WHY?"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-back",
+            "label": {
+              "th": "อย่าเข้ามา! กลับไป! มันอันตราย!",
+              "en": "Don’t! Go back! It’s dangerous!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ครับ (หันกลับ ช้าๆ)",
+                "en": "...All right. (turns round, slowly)"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "twenty-five",
+      "name": {
+        "th": "สองนาทีสิบห้าวินาที",
+        "en": "Two minutes, fifteen seconds"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมไม่ได้หึงครูซันนะครับ... ก็หึงครับ สองวันแรก",
+            "en": "I’m not jealous of Coach Sun... All right, I was. For two days."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เย็นแรกคุณตกยี่สิบครั้ง ครั้งที่สิบหก คุณหายไปเก้าวินาที",
+            "en": "You fell in twenty times, that first evening. The sixteenth time you were gone for nine seconds."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมยืนอยู่บนทราย... แล้วผมรู้ว่าผมไปไม่ถึง",
+            "en": "I was on the sand... And I knew that I couldn’t get to you."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "music": "sad",
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็เลยไปหัดครับ กับเด็กสิบห้า เขาดุมาก",
+            "en": "So I took lessons. From a boy of fifteen. He’s very strict."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบพระอาทิตย์แตะน้ำ",
+            "en": "The edge of the sun touches the water."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "18:12 น.",
+              "en": "6:12 PM"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเกาะบอร์ดด้วยมือเดียว อีกมือกำแน่นอยู่ใต้น้ำ ฟันกระทบกัน คุณมีเวลาสองนาทีสิบห้าวินาที",
+          "en": "He is holding on to the board with one hand. The other is a fist, under the water. His teeth are chattering. You have two minutes and fifteen seconds."
+        },
+        "options": [
+          {
+            "id": "still-forty-two",
+            "label": {
+              "th": "เมื่อวานสี่สิบสอง วันนี้ก็สี่สิบสอง... เธอเลิกนับตั้งแต่เมื่อไหร่",
+              "en": "Forty-two yesterday. Forty-two today... When did you stop counting?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ตั้งแต่เช้าครับ (ยกกำปั้นขึ้นจากน้ำ)",
+                "en": "...This morning. (lifts his fist out of the water)"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["laugh-column"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "land-and-sea",
+            "label": {
+              "th": "อยู่กับฉันไหม ทั้งบนบกและในน้ำ",
+              "en": "Will you stay with me? On land, and in the water"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอคิดห้าวินาทีครับ... ไม่ต้องแล้วครับ",
+                "en": "May I have five seconds to think? ...No, I don’t need them."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "warm-first",
+            "label": {
+              "th": "เธอสั่นทั้งตัวแล้ว เข้าฝั่งก่อน แล้วจะบอก",
+              "en": "You’re shaking. Let’s get you ashore. Then I’ll tell you"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ครับ... ที่ไหนก็ได้ครับ ที่มีพื้น",
+                "en": "Yes, please... Anywhere. As long as it’s got a floor."
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": -2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "tae-boyfriend",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ครับ (จมไปครึ่งวินาที) ...ครับ!",
+                "en": "Yes. (goes under for half a second) ...YES!"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "น้ำเข้าหูครับ... ขออีกรอบได้ไหม ดังๆ",
+                "en": "I’ve got water in my ears... Could you say that again? Louder?"
+              },
+              "who": "tae-boyfriend"
+            },
+            "change": {
+              "close": -2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "tae-boyfriend",
+    "backdrop": "backdrop.beach-sunset"
+  },
+  "endings": [
+    {
+      "id": "since-dawn",
+      "title": {
+        "th": "รู้ตั้งแต่เช้า",
+        "en": "Since This Morning"
+      },
+      "text": {
+        "th": "ในมือเขาคือของจริง ข้างในสลักว่า 2:15 เช้านี้เขาเดินลงทะเลครั้งแรกในรอบยี่สิบเอ็ดปี น้ำถึงอก แล้วเท้าก็เหยียบเจอมัน เขารู้ทุกอย่างตั้งแต่นั้น และนั่งแกล้งเก็บสถิติต่อทั้งวัน เพราะไม่อยากให้คุณเสียเซอร์ไพรส์",
+        "en": "In his hand is the real one, with 2:15 engraved inside. This morning he walked into the sea for the first time in twenty-one years. He was in up to his chest when he trod on it. He has known ever since. He sat there all day pretending to count, so that you could keep your surprise."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมซ้อมทำหน้าตกใจไว้ด้วยนะครับ ทั้งบ่ายเลย... ดูไหม",
+            "en": "I’ve been practising my surprised face, too. All afternoon... Do you want to see it?"
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "near"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["still-forty-two"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "no-edge",
+      "title": {
+        "th": "ยี่สิบสองเมตร",
+        "en": "Twenty-Two Metres"
+      },
+      "text": {
+        "th": "เขากลับถึงฝั่งอย่างปลอดภัย คุณยืนบนบอร์ดคนเดียว ท่าสวยที่สุดในสามวัน ตอนพระอาทิตย์ตก สองนาทีสิบห้าวินาทีพอดี ไม่มีใครอยู่ในระยะที่ได้ยิน พอคุณขึ้นมา เขาใส่ถุงเท้าแล้ว มีผ้าเช็ดตัวรออยู่ผืนหนึ่ง กับมะพร้าวของคุณ เสียบหลอดอันใหม่ไว้ให้แล้ว",
+        "en": "He gets back safely. You stand on the board, better than ever, while the sun goes down. It takes two minutes and fifteen seconds. Nobody is near enough to hear you. When you come in, he has his socks on again. A towel is waiting for you, and your coconut. He has put a new straw in it."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบเก้าวินาทีครับ สถิติใหม่ของคุณ... ผมเห็นชัดเลย จากตรงนี้",
+            "en": "Nineteen seconds. That’s your new record... I could see it very well. From here."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "far-right"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["go-back"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "will-not-come-off",
+      "title": {
+        "th": "ถอดไม่ออก",
+        "en": "It Won’t Come Off"
+      },
+      "text": {
+        "th": "ห่วงกระป๋องพอดีนิ้วเขาเป๊ะ พอดีเกินไป สิบนาทีต่อมาจึงรู้ว่าถอดไม่ออก ครูซันร้องไห้ เจนนี่ไลฟ์ เจ๊อรวิ่งมาพร้อมคีมกับป้ายชื่อใหม่ \"เจ๊อร ดับเพลิง\" เต้กำมือแน่น ไม่ยอมให้ใครตัด เขาบอกว่าผลการทดลองออกมาดีแล้ว",
+        "en": "The pull tab fits his finger exactly. Too exactly: ten minutes later it turns out that it will not come off. Sun weeps. Jenny goes live. Madam Orn comes running with pliers and a new badge, “Madam Orn, Fire Brigade”. Tae makes a fist, and won’t let anyone cut it. He says the experiment has been a success."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตัด สองร้อย... ไม่ตัด จดทะเบียนสมรส ห้าร้อยจ้ะ (พลิกป้ายชื่อ)",
+            "en": "Two hundred to cut it off... Or five hundred, and I’ll marry you. (turns her badge over)"
+          },
+          "who": "jae-orn",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "cash",
+                "at": 0.8
+              }
+            ],
+            "stand": [
+              {
+                "who": "jae-orn",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["use-the-tab"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "two-fifteen",
+      "title": {
+        "th": "สองนาทีสิบห้า",
+        "en": "Two Fifteen"
+      },
+      "text": {
+        "th": "เขาตอบตอนพระอาทิตย์เหลือครึ่งดวง แล้วขอให้ถามใหม่อีกรอบ เผื่อข้อมูลคลาดเคลื่อน คุณสองคนลอยกลับฝั่งช้ามาก คืนนั้นบนหมอนของคุณมีผ้าเช็ดตัวพับไว้ บนผ้ามีของจริงวางอยู่ กับกระดาษหนึ่งแผ่น \"เจอตรงที่น้ำถึงอก ไม่ได้หา\"",
+        "en": "He answers while there is still half a sun left. Then he asks you to ask again, to rule out error. You float back to the beach together, very slowly. That night there is a folded towel on your pillow. On it lies the real ring, and a note: “Found where the water comes up to my chest. I wasn’t looking.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมลบช่อง \"หัวเราะ\" แล้วนะครับ... นับไม่ทัน",
+            "en": "I’ve deleted the “laughs” column... I can’t keep up."
+          },
+          "who": "tae-boyfriend",
+          "stage": {
+            "mood": "night",
+            "music": "romantic",
+            "stand": [
+              {
+                "who": "tae-boyfriend",
+                "spot": "near"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "close",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "one-hundred",
+      "title": {
+        "th": "เต็มร้อย",
+        "en": "One Hundred"
+      },
+      "text": {
+        "th": "กว่าเต้จะซักครบสี่สิบสองข้อ ฟ้าก็มืดสนิท คุณเลยพูดมันออกไมค์ ในคาราโอเกะ ตัวเปียกทั้งคู่ เครื่องที่ไม่เคยให้ใครเกิน 99 ค้างไปสามวินาที แล้วขึ้น 100 เสียงปรบมือปลอมดังลั่น ครูซันปรบจริงดังกว่า",
+        "en": "By the time Tae has been through all forty-two of his questions, it is pitch dark. So you say it into a microphone, in the karaoke bar, both of you dripping. The machine that has never given anybody more than 99 freezes for three seconds. Then it says 100. The fake applause is deafening. Sun’s is louder."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เครื่องนี้ไม่เคยให้ร้อยหรอก... เจ๊กดเองจ้ะ",
+            "en": "That machine never gives a hundred... I pressed the button."
+          },
+          "who": "jae-orn",
+          "stage": {
+            "mood": "neon",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "jae-orn",
+                "spot": "centre"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.karaoke"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เซิร์ฟ",
+        "en": "surf"
+      },
+      {
+        "th": "คลื่น",
+        "en": "wave"
+      },
+      {
+        "th": "มะพร้าว",
+        "en": "coconut"
+      },
+      {
+        "th": "สถิติ",
+        "en": "data"
+      },
+      {
+        "th": "พระอาทิตย์ตก",
+        "en": "sunset"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แหวน",
+        "en": "ring"
+      },
+      {
+        "th": "แต่งงาน",
+        "en": "marry"
+      },
+      {
+        "th": "หึง",
+        "en": "jealous"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "since-dawn": {
+      "th": "คนที่นับทุกอย่าง ลืมนับอะไรไปหนึ่งวัน ลองอ่านตารางของเขา",
+      "en": "The man who counts everything missed a day. Read his table"
+    },
+    "no-edge": {
+      "th": "บอกเขาให้กลับไป ตอนที่เหลืออีกสามเมตร",
+      "en": "Tell him to go back, with three metres left"
+    },
+    "will-not-come-off": {
+      "th": "ของที่ขัดมาทั้งคืน ก็ใช้ได้เลย ไม่ต้องรอพระอาทิตย์",
+      "en": "Somebody polished it all night. You needn’t wait for the sun"
+    },
+    "two-fifteen": {
+      "th": "ให้เขารู้ว่าคุณฟังเขาอยู่ แล้วไปให้ครบยี่สิบห้าเมตร",
+      "en": "Let him feel you are listening. Then close the last three metres"
+    },
+    "one-hundred": {
+      "th": "เก็บความลับไว้นานไปหน่อย จนพระอาทิตย์ไม่รอ",
+      "en": "Keep your secret a little too long for the sun to wait"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-road-trip-ghost-booking",
+    "line": {
+      "th": "เจ๊อรยื่นกุญแจห้องพักให้ มีคนจองไว้ให้คุณสองคนแล้ว จ่ายครบด้วย วันที่ในสมุดจองคือสามสิบปีก่อน ป้ายชื่อเจ๊วันนี้... ว่างเปล่า",
+      "en": "Madam Orn hands you a room key. Somebody has booked it for the two of you, and paid. The date in the book is thirty years ago. Her badge, today, is blank"
+    }
+  }
+}

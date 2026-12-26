@@ -1,0 +1,3018 @@
+{
+  "title": {
+    "th": "ร่างทรงจำเป็นกับหลวงพี่สายไอที",
+    "en": "The Accidental Medium"
+  },
+  "tagline": {
+    "th": "หูฟังแบตหมดตั้งแต่ทุ่มสี่สิบ แล้วใครพูดอยู่",
+    "en": "The earpiece has been dead since 7:40. So who is talking?"
+  },
+  "synopsis": {
+    "th": "ป้าจ้างคุณเป็นร่างทรงในงานวัด แล้วกระซิบบทผ่านหูฟัง แต่คืนนี้หูฟังเริ่มตอบถูกทุกข้อ และแม่คนหนึ่งในแถวหน้ายังไม่ยอมถาม",
+    "en": "Your aunt hires you as a medium at the temple fair and whispers your lines through an earpiece. Tonight the earpiece starts getting everything right. And one mother in the front row will not ask."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "monk-pi-tum",
+      "name": {
+        "th": "หลวงพี่ตุ้ม",
+        "en": "Brother Tum"
+      },
+      "portrait": "character.monk",
+      "about": {
+        "th": "พระหนุ่มผู้ดูแลเพจวัดและเครื่องเสียง ไม่เคยดุใคร แค่ถามคำถามเดียวแล้วยิ้มรอ",
+        "en": "A young monk who looks after the temple’s page and its loudspeakers. Never scolds. Asks one question, smiles and waits"
+      },
+      "secret": {
+        "th": "รู้ตั้งแต่คืนแรกว่าร่างทรงปลอม ที่ไม่ห้าม เพราะแม่คนนั้นเพิ่งยอมออกจากบ้าน",
+        "en": "Knew from the first night. He did not stop it, because one mother had finally left her house to come"
+      }
+    },
+    {
+      "id": "ally-auntie-noi",
+      "name": {
+        "th": "ป้าน้อย เลขเด็ด",
+        "en": "Auntie Noi"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ป้าแท้ๆ ของคุณ ขายทุกอย่างที่ขายได้ ปีนี้ลอตเตอรี่ ปีที่แล้วกล้วยทอด กระซิบดังกว่าคนอื่นตะโกน",
+        "en": "Your aunt. Sells whatever sells: lottery tickets this year, fried bananas last year. Her whisper is louder than other people’s shouting"
+      },
+      "secret": {
+        "th": "เก็บเงินค่ากล้วยสองถุงที่ไม่มีใครมารับไว้ในซองทั้งปี เพราะนอนไม่หลับ",
+        "en": "Has kept the money for two bags nobody collected in an envelope all year, because it costs her sleep"
+      }
+    },
+    {
+      "id": "gossip-uncle-kom",
+      "name": {
+        "th": "ลุงคม สายมู",
+        "en": "Uncle Kom"
+      },
+      "portrait": "character.charm-uncle",
+      "about": {
+        "th": "เชื่อหมดใจ จดเลขลงฝ่ามือ ฝ่ามือเต็มก็ต่อที่แขน เล่าทุกอย่างในกลุ่มไลน์หมู่บ้าน",
+        "en": "Believes with his whole heart. Writes numbers on his palm, and up his arm when the palm is full. Tells the village chat everything"
+      },
+      "secret": {
+        "th": "แทงเลข 118 แล้วไม่ถูก เลยรู้สึกผิดกับแม่ของโอ๊ตมาทั้งปี",
+        "en": "Bet on 118, lost, and has felt ashamed in front of Oat’s mother ever since"
+      }
+    },
+    {
+      "id": "mother-champa",
+      "name": {
+        "th": "ป้าจำปา แถวหน้า",
+        "en": "Champa in the Front Row"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "แม่บ้านโรงเรียน มาทั้งชุดทำงาน นั่งแถวหน้าทุกคืน พอถึงคิวก็บอกว่า รอได้",
+        "en": "Cleans the school and comes in her work clothes. Front row every night. When it is her turn she says: I can wait"
+      },
+      "secret": {
+        "th": "คืนนั้นลูกโทรมาสามสาย เธอถูพื้นอยู่ ไม่ได้ยิน",
+        "en": "That night her son rang three times. She was mopping, and did not hear"
+      }
+    },
+    {
+      "id": "oat",
+      "name": {
+        "th": "เสียงในหูฟัง",
+        "en": "The Voice in Your Ear"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "สุภาพ กวนนิดๆ รู้เรื่องสายไฟทุกเส้นในวัด",
+        "en": "Polite, a bit cheeky, knows every cable in the temple"
+      },
+      "secret": {
+        "th": "ชื่อโอ๊ต ช่างเสียงงานวัด เสียไปเมื่อปีที่แล้ว",
+        "en": "His name is Oat. He did the sound for the fair, and died a year ago"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "mercy",
+      "label": {
+        "th": "หลวงพี่เมตตา",
+        "en": "The monk’s kindness"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อยอมรับกับหลวงพี่ตรงๆ",
+        "en": "Rises when you own up to the monk"
+      }
+    },
+    {
+      "id": "faith",
+      "label": {
+        "th": "ชาวบ้านศรัทธา",
+        "en": "The crowd believes"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อให้ชาวบ้านได้สิ่งที่หวัง",
+        "en": "Rises when the villagers hear what they hope for"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "mat",
+      "name": {
+        "th": "เสื่อใต้ต้นโพธิ์",
+        "en": "The mat under the bodhi tree"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ทำตาลอยหน่อยลูก... ลอยอีก... อันนั้นเหล่",
+            "en": "Make your eyes float, dear... More... No, that’s a squint."
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "งานวัด คืนสุดท้าย · 19:31 น.",
+              "en": "Temple fair, last night · 7:31 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณนั่งพับเพียบบนเสื่อ พันผ้าสามสี ในหูขวามีหูฟัง ในหูฟังมีป้า",
+            "en": "You sit on a mat, wrapped in coloured cloth. In your right ear there is an earpiece. In the earpiece there is your aunt."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-auntie-noi",
+                "spot": "away"
+              },
+              {
+                "who": "mother-champa",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านขอรับ! งวดนี้เอาแค่สองตัว ลุงจดไว้บนแขนแล้ว เหลือที่ตรงข้อศอก!",
+            "en": "O Great One! Just two digits this time! I’ve still got room by my elbow!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "gossip-uncle-kom",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บอก 47 ลูก 47 ป้าเหลือเยอะ",
+            "en": "Say 47, dear. 47. I’ve got stacks of it."
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ถามคนอื่นก่อนเถอะ ป้ารอได้",
+            "en": "...Do the others first. I can wait."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอนั่งแถวหน้ามาเจ็ดคืนแล้ว ในมือกำกระดาษแผ่นเล็กๆ ยับจนนิ่ม",
+            "en": "She has been in the front row for seven nights. In her hand is a small slip of paper, creased until it is as soft as cloth."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงคมยื่นแขนมาพร้อมปากกา ป้าในหูหายใจแรงมาก",
+          "en": "Uncle Kom holds out his arm and a pen. The aunt in your ear is breathing very hard."
+        },
+        "options": [
+          {
+            "id": "forty-seven",
+            "label": {
+              "th": "สี่... เจ็ด... และจงซื้อจากหญิงที่เสียงดังที่สุดในงาน",
+              "en": "Four... seven... and buy it from the loudest woman at the fair"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "หลานรัก!! ...อุ๊ย พูดดังไป",
+                "en": "My darling!! ...Oops. Too loud."
+              },
+              "who": "ally-auntie-noi",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "spirit-day-off",
+            "label": {
+              "th": "วันนี้วิญญาณหยุดงาน ถามเรื่องสุขภาพได้อย่างเดียว",
+              "en": "The spirit is off numbers today. Health questions only"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "งั้น... เข่าซ้ายลุงล่ะขอรับ มันลั่นเป็นเลขอะไร",
+                "en": "Then... what about my left knee? When it cracks, what number is that?"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 1,
+              "mercy": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "front-row",
+            "label": {
+              "th": "ขอเชิญคุณป้าแถวหน้าก่อน",
+              "en": "I would like to begin with the lady in the front row"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "(ส่ายหน้า) ยังค่ะ... ยังไม่กล้า",
+                "en": "(shakes her head) Not yet... I’m not brave enough yet."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "gossip-uncle-kom",
+          "believed": {
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "สาธุ! จดแล้ว! จดทับเลขเก่าเลย!",
+                "en": "Bless you! Got it! I’ve written it right over last month’s!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 3
+            }
+          },
+          "doubted": {
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "ท่านแน่ใจนะขอรับ เมื่อวานท่านจำชื่อตัวเองไม่ได้",
+                "en": "Are you quite sure, O Great One? Yesterday you forgot your own name."
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "กระดาษในมือป้าจำปา",
+            "en": "The slip in Champa’s hand"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "เลข 118 พิมพ์หมึกม่วง กระดาษบาง มีรูเจาะด้านบน อยู่ในกระเป๋าเสื้อลูกชายเธอเมื่อปีที่แล้ว ทั้งหมู่บ้านแทงเลขนี้ ไม่มีใครถูก",
+            "en": "118, in purple ink on thin paper, with a hole punched at the top. It was in her son’s shirt pocket, a year ago. The whole village bet on it. Nobody won"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "monk",
+      "name": {
+        "th": "พักธูปหมดดอก",
+        "en": "A pause, one incense stick long"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เจริญพรโยม อาตมาขอนั่งด้วยคน",
+            "en": "Good evening. May I sit here a while?"
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พระมา! พระมา! ทำตัวปกติ! ปกติแบบมีผีอะลูก!",
+            "en": "It’s a monk! A monk! Act natural! Natural for somebody possessed!"
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิญญาณที่ประทับโยม... ใช้แอปดูดวงเดียวกับอาตมาเลยนะ เมื่อกี้แจ้งเตือนดังพร้อมกัน",
+            "en": "This spirit of yours... uses the same horoscope app as I do. Both our phones buzzed just now."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "at": 0.6
+              }
+            ],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...วิญญาณรุ่นใหม่",
+            "en": "...It’s a modern spirit."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวอร์ชันฟรีด้วย อาตมาเห็นโฆษณา",
+            "en": "The free version, too. I saw the adverts."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาตมาไม่ได้มาห้าม... แค่อยากรู้ ถ้าคืนนี้มีคนถามเรื่องที่ไม่ใช่ตัวเลข โยมจะตอบว่ายังไง",
+            "en": "I haven’t come to stop you... I only wonder. If somebody tonight asks you for something that isn’t a number, what will you say?"
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายิ้มรอ แบบคนที่รอเป็นอาชีพ",
+          "en": "He smiles and waits. He has had training."
+        },
+        "options": [
+          {
+            "id": "ask-back",
+            "label": {
+              "th": "ก็คงถามกลับ ว่าเขาอยากได้ยินอะไร",
+              "en": "I’d ask them what they were hoping to hear"
+            },
+            "next": "wallet",
+            "reply": {
+              "say": {
+                "th": "ร่างทรงส่วนใหญ่ไม่กล้าพูดความลับวิชาชีพข้อนี้นะโยม",
+                "en": "Most mediums would never give away that trade secret."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "upgrade",
+            "label": {
+              "th": "งั้นขอยืมรหัสไวไฟวัดก่อน จะได้โหลดเวอร์ชันเต็ม",
+              "en": "Then I’d better have the temple Wi-Fi. For the full version"
+            },
+            "next": "wallet",
+            "reply": {
+              "say": {
+                "th": "รหัสคือ ศีลห้า ตัวเล็กทั้งหมด ...ใช้ได้เฉพาะคนที่รักษาครบ",
+                "en": "It’s “fiveprecepts”, all lower case. ...It only connects if you keep them."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 1,
+              "mercy": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "run-home",
+            "label": {
+              "th": "จะบอกว่าไม่รู้ แล้ววิ่ง",
+              "en": "I’d say I don’t know, and run"
+            },
+            "next": "wallet",
+            "reply": {
+              "say": {
+                "th": "ครึ่งแรกดีมากเลยโยม",
+                "en": "The first half of that is excellent."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "monk-pi-tum",
+          "believed": {
+            "next": "wallet",
+            "reply": {
+              "say": {
+                "th": "อืม... อาตมาขอจำไปใช้บ้าง",
+                "en": "Hm... I may borrow that."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            }
+          },
+          "doubted": {
+            "next": "wallet",
+            "reply": {
+              "say": {
+                "th": "โยมพูดเก่ง แต่ตาโยมหันไปหาหูข้างขวาทุกครั้งเลยนะ",
+                "en": "You talk well. But every time, your eyes go to your right ear."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wallet",
+      "name": {
+        "th": "คิวต่อไป",
+        "en": "Next, please"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ในหูฟังมีเสียงโทรศัพท์ดังไกลๆ สามครั้ง ไม่มีใครรับ แล้วผู้ชายคนหนึ่งก็พูดขึ้นมา ใกล้มาก",
+            "en": "In the earpiece a telephone rings, far away. Three times. Nobody answers. Then a man speaks, very close."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.4
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              },
+              {
+                "who": "mother-champa",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "19:52 น.",
+              "en": "7:52 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงคนนี้กระเป๋าตังค์หายครับ ใต้รถกระบะขาว ล้อหลังซ้าย",
+            "en": "This gentleman’s lost his wallet. White pickup, under the left back wheel."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เผลอพูดตาม) ...ใต้รถกระบะขาว ล้อหลังซ้าย",
+            "en": "(repeating without thinking) ...White pickup. Left back wheel."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หา? ...(ตบกระเป๋า แล้ววิ่งไปมุดใต้รถ) ...เจอแล้ว! เจอจริงด้วยยย!",
+            "en": "Eh? ...(slaps his pockets, runs, dives under the truck) ...It’s here! It’s really heeere!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps",
+                "at": 0.3
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนทั้งลานพนมมือพร้อมกัน ป้าจำปาไม่ได้พนมมือ เธอมองหูข้างขวาของคุณ",
+            "en": "All over the courtyard, hands go together. Not Champa’s. She is looking at your right ear."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าไม่มีทางรู้เรื่องล้อหลังซ้าย",
+          "en": "There is no way your aunt could know about a left back wheel."
+        },
+        "options": [
+          {
+            "id": "to-cart",
+            "label": {
+              "th": "ขอพักห้านาที ไปแผงป้าน้อย บทเมื่อกี้มันดีเกินไป",
+              "en": "Five-minute break. Off to Auntie Noi’s stall. That line was too good"
+            },
+            "next": "cart",
+            "reply": {
+              "say": {
+                "th": "พักได้เลยขอรับ! ลุงจะเฝ้าเสื่อให้ด้วยชีวิต!",
+                "en": "Take your time, O Great One! I will guard this mat with my life!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "to-booth",
+            "label": {
+              "th": "หลวงพี่ เครื่องเสียงวัดมีคลื่นแทรกไหม",
+              "en": "Brother, could the temple’s sound system be interfering with something?"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "ถามดี... มาดูอะไรนี่หน่อยโยม",
+                "en": "Good question... Come and look at this."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cart",
+      "name": {
+        "th": "แผงป้าน้อย",
+        "en": "Auntie Noi’s stall"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้า! เรื่องกระเป๋าตังค์ ป้ารู้ได้ไง โคตรเก่ง!",
+            "en": "Auntie! The wallet! How did you know? That was brilliant!"
+          },
+          "who": "you",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["hand"],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระเป๋าตังค์อะไร ป้าไปเข้าห้องน้ำมา คิวยาวอย่างกับแจกทอง",
+            "en": "What wallet? I’ve been in the toilet queue. You’d think they were giving away gold."
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วที่พูดในหูฟังเมื่อกี้ล่ะ",
+            "en": "...And just now, in the earpiece?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หูฟังป้าแบตหมดตั้งแต่ทุ่มสี่สิบแล้วลูก นี่ไง ชาร์จอยู่",
+            "en": "Mine died at seven forty, dear. Look, it’s on the charger."
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-auntie-noi",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในหูขวาของคุณ มีคนกระแอมเบาๆ อย่างเกรงใจ",
+            "en": "In your right ear, somebody clears his throat, politely."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "fear"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สวัสดีครับ",
+            "en": "...Hello."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "voice"
+      }
+    },
+    {
+      "id": "booth",
+      "name": {
+        "th": "ห้องคุมเสียงหลังวิหาร",
+        "en": "The sound booth behind the hall"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "นี่เครื่องเสียงของวัด ช่องหนึ่งอาตมา ช่องสองกลอง ช่องสามโยมป้าของโยม... ดับไปตั้งแต่ทุ่มสี่สิบ",
+            "en": "This is our sound desk. Channel one is me. Two is the drum. Three is your aunt... She went off at seven forty."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วไฟช่องเจ็ดที่กะพริบอยู่... ของใคร",
+            "en": "And channel seven, the one that’s blinking... Whose is that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่องเจ็ดไม่มีอะไรเสียบอยู่เลยโยม",
+            "en": "There is nothing plugged into channel seven."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เข็มวัดเสียงของช่องเจ็ดขยับ เป็นจังหวะคนพูด",
+            "en": "The needle on channel seven moves, in the rhythm of somebody talking."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "push",
+                "power": "soft"
+              }
+            ],
+            "music": "tense",
+            "shots": ["closer"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "...สวัสดีครับหลวงพี่ โต๊ะผมสะอาดจัง ใครเช็ดให้ครับ",
+            "en": "...Hello, Brother. My desk’s very clean. Who’s been doing that?"
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางมือบนโต๊ะเบาๆ ไม่ตอบคำถาม) ...ว่าไง โอ๊ต",
+            "en": "(lays a hand on the desk, and does not answer that) ...Hello, Oat."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "voice"
+      },
+      "things": [
+        {
+          "id": "oat-notes",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โน้ตบนโต๊ะเสียง",
+            "en": "Notes on the desk"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ลายมือช่างเสียงคนก่อน \"ห้ามแตะเบรกเกอร์ตัวที่ 4 ต่อไว้ลวกๆ\" อีกแผ่น คืนสุดท้ายปีที่แล้ว \"21:15 พัก ไปเข้าคิวของโปรดแม่\"",
+            "en": "The last sound man’s writing. “Do not touch breaker 4. I botched it.” And, from the last night a year ago: “9:15, break. Off to queue for Mum’s favourite.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "name": {
+        "th": "หลังต้นโพธิ์",
+        "en": "Behind the bodhi tree"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมชื่อโอ๊ตครับ ทำเสียงงานวัดนี้มาหกปี ปีที่แล้วเลิกงานไปหน่อย... เลิกยาวเลย",
+            "en": "I’m Oat. Did the sound here for six years. Last year I knocked off early... Rather permanently."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pull"],
+            "voice": {
+              "through": "phone",
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผี... อยู่ในหูฟังฉัน",
+            "en": "There’s a ghost... in my earpiece."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่างเทคนิคครับ ผีนี่ฟังดูว่างงาน",
+            "en": "Technician, please. “Ghost” sounds unemployed."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษที่แย่งช่องป้านะครับ บทป้าเขาไม่ค่อยตรวจสอบข้อเท็จจริง",
+            "en": "Sorry for taking your aunt’s channel. Her scripts were a bit light on facts."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้หญิงแถวหน้า ผ้าคลุมหัวสีเทา... เจ็ดคืนแล้วใช่ไหมครับ นั่นแม่ผม",
+            "en": "The lady in front, in the grey headscarf... Seven nights now, isn’t it? That’s my mum."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แบตหูฟังของคุณเหลือสิบเก้าเปอร์เซ็นต์",
+          "en": "Your own earpiece has nineteen per cent left."
+        },
+        "options": [
+          {
+            "id": "talk-to-her",
+            "label": {
+              "th": "ไปคุยกับแม่เลยสิ เดี๋ยวฉันพูดตามทุกคำ",
+              "en": "Then talk to her. I’ll repeat every word"
+            },
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "ผมพูดได้ครับ แต่แม่ต้องถามก่อน... ไม่รู้ใครตั้งกฎ สงสัยนิติ",
+                "en": "I can answer. But she has to ask first... No idea who made that rule. Management, I suppose."
+              },
+              "who": "oat",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "partner-up",
+            "label": {
+              "th": "เดี๋ยวนะ ถ้านายรู้ทุกอย่าง เรารวยได้เลยนะ สองตัวท้ายว่าไง",
+              "en": "Hold on. If you know everything, we could be rich. Last two digits?"
+            },
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "ผมรู้แค่เรื่องสายไฟกับของหายครับ ถ้ารู้หวย ผมคงตายในบ้านที่ผ่อนหมดแล้ว",
+                "en": "I do cables and lost property. If I knew the lottery, I’d have died in a house that was paid for."
+              },
+              "who": "oat",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "prove-it",
+            "label": {
+              "th": "พิสูจน์หน่อย ตอนนี้ฉันนับนิ้วอยู่กี่นิ้ว",
+              "en": "Prove it. How many fingers am I holding up?"
+            },
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "ผมอยู่ในหูนะครับ ไม่ได้อยู่ในตา ...สามใช่ไหม",
+                "en": "I’m in your ear, not your eye. ...Three?"
+              },
+              "who": "oat",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 1,
+              "mercy": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lost-things",
+      "name": {
+        "th": "บนเสื่อ รอบสอง",
+        "en": "Back on the mat"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คิวที่เก้า! ยายทองถามว่า ฟันปลอมอยู่ไหนขอรับ!",
+            "en": "Number nine! Granny Thong asks: where are her false teeth?"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "gong",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              },
+              {
+                "who": "mother-champa",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "20:40 น.",
+              "en": "8:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในโหลมะม่วงดองครับ... อย่าให้หลานแกกินต่อนะครับ",
+            "en": "In the jar of pickled mango... Somebody stop the grandson eating it."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คิวที่สิบ! ผู้ใหญ่บ้านถามว่า ใครขโมยไก่!",
+            "en": "Number ten! The headman asks: who stole his chicken?"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครขโมยครับ ไก่มันย้ายไปอยู่บ้านที่ใจดีกว่า",
+            "en": "Nobody did. It moved to a house where they’re nicer to it."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งลานหัวเราะ ป้าจำปาเกือบหัวเราะด้วย แล้วเธอก็เอียงหู เหมือนได้ยินจังหวะมุกที่คุ้นมาก",
+            "en": "The whole courtyard laughs. Champa very nearly laughs too. Then she tilts her head, as if she knew that way of telling a joke."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นครึ่งตัว กำกระดาษแน่น) ...เอ่อ คือว่า... (แล้วก็นั่งลง) ...ไว้ก่อนค่ะ",
+            "en": "(half stands up, the slip tight in her hand) ...Excuse me, I... (and sits down again) ...Later will do."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โอ๊ตเงียบไป ลุงคมถามว่าจะเรียกคิวสิบเอ็ดเลยไหม",
+          "en": "Oat has gone silent. Uncle Kom asks whether to call number eleven."
+        },
+        "options": [
+          {
+            "id": "save-her-place",
+            "label": {
+              "th": "คิวของป้าไม่มีหมดอายุนะ เก็บที่ไว้ให้",
+              "en": "Your place in the queue never runs out. I’ll keep it for you"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "(ก้มมองเลขในมือ นานกว่าที่ควร) ...ขอบคุณค่ะ",
+                "en": "(looks at the number in her hand, longer than one would) ...Thank you."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "chicken-verdict",
+            "label": {
+              "th": "คิวสิบเอ็ด! ใครอยากเถียงแทนไก่ ยกมือ",
+              "en": "Number eleven! Who would like to speak for the chicken?"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ลุงขอรับ! ลุงเป็นพยาน! มันยิ้มตอนย้าย!",
+                "en": "Me! I’m a witness! It was smiling when it left!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-oat",
+            "label": {
+              "th": "(กระซิบ) โอ๊ต เมื่อกี้แม่นายเกือบลุกแล้วนะ",
+              "en": "(whispering) Oat, your mum nearly stood up just now"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "...เห็นครับ ผมกลั้นหายใจอยู่ (เงียบ) ...ลืมไป ไม่ต้องกลั้นแล้ว",
+                "en": "...I saw. I was holding my breath. (a pause) ...I forget I don’t have to."
+              },
+              "who": "oat",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackout",
+      "name": {
+        "th": "ลานงานวัด มืดสนิท",
+        "en": "The fairground, pitch dark"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "พรึ่บ ไฟดับทั้งงาน เพลงหยุดกลางท่อน ชิงช้าสวรรค์ค้าง คนบนสุดคือลุงคม ที่ขึ้นไปไลฟ์",
+            "en": "Everything goes. Lights, music, in the middle of a word. The Ferris wheel stops. In the top cabin is Uncle Kom, who had gone up to film."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "tense",
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "slam"
+              },
+              {
+                "id": "trombone",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "card": {
+              "th": "21:15 น.",
+              "en": "9:15 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากข้างบน) วิญญาณโกรธ! ท่านโกรธที่ลุงขอเลขข้อศอก!",
+            "en": "(from above) The spirit is angry! It’s because I asked for the elbow number!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลานจ๋า... ปลั๊กพ่วงป้าไหม้ ป้าเสียบหม้อทอด กับพัดลม กับป้ายไฟ... แล้วก็ตู้ไอติม",
+            "en": "Darling... my extension lead’s on fire. I only plugged in the fryer. And the fan. And the sign... And the ice cream."
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-auntie-noi",
+                "spot": "right"
+              },
+              {
+                "who": "monk-pi-tum",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนสองร้อยคนในความมืด โยม เขาหันมาทางโยมกันหมดแล้ว",
+            "en": "Two hundred people in the dark, and all of them are looking at you."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องไฟอยู่หลังวิหารครับ ผมบอกทางได้ แต่ต้องมีมือ... ของผมใช้ไม่ค่อยได้แล้ว",
+            "en": "Fuse room’s behind the hall. I can talk you through it. I just need hands... Mine have gone off a bit."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีเด็กเริ่มร้องไห้ แล้วอีกคนก็ร้องตาม",
+          "en": "A child begins to cry, and then another."
+        },
+        "options": [
+          {
+            "id": "go-fix",
+            "label": {
+              "th": "ไปห้องไฟ โอ๊ต นายพูด ฉันจับ",
+              "en": "To the fuse room. Oat, you talk, I’ll touch"
+            },
+            "next": "fuses",
+            "reply": {
+              "say": {
+                "th": "ใส่รองเท้าก่อนครับ อันนี้พูดจากประสบการณ์",
+                "en": "Put your shoes on first. I speak from experience."
+              },
+              "who": "oat",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "calm-crowd",
+            "label": {
+              "th": "ขึ้นเวที คนตกใจต้องมาก่อนไฟ",
+              "en": "On to the stage. People first, lights second"
+            },
+            "next": "crowd",
+            "reply": {
+              "say": {
+                "th": "อาตมาไปห้องไฟเอง โยมเอาเสียงนี้ไป (ยื่นโทรโข่ง)",
+                "en": "I shall see to the fuses. Take this. (hands you a megaphone)"
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lottery-board",
+          "asset": "prop.pinboard",
+          "name": {
+            "th": "แผงลอตเตอรี่ของป้าน้อย",
+            "en": "Auntie Noi’s ticket board"
+          },
+          "x": 82,
+          "y": 92,
+          "size": 20,
+          "note": {
+            "th": "ลอตเตอรี่เลข 47 เหลือเต็มแผง ไม้กระดานเก่า ใช้ซ้ำจากร้านปีก่อน",
+            "en": "Row upon row of number 47. The board is second-hand: it was part of last year’s stall"
+          },
+          "hidden": {
+            "gives": "queue-roll",
+            "hint": {
+              "th": "ด้านหลังแผงมีตัวหนังสือสีซีดๆ พลิกดูสิ",
+              "en": "There is faded lettering on the back. Turn it round"
+            }
+          },
+          "act": "look"
+        },
+        {
+          "id": "burnt-lead",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กองของหลังร้านป้าน้อย",
+            "en": "The pile behind Noi’s stall"
+          },
+          "x": 18,
+          "y": 91,
+          "size": 20,
+          "note": {
+            "th": "ปลั๊กพ่วงดำเป็นตอตะโก ลุงคมนับรูแล้วจากข้างบน มีหกรู เขากำลังจดลงขา",
+            "en": "One extension lead, burnt black. Uncle Kom has counted the sockets from up there. Six. He is writing it on his leg"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fuses",
+      "name": {
+        "th": "ห้องไฟ",
+        "en": "The fuse room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ตัวที่สามจากซ้ายครับ อย่าแตะตัวที่สี่ ตัวที่สี่ผมต่อไว้ลวกๆ กะว่าปีหน้าค่อยแก้",
+            "en": "Third from the left. Not the fourth. I botched the fourth. Meant to fix it this year."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["hand"],
+            "voice": {
+              "through": "phone",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซ้ายฉันหรือซ้ายนาย",
+            "en": "My left or your left?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมอยู่ในหูขวาครับ... ฝั่งตรงข้ามผม",
+            "en": "I’m in your right ear... The side I’m not on."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณดันเบรกเกอร์ขึ้น แกร๊ก บนผนังมีตารางเวรลายมือเขา ปีนี้ยังไม่มีใครกล้าลบชื่อ",
+            "en": "You push the breaker up. Click. On the wall is a rota in his handwriting. Nobody has had the heart to wipe his name off it."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "shutter",
+                "at": 0.2
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มีคนมาเช็ดโต๊ะผมทุกอาทิตย์เลยนะครับ รู้สึกได้ แต่หลวงพี่ไม่ยอมบอกว่าใคร",
+            "en": "...Somebody wipes my desk every week, you know. I can feel it. The monk won’t tell me who."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างนอก เสียงเฮดังลั่น ไฟกลับมาทีละดวง จากประตูวัดจนถึงยอดชิงช้า",
+            "en": "Outside, a great cheer. The lights come back one by one, from the gate to the very top of the wheel."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "desk"
+      }
+    },
+    {
+      "id": "crowd",
+      "name": {
+        "th": "บนเวที ในความมืด",
+        "en": "On the stage, in the dark"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือสองร้อยเครื่องส่องมาที่คุณ คุณถือโทรโข่ง ในหูมีผี ข้างล่างมีเด็กร้องไห้",
+            "en": "Two hundred phones shine up at you. You have a megaphone, a ghost in your ear and a crying child in front."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "away"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "พูดช้าๆ ครับ ไมค์ชอบคนพูดช้า บอกเขาว่าไฟมาในสามนาที ผมจับเวลาให้",
+            "en": "Slowly. A microphone likes you to be slow. Tell them three minutes. I’ll time it."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครกลัวมืด จับมือคนข้างๆ ไว้... ใครไม่กลัว ก็จับด้วย เขาเขิน",
+            "en": "If you’re scared of the dark, hold your neighbour’s hand... If you’re not, hold it anyway. They’re shy."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากข้างบน) ลุงอยู่คนเดียวววว!",
+            "en": "(from above) I’m on my owwwn!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงดังขึ้นเป็นครั้งแรก) พี่คม! มองลงมานี่! ฉันโบกมืออยู่! เห็นไหม!",
+            "en": "(loud, for the first time) Kom! Look down here! I’m waving at you! Can you see me?"
+          },
+          "who": "mother-champa",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟกลับมาทีละดวง จากประตูวัดจนถึงยอดชิงช้า ไม่มีใครปล่อยมือกันทันที",
+            "en": "The lights come back one by one, from the gate to the top of the wheel. Nobody lets go at once."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["rise"],
+            "ms": 4400
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "desk"
+      }
+    },
+    {
+      "id": "desk",
+      "name": {
+        "th": "ห้องคุมเสียง คนที่มาทุกวันพฤหัส",
+        "en": "The sound booth, and who comes on Thursdays"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเอาไฟฉายกลับมาคืนที่ห้องคุมเสียง ประตูแง้มอยู่ ข้างในมีเสียงผ้าถูไม้ ช้าๆ เป็นจังหวะ",
+            "en": "You bring the torch back to the sound booth. The door is ajar. Inside, a cloth goes to and fro over wood, slowly, in time."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "scratch",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "shots": ["drop"],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "(กำลังเช็ดโต๊ะเสียง ไม่หันมา) ...ห้องนี้ฝุ่นเยอะค่ะ เขาแพ้ฝุ่น",
+            "en": "(wiping the desk, not turning round) ...It gets dusty in here. He’s allergic to dust."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ามาเช็ดทุกอาทิตย์เลยเหรอ",
+            "en": "It’s you who comes and wipes it? Every week?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันพฤหัสค่ะ วันหยุดของเขา... หลวงพี่บอกว่ากุญแจหาย ห้องนี้เลยไม่เคยล็อก",
+            "en": "On Thursdays. That was his day off... The monk says he’s lost the key, so it’s never locked."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เข็มช่องเจ็ดขยับ ช้ามาก ในหูขวาของคุณ มีคนพยายามไม่ให้เสียงสั่น",
+            "en": "The needle on channel seven moves, very slowly. In your right ear somebody is trying to keep his voice steady."
+          },
+          "stage": {
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมนึกว่าเป็นเด็กวัด",
+            "en": "...I thought it was one of the temple boys."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พับผ้าเป็นสี่เหลี่ยม วางมุมเดิม) ...เจอกันพฤหัสหน้านะลูก",
+            "en": "(folds her cloth in a square and lays it in its corner) ...See you Thursday, love."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 4600,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "battery"
+      },
+      "things": [
+        {
+          "id": "headphones",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "ลำโพงเล็กบนโต๊ะ",
+            "en": "The little speaker on the desk"
+          },
+          "x": 80,
+          "y": 92,
+          "size": 9,
+          "note": {
+            "th": "เสียงซ่าเบาๆ แล้วก็เสียงโทรศัพท์ดังสามครั้ง ไกลมาก เหมือนดังอยู่ในกระเป๋าของใครบางคน บนพื้นห้องที่กำลังถูอยู่",
+            "en": "A low hiss, and then a telephone, ringing three times, very far away. It sounds as if it were in somebody’s bag, in a big room where somebody is mopping"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "battery",
+      "name": {
+        "th": "บันไดหลังวิหาร",
+        "en": "The steps behind the hall"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คนทยอยกลับ คุณนั่งพักบนบันได แบตหูฟังเหลือสามเปอร์เซ็นต์",
+            "en": "People drift home. You sit down on the steps. The earpiece has three per cent left."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "23:10 น.",
+              "en": "11:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีที่แล้วเวลานี้ ฝนตก ถนนลื่น... ไม่เจ็บครับ มันเร็วมาก ผมงงมากกว่า",
+            "en": "This time last year it was raining. The road was wet... It didn’t hurt. It was very quick. Mostly I was confused."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนหน้านั้นผมโทรหาแม่สามสาย แม่ถูพื้นอยู่ ไม่ได้ยิน... แม่คิดเรื่องสามสายนั้นมาทั้งปี",
+            "en": "Before that I rang her three times. She was mopping, she never heard... She’s been thinking about those three calls for a year."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โทรไปเรื่องอะไร",
+            "en": "What were you ringing about?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะ) ...ตลกมากเลยครับ คุณรอฟังตอนแม่ถามแล้วกัน",
+            "en": "(laughs) ...It’s honestly so silly. Wait till she asks."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ท่านคะ ถ้ายังไม่เหนื่อย",
+            "en": "...Excuse me. If you’re not too tired."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "mother-champa",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 88
+                  },
+                  {
+                    "at": 0.8,
+                    "x": 6,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "question"
+      },
+      "things": [
+        {
+          "id": "mop-photo",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของป้าจำปา",
+            "en": "Champa’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "จำปา",
+              "en": "Champa"
+            },
+            "calls": [
+              {
+                "with": {
+                  "th": "โอ๊ต ลูกแม่",
+                  "en": "Oat, my boy"
+                },
+                "at": "21:31",
+                "kind": "missed"
+              },
+              {
+                "with": {
+                  "th": "โอ๊ต ลูกแม่",
+                  "en": "Oat, my boy"
+                },
+                "at": "21:34",
+                "kind": "missed"
+              },
+              {
+                "with": {
+                  "th": "โอ๊ต ลูกแม่",
+                  "en": "Oat, my boy"
+                },
+                "at": "21:36",
+                "kind": "missed"
+              }
+            ],
+            "chats": [
+              {
+                "with": {
+                  "th": "โอ๊ต ลูกแม่",
+                  "en": "Oat, my boy"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "แม่ถูพื้นอยู่ มีอะไรลูก",
+                      "en": "I was mopping. What is it, love?"
+                    },
+                    "at": "22:05"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "โอ๊ต",
+                      "en": "Oat"
+                    },
+                    "at": "22:40"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "วันนี้แม่ทำแกงส้ม เผื่อโอ๊ตด้วยนะ",
+                      "en": "I made sour curry today. There’s some for you"
+                    },
+                    "at": {
+                      "th": "เมื่อวาน",
+                      "en": "yesterday"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "name": {
+        "th": "แถวหน้า",
+        "en": "The front row"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้ามีคำถามเดียวค่ะ... คืนนั้นลูกป้าโทรมาสามสาย",
+            "en": "I’ve only got one question... My son rang me three times that night."
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาจะพูดว่าอะไรคะ",
+            "en": "What did he want to say?"
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บอกแม่ว่า ผมจะถามว่า... เอากล้—",
+            "en": "Tell her I wanted to ask... would she like some b—"
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตู๊ด... แบตเตอรี่หมด",
+            "en": "Beep... Battery empty."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 3600,
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              },
+              {
+                "id": "buzzer",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "oat",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในหูคุณไม่มีใครแล้ว มีแค่จิ้งหรีด กับผู้หญิงคนหนึ่งที่รอมาหนึ่งปี",
+            "en": "There is nobody in your ear. Only crickets, and a woman who has waited for a year."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีบท ไม่มีป้า ไม่มีโอ๊ต มีแค่คุณ",
+          "en": "No script, no aunt, no Oat. Only you."
+        },
+        "options": [
+          {
+            "id": "fried-bananas",
+            "label": {
+              "th": "เขาต่อคิวอยู่ คิวที่ 118 จะถามว่า แม่เอากล้วยทอดไหม",
+              "en": "He was in a queue. Number 118. He wanted to ask: Mum, do you want fried bananas?"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "(นิ่ง... มองกระดาษในมือ) ...กล้วยทอด? ...กล้วยทอดเหรอลูก",
+                "en": "(still... looks at the slip in her hand) ...Bananas? ...Fried bananas, love?"
+              },
+              "who": "mother-champa",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mercy": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["queue-roll"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "i-am-fake",
+            "label": {
+              "th": "ฉันไม่ใช่ร่างทรงหรอก แต่เมื่อกี้เขาหัวเราะนะ เขาบอกว่าเรื่องมันตลกมาก",
+              "en": "I’m not a real medium. But he was laughing just now. He said it was honestly so silly"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "...หัวเราะเหรอ (เอามือปิดปาก) ...ป้ากลัวมาทั้งปี ว่าเขาโทรมาเพราะกลัว",
+                "en": "...Laughing? (her hand goes to her mouth) ...All year I’ve been afraid that he rang because he was frightened."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 4,
+              "faith": -2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "loves-you",
+            "label": {
+              "th": "เขาจะบอกว่ารักแม่ รักที่สุดในโลก",
+              "en": "He wanted to say that he loves you more than anything"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มเศร้าๆ) ...โอ๊ตไม่เคยพูดอะไรแบบนั้นหรอกค่ะ แต่ขอบคุณนะ",
+                "en": "(a sad little smile) ...Oat never said a thing like that in his life. But thank you."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "number-118",
+            "label": {
+              "th": "เลขในมือป้านั่นแหละ คำตอบ งวดนี้มาแน่",
+              "en": "The number in your hand is your answer. It’s coming up this time"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ (พับกระดาษเก็บ) ...ขอบคุณค่ะ",
+                "en": "...I see. (folds the slip away) ...Thank you."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4,
+              "mercy": -6
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "mother-champa",
+          "believed": {
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "...ฟังเหมือนเขาเลยค่ะ... เหมือนเลย",
+                "en": "...That sounds like him... That’s just like him."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            }
+          },
+          "doubted": {
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไรนะลูก... ป้ารอได้",
+                "en": "It’s all right, dear... I can wait."
+              },
+              "who": "mother-champa",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "closing",
+      "name": {
+        "th": "งานเลิก",
+        "en": "Closing time"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ขายหมดแล้วลูก! 47 เกลี้ยงแผง! ...แล้วทำไมหน้าเป็นงั้น",
+            "en": "Sold out, dear! Not one 47 left! ...What’s the matter with your face?"
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-auntie-noi",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "เที่ยงคืน",
+              "en": "Midnight"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขายังสั่นจากชิงช้า) จำปา... ปีที่แล้วพี่แทงเลขของโอ๊ต พี่ขอโทษนะ มันไม่ใช่ของที่จะเอาไปแทง",
+            "en": "(legs still shaking from the wheel) Champa... I put money on Oat’s number last year. I’m sorry. It wasn’t a thing to bet on."
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ถูกไหมพี่",
+            "en": "...Did you win?"
+          },
+          "who": "mother-champa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mother-champa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ถูกเลย",
+            "en": "Not a thing."
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมน้ำหน้า",
+            "en": "Serves you right."
+          },
+          "who": "mother-champa",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล่องหน้าเสื่อมีเงินสี่พันกว่าบาท กับลูกอมหนึ่งเม็ด โยมจะทำอย่างไรกับมันดี",
+            "en": "There are four thousand baht in the box by your mat, and one boiled sweet. What would you like to do with it?"
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าน้อยกลั้นหายใจ หลวงพี่ไม่ได้มองเงิน เขามองคุณ",
+          "en": "Auntie Noi holds her breath. The monk is not looking at the money. He is looking at you."
+        },
+        "options": [
+          {
+            "id": "new-desk",
+            "label": {
+              "th": "ซ่อมโต๊ะเสียงของโอ๊ต แก้เบรกเกอร์ตัวที่สี่ด้วย",
+              "en": "Mend Oat’s desk. And fix that fourth breaker"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เจริญพร... ช่องเจ็ด อาตมาจะเปิดทิ้งไว้",
+                "en": "Bless you... I shall leave channel seven switched on."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "expand",
+            "label": {
+              "th": "ปีหน้าเพิ่มเสื่อเป็นสองผืน ดูดวงกับหาของหาย",
+              "en": "Two mats next year. Fortunes on one, lost property on the other"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ลุงจองคิวแรก! ลุงทำแว่นหายตั้งแต่สงกรานต์!",
+                "en": "Put me down first! I’ve been missing my glasses since April!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 5
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "keep-it",
+            "label": {
+              "th": "หักค่าผ้าสามสี ค่าหูฟัง แล้วหารสองกับป้า",
+              "en": "Take off the cloth and the earpiece, then half for me, half for Auntie"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...เออ ก็... ยุติธรรมดี (แต่ป้าไม่ยอมนับเงิน)",
+                "en": "...Well. Fair’s fair. (but for once she does not count it)"
+              },
+              "who": "ally-auntie-noi",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": -5
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "queue-roll",
+      "asset": "prop.receipt",
+      "name": {
+        "th": "ม้วนบัตรคิวหลังแผง",
+        "en": "The roll behind the board"
+      },
+      "note": {
+        "th": "ด้านหลังเขียนว่า \"กล้วยทอดป้าน้อย รับบัตรคิว\" ม้วนกระดาษบางหมึกม่วง มีรูด้านบน ใบต่อไปคือเลข 119 ในซองที่เหน็บไว้เขียนว่า \"118 สองถุง จ่ายแล้ว ไม่มีคนมารับ\"",
+        "en": "On the back it says: “Noi’s Fried Bananas. Please take a number.” A roll of thin slips, purple ink, a hole at the top. The next one is 119. An envelope is tucked in: “118. Two bags. Paid. Nobody came.”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "monk-pi-tum",
+    "backdrop": "backdrop.temple-night"
+  },
+  "endings": [
+    {
+      "id": "number-118",
+      "title": {
+        "th": "คิวที่ 118",
+        "en": "Number 118"
+      },
+      "text": {
+        "th": "ป้าน้อยทำกระทะหลุดมือ เธอทอดกล้วยให้เดี๋ยวนั้น ตอนเที่ยงคืน สองถุง ใส่งาถุงหนึ่ง ไม่ใส่ถุงหนึ่ง ป้าจำปาหัวเราะจนน้ำตาไหล กลัวมาทั้งปีว่าจะเป็นคำลา ที่แท้ลูกแค่ยืนหิวอยู่ในคิว แล้วนึกถึงแม่",
+        "en": "Auntie Noi drops her pan. Then she fries bananas, there and then, at midnight. Two bags, one with sesame, one without. Champa laughs until she cries. All year she has been afraid that it was a goodbye. He was only hungry in a queue, and thought of his mum."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "คิว... หนึ่งร้อยสิบแปดค่ะ",
+            "en": "Number... one hundred and eighteen, please."
+          },
+          "who": "ally-auntie-noi",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โทรศัพท์ในกระเป๋าป้าจำปาดัง คราวนี้เธอรับทัน ตั้งแต่ครั้งแรก",
+            "en": "In Champa’s pocket the phone rings. This time she gets to it on the first ring."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สายที่สองจะถามว่าใส่งาไหมครับ สายที่สาม... ช่างเถอะ ผมซื้อมาทั้งสองแบบแล้ว",
+            "en": "The second call was: sesame or no sesame? The third was: never mind, Mum, I bought both."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "ms": 5200,
+            "voice": {
+              "through": "phone",
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["fried-bananas"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "two-mats",
+      "title": {
+        "th": "กรมทรัพย์สินหาย",
+        "en": "The Department of Lost Things"
+      },
+      "text": {
+        "th": "ปีถัดมาแถวยาวถึงประตูวัด ไม่มีใครถามเลขอีกแล้ว ถามแต่กุญแจ แว่นตา กับฟันปลอม คุณหาเจอทุกชิ้น ยกเว้นงวดที่ออก ป้าน้อยขายป้ายคิวอย่างเดียวรวยกว่าลอตเตอรี่",
+        "en": "Next year the line reaches the temple gate. Nobody asks for numbers any more, only for keys, glasses and false teeth. You find every one of them. Auntie Noi makes more from selling places in the queue than she ever did from the lottery."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เจอแว่นแล้วขอรับ! อยู่บนหัวลุงเอง! ปาฏิหาริย์!",
+            "en": "My glasses! They were on my head! It’s a miracle!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "faith",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.temple-night"
+    },
+    {
+      "id": "no-medium",
+      "title": {
+        "th": "ไม่ใช่ร่างทรง",
+        "en": "Not a Medium"
+      },
+      "text": {
+        "th": "คุณพับผ้าสามสีคืนป้าน้อย ตั้งแต่นั้นหลังเลิกงานวัด คุณกับป้าจำปานั่งกินแกงส้มด้วยกันทุกวันพระ เธอเล่าเรื่องโอ๊ต คุณฟัง ไม่ต้องตอบอะไร เป็นงานที่คุณทำได้ดีที่สุดเท่าที่เคยรับจ้างมา",
+        "en": "You fold up the coloured cloth and give it back. From then on, every holy day, you and Champa eat sour curry together. She talks about Oat. You listen and need not answer. It is the best work you have ever been hired for."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้ป้าไม่มีคำถามค่ะ มีแต่แกงส้ม",
+            "en": "No questions today. Only curry."
+          },
+          "who": "mother-champa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["i-am-fake"]
+      },
+      "backdrop": "backdrop.temple-courtyard"
+    },
+    {
+      "id": "channel-seven",
+      "title": {
+        "th": "ช่องเจ็ดเปิดทิ้งไว้",
+        "en": "Channel Seven Stays On"
+      },
+      "text": {
+        "th": "หลวงพี่ตุ้มให้คุณทำเสียงงานวัดแทน คุณไม่รู้อะไรเลยเรื่องสายไฟ แต่ทุกครั้งที่กำลังจะเสียบผิดรู จะมีคนกระแอมเบาๆ ในหูข้างขวา",
+        "en": "Brother Tum puts you in charge of the sound. You know nothing about cables. But whenever you are about to plug something into the wrong hole, somebody politely clears his throat in your right ear."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ตัวที่สามจากซ้ายครับ... ซ้ายฝั่งที่ผมไม่ได้อยู่",
+            "en": "Third from the left... The side I’m not on."
+          },
+          "who": "oat",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "through": "phone",
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "mercy",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.cctv-room"
+    },
+    {
+      "id": "swept",
+      "title": {
+        "th": "กวาดลานวัด",
+        "en": "Sweeping the Courtyard"
+      },
+      "text": {
+        "th": "กลุ่มไลน์หมู่บ้านรู้เรื่องหูฟังตั้งแต่ก่อนเที่ยงคืน คุณกวาดลานวัดทุกเช้าหนึ่งเดือนเต็ม แถวหน้าไม่มีเสื่อแล้ว แต่ป้าจำปายังมานั่งที่เดิม คราวนี้เธอไม่ได้รอร่างทรง เธอแค่รอ",
+        "en": "The village chat hears about the earpiece before midnight. You sweep the courtyard every morning for a month. There is no mat any more, but Champa still comes and sits where the front row used to be. She is not waiting for a medium now. She is only waiting."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "โยมเหลือใบไม้ไว้ตรงนั้นใบหนึ่งนะ... ข้างๆ เธอนั่งได้อีกคน",
+            "en": "You’ve missed one leaf, over there... And there is room for one more beside her."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.temple-courtyard"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "งานวัด",
+        "en": "temple fair"
+      },
+      {
+        "th": "หลวงพี่",
+        "en": "monk"
+      },
+      {
+        "th": "หูฟัง",
+        "en": "earpiece"
+      },
+      {
+        "th": "ลูกชาย",
+        "en": "son"
+      },
+      {
+        "th": "ทำบุญ",
+        "en": "merit"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หวย",
+        "en": "lottery"
+      },
+      {
+        "th": "ของปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "หลอก",
+        "en": "trick"
+      },
+      {
+        "th": "แอป",
+        "en": "app"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "number-118": {
+      "th": "เลขในมือแม่ ไม่ได้มาจากกองสลาก",
+      "en": "The number in her hand never had anything to do with a lottery"
+    },
+    "two-mats": {
+      "th": "ทำให้คนทั้งลานเชื่อสนิทใจ",
+      "en": "Have the whole courtyard believing"
+    },
+    "no-medium": {
+      "th": "บอกคนที่รอคำตอบ ว่าคุณเป็นใครจริงๆ",
+      "en": "Tell the one who is waiting who you really are"
+    },
+    "channel-seven": {
+      "th": "ทำให้หลวงพี่ไว้ใจให้จับโต๊ะเสียง",
+      "en": "Earn a place at the sound desk"
+    },
+    "swept": {
+      "th": "ให้ทุกคนได้ยินสิ่งที่ขายได้ แทนสิ่งที่จริง",
+      "en": "Give people what sells instead of what is true"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-temple-fair-dart-rig",
+    "line": {
+      "th": "ตอนเก็บของ หลวงพี่ชี้ไปที่ร้านปาเป้า ลูกดอกร้านนั้นทู่ทุกดอก แต่เจ้าของแอบแจกตุ๊กตาให้เด็กคนหนึ่งทุกปี",
+      "en": "As you pack up, the monk nods at the dart stall. Every dart is blunt. And yet each year the owner secretly gives one child a teddy bear"
+    }
+  }
+}

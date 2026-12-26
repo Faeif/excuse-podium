@@ -33,6 +33,12 @@ export const STAGE_EFFECTS = [
   'comments',
   'storm',
   'combo',
+  'confetti',
+  'petals',
+  'sparks',
+  'smoke',
+  'crack',
+  'glitch',
 ] as const
 export type StageEffectId = (typeof STAGE_EFFECTS)[number]
 
@@ -47,11 +53,25 @@ export const STAGE_SHOTS = [
   'hand',
   'manga',
   'shade',
+  'whip',
+  'drop',
+  'sway',
 ] as const
 export type StageShot = (typeof STAGE_SHOTS)[number]
 
 /** What hides the jump from one place to the next. */
-export const STAGE_CUTS = ['none', 'black', 'curtain', 'wipe'] as const
+export const STAGE_CUTS = [
+  'none',
+  'black',
+  'curtain',
+  'wipe',
+  'iris',
+  'blinds',
+  'doors',
+  'page',
+  'white',
+  'static',
+] as const
 export type StageCut = (typeof STAGE_CUTS)[number]
 
 export const STAGE_MUSIC = [
@@ -62,6 +82,12 @@ export const STAGE_MUSIC = [
   'epic',
   'spooky',
   'quiet',
+  'sad',
+  'mystery',
+  'action',
+  'triumph',
+  'festival',
+  'lullaby',
 ] as const
 export type StageMusic = (typeof STAGE_MUSIC)[number]
 
@@ -75,8 +101,71 @@ export const STAGE_MOODS = [
   'fog',
   'memory',
   'dream',
+  'dawn',
+  'snow',
+  'storm',
+  'neon',
+  'alarm',
 ] as const
 export type StageMood = (typeof STAGE_MOODS)[number]
+
+/** What is heard besides voices and music. */
+export const STAGE_SOUNDS = [
+  'ring',
+  'message',
+  'shutter',
+  'typing',
+  'static',
+  'knock',
+  'door',
+  'slam',
+  'steps',
+  'clock',
+  'bell',
+  'gong',
+  'glass',
+  'crash',
+  'punch',
+  'sword',
+  'magic',
+  'boom',
+  'thunder',
+  'wind',
+  'splash',
+  'bubbles',
+  'sizzle',
+  'crickets',
+  'train',
+  'horn',
+  'siren',
+  'whistle',
+  'coin',
+  'cash',
+  'correct',
+  'buzzer',
+  'drumroll',
+  'rimshot',
+  'scratch',
+  'trombone',
+  'fanfare',
+  'applause',
+] as const
+export type StageSoundId = (typeof STAGE_SOUNDS)[number]
+
+/** Where somebody stands. The back row is smaller and darker, `near` fills the screen, `away` is off stage. */
+export const STAGE_SPOTS = [
+  'far-left',
+  'left',
+  'centre',
+  'right',
+  'far-right',
+  'back-left',
+  'back',
+  'back-right',
+  'near',
+  'away',
+] as const
+export type StageSpot = (typeof STAGE_SPOTS)[number]
 
 /** How a line is said. */
 export const VOICE_TONES = [
@@ -156,6 +245,8 @@ export const STAGING_LIMITS = {
   moves: 6,
   keys: 24,
   own: 2,
+  sounds: 4,
+  stand: 6,
 } as const
 
 const StagedEffect = z
@@ -167,6 +258,19 @@ const StagedEffect = z
   })
   .strict()
 export type StagedEffect = z.infer<typeof StagedEffect>
+
+const StagedSound = z
+  .object({
+    id: z.enum(STAGE_SOUNDS),
+    /** When it starts, as a part of the line. */
+    at: z.number().min(0).max(1).optional(),
+    power: z.enum(['soft', 'strong']).optional(),
+  })
+  .strict()
+export type StagedSound = z.infer<typeof StagedSound>
+
+const StagedSpot = z.object({ who: Slug.max(40), spot: z.enum(STAGE_SPOTS) }).strict()
+export type StagedSpot = z.infer<typeof StagedSpot>
 
 /** Where somebody is at one moment. In the middle of the floor, x and y are 0. */
 const MoveKey = z
@@ -220,6 +324,9 @@ export const Staging = z
       .array(z.object({ id: Slug.max(40), at: z.number().min(0).max(1).optional() }).strict())
       .max(STAGING_LIMITS.own)
       .optional(),
+    sounds: z.array(StagedSound).max(STAGING_LIMITS.sounds).optional(),
+    /** From this line on, until the place changes. Whoever is not named stays where they are. */
+    stand: z.array(StagedSpot).max(STAGING_LIMITS.stand).optional(),
     voice: VoiceStaging.optional(),
     /** Stays until the place changes or a later line says otherwise. */
     music: z.enum(STAGE_MUSIC).optional(),

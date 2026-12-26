@@ -11,6 +11,7 @@ import { useMoves } from '../../stage/effects/useMoves.ts'
 import { HeldUp } from '../../stage/HeldUp.tsx'
 import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { SceneCast } from '../../stage/SceneCast.tsx'
+import type { OnStage } from '../../stage/standing.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
@@ -38,7 +39,7 @@ export function StudioStage() {
   const { t } = useTranslation('studio')
   const [picking, setPicking] = useState(false)
   const { scene, member, ending } = chosen(studio)
-  const { lines, at, line, place, direction, mood } = useDirectedLine()
+  const { lines, at, line, place, direction, mood, present } = useDirectedLine()
   const { backdrop, things } = place
   const isEnding = spot.tab === 'endings'
   const stage = useRef<HTMLElement>(null)
@@ -80,6 +81,11 @@ export function StudioStage() {
   }, [start])
   const watch = ({ clip, card }: Staging = {}) =>
     clip || card ? setBefore({ clip, card }) : start()
+  // Whoever is being moved is there, or there would be nothing to take hold of.
+  const joins = isMoving && !present.some(({ id }) => id === mover.mover)
+  const onStage = joins ? [...present, { id: mover.mover }] : present
+  const shown: readonly OnStage[] =
+    spot.tab === 'cast' ? story.cast.map(({ id }) => ({ id })) : onStage
   const speaker = spot.tab === 'cast' ? member.id : (line?.who ?? null)
   const name = story.cast.find(({ id }) => id === line?.who)?.name
   const turn = (step: number) => goTo({ tab: isEnding ? 'endings' : 'scenes', line: at + step })
@@ -107,13 +113,13 @@ export function StudioStage() {
           className={`absolute inset-0 -z-10 transition-opacity ${take?.direction.opening ? 'opacity-0' : ''}`}
         >
           <SceneCast
-            actors={story.cast.map(({ id, name, portrait }) => ({
-              id,
-              name,
-              asset: portrait.replace(/\.neutral$/, ''),
-              pose: poses[id] ?? ((id === line?.who && line.pose) || 'neutral'),
-              isPlaced: isPlaced(id),
-            }))}
+            actors={shown.flatMap(({ id, spot }) => {
+              const known = story.cast.find((one) => one.id === id)
+              if (!known) return []
+              const pose = poses[id] ?? ((id === line?.who && line.pose) || 'neutral')
+              const asset = known.portrait.replace(/\.neutral$/, '')
+              return { id, name: known.name, asset, pose, isPlaced: isPlaced(id), spot }
+            })}
             speakerId={speaker}
             isNarrow={spot.asPhone}
             className="absolute inset-x-0 top-2 bottom-0"

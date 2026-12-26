@@ -2,6 +2,7 @@ import type { CastPose } from '@ep/contracts'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { blockScene } from './blocking.ts'
 import { CastRig } from './CastRig.tsx'
+import type { OnStage } from './standing.ts'
 
 export interface SceneActor {
   id: string
@@ -11,6 +12,7 @@ export interface SceneActor {
   asset?: string
   /** Goes where its moves say, instead of where the stage would put it. */
   isPlaced?: boolean
+  spot?: OnStage['spot']
 }
 
 interface SceneCastProps {
@@ -27,6 +29,8 @@ interface SceneCastProps {
 }
 
 const CLOSE_UP_SCALE = 1.14
+/** Who listens is less lit, and who stands further back even less. */
+const SHADE = { near: 'z-10', front: 'z-1 brightness-60', back: 'brightness-40' } as const
 
 export function SceneCast({
   stageId,
@@ -42,6 +46,7 @@ export function SceneCast({
   const marks = blockScene(
     actors.map(({ id }) => id),
     speakerId,
+    Object.fromEntries(actors.map(({ id, spot }) => [id, spot])),
   )
   return (
     <div className={`pointer-events-none isolate ${className}`}>
@@ -49,7 +54,7 @@ export function SceneCast({
         {marks.map((mark, index) => {
           const actor = actors[index]
           if (!actor) return null
-          const { isPlaced } = actor
+          const { isPlaced, spot } = actor
           const x = isPlaced ? 0 : mark.x
           const usual = closeUp && mark.id === speakerId ? CLOSE_UP_SCALE : mark.scale
           const scale = isPlaced ? 1 : usual
@@ -58,6 +63,7 @@ export function SceneCast({
             <motion.div
               key={mark.id}
               data-front={mark.front}
+              data-x={x}
               initial={reducedMotion ? false : { ...offstage, scale }}
               animate={{ x: `${x}%`, y: '0%', opacity: 1, scale }}
               exit={reducedMotion ? { opacity: 0 } : offstage}
@@ -67,11 +73,10 @@ export function SceneCast({
                   : { type: 'spring', stiffness: 210, damping: 24, delay: mark.front ? 0 : 0.12 }
               }
               className={`absolute inset-0 flex origin-bottom items-end justify-center ${
-                mark.front
-                  ? 'z-10'
-                  : isPlaced
-                    ? ''
-                    : `brightness-50 ${isNarrow ? 'hidden' : 'max-md:hidden'}`
+                mark.front || isPlaced ? '' : SHADE[mark.row]
+              } ${mark.front && mark.row !== 'back' ? 'z-10' : ''} ${
+                // A narrow stage has room for one, unless the story wants more.
+                mark.front || isPlaced || spot ? '' : isNarrow ? 'hidden' : 'max-md:hidden'
               }`}
             >
               <div

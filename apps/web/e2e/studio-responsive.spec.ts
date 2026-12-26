@@ -251,9 +251,8 @@ test('a failed save says so and can be retried', async ({ page }) => {
 
 test('any built-in story opens whole, ready to change', async ({ page }) => {
   await account(page)
-  await page.route('**/api/solo/classroom-r301/copy?*', (route) =>
-    route.fulfill({ json: copyWrittenStory('classroom-r301', 'th') }),
-  )
+  const builtIn = copyWrittenStory('classroom-r301', 'th')
+  await page.route('**/api/solo/classroom-r301/copy?*', (route) => route.fulfill({ json: builtIn }))
   await page.goto('/create')
   await expect(page.getByRole('link', { name: 'เริ่มจากหน้าเปล่า' })).toBeVisible()
   if (process.env.SHOT_DIR) {
@@ -264,7 +263,8 @@ test('any built-in story opens whole, ready to change', async ({ page }) => {
   }
   await page.locator('a[href="/create/new?from=classroom-r301"]').click()
   const map = page.getByRole('navigation', { name: 'ผังเรื่อง' })
-  await expect(map.getByRole('button')).toHaveCount(11)
+  // Every scene, and the start of them all.
+  await expect(map.getByRole('button')).toHaveCount((builtIn?.scenes.length ?? 0) + 1)
   await expect(page.getByRole('button', { name: /^เผยแพร่$/ })).toBeVisible()
   if (process.env.SHOT_DIR) {
     await page.getByRole('button', { name: 'ขยายผังเรื่อง' }).click()
@@ -447,7 +447,7 @@ test('a line is directed by hand, shown at once, and given back', async ({ page 
   await direct.getByRole('slider', { name: 'เริ่มตอน' }).first().fill('50')
   await direct.getByRole('button', { name: 'ซูมกระชาก', exact: true }).click()
 
-  await direct.getByRole('button', { name: 'เพลงและบรรยากาศ' }).click()
+  await direct.getByRole('button', { name: 'เสียงและบรรยากาศ' }).click()
   await direct.getByRole('button', { name: 'กลางคืน' }).click()
   await expect(stage.locator('[data-mood="night"]')).toBeVisible()
   await direct.getByRole('button', { name: 'กล้องและฉาก' }).click()
@@ -705,4 +705,56 @@ test('the time of a line can be stretched and given the whole space, with the st
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.keyboard.press('Escape')
   await expect(time.getByRole('button', { name: 'ขยายเต็มพื้นที่' })).toBeVisible()
+})
+
+test('people are put on stage by hand, with a sound, and stay where they were put', async ({
+  page,
+}) => {
+  const stored = await account(page)
+  await page.goto('/create/new')
+  await writeWholeStory(page)
+  await page
+    .getByRole('navigation', { name: 'ส่วนของเรื่อง' })
+    .getByRole('button', { name: 'ฉาก', exact: true })
+    .click()
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  const direct = page.getByRole('region', { name: 'กำกับบท' })
+  await direct.getByRole('button', { name: 'ยืนตรงไหน' }).click()
+  await direct.getByRole('button', { name: 'ขวาสุด' }).click()
+  await expect(direct.getByRole('button', { name: 'ขวาสุด' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/stand-${test.info().project.name}.png` })
+  await direct.getByRole('button', { name: 'เสียงและบรรยากาศ' }).click()
+  await direct.getByText('ประตูและบ้าน').first().click()
+  await direct.getByRole('button', { name: 'เคาะประตู', exact: true }).click()
+  await direct.getByRole('slider', { name: 'เริ่มตอน' }).fill('50')
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/sound-${test.info().project.name}.png` })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  await expect
+    .poll(() => stored()?.scenes[0]?.lines[0]?.stage)
+    .toMatchObject({ stand: [{ spot: 'far-right' }], sounds: [{ id: 'knock', at: 0.5 }] })
+})
+
+test('a meter gets a face, says what raises it, and can be tried out', async ({ page }) => {
+  const stored = await account(page)
+  await page.goto('/create/new?lang=th')
+  await tab(page, 'หลอดใจ').first().click()
+  await panel(page).getByLabel('บอกผู้เล่นว่าอะไรทำให้ขึ้น').first().fill('ขึ้นเมื่อพูดความจริง')
+  await panel(page)
+    .getByRole('button', { name: /รูปประจำหลอด/ })
+    .first()
+    .click()
+  await page.getByRole('dialog').getByRole('button', { name: /ไว้ใจ/ }).click()
+  await expect
+    .poll(() => stored()?.meters[0])
+    .toMatchObject({
+      look: 'trust',
+      about: 'ขึ้นเมื่อพูดความจริง',
+    })
+  await panel(page).getByRole('button', { name: 'ลองขยับ' }).first().click()
+  await expect(panel(page).locator('[data-meter-moment]').first()).toContainText(/\+\d/)
 })

@@ -1,0 +1,3379 @@
+{
+  "title": {
+    "th": "ม้วนเทปหลักฐานกับเพลงลูกทุ่งที่อัดทับ",
+    "en": "The Evidence Tape and the Love Song on Top of It"
+  },
+  "tagline": {
+    "th": "เขาบรรยายทุกอย่างในคืนนี้ ยกเว้นเรื่องเดียว",
+    "en": "He narrates everything tonight, except one thing"
+  },
+  "synopsis": {
+    "th": "เทปคำสารภาพที่นักสืบดำรงตามหามาสามปี มีเสียงคุณร้องลูกทุ่งทับอยู่เจ็ดรอบ เก้าโมงเช้าต้องถึงศาล และเจ้านายที่พูดเหมือนพากย์หนังกำลังบรรยายสีหน้าคุณอยู่ คุณค้านบทเขาได้นะ",
+    "en": "Detective Damrong hunted that confession tape for three years. Now it has you on it, singing, seven times over. Court is at nine. He narrates his life like a film, and you are allowed to object."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "detective-damrong",
+      "name": {
+        "th": "ดำรง เงามืด",
+        "en": "Damrong, Man of Shadows"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "นักสืบที่พูดเหมือนพากย์หนังชีวิตตัวเอง เรียกตัวเองว่า \"ดำรง\" ไม่เคยพูดคำว่า \"ผม\" คาดแว่นดำบนหัวตอนตีหนึ่ง",
+        "en": "A detective who narrates his own life. Calls himself “Damrong”, never “I”. Wears sunglasses on his head at one in the morning"
+      },
+      "secret": {
+        "th": "เสียงในเทปคือเสียงเขาเอง และเขาจำได้ทุกคำ",
+        "en": "The voice on the tape is his own, and he knows every word of it"
+      }
+    },
+    {
+      "id": "cat-somchun",
+      "name": {
+        "th": "ส้มฉุน แมวประจำสำนักงาน",
+        "en": "Somchun, the Office Cat"
+      },
+      "portrait": "avatar.x1-cat",
+      "about": {
+        "th": "เมี้ยวสั้นแปลว่าใช่ เมี้ยวยาวแปลว่าขอทนาย นอนทับปุ่มอัดเสียงทุกคืน",
+        "en": "A short meow means yes. A long one means she wants a lawyer. Sleeps on the record button"
+      },
+      "secret": {
+        "th": "อยู่ในห้องทั้งสองคืนที่มีการอัดเทป",
+        "en": "Was in the room on both nights the tape was running"
+      }
+    },
+    {
+      "id": "vendor-jumpee",
+      "name": {
+        "th": "เจ๊จุ๋มปี๋ แผงหนังสือพิมพ์",
+        "en": "Jumpee of the Newsstand"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "พูดเป็นพาดหัวข่าวทุกประโยค ได้ยินทุกอย่างในซอย ขายหนังสือพิมพ์กับลูกชิ้น",
+        "en": "Speaks only in headlines. Hears everything in the lane. Sells papers and fishballs"
+      },
+      "secret": {
+        "th": "เคยได้ยินเพลงนี้เป็นเสียงคู่ ทุกคืนวันศุกร์",
+        "en": "Used to hear that song as a duet, every Friday night"
+      }
+    },
+    {
+      "id": "tawan",
+      "name": {
+        "th": "ตะวัน ช่างเสียง",
+        "en": "Tawan the Sound Man"
+      },
+      "portrait": "character.gen-7f37d1",
+      "about": {
+        "th": "หูดีจนไม่ชอบคน ฟังออกว่าใครโกหกจากเสียงกลืนน้ำลาย พูดน้อย เบามาก",
+        "en": "Ears so good he has gone off people. Can hear a lie in the way you swallow. Says little, and softly"
+      },
+      "secret": {
+        "th": "รู้ตั้งแต่ประโยคแรกว่าเสียงในเทปเป็นใคร",
+        "en": "Knew whose voice it was from the first word"
+      }
+    },
+    {
+      "id": "room-three",
+      "name": {
+        "th": "ตู้เพลงห้องสาม",
+        "en": "The Machine in Room 3"
+      },
+      "portrait": "avatar.x2-bot",
+      "about": {
+        "th": "ตู้คาราโอเกะรุ่นแรกที่พูดได้ สุภาพ ให้คะแนนทุกอย่างที่ได้ยิน ไม่ใช่แค่เพลง",
+        "en": "An early talking karaoke machine. Very polite. Gives a score to everything it hears, not only songs"
+      },
+      "secret": {
+        "th": "จำลูกค้าทุกคนได้ และจำคะแนนเก้าสิบแปดได้เป็นพิเศษ",
+        "en": "Remembers every customer, and one ninety-eight in particular"
+      }
+    },
+    {
+      "id": "chuen",
+      "name": {
+        "th": "ชื่น",
+        "en": "Chuen"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "อดีตคู่หูของดำรง เสียงดี ใจเย็น ชอบนั่งฟังเพื่อนพากย์หนัง",
+        "en": "Damrong’s old partner. A fine voice and an easy temper. Liked to sit and listen to his friend narrate"
+      },
+      "secret": {
+        "th": "เขียนจดหมายมาทุกเดือน ไม่เคยถามว่าทำไมไม่ตอบ",
+        "en": "Has written every month, and has never asked why there is no answer"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "script",
+      "label": {
+        "th": "เจ้านายยอมให้แก้บท",
+        "en": "He lets you edit"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเล่นไปกับเจ้านาย ลงเมื่อหักมุมใส่",
+        "en": "Rises when you play along with the boss, falls when you turn on them"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "tape",
+      "name": {
+        "th": "สำนักงานนักสืบ ตีหนึ่ง",
+        "en": "The detective’s office, 1 AM"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนตกหนัก หนักพอๆ กับความผิดหวังที่ดำรงมีต่อผู้ช่วยของเขา ดำรงยืนอยู่ตรงนั้น ไม่พูดอะไรเลยสักคำ",
+            "en": "The rain came down hard. Almost as hard as Damrong’s disappointment in his assistant. He stood there. He did not say a word."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "sound": "sigh"
+            },
+            "card": {
+              "th": "01:07 น.",
+              "en": "01:07"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูดอยู่นะ",
+            "en": "You’re talking."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขาพูดกับตัวเอง ซึ่งไม่นับ",
+            "en": "...He was talking to himself. That does not count."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขากดปุ่มเล่นเทป มีเสียงร้องลูกทุ่งดังออกมา เพี้ยนไปครึ่งคีย์ เสียงนั้นเป็นเสียงคุณ ร้องเพลงเดิม เจ็ดรอบ",
+            "en": "He presses play. Out comes a country love song, half a key flat. The voice is yours. It is the same song seven times."
+          },
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ม้วนนี้คือคำสารภาพของคนที่ทำลายชีวิตชื่น คู่หูของเขา ดำรงตามหามันมาสามปี เก้าโมงเช้ามันต้องถึงศาล... ตอนนี้มันมีลูกคอ",
+            "en": "This was the confession of the man who ruined his partner, Chuen. Damrong had hunted it for three years. At nine it was due in court... Now it had vibrato."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยววววววว (แปลว่า: ฉันแค่นอน)",
+            "en": "Meeeeeow. (Meaning: I was only lying there.)"
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "cat-somchun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ช่วยหลบตา เหงื่อหยดลงบนพื้นไม้ มันคือใบหน้าของคนผิด",
+            "en": "The assistant looked away. Sweat dripped on the floorboards. It was the face of the guilty."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาบรรยายสีหน้าคุณต่อหน้าคุณ พัดลมเก่าส่ายมาถึงมุมห้อง ดังแกร๊ก แล้วส่ายกลับ",
+          "en": "He is narrating your face to your face. The old fan swings to the corner, goes “clack”, and swings back."
+        },
+        "options": [
+          {
+            "id": "edit",
+            "label": {
+              "th": "ขอแก้บท ผู้ช่วยไม่ได้หลบตา ผู้ช่วยมองแมว",
+              "en": "Correction. The assistant did not look away. The assistant looked at the cat"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "(หยุดคิด) ...ผู้ช่วยมองแมว แมวมองกลับ ทั้งคู่มีพิรุธ",
+                "en": "(considers) ...The assistant looked at the cat. The cat looked back. They were in it together."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "coded",
+            "label": {
+              "th": "นั่นคือการเข้ารหัส คนร้ายที่ไหนจะทนฟังจนจบ",
+              "en": "That’s encryption. No criminal could listen to the end of that"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ดำรงฟังจนจบ... เจ็ดรอบ เขาเป็นคนแข็งแกร่ง",
+                "en": "Damrong listened to the end... Seven times. He was a strong man."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "paw",
+            "label": {
+              "th": "ดูที่ปุ่มอัดสิ มีขนสีส้มติดอยู่ ฉันไม่มีขนสีส้ม",
+              "en": "Look at the record button. There’s orange fur on it. I don’t have orange fur"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "เมี้ยววววววววววว! (แปลว่า: ขอทนาย!)",
+                "en": "MEEEEEEEOW! (Meaning: LAWYER!)"
+              },
+              "who": "cat-somchun",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "detective-damrong",
+          "believed": {
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "บทพูดดี ดำรงเกือบจะปรบมือ แต่เขาถือไม้ขีดอยู่",
+                "en": "A good line. Damrong would have clapped, but he was holding a match."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            }
+          },
+          "doubted": {
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ดำรงเคยได้ยินคำแก้ตัวมาเยอะ อันนี้ก็เป็นอันหนึ่ง",
+                "en": "Damrong had heard many excuses in his time. This was one of them."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sides",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "เครื่องเล่นเทป",
+            "en": "The tape recorder"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ป้ายหน้า B เขียนว่า \"ห้ามเปิด\" ลายมือเอียงซ้าย ส่วนหน้า A ถูกขีดฆ่า เหลือให้อ่านได้แค่ \"ศุกร์... 98\"",
+            "en": "The label on side B says “Do not play”, in writing that slants left. Side A has been crossed out. All one can still read is “Friday... 98”"
+          },
+          "act": "look"
+        },
+        {
+          "id": "letters",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "จดหมาย 36 ฉบับ",
+            "en": "Thirty-six letters"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ฉบับบนสุดของกอง ขอบกระดาษนิ่มเพราะมีคนหยิบขึ้นมาแล้ววางลงบ่อยๆ เดือนละฉบับ สามปี ผู้ส่ง: ชื่น เรือนจำกลาง ทุกฉบับยังไม่ได้เปิด",
+            "en": "The top one of a pile. Its edges have gone soft, from being picked up and put down again. One a month, for three years. Sender: Chuen, Central Prison. Not one has been opened"
+          },
+          "as": "paper",
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "under",
+      "name": {
+        "th": "ใต้เสียงเพลง",
+        "en": "Underneath the song"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ตรงท่อนที่คุณหยุดหายใจ มีเสียงผู้ชายพูดเบาๆ อยู่ข้างใต้ \"...ดำรง... ดำรงไม่กล้า...\" แล้วคุณก็ขึ้นท่อนฮุก",
+            "en": "Where you stop for breath, there is a man’s voice underneath, quite low. “...Damrong... Damrong didn’t dare...” Then you come in with the chorus."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "spooky",
+            "shots": ["closer"],
+            "ms": 5400,
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              },
+              {
+                "who": "cat-somchun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนร้ายรู้จักชื่อเขา มันเยาะเย้ยเขา ดำรงกำหมัด",
+            "en": "The villain knew his name. The villain mocked him. Damrong clenched his fist."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว (สั้นๆ แปลว่า: อืม... แบบนั้นก็ได้)",
+            "en": "Meow. (A short one. Meaning: well... if you say so.)"
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหันมาถามผู้ช่วย ว่าไปเอาเพลงเก่าเพลงนั้นมาจากไหน",
+            "en": "He turned and asked the assistant where one picks up an old song like that."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ได้ยินจากเจ้านายไง ฮัมทุกคืนตอนล้างแก้ว",
+            "en": "From you. You hum it every night when you wash your cup."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดำรงไม่ร้องเพลง",
+            "en": "Damrong does not sing."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือเวลาแปดชั่วโมง ต้องรู้ให้ได้ว่าใต้เพลงของคุณ ผู้ชายคนนั้นพูดว่าอะไร",
+          "en": "Eight hours left. You need to know what that man is saying underneath you."
+        },
+        "options": [
+          {
+            "id": "to-studio",
+            "label": {
+              "th": "ไปหาคนที่แยกเสียงออกจากเพลงได้",
+              "en": "Somebody who can lift a voice out of a song"
+            },
+            "next": "studio",
+            "reply": {
+              "say": {
+                "th": "มีอยู่คนเดียวในเมืองนี้ เขาไม่ชอบคน ดำรงเข้าใจเขาดี",
+                "en": "There was only one in this town. He did not like people. Damrong understood him well."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-lane",
+            "label": {
+              "th": "ไปถามเจ๊จุ๋มปี๋ เจ๊ได้ยินทุกอย่างในซอยนี้",
+              "en": "Ask Jumpee. She’s heard everything that ever happened in this lane"
+            },
+            "next": "lane",
+            "reply": {
+              "say": {
+                "th": "ดำรงกลัวผู้หญิงคนเดียวในโลก เธอขายลูกชิ้น",
+                "en": "There was one woman in the world Damrong feared. She sold fishballs."
+              },
+              "who": "detective-damrong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "studio",
+      "name": {
+        "th": "ห้องอัดของตะวัน",
+        "en": "Tawan’s studio"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "เบาๆ... (ฟัง) ...ใครร้อง",
+            "en": "Quietly... (listens) ...Who’s singing?"
+          },
+          "who": "tawan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "tawan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ศิลปินรับเชิญ",
+            "en": "A guest artist."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เสียใจด้วยนะ (หมุนปุ่ม) ข้างใต้มีสี่เสียง ฝน แมว ผู้ชายหนึ่งคน กับพัดลมที่ส่ายสุดแล้วดังแกร๊ก",
+            "en": "...I’m sorry for your loss. (turns a knob) Four things underneath. Rain. A cat. One man. And a fan that goes “clack” at the end of its swing."
+          },
+          "who": "tawan",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาพูดชิดไมค์มาก เหมือนนั่งกอดเครื่องอยู่คนเดียว แล้วเขาก็... ไม่ได้เยาะเย้ยนะ",
+            "en": "He’s right up against the microphone. Like a man sitting alone with his arms round the machine. And he isn’t... mocking anybody."
+          },
+          "who": "tawan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงแบบนี้เขาเรียกว่าร้องไห้",
+            "en": "That sound is what’s called crying."
+          },
+          "who": "tawan",
+          "pose": "neutral",
+          "stage": {
+            "ms": 3800,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดำรงเดินไปดูหน้าต่าง หน้าต่างน่าสนใจมาก",
+            "en": "Damrong went over to look at the window. It was a very interesting window."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตะวันมองหลังดำรง แล้วมองคุณ แล้วเลื่อนที่อุดหูมาให้",
+          "en": "Tawan looks at Damrong’s back, then at you. He slides a pair of earplugs across the desk."
+        },
+        "options": [
+          {
+            "id": "what-says",
+            "label": {
+              "th": "เขาพูดว่าอะไรอีก",
+              "en": "What else does he say?"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "\"ห้องสาม\" ...แล้วเธอก็ขึ้นคีย์สูง ฉันขอโทษแทนหูตัวเอง",
+                "en": "“Room three.” ...Then you go for the high note. My ears would like a word."
+              },
+              "who": "tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "whose-fan",
+            "label": {
+              "th": "พัดลมแกร๊กแบบนั้น ฉันเคยได้ยินที่ไหนนะ",
+              "en": "A fan with a clack... now where have I heard one of those"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "พัดลมในเมืองนี้ก็ดังแกร๊กทั้งนั้นแหละ ดำรงรีบบอก เร็วไปนิด",
+                "en": "Every fan in this town went “clack”, said Damrong. A little too quickly."
+              },
+              "who": "detective-damrong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "my-voice",
+            "label": {
+              "th": "แล้วเสียงฉันล่ะ พูดตรงๆ",
+              "en": "And my voice? Be honest"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "เพี้ยนครึ่งคีย์พอดีเป๊ะ... คนเราไม่เพี้ยนเป๊ะแบบนี้เองหรอก ต้องมีคนสอนมา",
+                "en": "Exactly half a key flat... Nobody is that exact by nature. You learnt it from somebody."
+              },
+              "who": "tawan",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lane",
+      "name": {
+        "th": "หน้าแผงเจ๊จุ๋มปี๋",
+        "en": "Jumpee’s stand"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ข่าวด่วน! ผู้ช่วยนักสืบเสียงหลงเจ็ดคืนรวด! ชาวซอยร้องขอความเป็นธรรม!",
+            "en": "STOP PRESS! ASSISTANT OFF KEY SEVEN NIGHTS RUNNING! LANE DEMANDS JUSTICE!"
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "vendor-jumpee",
+                "spot": "right"
+              },
+              {
+                "who": "detective-damrong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดำรงขอซื้อความเงียบหนึ่งไม้",
+            "en": "Damrong asked for one stick of silence."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พาดหัวรอง! ไม้ละสิบ! น้ำจิ้มแยก! ...แต่เพลงนั้นน่ะ เจ๊ไม่ได้ยินมาสามปีแล้วนะ",
+            "en": "PAGE TWO! TEN BAHT A STICK, SAUCE EXTRA! ...That song, though. I hadn’t heard that in three years."
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อก่อนมาเป็นเสียงคู่! ทุกวันศุกร์! ลงจากรถเที่ยวสุดท้าย ร้องลั่นซอย! คนนึงเสียงทอง อีกคนเพี้ยนครึ่งคีย์ตลอด!",
+            "en": "Used to be a DUET! Every Friday! Off the last bus and all the way down the lane! One golden voice! The other, half a key flat, always!"
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกคนคือใคร",
+            "en": "Who was the other one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่แว่นดำตอนเที่ยงคืน! ใครจะไปเห็นหน้า! (เบาลง) ...เจ๊ก็ไม่เคยพิมพ์นะ เรื่องนั้น",
+            "en": "Sunglasses at midnight! Who could see his face! (lower) ...I never did print that one."
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "vendor-jumpee",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดำรงค่อยๆ เอามือปิดแว่นดำบนหัวตัวเอง เหมือนไม่มีใครมองอยู่",
+          "en": "Very slowly Damrong puts a hand over the sunglasses on his own head, like a man whom nobody is looking at."
+        },
+        "options": [
+          {
+            "id": "correct-him",
+            "label": {
+              "th": "เจ้านาย ในบทนี้ใครใส่แว่นดำบ้าง",
+              "en": "Boss. In this film of yours, who wears sunglasses?"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "...ตัวประกอบ",
+                "en": "...An extra."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "where-from",
+            "label": {
+              "th": "พวกเขาไปร้องกันที่ไหนมา",
+              "en": "Where had they been singing?"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "คาราโอเกะหัวมุม! ห้องสาม! ห้องเดิม! เพลงเดิม!",
+                "en": "The karaoke on the corner! ROOM THREE! Same room! Same song!"
+              },
+              "who": "vendor-jumpee",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "buy-headline",
+            "label": {
+              "th": "ซื้อพาดหัวหน่อย \"ผู้ช่วยเสียงดีขึ้นทุกคืน\"",
+              "en": "I’ll buy a headline: ASSISTANT IMPROVING NIGHTLY"
+            },
+            "next": "karaoke",
+            "reply": {
+              "say": {
+                "th": "หนังสือพิมพ์นี้ไม่ลงข่าวเท็จ!",
+                "en": "THIS PAPER DOES NOT PRINT LIES!"
+              },
+              "who": "vendor-jumpee",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lane-wall",
+          "asset": "prop.wall-phone",
+          "name": {
+            "th": "โทรศัพท์สาธารณะ",
+            "en": "The public telephone"
+          },
+          "x": 80,
+          "y": 80,
+          "size": 12,
+          "note": {
+            "th": "ยกหูแล้วยังมีสัญญาณ ข้างในช่องคืนเหรียญมีเหรียญค้างอยู่ เหมือนใครตั้งใจจะโทรแล้วไม่ได้โทร",
+            "en": "There is still a tone. In the slot lies a coin, as if somebody had meant to make a call and then had not"
+          },
+          "act": "listen"
+        },
+        {
+          "id": "old-news",
+          "asset": "prop.newspaper",
+          "name": {
+            "th": "หนังสือพิมพ์เก่าสามปี",
+            "en": "A paper from three years ago"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"คดีเงินผ้าป่า: ชื่นโดนสี่ปี อ้างว่าร้องคาราโอเกะกับเพื่อน พยานปากเดียวให้การว่า ไม่ได้อยู่ด้วย\" ชื่อพยานถูกน้ำจิ้มหยดทับ",
+            "en": "“TEMPLE FUND: FOUR YEARS FOR CHUEN. Said he was at karaoke with a friend. Only witness: ‘I was not there.’” Sauce has dripped on the name of the witness"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "karaoke",
+      "name": {
+        "th": "คาราโอเกะ ห้องสาม",
+        "en": "Karaoke, Room 3"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ยินดีต้อนรับกลับค่ะ ลูกค้าประจำ ไม่ได้มา หนึ่งพัน หนึ่งร้อย ยี่สิบหกวัน",
+            "en": "Welcome back, valued customer. You have been away for one thousand, one hundred and twenty-six days."
+          },
+          "who": "room-three",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "room-three",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องเสีย ดำรงสรุป",
+            "en": "It was broken, Damrong concluded."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คำโกหก... สามสิบเอ็ดคะแนนค่ะ รับเพลงเดิมไหมคะ",
+            "en": "Lie... Thirty-one points. Would you like the usual song?"
+          },
+          "who": "room-three",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดำรงไม่ร้องเพลง",
+            "en": "Damrong does not sing."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดนตรีขึ้น เขามองเพดาน แต่ปากเขาขยับตามทุกคำ แม้แต่ท่อนที่ไม่มีขึ้นในจอ",
+            "en": "The music starts. He looks at the ceiling. But his lips move with every word, even in the verse that is not on the screen."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์สองตัววางคู่กันบนโต๊ะ ตัวหนึ่งพันเทปกาวไว้ ลายมือเอียงซ้าย \"ของชื่น ห้ามแย่งท่อนแรก\"",
+          "en": "Two microphones lie side by side. One has tape round it, and writing that slants left: “Chuen’s. The first verse is HIS.”"
+        },
+        "options": [
+          {
+            "id": "duet",
+            "label": {
+              "th": "(ยื่นไมค์อีกตัวให้) ฉันร้องท่อนแรก แล้วใครร้องท่อนสอง",
+              "en": "(holds out the other mic) I’ll take the first verse. Who takes the second?"
+            },
+            "next": "busstop",
+            "reply": {
+              "say": {
+                "th": "(ร้องเบามาก เพี้ยนไปครึ่งคีย์พอดี) ...ดำรงแค่เคลียร์คอ",
+                "en": "(sings, very softly, exactly half a key flat) ...Damrong was clearing his throat."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-machine",
+            "label": {
+              "th": "ครั้งก่อนเขามากับใคร",
+              "en": "Who was he here with last time?"
+            },
+            "next": "busstop",
+            "reply": {
+              "say": {
+                "th": "ขออภัยค่ะ เราไม่เปิดเผยข้อมูลลูกค้า... เขาใส่หูแมวค่ะ",
+                "en": "I am sorry. We never disclose customer data... He wore cat ears."
+              },
+              "who": "room-three",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "score-me",
+            "label": {
+              "th": "ให้คะแนนข้ออ้างฉันหน่อย \"แมวกดปุ่มอัด\"",
+              "en": "Score my excuse: “The cat pressed record”"
+            },
+            "next": "busstop",
+            "reply": {
+              "say": {
+                "th": "เก้าสิบสี่คะแนนค่ะ ลูกคอดี มีความจริงผสมอยู่",
+                "en": "Ninety-four points. Lovely vibrato. Contains traces of truth."
+              },
+              "who": "room-three",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "room-three",
+          "believed": {
+            "next": "busstop",
+            "reply": {
+              "say": {
+                "th": "แปดสิบเก้าคะแนนค่ะ ผู้ฟังข้างๆ แอบยิ้ม",
+                "en": "Eighty-nine points. The gentleman beside you smiled."
+              },
+              "who": "room-three",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            }
+          },
+          "doubted": {
+            "next": "busstop",
+            "reply": {
+              "say": {
+                "th": "สิบสองคะแนนค่ะ กรุณาหยอดเหรียญแล้วลองใหม่",
+                "en": "Twelve points. Please insert a coin and try again."
+              },
+              "who": "room-three",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "strip",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "รูปถ่ายจากตู้",
+            "en": "A photo strip"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ผู้ชายสองคนใส่หูแมว คนหนึ่งหัวเราะจนตาหาย อีกคนเอาไมค์บังหน้า ใส่แว่นดำ",
+            "en": "Two men in cat ears. One is laughing so hard his eyes have gone. The other hides behind his microphone, in sunglasses"
+          },
+          "as": "look",
+          "act": "look"
+        },
+        {
+          "id": "bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จติดใต้โต๊ะ",
+            "en": "A bill stuck under the table"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ห้อง 3 ศุกร์ 23:10–00:40 สองที่ เพลงเดิม 7 รอบ เช่าหูแมว 2 อัน\" เงินผ้าป่าหายตอน 23:40",
+            "en": "“Room 3, Friday 23:10 to 00:40, two persons, same song x 7, cat ears x 2.” The temple money went at 23:40"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "busstop",
+      "name": {
+        "th": "ท่ารถ เที่ยวสุดท้ายไปแล้ว",
+        "en": "The bus stop, after the last bus"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกวันศุกร์ ชื่นลงรถเที่ยวสุดท้ายตรงนี้ พร้อมขนมครกสองกล่อง กล่องหนึ่งไม่ใส่ต้นหอม",
+            "en": "Every Friday Chuen got off the last bus, right here, with two boxes of coconut cakes. One without spring onions."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครไม่กินต้นหอม",
+            "en": "Who doesn’t like spring onions?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตัวเอกของเรื่อง",
+            "en": "...The hero of the picture."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนอื่นบอกว่าดำรงพูดจาประหลาด ชื่นบอกว่า \"พากย์ต่อสิ กำลังสนุก\" แล้วก็นั่งเป็นคนดูให้",
+            "en": "People said Damrong talked strangely. Chuen said, “Go on, it’s getting good.” And he’d sit down and be the audience."
+          },
+          "who": "detective-damrong",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ววันหนึ่งในศาล มีพยานคนหนึ่งบอกว่า คืนนั้นไม่ได้อยู่กับชื่น ดำรงตามหาคนคนนั้นมาสามปี",
+            "en": "Then one day in court a witness said he had not been with Chuen that night. Damrong had been hunting that man for three years."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5000,
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถเที่ยวสุดท้ายไปนานแล้ว แต่เขายังเว้นที่นั่งข้างๆ ไว้หนึ่งที่",
+          "en": "The last bus is long gone. He has still left one seat free beside him."
+        },
+        "options": [
+          {
+            "id": "witness-name",
+            "label": {
+              "th": "พยานคนนั้นชื่ออะไร",
+              "en": "What was the witness’s name?"
+            },
+            "next": "friday",
+            "reply": {
+              "say": {
+                "th": "ฝนดังมาก ดำรงไม่ได้ยินคำถาม",
+                "en": "The rain was very loud. Damrong did not hear the question."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-down",
+            "label": {
+              "th": "(นั่งลงข้างๆ) พากย์ต่อสิ กำลังสนุก",
+              "en": "(sits down beside him) Go on. It’s getting good"
+            },
+            "next": "friday",
+            "reply": {
+              "say": {
+                "th": "(มองคุณนานมาก) ...ฉากนี้ไม่มีในบท",
+                "en": "(looks at you for a very long time) ...That was not in the script."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "onions",
+            "label": {
+              "th": "เมื่อวานเจ้านายเขี่ยต้นหอมให้แมวทั้งชาม",
+              "en": "Yesterday you picked out every spring onion and gave them to the cat"
+            },
+            "next": "friday",
+            "reply": {
+              "say": {
+                "th": "แมวชอบต้นหอม ดำรงยืนยัน แมวไม่ได้ยืนยัน",
+                "en": "The cat loved spring onions, Damrong maintained. The cat did not maintain it."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "friday",
+      "name": {
+        "th": "ศุกร์นั้น พากย์โดยดำรง",
+        "en": "That Friday, as narrated by Damrong"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนนั้น ในห้องสาม มีชื่นอยู่คนเดียว",
+            "en": "That night there was nobody in Room 3 but Chuen."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "memory",
+            "music": "romantic",
+            "shots": ["blur", "closer"],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "far-left"
+              },
+              {
+                "who": "chuen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "สามปีก่อน 23:38 น.",
+              "en": "Three years ago, 23:38"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่ดีๆ สิ หูแกเบี้ยว",
+            "en": "Put them on properly. Your ears are crooked."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "sound": "laugh"
+            },
+            "moves": [
+              {
+                "who": "chuen",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -14,
+                    "y": 0,
+                    "size": 104
+                  },
+                  {
+                    "at": 0.9,
+                    "x": -14,
+                    "y": 0,
+                    "size": 104,
+                    "tilt": -3
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ชื่นชอบพูดคนเดียว",
+            "en": "Chuen often talked to himself."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมทั้งสองท่านนะคะ",
+            "en": "Are you both ready, gentlemen?"
+          },
+          "who": "room-three",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "stand": [
+              {
+                "who": "room-three",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตู้รุ่นนั้นนับเลขไม่เก่ง",
+            "en": "That model never could count."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่อนสองของแกนะ... อย่าหนีล่ะ",
+            "en": "The second verse is yours... Don’t you run out on me."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ภาพค้างอยู่ตรงนั้น คนพากย์ไม่ยอมพากย์ต่อ",
+            "en": "The picture stops there. The narrator will not go on."
+          },
+          "stage": {
+            "cut": "none",
+            "effects": [
+              {
+                "id": "glitch",
+                "power": "soft"
+              }
+            ],
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "chuen",
+                "spot": "away"
+              },
+              {
+                "who": "room-three",
+                "spot": "away"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝนตกบนหลังคาท่ารถ เขายังมองไปที่ที่นั่งว่าง ฉากนี้คุณค้านได้ทั้งฉาก",
+          "en": "Rain on the roof of the bus stop. He is still looking at the empty seat. There is not a line in that scene you could not object to."
+        },
+        "options": [
+          {
+            "id": "two-mics",
+            "label": {
+              "th": "อยู่คนเดียว แล้วทำไมถือไมค์สองตัว",
+              "en": "If he was alone, why were there two microphones?"
+            },
+            "next": "retake",
+            "reply": {
+              "say": {
+                "th": "ชื่นเป็นคนมือใหญ่",
+                "en": "He had very large hands."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "whose-ears",
+            "label": {
+              "th": "หูใครเบี้ยว",
+              "en": "Whose ears were crooked?"
+            },
+            "next": "retake",
+            "reply": {
+              "say": {
+                "th": "(มือยกขึ้นไปแตะหัวตัวเอง แล้วรีบเอาลง) ...ไม่ปรากฏ",
+                "en": "(his hand goes up to his own head, and comes down fast) ...The record does not say."
+              },
+              "who": "detective-damrong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "rest",
+            "label": {
+              "th": "ไม่ต้องพากย์ก็ได้นะ พักก่อน",
+              "en": "You don’t have to narrate. Take a rest"
+            },
+            "next": "retake",
+            "reply": {
+              "say": {
+                "th": "ดำรงขอบคุณผู้ช่วย ในใจ ...ดังไปหน่อย",
+                "en": "Damrong thanked his assistant, silently. ...A little too loudly."
+              },
+              "who": "detective-damrong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "retake",
+      "name": {
+        "th": "อัดใหม่ เทคที่หนึ่ง",
+        "en": "Take one"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลือห้าชั่วโมง ดำรงมีแผน แผนของเขาไม่เคยผิดกฎหมาย มันแค่ไม่ค่อยถูก",
+            "en": "Five hours left. Damrong had a plan. His plans were never against the law. They just weren’t exactly for it."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "mood": "rain",
+            "music": "action",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "03:38 น.",
+              "en": "03:38"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ช่วยจะเล่นเป็นคนร้าย แล้วอัดใหม่ทั้งม้วน",
+            "en": "The assistant would play the villain, and they would record the whole thing again."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ใส่ไมค์) ฮ่า ฮ่า ฮ่า ข้าเองแหละคนร้าย",
+            "en": "(into the microphone) Ha, ha, ha. It is I, the villain."
+          },
+          "who": "you",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ใช่ เขาไม่หัวเราะ เขาพูดเบากว่านั้น แล้วไปหยุดตรงคำว่า \"ท่อนสอง\" สี่วินาที",
+            "en": "No. He does not laugh. He says it more quietly than that. And he stops at “the second verse”. For four seconds."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วไงต่อ",
+            "en": "And then?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลืนน้ำลาย สูดหายใจ แล้วแมวเดินผ่าน",
+            "en": "He swallows. He breathes in. Then a cat walks past."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว (แปลว่า: นั่นฉันเอง)",
+            "en": "Meow. (Meaning: that was me.)"
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cat-somchun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ดำรงเดาเอา",
+            "en": "...Damrong was guessing."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "\"เอาใหม่\" เขาบอก แต่ไม่ได้มองคุณ มองไมค์",
+          "en": "“Again,” he says. He is not looking at you. He is looking at the microphone."
+        },
+        "options": [
+          {
+            "id": "guessing",
+            "label": {
+              "th": "เดาแม่นถึงวินาทีเลยนะ เจ้านาย",
+              "en": "That’s a guess good to the second, boss"
+            },
+            "next": "sideb",
+            "reply": {
+              "say": {
+                "th": "ดำรงเป็นนักสืบที่เก่งมาก เขารู้หลายเรื่องที่ไม่อยากรู้",
+                "en": "Damrong was a very good detective. He knew a great many things he would rather not."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "motive",
+            "label": {
+              "th": "ตัวร้ายต้องมีปม เขาทำไปทำไม",
+              "en": "A villain needs a motive. Why did he do it?"
+            },
+            "next": "sideb",
+            "reply": {
+              "say": {
+                "th": "เขาไม่ใช่ตัวร้าย ...ดำรงหมายถึง เขาไม่ใช่นักแสดง",
+                "en": "He was not a villain. ...Not an actor, Damrong meant."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "forgery",
+            "label": {
+              "th": "เจ้านาย นี่เขาเรียกว่าปลอมหลักฐาน",
+              "en": "Boss, the word for this is forgery"
+            },
+            "next": "sideb",
+            "reply": {
+              "say": {
+                "th": "เมี้ยววววว (แปลว่า: ขอทนายอีกคน)",
+                "en": "Meeeeow. (Meaning: make that two lawyers.)"
+              },
+              "who": "cat-somchun",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sideb",
+      "name": {
+        "th": "เทปยังไม่หมดม้วน",
+        "en": "There is more tape"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ส้มฉุนกระโดดขึ้นโต๊ะ นอนลง ปุ่มเล่นดังแป๊ก คุณร้องจบรอบที่เจ็ด... แต่เทปยังหมุนต่อ",
+            "en": "Somchun jumps on the desk and lies down. The play button clicks. You finish round seven... and the tape goes on turning."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "cat-somchun",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "04:32 น.",
+              "en": "04:32"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงในเทป) ...คืนนั้นดำรงอยู่กับชื่น ดำรงร้องท่อนสอง",
+            "en": "(on the tape) ...That night Damrong was with Chuen. Damrong sang the second verse."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "through": "phone",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในเทป พัดลมดังแกร๊ก ในห้อง พัดลมดังแกร๊ก",
+            "en": "On the tape, a fan goes “clack”. In the room, a fan goes “clack”."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.3
+              },
+              {
+                "id": "knock",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนในเทปเป็นใครก็ไม่รู้ ดำรงไม่เคยพบเขามาก่อน",
+            "en": "There was no telling who the man on the tape was. Damrong had never met him."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Meow."
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครั้งนี้แมวไม่ได้แปลให้ เขายืนหันหลัง ไหล่ขยับ เป็นตอนที่บทบรรยายควรจะมีอะไรสักประโยค",
+          "en": "This time nobody translates the cat. He stands with his back to you, and his shoulders move. This is where the narrator ought to say something."
+        },
+        "options": [
+          {
+            "id": "say-i",
+            "label": {
+              "th": "เล่าใหม่อีกรอบนะ แต่คราวนี้ห้ามใช้คำว่า \"ดำรง\"",
+              "en": "Tell it again. Only this time, you’re not allowed to say “Damrong”"
+            },
+            "next": "say",
+            "reply": {
+              "say": {
+                "th": "คืนนั้น ดะ... (เงียบ) ...คืนนั้น...",
+                "en": "That night, Dam... (silence) ...That night..."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "flip",
+            "label": {
+              "th": "เทปมีสองหน้านะ หน้า A ที่ขีดฆ่าไว้คืออะไร",
+              "en": "A tape has two sides. What’s on side A, the one you crossed out?"
+            },
+            "next": "sidea",
+            "reply": {
+              "say": {
+                "th": "อย่า—",
+                "en": "Don’t—"
+              },
+              "who": "detective-damrong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["sides"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sing-over",
+            "label": {
+              "th": "ม้วนนี้ยังเหลือที่ว่าง... อยากให้ฉันร้องทับอีกเพลงไหม",
+              "en": "There’s tape left... Would you like me to sing over the rest?"
+            },
+            "next": "over",
+            "reply": {
+              "say": {
+                "th": "ดำรงไม่ตอบ ...ซึ่งเป็นคำตอบ",
+                "en": "Damrong gave no answer. ...Which was an answer."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": -1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "detective-damrong",
+          "believed": {
+            "next": "say",
+            "reply": {
+              "say": {
+                "th": "(ถอดแว่นดำออกจากหัว วางลงบนโต๊ะ)",
+                "en": "(takes the sunglasses off his head and puts them on the desk)"
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            }
+          },
+          "doubted": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ดำรงมองนาฬิกา มันเป็นวิธีที่ดีในการไม่มองคน",
+                "en": "Damrong looked at the clock. It was a good way of not looking at a person."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "over",
+      "name": {
+        "th": "เพลงที่แปด",
+        "en": "The eighth song"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดงติด คุณร้องเพลงที่แปด เขาไม่ห้าม แค่ยืนมองเทปหมุน จนเสียงข้างใต้หายไปทีละคำ",
+            "en": "The red light goes on. You sing an eighth song. He does not stop you. He watches the reels turn, until the voice underneath is gone, one word at a time."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้องดีขึ้นนะ... ดำรงบอก",
+            "en": "You’re getting better... said Damrong."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "holding"
+      }
+    },
+    {
+      "id": "say",
+      "name": {
+        "th": "ท่อนที่ไม่มีในบท",
+        "en": "The part not in the script"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "...ผม...",
+            "en": "...I..."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 3800,
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมร้องท่อนสอง ทุกวันศุกร์ เจ็ดรอบ ใส่หูแมวด้วย",
+            "en": "I sang the second verse. Every Friday. Seven times. In cat ears."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนั้นทนายถามว่า อยู่กับเขาไหม ทั้งศาลหันมา ผมใส่สูท ใส่แว่น ผมเป็นดำรง เงามืด...",
+            "en": "The lawyer asked me, were you with him? The whole court turned round. I had the suit on, and the glasses. I was Damrong, Man of Shadows..."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4800,
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมก็เลยบอกว่า... ดำรงไม่ร้องเพลง",
+            "en": "So I said... Damrong does not sing."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชื่นไม่โกรธด้วยนะ มันแค่มองผม แล้วพยักหน้า เหมือนตอนผมร้องผิดคีย์",
+            "en": "He wasn’t even angry. He just looked at me and nodded. The way he did when I came in on the wrong note."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินไปนั่งบนตักเขา เป็นครั้งแรกในรอบสามปี) เมี้ยว",
+            "en": "(climbs into his lap, for the first time in three years) Meow."
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cat-somchun",
+                "spot": "centre"
+              },
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฟ้านอกหน้าต่างเริ่มจาง อีกสี่ชั่วโมงศาลจะเปิด",
+          "en": "Beyond the window the dark is thinning. The court opens in four hours."
+        },
+        "options": [
+          {
+            "id": "stand",
+            "label": {
+              "th": "พูดเหมือนเมื่อกี้เลย แค่นั้นแหละ ฉันนั่งแถวหน้าให้",
+              "en": "Say it just like that. I’ll sit in the front row"
+            },
+            "next": "holding",
+            "reply": {
+              "say": {
+                "th": "...คุณจะเป็นคนดูให้ผมเหรอ",
+                "en": "...You’d be my audience?"
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "proof",
+            "label": {
+              "th": "ถ้าศาลไม่เชื่อว่าร้องเพลงเป็น ก็ร้องให้ฟังเลย",
+              "en": "And if they don’t believe you can sing, sing"
+            },
+            "next": "holding",
+            "reply": {
+              "say": {
+                "th": "ในศาล? ...หูแมวผมยังเก็บไว้อยู่",
+                "en": "In COURT? ...I do still have the ears."
+              },
+              "who": "detective-damrong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "read-letters",
+            "label": {
+              "th": "สามสิบหกฉบับนั่น เปิดก่อนไป",
+              "en": "Those thirty-six letters. Open them before you go"
+            },
+            "next": "holding",
+            "reply": {
+              "say": {
+                "th": "ผมกลัวว่าในนั้นมันจะด่าผม... (หยิบฉบับแรก) ผมกลัวว่ามันจะไม่ด่า",
+                "en": "I was afraid he’d curse me in there... (picks up the first) I was afraid he wouldn’t."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["letters"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sidea",
+      "name": {
+        "th": "หน้า A",
+        "en": "Side A"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณพลิกเทป เสียงซ่า แล้วก็เสียงหัวเราะของผู้ชายสองคน คนหนึ่งบอกว่า \"พร้อมยัง ไอ้เงามืด\"",
+            "en": "You turn the tape over. A hiss, and then two men laughing. One of them says, “Ready, Mister Shadow?”"
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "memory",
+            "music": "romantic",
+            "shots": ["hand"],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงหนึ่งใสเหมือนน้ำ อีกเสียงเพี้ยนไปครึ่งคีย์ ร้องสุดหัวใจ",
+            "en": "One voice as clear as water. The other half a key flat, and singing its heart out."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในเทป) เก้าสิบแปดคะแนนค่ะ วันศุกร์ เวลายี่สิบสามนาฬิกาสี่สิบนาที ยอดเยี่ยมทั้งสองท่าน",
+            "en": "(on the tape) Ninety-eight points. Friday, twenty-three hours forty. Excellent, gentlemen, both of you."
+          },
+          "who": "room-three",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เทปนี่อยู่บนโต๊ะมาตลอดสามปี",
+            "en": "This has been on your desk for three years."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผม... ผมนึกว่าที่ผมทนฟังไม่ได้ เพราะมันเพี้ยน",
+            "en": "I... I thought I couldn’t bear to listen because I was flat."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "holding"
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "หน้าศาล เช้ามืด",
+        "en": "Outside the court, before light"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "ดำรงไม่เข้าไป เขารอตรงนี้ พระเอกหนังเรื่องนี้ชอบยืนตากฝน",
+            "en": "Damrong would not go in. He would wait here. The hero of this picture liked to stand in the rain."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "detective-damrong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "08:41 น.",
+              "en": "08:41"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้านายยืนอยู่ใต้หลังคา",
+            "en": "You’re under a roof."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนังเรื่องนี้งบน้อย",
+            "en": "...It was a low-budget picture."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หัวออกจากกระเป๋าคุณ) เมี้ยว!",
+            "en": "(puts her head out of your bag) Meow!"
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "music": "playful"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เทปอยู่ในมือคุณ เหลืออีกสิบเก้านาที",
+          "en": "The tape is in your hand. Nineteen minutes."
+        },
+        "options": [
+          {
+            "id": "i-know",
+            "label": {
+              "th": "งั้นฉันเป็นพยานเอง ฉันร้องเพลงนี้ได้เพราะใครล่ะ",
+              "en": "Then I’ll be the witness. Who did I learn that song from?"
+            },
+            "next": "holding",
+            "reply": {
+              "say": {
+                "th": "(อ้าปาก แล้วหุบ) ...บทพูดนี้ไม่ใช่ของคุณ",
+                "en": "(opens his mouth, closes it) ...That line isn’t yours."
+              },
+              "who": "detective-damrong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cat-witness",
+            "label": {
+              "th": "แมวอยู่ในห้องทั้งสองคืน เบิกตัวพยานปากแมว",
+              "en": "The cat was there both nights. I call the cat"
+            },
+            "next": "holding",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว? (แปลว่า: มีค่าตัวไหม)",
+                "en": "Meow? (Meaning: does it pay?)"
+              },
+              "who": "cat-somchun",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-word",
+            "label": {
+              "th": "บันไดสิบสองขั้น กับคำสั้นๆ คำเดียว ลองพูดตรงนี้ก่อน",
+              "en": "Twelve steps and one very short word. Try it out here first"
+            },
+            "next": "say",
+            "reply": {
+              "say": {
+                "th": "...ไม่มีใครดูอยู่ใช่ไหม",
+                "en": "...Nobody’s watching, are they?"
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hand-in",
+            "label": {
+              "th": "งั้นฉันเอาเทปไปส่งเอง ที่เหลือให้ศาลฟัง",
+              "en": "I’ll just hand in the tape. Let the court listen"
+            },
+            "next": "holding",
+            "reply": {
+              "say": {
+                "th": "ดำรงพยักหน้า เขาพยักหน้าเก่ง",
+                "en": "Damrong nodded. He was good at nodding."
+              },
+              "who": "detective-damrong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": -1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "holding",
+      "name": {
+        "th": "ห้องรอ ใต้ศาล",
+        "en": "The waiting room under the court"
+      },
+      "backdrop": "backdrop.interrogation-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้ช่วยของเขาใช่ไหม... เขายังพูดเป็นหนังอยู่หรือเปล่าครับ",
+            "en": "You’re his assistant, aren’t you... Does he still talk like a film?"
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "dawn",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "chuen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "08:52 น.",
+              "en": "08:52"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตลอดเวลา",
+            "en": "Without a break."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีครับ ผมกลัวว่าเขาจะเลิก (จิบกาแฟ) แล้วต้นหอมล่ะ",
+            "en": "Good. I was afraid he might have stopped. (sips his coffee) And spring onions?"
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ให้แมวหมด",
+            "en": "The cat gets them."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนั้นเขาอยู่ในคอกพยาน เหงื่อหยดลงแว่น ผมก็พยักหน้าให้ บอกว่าไม่เป็นไร... นึกว่าเดี๋ยวเขาก็กลับมาแก้บท",
+            "en": "That day in the witness box the sweat was running down his glasses. So I nodded. Never mind, I meant... I thought he’d come back and fix the line."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามปีนี่... บทยาวเหมือนกันนะครับ",
+            "en": "Three years... It’s been a long rewrite."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ้าหน้าที่เคาะประตู อีกหนึ่งนาที เขาดื่มกาแฟหมดแก้วช้าๆ เหมือนของแพง",
+          "en": "A guard knocks: one minute. He finishes the coffee slowly, as if it were something expensive."
+        },
+        "options": [
+          {
+            "id": "not-angry",
+            "label": {
+              "th": "ไม่โกรธเขาเลยเหรอ",
+              "en": "Aren’t you angry with him?"
+            },
+            "next": "steps",
+            "reply": {
+              "say": {
+                "th": "โกรธสิครับ ทุกวันศุกร์ ...วันอื่นผมยุ่ง",
+                "en": "Of course I am. Every Friday. ...I’m busy the other days."
+              },
+              "who": "chuen",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "never-asked",
+            "label": {
+              "th": "ทำไมไม่เคยถามเขาสักคำ",
+              "en": "Why did you never ask him?"
+            },
+            "next": "steps",
+            "reply": {
+              "say": {
+                "th": "ถามแล้วเขาก็ต้องตอบ... ผมไม่อยากให้เขาต้องนั่งคิดข้ออ้าง",
+                "en": "Then he’d have had to answer... I didn’t want him sitting there making up an excuse."
+              },
+              "who": "chuen",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "whose-song",
+            "label": {
+              "th": "เพลงนั้นใครเป็นคนเลือก",
+              "en": "Which of you picked that song?"
+            },
+            "next": "steps",
+            "reply": {
+              "say": {
+                "th": "เขาครับ ทุกครั้ง... เขาบอกคนอื่นว่าผมเลือกใช่ไหม",
+                "en": "Him. Every time... He’s told people it was me, hasn’t he?"
+              },
+              "who": "chuen",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "steps",
+      "name": {
+        "th": "บันไดศาล สิบสองขั้น",
+        "en": "Twelve steps up to the court"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "ข่าวด่วน! คดีชื่นเปิดใหม่เก้าโมง! ลูกชิ้นลดเหลือเก้าบาท!",
+            "en": "STOP PRESS! CHUEN CASE REOPENS AT NINE! FISHBALLS DOWN TO NINE BAHT!"
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "stand": [
+              {
+                "who": "vendor-jumpee",
+                "spot": "right"
+              },
+              {
+                "who": "detective-damrong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "08:58 น.",
+              "en": "08:58"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบสองขั้น... ครั้งก่อนเดินลงมาเร็วมาก",
+            "en": "Twelve steps... Went down them very fast, last time."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นให้หนึ่งไม้) กินซะ หน้าซีดเป็นกระดาษหนังสือพิมพ์เลย",
+            "en": "(holds out a stick) Eat. You’re as white as newsprint."
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-jumpee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่ใส่ต้นหอมนะ",
+            "en": "...No spring onions?"
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ย่ะ! รู้มาตั้งแต่เดินลงซอยมากับเขาคืนแรกแล้ว!",
+            "en": "I KNOW! I’ve known since the first night you two came singing down my lane!"
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเคี้ยวอยู่นานมาก ตามองบันไดขั้นแรก",
+            "en": "He chews for a very long time, looking at the first step."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "effects": [],
+            "ms": 3800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "court"
+      }
+    },
+    {
+      "id": "court",
+      "name": {
+        "th": "เก้าโมงตรง",
+        "en": "Nine o’clock"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ไง ไอ้เงามืด... ตีนกาขึ้นแล้วนี่",
+            "en": "Well, Mister Shadow... You’ve got wrinkles."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "chuen",
+                "spot": "centre"
+              },
+              {
+                "who": "detective-damrong",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายืนอยู่แค่ตรงประตูหลังห้อง และเป็นครั้งแรกที่ไม่มีใครพากย์อะไรเลย",
+            "en": "He has got no further than the door at the back. And for the first time there is no narration at all."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พากย์สิ กำลังสนุก",
+            "en": "Go on, then. It’s getting good."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "detective-damrong",
+    "backdrop": "backdrop.noir-detective-office"
+  },
+  "endings": [
+    {
+      "id": "side-a",
+      "title": {
+        "th": "หน้า A",
+        "en": "Side A"
+      },
+      "text": {
+        "th": "ศาลฟังเทปทั้งหน้า ไม่มีใครขอให้ปิด ผู้พิพากษาเคาะนิ้วตามจังหวะ วันศุกร์ ยี่สิบสามนาฬิกาสี่สิบ ชื่นได้กลับบ้านเย็นนั้น เขาไม่ได้พูดว่ายกโทษให้ เขาแค่ขึ้นท่อนแรก แล้วหยุด รอ",
+        "en": "The court plays the whole side. Nobody asks for it to be stopped, and the judge’s finger keeps time. Friday, twenty-three forty. Chuen goes home that evening. He does not say “I forgive you”. He sings the first verse, and stops, and waits."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ท่อนสอง เพี้ยนครึ่งคีย์ ดังลั่นท่ารถ)",
+            "en": "(the second verse, half a key flat, at the top of his voice)"
+          },
+          "who": "detective-damrong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "rain",
+            "music": "romantic",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพี้ยนเหมือนเดิมเลยว่ะ",
+            "en": "Still flat."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["flip"]
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "the-second-verse",
+      "title": {
+        "th": "ผมร้องท่อนสอง",
+        "en": "I Sang the Second Verse"
+      },
+      "text": {
+        "th": "เขาถอดแว่น มองแถวหน้า แล้วพูดประโยคที่สั้นที่สุดในชีวิต คดีต้องพิจารณาใหม่ อีกสี่เดือนชื่นถึงได้ออกมา ศุกร์แรกที่ท่ารถ ไม่มีใครพากย์อะไรเลย มีแค่ขนมครกสองกล่อง กล่องหนึ่งไม่ใส่ต้นหอม",
+        "en": "He takes off the glasses, looks at the front row, and says the shortest line of his life. The case is reopened. It takes four more months. On the first Friday at the bus stop nobody narrates anything. There are two boxes of coconut cakes. One is without spring onions."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "สามปีนะ",
+            "en": "Three years."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครับ",
+            "en": "...Yes."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นกล่องให้) กินก่อน เดี๋ยวเย็น ค่อยด่า",
+            "en": "(hands him the box) Eat, before it gets cold. I’ll shout at you after."
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["stand"]
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "exhibit-cat-ears",
+      "title": {
+        "th": "วัตถุพยาน: หูแมวหนึ่งคู่",
+        "en": "Exhibit One: Cat Ears"
+      },
+      "text": {
+        "th": "เขาร้องในคอกพยาน ใส่สูท ใส่หูแมว ครบเจ็ดรอบ พอถึงรอบที่สี่อัยการขอยอมรับข้อเท็จจริงทุกข้อ ศาลบันทึกว่า ความเพี้ยนระดับนี้ปลอมแปลงไม่ได้",
+        "en": "He sings in the witness box, in his suit, in cat ears, all seven rounds. By the fourth the prosecutor offers to concede everything. The court finds that nobody could fake being that flat."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ข่าวด่วน! นักสืบเสียงหลงช่วยเพื่อนพ้นคุก! หูแมวขาดตลาดทั้งซอย!",
+            "en": "STOP PRESS! FLAT DETECTIVE SINGS FRIEND TO FREEDOM! LANE SELLS OUT OF CAT EARS!"
+          },
+          "who": "vendor-jumpee",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["proof"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "thirty-six-letters",
+      "title": {
+        "th": "จดหมายฉบับที่ 37",
+        "en": "The Thirty-Seventh Letter"
+      },
+      "text": {
+        "th": "ไม่มีฉบับไหนด่าเขาเลย ทุกฉบับเล่าว่าวันนี้ในโรงอาหารมีอะไรกิน และลงท้ายเหมือนกันหมด \"ตอนต่อไปล่ะ\" ดำรงขึ้นให้การโดยกอดทั้งกองไว้กับอก แล้วเริ่มต้นว่า \"ชื่นครับ ผมตอบช้าไปหน่อย\"",
+        "en": "Not one of them curses him. Each tells him what there was for dinner, and all end the same way: “So what happens next?” He goes into the witness box hugging the pile, and begins: “Dear Chuen. Sorry this is late.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "กำลังสนุกเลย... ตอนต่อไปล่ะ",
+            "en": "It’s just getting good... So what happens next?"
+          },
+          "who": "chuen",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["read-letters"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "that-line-is-mine",
+      "title": {
+        "th": "บทพูดนี้ของผม",
+        "en": "That Line Is Mine"
+      },
+      "text": {
+        "th": "คุณยืนขึ้นและเริ่มร้องท่อนแรก บอกศาลว่าเรียนมาจากคนที่ฮัมตอนล้างแก้ว พอถึงท่อนสองคุณหยุด ทั้งห้องเงียบ แล้วจากประตูหลังสุด มีเสียงเพี้ยนครึ่งคีย์ ร้องต่อ เดินเข้ามาเรื่อยๆ",
+        "en": "You stand up and sing the first verse. You learnt it, you tell the court, from a man who hums over the washing-up. At the second verse you stop. Nobody moves. Then, from the door at the back, half a key flat, somebody goes on with it, coming nearer."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอแก้คำให้การครับ เมื่อสามปีก่อน... ผมร้องเพลง",
+            "en": "I should like to correct my statement. Three years ago... I did sing."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["i-know"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "cat-testifies",
+      "title": {
+        "th": "พยานปากแมว",
+        "en": "The Cat Takes the Stand"
+      },
+      "text": {
+        "th": "ส้มฉุนขึ้นคอกพยาน เดินผ่านทุกคนในศาล แล้วไปนั่งบนตักคนเดียวที่ก้มหน้าอยู่แถวหลังสุด ทนายขอให้บันทึกว่าพยานชี้ตัวแล้ว ดำรงเงยหน้าขึ้น พูดคำว่า \"ผม\" ออกมาดังกว่าที่ตั้งใจ ค่าตัวแมวเป็นปลาทูสามปี",
+        "en": "Somchun walks past everybody in the courtroom and climbs into the lap of the one man in the back row who is hiding his face. Let the record show, says the lawyer, that the witness has identified him. Damrong looks up and says “I”, louder than he meant to. The cat’s fee is three years of mackerel."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เมี้ยว (แปลว่า: หมดคำถาม)",
+            "en": "Meow. (Meaning: no further questions.)"
+          },
+          "who": "cat-somchun",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cat-witness"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "eighth-song",
+      "title": {
+        "th": "เสียงคุณดีขึ้นทุกคืน",
+        "en": "You Get Better Every Night"
+      },
+      "text": {
+        "th": "เทปที่ส่งศาลมีเพลงลูกทุ่งแปดเพลง ไม่มีเสียงอื่นอีกเลย ชื่นอยู่ต่ออีกหนึ่งปี ดำรงยังล้างแก้วทุกคืน แต่ไม่ฮัมแล้ว เดือนถัดมา จดหมายฉบับที่ 37 มาถึง เขาวางมันลงบนกอง",
+        "en": "The tape that goes to court has eight love songs on it and nothing else. Chuen stays for one more year. Damrong still washes his cup every night. He does not hum any more. Next month letter thirty-seven arrives. He puts it on the pile."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนหยุดแล้ว ...ดำรงไม่ได้สังเกต",
+            "en": "The rain had stopped. ...Damrong did not notice."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4800,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sing-over"]
+      },
+      "backdrop": "backdrop.noir-detective-office"
+    },
+    {
+      "id": "seven-rounds-in-court",
+      "title": {
+        "th": "ศาลฟังครบเจ็ดรอบ",
+        "en": "The Court Hears All Seven Rounds"
+      },
+      "text": {
+        "th": "ศาลเปิดเทป ฟังคุณร้องครบเจ็ดรอบ แล้วพักการพิจารณาไปอีกสามเดือน เพราะพยานในเทปไม่ยอมบอกว่าตัวเองเป็นใคร ชื่นเดินผ่านท่ารถในรถเรือนจำ เห็นคนใส่แว่นดำยืนอยู่ใต้หลังคา เขายกมือให้",
+        "en": "The court plays the tape, sits through all seven rounds, and adjourns for three months, because the man underneath will not say who he is. From the prison van Chuen sees somebody in sunglasses standing under a roof. He raises his hand to him."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ดำรงยกมือตอบ... ช้าไปหนึ่งช่วงตึก",
+            "en": "Damrong waved back... one block too late."
+          },
+          "who": "detective-damrong",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4800,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rainy-bus-stop"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เทป",
+        "en": "tape"
+      },
+      {
+        "th": "ฝน",
+        "en": "rain"
+      },
+      {
+        "th": "แมว",
+        "en": "cat"
+      },
+      {
+        "th": "ลูกทุ่ง",
+        "en": "song"
+      },
+      {
+        "th": "คาราโอเกะ",
+        "en": "karaoke"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ลบ",
+        "en": "erased"
+      },
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "ไม่ได้ตั้งใจ",
+        "en": "accident"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "พัง",
+        "en": "broken"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "side-a": {
+      "th": "ของบางอย่างมีสองหน้า และหน้าที่ถูกขีดฆ่าสำคัญกว่า",
+      "en": "Some things have two sides, and it is the crossed-out one that counts"
+    },
+    "the-second-verse": {
+      "th": "ให้เขาพูดด้วยคำของตัวเอง และมีคนดูหนึ่งคน",
+      "en": "Let him say it in his own words, with an audience of one"
+    },
+    "exhibit-cat-ears": {
+      "th": "ความอายที่หนักสามปี ใช้เวลาวางลงเจ็ดรอบ",
+      "en": "Three years of shame can be put down in seven rounds"
+    },
+    "thirty-six-letters": {
+      "th": "เปิดสิ่งที่เขาไม่กล้าเปิดมาสามปี",
+      "en": "Open what he has not dared to open for three years"
+    },
+    "that-line-is-mine": {
+      "th": "เริ่มท่อนแรกแทนเขา แล้วเว้นท่อนสองไว้",
+      "en": "Begin the first verse for him, and leave the second one open"
+    },
+    "cat-testifies": {
+      "th": "เบิกพยานคนเดียวที่อยู่ในห้องทั้งสองคืน",
+      "en": "Call the only one who was in the room both nights"
+    },
+    "eighth-song": {
+      "th": "ช่วยให้ใครบางคนไม่ต้องพูด",
+      "en": "Help a man not to say it"
+    },
+    "seven-rounds-in-court": {
+      "th": "ปล่อยให้เทปพูดแทนคน",
+      "en": "Let the tape do the talking"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-karaoke-ghost-fake-footage",
+    "line": {
+      "th": "ตู้เพลงห้องสามแจ้งว่า หลังร้านปิดเมื่อคืน มีคนร้องได้หนึ่งร้อยคะแนนเต็ม กล้องไม่เห็นใครเข้าไป",
+      "en": "The machine in Room 3 reports a perfect hundred last night, after closing time. The camera saw nobody go in"
+    }
+  }
+}

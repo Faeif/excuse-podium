@@ -19,6 +19,7 @@ import { JuryRoomClosed } from '../features/phone-jury/JuryRoomClosed.tsx'
 import { SpeakerResult } from '../features/results/SpeakerResult.tsx'
 import { SituationCard, StageShell } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
+import { PhaseSwitcher } from '../features/showtime/PhaseSwitcher.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
 import { RoomStage } from '../features/showtime/RoomStage.tsx'
 import { canThrowSabotage, SabotagePhone } from '../features/showtime/Sabotage.tsx'
@@ -36,7 +37,6 @@ import {
 import { useRoomStream } from '../lib/sse.ts'
 import { readSavedPlayerName } from '../lib/storyFormat.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
-import { Button } from '../ui/Button.tsx'
 import { Card } from '../ui/Card.tsx'
 import { PhonePoster } from '../ui/PhonePoster.tsx'
 import { PhoneShell } from '../ui/PhoneShell.tsx'
@@ -393,21 +393,11 @@ export function PhoneJoinPage() {
         />
 
         {fakeMode && (
-          <nav
-            aria-label={t('pages.phoneJoin.phaseSwitcherAria')}
-            className="sticky bottom-0 z-40 flex flex-wrap items-center justify-center gap-1.5 border-t-2 border-marquee bg-ink/95 px-3 py-2"
-          >
-            {(['LOBBY', 'SABOTAGE', 'RECORD', 'LIVE', 'SHOWTIME'] as const).map((ph) => (
-              <Button
-                key={ph}
-                size="sm"
-                variant={fakePhase === ph ? 'primary' : 'secondary'}
-                onClick={() => setFakePhase(ph)}
-              >
-                {ph}
-              </Button>
-            ))}
-          </nav>
+          <PhaseSwitcher
+            label={t('pages.phoneJoin.phaseSwitcherAria')}
+            phase={fakePhase}
+            onPick={setFakePhase}
+          />
         )}
       </div>
     )
@@ -688,33 +678,11 @@ export function PhoneJoinPage() {
       )}
 
       {fakeMode && (
-        <nav
-          aria-label={t('pages.phoneJoin.phaseSwitcherAria')}
-          className="flex flex-wrap items-center justify-center gap-1.5 rounded-card border-2 border-marquee bg-ink/90 p-2"
-        >
-          {(
-            [
-              'LOBBY',
-              'SABOTAGE',
-              'PREP',
-              'RECORD',
-              'LIVE',
-              'SHOWTIME',
-              'RUNOFF',
-              'RESULTS',
-              'CLOSED',
-            ] as const
-          ).map((ph) => (
-            <Button
-              key={ph}
-              size="sm"
-              variant={fakePhase === ph ? 'primary' : 'secondary'}
-              onClick={() => setFakePhase(ph)}
-            >
-              {ph}
-            </Button>
-          ))}
-        </nav>
+        <PhaseSwitcher
+          label={t('pages.phoneJoin.phaseSwitcherAria')}
+          phase={fakePhase}
+          onPick={setFakePhase}
+        />
       )}
     </PhoneShell>
   )

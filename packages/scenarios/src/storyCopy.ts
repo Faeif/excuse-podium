@@ -9,6 +9,7 @@ import {
 } from '@ep/contracts'
 import { getCase } from './cases.ts'
 import { findsIn } from './finds.ts'
+import { getPlay } from './plays.ts'
 import {
   answerSwings,
   type Bilingual,
@@ -177,6 +178,8 @@ function copiedEndings({ episode, script, field }: Context, goals: Swing): Creat
 
 /** A built-in story in the creators' format, so anyone can start from one and change it. */
 export function copyWrittenStory(id: string, locale: Locale): CreatedStory | null {
+  const play = getPlay(id, locale)
+  if (play) return play.story
   const written = findWrittenStory(id)
   if (!written) return getCase(id, locale)
   const context = contextOf(written.episode, written.script, locale)

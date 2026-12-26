@@ -1,0 +1,3913 @@
+{
+  "title": {
+    "th": "ซ้อมรับปริญญา: ครุยของลำดับที่หนึ่ง",
+    "en": "Graduation Rehearsal: Number One’s Gown"
+  },
+  "tagline": {
+    "th": "ห้านาที สามพันคน กับครุยที่ใหญ่ไปสองเบอร์",
+    "en": "Five minutes, three thousand people, and a gown two sizes too big"
+  },
+  "synopsis": {
+    "th": "ครุยของคุณเปื้อนน้ำปลา เพื่อนเลยหยิบตัวสำรองมาให้ ป้ายหลังคอเขียนว่า \"เหรียญทอง\" อีกสามชั่วโมงคุณต้องขึ้นกล่าวสุนทรพจน์",
+    "en": "There is fish sauce on your gown, so a friend finds you a spare. The label at the back of the neck says “gold medal”. You are giving the speech in three hours."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "pee-tor",
+      "name": {
+        "th": "พี่ต่อ ฝ่ายพิธีการ",
+        "en": "Tor from Ceremonies"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "กาแฟวันละเจ็ดแก้ว ยกนิ้วโป้งให้ทุกคน เชื่อป้ายมากกว่าเชื่อหน้า",
+        "en": "Seven coffees a day and a thumbs-up for everybody. Trusts a label before a face"
+      },
+      "secret": {
+        "th": "กลัวอยู่อย่างเดียว คือพิธีช้า",
+        "en": "Fears one thing only: running late"
+      }
+    },
+    {
+      "id": "ken-cool",
+      "name": {
+        "th": "เคน สายเท่",
+        "en": "Ken the Cool"
+      },
+      "portrait": "character.gen-7f37d1",
+      "about": {
+        "th": "วิ่งเร็วที่สุดในรุ่น จบแบบเฉียดฉิวที่สุดในรุ่น \"เชื่อเรา\"",
+        "en": "The fastest runner in the year, and the narrowest pass. “Trust me”"
+      },
+      "secret": {
+        "th": "บอกแม่ว่ารับปริญญาเดือนหน้า",
+        "en": "Has told his mother that it is next month"
+      }
+    },
+    {
+      "id": "baitoey-influencer",
+      "name": {
+        "th": "ใบเตย อินฟลูฯ",
+        "en": "Baitoey the Influencer"
+      },
+      "portrait": "character.gen-2f2e50",
+      "about": {
+        "th": "ยิ้มได้สามมุม พูด \"อ๋อเหรอคะ\" ได้สิบสองความหมาย",
+        "en": "Smiles from three angles, and can say “Oh, really?” in twelve ways"
+      },
+      "secret": {
+        "th": "ดูออกตั้งแต่แปดโมง",
+        "en": "Has known since eight o’clock"
+      }
+    },
+    {
+      "id": "dad-14",
+      "name": {
+        "th": "พ่อ วินเบอร์ 14",
+        "en": "Dad, Motorbike No. 14"
+      },
+      "portrait": "character.moto-rider",
+      "about": {
+        "th": "ขับวินมายี่สิบปี ส่งคนอื่นถึงที่ทุกวัน ทอดไข่เจียวตอนตีสี่",
+        "en": "Twenty years on a motorbike taxi, getting other people where they are going. Fries omelettes at four in the morning"
+      },
+      "secret": {
+        "th": "อ่านตัวเลขเก่งกว่าที่คุณคิด",
+        "en": "Is better with numbers than you think"
+      }
+    },
+    {
+      "id": "chang-pap",
+      "name": {
+        "th": "ช่างภาพ",
+        "en": "The Photographer"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ถ่ายรูปให้ทุกครอบครัวตั้งแต่เช้า พูดเบา ไม่มีรูปไหนเบลอ",
+        "en": "Has been photographing everybody’s family since dawn. Speaks softly. Not one picture is out of focus"
+      },
+      "secret": {
+        "th": "ช่างภาพไม่อยู่ในรูป เป็นกฎ",
+        "en": "The photographer is never in the picture. That is the rule"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "speech",
+      "label": {
+        "th": "สุนทรพจน์",
+        "en": "The speech"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่อเล่าเรื่องที่คนไม่กล้าพูดบนเวที",
+        "en": "Rises when you say what nobody dares to on stage"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "rack",
+      "name": {
+        "th": "ราวแขวนครุย",
+        "en": "The rack"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "บัณฑิตสามพันคนเข้าแถวตามเกรด คุณคือลำดับที่ 2,914 ข้างหน้าเห็นแต่หลังคน ข้างหลังเห็นลานจอดรถ",
+            "en": "Three thousand graduates are queuing in order of their marks. You are number 2,914. In front of you there are backs. Behind you there is the car park."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 5600,
+            "card": {
+              "th": "กำหนดการข้อ 1: แต่งกายสุภาพ",
+              "en": "Programme, item 1: Dress properly"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนครุยของคุณมีน้ำปลา จากไข่เจียวที่พ่อทอดให้ตอนตีสี่ มันเปื้อนเป็นรูปแผนที่ประเทศไทย ครบทุกภาค",
+            "en": "There is fish sauce on your gown, from the omelette that your father fried at four this morning. The stain is a map of Thailand. No province is missing."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นครุยอีกตัว) ตัวนี้แขวนอยู่บนราว ไม่มีใครเอา ใส่เลย เชื่อเรา",
+            "en": "(holding out another gown) This was on the rack. Nobody wants it. Put it on. Trust me."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ken-cool",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เชื่อแกครั้งที่แล้ว เราต้องซ่อมวิชาว่ายน้ำนะ",
+            "en": "Last time I trusted you I had to resit swimming."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วจมไหมล่ะ",
+            "en": "And did you drown?"
+          },
+          "who": "ken-cool",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครุยใหญ่ไปสองเบอร์ แต่ตะเข็บเรียบมาก ที่หลังคอมีป้ายเย็บมือด้วยด้ายแดง คุณมองไม่เห็น คนอื่นเห็นหมด",
+            "en": "It is two sizes too big, but beautifully made. Behind the neck there is a label, sewn by hand in red thread. You can’t see it. Everybody else can."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านหลังคอคุณ) เหรียญ... ทอง... น้องบัณฑิต! พี่ต่อหาน้องมาตั้งแต่ตีห้าครับ!",
+            "en": "(reading the back of your neck) Gold... medal... My dear graduate! I’ve been looking for you since five!"
+          },
+          "who": "pee-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft",
+                "at": 0.2
+              }
+            ],
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ต่อชูนิ้วโป้งแล้ว อีกมือถือกาแฟแก้วที่สี่",
+          "en": "His thumb is already up. The other hand is holding the fourth coffee."
+        },
+        "options": [
+          {
+            "id": "borrowed",
+            "label": {
+              "th": "ชุดนี้หยิบมาจากราวเมื่อกี้เอง",
+              "en": "It came off that rack a minute ago"
+            },
+            "next": "number-one",
+            "reply": {
+              "say": {
+                "th": "ถ่อมตัวด้วย! เหรียญทองถ่อมตัวทุกปีครับ!",
+                "en": "And so modest! The gold medal is always modest!"
+              },
+              "who": "pee-tor",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "number",
+            "label": {
+              "th": "(โชว์บัตร) เราลำดับที่ 2,914",
+              "en": "(show your card) I’m number 2,914"
+            },
+            "next": "number-one",
+            "reply": {
+              "say": {
+                "th": "เลขพิมพ์ผิดกันได้ครับ แต่ป้ายนี่เย็บด้วยมือ ป้ายไม่เคยโกหกพี่ต่อ!",
+                "en": "A number can be a misprint. But that label was sewn by hand. A label has never lied to me!"
+              },
+              "who": "pee-tor",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-ken",
+            "label": {
+              "th": "เคน อธิบายพี่เขาหน่อย ...เคน?",
+              "en": "Ken, you explain. ...Ken?"
+            },
+            "next": "number-one",
+            "reply": {
+              "say": {
+                "th": "ตรงที่เคนเคยยืนมีแต่ลม เขาวิ่งเร็วที่สุดในรุ่น",
+                "en": "Where Ken was standing there is a light breeze. He is the fastest runner in the year."
+              }
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "pee-tor",
+          "believed": {
+            "next": "number-one",
+            "reply": {
+              "say": {
+                "th": "พูดเก่งมากครับ! สิบเอ็ดโมงเอาแบบนี้เลย ห้านาที!",
+                "en": "What a speaker! Exactly like that, please, at eleven. Five minutes!"
+              },
+              "who": "pee-tor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 1
+            }
+          },
+          "doubted": {
+            "next": "number-one",
+            "reply": {
+              "say": {
+                "th": "น้องตื่นเต้น พี่ต่อเข้าใจครับ เอากาแฟไหม แก้วนี้พี่เพิ่งจิบไปหกที",
+                "en": "You’re nervous. I understand. Coffee? I’ve only had six sips of this one."
+              },
+              "who": "pee-tor",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sauce-gown",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ครุยตัวเก่าของคุณในถุง",
+            "en": "Your old gown, in a bag"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กลิ่นไข่เจียวหอมมาก น้ำปลาอย่างดี ภาคใต้ยังไม่แห้ง",
+            "en": "It smells wonderfully of omelette. Good fish sauce, too. The South is still wet."
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "number-one",
+      "name": {
+        "th": "หัวแถว",
+        "en": "The front of the queue"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเดินแซงคนสองพันเก้าร้อยสิบสามคน ทุกคนอ่านหลังคอคุณแล้วหลบให้ สี่ปีที่ผ่านมา มีคนหลบให้คุณแค่ตอนถือก๋วยเตี๋ยว",
+            "en": "You walk past 2,913 people. They read the back of your neck and make way. In four years nobody has made way for you unless you were carrying soup."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              },
+              {
+                "id": "applause",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "ms": 6200,
+            "card": {
+              "th": "กำหนดการข้อ 2: เรียงตามลำดับ",
+              "en": "Programme, item 2: Keep to your places"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลำดับที่หนึ่งครับ! พูดแทนสามพันคน สิบเอ็ดโมงตรง ท่านอธิการชอบซึ้งๆ แต่ไม่ชอบยาว!",
+            "en": "Number one! You speak for three thousand people, at eleven sharp. The President likes to be moved, but not for long!"
+          },
+          "who": "pee-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อเหรอคะ... เหรียญทองปีนี้ หน้าเปลี่ยนไปเยอะเลยนะคะ",
+            "en": "Oh, really?... Our gold medal has had quite a change of face."
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "baitoey-influencer",
+                "spot": "right"
+              }
+            ],
+            "shots": ["whip"],
+            "music": "tense",
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นอนน้อย",
+            "en": "...I haven’t slept."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีหนึ่งใบเตยประกวดเวทีเดียวกับเขาค่ะ แพ้ไปสองคะแนน จำได้ทั้งหน้า ทั้งคะแนน (เปิดรูปในมือถือ แล้วรีบคว่ำ)",
+            "en": "I was in a contest with her in our first year. I lost by two points. I remember the face, and the points. (brings up a photo, and quickly turns the phone over)"
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โชว์มือถือ) ข้อความเมื่อคืนครับ \"ฝ้ายมาไม่ได้แล้วค่ะ\" ไม่ได้นอนทั้งคืนเลยครับ แล้วดูสิ! มาจนได้!",
+            "en": "(shows his phone) Last night’s message: “This is Fai. I can’t come.” I didn’t sleep a wink. And look! Here you are!"
+          },
+          "who": "pee-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใบเตยกอดอก ข้างหลังเธอมีอีกสองพันเก้าร้อยเก้าสิบแปดคนที่อยากรู้เหมือนกัน",
+          "en": "Baitoey has folded her arms. Behind her are 2,998 others who would also like to know."
+        },
+        "options": [
+          {
+            "id": "promise",
+            "label": {
+              "th": "อย่าเพิ่งบอกใคร เดี๋ยวเราหาเจ้าของชุดให้เจอ",
+              "en": "Don’t tell anyone. I’ll find whoever owns this"
+            },
+            "next": "dad",
+            "reply": {
+              "say": {
+                "th": "อ๋อเหรอคะ... (ลดแขนลง) หาให้เจอจริงๆ นะคะ อย่าแค่พูด",
+                "en": "Oh, really?... (unfolds her arms) Then do find her. Don’t just say so."
+              },
+              "who": "baitoey-influencer",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "selfie",
+            "label": {
+              "th": "ถ่ายรูปกันไหม แท็กใบเตยคนแรก",
+              "en": "Selfie? I’ll tag you first"
+            },
+            "next": "dad",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มทันที สามมุม) ...ไม่ได้แปลว่าเชื่อนะคะ",
+                "en": "(smiles at once, from three angles) ...That doesn’t mean I believe you."
+              },
+              "who": "baitoey-influencer",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-back",
+            "label": {
+              "th": "พี่ต่อ เราขอกลับไปอยู่ท้ายแถว",
+              "en": "Tor, I’d like to go back to the end"
+            },
+            "next": "dad",
+            "reply": {
+              "say": {
+                "th": "กลับไม่ได้ครับ ทุกคนขยับมาหนึ่งก้าวแล้ว ทั้งแถว!",
+                "en": "You can’t. They’ve all moved up one!"
+              },
+              "who": "pee-tor",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "list",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ใบรายชื่อของพี่ต่อ",
+            "en": "Tor’s list"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลำดับ 1 \"ฝ้าย\" เซ็นชื่อมาถึงแล้ว 05:40 น. ลายมือเรียบร้อยมาก ช่องจำนวนผู้ปกครองเขียนว่า 0",
+            "en": "Number 1, “Fai”. Signed in at 05:40, in a very neat hand. Under “parents attending” it says 0."
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "dad",
+      "name": {
+        "th": "เสื้อวินสิบสองตัว",
+        "en": "Twelve orange vests"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงแตรดังปี๊นๆ สองที หน้าโรงยิม แล้วเสื้อวินสิบสองตัวก็เดินเข้ามา ตัวแรกเบอร์ 14",
+            "en": "Two toots on a horn outside. Then twelve motorbike-taxi vests walk into the gym. The first of them is No. 14."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "ms": 5200,
+            "card": {
+              "th": "กำหนดการข้อ 3: ต้อนรับผู้ปกครอง",
+              "en": "Programme, item 3: Welcome the parents"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดเดิน) ...ลูก ยืนผิดที่หรือเปล่า นั่นมันหัวแถว",
+            "en": "(stops) ...Are you in the right place? That’s the front."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณพ่อเหรียญทองใช่ไหมครับ! เก้าอี้คุณพ่ออยู่แถวหน้าสุดเลยครับ สองที่!",
+            "en": "The gold medal’s father! You’re in the front row, sir. We’ve kept two seats!"
+          },
+          "who": "pee-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่ออ่านป้ายหลังคอคุณ ช้าๆ ทีละตัว แล้วอ่านอีกรอบ",
+            "en": "Your father reads the label at the back of your neck. Slowly, letter by letter. Then he reads it again."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันไปหาวินอีกสิบเอ็ดคน) ...เห็นไหม บอกแล้ว",
+            "en": "(turns to the other eleven) ...See? I told you."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งสิบเอ็ดคนพยักหน้า แล้วยกโทรศัพท์ขึ้นพร้อมกัน ในหนึ่งนาที คนทั้งซอยก็รู้",
+            "en": "All eleven nod, and take out their phones. In one minute the whole street knows."
+          },
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.3
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.5
+              },
+              {
+                "id": "message",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "ms": 4800
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พ่อปัดฝุ่นออกจากบ่าคุณ บนบ่าคุณไม่มีฝุ่นเลย",
+          "en": "He brushes the dust off your shoulder. There is no dust on it."
+        },
+        "options": [
+          {
+            "id": "tell-now",
+            "label": {
+              "th": "พ่อ... ชุดนี้ยืมเขามา",
+              "en": "Dad... this gown is borrowed"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "ของดีๆ เขาก็ยืมกันทั้งนั้นแหละ ...ไข่เจียวกินหมดไหม",
+                "en": "Good things usually are. ...Did you finish your omelette?"
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stand-tall",
+            "label": {
+              "th": "(ยืนตัวตรงขึ้นอีกนิด)",
+              "en": "(stand up a little straighter)"
+            },
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "อย่าตรงมาก เดี๋ยวครุยเขายับ",
+                "en": "Not too straight. You’ll crease the lady’s gown."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-egg",
+            "label": {
+              "th": "น้ำปลาของพ่อ หกใส่ชุดเก่าหมดเลย",
+              "en": "Your fish sauce went all over my old one"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "แล้วอร่อยไหมล่ะ",
+                "en": "Was it good, though?"
+              },
+              "who": "dad-14",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "dad-14",
+          "believed": {
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) เออ... ขึ้นไปพูดดีๆ พ่อจะนั่งหลังตรง",
+                "en": "(nods slowly) Right... You speak up, and I’ll sit up."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            }
+          },
+          "doubted": {
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนตอนปีสอง ที่บอกพ่อว่าเกรดยังไม่ออก",
+                "en": "You said it like that in second year. When you told me the marks weren’t out yet."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mirror",
+      "name": {
+        "th": "คิ้วของเหรียญทอง",
+        "en": "Gold-medal eyebrows"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "นั่งค่ะ พี่ต่อฝากมา ขึ้นจอใหญ่ต้องมีคิ้ว",
+            "en": "Sit. Tor sent me. You’ll be on the big screen, so you’ll need eyebrows."
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "baitoey-influencer",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "กำหนดการข้อ 4: จัดแต่งใบหน้า",
+              "en": "Programme, item 4: Faces"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราก็มีอยู่สองข้างแล้วนะ",
+            "en": "I’ve got two already."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "อ๋อเหรอคะ",
+            "en": "Oh, really?"
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอเขียนคิ้วให้คุณเหมือนเขียนรายงาน มีบทนำ มีเนื้อหา มีบทสรุป",
+            "en": "She draws your eyebrows like an essay: introduction, argument, conclusion."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "วันประกวด ส้นรองเท้าใบเตยหักค่ะ ฝ้ายถอดของเขาให้ แล้วเดินเท้าเปล่าออกไปเอง",
+            "en": "At the contest my heel broke. Fai took off her shoes and gave them to me. And walked out there barefoot."
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรรมการชอบมาก... ที่เจ็บใจคือ เขาไม่ได้แกล้งดีค่ะ",
+            "en": "The judges loved it... And what hurts is, she wasn’t putting it on."
+          },
+          "who": "baitoey-influencer",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "annoyed",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คิ้วข้างซ้ายเสร็จแล้ว ดินสอค้างอยู่เหนือข้างขวา",
+          "en": "The left one is done. The pencil is waiting above the right."
+        },
+        "options": [
+          {
+            "id": "write-shoe",
+            "label": {
+              "th": "ขอเอาเรื่องรองเท้าไปพูดบนเวทีได้ไหม",
+              "en": "Can I put the shoes in the speech?"
+            },
+            "next": "arch",
+            "reply": {
+              "say": {
+                "th": "...ต้องบอกด้วยนะคะ ว่าใบเตยแพ้แค่สองคะแนน",
+                "en": "...Only if you say that it was two points."
+              },
+              "who": "baitoey-influencer",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "where",
+            "label": {
+              "th": "แล้ววันนี้ฝ้ายอยู่ไหน",
+              "en": "So where is Fai today?"
+            },
+            "next": "arch",
+            "reply": {
+              "say": {
+                "th": "(ดินสอหัก) ...ใบเตยจะไปรู้ได้ยังไงคะ",
+                "en": "(the pencil snaps) ...How should I know?"
+              },
+              "who": "baitoey-influencer",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "left-brow",
+            "label": {
+              "th": "คิ้วข้างซ้ายสูงกว่าหรือเปล่า",
+              "en": "Isn’t the left one higher?"
+            },
+            "next": "arch",
+            "reply": {
+              "say": {
+                "th": "ข้างนั้นคิ้วห่วงใยค่ะ ใช้ตอนพูดเรื่องอนาคตของชาติ",
+                "en": "That one’s concern. Use it for the nation’s future."
+              },
+              "who": "baitoey-influencer",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "strip",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "แถบรูปวันประกวด",
+            "en": "Snaps from the contest"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ผู้หญิงสองคนหัวเราะตัวงอ คนขวาโดนนิ้วโป้งใบเตยบังหน้าพอดี เห็นแค่เท้าเปล่า ด้านหลังเขียนว่า \"ห้ามบอกใครว่าเก็บไว้\"",
+            "en": "Two young women, helpless with laughter. Baitoey’s thumb is over the other one’s face. You can see her bare feet. On the back: “Nobody is to know I kept this.”"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": {
+        "th": "บรรทัดแรก",
+        "en": "The first line"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ถามมาทั้งโรงยิมแล้ว ไม่มีใครตามหาครุย แปลว่ามันเป็นของแก เชื่อเรา",
+            "en": "I’ve asked the whole gym. Nobody’s missing a gown. So it’s yours. Trust me."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ken-cool",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "กำหนดการข้อ 4: รับประทานอาหารว่าง",
+              "en": "Programme, item 4: Light refreshments"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลว่าเจ้าของเขาไม่อยากได้ต่างหาก",
+            "en": "Or whoever owns it doesn’t want it."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "...คมว่ะ จดไว้ ต้องพูดตั้งห้านาที",
+            "en": "...That’s good. Write it down. You’ve got five minutes to fill."
+          },
+          "who": "ken-cool",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยืมปากกาจากป้าขายข้าว สิบนาทีผ่านไป สุนทรพจน์เสร็จไปหนึ่งบรรทัด: \"สวัสดี\"",
+            "en": "You borrow a pen from the lady at the rice counter. Ten minutes later the speech is one line long. “Hello.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "แม่แกนั่งตรงไหน จะได้ไปไหว้",
+            "en": "Where’s your mum sitting? I’ll go and say hello."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ไม่ได้มา... เราบอกแม่ว่ารับเดือนหน้า",
+            "en": "She’s not here... I told her it was next month."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ขายกับข้าวส่งเรามาสี่ปี นั่งรถมาหกชั่วโมง เพื่อดูลูกอยู่ลำดับที่ 2,998 เนี่ยนะ",
+            "en": "Four years she’s sold curry to pay for this. Six hours on a bus, to see me come in at number 2,998?"
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เคนหมุนขวดน้ำปลาเล่น ไม่มองหน้าคุณ",
+          "en": "Ken turns the fish-sauce bottle round and round. He is not looking at you."
+        },
+        "options": [
+          {
+            "id": "write-ken",
+            "label": {
+              "th": "เรื่องนี้ขอเอาไปพูดได้ไหม ไม่บอกชื่อ",
+              "en": "Can I use that in the speech? No names"
+            },
+            "next": "arch",
+            "reply": {
+              "say": {
+                "th": "บอกก็ได้ ...แต่บอกด้วยว่าเท่",
+                "en": "You can say my name. ...Say I was cool about it."
+              },
+              "who": "ken-cool",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "two-behind",
+            "label": {
+              "th": "อย่างน้อยแกก็ชนะคนอีกสองคนนะ",
+              "en": "You beat two people, though"
+            },
+            "next": "arch",
+            "reply": {
+              "say": {
+                "th": "คนหนึ่งลาออกแล้ว อีกคนเป็นชื่อพิมพ์ซ้ำ",
+                "en": "One of them dropped out. The other’s a misprint."
+              },
+              "who": "ken-cool",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tell-her",
+            "label": {
+              "th": "หกชั่วโมงนั่นแม่อยากนั่งนะ",
+              "en": "I think she’d have liked those six hours"
+            },
+            "next": "arch",
+            "reply": {
+              "say": {
+                "th": "(หยุดหมุนขวด) ...เงียบไปเลย",
+                "en": "(the bottle stops) ...Shut up."
+              },
+              "who": "ken-cool",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tray",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "ไข่เจียวโรงอาหาร",
+            "en": "The canteen’s omelette"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "หอมใช้ได้ แต่ไม่มีหอมแดงซอยบางๆ อย่างของพ่อ คุณเพิ่งนึกได้ว่ามันต้องตื่นมาซอยตั้งแต่ตีสาม",
+            "en": "It smells all right. But there are no shallots in it, cut as thin as your father cuts them. It strikes you that he must have been up at three."
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "name": {
+        "th": "ซุ้มดอกไม้",
+        "en": "The flower arch"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ซุ้มดอกไม้เหลือมาจากงานแต่งเมื่อคืน ชื่อเจ้าสาวยังติดอยู่ มหาวิทยาลัยเรียกว่าการบริหารงบประมาณ",
+            "en": "The flower arch is left over from last night’s wedding. The bride’s name is still on it. The university calls this good housekeeping."
+          },
+          "stage": {
+            "cut": "iris",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5200,
+            "card": {
+              "th": "กำหนดการข้อ 5: ถ่ายรูป",
+              "en": "Programme, item 5: Photographs"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลำดับที่หนึ่งนะคะ... ยืดคอนิดนึงค่ะ ครุยมันใหญ่",
+            "en": "Number one... Chin up a little, please. It’s a big gown."
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอวางกล้อง พลิกสาบครุย หาตะขอตัวเล็กที่ซ่อนอยู่ข้างใน เจอในครั้งเดียว แล้วครุยก็พอดีตัวขึ้นมาเฉยๆ",
+            "en": "She puts down her camera, turns back the front of the gown, and finds a tiny hook hidden inside it, first time. All at once it nearly fits."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "near"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โห มีตะขอลับด้วย",
+            "en": "It’s got a secret hook?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "...ส่วนใหญ่ก็มีค่ะ (ยกกล้องขึ้นบังหน้า)",
+            "en": "...Most of them do. (puts the camera up in front of her face)"
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้สี่ร้อยสิบเอ็ดครอบครัวแล้วค่ะ... ยิ้มนะคะ นึกว่ามีคนที่มาเพื่อเรา ยืนอยู่ตรงนี้",
+            "en": "That’s four hundred and eleven families today... Smile, please. Think of somebody who came here just for you, standing where I am."
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เลนส์มองคุณอยู่ เธอรออยู่ข้างหลังมัน",
+          "en": "The lens is looking at you. She is waiting behind it."
+        },
+        "options": [
+          {
+            "id": "your-turn",
+            "label": {
+              "th": "แล้วใครถ่ายให้คุณ",
+              "en": "And who takes yours?"
+            },
+            "next": "chairs",
+            "reply": {
+              "say": {
+                "th": "(แชะ) ...ช่างภาพไม่อยู่ในรูปค่ะ เป็นกฎ",
+                "en": "(click) ...The photographer’s never in the picture. It’s a rule."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "secret",
+            "label": {
+              "th": "จริงๆ แล้วเราอยู่ลำดับที่ 2,914 อย่าบอกใครนะ",
+              "en": "I’m really number 2,914. Don’t tell anyone"
+            },
+            "next": "chairs",
+            "reply": {
+              "say": {
+                "th": "(แชะ) หน้าเมื่อกี้ดีมากเลยค่ะ หน้าคนพูดจริง",
+                "en": "(click) Oh, that was a good one. That’s what the truth looks like."
+              },
+              "who": "chang-pap",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-big",
+            "label": {
+              "th": "ใครเขาตัดครุยใหญ่ขนาดนี้",
+              "en": "Who makes a gown this big?"
+            },
+            "next": "chairs",
+            "reply": {
+              "say": {
+                "th": "...คนที่ตัดเผื่อมั้งคะ (แชะ) เบลอค่ะ เอาใหม่",
+                "en": "...Somebody who left room, I suppose. (click) That one’s blurred. Again, please."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "chang-pap",
+          "believed": {
+            "next": "chairs",
+            "reply": {
+              "say": {
+                "th": "(ลดกล้องลงนิดเดียว) ...ใส่สวยค่ะ ดีแล้วที่มีคนใส่",
+                "en": "(lowers the camera, just a little) ...It looks nice on you. I’m glad somebody’s wearing it."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            }
+          },
+          "doubted": {
+            "next": "chairs",
+            "reply": {
+              "say": {
+                "th": "(แชะ) หลับตาค่ะ ...คนพูดไม่ตรงชอบหลับตา",
+                "en": "(click) You blinked. ...People do, when it isn’t quite true."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "chairs",
+      "name": {
+        "th": "เก้าอี้โบว์ทองสองตัว",
+        "en": "Two chairs with gold bows"
+      },
+      "backdrop": "backdrop.graduation-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "แถวหน้าสุดมีเก้าอี้ผูกโบว์ทองสองตัว ป้ายเขียนว่า \"ผู้ปกครองเหรียญทอง\" ว่างมาตั้งแต่เช้า ไม่มีใครมาถามหา",
+            "en": "In the front row are two chairs with gold bows. “Parents of the gold medallist.” They have been empty since the morning. Nobody has asked for them."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5600,
+            "card": {
+              "th": "กำหนดการข้อ 6: ผู้ปกครองเข้านั่ง",
+              "en": "Programme, item 6: Parents take their seats"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เชิญคุณพ่อเลยครับ! อีกตัวของคุณแม่นะครับ!",
+            "en": "After you, sir! And this one’s for the mother!"
+          },
+          "who": "pee-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางหมวกกันน็อกลงบนตัวที่ว่าง เบาๆ) ...ตัวนี้มีคนนั่งแล้วครับ",
+            "en": "(sets a crash helmet down on the empty one, gently) ...This one’s taken."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงชัตเตอร์ที่ดังมาทั้งเช้าเงียบลง ช่างภาพยืนอยู่ข้างเสา มองเก้าอี้สองตัวนั้น กล้องห้อยอยู่ที่คอ",
+            "en": "The shutter has been clicking all morning. Now it stops. The photographer is standing by a pillar, looking at the two chairs. The camera hangs at her neck."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "back-left"
+              },
+              {
+                "who": "pee-tor",
+                "spot": "away"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ลูก มีกระดาษไหม พ่อจะจดที่ลูกพูด",
+            "en": "Have you got any paper? I want to write down what you say."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อ มันแค่ห้านาทีเอง",
+            "en": "Dad, it’s only five minutes."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "สี่ปีได้ฟังห้านาที ก็ต้องจดสิ",
+            "en": "Four years, and I get five minutes. Of course I’ll write it down."
+          },
+          "who": "dad-14",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ช่างภาพเดินออกไปทางประตูข้าง เร็วกว่าคนไปเข้าห้องน้ำนิดหน่อย",
+          "en": "The photographer goes out by the side door, a little faster than people go to the toilet."
+        },
+        "options": [
+          {
+            "id": "follow",
+            "label": {
+              "th": "ตามช่างภาพไป",
+              "en": "Go after the photographer"
+            },
+            "next": "camera",
+            "reply": {
+              "say": {
+                "th": "ไปเถอะ พ่อเฝ้าเก้าอี้ให้",
+                "en": "Off you go. I’ll look after the chairs."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "search-gown",
+            "label": {
+              "th": "หลบไปค้นครุยตัวนี้ดู ต้องมีอะไรบอกว่าของใคร",
+              "en": "Slip away and search this gown. Something must say whose it is"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "ค้นเบาๆ นะ คนเย็บเขาตั้งใจ",
+                "en": "Go gently. Somebody took trouble over that."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-dad",
+            "label": {
+              "th": "(นั่งลงข้างพ่อก่อนสักนาที)",
+              "en": "(sit down beside him for a minute)"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "เก้าอี้นุ่มนะ ...เขาคงเตรียมไว้ให้ใครสักคน แล้วไม่มา",
+                "en": "It’s a soft chair. ...They’ll have got it ready for somebody, and nobody came."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "star-helmet",
+          "asset": "prop.helmet",
+          "name": {
+            "th": "หมวกกันน็อกบนเก้าอี้",
+            "en": "The helmet on the chair"
+          },
+          "x": 79,
+          "y": 92,
+          "size": 11,
+          "note": {
+            "th": "ใบเล็ก สำหรับคนซ้อน มีสติกเกอร์รูปดาวติดไว้ คุณซ้อนท้ายพ่อมาทั้งชีวิต ไม่เคยได้ใส่ใบนี้",
+            "en": "A small one, for a passenger, with a star stuck on it. You have ridden behind your father all your life, and he has never given you this one."
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "name": {
+        "th": "รูปที่สี่ร้อยสิบสอง",
+        "en": "Picture four hundred and twelve"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเก็บของหลังเวที ช่างภาพไม่อยู่ แต่กล้องวางอยู่บนลัง จอยังไม่ดับ",
+            "en": "A storeroom behind the stage. The photographer isn’t here. Her camera is, on top of a crate, with its screen still lit."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 4800,
+            "card": {
+              "th": "ไม่มีในกำหนดการ",
+              "en": "Not on the programme"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาจากหลังลัง) อย่าดูของคนอื่น ...(ดู) โห สวยว่ะ",
+            "en": "(from behind a crate) You shouldn’t look at other people’s things. ...(looks) Wow. These are good."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ken-cool",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกมาทำอะไรตรงนี้",
+            "en": "What are you doing in here?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลบคนที่พาแม่มา",
+            "en": "Hiding from people with mothers."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อถือพวงมาลัย ย่านั่งรถเข็น น้องชายร้องไห้ แม่จัดปกให้ลูก สี่ร้อยสิบเอ็ดรูป ไม่มีรูปไหนเบลอ",
+            "en": "A father with a garland. A grandmother in a wheelchair. A small brother in tears. A mother putting a collar straight. Four hundred and eleven pictures, and all of them sharp."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 6200
+          }
+        },
+        {
+          "say": {
+            "th": "รูปสุดท้ายเบลอว่ะ... เก้าอี้ว่างสองตัว",
+            "en": "The last one’s blurred... It’s two empty chairs."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หน้าจอหรี่ลง แล้วดับไป",
+          "en": "The screen dims, and goes out."
+        },
+        "options": [
+          {
+            "id": "not-in-any",
+            "label": {
+              "th": "เธอถ่ายให้ทุกคน แล้วรูปเธอล่ะ",
+              "en": "She’s done everybody. Is there one of her?"
+            },
+            "next": "eight-oclock",
+            "reply": {
+              "say": {
+                "th": "(เลื่อนหาอยู่นาน) ...ไม่มีว่ะ",
+                "en": "(scrolls back for a long time) ...No."
+              },
+              "who": "ken-cool",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "delete-blink",
+            "label": {
+              "th": "ลบรูปที่เราหลับตาให้ที",
+              "en": "Delete the one where I blinked"
+            },
+            "next": "eight-oclock",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ นั่นรูปที่ดีที่สุดในชีวิตแกแล้ว",
+                "en": "Can’t. It’s the best one ever taken of you."
+              },
+              "who": "ken-cool",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "take-camera",
+            "label": {
+              "th": "เอากล้องไปคืนเธอ",
+              "en": "Take it back to her"
+            },
+            "next": "eight-oclock",
+            "reply": {
+              "say": {
+                "th": "ถือดีๆ มันแพงกว่าเราสองคนรวมกัน",
+                "en": "Carry it properly. It’s worth more than the two of us."
+              },
+              "who": "ken-cool",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "strap",
+          "asset": "prop.instant-camera",
+          "name": {
+            "th": "กล้องของช่างภาพ",
+            "en": "The photographer’s camera"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "สายคล้องเคยขาด มีคนเย็บต่อด้วยด้ายแดง ฝีเข็มถี่ เท่ากันทุกเข็ม คุณลูบป้ายหลังคอตัวเอง แล้วลูบสายกล้องอีกที",
+            "en": "The strap broke once, and was mended with red thread. The stitches are tiny, and all the same. You run a finger over the label behind your neck, and then over the strap again."
+          },
+          "act": "touch"
+        },
+        {
+          "id": "tape-m",
+          "asset": "prop.measuring-tape",
+          "name": {
+            "th": "สายวัดในกระเป๋ากล้อง",
+            "en": "A tape measure in the camera bag"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "เก่าจนเลข 60 ลบหายไป ตรงเลข 158 มีด้ายแดงผูกไว้ ช่างภาพพกสายวัดไว้ทำไม",
+            "en": "So old that the 60 has worn away. There is a bit of red thread tied at 158. What does a photographer want with a tape measure?"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "pocket",
+      "name": {
+        "th": "ด้านในของครุย",
+        "en": "The inside of the gown"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเก็บของหลังเวที คุณถอดครุยวางบนลัง ข้างในเย็บสวยกว่าข้างนอก คนเย็บรู้ว่าจะมีคนเดียวที่ได้เห็น",
+            "en": "In a storeroom behind the stage you lay the gown out on a crate. The inside is sewn even better than the outside. Whoever made it knew that only one person would ever see it."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5800,
+            "card": {
+              "th": "ไม่มีในกำหนดการ",
+              "en": "Not on the programme"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาจากหลังลัง) ป้ายนี่ด้ายซีดแล้วนะ เย็บไว้นานแล้ว",
+            "en": "(from behind a crate) That red’s faded, you know. This label’s old."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ken-cool",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผลเหรียญทองเพิ่งออกเดือนที่แล้วเอง ...แกมาทำอะไรตรงนี้",
+            "en": "They only announced the medal last month. ...What are you doing in here?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลบคนที่พาแม่มา",
+            "en": "Hiding from people with mothers."
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วคนเย็บเขารู้ได้ไงวะ ว่าจะได้เหรียญทอง",
+            "en": "...So how did whoever sewed it know about the medal?"
+          },
+          "who": "ken-cool",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชายครุยพับไว้สองทบ เผื่อไว้อีกเกือบคืบ",
+          "en": "The hem is turned up twice. There is another hand’s breadth to let down."
+        },
+        "options": [
+          {
+            "id": "believed-it",
+            "label": {
+              "th": "เขาไม่ได้รู้ เขาแค่ไม่สงสัย",
+              "en": "They didn’t know. They just never doubted it"
+            },
+            "next": "eight-oclock",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนาน) ...ประโยคนี้เอาไปพูดเลย",
+                "en": "(says nothing for a while) ...Put that one in the speech."
+              },
+              "who": "ken-cool",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "time-machine",
+            "label": {
+              "th": "เขามาจากอนาคต",
+              "en": "They were from the future"
+            },
+            "next": "eight-oclock",
+            "reply": {
+              "say": {
+                "th": "แล้วทำไมไม่บอกเลขหวย",
+                "en": "Then why not sew in the lottery numbers?"
+              },
+              "who": "ken-cool",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hang-neat",
+            "label": {
+              "th": "(พับครุยให้เรียบร้อยกว่าตอนที่ได้มา)",
+              "en": "(fold it more neatly than you found it)"
+            },
+            "next": "eight-oclock",
+            "reply": {
+              "say": {
+                "th": "...เจ้าของเขาไม่ได้ทิ้งหรอก แขวนดีขนาดนั้น",
+                "en": "...She didn’t throw it away, did she? It was hung up too carefully."
+              },
+              "who": "ken-cool",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ticket",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วในกระเป๋าด้านใน",
+            "en": "A ticket in the inside pocket"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ตั๋วทำเองจากกระดาษแข็ง เขียนด้วยดินสอว่า \"ส่งถึงบ้าน\" ปั๊มเลข 14 ด้านหลังเขียนว่า \"ใบสุดท้าย เก็บไว้ใช้วันรับปริญญา\"",
+            "en": "It is home-made, cut out of card. “ALL THE WAY HOME”, in pencil, and a rubber-stamped 14. On the back: “Last one. Keep it for graduation day.”"
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "eight-oclock",
+      "name": {
+        "th": "ตั้งแต่แปดโมง",
+        "en": "Since eight o’clock"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ใบเตยดูออกตั้งแต่แปดโมงแล้วค่ะ ว่าครุยตัวนี้ไม่ใช่ของคุณ",
+            "en": "I’ve known since eight o’clock that it isn’t your gown."
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "baitoey-influencer",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "กำหนดการข้อ 7: ตรวจแถวครั้งสุดท้าย",
+              "en": "Programme, item 7: Final inspection"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมไม่บอกพี่ต่อ",
+            "en": "Then why didn’t you tell Tor?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "(กอดอกแน่นขึ้น) เพราะแปดโมงห้านาที ใบเตยดูออกอีกเรื่องนึงค่ะ",
+            "en": "(folds her arms tighter) Because at five past eight I noticed something else."
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้ใบเตยจ้างช่างภาพคนเดียวถ่ายสี่สิบรอบ จะให้เงินเฉยๆ เขาไม่เอา ต้องให้เขาถ่าย",
+            "en": "I’ve hired the same photographer forty times today. She won’t take money for nothing. One has to be photographed."
+          },
+          "who": "baitoey-influencer",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบรอบ รอบละสามมุม แก้มของใบเตยสั่นตั้งแต่สิบโมงแล้ว",
+            "en": "Forty times, three angles each. Baitoey’s cheeks have been twitching since ten."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 3800
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเตยสัญญากับเขาไว้ว่าจะไม่พูดค่ะ... แต่คุณก็มีตานี่คะ",
+            "en": "I promised her I wouldn’t say a word... But you do have eyes."
+          },
+          "who": "baitoey-influencer",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอไม่ได้มองคุณ เธอมองขึ้นไปทางดาดฟ้าตึกห้า",
+          "en": "She isn’t looking at you. She is looking up, at the roof of Building Five."
+        },
+        "options": [
+          {
+            "id": "hook",
+            "label": {
+              "th": "ตะขอลับในครุยตัวนี้...",
+              "en": "The secret hook in this gown..."
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "(ตาแดง) ...หาเจอในครั้งเดียวใช่ไหมคะ ใบเตยยืนดูอยู่",
+                "en": "(her eyes are red) ...Found it first time, didn’t she? I was watching."
+              },
+              "who": "baitoey-influencer",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "forty",
+            "label": {
+              "th": "สี่สิบรอบ มีรูปที่ชอบไหม",
+              "en": "Forty. Do you like any of them?"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "สามรูปสวยจริงค่ะ ที่เหลือคือเพื่อน",
+                "en": "Three are very good. The others are friendship."
+              },
+              "who": "baitoey-influencer",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "which-stairs",
+            "label": {
+              "th": "ขึ้นดาดฟ้าทางไหน",
+              "en": "Which way to the roof?"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "บันไดหลังค่ะ อย่าบอกว่าใบเตยบอก... แล้วเอาน้ำไปให้เขาด้วย เขายังไม่ได้พัก",
+                "en": "The back stairs. You didn’t hear it from me... And take her some water. She hasn’t stopped all day."
+              },
+              "who": "baitoey-influencer",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "baitoey-influencer",
+          "believed": {
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "...พูดแบบนี้บนเวทีด้วยนะคะ (หันไปเช็ดคิ้วตัวเอง)",
+                "en": "...Do say it like that on the stage. (turns away to see to an eyebrow)"
+              },
+              "who": "baitoey-influencer",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            }
+          },
+          "doubted": {
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "อ๋อเหรอคะ... งั้นขึ้นไปพูดกับเขาเองเลยค่ะ",
+                "en": "Oh, really?... Then go up there and tell her yourself."
+              },
+              "who": "baitoey-influencer",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้าตึกห้า",
+        "en": "The roof of Building Five"
+      },
+      "backdrop": "backdrop.rooftop-building-5",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่างภาพนั่งพิงกำแพง กินข้าวเหนียวไก่ย่าง ถอดรองเท้าวางไว้ข้างตัว ข้างล่างคนสามพันคนกำลังถ่ายรูปกันเอง",
+            "en": "The photographer is sitting against the wall with a bag of sticky rice, barefoot, her shoes beside her. Down below, three thousand people are photographing each other."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5600,
+            "card": {
+              "th": "10:25 น.",
+              "en": "10:25"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตะขอหลุดเหรอคะ",
+            "en": "...Has the hook come undone?"
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปล่า เอาครุยมาคืนฝ้าย",
+            "en": "No. I’ve brought Fai her gown."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางข้าวเหนียวลง) ...ของยายค่ะ ยายเป็นคนเย็บ",
+            "en": "(puts down the rice) ...It’s my grandmother’s, really. She made it."
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบลงชื่อมีช่องจำนวนผู้ปกครอง... หนูนั่งดูช่องนั้นอยู่ครึ่งชั่วโมง แล้วเขียนเลขศูนย์",
+            "en": "There’s a box on the form for how many parents... I looked at it for half an hour. Then I wrote a nought."
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าอยู่บนเวที ก็ต้องมองเก้าอี้สองตัวนั้นค่ะ แต่ถ้าอยู่หลังกล้อง มันไม่ได้ว่าง มันแค่ไม่อยู่ในเฟรม",
+            "en": "Up on the stage I’d have to look at those two chairs. Behind a camera, they’re not empty. They’re just not in the frame."
+          },
+          "who": "chang-pap",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกสามสิบห้านาที ครุยอยู่บนตัวคุณ แต่มันไม่ใช่ของคุณสักตะเข็บเดียว",
+          "en": "Thirty-five minutes left. You are inside the gown, and not a stitch of it is yours."
+        },
+        "options": [
+          {
+            "id": "you-speak",
+            "label": {
+              "th": "ลงไปพูดเองไหม เราถือครุยให้",
+              "en": "Come down and do it yourself. I’ll hold the gown"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "ลองแล้วค่ะ ได้คำเดียว \"ขอบคุณ\" แล้วมันก็หยุดอยู่ตรงนั้น",
+                "en": "I’ve tried. I get as far as “Thank you”. And there it stops."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "one-word",
+            "label": {
+              "th": "สุนทรพจน์เรามีคำเดียว \"สวัสดี\" เล่าเรื่องยายให้ฟังหน่อย",
+              "en": "My speech is one word long: “Hello.” Tell me about your grandmother"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะ) ...ของหนูก็มีคำเดียวเหมือนกันค่ะ \"ขอบคุณ\"",
+                "en": "(laughs in spite of herself) ...So’s mine. “Thanks.”"
+              },
+              "who": "chang-pap",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "share-rice",
+            "label": {
+              "th": "(นั่งลงข้างๆ) ขอข้าวเหนียวคำนึง",
+              "en": "(sit down next to her) Can I have some of that rice?"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "(ยื่นให้ทั้งห่อ) ...ยายชอบคนแบบนี้ค่ะ คนที่ขอก่อน",
+                "en": "(hands you the whole bag) ...She’d have liked you. She liked people who ask."
+              },
+              "who": "chang-pap",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "chang-pap",
+          "believed": {
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "...ถ้ายายได้ยิน ยายจะบอกว่า คนนี้พูดใช้ได้ (ยิ้มนิดเดียว)",
+                "en": "...She’d have said: this one can talk. (a very small smile)"
+              },
+              "who": "chang-pap",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 2
+            }
+          },
+          "doubted": {
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "คุณพูดเหมือนการ์ดอวยพรเลยค่ะ... แต่ก็นั่งก่อนเถอะ",
+                "en": "You sound like a greetings card... But sit down, anyway."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shop",
+      "name": {
+        "th": "เผื่อโต",
+        "en": "Room to grow"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "บ้านไม้หลังเล็ก จักรเย็บผ้าหนึ่งตัว วันที่เธอสอบติด ยายวัดตัวเธอ แล้วตัดครุยคืนนั้นเลย ยังไม่ทันเปิดเทอม",
+            "en": "A little wooden house, and one sewing machine. On the day she got into university her grandmother measured her, and cut out the gown that same night. Term hadn’t even begun."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "memory",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 6400,
+            "card": {
+              "th": "สี่ปีก่อน",
+              "en": "Four years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยาย มันใหญ่ไปสองเบอร์",
+            "en": "Gran, it’s two sizes too big."
+          },
+          "who": "chang-pap",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายบอกว่า เผื่อโต เธอบอกว่าสิบแปดแล้ว ไม่โตแล้ว ยายบอกว่า คนละโต",
+            "en": "Room to grow, said her grandmother. I’m eighteen, she said, I’ve stopped growing. Not that kind, said her grandmother."
+          },
+          "stage": {
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วยายก็ร้อยด้ายแดง เย็บป้ายที่หลังคอ สองคำ ทั้งที่เธอยังไม่ได้เรียนสักวิชาเดียว",
+            "en": "Then the old woman threaded a needle with red, and sewed a label behind the neck. Two words. The girl had not been to a single class."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วถ้าไม่ได้ล่ะยาย",
+            "en": "And what if I don’t get it?"
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายบอกว่า ก็ไม่เห็นเป็นไร มันอยู่ข้างหลัง คนใส่มองไม่เห็นอยู่แล้ว",
+            "en": "It doesn’t matter, said her grandmother. It’s at the back. Whoever’s wearing it can’t see it anyway."
+          },
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างนอกมีเสียงแตรสองที ยายหยิบหมวกใบเล็กที่มีรูปดาว สวมให้หลาน แล้วเดินไปส่งที่ประตู",
+            "en": "Outside, two toots on a horn. Her grandmother took a small helmet with a star on it, put it on the girl’s head, and saw her to the gate."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.05
+              },
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.2
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5600
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "waiting"
+      }
+    },
+    {
+      "id": "waiting",
+      "name": {
+        "th": "ห้องรับรอง",
+        "en": "The waiting room"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "เขาให้พ่อมาให้กำลังใจ ห้านาที ...พ่อมีแค่สองนาที ที่เหลือคืนเขาไปแล้ว",
+            "en": "They said I could have five minutes to encourage you. ...I’ve only got two. I gave the rest back."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            },
+            "card": {
+              "th": "กำหนดการข้อ 8: ผู้กล่าวเตรียมตัว",
+              "en": "Programme, item 8: The speaker prepares"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูก... พ่อขับวินนะ พ่ออ่านเลขเก่ง",
+            "en": "Listen... I drive a motorbike taxi. I’m good with numbers."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อะไรนะพ่อ",
+            "en": "What do you mean?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ใบเกรดเขาส่งไปที่บ้านทุกเทอม ...สองพันเก้าร้อยสิบสี่ พ่อถามเจ้าหน้าที่ไว้ตั้งแต่เมื่อวาน จะได้ไปยืนถูกที่",
+            "en": "They post your marks to the house. Every term. ...Two thousand, nine hundred and fourteen. I asked them yesterday, so I’d know where to stand."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วบอกคนทั้งวินว่าเหรียญทองทำไม",
+            "en": "...Then why tell all the others it was gold?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อบอกแค่ว่า ลูกพ่อเรียนจบแล้ว เขาได้ยินเป็นเหรียญทองกันเอง",
+            "en": "I only told them that you’d graduated. They heard “gold”."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พ่อก็ได้ยินอย่างนั้นเหมือนกัน",
+            "en": "...So did I."
+          },
+          "who": "dad-14",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 3600,
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเอานิ้วโป้งเช็ดน้ำปลาที่ข้อมือคุณ มันติดอยู่ตรงนั้นตั้งแต่ตีสี่",
+          "en": "With his thumb he rubs at the fish sauce on your wrist. It has been there since four o’clock."
+        },
+        "options": [
+          {
+            "id": "hug",
+            "label": {
+              "th": "(กอดพ่อ ทั้งครุยทั้งเสื้อวิน)",
+              "en": "(hug him, gown and vest and all)"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "เบาๆ ...ครุยเขายับ",
+                "en": "Careful. ...You’ll crease the lady’s gown."
+              },
+              "who": "dad-14",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-four",
+            "label": {
+              "th": "ทำไมต้องทอดไข่ตอนตีสี่ทุกวัน",
+              "en": "Why four in the morning, every day?"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "การบ้านพ่อช่วยไม่ได้สักวิชา ...ไข่นี่พ่อช่วยได้",
+                "en": "I couldn’t help you with one single subject. ...Eggs, I could do."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "half-chair",
+            "label": {
+              "th": "พ่อ เก้าอี้โบว์ทองนั่นมีเจ้าของนะ",
+              "en": "Dad, that chair with the bow is somebody’s"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "พ่อรู้ พ่อนั่งแค่ครึ่งเดียว",
+                "en": "I know. I’ve only been sitting on half of it."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage",
+      "name": {
+        "th": "บรรทัดเดียว",
+        "en": "One line"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอเชิญ... ผู้แทนบัณฑิต... เหรียญทองงงง!",
+            "en": "And now... speaking for you all... our gold MEDAL!"
+          },
+          "who": "pee-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "curtain",
+            "music": "epic",
+            "sounds": [
+              {
+                "id": "drumroll",
+                "at": 0.05
+              },
+              {
+                "id": "applause",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "กำหนดการข้อ 9: กล่าวสุนทรพจน์",
+              "en": "Programme, item 9: The speech"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนห้าพันคนเงียบพร้อมกัน ไมค์สูงไปหนึ่งคืบ ท่านอธิการยิ้มให้คุณ แล้วดูนาฬิกา",
+            "en": "Five thousand people fall silent together. The microphone is a hand too high. The President smiles at you, and looks at his watch."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "far-left"
+              }
+            ],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือคุณมีกระดาษหนึ่งแผ่น",
+            "en": "In your hand you have one sheet of paper."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 2600
+          }
+        },
+        {
+          "say": {
+            "th": "...สวัสดี",
+            "en": "...Hello."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมดหน้ากระดาษแล้ว เหลืออีกสี่นาทีห้าสิบแปดวินาที",
+            "en": "That is the end of the page. There are four minutes and fifty-eight seconds to go."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "ms": 4200
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ต่อยืนอยู่ข้างเวที กาแฟแก้วที่เจ็ดค้างอยู่กลางอากาศ",
+          "en": "Tor is in the wings. The seventh coffee has stopped in mid-air."
+        },
+        "options": [
+          {
+            "id": "say-egg",
+            "label": {
+              "th": "เมื่อเช้าตีสี่ พ่อเราทอดไข่เจียว แล้วน้ำปลาหกใส่ครุย...",
+              "en": "At four this morning my dad fried an omelette, and there was some fish sauce..."
+            },
+            "next": "second-minute",
+            "reply": {
+              "say": {
+                "th": "มีคนขำหนึ่งคน แล้วก็ขำทั้งหอ แล้วก็เงียบ เพราะคุณเล่าไปถึงหอมแดงซอยตอนตีสาม",
+                "en": "One person laughs. Then the whole hall laughs. Then it goes quiet, because you have got to the shallots, at three."
+              }
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-label",
+            "label": {
+              "th": "ป้ายที่หลังคอเรา เย็บไว้ตั้งแต่สี่ปีที่แล้ว",
+              "en": "The label behind my neck was sewn there four years ago"
+            },
+            "next": "second-minute",
+            "reply": {
+              "say": {
+                "th": "(อ่านป้ายอีกที ช้ากว่าเดิม) ...ป้ายไม่เคยโกหกจริงๆ ด้วยครับ",
+                "en": "(reads it again, more slowly) ...They really don’t lie."
+              },
+              "who": "pee-tor",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-queue",
+            "label": {
+              "th": "เราอยู่ลำดับที่ 2,914 ใครอยู่แถวนั้น ขอเสียงหน่อย",
+              "en": "I’m number 2,914. Who else is from round there?"
+            },
+            "next": "second-minute",
+            "reply": {
+              "say": {
+                "th": "ท้ายหอระเบิดเป็นเสียงเฮ ไม่เคยมีใครเรียกพวกเขาบนเวทีมาก่อน",
+                "en": "There is a roar from the back of the hall. Nobody has ever called on them from a stage before."
+              }
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "pee-tor",
+          "believed": {
+            "next": "second-minute",
+            "reply": {
+              "say": {
+                "th": "(ลืมจิบกาแฟ เป็นครั้งแรกของวัน)",
+                "en": "(forgets to drink his coffee, for the first time today)"
+              },
+              "who": "pee-tor",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            }
+          },
+          "doubted": {
+            "next": "second-minute",
+            "reply": {
+              "say": {
+                "th": "(กระซิบจากข้างเวที) ซึ้งๆ ครับน้องบัณฑิต ซึ้งๆ!",
+                "en": "(whispering from the wings) Moving, please! Something moving!"
+              },
+              "who": "pee-tor",
+              "pose": "shocked-rage"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "second-minute",
+      "name": {
+        "th": "นาทีที่สอง",
+        "en": "The second minute"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านอธิการวางนาฬิกาลงบนตัก คว่ำหน้าปัด",
+            "en": "The President has put his watch down on his knee, with its face to the floor."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "effects": [],
+            "shots": ["pan"],
+            "ms": 3800
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเพิ่งรู้ว่าสุนทรพจน์อยู่ที่ไหนมาตลอด มันอยู่ในแถว คุณเดินผ่านมันมาทั้งเช้า",
+            "en": "You know now where the speech has been all this time. It was in the queue. You have been walking past it since eight o’clock."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบจากข้างเวที) ...ต่อเลยครับ พี่ต่อไม่รีบ",
+            "en": "(whispering from the wings) ...Go on. I’m in no hurry."
+          },
+          "who": "pee-tor",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์ยังสูงไปหนึ่งคืบ คุณเขย่งเอา",
+          "en": "The microphone is still a hand too high. You stand on your toes."
+        },
+        "options": [
+          {
+            "id": "say-shoe",
+            "label": {
+              "th": "มีคนหนึ่งเคยถอดรองเท้าให้คู่แข่ง แล้วเดินเท้าเปล่าออกไป",
+              "en": "Somebody here once gave her shoes to a rival, and went on barefoot"
+            },
+            "next": "third-minute",
+            "reply": {
+              "say": {
+                "th": "ในแถวสอง มีคนยกมือปิดหน้า แล้วชูสองนิ้ว สองคะแนน",
+                "en": "In the second row somebody covers her face, and holds up two fingers. Two points."
+              }
+            },
+            "change": {
+              "speech": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["write-shoe"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-ken",
+            "label": {
+              "th": "บางคนบอกแม่ว่าเดือนหน้า เพราะอายที่อยู่เกือบท้ายแถว",
+              "en": "Somebody told his mum it was next month, because he was near the end"
+            },
+            "next": "third-minute",
+            "reply": {
+              "say": {
+                "th": "ท้ายหอมีเสื้อหนังตัวหนึ่งลุกพรวด ยกโทรศัพท์แนบหู \"แม่... วันนี้แหละ\"",
+                "en": "At the back a leather jacket shoots up, a phone at its ear. “Mum... It’s today.”"
+              }
+            },
+            "change": {
+              "speech": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["write-ken"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-dad",
+            "label": {
+              "th": "พ่อเราไม่เคยช่วยทำการบ้านได้สักวิชา แต่เราไม่เคยหิวไปสอบ",
+              "en": "My dad couldn’t help with one subject. But I never sat an exam hungry"
+            },
+            "next": "third-minute",
+            "reply": {
+              "say": {
+                "th": "เสื้อวินสิบเอ็ดตัวก้มหน้าพร้อมกัน ตัวเบอร์ 14 จดไม่ทัน",
+                "en": "Eleven orange vests look at the floor. No. 14 can’t write fast enough."
+              }
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-room",
+            "label": {
+              "th": "ครุยตัวนี้ใหญ่ไปสองเบอร์ คนเย็บบอกว่า เผื่อโต",
+              "en": "This gown is two sizes too big. The one who made it said: room to grow"
+            },
+            "next": "third-minute",
+            "reply": {
+              "say": {
+                "th": "ผู้ปกครองทั้งหอหันไปมองชายครุยของลูกตัวเอง",
+                "en": "All over the hall, parents turn and look at their own children’s hems."
+              }
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "third-minute",
+      "name": {
+        "th": "นาทีที่สาม",
+        "en": "The third minute"
+      },
+      "backdrop": "backdrop.graduation-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูหลังหอเปิดออก ช่างภาพกลับมาทำงาน เธอยกกล้องขึ้น เล็งมาที่คุณ เพราะเป็นหน้าที่",
+            "en": "The door at the back opens. The photographer has come back to work. She raises the camera and points it at you, because that is her job."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.05
+              },
+              {
+                "id": "shutter",
+                "at": 0.7
+              }
+            ],
+            "ms": 5400,
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "back"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แถวหน้า พ่อนั่งอยู่ครึ่งเก้าอี้ จดทุกคำ ตัวข้างๆ มีหมวกใบเล็กวางอยู่ หันรูปดาวออกมา",
+            "en": "In the front row your father, on half a chair, is taking down every word. On the other chair is a small helmet, with its star to the front."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(จดไป พึมพำไป) ...ลูก... พ่อ... เรียน... จบ...",
+            "en": "(writing, under his breath) ...my... kid... has... graduated..."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงชัตเตอร์หยุด กล้องยังยกอยู่ แต่เธอไม่ได้กด หมวกใบนั้นอยู่ในเฟรม",
+            "en": "The shutter stops. The camera is still up, but she isn’t pressing anything. That helmet is in the frame."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากข้างเวที) เหลือสองนาทีครับน้องบัณฑิต",
+            "en": "(from the wings) Two minutes, my dear graduate."
+          },
+          "who": "pee-tor",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pee-tor",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนห้าพันคนมองคุณ คุณมองกล้องตัวเดียว",
+          "en": "Five thousand people are looking at you. You are looking at one camera."
+        },
+        "options": [
+          {
+            "id": "call-her",
+            "label": {
+              "th": "ช่างภาพ วางกล้องแป๊บนึง ตรงนี้เขาเว้นที่ไว้ให้",
+              "en": "Would the photographer put her camera down? There’s a place for you here"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "(ไม่ขยับอยู่นาน แล้ววางกล้องลง เบามาก) ...ค่ะ",
+                "en": "(does not move for a long time, and then sets the camera down, very gently) ...All right."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            },
+            "change": {
+              "speech": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "gown-off",
+            "label": {
+              "th": "(ถอดครุยออก ชูป้ายหลังคอให้ทั้งหออ่าน)",
+              "en": "(take off the gown, and hold up the label for all to read)"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "(อ่านออกเสียง ทั้งที่ไม่มีใครขอ) เหรียญทอง... อ้าว แล้วน้องเป็นใครครับ!",
+                "en": "(reading aloud, though nobody has asked him) Gold medal... Then who are YOU?"
+              },
+              "who": "pee-tor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wrap-up",
+            "label": {
+              "th": "(ใจสั่น รีบสรุป) ...ขอบคุณทุกคน จบแล้ว",
+              "en": "(your nerve goes) ...Er, thank you all. That’s it"
+            },
+            "next": "packing",
+            "reply": {
+              "say": {
+                "th": "สามนาทีสิบวินาที! สั้นที่สุดในประวัติศาสตร์! ท่านอธิการปลื้มมากครับ!",
+                "en": "Three minutes ten! The shortest in history! The President’s delighted!"
+              },
+              "who": "pee-tor",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ticket-14",
+            "label": {
+              "th": "พ่อ ในกระเป๋าครุยมีตั๋วใบหนึ่ง ปั๊มเลข 14",
+              "en": "Dad, there’s a ticket in this pocket. It’s stamped 14"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นทั้งที่ไม่มีใครเชิญ) ...นั่นลายมือยายตุ๊",
+                "en": "(stands up, though nobody has asked him to) ...That’s old Tu’s writing."
+              },
+              "who": "dad-14",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "speech": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["ticket"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "packing",
+      "name": {
+        "th": "เก็บซุ้ม",
+        "en": "Taking down the arch"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงปรบมือสุภาพมาก แถวเดินต่อ ลำดับที่สองขึ้นไป ลำดับที่สามขึ้นไป บ่ายสองโมงทุกอย่างก็เสร็จ",
+            "en": "The applause is very polite. The queue moves on. Number two goes up, and number three. By two o’clock it is all over."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5400,
+            "card": {
+              "th": "กำหนดการข้อ 10: เก็บของ",
+              "en": "Programme, item 10: Clear away"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขากลับไปแล้วค่ะ บอกว่ามีงานถ่ายอีกที่นึง",
+            "en": "She’s gone. She said that she had another job."
+          },
+          "who": "baitoey-influencer",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "baitoey-influencer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือกระดาษที่จดไว้ครึ่งแผ่น) ...พ่อนึกว่ายังไม่จบ",
+            "en": "(holding half a page of notes) ...I thought there was more."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังไม่จบหรอก",
+            "en": "...There was."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครุยยังอยู่บนตัวคุณ ราวแขวนว่างอยู่หนึ่งช่อง",
+          "en": "You are still wearing the gown. There is one empty place on the rack."
+        },
+        "options": [
+          {
+            "id": "run-gate",
+            "label": {
+              "th": "พ่อ สตาร์ทรถ",
+              "en": "Dad, start the bike"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "(ใส่หมวกแล้ว) พ่อสตาร์ทไว้ตั้งแต่เขาปรบมือแล้ว",
+                "en": "(he has his helmet on) I started it while they were clapping."
+              },
+              "who": "dad-14",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "speech": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "keep-safe",
+            "label": {
+              "th": "เก็บครุยไว้ในกล่องท้ายรถพ่อ จนกว่าเจ้าของจะมาเอา",
+              "en": "Keep it in the box on Dad’s bike, till she comes for it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "กล่องนั้นไม่มีล็อก ...ดีแล้ว",
+                "en": "That box doesn’t lock. ...Good."
+              },
+              "who": "dad-14",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hang-back",
+            "label": {
+              "th": "(แขวนคืนที่ราว ตรงที่เดิม)",
+              "en": "(hang it back where it was)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อ๋อ... (ไม่มีคำว่า \"เหรอคะ\" ตามมา)",
+                "en": "Oh... (there is no “really” this time)"
+              },
+              "who": "baitoey-influencer",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "photo",
+      "name": {
+        "th": "รูปที่สี่ร้อยสิบสาม",
+        "en": "Picture four hundred and thirteen"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "คนกลับกันเกือบหมดแล้ว ซุ้มดอกไม้เหลือครึ่งซุ้ม ชื่อเจ้าสาวหลุดไปแล้ว",
+            "en": "Nearly everybody has gone. There is half an arch left. The bride’s name has fallen off."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4600,
+            "card": {
+              "th": "กำหนดการข้อสุดท้าย: ถ่ายรูป",
+              "en": "Last item on the programme: Photographs"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูไม่เคยยืนฝั่งนี้เลยค่ะ... ต้องเอามือไว้ตรงไหนคะ",
+            "en": "I’ve never stood on this side of it... What do you do with your hands?"
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chang-pap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คว้ากล้อง) ไว้ข้างตัวค่ะ ใบเตยอยู่ฝั่งนั้นมาทั้งชีวิต เดี๋ยวสอนให้",
+            "en": "(seizes the camera) By your sides. I’ve spent my life over there. I’ll teach you."
+          },
+          "who": "baitoey-influencer",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "baitoey-influencer",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ว... ใครต้องยืนข้างเขาล่ะ",
+            "en": "So... who’s meant to stand next to her?"
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครตอบ พ่อเลยลูบผมให้เรียบ เดินไปยืนข้างๆ เธอ หลังตรง เหมือนมีคนอ่านชื่อเขา",
+            "en": "Nobody answers. So he smooths down his hair, walks over, and stands beside her with a straight back, as if somebody had read out his name."
+          },
+          "stage": {
+            "music": "sad",
+            "effects": [],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "dad-14",
+                "spot": "right"
+              }
+            ],
+            "moves": [
+              {
+                "who": "dad-14",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 34,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.8,
+                    "x": -4,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ลุงไม่ต้องก็ได้ค่ะ",
+            "en": "...You don’t have to."
+          },
+          "who": "chang-pap",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้",
+            "en": "I know."
+          },
+          "who": "dad-14",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 2600,
+            "voice": {
+              "gap": "long",
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใบเตยยกกล้องขึ้น ในเฟรมยังมีที่ว่างอีกนิดเดียว",
+          "en": "Baitoey raises the camera. There is just a little room left in the frame."
+        },
+        "options": [
+          {
+            "id": "gown-back",
+            "label": {
+              "th": "(คลุมครุยคืนที่บ่าเธอ)",
+              "en": "(put the gown round her shoulders)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ก้มมองตัวเอง ลูบชายครุย) ...พอดีแล้ว",
+                "en": "(looks down at herself, and touches the hem) ...It fits."
+              },
+              "who": "chang-pap",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "step-in",
+            "label": {
+              "th": "(ไปยืนอีกข้างของเธอ)",
+              "en": "(go and stand on her other side)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(สูดหายใจ) ...เต็มเฟรมแล้วค่ะ",
+                "en": "(takes a breath) ...That’s a full frame."
+              },
+              "who": "chang-pap",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-2914",
+            "label": {
+              "th": "เดี๋ยวก่อน เรายังไม่ได้เข้าแถวเลย ลำดับที่ 2,914",
+              "en": "Hang on. I haven’t had my turn yet. Number 2,914"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "พ่อจองที่ยืนไว้แล้ว ตรงเสาต้นที่สาม",
+                "en": "I’ve got my place picked out. By the third pillar."
+              },
+              "who": "dad-14",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "last-line",
+            "label": {
+              "th": "(พลิกกระดาษให้เธอดู) เราเขียนต่อจาก \"สวัสดี\" ไปหน้าครึ่งแล้ว",
+              "en": "(show her the paper) I got past “Hello”. It’s a page and a half now"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(อ่านจบ แล้วพับเก็บใส่กระเป๋าเสื้อ) ...รับเขียนให้คนอื่นด้วยไหมคะ",
+                "en": "(reads it to the end, folds it, puts it in her pocket) ...Do you do these for other people?"
+              },
+              "who": "chang-pap",
+              "pose": "roast-laugh"
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "speech",
+                  "min": 10
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "chang-pap",
+    "backdrop": "backdrop.wedding"
+  },
+  "endings": [
+    {
+      "id": "all-the-way-home",
+      "title": {
+        "th": "ส่งถึงบ้าน",
+        "en": "All the Way Home"
+      },
+      "text": {
+        "th": "สี่ปีก่อน ยายตุ๊ซื้อตั๋วจากวินเบอร์ 14 ไว้ร้อยใบ ให้ไปรับหลานกลับบ้านทุกคืน ตั๋วหมดตั้งแต่ปีหนึ่ง พ่อบอกเด็กคนนั้นว่ายายจ่ายเผื่อไว้ เขาไม่เคยเห็นหน้าเธอ มันมืด แล้วเธอก็ใส่หมวก คืนนี้เธอยื่นใบสุดท้ายให้ พ่อฉีกครึ่ง คืนให้ครึ่งหนึ่ง",
+        "en": "Old Tu bought a hundred tickets from rider No. 14, to have the girl driven home each night. They ran out in the first year. He told her that Gran had paid ahead. He never saw her face: it was dark, and she wore a helmet. Tonight she gives him the last one. He tears it in two, and hands half of it back."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าว... ลุงนึกว่าหนูไปทำงานมาตลอด (สตาร์ทรถ) เหรียญทองเลยเหรอ จับแน่นๆ นะ",
+            "en": "Well, well... All this time I thought you were going to work. (starts the bike) Gold, is it? Hold tight."
+          },
+          "who": "dad-14",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ticket-14"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "page-and-a-half",
+      "title": {
+        "th": "รับเขียนสุนทรพจน์",
+        "en": "Speeches Written"
+      },
+      "text": {
+        "th": "ใต้เพิงวินมีโต๊ะตัวหนึ่งเพิ่มขึ้นมา ป้ายเขียนว่า \"รับเขียนสุนทรพจน์ รอรับได้เลย\" คนขับเบอร์ 9 สั่งคำขอโทษภรรยา คนขับเบอร์ 3 สั่งคำขอเพิ่มค่าแรง ช่างภาพถ่ายรูปติดหน้าร้านให้ ในรูปมีเงาเธอสะท้อนอยู่ในกระจก ยิ้มอยู่",
+        "en": "There is a new table at the motorbike rank. “SPEECHES WRITTEN WHILE YOU WAIT.” No. 9 orders an apology to his wife. No. 3 wants to ask for a rise. The photographer does you a picture for the shop front. If you look, she is in it: reflected in the window, smiling."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่เราสั่งหนึ่งชุด \"คำพูดสำหรับด่าลูกที่โกหก\" เอาแบบซึ้งๆ ...ห้านาที",
+            "en": "My mum wants one. “For telling off a son who lied.” Moving, she says. ...Five minutes."
+          },
+          "who": "ken-cool",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["last-line"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "it-fits",
+      "title": {
+        "th": "พอดีแล้ว",
+        "en": "It Fits"
+      },
+      "text": {
+        "th": "วันจริง ลำดับที่หนึ่งขึ้นเวทีเอง เธอพูดว่า \"ขอบคุณ\" แล้วหยุด เงียบอยู่นาน แล้วพูดคำที่สอง คำที่สาม เก้าอี้โบว์ทองตัวหนึ่งมีวินเบอร์ 14 นั่งเต็มเก้าอี้ อีกตัววางสายวัดเก่าๆ ไว้หนึ่งเส้น",
+        "en": "On the day itself number one goes up on her own. She says “Thank you”, and stops. There is a long silence. Then comes the second word, and the third. On one of the chairs with a gold bow sits rider No. 14, on the whole of it this time. On the other lies an old tape measure."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...ยายคะ หนูโตแล้วค่ะ",
+            "en": "...Gran? I grew."
+          },
+          "who": "chang-pap",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["gown-back"]
+      },
+      "backdrop": "backdrop.graduation-hall"
+    },
+    {
+      "id": "full-frame",
+      "title": {
+        "th": "เต็มเฟรม",
+        "en": "A Full Frame"
+      },
+      "text": {
+        "th": "รูปนั้นมีห้าคน ใบเตยตั้งเวลาแล้ววิ่งเข้ามาเอง เคนโผล่มาครึ่งตัว พ่อหลับตา คิ้วซ้ายคุณสูงกว่าข้างขวา มันเบลอ และเป็นรูปเดียวที่ช่างภาพอัดใส่กรอบ แขวนไว้เหนือจักรเย็บผ้า",
+        "en": "There are five people in it. Baitoey set the timer and ran. Ken is only half in. Your father has his eyes shut, and your left eyebrow is higher than your right. It is blurred. It is also the only picture that the photographer has ever framed. It hangs over the sewing machine."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "รูปนี้ใบเตยไม่ลงนะคะ ...เก็บไว้ดูเอง",
+            "en": "I’m not posting this one. ...It’s for me."
+          },
+          "who": "baitoey-influencer",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "shutter",
+                "at": 0.05
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["step-in"]
+      },
+      "backdrop": "backdrop.thai-wooden-house"
+    },
+    {
+      "id": "number-2914",
+      "title": {
+        "th": "ลำดับที่ 2,914",
+        "en": "Number 2,914"
+      },
+      "text": {
+        "th": "วันจริง คุณรอสี่ชั่วโมงกว่าจะถึงคิว ตอนเขาอ่านชื่อคุณ มีเสียงแตรมอเตอร์ไซค์สิบสองคันดังขึ้นพร้อมกันนอกหอ ท่านอธิการสะดุ้ง พี่ต่อเขียนลงกำหนดการปีหน้าว่า \"ข้อ 11: แตร\" รูปที่ออกมาชัดที่สุดของวันคือรูปคุณ",
+        "en": "On the day itself you wait four hours for your turn. When your name is read out, twelve motorbike horns go off together outside the hall. The President jumps. Tor adds it to next year’s programme. “Item 11: Horns.” The sharpest picture of the whole day is yours."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(หลังกล้อง) นึกว่ามีคนที่มาเพื่อเรายืนอยู่ตรงนี้นะคะ... อ๋อ มีจริงๆ ด้วย",
+            "en": "(behind the camera) Think of somebody who came just for you... Oh. He’s right here."
+          },
+          "who": "chang-pap",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.25
+              },
+              {
+                "id": "shutter",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["to-2914"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "lost-property",
+      "title": {
+        "th": "ฝากไว้ก่อน",
+        "en": "Until Called For"
+      },
+      "text": {
+        "th": "ครุยอยู่ในกล่องท้ายรถพ่ออยู่สิบเอ็ดวัน คืนที่สิบสอง มีผู้โดยสารประจำขึ้นรถตอนสี่ทุ่ม ใส่หมวกใบที่มีรูปดาว ฝนเริ่มลง พ่อเปิดกล่องหาเสื้อฝน แล้วหยิบครุยออกมาแทน เธอไม่พูดอะไร พ่อก็ไม่ถาม คืนนั้นเขาขับช้ากว่าทุกคืน",
+        "en": "For eleven days the gown lies in the box on the back of your father’s bike. On the twelfth night his regular gets on at ten, in the helmet with the star. It begins to rain. He opens the box for a raincoat, and takes out the gown. She says nothing. He doesn’t ask. He drives more slowly than he ever has."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้มีคนฝากของไว้ให้หนู... ไม่ต้องใช้ตั๋วนะ",
+            "en": "Somebody’s left something for you... No ticket needed."
+          },
+          "who": "dad-14",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["keep-safe"]
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "out-of-frame",
+      "title": {
+        "th": "นอกเฟรม",
+        "en": "Out of the Frame"
+      },
+      "text": {
+        "th": "วันจริงพี่ต่อพูดแทนให้เอง ห้านาที เรื่องกาแฟ คุณได้รูปหนึ่งใบทางไปรษณีย์ คมกริบ ถ่ายตอนคุณพูดว่า \"สวัสดี\" ซองไม่มีชื่อผู้ส่ง ครุยตัวหนึ่งแขวนอยู่บนราวจนถึงปีหน้า ใครผ่านมาก็บอกว่ามันใหญ่ไป",
+        "en": "On the day itself Tor makes the speech: five minutes, on the subject of coffee. A photograph comes for you in the post. It is perfectly sharp. It was taken as you said “Hello”. There is no sender’s name. One gown hangs on the rack until next year. Everybody who tries it says that it is too big."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ตัวนี้ป้ายหลุดแล้ว... (เก็บป้ายใส่กระเป๋าเสื้อ เบาๆ) ของใครครับ",
+            "en": "The label’s come off this one... (puts it away in his breast pocket) Whose is it?"
+          },
+          "who": "pee-tor",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.gym"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ครุย",
+        "en": "gown"
+      },
+      {
+        "th": "น้ำปลา",
+        "en": "fish sauce"
+      },
+      {
+        "th": "ป้าย",
+        "en": "label"
+      },
+      {
+        "th": "ยาย",
+        "en": "grandmother"
+      },
+      {
+        "th": "ไข่เจียว",
+        "en": "omelette"
+      },
+      {
+        "th": "พ่อ",
+        "en": "dad"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ผิดตัว",
+        "en": "wrong person"
+      },
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "สลับ",
+        "en": "swapped"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "all-the-way-home": {
+      "th": "ในครุยมีอะไรอยู่อีกอย่าง และมีคนอ่านเลขเก่งอยู่ในหอ",
+      "en": "There is something else in the gown, and somebody in the hall who is good with numbers"
+    },
+    "page-and-a-half": {
+      "th": "เก็บเรื่องของทุกคนในแถว จนกระดาษไม่พอ",
+      "en": "Collect from everybody in the queue until you run out of paper"
+    },
+    "it-fits": {
+      "th": "ของบางอย่างต้องกลับไปอยู่บนบ่าเจ้าของ",
+      "en": "Some things belong on their owner’s shoulders"
+    },
+    "full-frame": {
+      "th": "ในเฟรมยังมีที่ว่างอยู่",
+      "en": "There was still some room in the frame"
+    },
+    "number-2914": {
+      "th": "กลับไปยืนในที่ที่เป็นของคุณจริงๆ",
+      "en": "Go back to the place that is really yours"
+    },
+    "lost-property": {
+      "th": "บางทีของก็หาเจ้าของเจอเอง ถ้าคุณยังไม่เลิกเก็บ",
+      "en": "Things sometimes find their owners, if somebody goes on keeping them"
+    },
+    "out-of-frame": {
+      "th": "รีบสรุป แล้วแขวนทุกอย่างกลับที่เดิม",
+      "en": "Wind it up quickly, and hang everything back"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-wedding-crash-emergency-best-man",
+    "line": {
+      "th": "ใบเตยส่งคลิปสุนทรพจน์ของคุณเข้ากลุ่ม ห้านาทีต่อมามีเบอร์แปลกโทรมา \"พูดเก่งใช่ไหม ว่างไหม เพื่อนเจ้าบ่าวเราหายไป\"",
+      "en": "Baitoey shares a clip of your speech. Five minutes later a stranger rings: “You can talk, can’t you? Are you free? Our best man has vanished.”"
+    }
+  }
+}

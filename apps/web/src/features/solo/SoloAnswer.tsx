@@ -6,6 +6,7 @@ import { play } from '../../sfx/sfx.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Deals } from './Deals.tsx'
 import { EvidenceRow } from './EvidenceRow.tsx'
+import { lookOf, type ShownMeter } from './meters.ts'
 import { SayBox } from './SayBox.tsx'
 import type { PlayedStory } from './soloApi.ts'
 
@@ -35,6 +36,7 @@ interface SoloAnswerProps {
   onSearch: () => void
   onDeal: (id: string) => void
   onMap: () => void
+  meters: readonly ShownMeter[]
 }
 
 /** Talk your way out of it, or tap one of the written answers. */
@@ -49,6 +51,7 @@ export function SoloAnswer({
   onSearch,
   onDeal,
   onMap,
+  meters,
   ...talking
 }: SoloAnswerProps) {
   const { t } = useTranslation('solo')
@@ -77,7 +80,7 @@ export function SoloAnswer({
       </div>
       {deals && <Deals deals={deals} isBusy={sending} onDeal={onDeal} />}
       <ul data-options className="grid auto-cols-fr gap-2 empty:hidden md:grid-flow-col">
-        {options.map(({ index, label, tone, missing }) => {
+        {options.map(({ index, label, tone, missing, stirs = [] }) => {
           const isLocked = missing?.some((id) => evidence.every((thing) => thing.id !== id))
           return (
             <motion.li
@@ -110,6 +113,7 @@ export function SoloAnswer({
                 ) : (
                   keepThaiWords(label)
                 )}
+                {!isLocked && <Stirs moved={stirs.flatMap((at) => meters[at] ?? [])} />}
               </button>
             </motion.li>
           )
@@ -132,6 +136,19 @@ export function SoloAnswer({
         />
       )}
     </section>
+  )
+}
+
+/** Which meters an answer will move. Which way is for the player to guess. */
+function Stirs({ moved }: { moved: readonly ShownMeter[] }) {
+  const { t } = useTranslation('solo')
+  if (moved.length === 0) return null
+  const names = moved.map(({ label }) => label).join(', ')
+  return (
+    <span className="ml-auto shrink-0 md:mt-auto" title={t('meter.stirs', { names })}>
+      <span aria-hidden="true">{moved.map(lookOf).join(' ')}</span>
+      <span className="sr-only">{t('meter.stirs', { names })}</span>
+    </span>
   )
 }
 

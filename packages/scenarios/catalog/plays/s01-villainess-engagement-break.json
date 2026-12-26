@@ -1,0 +1,2779 @@
+{
+  "title": {
+    "th": "เกิดใหม่เป็นนางร้าย โดนถอนหมั้นซ้ำทุกบ่ายสาม",
+    "en": "Reborn as the Villainess, Dumped Every Day at Three"
+  },
+  "tagline": {
+    "th": "โดนถอนหมั้นรอบแรกคือโชคร้าย รอบที่สี่ต้องมีคนตั้งใจ",
+    "en": "Being dumped once is bad luck. Four times is somebody’s plan"
+  },
+  "synopsis": {
+    "th": "คุณตื่นมาเป็นนางร้ายในเกมที่เคยเล่น บ่ายสามเจ้าชายถอนหมั้น ห้าโมงคุณถูกเนรเทศ แล้วนาฬิกาก็ตี และบ่ายสามอีกครั้ง",
+    "en": "You wake up as the villainess of a game you once played. At three the prince breaks off the engagement. At five you are banished. Then a clock strikes, and it is three again."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "prince-kawin",
+      "name": {
+        "th": "เจ้าชายกวิน",
+        "en": "Prince Kawin"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "ชี้นิ้วและสะบัดผ้าคลุมก่อนประโยคสำคัญเสมอ เสียงแหบขึ้นทุกครั้งที่พบกัน",
+        "en": "Points, and swirls his cloak before every important sentence. A little more hoarse each time you meet"
+      },
+      "secret": {
+        "th": "ไม่เชื่อบทตัวเองมานานแล้ว แต่ไม่รู้ว่าทำไม",
+        "en": "Stopped believing his own lines long ago, and does not know why"
+      }
+    },
+    {
+      "id": "maid-jampa",
+      "name": {
+        "th": "จำปา สาวใช้",
+        "en": "Jampa the Maid"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "สุภาพนอบน้อม ประชดเนียนจนต้องคิดสองรอบ จดทุกอย่างลงสมุด",
+        "en": "Humble, and so smoothly sarcastic that it takes a moment to land. Writes everything down"
+      },
+      "secret": {
+        "th": "รู้ตั้งแต่เช้าว่าคุณไม่ใช่คุณหนูพิม",
+        "en": "Has known since morning that you are not Lady Pim"
+      }
+    },
+    {
+      "id": "heroine-dao",
+      "name": {
+        "th": "ดาว",
+        "en": "Dao"
+      },
+      "portrait": "character.gen-1c00f7",
+      "about": {
+        "th": "เสียงหวานสั่นๆ เว้นวรรคก่อนคำสำคัญ มองกลางอากาศบ่อยเกินไป",
+        "en": "A sweet, trembling voice that pauses before the word that matters. Looks at empty air too often"
+      },
+      "secret": {
+        "th": "หมุนบ่ายนี้กลับมาสี่สิบเอ็ดรอบแล้ว",
+        "en": "Has turned this afternoon back forty-one times"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "ดาวไว้ใจคุณ",
+        "en": "Dao trusts you"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อไม่ต้องให้ดาวแบกเรื่องนี้คนเดียว",
+        "en": "Rises when Dao needn’t carry this alone"
+      }
+    },
+    {
+      "id": "script",
+      "label": {
+        "th": "หลุดจากบท",
+        "en": "Off the script"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อมีใครพูดสิ่งที่ไม่ได้เขียนไว้",
+        "en": "Rises when somebody says what nobody wrote for them"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "first",
+      "name": {
+        "th": "งานน้ำชาซ้อมแต่ง",
+        "en": "The rehearsal tea"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณลืมตาขึ้นมา ในมือมีถ้วยชา แขกสองร้อยคนกำลังมอง และชุดนี้รัดมาก",
+            "en": "You open your eyes. There is a cup of tea in your hand. Two hundred guests are looking at you, and this dress is extremely tight."
+          },
+          "stage": {
+            "cut": "iris",
+            "music": "romantic",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 6000,
+            "card": {
+              "th": "บ่ายสามโมงตรง",
+              "en": "Three o’clock exactly"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สะบัดผ้าคลุม) เลดี้พิม! ข้าขอถอนหมั้น! ต่อหน้าเทพเจ้า และแขกทุกคน!",
+            "en": "(swirls his cloak) LADY PIM! I break off our engagement! Before the gods and all our guests!"
+          },
+          "who": "prince-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "prince-kawin",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในใจ) เดี๋ยว... ฉากนี้เคยเล่น นี่มันเกมนั้น ...แล้วเราเป็นตัวที่ตาย",
+            "en": "(thinking) Wait... I’ve played this scene. This is that game. ...And I’m the one who dies."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "voice": {
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหู) คุณหนูเจ้าคะ ตามปกติตรงนี้คุณหนูจะเชิดหน้า แล้วเดินออกไปโดยไม่พูดอะไรเจ้าค่ะ",
+            "en": "(whispering at your ear) My lady. At this point you generally put your nose in the air, and walk out without a word."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "maid-jampa",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 6200,
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดาวไม่ได้โกรธเลยค่ะ... แค่เสียใจ... นิดเดียว (ซับน้ำชาบนชุดด้วยผ้าเช็ดหน้า)",
+            "en": "Dao isn’t angry at all... only a tiny bit... hurt. (dabs the tea from her dress with a handkerchief)"
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผ้าผืนนั้นปักชื่อเจ้า! หลักฐานว่าเจ้าสาดน้ำชาใส่นาง!",
+            "en": "That handkerchief has your name on it! It proves that you threw your tea at her!"
+          },
+          "who": "prince-kawin",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "voice": {
+              "tone": "angry",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ้าชายชี้นิ้วใส่คุณ นิ้วสั่นนิดๆ เหมือนชี้มานาน",
+          "en": "The prince is pointing at you. His finger trembles a little, as if he had been pointing for a long time."
+        },
+        "options": [
+          {
+            "id": "tea-full",
+            "label": {
+              "th": "ชาในถ้วยนี้ยังเต็มอยู่เลย",
+              "en": "But my cup is still full"
+            },
+            "next": "strike",
+            "reply": {
+              "say": {
+                "th": "(มองถ้วย) ...เต็มจริง ...บทต่อไปคืออะไรนะ",
+                "en": "(looks into the cup) ...So it is. ...What was my next line?"
+              },
+              "who": "prince-kawin",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-blame",
+            "label": {
+              "th": "ถ้าท่านสบายใจ จะเชื่อแบบนั้นก็ได้",
+              "en": "If it makes you feel better, believe it"
+            },
+            "next": "strike",
+            "reply": {
+              "say": {
+                "th": "(เงยหน้าเร็วมาก) ...รอบนี้... พูดไม่เหมือนเดิม",
+                "en": "(looks up very quickly) ...That’s... not what you say."
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "eat-cake",
+            "label": {
+              "th": "(ตักเค้ก) เชิญต่อเลย กำลังฟัง",
+              "en": "(Help yourself to cake) Do go on. I’m listening"
+            },
+            "next": "strike",
+            "reply": {
+              "say": {
+                "th": "คุณหนูไม่ทานหวานมาสิบปีแล้วเจ้าค่ะ ...จดไว้ก่อน",
+                "en": "My lady hasn’t touched anything sweet in ten years. ...I shall make a note of it."
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "prince-kawin",
+          "believed": {
+            "next": "strike",
+            "reply": {
+              "say": {
+                "th": "ข้า... เกือบเชื่อเจ้า ...ทำไมข้าถึงเกือบเชื่อเจ้า",
+                "en": "I... very nearly believe you. ...Why do I very nearly believe you?"
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            }
+          },
+          "doubted": {
+            "next": "strike",
+            "reply": {
+              "say": {
+                "th": "ข้าไม่ฟัง! ...(เบาๆ) ข้าเคยฟังแล้วหรือเปล่านะ",
+                "en": "I will not listen! ...(quietly) Have I listened before?"
+              },
+              "who": "prince-kawin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "stain-one",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ผ้าเช็ดหน้าปักชื่อ",
+            "en": "The embroidered handkerchief"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ปักคำว่า พิม ด้วยด้ายสีฟ้า มีคราบชาซ้อนกันเป็นวงๆ เหมือนวงปีของต้นไม้ นับได้สี่สิบเอ็ดวง",
+            "en": "“Pim”, in blue thread. The tea has dried in rings, one inside another, like the rings of a tree. There are forty-one"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "strike",
+      "name": {
+        "th": "ห้าโมงเย็น",
+        "en": "Five o’clock"
+      },
+      "backdrop": "backdrop.rice-field-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้าโมงเย็น รถม้าเนรเทศวิ่งออกนอกเมือง คุณเริ่มคิดว่าอาจไม่แย่เท่าไร แล้วล้อก็หลุด",
+            "en": "Five o’clock. The carriage of exile rolls out of the city. You are just thinking that this might not be so bad, when a wheel comes off."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps"
+              },
+              {
+                "id": "crash",
+                "at": 0.85
+              }
+            ],
+            "ms": 6400,
+            "card": {
+              "th": "จบบริบูรณ์?",
+              "en": "The End?"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนทุกอย่างจะมืด มีคนวิ่งมาตามถนน รองเท้าหลุดไปข้างหนึ่ง ในมือถืออะไรบางอย่างที่ส่องแสง",
+            "en": "Before it all goes dark, somebody comes running down the road. She has lost a shoe. In her hand something is shining."
+          },
+          "stage": {
+            "effects": [],
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ ไกลๆ) ไม่เอา... ไม่เอารอบนี้...",
+            "en": "(gasping, far away) No... not this one... not this one..."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาฬิกาตี ถอยหลัง",
+            "en": "A clock strikes, backwards."
+          },
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "clock",
+                "power": "strong"
+              }
+            ],
+            "ms": 3800,
+            "cut": "none",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มืดสนิท ก่อนลืมตาอีกครั้ง คุณตั้งใจจะจำอะไรไว้",
+          "en": "Darkness. Before you open your eyes again, what do you mean to hold on to?"
+        },
+        "options": [
+          {
+            "id": "keep-shoe",
+            "label": {
+              "th": "รองเท้าข้างนั้น ใครวิ่งมาทั้งที่รองเท้าหลุด",
+              "en": "That shoe. Who runs like that, with one shoe?"
+            },
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "รองเท้าผ้าสีขาว มีโบเล็กๆ",
+                "en": "A white cloth shoe, with a small bow."
+              }
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-lines",
+            "label": {
+              "th": "บทของเจ้าชาย ทุกคำ",
+              "en": "The prince’s lines. Every word"
+            },
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "สะบัดผ้าคลุม หนึ่ง ชี้นิ้ว สอง หายใจเข้า สาม",
+                "en": "Cloak, one. Finger, two. Breath, three."
+              }
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "keep-wheel",
+            "label": {
+              "th": "ล้อซ้ายหลัง ห้ามขึ้นรถคันนั้น",
+              "en": "Rear left wheel. Do not get into that carriage"
+            },
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "ซ้าย หลัง ซ้าย หลัง ซ้าย หลัง",
+                "en": "Rear, left. Rear, left. Rear, left."
+              }
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "again",
+      "name": {
+        "th": "งานน้ำชาซ้อมแต่ง อีกที",
+        "en": "The rehearsal tea, again"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ถ้วยชา แขกสองร้อยคน ชุดรัดมาก",
+            "en": "A cup of tea. Two hundred guests. An extremely tight dress."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "clear",
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 3600,
+            "card": {
+              "th": "บ่ายสามโมงตรง",
+              "en": "Three o’clock exactly"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สะบัดผ้าคลุม) เลดี้พิม! ข้าขอ—",
+            "en": "(swirls his cloak) LADY PIM! I break—"
+          },
+          "who": "prince-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "prince-kawin",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "—ถอนหมั้น ต่อหน้าเทพเจ้า และแขกทุกคน",
+            "en": "—off our engagement. Before the gods and all our guests."
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "gap": "none",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ใช่ (ก้มมองนิ้วตัวเองที่ชี้ค้าง) ...เจ้ารู้ได้อย่างไร",
+            "en": "...Yes. (looks at his own finger, still pointing) ...How did you know?"
+          },
+          "who": "prince-kawin",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "sound": "groan",
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังเขา ดาวไม่ได้ร้องไห้ เธอมองคุณ เหมือนคนที่ได้ยินเสียงเรียกชื่อกลางป่า",
+            "en": "Behind him Dao is not crying. She is looking at you like somebody lost in a forest who has heard her name called."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 6000,
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีเวลาสองชั่วโมงก่อนห้าโมง รอบนี้จะไปหาใครก่อน",
+          "en": "Two hours until five. Whom do you go to first, this time?"
+        },
+        "options": [
+          {
+            "id": "to-kitchen",
+            "label": {
+              "th": "จำปา เธอจดทุกอย่าง",
+              "en": "Jampa. She writes everything down"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "ตามที่คุณหนูประสงค์เจ้าค่ะ แม้จะประสงค์แปลกๆ ตั้งแต่เช้า",
+                "en": "As my lady wishes. Even though she has been wishing for strange things since this morning."
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "to-mirror",
+            "label": {
+              "th": "เจ้าชาย เสียงเขาแหบเกินไป",
+              "en": "The prince. He’s far too hoarse"
+            },
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "ข้าไม่ได้แหบ! (แหบมาก)",
+                "en": "I am NOT hoarse! (very hoarsely)"
+              },
+              "who": "prince-kawin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": {
+        "th": "ห้องหลังครัว",
+        "en": "Behind the kitchen"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึกประจำวันเจ้าค่ะ \"เจ็ดโมง คุณหนูตื่น พูดว่า ชุดนี้ใส่ยังไง ใส่มาตั้งแต่เกิด\"",
+            "en": "The day’s record, my lady. “Seven: my lady wakes. She says: how do you put this dress on? She has worn them since she was born.”"
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "maid-jampa",
+                "spot": "left"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 8000,
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "รอบที่สอง ทางห้องครัว",
+              "en": "Second round, by way of the kitchen"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"แปดโมง คุณหนูขอบคุณดิฉัน\" ...ขีดเส้นใต้สองเส้น",
+            "en": "“Eight: my lady thanked me.” ...I underlined that twice."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ปกติเขาไม่ขอบคุณเหรอ",
+            "en": "...Doesn’t she usually?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหนูปักชื่อตัวเองบนผ้าให้ดิฉันสิบผืนเจ้าค่ะ ...สำหรับท่าน นั่นคือคำขอบคุณ",
+            "en": "My lady embroidered her own name on ten handkerchiefs, and gave them to me. ...That is how she says it."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 7000,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผืนหนึ่งดิฉันให้คุณดาวไป เมื่อเดือนก่อน เธอร้องไห้อยู่หลังโรงม้า คุณหนูเป็นคนสั่งให้เอาไปให้",
+            "en": "I gave one to Miss Dao, a month ago. She was crying behind the stables. It was my lady who told me to."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6600,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จำปาปิดสมุด เธอไม่ถามอะไรเลย ซึ่งดังกว่าถาม",
+          "en": "Jampa closes her book. She asks nothing at all, which is louder than asking."
+        },
+        "options": [
+          {
+            "id": "tell-jampa",
+            "label": {
+              "th": "จำปา... นี่ไม่ใช่คุณหนูของจำปา",
+              "en": "Jampa... I am not your lady"
+            },
+            "next": "clock",
+            "reply": {
+              "say": {
+                "th": "...เจ้าค่ะ (จัดปกเสื้อให้คุณ มือสั่นนิดเดียว) ...ใส่ชุดกลับด้านตั้งแต่เช้าแล้ว",
+                "en": "...No. (straightens your collar; her hand shakes only a little) ...You’ve had it on back to front since this morning."
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "borrow-book",
+            "label": {
+              "th": "ขอยืมสมุดได้ไหม รอบหน้าต้องใช้",
+              "en": "May I borrow the book? I’ll need it next round"
+            },
+            "next": "clock",
+            "reply": {
+              "say": {
+                "th": "รอบหน้า... (จดคำนั้นลงไปด้วย)",
+                "en": "“Next round”... (writes that down, too)"
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hug-jampa",
+            "label": {
+              "th": "(กอดจำปา)",
+              "en": "(Hug her)"
+            },
+            "next": "clock",
+            "reply": {
+              "say": {
+                "th": "(ตัวแข็ง) ...สิบปี ไม่เคย ...(ค่อยๆ วางมือบนหลังคุณ) ...จดไม่ถูกเลยเจ้าค่ะ",
+                "en": "(goes stiff) ...Ten years. Never once. ...(slowly puts a hand on your back) ...I don’t know how to write that down."
+              },
+              "who": "maid-jampa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pim-letter",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "กระดาษใต้หมอนคุณหนูพิม",
+            "en": "The paper from under Lady Pim’s pillow"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ขอให้พรุ่งนี้มีใครที่กล้ากว่า มาเป็นฉันสักวันเถอะ แค่วันเดียว ฝากจำปาด้วย เขาไม่กินข้าวเช้า\"",
+            "en": "“Let somebody braver be me tomorrow. Only for one day. And look after Jampa. She never eats breakfast.”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "name": {
+        "th": "ห้องแต่งตัวเจ้าชาย",
+        "en": "The prince’s dressing room"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "(หน้ากระจก แหบ) ข้าขอถอนหมั้น ...ข้าขอถอนหมั้น ...ข้าขอ... ทำไมเจ็บคอขนาดนี้",
+            "en": "(at the mirror, hoarse) I break off our engagement. ...I break off our... I break... why does my throat HURT so?"
+          },
+          "who": "prince-kawin",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "prince-kawin",
+                "spot": "centre"
+              }
+            ],
+            "ms": 7600,
+            "voice": {
+              "tone": "low",
+              "sound": "throat"
+            },
+            "card": {
+              "th": "รอบที่สอง ทางห้องเจ้าชาย",
+              "en": "Second round, by way of the prince"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอหลวงบอกว่า เหมือนคนตะโกนประโยคเดียวซ้ำๆ มาเดือนกว่า แต่ข้าเพิ่งซ้อมวันนี้วันแรก",
+            "en": "The royal doctor says it’s the throat of somebody who has been shouting one sentence for over a month. But today is the first day I’ve practised it!"
+          },
+          "who": "prince-kawin",
+          "pose": "shocked-rage",
+          "stage": {
+            "ms": 7600,
+            "voice": {
+              "tone": "nervous",
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วใครเขียนบทนี้ให้",
+            "en": "Who wrote it for you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่มีใครเขียน มันอยู่ในปากข้าตั้งแต่ตื่น เหมือนเพลงที่ติดหู (เงียบไป) ข้าไม่ได้อยากพูดมันเลย พิม",
+            "en": "...Nobody. It was in my mouth when I woke, like a tune that won’t go away. (falls silent) I don’t want to say it, Pim. I never did."
+          },
+          "who": "prince-kawin",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 8000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ้าชายนั่งลงบนพื้น ผ้าคลุมกองรอบตัวเหมือนผ้าห่ม",
+          "en": "The prince sits down on the floor. His cloak lies round him like a blanket."
+        },
+        "options": [
+          {
+            "id": "honey-tea",
+            "label": {
+              "th": "(ยื่นชาผสมน้ำผึ้ง) จิบก่อน แล้วค่อยถอนหมั้น",
+              "en": "(Hand him tea with honey) Drink this. Then you can break it off"
+            },
+            "next": "clock",
+            "reply": {
+              "say": {
+                "th": "(จิบ) ...ไม่เคยมีใครให้อะไรข้า ตอนข้ากำลังใจร้ายใส่เขา",
+                "en": "(sips) ...Nobody ever gave me anything while I was being cruel to them."
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "script": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "new-line",
+            "label": {
+              "th": "ลองพูดอย่างอื่นดูสิ อะไรก็ได้ที่ไม่ได้อยู่ในปาก",
+              "en": "Try saying something else. Anything that isn’t in your mouth"
+            },
+            "next": "clock",
+            "reply": {
+              "say": {
+                "th": "ข้า... ชอบ... ขนมเปี๊ยะ! (ตกใจตัวเอง) ข้าพูดได้!",
+                "en": "I... like... MOONCAKES! (startled at himself) I can say it!"
+              },
+              "who": "prince-kawin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "you-believe",
+            "label": {
+              "th": "แล้วเชื่อไหม ว่าพิมสาดน้ำชา",
+              "en": "And do you believe that Pim threw that tea?"
+            },
+            "next": "clock",
+            "reply": {
+              "say": {
+                "th": "ไม่ ...ข้าเห็นนางเดินอ้อมแมลงปอทั้งสวน เพื่อไม่ให้มันตกใจ",
+                "en": "No. ...I once saw her walk round an entire garden so as not to frighten a dragonfly."
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cloak-note",
+          "asset": "prop.scroll",
+          "name": {
+            "th": "บทในกระเป๋าผ้าคลุม",
+            "en": "The script in the cloak pocket"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กระดาษเปล่า ไม่มีหมึกสักหยด แต่รอยพับเก่ามาก เหมือนถูกเปิดอ่านมาหลายสิบครั้ง",
+            "en": "A blank sheet. Not a drop of ink on it. But the folds are worn through, as if it had been opened dozens of times"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "name": {
+        "th": "รอบที่สาม ...หรือที่สี่",
+        "en": "The third round. ...Or the fourth"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้าโมง นาฬิกาตี บ่ายสาม ห้าโมง นาฬิกาตี บ่ายสาม",
+            "en": "Five. The clock strikes. Three. Five. The clock strikes. Three."
+          },
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "clock"
+              },
+              {
+                "id": "bell"
+              }
+            ],
+            "ms": 4600,
+            "card": {
+              "th": "อีกครั้ง และอีกครั้ง",
+              "en": "Again, and again"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลดี้พิม! ข้าขอ... ขนมเปี๊ยะ— ไม่ใช่!",
+            "en": "LADY PIM! I break off our MOONCAKES— no!"
+          },
+          "who": "prince-kawin",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "prince-kawin",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองดาวคนเดียว)",
+            "en": "(looks at nobody but Dao)"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนหัวเราะ ยกเว้นดาว เธอหลับตา ขยับปากนับ ...สี่สิบสอง",
+            "en": "Everybody laughs, except Dao. Her eyes are shut and her lips are moving. She is counting. ...Forty-two."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 5800,
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ชายกระโปรงเธอ รองเท้าผ้าสีขาว มีโบเล็กๆ เปื้อนฝุ่นถนน",
+            "en": "Under the hem of her dress: white cloth shoes with a small bow, and the dust of the road on them."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จด) \"บ่ายสามโมงห้านาที คุณหนูกับคุณดาวจ้องตากัน ...ดิฉันว่าไม่ใช่เรื่องชา\"",
+            "en": "(writing) “Five past three: my lady and Miss Dao are staring at each other. ...I do not believe that this is about tea.”"
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "maid-jampa",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณเดินผ่านเจ้าชายไปหยุดหน้าดาว แขกสองร้อยคนเงียบกริบ จะพูดยังไงให้เธอรู้ว่าคุณก็จำได้",
+          "en": "You walk past the prince, and stop in front of Dao. Two hundred guests fall silent. How do you let her know that you remember, too?"
+        },
+        "options": [
+          {
+            "id": "your-shoe",
+            "label": {
+              "th": "รองเท้าหลุดทุกรอบเลยนะ ...วิ่งมาทำไม",
+              "en": "You lose that shoe every time. ...Why do you run?"
+            },
+            "next": "stable",
+            "reply": {
+              "say": {
+                "th": "(ถ้วยหลุดจากมือ) ...จำได้... คุณจำได้",
+                "en": "(the cup falls from her hand) ...You remember... you REMEMBER..."
+              },
+              "who": "heroine-dao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "save-load",
+            "label": {
+              "th": "(กระซิบ) ...เซฟไว้ตรงไหน",
+              "en": "(Whisper) ...Where’s your save point?"
+            },
+            "next": "stable",
+            "reply": {
+              "say": {
+                "th": "(สำลักชา) บ่ายสาม... ถ้วยชา... คุณก็... ผู้เล่นเหรอ?!",
+                "en": "(chokes on her tea) Three o’clock... the teacup... you’re a PLAYER?"
+              },
+              "who": "heroine-dao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2,
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "count-with",
+            "label": {
+              "th": "(พูดพร้อมเธอ) สี่สิบสอง",
+              "en": "(Say it with her) Forty-two"
+            },
+            "next": "stable",
+            "reply": {
+              "say": {
+                "th": "...(หยุดนับ) ...ไม่เคยมีใครนับด้วยเลย",
+                "en": "...(stops counting) ...Nobody ever counted with me."
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "heroine-dao",
+          "believed": {
+            "next": "stable",
+            "reply": {
+              "say": {
+                "th": "(จับมือคุณแน่นมาก) ออกไปข้างนอกก่อน... ก่อนที่ดาวจะร้องไห้จริงๆ",
+                "en": "(grips your hand very hard) Outside, please... before I start crying for real."
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "stable",
+            "reply": {
+              "say": {
+                "th": "...คงฟังผิดไปเอง (แต่เดินตามคุณออกมา)",
+                "en": "...I must have misheard. (but she follows you out)"
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stable",
+      "name": {
+        "th": "หลังโรงม้า",
+        "en": "Behind the stables"
+      },
+      "backdrop": "backdrop.banana-grove",
+      "lines": [
+        {
+          "say": {
+            "th": "รอบแรก ดาวเล่นตามเกมค่ะ คุณพิมถูกเนรเทศ ดาวแต่งงาน จบสวยมาก ...แล้วมีคนมาบอกว่ารถม้าคว่ำ",
+            "en": "The first time I just played the game. Lady Pim was banished. I got married. A lovely ending. ...Then somebody came to say the carriage had gone over."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "evening",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "centre"
+              }
+            ],
+            "ms": 9500,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่ส่งผ้าเช็ดหน้ามาให้ดาว ตอนที่ไม่มีใครในวังมองหน้าดาวเลย",
+            "en": "The one person who sent me a handkerchief, when nobody in this palace would even look at me."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 6400,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แบมือ มีนาฬิกาพก กระจกร้าว) ก็เลยหมุนกลับ คิดว่ารอบเดียวพอ",
+            "en": "(opens her hand: a pocket watch with a cracked glass) So I turned it back. I thought once would do."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบสองรอบ...",
+            "en": "Forty-two times..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันเอาไปทีละอย่างค่ะ รอบละนิดเดียว เพลงที่ชอบ สีของประตูบ้าน ...เมื่อวานดาวพยายามนึกว่าแม่ทำกับข้าวอะไร",
+            "en": "It takes something each time. Only a little. A song I liked. The colour of our front door. ...Yesterday I tried to remember what my mother used to cook."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 9500,
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยิ้มให้คุณ แบบเดียวกับที่ยิ้มมาทุกรอบ",
+          "en": "She smiles at you, just as she has in every round."
+        },
+        "options": [
+          {
+            "id": "hold-watch",
+            "label": {
+              "th": "(แบมือ) ให้ถือบ้างไหม รอบหน้าให้มันเอาของเราไปแทน",
+              "en": "(Hold out your hand) Let me have it. Next time it can take something of mine"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "...ไม่ได้ค่ะ ...แต่... ขอให้พูดอีกที",
+                "en": "...No. ...But... would you say that again?"
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stop-now",
+            "label": {
+              "th": "พอแล้ว ไม่มีรอบหน้าแล้ว",
+              "en": "That’s enough. There won’t be a next time"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "แล้วถ้ารอบนี้ก็จบไม่ดีล่ะคะ",
+                "en": "And if this one ends badly, too?"
+              },
+              "who": "heroine-dao",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 1,
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "list-tried",
+            "label": {
+              "th": "สี่สิบสองรอบ ลองอะไรไปแล้วบ้าง",
+              "en": "What have you tried, in forty-two rounds?"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "ขโมยล้อรถม้า สิบสองรอบค่ะ เขามีล้อสำรอง ...สิบสองล้อ",
+                "en": "I stole the wheel. Twelve times. They have spares. ...Twelve of them."
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "watch",
+          "asset": "prop.pocket-watch",
+          "name": {
+            "th": "นาฬิกาพกกระจกร้าว",
+            "en": "The pocket watch with the cracked glass"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "หลังนาฬิกาสลักไว้ \"หมุนได้เท่าที่ยังจำได้ว่าหมุนเพื่อใคร\" ตัวหนังสือบางลงเรื่อยๆ",
+            "en": "On the back: “It turns for as long as you remember whom you turn it for.” The letters are wearing thin"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "rounds",
+      "name": {
+        "th": "สี่สิบสองรอบที่ผ่านมา",
+        "en": "The forty-two before this"
+      },
+      "backdrop": "backdrop.attic",
+      "lines": [
+        {
+          "say": {
+            "th": "(กางกระดาษยาวถึงพื้น) รอบที่เจ็ด ใส่ยานอนหลับในกาชา ...หลับหมดเลยค่ะ ม้าก็หลับ เทียนล้ม วังไหม้",
+            "en": "(unrolls a sheet that reaches the floor) Round seven: a sleeping draught in the tea. ...Everybody slept. The horses, too. A candle fell over. The palace burned down."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["cuts"],
+            "ms": 10500,
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "สมุดจดของดาว",
+              "en": "Dao’s notes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบที่สิบเก้า ดาวสารภาพว่าสาดตัวเอง เขาไม่เชื่อ บอกว่าดาวใจดีเกินไป แล้วเนรเทศคุณพิมเร็วขึ้นครึ่งชั่วโมง",
+            "en": "Round nineteen: I said I threw the tea myself. They wouldn’t believe me. I was too kind, they said. They banished her half an hour early."
+          },
+          "who": "heroine-dao",
+          "pose": "facepalm-done",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "ms": 9500,
+            "voice": {
+              "tone": "mutter",
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้ช่องว่างตรงมุมกระดาษ) แล้วตรงนี้ล่ะ เขียนว่า \"แกงของแม่ ใส่\" แล้วก็ไม่มีอะไร",
+            "en": "(points at a gap in the corner) And here? It says “My mother’s curry has”, and then nothing."
+          },
+          "who": "you",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ดาวเว้นไว้ค่ะ เผื่อนึกออก",
+            "en": "...I left some room. In case it comes back."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใต้รอบที่สี่สิบสอง มีบรรทัดว่างอยู่บรรทัดเดียว กระดาษหมดแล้ว",
+          "en": "Under round forty-two there’s room for one more line. After that the paper ends."
+        },
+        "options": [
+          {
+            "id": "write-both",
+            "label": {
+              "th": "(เขียนให้) รอบที่สี่สิบสาม ...สองคน",
+              "en": "(Write it for her) Round forty-three. ...Two of us"
+            },
+            "next": "jampa-asks",
+            "reply": {
+              "say": {
+                "th": "(มองตัวหนังสือนั้นนานกว่าทุกบรรทัด) ...ลายมือไม่สวยเลยค่ะ",
+                "en": "(looks at it longer than at any other line) ...Your handwriting is terrible."
+              },
+              "who": "heroine-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-asked",
+            "label": {
+              "th": "สี่สิบสองรอบ เคยถามจำปาบ้างไหม",
+              "en": "In all of these, did you ever ask Jampa?"
+            },
+            "next": "jampa-asks",
+            "reply": {
+              "say": {
+                "th": "...(ไล่นิ้วลงมาตั้งแต่บรรทัดแรก ถึงบรรทัดสุดท้าย) ...ไม่เคยค่ะ",
+                "en": "...(runs her finger from the first line to the last) ...No. Never."
+              },
+              "who": "heroine-dao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "horse-slept",
+            "label": {
+              "th": "ม้าหลับได้ยังไง ม้าดื่มชาด้วยเหรอ",
+              "en": "How did the horses fall asleep? Do they drink tea?"
+            },
+            "next": "jampa-asks",
+            "reply": {
+              "say": {
+                "th": "เจ้าชายแบ่งให้ค่ะ ...เขาใจดีกับม้า",
+                "en": "The prince shares his. ...He’s kind to horses."
+              },
+              "who": "heroine-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1,
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jampa-asks",
+      "name": {
+        "th": "คนที่ไม่มีใครถาม",
+        "en": "The one nobody asked"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออภัยเจ้าค่ะ ดิฉันยืนอยู่ตรงนี้ตั้งแต่ \"รอบแรก\"",
+            "en": "Forgive me. I have been standing here since “the first time”."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "maid-jampa",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำปา... ได้ยินหมดเลยเหรอ",
+            "en": "Jampa... you heard all that?"
+          },
+          "who": "heroine-dao",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "sound": "gasp",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สาวใช้ได้ยินหมดทุกเรื่องเจ้าค่ะ แค่ไม่มีใครถาม",
+            "en": "A maid hears everything, miss. It’s only that nobody asks."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางสมุดลง เป็นครั้งแรก) ...ดิฉันมีคำถามเดียว คุณหนูของดิฉัน อยู่ที่ไหน",
+            "en": "(puts down her book, for the first time) ...I have only one question. Where is my lady?"
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 7000,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "maid-jampa",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 6,
+                    "size": 100
+                  },
+                  {
+                    "at": 1,
+                    "x": 0,
+                    "y": 10,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีกล่องตัวเลือกไหนในเกมนี้ มีคำถามนั้น",
+            "en": "There is no box with that question anywhere in the game."
+          },
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จำปารอ เธอรอเก่งมาก เธอรอมาสิบปีแล้ว",
+          "en": "Jampa waits. She is very good at waiting. She has done it for ten years."
+        },
+        "options": [
+          {
+            "id": "give-letter",
+            "label": {
+              "th": "(ยื่นกระดาษใต้หมอนให้) เขาฝากจำปาไว้",
+              "en": "(Give her the paper from under the pillow) She asked me to look after you"
+            },
+            "next": "eve",
+            "reply": {
+              "say": {
+                "th": "(อ่าน) \"...เขาไม่กินข้าวเช้า\" (หัวเราะ แล้วไม่ใช่หัวเราะ) ...ท่านเห็นด้วยหรือเจ้าคะ",
+                "en": "(reads) “...She never eats breakfast.” (laughs, and then it isn’t laughing) ...She noticed?"
+              },
+              "who": "maid-jampa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["pim-letter"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dont-know",
+            "label": {
+              "th": "ไม่รู้ ...แต่จะหาให้",
+              "en": "I don’t know. ...But I’ll find her"
+            },
+            "next": "road",
+            "reply": {
+              "say": {
+                "th": "เจ้าค่ะ ...คุณหนูก็ชอบสัญญาสิ่งที่ไม่รู้เหมือนกัน",
+                "en": "Yes. ...My lady also promises things she doesn’t know how to do."
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ate-yet",
+            "label": {
+              "th": "วันนี้กินข้าวเช้าหรือยัง",
+              "en": "Have you had any breakfast today?"
+            },
+            "next": "eve",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนาน) ...มีคนเดียวในโลก ที่ดุดิฉันเรื่องนั้น",
+                "en": "(is silent for a long time) ...Only one person in the world ever scolded me about that."
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2,
+              "script": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eve",
+      "name": {
+        "th": "คืนก่อนบ่ายสาม",
+        "en": "The night before three o’clock"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "ดาวหมุนนาฬิกา ไม่ใช่กลับไปบ่ายสาม แต่ไกลกว่านั้น เข็มครวญ กระจกร้าวเพิ่มอีกเส้น",
+            "en": "Dao turns the watch. Not to three o’clock: further. The hands groan. There is a second crack in the glass."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "clock"
+              },
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "ms": 6200,
+            "card": {
+              "th": "เมื่อคืนนี้",
+              "en": "Last night"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หญิงสาวคนหนึ่งนั่งอยู่หน้ากระจก หันหลังให้ กำลังปักผ้าผืนที่สิบเอ็ด นิ้วพันผ้าพันแผลทุกนิ้ว",
+            "en": "A young woman sits at the mirror with her back to you. She is embroidering an eleventh handkerchief. There’s a plaster on every one of her fingers."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เธอพูดกับกระจก) \"ข้าพูดไม่เก่ง พอตั้งใจจะใจดี มันออกมาเป็นดุทุกที พรุ่งนี้พวกเขาจะไล่ข้าไป แล้วข้าจะไม่แก้ตัวเลย เพราะข้าพูดไม่เก่ง\"",
+            "en": "(She is speaking to the mirror.) “I’m no good at talking. When I mean to be kind, it comes out as scolding. They will send me away tomorrow. And I shan’t defend myself, because I am no good at talking.”"
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 11000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ข้างคุณ แทบไม่มีเสียง) ...คุณหนู",
+            "en": "(beside you; hardly a sound) ...My lady."
+          },
+          "who": "maid-jampa",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "maid-jampa",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "sob"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอได้ยินอะไรบางอย่าง มือหยุดปัก แต่ยังไม่หัน นี่คือความทรงจำ คุณมีได้แค่ประโยคเดียว",
+          "en": "She has heard something. Her needle stops, but she doesn’t turn. This is only a memory: you have one sentence."
+        },
+        "options": [
+          {
+            "id": "not-brave",
+            "label": {
+              "th": "ไม่ต้องกล้ากว่านี้ แค่มีคนพูดแทนวันเดียวก็พอ",
+              "en": "You needn’t be braver. You only need somebody to speak for you, for a day"
+            },
+            "next": "five",
+            "reply": {
+              "say": {
+                "th": "ไหล่เธอสั่น แล้วค่อยๆ ตรงขึ้น",
+                "en": "Her shoulders shake. Then, slowly, they straighten."
+              }
+            },
+            "change": {
+              "trust": 2,
+              "script": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "let-jampa",
+            "label": {
+              "th": "(ถอยออกมา) จำปา พูดสิ",
+              "en": "(Step back) Jampa. You say it"
+            },
+            "next": "five",
+            "reply": {
+              "say": {
+                "th": "...ข้าวเช้าพรุ่งนี้ กินด้วยกันนะเจ้าคะ ...คุณหนู",
+                "en": "...Tomorrow, my lady. ...Would you have breakfast with me?"
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "scold-back",
+            "label": {
+              "th": "ผ้าสิบผืนนั่นน่ะ เขารู้กันหมดแล้วว่าแปลว่าอะไร",
+              "en": "Those ten handkerchiefs? Everybody knows what they mean"
+            },
+            "next": "five",
+            "reply": {
+              "say": {
+                "th": "เธอหัวเราะ เบาๆ ครั้งเดียว เหมือนคนที่ไม่ค่อยได้ใช้เสียงนั้น",
+                "en": "She laughs, once, softly, like somebody who doesn’t use that sound much."
+              }
+            },
+            "change": {
+              "trust": 1,
+              "script": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "road",
+      "name": {
+        "th": "โค้งที่ล้อหลุด",
+        "en": "The bend where the wheel comes off"
+      },
+      "backdrop": "backdrop.rice-field-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณลากเจ้าชายไปดูโค้งนั้นด้วยตาตัวเอง สี่โมงเย็น ยังไม่มีใครตาย มีแต่ควายตัวหนึ่งกับลมในนาข้าว",
+            "en": "You drag the prince out to see that bend for yourselves. It’s four o’clock, and nobody has died yet. There’s only a buffalo, and the wind in the rice."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "ms": 7400,
+            "card": {
+              "th": "สี่โมงเย็น",
+              "en": "Four o’clock"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิมมีรถคันใหม่ ล้อดีทุกล้อ ...ทำไมวันนี้ถึงได้คันเก่า",
+            "en": "Pim has a new carriage. Four good wheels. ...Why would she be given the old one today?"
+          },
+          "who": "prince-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "prince-kawin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คันใหม่ไปไหน",
+            "en": "Where’s the new one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กางสมุดคอกม้า อ่านไปหน้าเปลี่ยนไป) ...นางให้คนอื่นยืม ...นางไม่บอกใครเลย",
+            "en": "(opens the stable book; his face changes as he reads) ...She lent it to somebody. ...She never told anyone."
+          },
+          "who": "prince-kawin",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 6200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ้าชายยื่นสมุดให้ มือเขาไม่ได้ชี้แล้ว มือเขาแบอยู่",
+          "en": "He holds the book out to you. He isn’t pointing any more. His hand is open."
+        },
+        "options": [
+          {
+            "id": "tell-dao",
+            "label": {
+              "th": "ต้องรีบไปบอกดาว",
+              "en": "We must tell Dao"
+            },
+            "next": "five",
+            "reply": {
+              "say": {
+                "th": "บอกไม่ได้ ...ถ้าบอก นางจะรอ และถ้าไม่มา นางจะหมุนอีก",
+                "en": "We can’t. ...If we do, she’ll wait for it. And if it never comes, she’ll turn back again."
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fix-wheel",
+            "label": {
+              "th": "(ถลกแขนเสื้อ) งั้นซ่อมล้อก่อน ทั้งสองคัน",
+              "en": "(Roll up your sleeves) First we mend the wheel"
+            },
+            "next": "five",
+            "reply": {
+              "say": {
+                "th": "ข้าไม่เคยซ่อมอะไรเลย ...(สิบนาทีต่อมา ยิ้มเต็มหน้า เปื้อนน้ำมัน) ข้าซ่อมได้!",
+                "en": "I’ve never mended anything in my life. ...(ten minutes later, covered in grease, beaming) I MENDED it!"
+              },
+              "who": "prince-kawin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-silent",
+            "label": {
+              "th": "ทำไมเขาไม่บอกใครเลยสักคำ",
+              "en": "Why did she never say a word?"
+            },
+            "next": "five",
+            "reply": {
+              "say": {
+                "th": "เพราะไม่มีใครถาม ...ข้าก็ไม่ได้ถาม ข้าชี้นิ้วอย่างเดียว",
+                "en": "Because nobody asked. ...I didn’t ask, either. All I ever did was point."
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "script": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stable-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดคอกม้า",
+            "en": "The stable book"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"รถคันดี ไปรับแม่ของคุณดาว ตามคำสั่งเลดี้พิม ห้ามบอกใคร ถึงวังห้าโมงเย็นกับหนึ่งนาที\"",
+            "en": "“The good carriage: to fetch Miss Dao’s mother, by order of Lady Pim. Tell nobody. Due at the palace at one minute past five”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "name": {
+        "th": "สี่โมงห้าสิบ",
+        "en": "Ten to five"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "บ่ายสามผ่านไปแล้ว สี่โมงห้าสิบ ทุกคนกลับมายืนที่เดิม รถม้าจอดรอ ล้อซ้ายหลังโยกอยู่",
+            "en": "Three o’clock has come and gone. It is ten to five. They are all back in their places. The carriage is waiting. Its rear left wheel is loose."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "ms": 6400,
+            "card": {
+              "th": "รอบที่สี่สิบสาม",
+              "en": "Round forty-three"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่สะบัดผ้าคลุม) เลดี้พิม ...ข้ามีบทต้องพูด และข้าไม่อยากพูด ข้าขอให้เจ้าพูดก่อนได้ไหม",
+            "en": "(doesn’t swirl his cloak) Lady Pim. ...There is a line I have to say, and I don’t want to. Would you speak first?"
+          },
+          "who": "prince-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "prince-kawin",
+                "spot": "centre"
+              }
+            ],
+            "ms": 7400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นิ้วแตะอยู่บนเม็ดมะยม) ถ้าไม่ดี... ดาวหมุนได้อีกนะคะ ดาวยังจำ... ยังจำได้ตั้งหลายอย่าง",
+            "en": "(her finger on the crown of the watch) If it goes wrong... I can turn it again. I still remember... I remember lots of things."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "right"
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 7000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลมพัด เทียนดับไปหนึ่งเล่ม ไม่มีใครในที่นี้เคยเห็นเทียนเล่มนั้นดับมาก่อน แม้แต่ดาว",
+            "en": "A breath of wind. One of the candles goes out. Nobody here has ever seen that candle go out before. Not even Dao."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 6400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนข้างหลังคุณ ไม่ถือสมุด)",
+            "en": "(standing behind you, without her book)"
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "maid-jampa",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 3400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แขกสองร้อยคนรอฟังคำแก้ตัวของนางร้าย ซึ่งไม่เคยแก้ตัวเลยสักรอบ",
+          "en": "Two hundred guests are waiting for the villainess’s defence. She has never made one."
+        },
+        "options": [
+          {
+            "id": "say-pim",
+            "label": {
+              "th": "พิมส่งผ้าผืนนั้นไปให้ดาว ตอนที่ไม่มีใครในห้องนี้ถามว่าดาวร้องไห้ทำไม",
+              "en": "Pim sent Dao that handkerchief when nobody else in this room asked why she was crying"
+            },
+            "next": "pour-out",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครขยับ แล้วแขกคนหนึ่งก้มหน้า แล้วอีกคน แล้วอีกคน",
+                "en": "Nobody moves. Then one guest looks down. Then another. Then another."
+              }
+            },
+            "change": {
+              "trust": 2,
+              "script": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dump-him",
+            "label": {
+              "th": "งั้นถอนก่อนเอง ขอถอนหมั้น ต่อหน้าเทพเจ้า และแขกทุกคน",
+              "en": "Then I’ll do it. I break off our engagement, before the gods and all our guests"
+            },
+            "next": "pour-out",
+            "reply": {
+              "say": {
+                "th": "(ปล่อยลมหายใจที่กลั้นมาเดือนกว่า) ...ขอบคุณ",
+                "en": "(lets out a breath he has held for over a month) ...THANK you."
+              },
+              "who": "prince-kawin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cake-all",
+            "label": {
+              "th": "ใครหิวบ้าง เค้กก้อนนี้ไม่เคยมีใครได้กินถึงชั้นสอง สี่สิบสามรอบแล้ว",
+              "en": "Anybody hungry? In forty-three rounds, nobody has reached this cake’s second layer"
+            },
+            "next": "pour-out",
+            "reply": {
+              "say": {
+                "th": "ข้า!",
+                "en": "ME!"
+              },
+              "who": "prince-kawin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 2,
+              "trust": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "prince-kawin",
+          "believed": {
+            "next": "pour-out",
+            "reply": {
+              "say": {
+                "th": "(ถอดผ้าคลุม คลุมไหล่จำปา) ข้าเชื่อ ...ข้าน่าจะเชื่อตั้งแต่รอบแรก",
+                "en": "(takes off his cloak, and lays it round Jampa’s shoulders) I believe you. ...I should have, the first time."
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2,
+              "trust": 1
+            }
+          },
+          "doubted": {
+            "next": "pour-out",
+            "reply": {
+              "say": {
+                "th": "ข้ายังไม่เข้าใจทั้งหมด ...แต่ข้าจะไม่ชี้นิ้วใส่สิ่งที่ข้าไม่เข้าใจอีก",
+                "en": "I don’t understand it all. ...But I will never again point at what I don’t understand."
+              },
+              "who": "prince-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pour-out",
+      "name": {
+        "th": "ห้าโมงเย็น",
+        "en": "Five o’clock"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "นาฬิกาตี หนึ่ง ...สอง ...สาม",
+            "en": "The clock strikes. One. ...Two. ...Three."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เม็ดมะยมหมุนไปครึ่งหนึ่ง) มัน... มันดีไหมคะ แบบนี้เรียกว่าดีหรือยัง ดาวดูไม่ออกแล้ว",
+            "en": "(the crown is half turned) Is it... is this good? Is this what a good one looks like? I can’t tell any more."
+          },
+          "who": "heroine-dao",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 7400,
+            "stand": [
+              {
+                "who": "heroine-dao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "sob",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่",
+            "en": "Four."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "ms": 2600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลืออีกหนึ่งครั้ง",
+          "en": "One more to go."
+        },
+        "options": [
+          {
+            "id": "hands-over",
+            "label": {
+              "th": "(วางมือทับมือดาว) ถ้ามันไม่ดี ก็อยู่กับมันด้วยกัน",
+              "en": "(Lay your hand over hers) If it isn’t good, we’ll be in it together"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เม็ดมะยมคลายกลับ แกรก) ...ห้าโมงหนึ่งนาทีเหรอคะ ...ดาวไม่เคยเห็นห้าโมงหนึ่งนาทีเลย",
+                "en": "(the crown slips back: click) ...Is that one minute past five? ...I have never seen one minute past five."
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-return",
+            "label": {
+              "th": "ให้พิมกลับมา เราไปแทนตรงไหนก็ได้",
+              "en": "Let Pim come home. I’ll go wherever I’m meant to go"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(จับชายแขนเสื้อคุณไว้) ...แล้วท่านเล่าเจ้าคะ",
+                "en": "(catches hold of your sleeve) ...And what about you?"
+              },
+              "who": "maid-jampa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": 6
+                }
+              ],
+              "picked": [],
+              "found": ["pim-letter"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "throw-watch",
+            "label": {
+              "th": "(คว้านาฬิกา โยนลงถ้วยชา)",
+              "en": "(Snatch the watch, and drop it into the teapot)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ชาข้า",
+                "en": "...That was my tea."
+              },
+              "who": "prince-kawin",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "script": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "once-more",
+            "label": {
+              "th": "อีกรอบเดียว รอบหน้าจะทำให้ดีกว่านี้",
+              "en": "Once more. I’ll do better next time"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ (ยิ้ม แบบเดียวกับที่ยิ้มมาทุกรอบ) ...แล้ว... คุณชื่ออะไรนะคะ",
+                "en": "...Yes. (smiles, just as she has in every round) ...And... I’m sorry, what was your name?"
+              },
+              "who": "heroine-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -4
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "heroine-dao",
+    "backdrop": "backdrop.wedding"
+  },
+  "endings": [
+    {
+      "id": "breakfast",
+      "title": {
+        "th": "ข้าวเช้าสองที่",
+        "en": "Breakfast for Two"
+      },
+      "text": {
+        "th": "คุณลืมตาในห้องตัวเอง มือยังได้กลิ่นชา คืนนั้นคุณเปิดเกมเดิม มีฉากหนึ่งที่ไม่เคยมี หญิงสาวชุดรัดๆ นั่งตรงข้ามสาวใช้ โต๊ะเล็ก ข้าวต้มสองชาม เธอดุว่ากินช้า แล้วตักไข่ให้อีกฟอง มุมโต๊ะมีผ้าปักผืนที่สิบเอ็ด ไม่ได้ปักคำว่าพิม ปักชื่อคุณ",
+        "en": "You wake in your own room, smelling of tea. In the old game there is a scene that was never there: a young woman and her maid at a small table, with two bowls of rice soup. She scolds her for eating slowly, and gives her the other egg. On the table lies an eleventh handkerchief. It has your name on it."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(อ่านจากสมุด) \"เจ็ดโมง คุณหนูตื่น พูดว่า ขอบใจ\" ...ขีดเส้นใต้สามเส้น",
+            "en": "(reading from her book) “Seven: my lady wakes. She says: thank you.” ...I underlined that three times."
+          },
+          "who": "maid-jampa",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-return"]
+      },
+      "backdrop": "backdrop.thai-wooden-house"
+    },
+    {
+      "id": "teapot",
+      "title": {
+        "th": "ชารสเวลา",
+        "en": "Tea with a Taste of Time"
+      },
+      "text": {
+        "th": "นาฬิกาแช่อยู่ในกาชาสามนาที ใครดื่มก็สะอึกย้อนหลัง เจ้าชายดื่มสองถ้วย ถอนหมั้นกับถาดขนม กับม้า และกับตัวเอง สุดท้ายเขาเปิดร้านขนมเปี๊ยะ เสียงหายแหบในสามวัน คุณเป็นหุ้นส่วน จำปาคุมบัญชี ดาวชิมทุกถาด เธอบอกว่ากำลังสะสมรสใหม่ แทนที่หายไป",
+        "en": "Anybody who drinks from the pot hiccups backwards. The prince has two cups, and breaks off his engagement to a cake stand, a horse and himself. In the end he opens a mooncake shop with you. His voice is back in three days. Jampa keeps the books. Dao tastes every tray. She collects new flavours, for the ones she lost."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้าขอประกาศ! ต่อหน้าเทพเจ้า และลูกค้าทุกคน! ...ไส้ถั่วหมดแล้ว",
+            "en": "I DECLARE! Before the gods and all our customers! ...We are out of red bean."
+          },
+          "who": "prince-kawin",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["throw-watch"]
+      },
+      "backdrop": "backdrop.fantasy-tavern"
+    },
+    {
+      "id": "forty-four",
+      "title": {
+        "th": "บ่ายสามโมงตรง",
+        "en": "Three O’Clock Exactly"
+      },
+      "text": {
+        "th": "ถ้วยชา แขกสองร้อยคน ชุดรัดมาก เจ้าชายชี้นิ้ว ดาวซับน้ำชาบนชุดด้วยผ้าเช็ดหน้า คุณยิ้มให้เธอ เธอยิ้มตอบอย่างสุภาพ แบบที่ยิ้มให้คนไม่รู้จัก บนผ้ามีคราบชาสี่สิบสี่วง เธอมองมันอยู่นาน แล้วถามสาวใช้ว่า ผ้าผืนนี้ของใคร",
+        "en": "A cup of tea. Two hundred guests. An extremely tight dress. The prince points. Dao dabs at her dress with a handkerchief. You smile at her. She smiles back politely, as one does to a stranger. There are forty-four rings on the cloth. She looks at them for a long time. Then she asks the maid whose handkerchief it is."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...ดาว ไม่ได้โกรธเลยค่ะ ...ดาวจำไม่ได้ว่าเรื่องอะไร",
+            "en": "...I’m not angry at all. ...I can’t remember what it was about."
+          },
+          "who": "heroine-dao",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["once-more"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "nobody-weds",
+      "title": {
+        "th": "งานแต่งที่ไม่มีใครแต่ง",
+        "en": "The Wedding at Which Nobody Married"
+      },
+      "text": {
+        "th": "เค้กหมดทั้งสามชั้น วงดนตรีเล่นต่อเพราะจ่ายเงินแล้ว เจ้าชายเต้นรำกับจำปา ชี้นิ้วขึ้นฟ้าอย่างเดียว ห้าโมงหนึ่งนาทีรถม้าคันดีพาแม่ของดาวมาถึง แม่ถามว่าใครเป็นเจ้าสาว ทุกคนส่ายหน้า แม่เลยเปิดหม้อ ดาวนับหนึ่งใหม่ คราวนี้นับช้อน",
+        "en": "All three layers of the cake are eaten. The band plays on. The prince dances with Jampa, and points only at the sky. At one minute past five the good carriage brings Dao’s mother. Who is the bride? she asks. They shake their heads. So she opens her pot. Dao starts counting again, from one. This time it’s spoons."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้าขอประกาศ... ว่าข้าไม่มีอะไรจะประกาศ",
+            "en": "I declare... that I have nothing to declare."
+          },
+          "who": "prince-kawin",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["dump-him", "hands-over"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "one-past",
+      "title": {
+        "th": "ห้าโมงหนึ่งนาที",
+        "en": "One Minute Past Five"
+      },
+      "text": {
+        "th": "ห้าโมงหนึ่งนาที รถม้าล้อดีครบสี่ล้อวิ่งเข้ามา ผู้หญิงคนหนึ่งก้าวลง อุ้มหม้อห่อผ้า เลดี้พิมให้คนไปรับมา แล้วไม่ได้บอกใคร ทุกรอบที่ผ่านมา ดาวหมุนกลับเร็วไปหนึ่งนาที ฝาหม้อเปิด ดาวมองไอน้ำอยู่นาน \"อ๋อ\" เธอพูด \"แม่ทำอันนี้เอง\"",
+        "en": "At one minute past five a carriage with four good wheels comes up the drive. A woman climbs down with a pot wrapped in cloth. Lady Pim sent for her, and told nobody. Every time, Dao had turned back one minute too soon. The lid comes off. Dao looks at the steam. “Oh,” she says. “That’s what it was.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เก็บนาฬิกาลงกล่อง) พรุ่งนี้... หน้าตาเป็นยังไงนะคะ",
+            "en": "(puts the watch away in its box) What does tomorrow... look like?"
+          },
+          "who": "heroine-dao",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rice-field-sunset"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "หลักฐาน",
+        "en": "proof"
+      },
+      {
+        "th": "ผ้าเช็ดหน้า",
+        "en": "handkerchief"
+      },
+      {
+        "th": "ชา",
+        "en": "tea"
+      },
+      {
+        "th": "จำได้",
+        "en": "remember"
+      },
+      {
+        "th": "รอบ",
+        "en": "round"
+      },
+      {
+        "th": "บท",
+        "en": "line"
+      }
+    ],
+    "banned": [
+      {
+        "th": "สาดน้ำชา",
+        "en": "threw"
+      },
+      {
+        "th": "แกล้ง",
+        "en": "bullied"
+      },
+      {
+        "th": "อิจฉา",
+        "en": "jealous"
+      },
+      {
+        "th": "นางร้าย",
+        "en": "villainess"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "breakfast": {
+      "th": "ใต้หมอนคุณหนูพิม มีคนฝากใครไว้กับคุณ",
+      "en": "Under Lady Pim’s pillow, somebody was left in your care"
+    },
+    "teapot": {
+      "th": "กาน้ำชาอยู่ใกล้มือกว่าที่คิด",
+      "en": "The teapot is nearer than you think"
+    },
+    "forty-four": {
+      "th": "นาฬิกาหมุนได้เท่าที่คนหมุนยังจำได้",
+      "en": "The watch turns for as long as somebody remembers"
+    },
+    "nobody-weds": {
+      "th": "ถอนหมั้นก่อนได้ ถ้ามือเธอยังไม่ปล่อย",
+      "en": "You can break it off first, if you still hold her hand after"
+    },
+    "one-past": {
+      "th": "บางทีรอบที่ดีที่สุด ก็แค่รอบที่ไม่ต้องหมุนอีก",
+      "en": "Perhaps the best round is only the one you needn’t turn back"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-condo-elevator-alibi",
+    "line": {
+      "th": "จำปาปิดสมุด \"มีเรื่องหนึ่งที่ดิฉันจดเวลาไว้ไม่ตรงเจ้าค่ะ ลิฟต์ตัวหนึ่ง ชั้นสิบเจ็ด\"",
+      "en": "Jampa closes her book. “There’s one time in here that doesn’t add up, my lady. A lift. On the seventeenth floor.”"
+    }
+  }
+}

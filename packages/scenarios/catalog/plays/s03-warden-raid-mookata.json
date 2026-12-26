@@ -1,0 +1,3507 @@
+{
+  "title": {
+    "th": "ตีสองหอใน: ใต้เตียงเต็มแล้ว",
+    "en": "2 AM Dorm Raid: No Room Under the Bed"
+  },
+  "tagline": {
+    "th": "เตียงเดียว กระทะหนึ่งใบ กับคนที่เข้าไปหลบเพิ่มทุกสิบนาที",
+    "en": "One bed, one hot pan, and one more person hiding every ten minutes"
+  },
+  "synopsis": {
+    "th": "ตีสองคืนก่อนสอบ ป้าหัวหน้าหอเคาะประตูตอนหมูกระทะกำลังสุก คุณมีที่ซ่อนอยู่ที่เดียว และมันเริ่มมีคนมาขอหลบด้วย",
+    "en": "Two in the morning before finals. The warden knocks just as the pork is done. You have one hiding place, and people keep asking to share it."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "pa-jeab",
+      "name": {
+        "th": "ป้าเจี๊ยบ หัวหน้าหอ",
+        "en": "Auntie Jeab the Warden"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "คุมหอมาสามสิบปี พูดเนิบแบบผู้ดี จมูกแยกออกว่าหมักงาหรือหมักซีอิ๊ว ลงตรวจทั้งที่ยังม้วนผม",
+        "en": "Thirty years a warden. Speaks like a lady, can smell sesame from soy through a door, and does her rounds in curlers"
+      },
+      "secret": {
+        "th": "ไม่ยอมปล่อยห้อง 304 ให้ใครเช่ามาเก้าปี",
+        "en": "Let nobody have room 304 for nine years"
+      }
+    },
+    {
+      "id": "jay-roommate",
+      "name": {
+        "th": "เจ รูมเมทสายนิ่ง",
+        "en": "Jay the Roommate"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "พูดน้อย โกหกไม่เป็น ถ้าถามอะไรจะเงียบห้าวินาที แล้วตอบตามจริง",
+        "en": "Says little and cannot lie. Ask him anything: five seconds of silence, then the exact truth"
+      },
+      "secret": {
+        "th": "เขาเป็นคนขอห้องนี้เอง และเป็นคนหันพัดลมไปทางประตู",
+        "en": "He asked for this very room, and it was he who turned the fan towards the door"
+      }
+    },
+    {
+      "id": "ton-neighbor",
+      "name": {
+        "th": "ต้น ห้องข้างๆ",
+        "en": "Ton Next Door"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "มาทวงความยุติธรรมพร้อมตะหลิว พูดประชดทุกคำจนกว่าจะได้กลิ่นหมู",
+        "en": "Comes to demand justice, spatula in hand. Sarcastic until he smells pork"
+      },
+      "secret": {
+        "th": "ไม่มีใครชวนเขากินข้าวมาตั้งแต่เปิดเทอม",
+        "en": "Nobody has asked him to dinner since term began"
+      }
+    },
+    {
+      "id": "guy-president",
+      "name": {
+        "th": "พี่กาย ประธานชั้นสาม",
+        "en": "Guy, Third Floor President"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "เท่ทุกสถานการณ์ เริ่มทุกประโยคด้วย \"ในนามประธานชั้น\"",
+        "en": "Cool in every crisis. Begins each sentence with “As floor president”"
+      },
+      "secret": {
+        "th": "เป็นคนร่างระเบียบห้ามปิ้งย่างเอง และเสียใจทุกคืน",
+        "en": "Drafted the no-grilling rule himself and regrets it nightly"
+      }
+    },
+    {
+      "id": "somjeed",
+      "name": {
+        "th": "สมจี๊ด แมวประจำหอ",
+        "en": "Somjeed, the Dorm Cat"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "แมวหอที่อยู่มานานกว่าทุกคน รู้ว่าใต้เตียงไหนมีของกิน",
+        "en": "The dorm cat. Has lived here longer than anyone and knows which beds have food under them"
+      },
+      "secret": {
+        "th": "นอนใต้เตียงนี้มาตั้งแต่เป็นลูกแมว",
+        "en": "Has slept under this bed since she was a kitten"
+      }
+    },
+    {
+      "id": "uncle-guard",
+      "name": {
+        "th": "ลุงยาม กะดึก",
+        "en": "Uncle Guard, Night Shift"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ง่วงตลอดกะ เห็นทุกอย่างแต่จำไม่ค่อยได้ โดยตั้งใจ",
+        "en": "Sleepy from dusk to dawn. Sees everything and forgets it on purpose"
+      },
+      "secret": {
+        "th": "เป็นคนส่งกระทะสิบเอ็ดใบของป้าไปเก็บในห้องเก็บของ",
+        "en": "He carried all eleven of the confiscated pans down to the storeroom"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "warm",
+      "label": {
+        "th": "ใจป้าเจี๊ยบ",
+        "en": "Auntie’s heart"
+      },
+      "start": -2,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อชวนป้ามากินด้วยกัน",
+        "en": "Rises when you ask Auntie to join the meal"
+      }
+    },
+    {
+      "id": "crew",
+      "label": {
+        "th": "สามัคคีใต้เตียง",
+        "en": "Unity under the bed"
+      },
+      "start": -2,
+      "goal": 8,
+      "look": "team",
+      "about": {
+        "th": "ขึ้นเมื่อปกป้องคนที่ซ่อนอยู่",
+        "en": "Rises when you shield those in hiding"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sizzle",
+      "name": {
+        "th": "ห้อง 304",
+        "en": "Room 304"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉ่า... หมูสามชั้นชิ้นแรกเปลี่ยนสี พัดลมเป่าควันไปทางประตู ไม่ใช่ทางหน้าต่าง",
+            "en": "Sssss... The first slice of pork belly turns golden. The fan is blowing the smoke towards the door. Not the window."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "card": {
+              "th": "ตีสอง คืนก่อนสอบไฟนอล",
+              "en": "2 AM, the night before finals"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สุกแล้ว",
+            "en": "It’s done."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jay-roommate",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจวางตะเกียบเรียงบนเสื่อ ทีละคู่ สอง... สาม... สี่... ห้า",
+            "en": "Jay lays out chopsticks on the mat, pair by pair. Two... three... four... five."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "เรามีกันสองคนนะ",
+            "en": "There are two of us."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบห้าวินาที) ...อืม",
+            "en": "(five seconds of silence) ...Yeah."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก๊อก ก๊อก) หนูจ๋า... ป้าได้กลิ่นหมักงา ตั้งแต่ลิฟต์ชั้นหนึ่งแล้วนะจ๊ะ",
+            "en": "(knock, knock) My dears... I could smell the sesame marinade from the lift on the ground floor."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "knock"
+              }
+            ],
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.05
+              }
+            ],
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กระทะแดงอยู่ คุณมีเวลาเท่ากับเสียงกุญแจหนึ่งพวง",
+          "en": "The pan is glowing. You have as long as it takes to find one key on a ring."
+        },
+        "options": [
+          {
+            "id": "shove",
+            "label": {
+              "th": "ยัดใต้เตียง แล้วเปิดหนังสือ กลับหัวก็ช่าง",
+              "en": "Under the bed with it. Open a textbook. Upside down will do"
+            },
+            "next": "inspect",
+            "reply": {
+              "say": {
+                "th": "เตียงอุ่นดี",
+                "en": "Nice and warm, this bed."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sick-mate",
+            "label": {
+              "th": "เอาผ้าห่มคลุมกระทะ บอกว่ารูมเมทอีกคนไม่สบาย",
+              "en": "Put a blanket over the pan. Say our other roommate is ill"
+            },
+            "next": "inspect",
+            "reply": {
+              "say": {
+                "th": "...ตัวร้อนจริง",
+                "en": "...He does have a fever."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "steam",
+            "label": {
+              "th": "บอกป้าว่ากำลังอบไอน้ำหน้า สวยไว้ก่อนสอบ",
+              "en": "Tell her it’s a facial. You steam your face before an exam"
+            },
+            "next": "inspect",
+            "reply": {
+              "say": {
+                "th": "(จากนอกประตู) สูตรหมูสามชั้นเหรอจ๊ะ",
+                "en": "(through the door) The pork belly facial, dear?"
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 1,
+              "crew": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "recipe",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "สูตรหมูหมักของเจ",
+            "en": "Jay’s marinade recipe"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "กระดาษเก่าจนเหลือง ไม่ใช่ลายมือเจ มุมล่างเขียนว่า \"ของนิ่ม ห้ามเจแตะ!!\"",
+            "en": "The paper has gone yellow. It is not Jay’s handwriting. In the corner: “Property of NIM. Jay, hands off!!”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "pan",
+          "asset": "prop.mookata",
+          "name": {
+            "th": "หมูกระทะบนเตาไฟฟ้า",
+            "en": "The pan on its electric stove"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เตาของคุณ กระทะของเจ ก้นกระทะมีรอยไหม้เก่ามาก เก่ากว่าอายุที่เจเรียนมหาลัย",
+            "en": "The stove is yours, the pan is Jay’s. The burn marks on it are very old. Older than any student here"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": {
+        "th": "ป้าเจี๊ยบเข้ามาแล้ว",
+        "en": "She’s in"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(กวาดตาช้าๆ) ตีสอง... อ่านหนังสือกันอยู่เหรอจ๊ะ ขยันจัง",
+            "en": "(looks around, slowly) Two in the morning... Studying, are we? How diligent."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "centre"
+              },
+              {
+                "who": "jay-roommate",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "ใต้เตียง: กระทะ 1",
+              "en": "Under the bed: 1 pan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ... กลิ่นอะไรลูก",
+            "en": "Jay... what is that smell, dear?"
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบห้าวินาที) ...หมูครับ",
+            "en": "(five seconds of silence) ...Pork."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หมูยอ! เมื่อวาน! กลิ่นมันรักห้องนี้!",
+            "en": "...Pork SAUSAGE! From yesterday! The smell loves it here!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องนี้ไม่มีกลิ่นอะไรมาเก้าปีแล้วจ้ะ",
+            "en": "This room has smelt of nothing at all for nine years."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วตะเกียบห้าคู่นี่... อยู่กันกี่คนจ๊ะ",
+            "en": "And five pairs of chopsticks... How many of you live here, exactly?"
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าหยิบคู่ที่ห้าขึ้นมาดู นานกว่าอีกสี่คู่",
+          "en": "She picks up the fifth pair. She looks at it longer than at the other four."
+        },
+        "options": [
+          {
+            "id": "shop",
+            "label": {
+              "th": "ถ้าสอบตกจะเปิดร้าน กำลังซ้อมจัดโต๊ะ",
+              "en": "If we fail we’re opening a restaurant. We’re practising the tables"
+            },
+            "next": "ton",
+            "reply": {
+              "say": {
+                "th": "ร้านหมูกระทะเหรอจ๊ะ... ป้าพูดเองนะ หนูไม่ได้พูด",
+                "en": "A barbecue place, dear? ...My words. Not yours."
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "เจ แกบอกป้าสิ คู่ที่ห้าของใคร",
+              "en": "Jay, you tell her. Who’s the fifth pair for?"
+            },
+            "next": "ton",
+            "reply": {
+              "say": {
+                "th": "วางไว้ให้คนที่ยังไม่มาครับ",
+                "en": "For somebody who hasn’t come yet."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "growl",
+            "label": {
+              "th": "ป้ามาตรวจ หรือป้าได้กลิ่นแล้วเดินมาเอง",
+              "en": "Are you inspecting, Auntie, or did your nose bring you?"
+            },
+            "next": "ton",
+            "reply": {
+              "say": {
+                "th": "ป้าทานข้าวแล้วตั้งแต่ห้าโมงเย็นจ้ะ (ท้องร้อง) ...อันนั้นท่อน้ำ",
+                "en": "I dined at five o’clock, dear. (her stomach rumbles) ...That was the plumbing."
+              },
+              "who": "pa-jeab",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warm": 2,
+              "crew": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "pa-jeab",
+          "believed": {
+            "next": "ton",
+            "reply": {
+              "say": {
+                "th": "ก็ได้จ้ะ... ป้าไปดูห้องอื่นก่อน อีกสิบนาทีกลับมา ห้องอื่นไม่เคยหอมแบบนี้",
+                "en": "Very well... I shall do the other rooms. Back in ten minutes. None of them smells this good."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            }
+          },
+          "doubted": {
+            "next": "ton",
+            "reply": {
+              "say": {
+                "th": "อีกสิบนาทีป้ากลับมา พร้อมสมุดแดงนะจ๊ะ",
+                "en": "I shall be back in ten minutes, dear. With the red book."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": -1,
+              "crew": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ton",
+      "name": {
+        "th": "ความยุติธรรมมาเคาะประตู",
+        "en": "Justice at the door"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูปิดได้สี่วินาที แล้วก็เปิดอีก คราวนี้ไม่มีใครเคาะ",
+            "en": "The door has been shut for four seconds when it opens again. Nobody knocked this time."
+          },
+          "stage": {
+            "music": "playful",
+            "shots": ["cuts"],
+            "effects": []
+          }
+        },
+        {
+          "say": {
+            "th": "ปิ้งกันพอหรือยัง! ห้องเราเหม็นจนเราฝันว่าอยู่ร้านบุฟเฟต์ แล้วในฝันโดนเก็บเงินด้วย!",
+            "en": "Are you DONE grilling? My room stinks so much I dreamt I was at a buffet! And they charged me!"
+          },
+          "who": "ton-neighbor",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "slam",
+                "at": 0.02
+              }
+            ],
+            "stand": [
+              {
+                "who": "ton-neighbor",
+                "spot": "right"
+              },
+              {
+                "who": "jay-roommate",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "sound": "groan"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.25,
+                    "x": 0,
+                    "y": 0,
+                    "size": 106
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กินไหม",
+            "en": "Want some?"
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นี่ชวนเราเหรอ ชวนจริงๆ ดิ",
+            "en": "...Are you asking me? Like, really asking me?"
+          },
+          "who": "ton-neighbor",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "stand": [
+              {
+                "who": "ton-neighbor",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก๊อก... ก๊อก... รองเท้าแตะส้นไม้ของป้าเลี้ยวมาจากหัวทางเดิน เร็วกว่าสิบนาทีไปแปดนาที",
+            "en": "Clop... clop... Auntie’s wooden sandals turn the corner. She said ten minutes. It has been two."
+          },
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นยังถือตะหลิว แต่ตามองจานหมู",
+          "en": "Ton still has his spatula. His eyes are on the pork."
+        },
+        "options": [
+          {
+            "id": "one-slice",
+            "label": {
+              "th": "ชิ้นใหญ่สุดเป็นของแก ลงไปกินใต้เตียง",
+              "en": "The biggest slice is yours. Eat it under the bed"
+            },
+            "next": "rope",
+            "reply": {
+              "say": {
+                "th": "(เสียงหวานทันที) ได้จ้า... มีน้ำจิ้มไหม",
+                "en": "(instantly sweet) Of course, my friend... Is there any sauce?"
+              },
+              "who": "ton-neighbor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "accomplice",
+            "label": {
+              "th": "แกได้กลิ่นแล้วไม่ฟ้อง ก็ผิดเท่ากันแล้ว ลงไป",
+              "en": "You smelt it and didn’t report it. You’re one of us now. Down"
+            },
+            "next": "rope",
+            "reply": {
+              "say": {
+                "th": "นี่มันลักพาตัวทางกฎหมาย! ...ขอไข่ด้วยใบนึง",
+                "en": "This is legal kidnapping! ...I’ll need an egg with it."
+              },
+              "who": "ton-neighbor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-with-us",
+            "label": {
+              "th": "พรุ่งนี้ก็มานะ ไม่ต้องรอได้กลิ่น",
+              "en": "Come tomorrow too. Don’t wait for the smell"
+            },
+            "next": "rope",
+            "reply": {
+              "say": {
+                "th": "...เออ (ก้มลงไปใต้เตียงเอง) ควันเข้าตาว่ะ",
+                "en": "...Yeah. (crawls under by himself) Got smoke in my eye."
+              },
+              "who": "ton-neighbor",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "crew": 2,
+              "warm": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rope",
+      "name": {
+        "th": "แผนหน้าต่าง",
+        "en": "The window plan"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(โผล่หัวจากใต้เตียง) ใต้นี้ร้อน! เอาผ้าปูผูกกระทะ หย่อนลงหน้าต่างไปก่อนดิ",
+            "en": "(head out from under the bed) It’s boiling down here! Tie the pan to a sheet and let it out of the window!"
+          },
+          "who": "ton-neighbor",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "voice": {
+              "tone": "fast"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -24,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -24,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผ้าปูสองผืน เงื่อนลูกเสือ กระทะลอยลงไปในความมืด ผ่านชั้นสอง... แล้วจู่ๆ ผ้าก็เบาขึ้น",
+            "en": "Two sheets, one scout knot. The pan sinks into the dark, past the second floor... And all at once the sheet goes light."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "...เบา",
+            "en": "...Light."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jay-roommate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดึงขึ้นมา กระทะอยู่ครบ หมูหมดเกลี้ยง มีกระดาษแปะไว้ใบหนึ่ง: \"อร่อยมาก ขอน้ำจิ้มด้วย จาก 204\"",
+            "en": "You haul it up. The pan is all there. The pork is all gone. There is a note on it: “Delicious. Could we have some sauce? — 204”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "โจรมีมารยาทด้วยเว้ย!",
+            "en": "Thieves! With MANNERS!"
+          },
+          "who": "ton-neighbor",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผ้ากระตุกเบาๆ สองที ชั้นล่างยังรออยู่",
+          "en": "The sheet gives two polite tugs. Downstairs they are waiting."
+        },
+        "options": [
+          {
+            "id": "send-sauce",
+            "label": {
+              "th": "หย่อนน้ำจิ้มลงไป พร้อมถามว่าป้าถึงไหนแล้ว",
+              "en": "Send down the sauce, and ask how far Auntie has got"
+            },
+            "next": "guy",
+            "reply": {
+              "say": {
+                "th": "(อ่าน) \"ป้าหน้า 307 ผักบุ้งนี่ฝากให้ค่ะ\" ...ได้ผักบุ้ง",
+                "en": "(reads) “She’s at 307. Please accept this morning glory.” ...We have greens."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "send-bill",
+            "label": {
+              "th": "ส่งบิลลงไป หมูหนึ่งจาน ร้อยยี่สิบ",
+              "en": "Send down a bill. One plate of pork, a hundred and twenty"
+            },
+            "next": "guy",
+            "reply": {
+              "say": {
+                "th": "(ดึงผ้า) เฮ้ย ทำไมมันหนัก... หนักมาก... มันปีนขึ้นมา!",
+                "en": "(pulling) Hey, it’s heavy... It’s really heavy... It’s CLIMBING!"
+              },
+              "who": "ton-neighbor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "invite-204",
+            "label": {
+              "th": "เขียนกลับไปว่า คราวหน้าขึ้นมากินด้วยกัน",
+              "en": "Write back: next time, come up and eat with us"
+            },
+            "next": "guy",
+            "reply": {
+              "say": {
+                "th": "(เงียบห้าวินาที) ...พี่ผมก็ชอบเขียนแบบนี้",
+                "en": "(five seconds of silence) ...My sister used to write that sort of thing."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 1,
+              "crew": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guy",
+      "name": {
+        "th": "ในนามประธานชั้น",
+        "en": "As floor president"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปีนผ้าปูเข้ามาทางหน้าต่าง) ในนามประธานชั้น... ขอบคุณสำหรับบันไดครับ ป้าอยู่หน้าห้อง 306 แล้ว",
+            "en": "(climbing in at the window, up the sheet) As floor president... thank you for the ladder. She’s outside 306."
+          },
+          "who": "guy-president",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "ใต้เตียง: กระทะ 1 คน 1",
+              "en": "Under the bed: 1 pan, 1 person"
+            },
+            "moves": [
+              {
+                "who": "guy-president",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -110,
+                    "y": -14,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -6,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(จากใต้เตียง) พี่กายเป็นคนเขียนระเบียบห้ามปิ้งย่างไม่ใช่เหรอ",
+            "en": "(from under the bed) Isn’t he the one who wrote the no-grilling rule?"
+          },
+          "who": "ton-neighbor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 24,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 24,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ ข้อสิบสี่ ภาษาสวยมาก... นั่นสันคอเหรอครับ",
+            "en": "I did. Rule fourteen. Beautifully worded... Is that pork neck?"
+          },
+          "who": "guy-president",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สันคอ",
+            "en": "Pork neck."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในนามประธานชั้น ผมขอลงไปตรวจสอบใต้เตียงด้วยตัวเองครับ",
+            "en": "As floor president, I shall inspect the underside of this bed in person."
+          },
+          "who": "guy-president",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงส้นไม้อยู่ห่างไปสองห้อง ใต้เตียงเริ่มเถียงกันเรื่องหมอน",
+          "en": "The sandals are two doors away. Under the bed they have begun to argue about the pillow."
+        },
+        "options": [
+          {
+            "id": "go-under",
+            "label": {
+              "th": "มุดลงไปจัดระเบียบใต้เตียงก่อน เสียงดังเกิน",
+              "en": "Crawl in and restore order. They’re too loud"
+            },
+            "next": "slats",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวผมนั่งทับไว้ให้",
+                "en": "I’ll sit on it for you."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-out",
+            "label": {
+              "th": "ออกไปถ่วงเวลาป้าที่ทางเดิน คนเดียว",
+              "en": "Go out and hold her up in the corridor. Alone"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "ในนามประธานชั้น... ขอให้เก้าอี้ของคุณว่างเสมอ",
+                "en": "As floor president... your seat shall be kept empty."
+              },
+              "who": "guy-president",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slats",
+      "name": {
+        "th": "ใต้เตียง",
+        "en": "Under the bed"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) ข้อศอกใครอยู่ในน้ำจิ้ม",
+            "en": "(whispering) Whose elbow is in the sauce?"
+          },
+          "who": "ton-neighbor",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ใต้เตียง: กระทะ 1 คน 3",
+              "en": "Under the bed: 1 pan, 3 people"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -24,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -24,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ในนามประธานชั้น... ข้อศอกผมเอง",
+            "en": "(whispering) As floor president... it is mine."
+          },
+          "who": "guy-president",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "guy-president",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 22,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 22,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เหมียว (มาก่อนใครทั้งนั้น ขยับไป)",
+            "en": "Miaow. (I was here before any of you. Move.)"
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "moves": [
+              {
+                "who": "somjeed",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 90,
+                    "size": 70,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 36,
+                    "size": 70,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยกมือถือส่องขึ้นไป บนไม้กระดานเตียงมีตัวหนังสือสลัก กับขีดเป็นแถวเหมือนคนนับวัน",
+            "en": "You lift your phone for light. There is writing carved into the slats above you, and a row of notches, as if somebody had been counting days."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ เลิกเท่) ...เตียงนี้มีคนอยู่มาก่อนเราว่ะ",
+            "en": "(whispering, no longer cool) ...Somebody lived in this bed before us."
+          },
+          "who": "guy-president",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bedsit"
+      },
+      "things": [
+        {
+          "id": "notches",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "รอยสลักใต้เตียง",
+            "en": "The carving under the bed"
+          },
+          "x": 18,
+          "y": 60,
+          "size": 13,
+          "note": {
+            "th": "\"ป้าจับได้\" ขีดสิบเอ็ดขีด ขีดที่สิบสองวงกลมไว้: \"คืนนี้ไม่ต้องจับ ป้ารับปากแล้ว :)  นิ่ม 304\"",
+            "en": "“Caught by Auntie”: eleven notches. The twelfth has a ring round it: “No catching tonight. She promised :) — Nim, 304”"
+          },
+          "flat": true,
+          "act": "touch"
+        },
+        {
+          "id": "envelope",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองที่แปะไว้ใต้กระดาน",
+            "en": "An envelope taped to the slats"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ข้างในเป็นตะเกียบหนึ่งคู่ ไม่เคยใช้ เขียนชื่อไว้ว่า \"ป้า\"",
+            "en": "Inside is one pair of chopsticks, never used. There is a name on them: “Auntie”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินชั้นสาม ฝนตก",
+        "en": "Third-floor corridor, rain"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าเจี๊ยบไม่ได้กำลังตรวจห้อง ป้ากำลังเก็บรองเท้าหน้าห้องหนีฝน ทีละคู่ หันหัวออก ให้คนที่จะรีบ",
+            "en": "She is not inspecting anything. She is moving the shoes out of the rain, pair by pair, toes pointing out, for people who will be in a hurry."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5200,
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "steps",
+                "power": "soft",
+                "at": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ห้อง 308 ใส่แตะไปสอบทุกเทอม ป้าเลยซื้อผ้าใบมาวางไว้ให้ มันนึกว่าแฟนซื้อ เลิกกันไปแล้วยังใส่อยู่เลย",
+            "en": "308 used to sit his exams in flip-flops. So I left him some trainers. He thinks they were from his girlfriend. They’ve broken up, and he still wears them."
+          },
+          "who": "pa-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วหน้าห้อง 304 ล่ะป้า",
+            "en": "What about the ones outside 304?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องนี้... ป้าไม่ปล่อยให้ใครอยู่มาเก้าปี เพิ่งเทอมนี้แหละ มีเด็กคนหนึ่งมาขอ ขอห้องนี้ห้องเดียว",
+            "en": "That room... I let nobody have it for nine years. Then this term a boy came and asked for it. That one, no other."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครขอ",
+            "en": "Which boy?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่ค่อยพูดจ้ะ",
+            "en": "He doesn’t say much, dear."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้ายกมือจะเคาะ 304 แล้วก็เอามือลง",
+          "en": "She lifts her hand to knock on 304, and lets it fall again."
+        },
+        "options": [
+          {
+            "id": "why-nine",
+            "label": {
+              "th": "เก้าปี... ทำไมไม่ให้ใครอยู่",
+              "en": "Nine years... Why nobody?"
+            },
+            "next": "bedsit",
+            "reply": {
+              "say": {
+                "th": "ป้ายังล้างกระทะไม่เสร็จจ้ะ",
+                "en": "I hadn’t finished washing up, dear."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "room-310",
+            "label": {
+              "th": "ห้อง 310 เปิดเพลงดังมาก ป้าไปดูก่อนไหม",
+              "en": "There’s loud music in 310. Shouldn’t you go and see?"
+            },
+            "next": "bedsit",
+            "reply": {
+              "say": {
+                "th": "310 ห้องป้าเองจ้ะ",
+                "en": "310 is mine, dear."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "pa-jeab",
+          "believed": {
+            "next": "bedsit",
+            "reply": {
+              "say": {
+                "th": "พูดเพราะแบบนี้... ป้าเคาะเบาๆ ก็แล้วกัน",
+                "en": "Since you put it so nicely... I shall knock softly."
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 3
+            }
+          },
+          "doubted": {
+            "next": "bedsit",
+            "reply": {
+              "say": {
+                "th": "หนูถ่วงเวลาป้าอยู่ใช่ไหมจ๊ะ... เก่งนะ ได้ตั้งสามนาที",
+                "en": "You are stalling me, aren’t you, dear? ...Three whole minutes. Not bad."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "keys",
+          "asset": "prop.key-ring",
+          "name": {
+            "th": "พวงกุญแจของป้า",
+            "en": "Auntie’s keys"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หกสิบสี่ดอก ขึ้นสนิมเกือบหมด ดอก 304 เงาวับ ทั้งที่ห้องว่างมาเก้าปี เหมือนมีคนเข้าไปปัดฝุ่นทุกเดือน",
+            "en": "Sixty-four keys, most of them rusty. The one for 304 shines, though the room stood empty for nine years, as if somebody went in every month to dust"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "bedsit",
+      "name": {
+        "th": "เตียงที่พูดได้",
+        "en": "The talking bed"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(นั่งลงบนเตียง) ป้าขอพักขาแป๊บนะจ๊ะ",
+            "en": "(sits down on the bed) I’ll just rest my legs a moment."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "centre"
+              },
+              {
+                "who": "jay-roommate",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "ใต้เตียง: กระทะ 1 คน 2 แมว 1",
+              "en": "Under the bed: 1 pan, 2 people, 1 cat"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากใต้เตียง) อุ๊บ... ฮัดเช้ย!",
+            "en": "(from under the bed) Oof... A-CHOO!"
+          },
+          "who": "ton-neighbor",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -26,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -26,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เตียงเป็นหวัดเหรอจ๊ะ",
+            "en": "Has your bed caught a cold, dear?"
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบห้าวินาที) ...เตียงเป็นหวัดไม่ได้ครับ",
+            "en": "(five seconds of silence) ...Beds can’t catch colds."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหมียว",
+            "en": "Miaow."
+          },
+          "who": "somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "somjeed",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 26,
+                    "y": 90,
+                    "size": 70,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 26,
+                    "y": 38,
+                    "size": 70,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แต่เลี้ยงแมวได้",
+            "en": "But they can keep a cat."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผ้าปูเตียงขยับทีละนิด ไปทางจานหมู",
+          "en": "The bedspread is creeping, inch by inch, towards the plate of pork."
+        },
+        "options": [
+          {
+            "id": "old-wood",
+            "label": {
+              "th": "เตียงเก่าแล้วป้า ไม้มันหายใจ",
+              "en": "It’s an old bed. The wood breathes"
+            },
+            "next": "fifth",
+            "reply": {
+              "say": {
+                "th": "(จากใต้เตียง หายใจเข้าออกแบบไม้) ฟืด... ฟาด...",
+                "en": "(from under the bed, breathing like wood) Hhhh... haaa..."
+              },
+              "who": "guy-president",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "crew": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mate-snores",
+            "label": {
+              "th": "รูมเมทอีกคนไง ที่ไม่สบาย มันจาม",
+              "en": "It’s our other roommate. The ill one. He sneezed"
+            },
+            "next": "fifth",
+            "reply": {
+              "say": {
+                "th": "คนตัวกลมๆ แบนๆ มีหูสองข้างน่ะเหรอ ป้าเห็นแล้วจ้ะ ตัวร้อนมาก",
+                "en": "The round, flat one with two handles? I’ve met him, dear. He’s burning up."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 3,
+              "warm": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["sick-mate"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "still-steaming",
+            "label": {
+              "th": "เตียงก็อบไอน้ำอยู่ สวยไปด้วยกัน",
+              "en": "The bed’s having a facial too. We do it together"
+            },
+            "next": "fifth",
+            "reply": {
+              "say": {
+                "th": "มิน่า... ผิวมันเชียว",
+                "en": "I see... That explains the grease."
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 2,
+              "warm": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["steam"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "get-up",
+            "label": {
+              "th": "ลุกก่อนป้า ป้านั่งทับประธานชั้นอยู่",
+              "en": "Get up, Auntie. You’re sitting on the floor president"
+            },
+            "next": "fifth",
+            "reply": {
+              "say": {
+                "th": "(จากใต้เตียง) ในนามประธานชั้น... ไม่เป็นไรครับ กำลังสบาย",
+                "en": "(from under the bed) As floor president... please don’t. I’m quite comfortable."
+              },
+              "who": "guy-president",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fifth",
+      "name": {
+        "th": "ตะเกียบคู่ที่ห้า",
+        "en": "The fifth pair"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "มือข้างหนึ่งยื่นออกมาจากใต้เตียง ถือซองเก่าๆ ข้างในมีตะเกียบหนึ่งคู่ ไม่เคยใช้",
+            "en": "A hand comes out from under the bed with an old envelope. Inside is one pair of chopsticks, never used."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4200,
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "centre"
+              },
+              {
+                "who": "jay-roommate",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงหวาน) ป้าครับ... ไม่ได้มีใครอยู่ตรงนี้นะครับ แต่อันนี้มันมีชื่อป้า",
+            "en": "(sweetly) Auntie... there’s nobody down here. But this has got your name on it."
+          },
+          "who": "ton-neighbor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -26,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -26,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลูบตัวหนังสือบนตะเกียบ) \"ป้า\"... นี่ลายมือนิ่ม",
+            "en": "(her thumb on the letters) “Auntie”... That is Nim’s writing."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นิ่มอยู่ห้องนี้จ้ะ ทำหมูกระทะใต้เตียงทุกคืนก่อนสอบ ป้าจับได้สิบเอ็ดครั้ง สิบเอ็ดกระทะ",
+            "en": "Nim had this room. She grilled pork under the bed the night before every exam. I caught her eleven times. Eleven pans."
+          },
+          "who": "pa-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "memory",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครั้งที่สิบสอง มันมาเคาะห้องป้าก่อน บอกว่า... คืนนี้ไม่ต้องจับนะ มากินด้วยกัน",
+            "en": "The twelfth time, she came and knocked on my door. She said... no catching tonight, Auntie. Come and eat with us."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าบอกว่า... ไว้หลังปีใหม่นะลูก",
+            "en": "And I said... after New Year, dear."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 4600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครถามว่าหลังปีใหม่เกิดอะไรขึ้น ใต้เตียงก็ไม่มีเสียง",
+            "en": "Nobody asks what happened after New Year. Even the bed is silent."
+          },
+          "stage": {
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าเจี๊ยบถือตะเกียบไว้ ไม่รู้จะวางตรงไหน",
+          "en": "She holds the chopsticks as if she did not know where to put them down."
+        },
+        "options": [
+          {
+            "id": "light-it",
+            "label": {
+              "th": "จุดเตาใหม่ไหมป้า หมูยังเหลือครึ่งกล่อง",
+              "en": "Shall we light it again? There’s half a box of pork left"
+            },
+            "next": "storeroom",
+            "reply": {
+              "say": {
+                "th": "(นานมาก) ...ป้ากินเผ็ดนะจ๊ะ",
+                "en": "(a very long pause) ...I like it hot, dear."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 5
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-jay",
+            "label": {
+              "th": "เจ... ที่สูตรหมักเขียนว่า \"ของนิ่ม\" ใช่ไหม",
+              "en": "Jay... your recipe says “Property of Nim”, doesn’t it?"
+            },
+            "next": "brother",
+            "reply": {
+              "say": {
+                "th": "(ไม่ถึงห้าวินาที) ...ครับ",
+                "en": "(not even one second) ...Yes."
+              },
+              "who": "jay-roommate",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "warm": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["recipe"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "twelfth",
+            "label": {
+              "th": "งั้นคืนนี้ก็ไม่ต้องจับ ถือว่าเขาชวนไว้แล้ว",
+              "en": "Then don’t catch us tonight. You’ve already been invited"
+            },
+            "next": "storeroom",
+            "reply": {
+              "say": {
+                "th": "สมุดแดงป้า... วางไว้ตรงไหนก็ไม่รู้สิจ๊ะ",
+                "en": "My red book... Now, where can I have put it?"
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3,
+              "crew": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "pa-jeab",
+          "believed": {
+            "next": "storeroom",
+            "reply": {
+              "say": {
+                "th": "ปากหวาน... เหมือนมันเลย",
+                "en": "You’ve a sweet tongue... Just like her."
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 4
+            }
+          },
+          "doubted": {
+            "next": "storeroom",
+            "reply": {
+              "say": {
+                "th": "ป้าครับ กินก่อนครับ",
+                "en": "Auntie. Eat first."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "brother",
+      "name": {
+        "th": "คนที่ขอห้องนี้",
+        "en": "The boy who asked for this room"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่สาวผมครับ",
+            "en": "She’s my sister."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4000,
+            "stand": [
+              {
+                "who": "jay-roommate",
+                "spot": "near"
+              },
+              {
+                "who": "pa-jeab",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นพี่โทรมา บอกว่าปีใหม่เสร็จจะกลับไปกินกับป้า ป้ารับปากแล้ว... เล่าสองรอบเลย",
+            "en": "She rang me that night. She said after New Year she’d be eating with you. You’d promised... She told me twice."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พัดลม... แกหันไปทางประตูเอง",
+            "en": "The fan... You turned it to the door yourself."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อืม",
+            "en": "Yeah."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โธ่ลูก... บอกป้าตรงๆ ก็ได้",
+            "en": "Oh, my dear... You could simply have told me."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมพูดไม่เก่งครับ ...เลยย่างหมู",
+            "en": "I’m not good at talking. ...So I grilled pork."
+          },
+          "who": "jay-roommate",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "storeroom"
+      }
+    },
+    {
+      "id": "storeroom",
+      "name": {
+        "th": "ห้องเก็บของใต้ดิน",
+        "en": "The storeroom, below ground"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "เตาดับ พี่กายนอนทับสายไฟมาครึ่งชั่วโมง กระทะก็ร้าว ป้าเจี๊ยบหยิบพวงกุญแจ แล้วพยักหน้าให้คุณตามลงไป",
+            "en": "The stove is dead. Guy has been lying on the cable for half an hour, and the pan has cracked. Auntie Jeab picks up her keys and nods to you to follow her down."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "at": 0.6
+              }
+            ],
+            "ms": 5600,
+            "card": {
+              "th": "ตีสามครึ่ง",
+              "en": "3:30 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดไฟ) หนูอยากได้ใบไหนจ๊ะ",
+            "en": "(turns on the light) Which one would you like, dear?"
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระทะสิบเอ็ดใบเรียงบนชั้น วาวจนเห็นหน้าตัวเอง แต่ละใบมีป้ายผูกไว้ วันที่ กับสิ่งที่อยู่บนกระทะตอนโดนจับ",
+            "en": "Eleven pans in a row on the shelf, so bright that you can see your face in them. Each has a tag: the date, and what was on it at the time."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าล้างเหรอ",
+            "en": "You wash them?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนสอบทุกเทอมจ้ะ เผื่อเจ้าของมาขอคืน จะได้ไม่ต้องรอ",
+            "en": "Before every exam, dear. In case she comes to ask for one. She never did like waiting."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นับ) แต่มันกินที่นะ... ปีหนึ่งป้าเกือบทิ้งแล้ว ยืนถืออยู่หน้าถังขยะจนลุงยามหลับไปสองรอบ",
+            "en": "(counting) They do take up room... One year I nearly threw them out. I stood by the bins for so long that the guard fell asleep twice."
+          },
+          "who": "pa-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าเจี๊ยบถอยไปหนึ่งก้าว ให้คุณเป็นคนหยิบ",
+          "en": "She takes a step back, so that you may be the one to take it."
+        },
+        "options": [
+          {
+            "id": "take-seven",
+            "label": {
+              "th": "ใบที่เจ็ด ป้ายเขียนว่า \"หมู กับเค้กวันเกิดป้า\"",
+              "en": "Number seven. The tag says “pork, and my birthday cake”"
+            },
+            "next": "feast",
+            "reply": {
+              "say": {
+                "th": "ใบนั้นจับตอนห้าทุ่มห้าสิบ... อีกสิบนาทีจะพ้นวันเกิดป้า มันตั้งใจให้จับจ้ะ",
+                "en": "I caught that one at ten to midnight... Ten minutes more and my birthday was over. She wanted to be caught."
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "take-one",
+            "label": {
+              "th": "ใบแรก มันคงคิดถึงไฟที่สุด",
+              "en": "The first one. It must miss the fire the most"
+            },
+            "next": "feast",
+            "reply": {
+              "say": {
+                "th": "ใบแรกป้าดุมันจนร้องไห้... แล้วมันก็ยื่นหมูให้ป้าชิ้นหนึ่ง ทั้งที่ยังสะอื้น",
+                "en": "I scolded her till she cried over that one... And then she held out a slice to me, still sobbing."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "take-all",
+            "label": {
+              "th": "เอาไปหมดเลย ชวนทั้งตึก",
+              "en": "Let’s take them all, and ask the whole building"
+            },
+            "next": "feast",
+            "reply": {
+              "say": {
+                "th": "ป้าเกษียณอีกสองปีนะจ๊ะ อย่าเพิ่ง",
+                "en": "I have two years to my pension, dear. Not yet."
+              },
+              "who": "pa-jeab",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warm": 1,
+              "crew": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tag",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "ป้ายที่ผูกกับกระทะ",
+            "en": "The tags on the pans"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"ครั้งที่ 11: สันคอ ผัดผัก ไข่สองฟอง อ่านหนังสือไม่จบ ให้กลับไปอ่าน แล้วแอบเอากาแฟไปวางหน้าห้อง\"",
+            "en": "“No. 11: pork neck, greens, two eggs. Not finished revising. Sent her back to her books. Left coffee outside her door.”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "empty-hook",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องใบสุดท้ายบนชั้น",
+            "en": "The last box on the shelf"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ข้างในบุผ้าไว้อย่างดี ขนาดพอดีกระทะหนึ่งใบ แต่ว่างเปล่า บนฝาเขียนว่า \"12\"",
+            "en": "It is lined with soft cloth, just the size of a pan, and there is nothing in it. On the lid is written: “12”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "feast",
+      "name": {
+        "th": "หมูกระทะ ห้อง 304",
+        "en": "Barbecue, room 304"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าเจี๊ยบวางมันหมูบนยอดกระทะเก่า เทน้ำซุปรอบขอบ มือไม่สั่นเลย เหมือนซ้อมมาเก้าปี",
+            "en": "Auntie Jeab lays the fat on top of the old pan and pours the broth around the rim. Her hand is quite steady, as if she had been rehearsing for nine years."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "centre"
+              },
+              {
+                "who": "ton-neighbor",
+                "spot": "left"
+              },
+              {
+                "who": "guy-president",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "ใต้เตียง: ว่าง",
+              "en": "Under the bed: nobody"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าพลิกบ่อยจ้ะ หมูก็เหมือนเด็กปีหนึ่ง ยุ่งกับมันมากมันแข็ง",
+            "en": "Don’t keep turning it, dear. Pork is like a first-year. Fuss over it and it goes tough."
+          },
+          "who": "pa-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าทำเก่งกว่าร้านอีก เคยขายเหรอครับ",
+            "en": "You’re better than the shops, Auntie. Did you use to sell it?"
+          },
+          "who": "ton-neighbor",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เคยจับจ้ะ จับบ่อยๆ ก็เป็นเอง... เอ้า ใครจะเอาชิ้นนี้ ตอบมา สูตรอนุพันธ์ของไซน์",
+            "en": "I used to catch it, dear. One picks things up... Now, who wants this slice? Tell me the derivative of sine."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในนามประธานชั้น... โคไซน์ครับ!",
+            "en": "As floor president... cosine!"
+          },
+          "who": "guy-president",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถูก ได้สันคอ ใครตอบผิดได้ผักบุ้ง",
+            "en": "Correct. Pork neck. Wrong answers get morning glory."
+          },
+          "who": "pa-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากนอกประตู) ใครปิ้งอะไรครับ... ห้อง 304 เปิดหน่อย",
+            "en": "(outside the door) Who’s grilling in there? ...304, open up."
+          },
+          "who": "uncle-guard",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "knock"
+              }
+            ],
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.02
+              }
+            ],
+            "moves": [
+              {
+                "who": "uncle-guard",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 40,
+                    "y": 0,
+                    "size": 94
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(หน้าซีด) ...ลงไป ลงไปๆๆ! เขยิบให้ป้าด้วย!",
+            "en": "(turns pale) ...Get down. Down, down, down! Make room for me!"
+          },
+          "who": "pa-jeab",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หนึ่งเตียง สี่คน หนึ่งแมว กับผู้ถือกุญแจทั้งตึก",
+          "en": "One bed. Four people, one cat, and the woman who holds every key in the building."
+        },
+        "options": [
+          {
+            "id": "warden-first",
+            "label": {
+              "th": "หัวหน้าหอลงก่อน! สตรีและผู้ม้วนผมก่อน!",
+              "en": "Wardens first! Women and curlers first!"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "(คลานอย่างผู้ดี) ขอบใจจ้ะ... เอ๊ะ ใครกัดโรลป้า",
+                "en": "(crawling like a lady) Thank you, dear... Now, who is biting my curler?"
+              },
+              "who": "pa-jeab",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crew": 3,
+              "warm": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-say",
+            "label": {
+              "th": "ป้าเป็นหัวหน้าหอนะ พูดคำเดียวก็จบ",
+              "en": "You run this place. One word from you and it’s over"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "จบสิจ๊ะ จบที่ป้าตกงาน เขยิบ!",
+                "en": "Oh, it would be over, dear. For my pension. Move up!"
+              },
+              "who": "pa-jeab",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "swap-cat",
+            "label": {
+              "th": "แมวขึ้นมา ป้าลงไป แมวมีข้ออ้างดีกว่า",
+              "en": "Cat out, Auntie in. The cat has a better excuse"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "เหมียว (ไม่ย้าย ค่าเช่าก็ไม่เคยได้สักบาท)",
+                "en": "Miaow. (I am not moving. Not one of you has ever paid me rent.)"
+              },
+              "who": "somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guard",
+      "name": {
+        "th": "ลุงยามกับเตียง",
+        "en": "The guard and the bed"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(หาว ส่องไฟฉาย) กลิ่นหมูครับ... วิทยุเรียกป้าเจี๊ยบก็ไม่ตอบ",
+            "en": "(yawning, torch in hand) I smell pork... And Auntie Jeab’s not answering her radio."
+          },
+          "who": "uncle-guard",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-guard",
+                "spot": "centre"
+              },
+              {
+                "who": "jay-roommate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "ใต้เตียง: กระทะ 1 คน 2 แมว 1 หัวหน้าหอ 1",
+              "en": "Under the bed: 1 pan, 2 people, 1 cat, 1 warden"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดวิทยุ) ป้าเจี๊ยบ ป้าเจี๊ยบ อยู่ไหนครับ เปลี่ยน",
+            "en": "(into his radio) Auntie Jeab, Auntie Jeab, where are you? Over."
+          },
+          "who": "uncle-guard",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ซ่า... แล้วเสียงลุงก็ดังออกมาจากใต้เตียง ชัดแจ๋ว: \"อยู่ไหนครับ เปลี่ยน\"",
+            "en": "Crackle... And then his own voice comes out from under the bed, clear as a bell: “Where are you? Over.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "static",
+                "at": 0.05
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากใต้เตียง เสียงผู้ดี) ...อยู่แถวนี้จ้ะ เปลี่ยน",
+            "en": "(from under the bed, very ladylike) ...In the area, dear. Over."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "pa-jeab",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -26,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -26,
+                    "y": 46,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "น้อง... เมื่อกี้เสียงอะไร",
+            "en": "Son... what was that?"
+          },
+          "who": "uncle-guard",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบห้าวินาที) ...เตียงครับ",
+            "en": "(five seconds of silence) ...The bed."
+          },
+          "who": "jay-roommate",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงยามก้มลงมองชายผ้าปูเตียง มีรองเท้าโผล่ออกมาห้าข้าง",
+          "en": "The guard bends to look at the edge of the bedspread. There are five shoes sticking out."
+        },
+        "options": [
+          {
+            "id": "thorough",
+            "label": {
+              "th": "ป้าตรวจใต้เตียงอยู่ ละเอียดมาก อย่ากวน",
+              "en": "Auntie’s inspecting the bed. Very thoroughly. Don’t disturb her"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "อ๋อ... ละเอียดดีครับ ตรวจกันตั้งห้าข้าง",
+                "en": "Ah... Very thorough. She’s brought five feet."
+              },
+              "who": "uncle-guard",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sit-down",
+            "label": {
+              "th": "ลุงนั่งก่อนไหม เหลือสันคอสองชิ้น",
+              "en": "Won’t you sit down, uncle? There’s two slices of pork neck left"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(ปิดไฟฉาย) ผมไม่เห็นอะไรครับ ผมหลับอยู่",
+                "en": "(switches off his torch) I never saw a thing. I was asleep."
+              },
+              "who": "uncle-guard",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 2,
+              "warm": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "jay-truth",
+            "label": {
+              "th": "เจ ตอบลุงไป ตามจริง",
+              "en": "Jay, tell him. The truth"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "สามคนครับ แมวหนึ่ง ...เต็มแล้วครับ",
+                "en": "Three people. One cat. ...It’s full."
+              },
+              "who": "jay-roommate",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 3,
+              "warm": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "uncle-guard",
+          "believed": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "มีเหตุผลครับ... ตอนตีสี่ อะไรก็มีเหตุผล",
+                "en": "That makes sense... At four in the morning, everything does."
+              },
+              "who": "uncle-guard",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 3
+            }
+          },
+          "doubted": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ผมส่งกระทะป้าลงห้องเก็บของมาสิบเอ็ดใบแล้วครับ... ใบนี้ไม่เอานะ หนัก",
+                "en": "I’ve carried eleven of her pans down to the storeroom... I’m not taking this one. My back."
+              },
+              "who": "uncle-guard",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "warm": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "ก่อนฟ้าสาง",
+        "en": "Before first light"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เตียงยกขึ้นนิดหนึ่ง แล้วหัวหน้าหอก็คลานออกมา โรลม้วนผมหายไปสองอัน แมวคาบอยู่หนึ่ง",
+            "en": "The bed lifts an inch, and the warden crawls out. She is missing two curlers. The cat has one of them."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 4800,
+            "card": {
+              "th": "ตีห้า อีกสี่ชั่วโมงสอบ",
+              "en": "5 AM. Four hours to the exam"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้ามีใครเห็นอะไร... ป้าไม่ได้ถามนะจ๊ะ",
+            "en": "If anybody saw anything... I am not asking, dears."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pa-jeab",
+                "spot": "centre"
+              },
+              {
+                "who": "ton-neighbor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเข่าแข็งแรงมากครับ ในนามคนใต้เตียง",
+            "en": "You’ve got remarkable knees, Auntie. On behalf of everyone down there."
+          },
+          "who": "ton-neighbor",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดสมุดแดง) แต่ลุงยามรายงานไปแล้วว่ามีกลิ่น ป้าต้องเขียนอะไรสักอย่าง... เขียนว่าอะไรดี",
+            "en": "(opens the red book) But the smell’s been reported. I have to write something... What shall I write?"
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาป้าจ่ออยู่ที่บรรทัดของห้อง 304 บรรทัดสุดท้ายที่เขียนไว้คือเก้าปีก่อน",
+          "en": "Her pen waits on the line for room 304. The last entry is nine years old."
+        },
+        "options": [
+          {
+            "id": "number-twelve",
+            "label": {
+              "th": "เขียนว่า \"ครั้งที่สิบสอง\"",
+              "en": "Write: “Number twelve”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียนช้ามาก) ...มากินตามนัดแล้วนะ นิ่ม",
+                "en": "(writing very slowly) ...I came to dinner, Nim. As agreed."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 5
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "just-me",
+            "label": {
+              "th": "เขียนชื่อฉันคนเดียวพอ",
+              "en": "Just put my name. Only mine"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย ใส่ชื่อเราด้วย เรากินเยอะกว่ามัน!",
+                "en": "Hey, put me down too! I ate more than they did!"
+              },
+              "who": "ton-neighbor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crew": 5
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "broken-bed",
+            "label": {
+              "th": "เขียนว่าเตียงแคบไป ขอเบิกใหญ่กว่านี้",
+              "en": "Write that the bed’s too small. We need a bigger one"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ในนามประธานชั้น เห็นชอบครับ ขอเผื่อหมอนด้วย",
+                "en": "As floor president, I second that. With pillows."
+              },
+              "who": "guy-president",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "keep-pair",
+            "label": {
+              "th": "ไม่ต้องเขียน ป้าเก็บตะเกียบไว้ คืนก่อนสอบหน้าค่อยเอามา",
+              "en": "Write nothing. Keep the chopsticks, and bring them before the next exam"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เหน็บไว้ในผม แทนโรลที่หาย) ...สวยไหมจ๊ะ",
+                "en": "(tucks them into her hair, where the curler was) ...Do they suit me?"
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 4
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "pa-jeab",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เขียนตามนั้นเลยจ้ะ... ลายมือป้าไม่เคยสวยเท่าคืนนี้",
+                "en": "I shall write exactly that... My hand has never looked so neat."
+              },
+              "who": "pa-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 4
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ป้าขอเขียนตามระเบียบก็แล้วกันจ้ะ",
+                "en": "I had better write what the rules say, dear."
+              },
+              "who": "pa-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": -4,
+              "crew": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "red-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดแดงของป้า",
+            "en": "Auntie’s red book"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้า 304 เก้าปีก่อน: \"ครั้งที่ 6 หมู ยึดกระทะ / ครั้งที่ 7 หมู กับเค้กวันเกิดป้า ยึดแต่กระทะ\"",
+            "en": "The page for 304, nine years ago: “No. 6: pork. Pan confiscated. No. 7: pork, and a birthday cake for me. Confiscated the pan only.”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "pa-jeab",
+    "backdrop": "backdrop.dorm-night"
+  },
+  "endings": [
+    {
+      "id": "after-new-year",
+      "title": {
+        "th": "หลังปีใหม่ ตีสอง",
+        "en": "After New Year, 2 AM"
+      },
+      "text": {
+        "th": "หลังปีใหม่ ป้าเจี๊ยบขึ้นมาเคาะ 304 เอง หอบกล่องใบที่สิบสองมาด้วย ข้างในมีกระทะใหม่เอี่ยม เจวางตะเกียบหกคู่ เขาเงียบห้าวินาที แล้วพูดเองโดยไม่มีใครถาม",
+        "en": "After New Year it is Auntie Jeab who comes up and knocks on 304. She has brought the twelfth box with her. There is a brand-new pan in it. Jay lays out six pairs of chopsticks. He is silent for five seconds. Then he speaks, and nobody has asked him anything."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่นิ่มหัวเราะเสียงดังครับ เสียงเหมือนป้า",
+            "en": "Nim had a very loud laugh. It sounded like yours."
+          },
+          "who": "jay-roommate",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เล่าอีกสิลูก",
+            "en": "...Go on, dear."
+          },
+          "who": "pa-jeab",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4400,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-jay"]
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "twelve",
+      "title": {
+        "th": "ครั้งที่สิบสอง",
+        "en": "Number Twelve"
+      },
+      "text": {
+        "th": "ในสมุดแดงเขียนไว้ว่า \"304 ครั้งที่ 12 จับไม่ได้ เพราะนั่งกินด้วย\" คุณสอบผ่านด้วยคะแนนพอดีเส้น ข้อเดียวที่มั่นใจคืออนุพันธ์ของไซน์",
+        "en": "The red book says: “304. Number 12. Could not be caught: was eating with them.” You pass the exam by a single mark. The only answer you were sure of was the derivative of sine."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "โคไซน์จ้ะ ป้าบอกแล้ว",
+            "en": "Cosine, dear. What did I tell you?"
+          },
+          "who": "pa-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "warm",
+            "min": 6
+          }
+        ],
+        "picked": ["number-twelve"]
+      },
+      "backdrop": "backdrop.dorm-lobby"
+    },
+    {
+      "id": "hairpin",
+      "title": {
+        "th": "ปิ่นปักผม",
+        "en": "The Hairpins"
+      },
+      "text": {
+        "th": "ป้าเจี๊ยบปักตะเกียบคู่นั้นไว้ในผมทุกวัน ไม่มีใครในหอกล้าถาม คืนก่อนสอบเทอมถัดมา มีซองสีแดงสอดใต้ประตู 304 ข้างในไม่ใช่ใบเตือน เป็นหมูสามชั้นหนึ่งกิโล",
+        "en": "She wears that pair of chopsticks in her hair every day, and nobody dares to ask. The night before the next exams a red envelope comes under the door of 304. It is not a warning. It is a kilo of pork belly."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(อ่านโน้ตบนถุง) \"อย่าพลิกบ่อย\"",
+            "en": "(reads the note on the bag) “Don’t keep turning it.”"
+          },
+          "who": "jay-roommate",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "warm",
+            "min": 6
+          }
+        ],
+        "picked": ["keep-pair"]
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "rule-fourteen",
+      "title": {
+        "th": "ระเบียบข้อสิบสี่ (แก้ไข)",
+        "en": "Rule Fourteen, Amended"
+      },
+      "text": {
+        "th": "\"ห้ามปิ้งย่างในห้อง ยกเว้นคืนก่อนสอบ ให้ขึ้นไปทำบนดาดฟ้า และต้องชวนหัวหน้าหอ\" คืนนั้นคนขึ้นไปหกสิบคน ห้อง 204 ปีนผ้าปูขึ้นมา ป้าเจี๊ยบถามสูตรทุกคน ผักบุ้งหมดก่อนหมู",
+        "en": "“No grilling in rooms. On the night before exams, students shall grill on the roof, and shall invite the warden.” Sixty people come. Room 204 arrives by bedsheet. Auntie Jeab makes every one of them recite a formula. They run out of morning glory before they run out of pork."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ในนามประธานชั้น... ข้อนี้ผมร่างเอง ร้องไห้ไปร่างไปครับ",
+            "en": "As floor president... I drafted this one myself. In tears."
+          },
+          "who": "guy-president",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "warm",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks"
+    },
+    {
+      "id": "bigger-bed",
+      "title": {
+        "th": "เตียงขนาดหกคน",
+        "en": "A Bed for Six"
+      },
+      "text": {
+        "th": "หอได้เตียงใหม่หนึ่งหลัง กว้างสองเมตร ใต้เตียงสูงพอให้คนนั่งตัวตรง ใบเบิกเขียนว่า \"เพื่อการศึกษา\" ต้นย้ายเข้ามาอยู่ข้างใต้ มีโคมไฟอ่านหนังสือกับแมวเป็นของตัวเอง",
+        "en": "The dorm is issued one new bed, two metres wide and high enough to sit up under. The form says “for educational purposes”. Ton has moved in underneath. He has his own reading lamp, and a cat."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เคาะก่อนนะ นี่ห้องเรา",
+            "en": "Knock first. This is my room."
+          },
+          "who": "ton-neighbor",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "moves": [
+              {
+                "who": "ton-neighbor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -10,
+                    "y": 90,
+                    "size": 82,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": -10,
+                    "y": 44,
+                    "size": 82,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เหมียว (ผู้ให้เช่า)",
+            "en": "Miaow. (Landlady.)"
+          },
+          "who": "somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "somjeed",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 26,
+                    "y": 90,
+                    "size": 70,
+                    "tilt": 0
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 26,
+                    "y": 38,
+                    "size": 70,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "crew",
+            "min": 7
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "pan-on-wall",
+      "title": {
+        "th": "กระทะใบที่สิบสอง",
+        "en": "The Twelfth Pan"
+      },
+      "text": {
+        "th": "ใบแดงสามใบ กระทะถูกยึด คุณสอบด้วยเสื้อที่ยังมีกลิ่นหมู ห้อง 304 กลับมาไม่มีกลิ่นอะไรอีกครั้ง แต่ทุกตีสอง เสียงส้นไม้จะหยุดหน้าห้องครู่หนึ่ง ก่อนเดินต่อ",
+        "en": "Three red slips, and the pan is gone. You sit your exam in a shirt that smells of pork. Room 304 smells of nothing again. But every night at two the wooden sandals stop outside the door for a moment before they go on."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองประตู) ...ผมหันพัดลมไปทางหน้าต่างแล้วครับ",
+            "en": "(looking at the door) ...I’ve turned the fan to the window."
+          },
+          "who": "jay-roommate",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "ms": 4600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "หมูกระทะ",
+        "en": "barbecue"
+      },
+      {
+        "th": "สอบ",
+        "en": "exam"
+      },
+      {
+        "th": "ตะเกียบ",
+        "en": "chopsticks"
+      },
+      {
+        "th": "ใต้เตียง",
+        "en": "under the bed"
+      },
+      {
+        "th": "น้ำจิ้ม",
+        "en": "sauce"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ผิดกฎ",
+        "en": "against the rules"
+      },
+      {
+        "th": "แอบ",
+        "en": "sneak"
+      },
+      {
+        "th": "หิว",
+        "en": "hungry"
+      },
+      {
+        "th": "ไล่ออก",
+        "en": "expel"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "after-new-year": {
+      "th": "คนที่โกหกไม่เป็น รอให้มีใครถามให้ถูกคำถาม",
+      "en": "Somebody here cannot lie. He is waiting for the right question"
+    },
+    "twelve": {
+      "th": "ช่วยป้าเขียนบรรทัดที่ค้างมาเก้าปี",
+      "en": "Help her finish a line she left open for nine years"
+    },
+    "hairpin": {
+      "th": "ของบางอย่างไม่ต้องคืน แค่ใช้ให้ถูกคืน",
+      "en": "Some things need not be given back. Only used on the right night"
+    },
+    "rule-fourteen": {
+      "th": "ทำให้ป้าใจอ่อน ไม่ว่าด้วยวิธีไหน",
+      "en": "Soften her heart, one way or another"
+    },
+    "bigger-bed": {
+      "th": "ทำให้คนใต้เตียงรักกันที่สุด",
+      "en": "Make the people under the bed fond of each other"
+    },
+    "pan-on-wall": {
+      "th": "ปล่อยให้ป้าเขียนตามระเบียบ",
+      "en": "Let her write what the rules say"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-dorm-kitchen-smart-kettle",
+    "line": {
+      "th": "สัญญาณกันไฟดังมาจากครัวรวมชั้นล่าง ทั้งที่คืนนี้คุณยังไม่ได้ปิ้งอะไร มีคนตะโกนว่า \"ไข่อยู่บนเพดาน\"",
+      "en": "The fire alarm goes off in the kitchen downstairs, and tonight you have grilled nothing. Somebody is shouting: “There’s egg on the ceiling!”"
+    }
+  }
+}

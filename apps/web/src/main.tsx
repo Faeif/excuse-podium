@@ -11,7 +11,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './app/i18n.ts'
 import { App } from './app/App.tsx'
+import { wakeOnTouch } from './sfx/speakers.ts'
 import './styles.css'
+
+wakeOnTouch()
 
 const root = document.getElementById('root')
 if (!root) throw new Error('#root missing')

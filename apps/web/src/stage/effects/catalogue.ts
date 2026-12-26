@@ -2,7 +2,7 @@ import type { StagedEffect, StageEffectId } from '@ep/contracts'
 import type { Cue } from '../../sfx/sfx.ts'
 
 /** Effects on different layers play together; on one layer the last one wins. */
-type Layer = 'words' | 'cast' | 'camera' | 'light' | 'screen' | 'marks' | 'crowd'
+type Layer = 'words' | 'cast' | 'camera' | 'light' | 'screen' | 'marks' | 'crowd' | 'air'
 
 interface EffectInfo {
   layer: Layer
@@ -41,6 +41,12 @@ export const EFFECTS: Record<StageEffectId, EffectInfo> = {
   comments: { layer: 'crowd' },
   storm: { layer: 'crowd', strong: true },
   combo: { layer: 'crowd', strong: true },
+  confetti: { layer: 'air', cue: 'sparkle' },
+  petals: { layer: 'air' },
+  sparks: { layer: 'air', cue: 'sparkle' },
+  smoke: { layer: 'air', cue: 'whoosh' },
+  crack: { layer: 'screen', strong: true, cue: 'boom' },
+  glitch: { layer: 'screen', strong: true },
 }
 
 export const isStrong = (effects: readonly StagedEffect[]) =>

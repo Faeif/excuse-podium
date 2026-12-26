@@ -38,7 +38,7 @@ test('?fake=1 switches host room phases to ShowtimeStage and phone phases to Rec
   await page.goto('/room/R327?fake=1')
   await expect(page.getByTestId('lobby-room-code')).toHaveText('R327')
   await expect(page.getByTestId('lobby-start-btn')).toBeVisible()
-  await page.getByRole('button', { name: 'SHOWTIME', exact: true }).click()
+  await page.getByLabel(/ตัวสลับช่วงเวลา|Phase Switcher/).selectOption('SHOWTIME')
   await expect(page.getByLabel('Showtime Stage')).toBeVisible()
 
   await page.goto('/j/R327?fake=1&phase=LOBBY')
@@ -47,7 +47,7 @@ test('?fake=1 switches host room phases to ShowtimeStage and phone phases to Rec
   await page.goto('/j/R327?fake=1&phase=RECORD')
   await expect(page.getByLabel('Defendant Voice Recorder')).toBeVisible()
 
-  await page.getByRole('button', { name: 'LIVE', exact: true }).click()
+  await page.getByLabel(/ตัวสลับช่วงเวลา|Phase Switcher/).selectOption('LIVE')
   await expect(page.getByLabel('Live Talk Full-Bleed Stage')).toBeVisible()
   await page.getByRole('button', { name: /แชทลับ/ }).click()
   await expect(page.getByRole('dialog', { name: 'In-Game Secret Phone' })).toBeVisible()

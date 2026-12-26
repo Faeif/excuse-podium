@@ -36,6 +36,12 @@ export function PrivacyPage() {
             </h2>
             <p className="mt-1 text-body text-cream-dim">{t('pages.privacy.s3Body')}</p>
           </section>
+          <section>
+            <h2 className="font-display text-lead font-extrabold text-marquee">
+              {t('pages.privacy.s4Title')}
+            </h2>
+            <p className="mt-1 text-body text-cream-dim">{t('pages.privacy.s4Body')}</p>
+          </section>
 
           <div className="pt-2">
             <Link href="/">

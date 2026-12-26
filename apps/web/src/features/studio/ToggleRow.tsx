@@ -2,6 +2,8 @@ import { Tick } from '../../ui/Choice.tsx'
 
 interface ToggleRowProps<T extends string> {
   label: string
+  /** Something above it already says so. */
+  isLabelHidden?: boolean
   hint?: string
   options: readonly { value: T; label: string }[]
   on: readonly T[]
@@ -15,6 +17,7 @@ interface ToggleRowProps<T extends string> {
 /** A named row of options where any number can be on. */
 export function ToggleRow<T extends string>({
   label,
+  isLabelHidden = false,
   hint,
   options,
   on,
@@ -24,7 +27,13 @@ export function ToggleRow<T extends string>({
 }: ToggleRowProps<T>) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-1 font-display text-caption font-bold text-cream-dim">{label}</legend>
+      <legend
+        className={
+          isLabelHidden ? 'sr-only' : 'mb-1 font-display text-caption font-bold text-cream-dim'
+        }
+      >
+        {label}
+      </legend>
       {hint && <p className="mb-2 text-small text-cream-dim">{hint}</p>}
       <div className="flex flex-wrap gap-1.5">
         {options.map(({ value, label }) => {

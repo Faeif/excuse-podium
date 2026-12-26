@@ -1,0 +1,3165 @@
+{
+  "title": {
+    "th": "หมาป่าวันศุกร์",
+    "en": "The Friday Wolf"
+  },
+  "tagline": {
+    "th": "คืนนี้มีหมาป่าหนึ่งตัว กติกาบอกไว้แบบนั้น",
+    "en": "There is one wolf tonight. The rules say so"
+  },
+  "synopsis": {
+    "th": "คืนเกมประจำวันศุกร์ คุณจั่วได้ไพ่หมาป่า ตลกดี เพราะคุณแอบไปเล่นกับโต๊ะอื่นเมื่อวันพุธ แล้วดันชนะด้วย",
+    "en": "Friday is game night, and you draw the wolf. Which is funny, because on Wednesday you sneaked off to play at another table. And won."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "gm-luktao",
+      "name": {
+        "th": "อาจารย์ลูกเต๋า",
+        "en": "Master Dice"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "เจ้าของร้านบอร์ดเกม เล่าทุกเรื่องเหมือนเรื่องผี เคาะโต๊ะก่อนพูดเสมอ แม้แต่ตอนถามว่ารับน้ำแข็งไหม",
+        "en": "Owns the board game café. Tells everything like a ghost story and knocks on the table first, even to ask if you want ice"
+      },
+      "secret": {
+        "th": "คืนนี้เขาแจกไพ่หมาป่าให้ทุกคน เพราะเขาเห็นรูปครบทั้งสี่คนบนบอร์ด และช่องวันศุกร์ว่าง",
+        "en": "Tonight he dealt everybody the wolf, because he has seen all four of them on the board, and nothing under Friday"
+      }
+    },
+    {
+      "id": "ally-jay",
+      "name": {
+        "th": "เจ",
+        "en": "Jay"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "หน้านิ่งที่สุดในโต๊ะ พูดไม่เกินห้าคำ ยิ่งโกหกยิ่งเคี้ยวขนมดัง",
+        "en": "The straightest face at the table. Five words at most. The bigger the lie, the louder he crunches his crisps"
+      },
+      "secret": {
+        "th": "ไปเล่นโต๊ะวันจันทร์มาสามเดือนแล้ว ที่นั่นเขาหัวเราะ",
+        "en": "Has played at a Monday table for three months. He laughs there"
+      }
+    },
+    {
+      "id": "gossip-somjeed",
+      "name": {
+        "th": "ส้มจี๊ด",
+        "en": "Somjeed"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "นักสืบประจำโต๊ะ นับเป็นข้อเสมอ จำได้ทุกคำที่ทุกคนพูดมาสี่ปี กินช็อกโกแลตเวลาคิด",
+        "en": "The table’s detective. Counts off her points, remembers every word anybody has said in four years, eats chocolate to think"
+      },
+      "secret": {
+        "th": "จับผิดทุกคนเพราะกลัวคนจะหายไปอีก ตัวเองก็แอบไปโต๊ะวันอังคาร",
+        "en": "Catches people out because she is afraid of losing another one. Goes to a Tuesday table herself"
+      }
+    },
+    {
+      "id": "bew-asleep",
+      "name": {
+        "th": "บิว",
+        "en": "Bew"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หลับทุกเกม ตื่นมาพูดประโยคเดียวที่ถูกต้อง แล้วหลับต่อ",
+        "en": "Sleeps through every game, wakes to say the one correct thing, and goes back to sleep"
+      },
+      "secret": {
+        "th": "ไม่ได้ง่วงเลย วันพฤหัสเขาเล่นถึงตีสอง วันศุกร์เขาแค่ไม่รู้จะทำหน้ายังไง",
+        "en": "Is not sleepy at all. On Thursdays he plays until two. On Fridays he just does not know what face to make"
+      }
+    },
+    {
+      "id": "joke-tables",
+      "name": {
+        "th": "โจ๊ก ทุกโต๊ะ",
+        "en": "Joke, Every Table"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "เล่นบอร์ดเกมทุกวัน ทุกโต๊ะ รู้จักทุกคน เก็บความลับได้ดีมาก ถ้ามีคนจ่าย",
+        "en": "Plays every day, at every table, and knows everyone. Excellent at keeping secrets, provided somebody pays"
+      },
+      "secret": {
+        "th": "ฟังทั้งสี่คนเล่าเรื่องเพื่อนวันศุกร์มาสามเดือน จนอยากมาเห็นด้วยตาตัวเอง",
+        "en": "Has listened to all four of them talk about their Friday friends for three months, and wanted to see them for himself"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "โต๊ะนี้เชื่อคุณ",
+        "en": "The table trusts you"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อยอมเสียเปรียบเพื่อพูดจริง",
+        "en": "Rises when the truth costs you"
+      }
+    },
+    {
+      "id": "cunning",
+      "label": {
+        "th": "เล่ห์หมาป่า",
+        "en": "Wolf cunning"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "skill",
+      "about": {
+        "th": "ขึ้นเมื่อโยนให้คนอื่นได้ก่อน",
+        "en": "Rises when you turn it on somebody else first"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "deal",
+      "name": {
+        "th": "โต๊ะประจำ",
+        "en": "The usual table"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(เคาะโต๊ะสามที) ราตรีนี้... หมู่บ้านไม่ได้กลัวหมาป่า หมู่บ้านกลัวเก้าอี้ว่าง",
+            "en": "(knocks three times) Tonight... the village is not afraid of the wolf. The village is afraid of empty chairs."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "back"
+              },
+              {
+                "who": "bew-asleep",
+                "spot": "back-left"
+              }
+            ],
+            "mood": "evening",
+            "music": "spooky",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "วันศุกร์ · โต๊ะเดิม",
+              "en": "Friday · the usual table"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาจารย์... ยังไม่หกโมงเลยครับ",
+            "en": "Master Dice... it’s not even six o’clock."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "sound": "yawn",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณแอบเปิดไพ่ หมาป่า ซึ่งก็ถูกแล้ว เพราะวันพุธคุณไปนั่งโต๊ะอื่นมา แถมได้ถ้วย",
+            "en": "You peek at your card. The wolf. Which is only fair: on Wednesday you sat at another table. And won the cup."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "show": "prop.role-culprit",
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่ง เก้าอี้ว่างห้าตัว สอง บอร์ดแชมป์มีผ้าคลุม สาม ...เมื่อวันพุธแกหายไปไหน",
+            "en": "One: five empty chairs. Two: there’s a cloth over the winners’ board. Three: ...where were you on Wednesday?"
+          },
+          "who": "gossip-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กรอบ)",
+            "en": "(crunch)"
+          },
+          "who": "ally-jay",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ส้มจี๊ดหักช็อกโกแลตดังเป๊าะ รอคำตอบ",
+          "en": "Somjeed snaps off a square of chocolate, and waits."
+        },
+        "options": [
+          {
+            "id": "freezer",
+            "label": {
+              "th": "อยู่บ้าน ละลายน้ำแข็งตู้เย็น",
+              "en": "At home, defrosting the freezer"
+            },
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "ตู้เย็นแกน้ำแข็งไม่เกาะ ฉันช่วยแกยกเข้าบ้าน",
+                "en": "Yours is frost-free. I helped you carry it in."
+              },
+              "who": "gossip-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cunning": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "no-wednesday",
+            "label": {
+              "th": "วันพุธ... สัปดาห์นี้มีวันพุธด้วยเหรอ",
+              "en": "Wednesday... did we have one this week?"
+            },
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "มี ...ก็นั่นแหละ",
+                "en": "We did. ...So, yeah."
+              },
+              "who": "ally-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "your-tuesday",
+            "label": {
+              "th": "แล้ววันอังคารแกล่ะ หายไปไหน",
+              "en": "And you? Where were you on Tuesday?"
+            },
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "(ช็อกโกแลตค้างกลางอากาศ) ...ใครเป็นคนถามกันแน่",
+                "en": "(chocolate halfway to her mouth) ...Who’s asking the questions here?"
+              },
+              "who": "gossip-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "gossip-somjeed",
+          "believed": {
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "...ฟังขึ้น จดไว้ก่อน",
+                "en": "...Plausible. I’m writing it down anyway."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "ข้อสี่ แกกะพริบตาเจ็ดครั้งในประโยคเดียว",
+                "en": "Four: you blinked seven times in one sentence."
+              },
+              "who": "gossip-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cunning": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "wolf-card",
+          "asset": "prop.role-culprit",
+          "name": {
+            "th": "ไพ่ของคุณ",
+            "en": "Your card"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ลูบดู ใหม่เอี่ยม ขอบยังคม ใบอื่นในสำรับเยินหมดแล้ว ไพ่หมาป่าของร้านนี้ไม่มีรูปหมาป่า มีแต่หน้ากากยิ้ม",
+            "en": "This café’s wolf card shows no wolf, only a smiling mask. Yours is brand new, its edges still sharp. The rest of the pack is falling apart"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "print-bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จหลังเคาน์เตอร์",
+            "en": "A receipt behind the counter"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "โรงพิมพ์ซอยสาม \"ไพ่หมาป่า สั่งพิมพ์เพิ่ม 3 ใบ ด่วน\" ลงวันที่เมื่อวาน",
+            "en": "From the printer round the corner: “Wolf cards, 3 extra. Urgent.” Dated yesterday"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "photo-corner",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "รูปโผล่จากใต้ผ้า",
+            "en": "A photo under the cloth"
+          },
+          "x": 72,
+          "y": 52,
+          "size": 9,
+          "note": {
+            "th": "บอร์ดแชมป์มีรูปประจำทุกวัน โผล่มาแค่แถบเดียว คนในรูปหัวเราะอยู่ แต่ไม่ใช่โต๊ะวันศุกร์แน่ๆ เพราะโต๊ะนี้ไม่มีใครหัวเราะมานานแล้ว",
+            "en": "The board has a photo for every day of the week. Only one strip shows. The people in it are laughing, so it can’t be the Friday table"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "night-one",
+      "name": {
+        "th": "ราตรีที่หนึ่ง",
+        "en": "The first night"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หลับตา ทุกคน... ในหมู่บ้านนี้มีหมาป่าหนึ่งตัว ผมจะเดินไปแตะไหล่",
+            "en": "Close your eyes, everyone... There is one wolf in this village. I shall come round and tap its shoulder."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "back-right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "bew-asleep",
+                "spot": "back-left"
+              }
+            ],
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["shade"],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ราตรีที่ 1",
+              "en": "Night 1"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในความมืด เสียงฝีเท้าเดินวน ช้าๆ หยุด เดินต่อ หยุด แล้วนิ้วเย็นๆ ก็แตะไหล่คุณ",
+            "en": "In the dark, footsteps go round the table. They stop. They go on. They stop. Then a cold finger taps you on the shoulder."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลืมตา ทุกคนหลับตาอยู่ บิวดูหลับลึกเป็นพิเศษ เหมือนคนที่ตั้งใจหลับ",
+            "en": "You open your eyes. All the others are shut. Bew is sleeping very deeply, like somebody working hard at it."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) เลือกเหยื่อครับ",
+            "en": "(whispers) Choose your victim."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิ้วคุณลอยอยู่กลางอากาศ",
+          "en": "Your finger hangs in the air."
+        },
+        "options": [
+          {
+            "id": "bite-som",
+            "label": {
+              "th": "ชี้ส้มจี๊ด ก่อนที่เธอจะนับถึงข้อห้า",
+              "en": "Point at Somjeed, before she gets to number five"
+            },
+            "next": "day-one",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า จดลงสมุด) ...เข้าใจได้ครับ",
+                "en": "(nods, writes it down) ...Understandable."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bite-bew",
+            "label": {
+              "th": "ชี้บิว เขาคงไม่รู้ตัวด้วยซ้ำ",
+              "en": "Point at Bew. He won’t even notice"
+            },
+            "next": "day-one",
+            "reply": {
+              "say": {
+                "th": "บิวขยับตัวหลบนิดนึง ทั้งที่หลับอยู่",
+                "en": "Bew shifts a little to one side. In his sleep."
+              }
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bite-none",
+            "label": {
+              "th": "ไม่ชี้ใคร เอานิ้วลง",
+              "en": "Point at nobody. Put your hand down"
+            },
+            "next": "day-one",
+            "reply": {
+              "say": {
+                "th": "(มองคุณนานมาก) ...จดไว้แล้วครับ",
+                "en": "(looks at you for a long time) ...I have made a note of it."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "day-one",
+      "name": {
+        "th": "รุ่งเช้าที่หนึ่ง",
+        "en": "The first morning"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(เคาะโต๊ะ) รุ่งเช้า... ไม่มีใครตายครับ",
+            "en": "(knocks) Morning has come... and nobody is dead."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "back"
+              }
+            ],
+            "cut": "none",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "dramatic"
+            },
+            "card": {
+              "th": "รุ่งเช้าที่ 1",
+              "en": "Morning 1"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลืมตาข้างเดียว) แล้วหมาป่ามันทำอะไรทั้งคืน",
+            "en": "(one eye open) So what did the wolf do all night?"
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอย้อนเทปนะ สตอรี่ร้านเมื่อวันพุธ มีมือชูถ้วย แขนเสื้อลายนี้... ลายเดียวกับที่แกใส่อยู่",
+            "en": "Let’s go to the tape. The café’s story, Wednesday. A hand holding up the cup. And this sleeve... is the sleeve you’re wearing."
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "tense",
+            "voice": {
+              "tone": "slow"
+            },
+            "moves": [
+              {
+                "who": "gossip-somjeed",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 116
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กรอบๆๆๆ)",
+            "en": "(crunch crunch crunch crunch)"
+          },
+          "who": "ally-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งโต๊ะมองแขนเสื้อคุณ แขนเสื้อคุณก็อยากหายไปเหมือนกัน",
+          "en": "The whole table looks at your sleeve. Your sleeve would like to be elsewhere."
+        },
+        "options": [
+          {
+            "id": "half-city",
+            "label": {
+              "th": "เสื้อตัวนี้ขายดี คนใส่กันครึ่งเมือง",
+              "en": "Half the city is wearing this shirt"
+            },
+            "next": "som-talk",
+            "reply": {
+              "say": {
+                "th": "กระดุมเม็ดที่สามสีเขียว แกเย็บเอง ฉันสอนแกเย็บ",
+                "en": "The third button is green. You sewed it on. I taught you how."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "spying",
+            "label": {
+              "th": "ฉันไปสอดแนม เพื่อโต๊ะเรา",
+              "en": "I was spying. For us"
+            },
+            "next": "som-talk",
+            "reply": {
+              "say": {
+                "th": "ได้ความลับอะไรมาบ้าง ...นอกจากถ้วย",
+                "en": "And what did you find out? ...Apart from the cup."
+              },
+              "who": "bew-asleep",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "throw-jay",
+            "label": {
+              "th": "เจก็ไป ถามเจสิ",
+              "en": "Jay was there too. Ask Jay"
+            },
+            "next": "jay-talk",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ไปวันพุธ ...ฉันไปวันจันทร์",
+                "en": "Not on Wednesday. ...I go on Mondays."
+              },
+              "who": "ally-jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "gossip-somjeed",
+          "believed": {
+            "next": "jay-talk",
+            "reply": {
+              "say": {
+                "th": "ข้อนี้ผ่าน ...พักสิบนาที ฉันต้องคิด",
+                "en": "I’ll allow it. ...Ten-minute break. I need to think."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "som-talk",
+            "reply": {
+              "say": {
+                "th": "...แก มาคุยกับฉันหลังชั้นหนังสือหน่อย",
+                "en": "...You. Behind the shelves. Now."
+              },
+              "who": "gossip-somjeed",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "jay-talk",
+      "name": {
+        "th": "บันไดหลังร้าน",
+        "en": "The back stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เจยื่นถุงขนมให้ ไม่ได้มองหน้า สำหรับเจ นี่คือการเปิดใจ",
+            "en": "Jay holds out the bag of crisps without looking at you. For Jay, this is baring his soul."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"],
+            "card": {
+              "th": "พักสิบนาที",
+              "en": "Ten-minute break"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะวันจันทร์... เขาหัวเราะกัน",
+            "en": "The Monday table... they laugh."
+          },
+          "who": "ally-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ววันศุกร์ล่ะ",
+            "en": "And Fridays?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันศุกร์เรานับเก้าอี้",
+            "en": "On Fridays we count chairs."
+          },
+          "who": "ally-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "near"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ขนมหมดถุงแล้ว เจยังเขย่ามันอยู่",
+          "en": "The bag is empty. Jay goes on shaking it."
+        },
+        "options": [
+          {
+            "id": "why-stay",
+            "label": {
+              "th": "แล้วทำไมยังมาวันศุกร์อยู่",
+              "en": "Then why do you still come on Fridays?"
+            },
+            "next": "night-two",
+            "reply": {
+              "say": {
+                "th": "ไม่อยากเป็นคนที่ทำให้มันจบ ...ก็นั่นแหละ",
+                "en": "Don’t want to be the one who ends it. ...So, yeah."
+              },
+              "who": "ally-jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "jay-pact",
+            "label": {
+              "th": "งั้นเราสองคนไม่เคยคุยกัน โอเคนะ",
+              "en": "Then you and I never had this talk. Deal?"
+            },
+            "next": "night-two",
+            "reply": {
+              "say": {
+                "th": "คุยอะไร",
+                "en": "What talk?"
+              },
+              "who": "ally-jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "som-talk",
+      "name": {
+        "th": "หลังชั้นวางเกม",
+        "en": "Behind the shelves"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันจดไว้ทุกวันศุกร์ สี่ปี ว่าใครมา เก้าคน เก้า แปด หก ...สี่",
+            "en": "I’ve written down every Friday for four years. Who came. Nine of us. Nine. Eight. Six. ...Four."
+          },
+          "who": "gossip-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "centre"
+              }
+            ],
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "พักสิบนาที",
+              "en": "Ten-minute break"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครบอกลาสักคนเลยนะแก มีแต่ \"ศุกร์นี้ติดธุระ\"",
+            "en": "Not one of them ever said goodbye. Only “busy this Friday”."
+          },
+          "who": "gossip-somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเลยต้องจับให้ได้ก่อน ...ก่อนคนต่อไปจะหาย",
+            "en": "So I have to catch them. ...Before the next one’s gone."
+          },
+          "who": "gossip-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "near"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในมือเธอมีช็อกโกแลตแถวสุดท้าย เธอหักครึ่ง",
+          "en": "She is holding her last row of chocolate. She breaks it in two."
+        },
+        "options": [
+          {
+            "id": "still-here",
+            "label": {
+              "th": "ฉันยังอยู่ตรงนี้ ศุกร์นี้ฉันก็มา",
+              "en": "I’m still here. I came this Friday"
+            },
+            "next": "night-two",
+            "reply": {
+              "say": {
+                "th": "...ตัวมาน่ะใช่",
+                "en": "...Part of you did."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-catches",
+            "label": {
+              "th": "แล้วใครจับแกล่ะ ถ้าแกจะหายไปบ้าง",
+              "en": "And who catches you, if you’re the one who goes?"
+            },
+            "next": "night-two",
+            "reply": {
+              "say": {
+                "th": "(ยื่นช็อกโกแลตให้ครึ่งหนึ่ง) ...กินไป อย่าถาม",
+                "en": "(gives you half the chocolate) ...Eat that. Don’t ask."
+              },
+              "who": "gossip-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2,
+              "cunning": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "som-notes",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดของส้มจี๊ด",
+            "en": "Somjeed’s notebook"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "สองร้อยสามวันศุกร์ มีช่อง \"ใครมา\" \"ใครชนะ\" และช่องสุดท้าย \"หัวเราะกี่ครั้ง\" สามเดือนหลังเป็นศูนย์หมด",
+            "en": "Two hundred and three Fridays. Columns for “who came”, “who won”, and “times we laughed”. The last three months are all zeros"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "night-two",
+      "name": {
+        "th": "ราตรีที่สอง",
+        "en": "The second night"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หลับตา... หมาป่ามีหนึ่งตัว อย่าลืมนะครับ",
+            "en": "Close your eyes... There is one wolf. Do remember that."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["shade"],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ราตรีที่ 2",
+              "en": "Night 2"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แตะไหล่ใครสักคน แล้วมีเสียงถุงขนมกรอบแกรบ",
+            "en": "A shoulder is tapped. Somewhere a bag of crisps rustles."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "แตะไหล่อีกคน แล้วมีกลิ่นช็อกโกแลต",
+            "en": "Another shoulder. A smell of chocolate."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "แตะไหล่อีกคน แล้วเสียงกรนก็หยุด",
+            "en": "Another shoulder. The snoring stops."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วนิ้วเย็นๆ ก็แตะไหล่คุณ",
+            "en": "And then the cold finger taps yours."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์ลูกเต๋ายืนอยู่ข้างบอร์ดที่มีผ้าคลุม ไม่ได้มองเหยื่อ เขามองคุณ",
+          "en": "Master Dice stands beside the covered board. He is not looking for a victim. He is looking at you."
+        },
+        "options": [
+          {
+            "id": "point-empty",
+            "label": {
+              "th": "ชี้ไปที่เก้าอี้ว่าง",
+              "en": "Point at an empty chair"
+            },
+            "next": "visitor",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุดไปนิดหนึ่ง) ...รับทราบครับ",
+                "en": "(his pen stops for a moment) ...Noted."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "point-dice",
+            "label": {
+              "th": "ชี้อาจารย์ลูกเต๋า",
+              "en": "Point at Master Dice"
+            },
+            "next": "visitor",
+            "reply": {
+              "say": {
+                "th": "คนเล่าเรื่องตายไม่ได้ครับ ไม่มีใครเก็บโต๊ะ",
+                "en": "The storyteller cannot die, I’m afraid. Who would clear the table?"
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "lift-cloth",
+            "label": {
+              "th": "เอื้อมไปเลิกมุมผ้าคลุมบอร์ด",
+              "en": "Reach out and lift a corner of the cloth"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "เห็นแล้ว ห้ามทำเป็นไม่เห็นนะครับ",
+                "en": "Once you have seen it, you may not pretend you haven’t."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "board",
+      "name": {
+        "th": "ใต้ผ้าคลุม",
+        "en": "Under the cloth"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "จันทร์: เจ กับคนที่คุณไม่รู้จัก หัวเราะจนตาปิด อังคาร: ส้มจี๊ด ถือไมค์คุมโต๊ะ",
+            "en": "Monday: Jay, with people you have never seen, laughing with his eyes shut. Tuesday: Somjeed, running the table."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pan"],
+            "show": "prop.pinboard",
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "พุธ: คุณ ชูถ้วย พฤหัส: บิว ตื่นเต็มตา",
+            "en": "Wednesday: you, holding up the cup. Thursday: Bew. Wide awake."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 3800
+          }
+        },
+        {
+          "say": {
+            "th": "ศุกร์: ไม่มีรูป มีแต่รอยหมุดเก่ากับฝุ่น",
+            "en": "Friday: no photo. An old pinhole, and dust."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 3600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบามาก) ผมคลุมไว้ตั้งแต่เมื่อคืน ...เรื่องแบบนี้ ผมเล่าแทนไม่ได้ครับ",
+            "en": "(very quietly) I covered it last night. ...This is one story I cannot tell for you."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "visitor"
+      }
+    },
+    {
+      "id": "visitor",
+      "name": {
+        "th": "ลูกค้าวันพุธ",
+        "en": "The man from Wednesday"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "แชมป์วันพุธ! ลืมถ้วยไว้! ...อ้าว",
+            "en": "Wednesday champion! You left your cup behind! ...Oh."
+          },
+          "who": "joke-tables",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "door",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "joke-tables",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "bew-asleep",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "ก่อนรุ่งเช้าที่ 2",
+              "en": "Before morning 2"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขามองคุณ มองเจ มองส้มจี๊ด มองบิว รอยยิ้มกว้างขึ้นทีละคน",
+            "en": "He looks at you. At Jay. At Somjeed. At Bew. With every face his grin gets wider."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว เจ! แล้วนั่นก็ส้ม—",
+            "en": "Hey, Jay! And isn’t that Som—"
+          },
+          "who": "joke-tables",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สำลักขนม) ค่อก!",
+            "en": "(chokes on a crisp) Hhk!"
+          },
+          "who": "ally-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่รู้จัก ไม่เคยเห็นหน้ามาก่อนในชีวิต ...โดยเฉพาะวันอังคาร",
+            "en": "Never seen him before in my life. ...Especially not on a Tuesday."
+          },
+          "who": "gossip-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตาแน่น) คร่อก ฟี้ คร่อก ฟี้",
+            "en": "(eyes tight shut) Snore. Whistle. Snore. Whistle."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถ้วยวางลงกลางโต๊ะ มีชื่อคุณสลักอยู่ ตัวใหญ่มาก",
+          "en": "The cup lands in the middle of the table. Your name is engraved on it, in very large letters."
+        },
+        "options": [
+          {
+            "id": "mums-vase",
+            "label": {
+              "th": "นั่นแจกันของแม่",
+              "en": "That’s my mum’s vase"
+            },
+            "next": "dice-side",
+            "reply": {
+              "say": {
+                "th": "แม่แกชื่อ \"แชมป์วันพุธ\" เหรอ",
+                "en": "Is your mother called “Wednesday Champion”?"
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "outside-now",
+            "label": {
+              "th": "โจ๊ก ไปคุยข้างนอกกัน เดี๋ยวนี้",
+              "en": "Joke. Outside. Now"
+            },
+            "next": "hush",
+            "reply": {
+              "say": {
+                "th": "ต่อคิวนะ มีคนจองไว้ก่อนสามคน",
+                "en": "You’ll have to queue. Three people asked first."
+              },
+              "who": "joke-tables",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cunning": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "carry-grill",
+            "label": {
+              "th": "อาจารย์ ให้ช่วยยกเตาขึ้นดาดฟ้าไหม",
+              "en": "Master Dice, shall I help you carry the grill up?"
+            },
+            "next": "dice-side",
+            "reply": {
+              "say": {
+                "th": "(มองถ้วย มองคุณ) ...หนักนะครับ",
+                "en": "(looks at the cup, then at you) ...It is heavy, you know."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hush",
+      "name": {
+        "th": "หน้าร้าน",
+        "en": "Outside the café"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "โจ๊กยืนพิงกำแพง ในมือมีขนมกรอบหนึ่งถุง ช็อกโกแลตหนึ่งแท่ง กับหมอนรองคอหนึ่งใบ",
+            "en": "Joke is leaning on the wall. He is holding a bag of crisps, a bar of chocolate, and a neck pillow."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "joke-tables",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ห้านาที สินบนสามอย่าง ร้านนี้ดีจัง นายจะให้อะไร",
+            "en": "Five minutes, three bribes. I love this place. What have you got?"
+          },
+          "who": "joke-tables",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามอย่าง ...จากใคร",
+            "en": "Three. ...Who from?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บอกไม่ได้ รับสินบนมาแล้ว ...แต่ถุงนี้ กรอบมาก",
+            "en": "I can’t say. I’ve been bribed. ...These are very crunchy, though."
+          },
+          "who": "joke-tables",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "joke-tables",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเขย่าถุงขนมข้างหูคุณ ช้าๆ",
+          "en": "He shakes the bag of crisps beside your ear. Slowly."
+        },
+        "options": [
+          {
+            "id": "no-bribe",
+            "label": {
+              "th": "ฉันไม่ให้อะไร ...เดี๋ยวฉันบอกเขาเอง",
+              "en": "You’re getting nothing from me. ...I’ll tell them myself"
+            },
+            "next": "grill",
+            "reply": {
+              "say": {
+                "th": "โอ้ ...แบบนั้นก็มีด้วย",
+                "en": "Oh. ...I didn’t know one could."
+              },
+              "who": "joke-tables",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-cup",
+            "label": {
+              "th": "เอาถ้วยไปเลย ใส่น้ำแข็งได้สองลิตร",
+              "en": "Keep the cup. It holds two litres of ice"
+            },
+            "next": "grill",
+            "reply": {
+              "say": {
+                "th": "ลองแล้ว ได้สองลิตรครึ่ง",
+                "en": "I’ve tried. Two and a half."
+              },
+              "who": "joke-tables",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "busy-wed",
+            "label": {
+              "th": "ฝากบอกโต๊ะวันพุธว่า \"ติดธุระ\"",
+              "en": "Tell the Wednesday table I’m “busy”"
+            },
+            "next": "grill",
+            "reply": {
+              "say": {
+                "th": "คำนี้อีกแล้ว พวกที่ย้ายมาจากโต๊ะนี้พูดเหมือนกันหมด ...แล้วก็ถามว่าโต๊ะนี้ยังอยู่ไหม",
+                "en": "That again. Everyone who left this table says it. ...And then they ask if this table’s still here."
+              },
+              "who": "joke-tables",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dice-side",
+      "name": {
+        "th": "คนที่ไม่มีไพ่",
+        "en": "The one without a card"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "อาจารย์ลูกเต๋าเดินนำขึ้นบันได ถือตะเกียบเก้าคู่ คุณแบกเตา เขานับขั้น ถึงเก้าแล้วเริ่มใหม่",
+            "en": "Master Dice goes up the stairs ahead of you with nine pairs of chopsticks. You carry the grill. He is counting the steps. At nine he starts again."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "back-right"
+              }
+            ],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "คนเล่าเรื่องไม่มีไพ่ครับ ทุกศุกร์ผมเห็นไพ่ของทุกคน แต่พูดไม่ได้สักคำ",
+            "en": "The storyteller has no card. Every Friday I see everybody’s, and may not say a word."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วมันเหงาไหม",
+            "en": "Isn’t that lonely?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกมือจะเคาะราวบันได แล้วไม่เคาะ) ...เฉพาะวันเสาร์ครับ",
+            "en": "(raises his hand to knock on the banister, and does not) ...Only on Saturdays."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลืออีกสามขั้นจะถึงดาดฟ้า",
+          "en": "Three more steps to the roof."
+        },
+        "options": [
+          {
+            "id": "how-many",
+            "label": {
+              "th": "คืนนี้มีหมาป่ากี่ตัวกันแน่",
+              "en": "How many wolves are there tonight, really?"
+            },
+            "next": "grill",
+            "reply": {
+              "say": {
+                "th": "หนึ่งครับ (เคาะราวบันได สี่ที)",
+                "en": "One. (He knocks on the banister. Four times.)"
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "deal-you-in",
+            "label": {
+              "th": "ตาหน้า แจกให้ตัวเองสักใบสิ",
+              "en": "Next round, deal yourself a card"
+            },
+            "next": "grill",
+            "reply": {
+              "say": {
+                "th": "...แล้วใครจะปลุกหมู่บ้านล่ะครับ",
+                "en": "...And who would wake the village?"
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nine-pairs",
+            "label": {
+              "th": "เรามีกันสี่คน จะวางเก้าคู่ทำไม",
+              "en": "There are four of us. Why lay nine?"
+            },
+            "next": "grill",
+            "reply": {
+              "say": {
+                "th": "ถ้าเก็บ ก็ต้องนับใหม่ครับ",
+                "en": "If I put them away, I shall have to count again."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grill",
+      "name": {
+        "th": "ดาดฟ้า พักกินข้าว",
+        "en": "The roof, supper break"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ศุกร์ไหนก็ขึ้นมากินตรงนี้ เจวางหนังกรอบใส่จานส้มจี๊ดโดยไม่ต้องถาม ส้มจี๊ดเขี่ยผักชีออกจากถ้วยบิว บิวรินน้ำให้คุณก่อนตัวเอง",
+            "en": "Every Friday you eat up here. Jay puts the crispy bits on Somjeed’s plate without asking. Somjeed picks the coriander out of Bew’s bowl. Bew fills your glass before his own."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "bew-asleep",
+                "spot": "centre"
+              }
+            ],
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะอื่นเขาไม่รู้นะ ว่าฉันไม่กินผักชี",
+            "en": "Other tables don’t know I hate coriander."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...โต๊ะอื่นไหน",
+            "en": "...What other tables?"
+          },
+          "who": "gossip-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กรอบ)",
+            "en": "(crunch)"
+          },
+          "who": "ally-jay",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคาะเตา) รุ่งเช้า... ไม่มีใครตาย อีกแล้วครับ ถึงเวลาโหวต ใครคือหมาป่า",
+            "en": "(knocks on the stove) Morning... and nobody is dead. Again. It is time to vote. Who is the wolf?"
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "back"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะมีตะเกียบเก้าคู่ อาจารย์วางครบทุกศุกร์",
+          "en": "There are nine pairs of chopsticks on the table. He lays all nine, every Friday."
+        },
+        "options": [
+          {
+            "id": "vote-me",
+            "label": {
+              "th": "โหวตฉันเอง ฉันไปโต๊ะอื่นมา วันพุธ",
+              "en": "I vote for me. I’ve been going to another table. On Wednesdays"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "...แกไม่ได้หาข้ออ้างเลย",
+                "en": "...You didn’t even make an excuse."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "vote-jay",
+            "label": {
+              "th": "เจ ชาวบ้านที่ไหนเคี้ยวเสียงดังขนาดนี้",
+              "en": "Jay. No innocent villager crunches like that"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "ก็... หิว",
+                "en": "I was... hungry."
+              },
+              "who": "ally-jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "vote-friday",
+            "label": {
+              "th": "ฉันโหวตวันศุกร์ ...บนบอร์ดนั้นไม่มีใครเลย",
+              "en": "I vote for Friday. ...There’s nobody in its picture"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นนั่ง) ...แกเลิกผ้าดูแล้วเหรอ",
+                "en": "(sits up) ...You looked under the cloth?"
+              },
+              "who": "bew-asleep",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["lift-cloth"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "vote-pork",
+            "label": {
+              "th": "หมูชิ้นนั้น มันไหม้คนเดียวมาสักพักแล้ว",
+              "en": "That piece of pork. It’s been burning on its own for a while"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "(คีบมากิน) ...ก็นั่นแหละ",
+                "en": "(eats it) ...So, yeah."
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "gossip-somjeed",
+          "believed": {
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "ข้อห้า ...ฉันอยากเชื่อแก",
+                "en": "Five: ...I’d like to believe you."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "ข้อห้า แกพูดเหมือนคนที่กำลังจะหายไป",
+                "en": "Five: you sound like somebody who’s about to go."
+              },
+              "who": "gossip-somjeed",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "old-chat",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือส้มจี๊ด บนโต๊ะ",
+            "en": "Somjeed’s phone, on the table"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "ส้มจี๊ด",
+              "en": "Somjeed"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "หมาป่าวันศุกร์ (9)",
+                  "en": "Friday Wolves (9)"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "โอ๊ต: ศุกร์นี้ติดธุระ",
+                      "en": "Oat: Busy this Friday"
+                    },
+                    "at": {
+                      "th": "มี.ค.",
+                      "en": "March"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "พลอย: ศุกร์นี้ติดธุระน้า",
+                      "en": "Ploy: Busy this Friday, sorry!"
+                    },
+                    "at": {
+                      "th": "พ.ค.",
+                      "en": "May"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "แม็ก: ศุกร์นี้ติดธุระว่ะ",
+                      "en": "Mac: Busy this Friday, mate"
+                    },
+                    "at": {
+                      "th": "ส.ค.",
+                      "en": "Aug"
+                    }
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ไม่เป็นไร ศุกร์หน้าก็ได้!",
+                      "en": "No problem! Next Friday then!"
+                    },
+                    "at": {
+                      "th": "ส.ค.",
+                      "en": "Aug"
+                    }
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "โต๊ะวันอังคาร",
+                  "en": "Tuesday Table"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "พี่ส้มจี๊ด พี่หัวเราะเป็นด้วยเหรอ 555",
+                      "en": "Somjeed! We didn’t know you could laugh!"
+                    },
+                    "at": {
+                      "th": "อังคาร",
+                      "en": "Tue"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "nine-pairs",
+          "asset": "prop.mookata",
+          "name": {
+            "th": "เตาหมูกระทะของร้าน",
+            "en": "The café’s grill"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เตาใบใหญ่สำหรับเก้าคน รอบขอบมีรอยสลักชื่อเก้าชื่อ ชื่อคุณอยู่ข้างชื่อส้มจี๊ด ไม่มีชื่อไหนถูกขีดฆ่า",
+            "en": "The big one, made for nine. Nine names are scratched into the rim, yours beside Somjeed’s. Not one of them has been crossed out"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "last-night",
+      "name": {
+        "th": "ราตรีสุดท้าย",
+        "en": "The last night"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "(ดับไฟดาดฟ้า) ราตรีสุดท้าย... หลับตาครับ",
+            "en": "(turns off the lights on the roof) The last night... Close your eyes."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "back"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "bew-asleep",
+                "spot": "centre"
+              }
+            ],
+            "cut": "black",
+            "mood": "night",
+            "music": "spooky",
+            "shots": ["shade"],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ราตรีสุดท้าย",
+              "en": "The last night"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมาป่าทุกตัว... ลืมตา",
+            "en": "All wolves... open your eyes."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลืมตา",
+            "en": "You open yours."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 3000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนลืมตาอยู่",
+            "en": "Everybody’s eyes are open."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pull"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ก็ นั่นแหละ",
+            "en": "...So. Yeah."
+          },
+          "who": "ally-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่ง... สอง... สาม... (เสียงหาย) ...สี่",
+            "en": "One... two... three... (her voice gives out) ...four."
+          },
+          "who": "gossip-somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันนึกว่ามีแค่ฉันคนเดียว",
+            "en": "I thought it was only me."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "four-cards"
+      }
+    },
+    {
+      "id": "four-cards",
+      "name": {
+        "th": "ไพ่สี่ใบข้างเตา",
+        "en": "Four cards by the fire"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ไพ่หงายขึ้นทีละใบข้างเตา หน้ากากยิ้มสี่อัน เหมือนกันเป๊ะ",
+            "en": "One by one the cards are laid face up beside the fire. Four smiling masks, all alike."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "show": "prop.role-culprit"
+          }
+        },
+        {
+          "say": {
+            "th": "วันอังคาร ...ฉันเป็นคนคุมโต๊ะด้วย",
+            "en": "Tuesdays. ...I even run the table."
+          },
+          "who": "gossip-somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันพฤหัส ฉันไม่หลับเลยนะ สักตา",
+            "en": "Thursdays. I don’t sleep a wink there."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bew-asleep",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกเราโกหกห่วยมาก ...ทั้งโต๊ะ",
+            "en": "We’re terrible liars. ...The lot of us."
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วใครสักคนก็หัวเราะ ส้มจี๊ดหยิบสมุดขึ้นมา เขียนเลข 1",
+            "en": "And then somebody laughs. Somjeed takes out her notebook and writes down: 1."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ],
+            "music": "playful",
+            "ms": 4000
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครลุกไปไหน แต่ทุกคนรู้ว่าต้องมีคนพูด",
+          "en": "Nobody gets up. But everybody knows that somebody has to say something."
+        },
+        "options": [
+          {
+            "id": "best-last",
+            "label": {
+              "th": "งั้นคืนนี้เป็นศุกร์สุดท้ายก็ได้ แต่ขอให้ดีที่สุด",
+              "en": "Then let tonight be the last Friday. But let’s make it the best one"
+            },
+            "next": "other-tables",
+            "reply": {
+              "say": {
+                "th": "(เช็ดตาด้วยผ้าเช็ดปาก) ...ขอฉันแพ้สักตานะ",
+                "en": "(dries her eyes on a napkin) ...Can I lose one, for once?"
+              },
+              "who": "gossip-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "swap-days",
+            "label": {
+              "th": "แลกวันกัน จันทร์หน้าฉันไปโต๊ะเจ",
+              "en": "Let’s trade days. Next Monday I’m coming to Jay’s"
+            },
+            "next": "other-tables",
+            "reply": {
+              "say": {
+                "th": "เอาขนมมาด้วย",
+                "en": "Bring crisps."
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "since-when",
+            "label": {
+              "th": "เราเลิกหัวเราะกันตั้งแต่เมื่อไหร่",
+              "en": "When did we stop laughing?"
+            },
+            "next": "other-tables",
+            "reply": {
+              "say": {
+                "th": "ตั้งแต่เราเริ่มนับว่าเหลือกี่คน",
+                "en": "When we started counting how many were left."
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nobody-bit",
+            "label": {
+              "th": "คืนที่สองฉันชี้เก้าอี้ว่าง ...ไม่อยากให้ใครหายไปอีก",
+              "en": "On the second night I pointed at an empty chair. ...I didn’t want anyone else to go"
+            },
+            "next": "other-tables",
+            "reply": {
+              "say": {
+                "th": "(เปิดสมุด) คืนที่สอง หมาป่าสี่ตัว ...ชี้เก้าอี้ว่าง ทั้งสี่ตัวครับ",
+                "en": "(opens his notes) Second night. Four wolves. ...All four pointed at an empty chair."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["point-empty"]
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "gossip-somjeed",
+          "believed": {
+            "next": "other-tables",
+            "reply": {
+              "say": {
+                "th": "(ปิดสมุด) ...ข้อนี้ฉันไม่จด ฉันจำเอง",
+                "en": "(shuts the notebook) ...I’m not writing that one down. I’ll remember it."
+              },
+              "who": "gossip-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "other-tables",
+            "reply": {
+              "say": {
+                "th": "พูดดี ...แต่ศุกร์หน้าแกจะมาไหม",
+                "en": "Nicely put. ...But are you coming next Friday?"
+              },
+              "who": "gossip-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "other-tables",
+      "name": {
+        "th": "หมอนรองคอของใคร",
+        "en": "Whose neck pillow?"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "(โผล่มาจากบันได) ใครติดสินบนด้วยหมอนรองคอ ฉันใส่แล้วไม่หล่อ... อ้าว หัวเราะกันเป็นด้วย",
+            "en": "(from the stairs) Who bribed me with a neck pillow? It doesn’t suit me... Oh. So you do laugh."
+          },
+          "who": "joke-tables",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "stand": [
+              {
+                "who": "joke-tables",
+                "spot": "back"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ไหม โต๊ะอื่นเขาเบื่อพวกนายจะตายอยู่แล้ว",
+            "en": "You know the other tables are sick to death of you lot?"
+          },
+          "who": "joke-tables",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "joke-tables",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เบื่ออะไร",
+            "en": "...Sick of what?"
+          },
+          "who": "gossip-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันจันทร์เจเล่าแต่เรื่องวันศุกร์ วันอังคารส้มก็เล่าเรื่องวันศุกร์ วันพฤหัสบิวไม่ยอมนอน เพราะมัวแต่เล่าเรื่องวันศุกร์",
+            "en": "On Mondays Jay talks about Fridays. On Tuesdays she talks about Fridays. On Thursdays Bew won’t go to sleep, because he’s talking about Fridays."
+          },
+          "who": "joke-tables",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครมองหน้าใคร หมูไหม้อีกชิ้น ไม่มีใครเห็น",
+            "en": "Nobody looks at anybody. Another piece of pork burns. Nobody sees it."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเลยอยากมาเห็นสักครั้ง ว่าเพื่อนแบบนั้น หน้าตาเป็นยังไง",
+            "en": "So I wanted to see for myself what friends like that look like."
+          },
+          "who": "joke-tables",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "joke-tables",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บิวหยิบหมอนรองคอคืน แล้วกอดไว้ ไม่ได้เอาไปหนุน",
+          "en": "Bew takes back his pillow. He doesn’t lie down on it. He just holds it."
+        },
+        "options": [
+          {
+            "id": "sit-with-us",
+            "label": {
+              "th": "นั่งสิ เหลือตะเกียบอีกห้าคู่",
+              "en": "Sit down. We’ve got five spare pairs of chopsticks"
+            },
+            "next": "message",
+            "reply": {
+              "say": {
+                "th": "(นั่งลง เงียบเป็นครั้งแรก) ...ขอผักชีของบิวได้ไหม",
+                "en": "(sits down, quiet for once) ...Can I have Bew’s coriander?"
+              },
+              "who": "joke-tables",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "me-too",
+            "label": {
+              "th": "แล้ววันพุธ ...ฉันก็เล่าเหมือนกันใช่ไหม",
+              "en": "And on Wednesdays... I do it too, don’t I?"
+            },
+            "next": "message",
+            "reply": {
+              "say": {
+                "th": "ตั้งแต่นาทีที่สาม ถึงได้ลืมถ้วยไง",
+                "en": "From minute three. That’s how you forgot the cup."
+              },
+              "who": "joke-tables",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dont-believe",
+            "label": {
+              "th": "อย่าไปเชื่อ คนนี้โกหกเก่งที่สุดในเมือง",
+              "en": "Don’t believe him. Best liar in town"
+            },
+            "next": "message",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้โกหก ...ก็นั่นแหละ",
+                "en": "He isn’t lying. ...So, yeah."
+              },
+              "who": "ally-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "cunning": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "message",
+      "name": {
+        "th": "กลุ่มแชตเก้าคน",
+        "en": "A chat for nine"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "กลุ่มเก่ายังอยู่นะ เก้าคน ไม่มีใครกดออกสักคน",
+            "en": "The old group chat’s still there. Nine of us. Nobody ever left it."
+          },
+          "who": "gossip-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "centre"
+              },
+              {
+                "who": "bew-asleep",
+                "spot": "left"
+              },
+              {
+                "who": "gm-luktao",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "รุ่งเช้าสุดท้าย",
+              "en": "The last morning"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิมพ์อะไรสักอย่างดิ",
+            "en": "Go on. Type something."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แกพิมพ์ ฉันพิมพ์ทีไรเป็นข้อๆ ทุกที",
+            "en": "...You do it. Mine always come out as numbered lists."
+          },
+          "who": "gossip-somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เคอร์เซอร์กะพริบอยู่ใต้คำว่า \"ศุกร์นี้ติดธุระ\" ห้าบรรทัด",
+          "en": "The cursor blinks under five lines that all say “busy this Friday”."
+        },
+        "options": [
+          {
+            "id": "no-reason",
+            "label": {
+              "th": "\"ศุกร์หน้าเล่นกันนะ ไม่มาก็ได้ ไม่ต้องหาเหตุผล\"",
+              "en": "“Playing next Friday. You don’t have to come. You don’t need a reason”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อ่านแล้ว 3 อ่านแล้ว 5 อ่านแล้ว 8 มีคนกำลังพิมพ์ หยุด แล้วพิมพ์ใหม่",
+                "en": "Read by 3. Read by 5. Read by 8. Somebody is typing. Stops. Starts again."
+              }
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pork-burning",
+            "label": {
+              "th": "\"หมูไหม้แล้ว ใครว่างบ้าง\"",
+              "en": "“The pork’s burning. Who’s free?”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "จริงด้วย ไหม้",
+                "en": "It actually is."
+              },
+              "who": "ally-jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cunning": 2,
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "four-wolves",
+            "label": {
+              "th": "ส่งรูปไพ่หมาป่าสี่ใบ ไม่พิมพ์อะไรเลย",
+              "en": "Send a photo of the four wolf cards. No words"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ถึงนาที มีคนส่งรูปกลับมา หมาป่าอีกใบ จากโต๊ะไหนก็ไม่รู้",
+                "en": "Within a minute a photo comes back. Another wolf, from some other table, somewhere."
+              }
+            },
+            "change": {
+              "cunning": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "gm-luktao",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เคาะโต๊ะ เบามาก) ...ส่งเลยครับ",
+                "en": "(knocks, very softly) ...Send it."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ราตรีนี้... ลบแล้วพิมพ์ใหม่ก็ได้นะครับ",
+                "en": "Tonight... one may always delete it and start again."
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "gossip-somjeed",
+    "backdrop": "backdrop.board-game-cafe"
+  },
+  "endings": [
+    {
+      "id": "never-bit",
+      "title": {
+        "th": "หมาป่าที่ไม่เคยกัดใคร",
+        "en": "The Wolves Who Never Bit"
+      },
+      "text": {
+        "th": "อาจารย์ลูกเต๋ากางสมุดให้ดูทุกคืน ทุกศุกร์ ย้อนไปสามเดือน ใครได้เป็นหมาป่า ก็ชี้เก้าอี้ว่างทุกครั้ง โต๊ะนี้ไม่มีใครฆ่าใครลงมานานแล้ว ศุกร์ต่อมา เก้าอี้ว่างหายไปสองตัว เพราะมีคนนั่ง",
+        "en": "Master Dice opens his notes: every night, every Friday, three months back. Whoever was the wolf had pointed at an empty chair. Nobody at this table has had the heart to kill anybody in a long time. Next Friday two of the empty chairs are gone. There are people in them."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมรอเล่าตอนจบนี้มาสามเดือนครับ",
+            "en": "I have been waiting three months to tell this ending."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["nobody-bit"]
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "last-friday",
+      "title": {
+        "th": "ศุกร์สุดท้าย ที่ดีที่สุด",
+        "en": "The Best Last Friday"
+      },
+      "text": {
+        "th": "เล่นกันถึงตีสาม ส้มจี๊ดแพ้หกตาติดและจดว่าหัวเราะสี่สิบเอ็ดครั้ง ตอนแยกกันหน้าร้าน ทุกคนพูดคำที่ไม่มีใครเคยพูดมาสี่ปี \"ไปก่อนนะ\"",
+        "en": "You play until three. Somjeed loses six in a row and records forty-one laughs. When you part outside, everybody says the word that nobody has said in four years. “Goodbye.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ไปก่อนนะ ...วันจันทร์ว่างไหม",
+            "en": "Goodbye, then. ...You free on Monday?"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["best-last"]
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "seven-nights",
+      "title": {
+        "th": "หมาป่าเจ็ดวัน",
+        "en": "Wolves Seven Days a Week"
+      },
+      "text": {
+        "th": "แลกวันกันไปแลกวันกันมา ตอนนี้ทุกคนเล่นทุกวัน อาจารย์ลูกเต๋าต้องจ้างอาจารย์ลูกเต๋าอีกคน บิวหลับจริงๆ แล้ว ทุกโต๊ะ ส้มจี๊ดซื้อสมุดเล่มใหม่ เพราะช่องหัวเราะเต็ม",
+        "en": "You traded days until everybody was playing every day. Master Dice has had to hire a second Master Dice. Bew is now really asleep, at every table. Somjeed has bought a new notebook. The “laughs” column was full."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันขอศุกร์นี้ติดธุระ ...ธุระคือนอน",
+            "en": "I’m busy this Friday. ...Busy sleeping."
+          },
+          "who": "bew-asleep",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "sound": "yawn"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["swap-days"]
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "friday-photo",
+      "title": {
+        "th": "รูปวันศุกร์",
+        "en": "The Photo Under Friday"
+      },
+      "text": {
+        "th": "บนบอร์ดแชมป์ ช่องวันศุกร์มีรูปใหม่ สี่คนข้างเตาหมูกระทะ หัวเราะจนตาปิดทุกคน ไม่มีใครถือถ้วย ไม่มีใครจำได้ว่าตานั้นใครชนะ",
+        "en": "There is a new photo on the winners’ board, under Friday. Four people beside a grill, laughing, all with their eyes shut. Nobody is holding a cup. Nobody remembers who won."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "หนึ่ง หมูไหม้ สอง เจร้องไห้ สาม ...สามไม่มี ฉันแค่มีความสุข",
+            "en": "One: the pork was burnt. Two: Jay cried. Three: ...there’s no three. I’m just happy."
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "new-master",
+      "title": {
+        "th": "อาจารย์คนใหม่",
+        "en": "The New Master"
+      },
+      "text": {
+        "th": "อาจารย์ลูกเต๋ายื่นผ้าคลุมบอร์ดให้คุณ บอกว่าไม่เคยเจอใครเลี่ยงคำถามได้สวยขนาดนี้ ตอนนี้คุณคุมโต๊ะวันเสาร์ ส้มจี๊ดมานั่งแถวหน้าทุกสัปดาห์ จดทุกคำ",
+        "en": "Master Dice hands you the cloth from the board. He has never seen anybody dodge a question so beautifully. You now run the Saturday table. Somjeed sits in the front row every week and writes down every word."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "กฎข้อแรกครับ ...อย่าลืมเคาะโต๊ะ",
+            "en": "The first rule. ...Never forget to knock."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "music": "spooky",
+            "effects": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "cunning",
+            "min": 7
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "busy-friday",
+      "title": {
+        "th": "ศุกร์นี้ติดธุระ",
+        "en": "Busy This Friday"
+      },
+      "text": {
+        "th": "บ่ายวันศุกร์ถัดมา มือถือสี่เครื่องส่งข้อความเข้ากลุ่ม ในนาทีเดียวกันพอดี \"ศุกร์นี้ติดธุระ\" สี่บรรทัด แล้วไม่มีใครพิมพ์อะไรต่ออีกเลย",
+        "en": "The next Friday afternoon, four phones send a message to the group in the very same minute. “Busy this Friday.” Four lines. After that, nobody types anything."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(พิมพ์เข้ากลุ่ม) โต๊ะเดิมยังว่างอยู่นะครับ ผมวางตะเกียบไว้แล้ว เก้าคู่",
+            "en": "(types into the chat) Your table is still free. I have laid the chopsticks. Nine pairs."
+          },
+          "who": "gm-luktao",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "mood": "night",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.board-game-cafe"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "หมาป่า",
+        "en": "wolf"
+      },
+      {
+        "th": "ชาวบ้าน",
+        "en": "villager"
+      },
+      {
+        "th": "เก้าอี้ว่าง",
+        "en": "empty chair"
+      },
+      {
+        "th": "วันศุกร์",
+        "en": "friday"
+      },
+      {
+        "th": "โหวต",
+        "en": "vote"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ทรยศ",
+        "en": "betray"
+      },
+      {
+        "th": "ติดธุระ",
+        "en": "busy"
+      },
+      {
+        "th": "โต๊ะใหม่",
+        "en": "new table"
+      },
+      {
+        "th": "ช่างมัน",
+        "en": "whatever"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "never-bit": {
+      "th": "มีหมาป่าตัวหนึ่งที่เลือกเก้าอี้แทนคน แล้วกล้าบอกเพื่อน",
+      "en": "One wolf chose a chair instead of a friend, and dared to say so"
+    },
+    "last-friday": {
+      "th": "บางอย่างจบได้ ถ้ามีคนกล้าพูด",
+      "en": "Some things may end, if somebody dares to say it"
+    },
+    "seven-nights": {
+      "th": "ถ้ามีหลายโต๊ะ ก็ไปให้ครบทุกโต๊ะ",
+      "en": "If there are several tables, sit at all of them"
+    },
+    "friday-photo": {
+      "th": "ทำให้ทั้งโต๊ะเชื่อใจคุณอีกครั้ง",
+      "en": "Make the whole table trust you again"
+    },
+    "new-master": {
+      "th": "เลี่ยงทุกคำถามให้สวย",
+      "en": "Dodge every question, beautifully"
+    },
+    "busy-friday": {
+      "th": "คืนนี้ไม่มีใครตาย แต่ก็ไม่มีใครพูด",
+      "en": "Nobody died tonight, but nobody spoke either"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-alliance-mic-betrayal",
+    "line": {
+      "th": "รายการทีวีหาหกคนที่โกหกกันได้ทั้งที่ทุกคนเห็นไพ่ มีคนส่งชื่อโต๊ะคุณไปแล้ว ลายมือเป็นข้อๆ",
+      "en": "A TV show wants six people who can lie with all their cards on the table. Somebody has entered your group. The form is filled in with numbered points"
+    }
+  }
+}

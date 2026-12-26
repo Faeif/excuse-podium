@@ -1,0 +1,3066 @@
+{
+  "title": {
+    "th": "ฆาตกรรมข้าวเหนียวมะม่วงบนรถไฟตู้นอน",
+    "en": "Murder of the Mango Sticky Rice on the Sleeper Train"
+  },
+  "tagline": {
+    "th": "ทุกคนสารภาพว่าช้อนเดียว ปัญหาคือมีหลายคน",
+    "en": "Everybody admits to one spoonful. The trouble is how many of them there are"
+  },
+  "synopsis": {
+    "th": "ข้าวเหนียวมะม่วงทั้งกล่องหายไประหว่างสองสถานี ครูแป๋วสั่งปิดตู้โดยสาร และพบเม็ดข้าวเหนียวบนแก้มคุณ คุณตักไปแค่ช้อนเดียวจริงๆ แต่คนอื่นก็พูดแบบนั้น",
+    "en": "A whole box of mango sticky rice vanishes between two stations. Teacher Paew locks down the carriage, and finds a grain on your cheek. You had one spoonful, honestly. So did everybody else."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "teacher-paew",
+      "name": {
+        "th": "ครูแป๋ว",
+        "en": "Teacher Paew"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "ครูภาษาไทย อ่านนิยายสืบสวนทุกเล่ม ยกเว้นบทสุดท้าย เรียกทุกคนว่านักเรียน และแก้คำผิดก่อนตอบเสมอ",
+        "en": "A language teacher who has read every detective novel, except for the last chapters. Calls everybody “pupil”, and corrects you before she answers"
+      },
+      "secret": {
+        "th": "พกปากกาแดงด้ามเดียวมาสามสิบแปดปี",
+        "en": "Has had the same red pen for thirty-eight years"
+      }
+    },
+    {
+      "id": "attendant-mek",
+      "name": {
+        "th": "เมฆ พนักงานรถไฟ",
+        "en": "Mek the Attendant"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "พนักงานตู้นอน แม่เขาทำข้าวเหนียวกล่องนั้น เรียกทุกคนว่าพี่",
+        "en": "Looks after the sleeping car. His mother made the rice. Polite to everybody, and worried about everything"
+      },
+      "secret": {
+        "th": "โกหกแล้วหูแดง",
+        "en": "His ears go red when he lies"
+      }
+    },
+    {
+      "id": "vlogger-nook",
+      "name": {
+        "th": "นุ๊ก ทราเวลบล็อกเกอร์",
+        "en": "Nook the Travel Vlogger"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "เตียงบนหมายเลข 14 ไลฟ์ทุกอย่าง \"กดหัวใจรัวๆ เลยค่ะ!\"",
+        "en": "Upper berth 14. Streams everything. “SMASH that heart!”"
+      },
+      "secret": {
+        "th": "ปิดไมค์ทุกครั้งที่ครูเดินผ่าน",
+        "en": "Turns off her microphone whenever the teacher walks by"
+      }
+    },
+    {
+      "id": "sergeant-wit",
+      "name": {
+        "th": "จ่าวิทย์",
+        "en": "Sergeant Wit"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "ตำรวจหนวดเข้ม เตียงหมายเลข 6 ไม่กลัวใครทั้งประเทศ ยกเว้นคนเดียว",
+        "en": "A policeman with a fierce moustache, in berth 6. Fears nobody in the country but one"
+      },
+      "secret": {
+        "th": "ผูกเชือกรองเท้าใหม่ทุกครั้งที่ได้ยินเสียงรองเท้าครู",
+        "en": "Reties his shoes each time he hears the teacher’s step"
+      }
+    },
+    {
+      "id": "khun-darin",
+      "name": {
+        "th": "คุณดารินทร์",
+        "en": "Khun Darin"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "เจ้าของห้างเจ็ดสาขา นั่งรถไฟครั้งแรกในรอบยี่สิบปี",
+        "en": "Owns seven department stores. Has not been on a train for twenty years"
+      },
+      "secret": {
+        "th": "คายหมากฝรั่งใส่มือตัวเองเมื่อครูมอง",
+        "en": "Spits her chewing gum into her own hand when the teacher looks at her"
+      }
+    },
+    {
+      "id": "chef-moo",
+      "name": {
+        "th": "เชฟหมู ตู้เสบียง",
+        "en": "Chef Moo of the Dining Car"
+      },
+      "portrait": "character.chef",
+      "about": {
+        "th": "พ่อครัวตู้เสบียง ทำอาหารอร่อย เขียนเมนูผิดทุกบรรทัด",
+        "en": "Cooks very well in a very small kitchen. Spells every line of the menu wrong"
+      },
+      "secret": {
+        "th": "สะกดเก่งกว่าที่คิด",
+        "en": "Is a better speller than one might think"
+      }
+    }
+  ],
+  "meters": [],
+  "scenes": [
+    {
+      "id": "grain",
+      "name": {
+        "th": "เตียงบน หมายเลข 16",
+        "en": "Upper berth 16"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าขยับค่ะ (คีบอะไรบางอย่างออกจากแก้มคุณ) ...เม็ดนี้ไม่ใช่ข้าวสวย",
+            "en": "Hold still. (takes something off your cheek with her tweezers) ...This is not ordinary rice."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "18:40 น. รถไฟสายเหนือ",
+              "en": "18:40. The northern line"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ครับ ข้าวเหนียวมะม่วงของแม่ผม... ถูกฆาตกรรมครับ ทั้งกล่อง",
+            "en": "My mum’s mango sticky rice... It’s been murdered. The whole box."
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "attendant-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รถไฟขบวนนี้จะไม่มีใครลง จนกว่าครูจะปิดคดี นักเรียนเตียง 16 มีอะไรจะพูดไหมคะ",
+            "en": "Nobody gets off this train until I have closed the case. Pupil Sixteen, is there anything you wish to say?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ความจริงคือคุณตักไปแค่ช้อนเดียว ตอนนั้นยังเหลืออีกตั้งครึ่งกล่อง",
+            "en": "The truth is that you had one spoonful. There was still half a box when you left it."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูแป๋วเปิดสมุด ถอดปลอกปากกาแดง แล้วรอ",
+          "en": "Teacher Paew opens her notebook, takes the cap off her red pen, and waits."
+        },
+        "options": [
+          {
+            "id": "fell-on-me",
+            "label": {
+              "th": "มันปลิวมาติดแก้มเอง ลมรถไฟแรง",
+              "en": "It flew onto my cheek by itself. You know what trains are like"
+            },
+            "next": "galley",
+            "reply": {
+              "say": {
+                "th": "หน้าต่างปิดอยู่ค่ะ ...แต่ใช้คำว่า \"ปลิว\" ถูกต้อง ให้ครึ่งคะแนน",
+                "en": "The window is shut. ...But the verb was well chosen. Half a mark."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "old-grain",
+            "label": {
+              "th": "เม็ดนี้ติดมาตั้งแต่เมื่อวาน",
+              "en": "That’s been there since yesterday"
+            },
+            "next": "galley",
+            "reply": {
+              "say": {
+                "th": "ยังอุ่นอยู่เลยค่ะ",
+                "en": "It is still warm."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "ask-lawyer",
+            "label": {
+              "th": "ขอไม่พูดจนกว่าจะเห็นศพ",
+              "en": "I’m saying nothing until I’ve seen the body"
+            },
+            "next": "galley",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกาย) ...ตามมาค่ะ",
+                "en": "(her eyes light up) ...This way."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "teacher-paew",
+          "believed": {
+            "next": "galley",
+            "reply": {
+              "say": {
+                "th": "เรียบเรียงดี มีต้น กลาง จบ ...แต่ยังเป็นผู้ต้องสงสัยค่ะ",
+                "en": "Well put. A beginning, a middle and an end. ...You are still a suspect."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "galley",
+            "reply": {
+              "say": {
+                "th": "เนื้อเรื่องอ่อน ตัวสะกดถูก ห้าเต็มสิบ ตามมาดูที่เกิดเหตุค่ะ",
+                "en": "Weak plot, good grammar. Five out of ten. Come and see the scene of the crime."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "galley",
+      "name": {
+        "th": "ที่เกิดเหตุ",
+        "en": "The scene of the crime"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "กล่องเปล่าวางอยู่กลางโต๊ะครัว มีคนเอาผ้าเช็ดหน้าคลุมไว้ให้",
+            "en": "The empty box lies on the kitchen table. Somebody has covered it with a handkerchief."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ตื่นตีสามมามูนข้าวเลยครับพี่ กะทิคั้นเอง ผมยังไม่กล้าโทรบอกแม่",
+            "en": "Mum got up at three in the morning to make it. She squeezed the coconut herself. I haven’t dared to ring her."
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "attendant-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในกล่องมีช้อนหนึ่งคัน ช้อนสังกะสีเก่า บนด้ามมีคนขูดเลขไว้ สามสิบเอ็ด",
+            "en": "There is one spoon in it. Old tin. Somebody has scratched a number on the handle. Thirty-one."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "right"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช้อนฉันเป็นพลาสติก! ...เอ่อ ถ้ามี",
+            "en": "Mine was plastic! ...I mean, if I’d had one."
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จดแล้วค่ะ",
+            "en": "I have made a note of that."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หูแดง) งั้น... คนร้ายคือคนที่สามสิบเอ็ดเหรอครับ ตู้นี้มีสามสิบเตียงเองนะ",
+            "en": "(his ears are red) So... the killer’s number thirty-one? There are only thirty berths in this car."
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lockdown"
+      },
+      "things": [
+        {
+          "id": "spoon-31",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ช้อนเบอร์สามสิบเอ็ด",
+            "en": "The spoon with a number"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เลข ๓๑ ขูดด้วยของแหลมอย่างบรรจง หางเลขตวัดสวย เหมือนคนที่เขียนกระดานดำทุกวัน เก่ากว่าสามสิบปี",
+            "en": "The 31 was scratched with something sharp, and with great care, by somebody with beautiful handwriting. It is more than thirty years old"
+          },
+          "flat": true,
+          "act": "touch"
+        },
+        {
+          "id": "label",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "ป้ายที่ฝากล่อง",
+            "en": "The label on the lid"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"จากแม่ เปิดสามทุ่ม ห้ามแอบชิบ\" คำว่า \"ชิบ\" มีคนแก้เป็น \"ชิม\" ด้วยหมึกแดง",
+            "en": "“From Mum. Open at nine. No tatsing!” Somebody has corrected the last word to “tasting”, in red ink"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lockdown",
+      "name": {
+        "th": "ปิดตู้โดยสาร",
+        "en": "Lockdown"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้ต้องสงสัยทุกคน เข้าแถวค่ะ เลขที่สามสิบเอ็ด เลขที่ยี่สิบสาม เลขที่ห้า อย่าคุยกัน",
+            "en": "All suspects in a line, please. Number Thirty-One. Number Twenty-Three. Number Five. No talking."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "centre"
+              },
+              {
+                "who": "sergeant-wit",
+                "spot": "left"
+              },
+              {
+                "who": "vlogger-nook",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ! (ยืนตรงจนหมวกหล่น)",
+            "en": "Yes, miss! (stands so straight that his cap falls off)"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบเอ็ด... เลขบนช้อน! แต่จ่านอนเตียง 6 นี่",
+            "en": "Thirty-one... Like the spoon! But the sergeant’s in berth 6."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครูเรียกผิดเหรอคะ",
+            "en": "...Have I called him by the wrong number?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ผิดครับ! ไม่เคยผิดครับ!",
+            "en": "No, miss! Never, miss!"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนดูโหวตแล้วค่ะ เจ็ดสิบเปอร์เซ็นต์ว่าคนเตียงบน 16 ฆ่า! กดหัวใจรัวๆ เลย!",
+            "en": "The votes are in! Seventy per cent say it was upper berth 16! Everybody SMASH that heart!"
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวใจกดไม่ได้ค่ะนักเรียน ต้องฟัง",
+            "en": "One does not smash a heart, my dear. One listens to it."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูแป๋วส่งสมุดเล่มเล็กให้คุณ ผู้ต้องสงสัยที่ขอดูศพ ย่อมเป็นผู้ช่วยได้",
+          "en": "Teacher Paew hands you a small notebook. A suspect who asks to see the body may as well be her assistant."
+        },
+        "options": [
+          {
+            "id": "go-nook",
+            "label": {
+              "th": "สอบนุ๊กก่อน คนไลฟ์ทั้งวันต้องมีภาพ",
+              "en": "Nook first. Somebody who films all day must have it on film"
+            },
+            "next": "nook-bunk",
+            "reply": {
+              "say": {
+                "th": "ภาพอะไรคะ! ไม่มี! ลบแล้ว! ...เอ๊ย",
+                "en": "What film? There isn’t any! I deleted it! ...Oops."
+              },
+              "who": "vlogger-nook",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-sergeant",
+            "label": {
+              "th": "สอบจ่าวิทย์ คนยืนตรงขนาดนี้มีพิรุธ",
+              "en": "The sergeant. Nobody innocent stands that straight"
+            },
+            "next": "sergeant-post",
+            "reply": {
+              "say": {
+                "th": "ผม... ขอผูกเชือกรองเท้าก่อนครับ",
+                "en": "I... just need to do up my laces."
+              },
+              "who": "sergeant-wit",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "novel",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "นิยายสืบสวนของครูแป๋ว",
+            "en": "Teacher Paew’s detective novel"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "อ่านจนสันยับ มีรอยปากกาแดงทุกหน้า ยกเว้นบทสุดท้าย หน้ายังติดกันอยู่ ไม่เคยถูกเปิด",
+            "en": "Read until the spine gave way, with red ink on every page. But the pages of the last chapter are still stuck together. Nobody has ever opened it"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "nook-bunk",
+      "name": {
+        "th": "หลังม่านเตียง 14",
+        "en": "Behind the curtain of berth 14"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปิดไมค์ เสียงเปลี่ยนไปเลย) โอเคพี่ ช้อนเดียว หนูตักช้อนเดียวจริงๆ",
+            "en": "(turns off her microphone, and has a different voice) OK. One spoonful. I only had ONE."
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "vlogger-nook",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "เตียงบน 14",
+              "en": "Upper berth 14"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนนั้นเหลือเท่าไหร่",
+            "en": "How much was left?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครึ่งกล่องกว่าๆ! หนูเกลี่ยให้เรียบเหมือนเดิมด้วยนะ",
+            "en": "More than half! I even smoothed it over so nobody could tell."
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช้อนของเธอโผล่จากกระเป๋ากล้อง สังกะสีเก่า บนด้ามขูดเลข 23",
+            "en": "Her spoon is sticking out of the camera bag. Old tin. On the handle somebody has scratched 23."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery",
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คว้าไปซ่อน) เครื่องรางค่ะ! ...พกมาตั้งแต่เจ็ดขวบ",
+            "en": "(snatches it away) It’s a lucky charm! ...I’ve had it since I was seven."
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในจอของเธอ คนดูสี่พันคนกำลังโหวตให้คุณติดคุก",
+          "en": "On her screen four thousand people are voting to send you to prison."
+        },
+        "options": [
+          {
+            "id": "same-boat",
+            "label": {
+              "th": "ฉันก็ช้อนเดียว",
+              "en": "I only had one, too"
+            },
+            "next": "dining",
+            "reply": {
+              "say": {
+                "th": "พี่ด้วยเหรอ! ...เดี๋ยว งั้นใครกินที่เหลือ",
+                "en": "You TOO? ...Wait. Then who had the rest?"
+              },
+              "who": "vlogger-nook",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "unmute",
+            "label": {
+              "th": "(ชี้ที่ไมค์) ไฟยังเขียวอยู่นะ",
+              "en": "(point at the microphone) That light’s still green, you know"
+            },
+            "next": "dining",
+            "reply": {
+              "say": {
+                "th": "...สวัสดีค่ะทุกคน กดหัวใจให้อภัยหนูด้วย",
+                "en": "...Hi, everybody. Please press the heart if you forgive me."
+              },
+              "who": "vlogger-nook",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "class-photo",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของนุ๊ก",
+            "en": "Nook’s phone"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กลุ่มแชตชื่อ \"คดีสามทุ่ม\" ถูกปิดเสียงไว้",
+            "en": "A muted group chat"
+          },
+          "phone": {
+            "owner": {
+              "th": "นุ๊ก",
+              "en": "Nook"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "คดีสามทุ่ม (6)",
+                  "en": "Nine O’Clock Case (6)"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ห้ามใครเรียกแกว่าครูของเรานะ เรียกว่าคุณครูเฉยๆ",
+                      "en": "Nobody call her OUR teacher. Just “miss”."
+                    },
+                    "at": "17:50"
+                  },
+                  {
+                    "text": {
+                      "th": "ผมจะพยายามไม่ยืนตรงครับ",
+                      "en": "I shall try not to stand to attention."
+                    },
+                    "at": "17:52"
+                  },
+                  {
+                    "text": {
+                      "th": "ข้าวเหนียวอยู่ครบไหม",
+                      "en": "Is the rice all right?"
+                    },
+                    "at": "18:15"
+                  },
+                  {
+                    "text": {
+                      "th": "ครบค่ะ!!! เกือบ",
+                      "en": "Yes!!! Nearly"
+                    },
+                    "mine": true,
+                    "at": "18:16"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "sergeant-post",
+      "name": {
+        "th": "จ่าวิทย์เฝ้าศพ",
+        "en": "The sergeant guards the body"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมจับโจรมาสองร้อยสิบคน ไม่เคยมือสั่น (มือสั่น)",
+            "en": "I’ve arrested two hundred and ten men, and my hands have never shaken. (his hands are shaking)"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sergeant-wit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "ในครัว",
+              "en": "In the galley"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จ่ากลัวอะไร",
+            "en": "What are you afraid of?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงรองเท้าครับ ได้ยินไหม ก๊อก... ก๊อก... (ซ่อนมือไว้ข้างหลัง)",
+            "en": "Her shoes. Can you hear them? Tock... tock... (hides his hands behind his back)"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ช้อนเดียวครับ ผมสารภาพ แค่จะตรวจว่ามีพิษไหม ตอนนั้นยังเต็มกล่องอยู่เลย เกือบเต็ม",
+            "en": "...One spoonful. I confess. I was checking it for poison. The box was full then. Nearly full."
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช้อนเบอร์สามสิบเอ็ดนั่นของจ่า",
+            "en": "So thirty-one is yours."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) สามสิบห้าปีครับ ไม่เคยใช้คันอื่น",
+            "en": "(whispering) For thirty-five years. I’ve never used another."
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จ่าวิทย์มองคุณ เหมือนเด็กที่ทำแจกันแตก",
+          "en": "The sergeant is looking at you like a boy who has broken a vase."
+        },
+        "options": [
+          {
+            "id": "me-too",
+            "label": {
+              "th": "ฉันก็ช้อนเดียว",
+              "en": "I only had one, too"
+            },
+            "next": "dining",
+            "reply": {
+              "say": {
+                "th": "จริงเหรอ! ...งั้นอีกครึ่งกล่องล่ะครับ",
+                "en": "Really? ...Then what about the other half?"
+              },
+              "who": "sergeant-wit",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "arrest-self",
+            "label": {
+              "th": "จ่าต้องจับตัวเองแล้วล่ะ",
+              "en": "You’ll have to arrest yourself"
+            },
+            "next": "dining",
+            "reply": {
+              "say": {
+                "th": "(ใส่กุญแจมือตัวเองข้างหนึ่ง) ...ลูกกุญแจอยู่บนเตียงครับ",
+                "en": "(handcuffs one of his own wrists) ...I’ve left the key in my berth."
+              },
+              "who": "sergeant-wit",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dining",
+      "name": {
+        "th": "ตู้เสบียง",
+        "en": "The dining car"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้าวต้มร้อนๆ ครับ! นักสืบต้องอิ่ม ใครอิ่มจะมองคนในแง่ดี",
+            "en": "Hot rice soup! Detectives need feeding. You think better of people on a full stomach."
+          },
+          "who": "chef-moo",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "chef-moo",
+                "spot": "left"
+              },
+              {
+                "who": "teacher-paew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "19:20 น.",
+              "en": "19:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบเมนู ถอดปลอกปากกาแดง) \"ข้าวต้มปาลา\" \"ไข่เจว\" \"น้ำป่าว\" ...นักเรียนเลขที่สี่สิบ",
+            "en": "(takes the menu, and uncaps her red pen) “Rice soup with fsih.” “Friend egg.” “Plain watre.” ...Number Forty."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5400,
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้าง) ครับครู ผิดทุกบรรทัดเลยครับ",
+            "en": "(beaming) Yes, miss. Every line of it, miss."
+          },
+          "who": "chef-moo",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้ครูเกษียณค่ะ สามสิบแปดปี ครูสั่งไว้ว่าไม่ต้องจัดงาน ครูไม่ร้องไห้ต่อหน้านักเรียน",
+            "en": "I retired today. Thirty-eight years. I told them that there was to be no party. I do not cry in front of pupils."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6200,
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาจัดไหม",
+            "en": "And did they?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ค่ะ นักเรียนครูเชื่อฟังดี (แก้คำว่า \"ปาลา\") ...ดีเกินไปค่ะ",
+            "en": "No. My pupils have always done as they were told. (corrects “fsih”) ...Rather too well."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูแป๋วเลื่อนชามของเธอมาให้คุณครึ่งหนึ่ง ไข่แดงอยู่ฝั่งคุณ",
+          "en": "Teacher Paew pushes her bowl over so that you may share it. She has given you the side with the yolk."
+        },
+        "options": [
+          {
+            "id": "last-word",
+            "label": {
+              "th": "คำสุดท้ายที่ครูสอนวันนี้คือคำว่าอะไร",
+              "en": "What was the last word you taught today?"
+            },
+            "next": "darin",
+            "reply": {
+              "say": {
+                "th": "\"สวัสดี\" ค่ะ ...นักเรียนครึ่งห้องก็ยังลืมไม้หันอากาศ",
+                "en": "“Goodbye”. ...Half of them left out the e."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-novel",
+            "label": {
+              "th": "ทำไมครูไม่อ่านบทสุดท้าย",
+              "en": "Why don’t you read the last chapters?"
+            },
+            "next": "darin",
+            "reply": {
+              "say": {
+                "th": "อ่านจบแล้วต้องเก็บหนังสือค่ะ",
+                "en": "Because then one has to put the book away."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["novel"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "mark-me",
+            "label": {
+              "th": "ให้ฉันกี่คะแนน ตอนนี้",
+              "en": "How many marks have I got so far?"
+            },
+            "next": "darin",
+            "reply": {
+              "say": {
+                "th": "ความประพฤติสองเต็มสิบ ความเห็นอกเห็นใจ... ครูยังตรวจไม่เสร็จค่ะ",
+                "en": "Conduct, two out of ten. Kindness... I have not finished marking that."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darin",
+      "name": {
+        "th": "โต๊ะริมหน้าต่าง",
+        "en": "The table by the window"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองซ้ายขวา) เธอ... ฉันมีห้างเจ็ดสาขานะ ฉันซื้อข้าวเหนียวมะม่วงได้ทั้งประเทศ",
+            "en": "(looks left and right) Listen... I own seven department stores. I could buy all the sticky rice in the country."
+          },
+          "who": "khun-darin",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "khun-darin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "ผู้ต้องสงสัยเลขที่ห้า",
+              "en": "Suspect Number Five"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่...",
+            "en": "But..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ช้อนเดียวไง! ช้อนเดียว! ตอนนั้นยังเหลืออีกตั้งเยอะ!",
+            "en": "But I had ONE SPOONFUL! One! There was plenty left!"
+          },
+          "who": "khun-darin",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินผ่าน) นักเรียนเลขที่ห้า เคี้ยวอะไรอยู่คะ",
+            "en": "(walking past) Number Five. What are we chewing?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าของห้างเจ็ดสาขา คายหมากฝรั่งใส่มือตัวเอง",
+            "en": "The owner of seven department stores spits her chewing gum into her own hand."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่มีอะไรค่ะคุณครู",
+            "en": "...Nothing, miss."
+          },
+          "who": "khun-darin",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พอครูเดินพ้นไป เธอก็คว้าข้อมือคุณไว้",
+          "en": "As soon as the teacher has gone by, she catches hold of your wrist."
+        },
+        "options": [
+          {
+            "id": "who-is-she",
+            "label": {
+              "th": "ทุกคนที่นี่กลัวผู้โดยสารคนนี้คนเดียวกันหมดเลยนะ",
+              "en": "Funny how you’re all afraid of the same passenger"
+            },
+            "next": "van",
+            "reply": {
+              "say": {
+                "th": "...ตามมา ท้ายขบวน อย่าให้ใครเห็น",
+                "en": "...Come with me. The last carriage. Don’t let anybody see you."
+              },
+              "who": "khun-darin",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "count-spoons",
+            "label": {
+              "th": "นับแล้วนะ ช้อนเดียวมาหลายคนแล้ว รวมฉันด้วย",
+              "en": "I’ve been counting. That’s a lot of single spoonfuls, and one of them’s mine"
+            },
+            "next": "van",
+            "reply": {
+              "say": {
+                "th": "เธอด้วยเหรอ! ...งั้นเธอก็ต้องรู้เรื่องนี้ ตามมา",
+                "en": "You as well? ...Then you’d better know. Come with me."
+              },
+              "who": "khun-darin",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "van",
+      "name": {
+        "th": "ตู้สัมภาระ",
+        "en": "The luggage van"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ในตู้สัมภาระมีสายรุ้ง ลูกโป่ง เทียนสามสิบแปดเล่ม และป้ายผ้าเขียนว่า \"ขอบคุนคุณครู\"",
+            "en": "In the luggage van there are streamers, balloons and thirty-eight candles, and a banner that says THANK YOU TECHER."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5800,
+            "card": {
+              "th": "19:55 น. ตู้สุดท้าย",
+              "en": "19:55. The last carriage"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ครับ เรา... เป็นลูกศิษย์ครูแป๋วทุกคนเลยครับ คนละรุ่น ครูสั่งห้ามจัดงาน เราเลยจัดเป็นคดี",
+            "en": "We’re... all her old pupils. Different years. She said no party. So we got her a murder."
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "attendant-mek",
+                "spot": "left"
+              },
+              {
+                "who": "khun-darin",
+                "spot": "right"
+              },
+              {
+                "who": "sergeant-wit",
+                "spot": "back"
+              }
+            ],
+            "ms": 5800,
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนคือสามทุ่มครูไขคดีได้ เปิดประตูนี้ แล้วเจอข้าวเหนียวอยู่ครบทั้งกล่อง",
+            "en": "The plan was that at nine she’d solve it, open this door, and find the rice alive and well."
+          },
+          "who": "khun-darin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ว... ข้าวเหนียวล่ะครับ",
+            "en": "And... where’s the rice?"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หูแดงจัด) ผมชิมว่าบูดไหม... ช้อนเดียวครับ",
+            "en": "(his ears are glowing) I had to see that it hadn’t gone off... One spoonful."
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบไปครู่หนึ่ง แล้วทุกคนก็ยกมือขึ้นช้าๆ ทีละคน รวมทั้งคุณ",
+            "en": "There is a silence. Then, slowly, one after another, everybody puts up a hand. So do you."
+          },
+          "stage": {
+            "music": "sad",
+            "effects": [],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เชฟหมูโผล่หน้าเข้ามา ยกมือด้วย ทั้งที่ยังไม่มีใครบอกว่าเรื่องอะไร",
+          "en": "Chef Moo puts his head in, and puts up his hand as well, although nobody has told him what it is about."
+        },
+        "options": [
+          {
+            "id": "real-murder",
+            "label": {
+              "th": "ยินดีด้วย คดีปลอมของพวกเธอ กลายเป็นคดีจริงแล้ว",
+              "en": "Congratulations. Your pretend murder is now a real one"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "ผมต้องแจ้งความกับตัวเองไหมครับ",
+                "en": "Do I have to report this to myself?"
+              },
+              "who": "sergeant-wit",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "help-you",
+            "label": {
+              "th": "อีกครึ่งชั่วโมงรถจอด ลงไปหาซื้อใหม่ทันไหม",
+              "en": "There’s a stop in half an hour. Could we buy some more?"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "สิบสองนาทีครับ! พี่... ระหว่างนี้ช่วยกันครูไว้หน่อย อย่าให้แกรู้",
+                "en": "Twelve minutes! Till then... could you keep her away? She mustn’t find out."
+              },
+              "who": "attendant-mek",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "spoons-box",
+          "asset": "prop.treasure-chest",
+          "name": {
+            "th": "กล่องช้อนสังกะสี",
+            "en": "A box of tin spoons"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "โรงอาหารช้อนหายทุกวัน ครูเลยขูดเลขที่ให้ทุกคนมีของตัวเอง สามสิบแปดปี ไม่มีใครทำหาย",
+            "en": "The school canteen kept losing its spoons, so she scratched each child’s number on one. In thirty-eight years nobody has lost his"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "name": {
+        "th": "คำถามของครู",
+        "en": "The teacher’s question"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "นั่งค่ะ นักเรียนเตียง 16 (ปิดสมุด) ครูมีคำถามนอกคดี",
+            "en": "Do sit down, Pupil Sixteen. (closes her notebook) I have a question that is not about the case."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "20:25 น.",
+              "en": "20:25"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูเดินไปตู้เสบียง ทุกคนกำลังหัวเราะ พอครูเปิดประตู ก็เงียบ",
+            "en": "I walked to the dining car. They were all laughing. I opened the door, and it stopped."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูเดินกลับ เขาก็หัวเราะกันใหม่ ...นักเรียนรู้ไหมคะ ว่าเขาหัวเราะอะไร",
+            "en": "I walked away, and it began again. ...Do you happen to know what they were laughing at?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณสัญญากับห้าคนไว้ว่าจะไม่บอก ครูแป๋วเปิดปิดปลอกปากกาแดง เปิด ปิด เปิด ปิด",
+            "en": "You have promised five people that you will not tell. Teacher Paew takes the cap off her pen, and puts it back. Off, and on. Off, and on."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 6400
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถไฟเริ่มลดความเร็ว ไฟสถานีเล็กๆ ลอยมาแต่ไกล",
+          "en": "The train is slowing down. Far ahead are the lights of a small station."
+        },
+        "options": [
+          {
+            "id": "at-me",
+            "label": {
+              "th": "เขาหัวเราะฉัน ไม่ได้หัวเราะครู",
+              "en": "They were laughing at me, not at you"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "โกหกได้สุภาพมากค่ะ ...ขอบคุณ",
+                "en": "That was a very well-mannered lie. ...Thank you."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nothing",
+            "label": {
+              "th": "ไม่มีอะไร ครูอย่าคิดมากเลย",
+              "en": "It’s nothing. Don’t think about it"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ (ปิดปลอกปากกา ไม่เปิดอีก)",
+                "en": "...I see. (puts the cap on her pen, and leaves it on)"
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "cant-say",
+            "label": {
+              "th": "ฉันรู้ แต่บอกไม่ได้ ขอเวลาถึงสามทุ่ม",
+              "en": "I know, but I can’t tell you. Give me until nine"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "ในนิยาย คนที่พูดแบบนี้มักตายก่อนสามทุ่มนะคะ",
+                "en": "In the novels, people who say that are generally dead by nine."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "teacher-paew",
+          "believed": {
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "ครูจะเชื่อค่ะ ...เพราะนักเรียนตั้งใจแต่ง",
+                "en": "I shall believe it. ...You took such trouble over it."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "ครูตรวจเรียงความมาสามสิบแปดปีนะคะ ...ไม่เป็นไรค่ะ",
+                "en": "I have been marking essays for thirty-eight years, you know. ...Never mind."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stop",
+      "name": {
+        "th": "จอดสิบสองนาที",
+        "en": "Twelve minutes"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "จอดแล้วพี่! สิบสองนาที! ข้าวเหนียวหนึ่งกล่อง ก่อนรถออก!",
+            "en": "We’ve stopped! Twelve minutes! One box of sticky rice before we leave!"
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "train"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "attendant-mek",
+                "spot": "left"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "20:40 น. จอด 12 นาที",
+              "en": "20:40. Stops for 12 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไปด้วย! (ใส่กุญแจมือตัวเองไว้ข้างหนึ่ง ตั้งแต่ตอนสารภาพ)",
+            "en": "I’m coming too! (he has had a handcuff on one wrist ever since he confessed)"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-wit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูด้วย! เอ๊ะ... ม่านเตียงครูเปิดอยู่นะ",
+            "en": "Me too! Hang on... Her curtain’s open."
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vlogger-nook",
+                "spot": "near"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นาฬิกาชานชาลาเดินดังกว่าปกติ",
+          "en": "The clock on the platform seems louder than a clock should be."
+        },
+        "options": [
+          {
+            "id": "go-market",
+            "label": {
+              "th": "ไปหาข้าวเหนียวกับเมฆ เดี๋ยวค่อยดูครู",
+              "en": "Go for the rice with Mek. The teacher can wait a minute"
+            },
+            "next": "market",
+            "reply": {
+              "say": {
+                "th": "ทางนี้พี่! มีตลาดหน้าสถานี!",
+                "en": "This way! There’s a market in front of the station!"
+              },
+              "who": "attendant-mek",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-berth",
+            "label": {
+              "th": "ไปดูที่เตียงครู",
+              "en": "Go and look at the teacher’s berth"
+            },
+            "next": "berth",
+            "reply": {
+              "say": {
+                "th": "พี่... ที่นอนพับแล้ว",
+                "en": "Oh... She’s folded her blanket."
+              },
+              "who": "vlogger-nook",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "market",
+      "name": {
+        "th": "ตลาดหน้าสถานี",
+        "en": "The market by the station"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้าวเหนียวมะม่วงครับป้า! ...หมดเหรอ! ป้าโน้นล่ะ! ...ก็หมด!",
+            "en": "Mango sticky rice, please! ...Sold out? What about her? ...Sold out too!"
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "attendant-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "เหลือ 9 นาที",
+              "en": "9 minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีข้าวเหนียวหมูปิ้งครับ! มีข้าวเหนียวทุเรียน! ...มีข้าวเหนียวเปล่า!",
+            "en": "They’ve got it with pork! They’ve got it with durian! ...They’ve got it with nothing!"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-wit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครซื้อไปหมด",
+            "en": "Who bought it all?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าบอกว่า... มีผู้หญิงคนหนึ่งเพิ่งเหมาไปเมื่อกี้ครับ ถือกระเป๋าเดินทาง แล้วแก้ป้ายราคาให้ป้าด้วย ด้วยปากกาแดง",
+            "en": "She says... a lady’s just bought the lot. With a suitcase. And she corrected the price list. In red."
+          },
+          "who": "attendant-mek",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6400,
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bench"
+      }
+    },
+    {
+      "id": "berth",
+      "name": {
+        "th": "เตียงของครู",
+        "en": "The teacher’s berth"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ผ้าห่มพับเป็นสี่เหลี่ยมเป๊ะ กระเป๋าเดินทางไม่อยู่ บนหมอนมีสมุดคดีเปิดค้างไว้",
+            "en": "The blanket is folded into a perfect square. The suitcase has gone. On the pillow the case notebook lies open."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pan"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "เหลือ 9 นาที",
+              "en": "9 minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่าน) \"ผู้ต้องสงสัยทุกคน สุภาพเรียบร้อย ร่างกายแข็งแรง โตกันดีทุกคน\" ...ไม่มีชื่อคนร้ายเลยอะพี่",
+            "en": "(reading) “All the suspects are polite, and in good health. They have all grown up well.” ...She hasn’t put down a killer."
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vlogger-nook",
+                "spot": "left"
+              }
+            ],
+            "ms": 6200,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดกล้อง ครั้งแรกของวัน) ...แกลงไปแล้ว พี่ไปตามที คนอื่นแกจะไม่ให้เห็นหน้าหรอก",
+            "en": "(turns off her camera, for the first time today) ...She’s got off. You go. She’d never let any of US see her face."
+          },
+          "who": "vlogger-nook",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bench"
+      }
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "ม้านั่งท้ายตลาด",
+        "en": "The last bench"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูแป๋วนั่งหลังตรงอยู่บนม้านั่งท้ายตลาด กระเป๋าเดินทางวางข้างซ้าย ข้าวเหนียวมะม่วงเจ็ดกล่องวางข้างขวา",
+            "en": "Teacher Paew sits up very straight on the last bench of the market. Her suitcase is on her left. On her right are seven boxes of mango sticky rice."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 6200,
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 6 นาที",
+              "en": "6 minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูลงมาซื้อข้าวเหนียวค่ะ",
+            "en": "I got off to buy sticky rice."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอากระเป๋าเดินทางลงมาด้วย?",
+            "en": "With your suitcase?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เผื่อซื้อเยอะค่ะ ...ข้อแก้ตัวอ่อนนะคะ ครูทราบ",
+            "en": "In case I bought a lot. ...It is a weak excuse. I am aware of that."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบแปดปี ห้องไหนครูเดินเข้าไป ห้องนั้นก็เงียบ ทุกห้องเลยค่ะ",
+            "en": "For thirty-eight years every room I have walked into has gone quiet. Every one of them."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้เขาหัวเราะกันดังมาก ครูไม่อยากเปิดประตูอีกค่ะ",
+            "en": "They were laughing so loudly tonight. I did not want to open the door again."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5000,
+            "voice": {
+              "tone": "low",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ระฆังสถานีดังครั้งแรก ครูแป๋วไม่ลุก",
+          "en": "The station bell rings for the first time. Teacher Paew does not get up."
+        },
+        "options": [
+          {
+            "id": "red-ink",
+            "label": {
+              "th": "ป้ายบนกล่องข้าวเหนียว มีคนแก้คำผิดไว้ หมึกแดง",
+              "en": "There was a mistake on the label of that box. Somebody had corrected it, in red"
+            },
+            "next": "first-spoon",
+            "reply": {
+              "say": {
+                "th": "...ลายมือครูชัดขนาดนั้นเลยเหรอคะ",
+                "en": "...Is my handwriting as plain as that?"
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["label"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "register",
+            "label": {
+              "th": "ครูยังไม่ได้เช็กชื่อเลยนะ จะเลิกเรียนได้ยังไง",
+              "en": "You haven’t called the register yet. You can’t let the class go before that"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "...จริงด้วยค่ะ (ลุกขึ้น) ครูไม่เคยลืมเช็กชื่อ",
+                "en": "...That is quite true. (stands up) I have never forgotten the register."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "let-go",
+            "label": {
+              "th": "ถ้าครูอยากอยู่ตรงนี้ ก็อยู่เถอะ ฉันไม่กวนแล้ว",
+              "en": "If you’d rather stay here, then stay. I’ll leave you be"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ ...นักเรียนเป็นคนสุภาพ",
+                "en": "Thank you. ...You are very polite."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "teacher-paew",
+          "believed": {
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "(มองหน้าคุณนานมาก) ...ถือกล่องพวกนี้ให้ครูทีค่ะ เร็ว",
+                "en": "(looks at you for a very long time) ...Carry these boxes for me. Quickly."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "เหตุผลฟังไม่ขึ้นค่ะ ...แต่นักเรียนอุตส่าห์วิ่งมา ครูจะเดินกลับไปส่ง",
+                "en": "That was no reason at all. ...But you ran all this way. I shall see you back to the train."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "first-spoon",
+      "name": {
+        "th": "ช้อนแรก",
+        "en": "The first spoonful"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูหาช้อนชงชา หกโมงเย็น เจอกล่อง เจอป้าย สะกดผิด... ก็ต้องแก้สิคะ",
+            "en": "At six I was looking for a teaspoon. There was a box. There was a label. It had a mistake in it... Well, what could I do?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "centre"
+              }
+            ],
+            "ms": 6200,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วครูก็ชิม",
+            "en": "And you tasted it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ช้อนเดียวค่ะ",
+            "en": "...One spoonful."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูรู้ตั้งแต่ช้อนนั้น ว่าใครมา มากี่คน แต่ถ้าครูปิดคดี... ก็เลิกเรียนแล้วนะคะ",
+            "en": "I have known since that spoonful who had come, and how many. But if I close the case... class is over."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 6600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "whistle"
+      }
+    },
+    {
+      "id": "whistle",
+      "name": {
+        "th": "เสียงหวูด",
+        "en": "The whistle"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "หวูดดัง ล้อรถไฟขยับ คุณกับครูแป๋ววิ่ง ข้าวเหนียวเจ็ดกล่องกับกระเป๋าหนึ่งใบ ครูวิ่งหลังตรงมาก",
+            "en": "The whistle blows, and the wheels begin to turn. You run, with seven boxes and one suitcase. Teacher Paew runs with a very straight back."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "whistle"
+              },
+              {
+                "id": "train",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "right"
+              }
+            ],
+            "ms": 6400,
+            "card": {
+              "th": "20:52 น.",
+              "en": "20:52"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิ่งบนชานชาลา ผิดระเบียบค่ะ! (วิ่งเร็วขึ้น)",
+            "en": "Running on the platform is against the rules! (runs faster)"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "teacher-paew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -10,
+                    "y": -2,
+                    "size": 104,
+                    "tilt": 4
+                  },
+                  {
+                    "at": 1,
+                    "x": -18,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วรถไฟก็เบรก ลำโพงทั้งสถานีดังซ่า มีเสียงผู้ชายคนหนึ่งกระแอม",
+            "en": "Then the train brakes. All over the station the loudspeakers crackle, and a man clears his throat."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam"
+              },
+              {
+                "id": "static",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "music": "quiet",
+            "shots": ["drop"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"เลขที่แปดครับครู... ผมขับอยู่ครับ ครูเดินก็ได้ครับ ไม่ต้องวิ่ง\"",
+            "en": "“Number Eight here, miss... I’m driving. You can walk, miss. There’s no need to run.”"
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดหอบ จัดคอเสื้อ) ...เลขที่แปด เมื่อก่อนมาสายทุกวันค่ะ",
+            "en": "(stops, out of breath, and does up her collar) ...Number Eight used to be late every single day."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "register"
+      }
+    },
+    {
+      "id": "register",
+      "name": {
+        "th": "เช็กชื่อ",
+        "en": "The register"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูแป๋วเปิดประตูตู้สัมภาระ ข้างในมืด ทุกคนเงียบกริบ",
+            "en": "Teacher Paew opens the door of the luggage van. It is dark inside, and everybody has gone quiet."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "near"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "21:00 น.",
+              "en": "21:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เลขที่ห้า",
+            "en": "...Number Five."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาค่ะ",
+            "en": "Here, miss."
+          },
+          "who": "khun-darin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "khun-darin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลขที่สิบสอง ยี่สิบสาม สามสิบเอ็ด สี่สิบ",
+            "en": "Twelve. Twenty-Three. Thirty-One. Forty."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"มาครับ\" \"มาค่ะ\" \"มาครับครู!\" \"มาครับ\" เทียนสว่างขึ้นทีละเล่ม ช้อนสังกะสีชูขึ้นทีละคัน",
+            "en": "“Here.” “Here!” “HERE, MISS!” “Here.” The candles light up one by one, and one by one the tin spoons go up."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "music": "lullaby",
+            "shots": ["pan"],
+            "ms": 6200
+          }
+        },
+        {
+          "say": {
+            "th": "(มองป้าย \"ขอบคุนคุณครู\" ถอดปลอกปากกาแดง... แล้วปิดกลับ) ปล่อยไว้แบบนี้แหละค่ะ สวยดี",
+            "en": "(looks at the banner, THANK YOU TECHER, takes the cap off her red pen... and puts it back) Leave it as it is. It’s lovely."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 7000,
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วเลขที่สิบหกล่ะคะ",
+            "en": "...And Number Sixteen?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนหันมา คุณไม่เคยเรียนกับครูแป๋วเลยสักวัน",
+          "en": "Everybody turns round. You were never in Teacher Paew’s class for a single day."
+        },
+        "options": [
+          {
+            "id": "here",
+            "label": {
+              "th": "มา",
+              "en": "Here"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "มาสายสามสิบแปดปีนะคะ ...นั่งค่ะ",
+                "en": "Thirty-eight years late. ...Sit down, my dear."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "visitor",
+            "label": {
+              "th": "ฉันแค่ผู้โดยสารเตียงบน",
+              "en": "I’m only the passenger in the upper berth"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "กินช้อนเดียวเหมือนกัน ก็รุ่นเดียวกันแหละครับ",
+                "en": "You had one spoonful, same as us. That puts you in the same class."
+              },
+              "who": "sergeant-wit",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verdict",
+      "name": {
+        "th": "ปิดคดี",
+        "en": "The case is closed"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้าวเหนียวเจ็ดกล่องนี้ แทนกล่องที่หายไปค่ะ ส่วนคดี... ครูพบคนร้ายแล้ว",
+            "en": "These seven boxes are for the one that is gone. As for the case... I have found the murderer."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-paew",
+                "spot": "centre"
+              },
+              {
+                "who": "sergeant-wit",
+                "spot": "left"
+              },
+              {
+                "who": "vlogger-nook",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกคนหยุดเคี้ยวพร้อมกัน",
+            "en": "Six people stop chewing at the same moment."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["drop"],
+            "ms": 3400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ก่อนครูจะพูด มีใครอยากสารภาพไหมคะ",
+            "en": "But before I say it... does anybody wish to confess?"
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูแป๋วมองคุณ ปากกาแดงอยู่ในมือ นิยายที่ยังไม่อ่านบทสุดท้ายวางอยู่บนตัก",
+          "en": "Teacher Paew looks at you. The red pen is in her hand, and the novel with the unread chapter is on her lap."
+        },
+        "options": [
+          {
+            "id": "all-me",
+            "label": {
+              "th": "ฉันคนเดียว ทั้งกล่อง",
+              "en": "It was me. All of it. The whole box"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ใช่ครับครู! ผมคนเดียวครับ!",
+                "en": "No, miss! It was ME!"
+              },
+              "who": "sergeant-wit",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hold-spoon",
+            "label": {
+              "th": "(ยื่นช้อนพลาสติกของตัวเอง) ช้อนนี้ยังไม่มีเลข",
+              "en": "(hold out your plastic spoon) This one hasn’t got a number"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หยิบวงเวียนออกจากกระเป๋า) ...ยื่นมานี่ค่ะ อย่าสั่น",
+                "en": "(takes a pair of compasses out of her bag) ...Give it here. Hold it still."
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "read-last",
+            "label": {
+              "th": "ยังไม่ต้องเฉลย อ่านบทสุดท้ายให้ฟังก่อน",
+              "en": "Don’t tell us yet. Read us the last chapter first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ครูไม่เคยอ่านออกเสียงบทสุดท้ายเลยค่ะ (แกะหน้าที่ติดกัน)",
+                "en": "...I have never read one out loud. (parts the pages that are stuck together)"
+              },
+              "who": "teacher-paew",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "teacher-paew",
+    "backdrop": "backdrop.sleeper-train"
+  },
+  "endings": [
+    {
+      "id": "first-spoonful",
+      "title": {
+        "th": "ช้อนที่เจ็ด",
+        "en": "The Seventh Spoon"
+      },
+      "text": {
+        "th": "ครูแป๋วเขียนชื่อคนร้ายบนกระดาน: \"ครูเองค่ะ ช้อนแรก\" แล้วลงโทษตัวเองให้คัดร้อยจบ ว่าครูจะไม่กลัวเสียงหัวเราะของนักเรียน เธอคัดได้สามจบ ที่เหลือลูกศิษย์ทั้งตู้ช่วยคัด ลายมือไม่เหมือนกันเลยสักคน",
+        "en": "Teacher Paew writes down the name of the murderer: “Myself. The first spoonful.” As a punishment she must write out a hundred times that she will not be afraid of her pupils’ laughter. She manages three. The whole carriage does the rest. No two hands are alike."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "นักเรียนคะ... คืนนี้เสียงดังได้ค่ะ",
+            "en": "Class... Tonight you may make a noise."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "festival",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["red-ink"]
+      },
+      "backdrop": "backdrop.evidence-room"
+    },
+    {
+      "id": "seven-boxes",
+      "title": {
+        "th": "เจ็ดกล่องบนม้านั่ง",
+        "en": "Seven Boxes on a Bench"
+      },
+      "text": {
+        "th": "รถไฟออกตรงเวลา สามทุ่มตรง เทียนสามสิบแปดเล่มถูกจุดในตู้ที่ไม่มีใครเปิดประตูเข้ามา ที่สถานีเล็กๆ ครูแป๋วแบ่งข้าวเหนียวให้คนกวาดชานชาลา เขากินช้อนเดียวแล้วบอกว่าอร่อย เธอแก้ให้ว่า \"อร่อยมาก\"",
+        "en": "The train leaves on time. At nine o’clock thirty-eight candles are lit in a carriage whose door nobody opens. On a small platform Teacher Paew shares her sticky rice with the man who sweeps it. He has one spoonful, and says that it is good. “Very good,” she corrects him."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ลำโพงบนขบวนรถดังขึ้นครั้งหนึ่ง \"เลขที่แปดครับ... ครูขึ้นมาหรือยัง\" แล้วก็เงียบไป",
+            "en": "Once, on the train, the loudspeaker comes on. “Number Eight here... Is she on board?” Then it is quiet."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "effects": [],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["let-go"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "it-was-me",
+      "title": {
+        "th": "ฉันคนเดียว",
+        "en": "It Was Me"
+      },
+      "text": {
+        "th": "จ่าวิทย์ลุกขึ้นสารภาพ คุณดารินทร์สารภาพทับ นุ๊กสารภาพสดต่อหน้าสี่พันคน เชฟหมูสารภาพเรื่องที่ไม่เกี่ยวกัน ครูแป๋วให้ทั้งห้องคัด \"ฉันจะไม่ตักแค่ช้อนเดียว\" คนละร้อยจบ คำสั่งนี้ทุกคนอ่านสองรอบ แล้วแกะกล่องที่สอง",
+        "en": "The sergeant gets up and confesses. Khun Darin confesses over him. Nook confesses live to four thousand people. Chef Moo confesses to something else. They are all to write out a hundred times, “I will not take only one spoonful.” Everybody reads that twice, and opens a second box."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูครับ... ใครมีลูกกุญแจมือผมบ้างครับ",
+            "en": "Miss... Has anybody got the key to my handcuffs?"
+          },
+          "who": "sergeant-wit",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["all-me"]
+      },
+      "backdrop": "backdrop.evidence-room"
+    },
+    {
+      "id": "number-sixteen",
+      "title": {
+        "th": "เลขที่สิบหก",
+        "en": "Number Sixteen"
+      },
+      "text": {
+        "th": "ครูแป๋วขูดเลข 16 บนช้อนพลาสติก บรรจงเหมือนที่ทำมาทุกคัน ช้อนหักตอนถึงเลขหก ทุกคนกลั้นหายใจ เธอพลิกอีกด้านแล้วเริ่มใหม่ เช้านั้นที่ปลายทาง คุณเดินลงจากรถไฟ มีครึ่งช้อนอยู่ในกระเป๋าเสื้อ และมีรุ่นพี่ห้าคน",
+        "en": "Teacher Paew scratches a 16 on your plastic spoon, as carefully as on all the others. It breaks as she gets to the six. Nobody breathes. She turns it over, and begins again. In the morning you get off the train with half a spoon in your pocket, and five old schoolfriends."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้ามทำหายนะคะ นักเรียนเลขที่สิบหก",
+            "en": "You are not to lose it, Number Sixteen."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["hold-spoon"]
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "last-chapter",
+      "title": {
+        "th": "บทสุดท้าย",
+        "en": "The Last Chapter"
+      },
+      "text": {
+        "th": "ครูแป๋วอ่านบทสุดท้ายให้ฟังทั้งตู้ แก้คำผิดของนักเขียนไปสี่แห่ง คนร้ายคือพ่อบ้าน ไม่มีใครแปลกใจ พออ่านจบเธอไม่ได้เก็บหนังสือ เธอส่งให้เลขที่ห้า เลขที่ห้าส่งต่อ ป่านนี้มันยังวนอยู่ในหมู่ลูกศิษย์สามสิบแปดรุ่น",
+        "en": "Teacher Paew reads the last chapter to the whole carriage, and corrects the author four times. It was the butler. Nobody is surprised. When she has finished she does not put the book away. She gives it to Number Five, who passes it on. It is still going round, through thirty-eight years of pupils."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "จบแล้วค่ะ... เลิกเรียนได้",
+            "en": "That is the end... Class dismissed."
+          },
+          "who": "teacher-paew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครลุก",
+            "en": "Nobody gets up."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "effects": [],
+            "ms": 3600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.evidence-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ข้าวเหนียว",
+        "en": "sticky rice"
+      },
+      {
+        "th": "รถไฟ",
+        "en": "train"
+      },
+      {
+        "th": "เตียงบน",
+        "en": "upper berth"
+      },
+      {
+        "th": "กะทิ",
+        "en": "coconut"
+      },
+      {
+        "th": "นักเรียน",
+        "en": "pupil"
+      }
+    ],
+    "banned": [
+      {
+        "th": "กิน",
+        "en": "eat"
+      },
+      {
+        "th": "หิว",
+        "en": "hungry"
+      },
+      {
+        "th": "มะม่วง",
+        "en": "mango"
+      },
+      {
+        "th": "ไม่รู้",
+        "en": "don’t know"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "first-spoonful": {
+      "th": "ในตู้นี้มีปากกาแดงอยู่ด้ามเดียว",
+      "en": "There is only one red pen on this train"
+    },
+    "seven-boxes": {
+      "th": "ความสุภาพบางครั้งก็มาผิดเวลา",
+      "en": "There is a wrong time for good manners"
+    },
+    "it-was-me": {
+      "th": "รับผิดแทนทุกคน แล้วดูว่าใครยอม",
+      "en": "Take the blame for everybody, and see who lets you"
+    },
+    "number-sixteen": {
+      "th": "ช้อนของคุณยังไม่มีเลข",
+      "en": "Your spoon has no number yet"
+    },
+    "last-chapter": {
+      "th": "มีบทหนึ่งที่เธอไม่เคยเปิดอ่าน",
+      "en": "There is one chapter that she has never opened"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-sleeper-train-bunk-swap",
+    "line": {
+      "th": "เช้านั้นเมฆนับม่านเตียงได้สามสิบ แต่มีคนนอนอยู่ผิดเตียงสองคน และทั้งคู่ไม่ยอมบอกว่าใครขอแลกก่อน",
+      "en": "In the morning Mek counts thirty curtains, and two people in the wrong beds. Neither will say who asked to change"
+    }
+  }
+}

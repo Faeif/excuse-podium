@@ -1,0 +1,3236 @@
+{
+  "title": {
+    "th": "ห้องสอบรวม: ตัวเลขบนฝ่ามือ",
+    "en": "Exam Hall: The Numbers on Your Palm"
+  },
+  "tagline": {
+    "th": "ห้ามพูดเสียงดัง ห้ามลุก ห้ามให้มือเหงื่อออก",
+    "en": "No talking. No standing up. And no sweating, if you can help it"
+  },
+  "synopsis": {
+    "th": "กลางห้องสอบแคลคูลัส ผู้คุมสอบหงายมือคุณ เจอตัวเลขเต็มฝ่ามือ คุณบอกว่าเป็นรายการซื้อของของแม่ แล้วมันก็เริ่มเลือนไปทีละบรรทัด",
+    "en": "In the middle of a calculus final the proctor turns your hand over. It is covered in numbers. You say it’s your mum’s shopping list, and line by line it is sweating away."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "proctor-thana",
+      "name": {
+        "th": "อาจารย์ธนา คุมสอบ",
+        "en": "Proctor Thana"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "พูดเป็นข้อๆ ตามระเบียบ กระซิบได้ชัดกว่าคนอื่นตะโกน รักคณิตศาสตร์จนไม่ไว้ใจตัวเลขที่ไม่มีหน่วย",
+        "en": "Speaks in numbered rules. His whisper carries further than a shout. Loves maths so much that he distrusts any number without a unit"
+      },
+      "secret": {
+        "th": "ในสิบปีที่คุมสอบ ไม่เคยแหกระเบียบเลย และจำไม่ได้แล้วว่าทำไม",
+        "en": "Has not broken a rule in ten years of proctoring, and can no longer remember why"
+      }
+    },
+    {
+      "id": "beer-sleepy",
+      "name": {
+        "th": "เบียร์ สายหลับ",
+        "en": "Beer the Sleeper"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หลับตั้งแต่นาทีที่สาม จำได้ทุกอย่างที่เกิดตอนตัวเองหลับ ตื่นด้วยคำเดียวคือ \"ข้าวมันไก่\"",
+        "en": "Asleep since minute three. Remembers everything that happens while he sleeps. Wakes to two words: “chicken rice”"
+      },
+      "secret": {
+        "th": "เมื่อเช้าแกล้งหลับบนรถเมล์ เพราะเห็นแม่คุณจับมือคุณนานกว่าปกติ",
+        "en": "Pretended to be asleep on the bus this morning, because your mum held your hand for longer than usual"
+      }
+    },
+    {
+      "id": "mind-topstudent",
+      "name": {
+        "th": "มายด์ ท็อปคณะ",
+        "en": "Mind the Top Scorer"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "กอดอกเก่งกว่าใคร ยกมือฟ้องไวกว่าเขียนคำตอบ พูดเหมือนติวเตอร์จับเวลา",
+        "en": "Folds her arms like nobody else. Reports faster than she writes. Talks like a tutor on a timer"
+      },
+      "secret": {
+        "th": "มือถือของเธอในตะกร้าไม่เคยสั่นเลยสักครั้ง",
+        "en": "Her own phone, in the basket, has never once buzzed"
+      }
+    },
+    {
+      "id": "mum",
+      "name": {
+        "th": "แม่",
+        "en": "Mum"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "ครูเลขประถม เกษียณแล้วสองปี สอนคุณคูณเลขด้วยราคาไข่",
+        "en": "Taught maths in a primary school, retired two years ago. Taught you to multiply with the price of eggs"
+      },
+      "secret": {
+        "th": "รู้ตัวว่ากำลังลืม และยังไม่ได้บอกคุณ",
+        "en": "Knows that she is forgetting, and has not told you"
+      }
+    },
+    {
+      "id": "somsri-chief",
+      "name": {
+        "th": "อาจารย์สมศรี หัวหน้าสนามสอบ",
+        "en": "Chief Invigilator Somsri"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "คนเดียวในสนามสอบที่ตะโกน และตะโกนคำเดียวคือ \"เงียบ\"",
+        "en": "The only person in the exam hall who shouts. What she shouts is “SILENCE”"
+      },
+      "secret": {
+        "th": "หูไม่ค่อยดี เลยคิดว่าตัวเองกระซิบอยู่",
+        "en": "Is rather deaf, and believes that she is whispering"
+      }
+    },
+    {
+      "id": "noi-cleaner",
+      "name": {
+        "th": "พี่หน่อย แม่บ้านโรงเรียน",
+        "en": "Noi, the School Cleaner"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "กวาดโรงเรียนประถมหลังเด็กกลับบ้าน เคยนั่งเรียนในห้องเดียวกันนี้",
+        "en": "Sweeps the primary school after the children go home. Once sat in the very same classroom herself"
+      },
+      "secret": {
+        "th": "ยังคูณเลขด้วยราคาไข่มาจนทุกวันนี้",
+        "en": "Still does her multiplication in eggs"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "proctor",
+      "label": {
+        "th": "อาจารย์ธนาเชื่อ",
+        "en": "Thana believes you"
+      },
+      "start": -2,
+      "goal": 7,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อห่วงอาจารย์ ลงเมื่อมั่วคำตอบ",
+        "en": "Rises when you care for the proctor, falls when you make things up"
+      }
+    },
+    {
+      "id": "inky",
+      "label": {
+        "th": "หมึกที่ยังเหลือ",
+        "en": "Ink left on your palm"
+      },
+      "start": 6,
+      "goal": 3,
+      "look": "time",
+      "about": {
+        "th": "หมึกจางลงเรื่อยๆ ขึ้นเมื่อหาทางต่อเส้น",
+        "en": "Fades as you go, rises when you redraw the lines"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "palm",
+      "name": {
+        "th": "ห้องสอบรวม ห้ามใช้เสียง",
+        "en": "Exam hall. Silence"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ติ๊ก... ติ๊ก... สองร้อยคน ไม่มีใครพูด คุณยกมือเกาจมูก แค่นั้นเอง",
+            "en": "Tick... tick... Two hundred people, and not a word. You raised your hand to scratch your nose. That was all."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "card": {
+              "th": "สอบแคลคูลัส 15:17 น.",
+              "en": "Calculus final, 15:17"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ จับข้อมือคุณหงาย) ข้อหนึ่ง มือ ข้อสอง ตัวเลข ข้อสาม... อธิบายครับ",
+            "en": "(whispering, turning your wrist) One: a hand. Two: numbers. Three... explain."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "spot",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "moves": [
+              {
+                "who": "proctor-thana",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 0,
+                    "y": 0,
+                    "size": 108
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "2×30   12   3.5   15.45   แล้วมีอะไรอีกบรรทัด ซ่อนอยู่ใต้ขอบแขนเสื้อ",
+            "en": "2×30, 12, 3.5, 15.45. And one more line, half hidden under your cuff."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ ยกมือสุดแขน) อาจารย์คะ ข้อสามตอบ 3.5 ค่ะ หนูทำได้คนแรก มันอยู่บนมือเขา",
+            "en": "(whispering, arm straight up) Sir. The answer to question three is 3.5. I got it first. It’s on that hand."
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind-topstudent",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ละเมอ ดังมาก) น้ำปลาขวดละสิบสอง!",
+            "en": "(in his sleep, very loudly) FISH SAUCE! TWELVE BAHT!"
+          },
+          "who": "beer-sleepy",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "beer-sleepy",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนสองร้อยคนหันมาพร้อมกัน: ชู่ววว",
+            "en": "Two hundred people turn round at once: shhhhh."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์ธนายังจับข้อมือคุณ มือคุณเริ่มชื้น",
+          "en": "He still has your wrist. Your palm is getting damp."
+        },
+        "options": [
+          {
+            "id": "eggs",
+            "label": {
+              "th": "(กระซิบ) ไข่สองแผง แม่ฝากซื้อ",
+              "en": "(whisper) Two trays of eggs. It’s for my mum"
+            },
+            "next": "row",
+            "reply": {
+              "say": {
+                "th": "แม่คุณเขียนไข่... เป็นผลคูณ",
+                "en": "Your mother writes eggs... as a product."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2,
+              "inky": -1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "shoes",
+            "label": {
+              "th": "(กระซิบ) เบอร์รองเท้าคนในบ้าน",
+              "en": "(whisper) Shoe sizes. The whole family’s"
+            },
+            "next": "row",
+            "reply": {
+              "say": {
+                "th": "มีคนในบ้านคุณ ใส่รองเท้าเบอร์สามสิบ... สองข้างไม่เท่ากัน",
+                "en": "Somebody in your family wears a size three and a half... and somebody a fifteen point four five."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": -1,
+              "inky": -1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hurry",
+            "label": {
+              "th": "(กระซิบ) รีบจดเถอะ เหงื่อออกแล้ว เดี๋ยวหลักฐานหาย",
+              "en": "(whisper) Write it down, quick. I’m sweating off your evidence"
+            },
+            "next": "row",
+            "reply": {
+              "say": {
+                "th": "(จดเร็วมาก) ...ขอบคุณที่ให้ความร่วมมือครับ",
+                "en": "(writing very fast) ...Thank you for your cooperation."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 3,
+              "inky": -2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "proctor-thana",
+          "believed": {
+            "next": "row",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้นครับ... แต่ข้อสี่ ผมต้องการพยาน",
+                "en": "Plausible... But rule four. I require a witness."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 3,
+              "inky": -1
+            }
+          },
+          "doubted": {
+            "next": "row",
+            "reply": {
+              "say": {
+                "th": "เสียงดังไปครับ ผมหักความน่าเชื่อถือสองคะแนน",
+                "en": "Too loud. I am deducting two marks for credibility."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": -2,
+              "inky": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "question-three",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "ข้อสอบข้อสาม",
+            "en": "Question three"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"จงหาค่าลิมิต\" คำตอบคือ 3.5 จริงๆ คุณทำเสร็จก่อนโดนจับมือ แต่ลืมเขียนหน่วย เพราะมันไม่มีหน่วย",
+            "en": "“Find the limit.” The answer really is 3.5. You had finished it before he took your hand. You gave no unit, because it has none"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "row",
+      "name": {
+        "th": "หลังแถวสุดท้าย นั่งยองๆ",
+        "en": "Behind the last row, squatting"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "เพื่อไม่ให้รบกวนใคร การไต่สวนจึงย้ายมาหลังแถวสุดท้าย ทุกคนนั่งยอง",
+            "en": "So as not to disturb anyone, the hearing is moved behind the last row. All parties are squatting."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "right"
+              },
+              {
+                "who": "mind-topstudent",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "15:21 น.",
+              "en": "15:21"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ไข่ มีหน่วยเป็นแผง น้ำปลา มีหน่วยเป็นบาท แล้ว 3.5 หน่วยอะไรครับ",
+            "en": "(whispering) Eggs come in trays. Fish sauce, in baht. And 3.5... is in what?"
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) หมูสับมั้ง",
+            "en": "(whispering) Minced pork, I think?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) สามโลครึ่ง? แม่คุณจะทำลาบเลี้ยงทั้งคณะเหรอคะ",
+            "en": "(whispering) Three and a half kilos? Is your mum feeding the whole faculty?"
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ตัวเลขที่ไม่มีหน่วย... คือตัวเลขที่มีความลับครับ",
+            "en": "(whispering) A number without a unit... is a number with a secret."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พยานคนเดียวของคุณหลับอยู่โต๊ะหลัง น้ำลายเป็นรูปหัวใจ",
+          "en": "Your only witness is asleep at the desk behind you, dribbling in the shape of a heart."
+        },
+        "options": [
+          {
+            "id": "wake-beer",
+            "label": {
+              "th": "(กระซิบข้างหูเบียร์) ข้าวมันไก่",
+              "en": "(into Beer’s ear) Chicken rice"
+            },
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "(ตาสว่าง) ...น่องหรืออก",
+                "en": "(wide awake) ...Leg or breast?"
+              },
+              "who": "beer-sleepy",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1,
+              "inky": -1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "new-sum",
+            "label": {
+              "th": "(กระซิบ) ตั้งข้อใหม่มาเลย จะทำให้ดูตรงนี้",
+              "en": "(whisper) Set me a new one. I’ll do it here, in front of you"
+            },
+            "next": "sum",
+            "reply": {
+              "say": {
+                "th": "(ขยับแว่น) ...ไม่มีใครขอโจทย์เพิ่มจากผมมาสิบปีแล้วครับ",
+                "en": "(adjusts his glasses) ...Nobody has asked me for more sums in ten years."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 3,
+              "inky": -2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-mind",
+            "label": {
+              "th": "(กระซิบ) มายด์ ไข่แผงละเท่าไหร่",
+              "en": "(whisper) Mind. How much is a tray of eggs?"
+            },
+            "next": "sum",
+            "reply": {
+              "say": {
+                "th": "...ไข่ มัน... มีแผงด้วยเหรอคะ",
+                "en": "...They... come in trays?"
+              },
+              "who": "mind-topstudent",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1,
+              "inky": -1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness",
+      "name": {
+        "th": "พยานโต๊ะหลัง",
+        "en": "The witness in the back row"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ หาว) เห็นดิ... เมื่อเช้าที่ป้ายรถเมล์ แม่แกเขียนบนมือแก จับมือไว้แบบ... จูงเด็กข้ามถนนอะ",
+            "en": "(whispering, yawning) Sure, I saw... At the bus stop this morning. Your mum wrote on your hand. She held it like... you know, like a kid’s, crossing the road."
+          },
+          "who": "beer-sleepy",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "beer-sleepy",
+                "spot": "centre"
+              },
+              {
+                "who": "proctor-thana",
+                "spot": "right"
+              },
+              {
+                "who": "mind-topstudent",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "yawn"
+            },
+            "card": {
+              "th": "15:24 น.",
+              "en": "15:24"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ จดยิกๆ) ทำไมไม่เขียนใส่กระดาษครับ",
+            "en": "(whispering, scribbling) Why not on paper?"
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) แกก็ถามแม่แบบนี้แหละ แม่บอกว่า... \"กระดาษแม่ทำหายทุกแผ่นเลยลูก มือแกไม่หาย\"",
+            "en": "(whispering) That’s what you asked her. And she went... “I lose every bit of paper, love. I won’t lose your hand.”"
+          },
+          "who": "beer-sleepy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ...แม่ฉันไม่เคยฝากซื้ออะไรเลย",
+            "en": "(whispering) ...My mum’s never asked me to buy her anything."
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) งั้นไปซื้อไข่ให้แม่มันสิ... ตกลงข้าวมันไก่อยู่ไหน",
+            "en": "(whispering) Go and get theirs some eggs, then... So where’s this chicken rice?"
+          },
+          "who": "beer-sleepy",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chief"
+      }
+    },
+    {
+      "id": "sum",
+      "name": {
+        "th": "โจทย์ใหม่",
+        "en": "A new sum"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ ตาเป็นประกาย) มีไข่ 2×30 ฟอง กลิ้งตกจากโต๊ะนาทีละ t ฟอง...",
+            "en": "(whispering, eyes alight) There are 2×30 eggs. They roll off a table at t eggs a minute..."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "near"
+              },
+              {
+                "who": "mind-topstudent",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "15:24 น.",
+              "en": "15:24"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) อาจารย์คะ ทำไมไม่มีใครไปจับไข่คะ",
+            "en": "(whispering) Sir, why is nobody catching the eggs?"
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) สมมติว่าทุกคนอยู่ในห้องสอบครับ",
+            "en": "(whispering) Assume that everyone is in an exam."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ...เหลือศูนย์ฟอง ที่นาทีที่หกสิบ ถ้าแม่ไม่มาเห็นก่อน",
+            "en": "(whispering) ...No eggs left, at minute sixty. Unless my mum sees it first."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ เสียงสั่น) ...สวยครับ เงื่อนไขขอบเขตเป็นคุณแม่",
+            "en": "(whispering, moved) ...Beautiful. With a mother as the boundary condition."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ละเมอ) ...แม่เขียนบนมือ... เพราะกระดาษหายทุกแผ่น... มือลูกไม่หาย...",
+            "en": "(in his sleep) ...she wrote on the hand... ’cause she loses the paper... never loses the hand..."
+          },
+          "who": "beer-sleepy",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chief"
+      }
+    },
+    {
+      "id": "chief",
+      "name": {
+        "th": "คนเดียวที่เสียงดัง",
+        "en": "The only loud person"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ปัง! ประตูห้องสอบเปิด ส้นสูงเดินเข้ามาทีละก้าว ดังเหมือนตอกตะปู",
+            "en": "BANG! The doors fly open. A pair of heels comes in, step by step, like somebody driving nails."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "slam",
+                "at": 0.02
+              },
+              {
+                "id": "steps",
+                "at": 0.4
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "ms": 4400,
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "15:26 น.",
+              "en": "15:26"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกน) เงียบบบ! สนามสอบต้องเงียบ!",
+            "en": "(at the top of her voice) SILENCE! This is an EXAM HALL!"
+          },
+          "who": "somsri-chief",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "somsri-chief",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ...เงียบอยู่ครับ จนถึงเมื่อกี้",
+            "en": "(whispering) ...It was silent. Until just now."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อะไรนะคะ! พูดดังๆ! ดิฉันอุตส่าห์กระซิบอยู่!",
+            "en": "WHAT? Speak UP! I’m whispering as it is!"
+          },
+          "who": "somsri-chief",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วสองคนนี้นั่งยองๆ กันทำไม! มืออะไรคะนั่น! แบมาค่ะ!",
+            "en": "And why are you two SQUATTING? What’s that on your HAND? Open it!"
+          },
+          "who": "somsri-chief",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์ธนาไม่เคยโกหกผู้บังคับบัญชาเลยในชีวิต เขามองคุณ เหมือนขอโพยอะไรสักอย่าง",
+          "en": "Thana has never told a superior a lie in his life. He looks at you as if he could do with some notes himself."
+        },
+        "options": [
+          {
+            "id": "shake",
+            "label": {
+              "th": "(จับมืออาจารย์ธนา แน่นๆ เหมือนเพิ่งตกลงธุรกิจ)",
+              "en": "(seize Thana’s hand, and shake it as if you’d closed a deal)"
+            },
+            "next": "buzz",
+            "reply": {
+              "say": {
+                "th": "(จับไว้ไม่ปล่อย หมึกติดกันเต็มฝ่ามือ) ...ผมกำลังแสดงความยินดีครับ กับ... ตรีโกณ",
+                "en": "(holding on, palm to palm, ink and all) ...I am congratulating them. On... trigonometry."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 3,
+              "inky": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cramp",
+            "label": {
+              "th": "(กระซิบ) ตะคริว อาจารย์กำลังนับให้",
+              "en": "(whisper) Cramp. He’s counting me through it"
+            },
+            "next": "buzz",
+            "reply": {
+              "say": {
+                "th": "นับดังๆ สิคะ! เดี๋ยวตะคริวไม่ได้ยิน!",
+                "en": "Then count LOUDER! How’s the cramp supposed to hear you?"
+              },
+              "who": "somsri-chief",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "look-mind",
+            "label": {
+              "th": "(มองมายด์)",
+              "en": "(look at Mind)"
+            },
+            "next": "buzz",
+            "reply": {
+              "say": {
+                "th": "(ยกมือสุดแขน) อาจารย์สมศรีคะ ส้นรองเท้าอาจารย์ดังเกินข้อสองค่ะ",
+                "en": "(arm straight up) Professor Somsri. Your heels are in breach of rule two."
+              },
+              "who": "mind-topstudent",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "somsri-chief",
+          "believed": {
+            "next": "buzz",
+            "reply": {
+              "say": {
+                "th": "อ๋อ! ค่อยยังชั่ว! ดิฉันไปเงียบห้องอื่นต่อนะคะ!",
+                "en": "OH! Well, that’s all RIGHT then! I’ll go and be quiet NEXT DOOR!"
+              },
+              "who": "somsri-chief",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2
+            }
+          },
+          "doubted": {
+            "next": "buzz",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ยินค่ะ! แต่หน้าตาซื่อดี! ผ่าน!",
+                "en": "Didn’t hear a WORD! But you’ve an honest face! CARRY ON!"
+              },
+              "who": "somsri-chief",
+              "pose": "neutral"
+            },
+            "change": {
+              "inky": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "heel-floor",
+          "asset": "prop.footprints",
+          "name": {
+            "th": "รอยบนพื้นห้องสอบ",
+            "en": "Marks on the hall floor"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "แนบหูฟังพื้น ส้นสูงเดินไปทางห้องข้างๆ แล้ว ใต้เสียงนั้นมีเสียงสั่นเบาๆ เป็นจังหวะ มาจากตะกร้าหน้าห้อง หยุด แล้วเริ่มใหม่ ไม่ยอมเลิก",
+            "en": "Ear to the floor: the heels are off next door. Beneath them there is a faint buzzing from the basket at the front. It stops, and starts again. It will not give up"
+          },
+          "flat": true,
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "buzz",
+      "name": {
+        "th": "ตะกร้ามือถือหน้าห้อง",
+        "en": "The phone basket"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ครืด... ครืด... ในตะกร้าหน้าห้อง มีมือถือสองร้อยเครื่อง สั่นอยู่เครื่องเดียว",
+            "en": "Brrr... brrr... There are two hundred phones in the basket at the front. One of them is buzzing."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "card": {
+              "th": "15:27 น.",
+              "en": "15:27"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ข้อเจ็ด ห้ามรับโทรศัพท์ระหว่างสอบ... ของใครครับ \"แม่\" โทรมาสิบเอ็ดสายแล้ว",
+            "en": "(whispering) Rule seven: no calls during an exam... Whose is this? “Mum” has rung eleven times."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาก้มมองจอเพื่อจะปิดเครื่อง แล้วเขาก็ไม่ได้ปิด",
+            "en": "He looks down at the screen to turn it off. He does not turn it off."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ ยื่นให้คุณ) ...ข้อเจ็ดไม่ได้ห้ามอ่านครับ",
+            "en": "(whispering, handing it to you) ...Rule seven says nothing about reading."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้อความล่าสุด: \"แม่ยืนรอหน้าโรงเรียนแล้วนะ วันนี้ครูปล่อยช้าจัง\"",
+          "en": "The last message: “I’m waiting outside your school, love. The teacher’s keeping you late today.”"
+        },
+        "options": [
+          {
+            "id": "which-school",
+            "label": {
+              "th": "(กระซิบ) โรงเรียน... โรงเรียนไหน",
+              "en": "(whisper) School... What school?"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ ไม่หาวแล้ว) ...โรงเรียนเก่าแกอะ ตอน ป.2",
+                "en": "(whispering, not yawning any more) ...Your old one. From when you were seven."
+              },
+              "who": "beer-sleepy",
+              "pose": "neutral"
+            },
+            "change": {
+              "inky": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "joking",
+            "label": {
+              "th": "(กระซิบ) แม่ชอบเล่นมุก... ใช่ไหม",
+              "en": "(whisper) She likes her little jokes... doesn’t she?"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ เบามาก) ...สิบเอ็ดสายเลยนะ",
+                "en": "(whispering, very softly) ...Eleven calls, though."
+              },
+              "who": "mind-topstudent",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1,
+              "inky": -1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fifteen",
+            "label": {
+              "th": "(กระซิบ) 15.45... มันไม่ใช่ราคา มันคือเวลา",
+              "en": "(whisper) 15.45... That’s not a price. It’s a time"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ...โรงเรียนประถมเลิก สิบห้าสี่สิบห้าครับ",
+                "en": "(whispering) ...Primary schools let out at a quarter to four."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2,
+              "inky": -1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ไข่ 2 แผงนะลูก",
+                      "en": "Two trays of eggs, love"
+                    },
+                    "at": "06:10"
+                  },
+                  {
+                    "text": {
+                      "th": "ไข่ 2 แผงนะลูก",
+                      "en": "Two trays of eggs, love"
+                    },
+                    "at": "06:14"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "เห็นแล้วแม่ 555",
+                      "en": "I saw, Mum, haha"
+                    },
+                    "at": "06:15"
+                  },
+                  {
+                    "text": {
+                      "th": "ไข่ 2 แผงนะลูก",
+                      "en": "Two trays of eggs, love"
+                    },
+                    "at": "06:21"
+                  },
+                  {
+                    "text": {
+                      "th": "แม่มาถึงโรงเรียนแล้ว ไม่มีเด็กเลย วันนี้วันหยุดเหรอ",
+                      "en": "I’m at school. There are no children. Is it a holiday?"
+                    },
+                    "at": "14:50"
+                  },
+                  {
+                    "text": {
+                      "th": "ลูกอยู่ ป.2/1 ใช่ไหม แม่ไปดูที่ห้องแล้ว เขาเปลี่ยนโต๊ะหมดเลย",
+                      "en": "You’re in class 2/1, aren’t you? I looked in. They’ve changed all the desks"
+                    },
+                    "at": "15:12"
+                  },
+                  {
+                    "text": {
+                      "th": "แม่ยืนรอหน้าโรงเรียนแล้วนะ วันนี้ครูปล่อยช้าจัง",
+                      "en": "I’m waiting outside your school, love. The teacher’s keeping you late today"
+                    },
+                    "at": "15:26"
+                  }
+                ]
+              }
+            ],
+            "calls": [
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "at": "15:27",
+                "kind": "missed"
+              },
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "at": "15:20",
+                "kind": "missed"
+              },
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "at": "15:02",
+                "kind": "missed"
+              }
+            ]
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "name": {
+        "th": "เมื่อเช้า ที่บ้าน",
+        "en": "At home, this morning"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ยื่นมือมาซิ... ไข่ สองคูณสามสิบ",
+            "en": "Give me your hand, love... Eggs. Two times thirty."
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "chill",
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "ตีห้าครึ่ง",
+              "en": "5:30 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนหกสิบเลยก็ได้แม่",
+            "en": "You could just write sixty."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนขายไข่เขาไม่รู้จักหกสิบ เขารู้จักสองแผง... น้ำปลา สิบสอง",
+            "en": "The egg man doesn’t know sixty. He knows two trays... Fish sauce, twelve."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สาม... จุดห้า... (หยุดปากกา นานไปนิดหนึ่ง)",
+            "en": "Three... point five... (the pen stops, a little too long)"
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บรรทัดสุดท้ายนี่ต้องซื้ออะไร",
+            "en": "What do I have to buy on this last line?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงแขนเสื้อคุณลงมาปิดไว้) อันนี้ไม่ต้องซื้อ แค่อย่าให้หาย",
+            "en": "(pulls your cuff down over it) You don’t buy that one. Just don’t lose it."
+          },
+          "who": "mum",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "class-two"
+      },
+      "things": [
+        {
+          "id": "calendar",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินข้างโต๊ะกินข้าว",
+            "en": "The calendar by the table"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "พรุ่งนี้วงแดงไว้สามวงซ้อนกัน เขียนว่า \"หมอ\" แล้วขีดฆ่า เขียนใหม่ว่า \"ยังไม่ต้องบอกลูก\"",
+            "en": "Tomorrow is circled in red, three times over. It says “doctor”. That is crossed out. Under it: “don’t tell the child yet”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        },
+        {
+          "id": "notes",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โน้ตที่หล่นจากตู้เย็น",
+            "en": "Notes fallen off the fridge"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ปิดแก๊ส\" \"นี่กุญแจบ้าน\" \"วันนี้ไม่ต้องไปสอน เกษียณแล้ว\"",
+            "en": "“Turn off the gas.” “This is the house key.” “No school today. You’ve retired.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "class-two",
+      "name": {
+        "th": "ห้อง ป.2/1",
+        "en": "Class 2/1"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเรียนว่างทั้งห้อง แม่วางไข่สองแผงบนโต๊ะครู หยิบชอล์ก แล้วหันมายิ้มให้โต๊ะสามสิบตัว",
+            "en": "There is nobody in the classroom. Your mum puts two trays of eggs on the teacher’s desk, takes a piece of chalk, and turns round to smile at thirty empty desks."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "ms": 5400,
+            "card": {
+              "th": "15:12 น. อีกฝั่งหนึ่งของถนน",
+              "en": "15:12, across the road"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นักเรียน... วันนี้มากันน้อยนะ",
+            "en": "Good afternoon, children... Not many of us today."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดกวาด อยู่ที่ประตู) ...ครูคะ",
+            "en": "(stops sweeping, in the doorway) ...Miss?"
+          },
+          "who": "noi-cleaner",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "noi-cleaner",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาสายนะหนู นั่งเร็ว ไข่แผงละสามสิบ สองแผง ได้กี่ฟอง",
+            "en": "You’re late, dear. Quick, sit down. Thirty eggs in a tray, two trays. How many?"
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้หญิงวัยใกล้สี่สิบพิงไม้กวาดไว้กับผนัง แล้วนั่งลงบนเก้าอี้เด็ก เข่าชนโต๊ะ",
+            "en": "A woman of nearly forty leans her broom against the wall and sits down on a child’s chair. Her knees bump the desk."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "noi-cleaner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หกสิบค่ะครู",
+            "en": "...Sixty, Miss."
+          },
+          "who": "noi-cleaner",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก่งมาก! เก็บไว้ฟองหนึ่งนะ ให้ลูกครู มันรอเก่ง",
+            "en": "Well done! Put one by for my little one, will you? That child is so good at waiting."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบามาก) ...ครูสอนหนูข้อนี้ เมื่อสามสิบปีที่แล้วค่ะ",
+            "en": "(very softly) ...You taught me that one, Miss. Thirty years ago."
+          },
+          "who": "noi-cleaner",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4800,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "rules"
+      },
+      "things": [
+        {
+          "id": "roll",
+          "asset": "prop.chalk",
+          "name": {
+            "th": "ชอล์กกับรายชื่อบนกระดาน",
+            "en": "The chalk, and the names on the board"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "แม่เขียนชื่อนักเรียนสามสิบคนจากความจำ ครบทุกคน ไม่ผิดสักตัว เป็นรุ่นของพี่หน่อย ข้างล่างเว้นไว้หนึ่งบรรทัด แล้วลบ แล้วเขียน แล้วลบ",
+            "en": "She has written thirty names from memory, every one of them right. It is Noi’s year. At the bottom is one more line: written, rubbed out, written, rubbed out"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "name": {
+        "th": "สามสิบนาทีสุดท้าย",
+        "en": "The last thirty minutes"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "บรรทัด \"น้ำปลา 12\" หายไปแล้ว เหลือรอยสีฟ้าจางๆ บนมือคุณ",
+            "en": "The fish sauce is gone. There is only a pale blue smudge on your hand."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["closer"],
+            "ms": 4200,
+            "card": {
+              "th": "15:30 น.",
+              "en": "15:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ เปิดคู่มือ พลิกเร็วมาก) ข้อสิบสอง ออกจากห้องแล้ว กลับเข้ามาไม่ได้ครับ",
+            "en": "(whispering, flipping through the rule book) Rule twelve. Whoever leaves the hall may not come back."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ข้อเก้าล่ะคะ หนูท่องมาทั้งเล่ม",
+            "en": "(whispering) What about rule nine? I know the whole book by heart."
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind-topstudent",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ข้อเก้า... เข้าห้องน้ำได้ โดยมีผู้คุมสอบไปด้วย (เงยหน้า) ไม่ได้ระบุว่าห้องน้ำที่ไหน",
+            "en": "(whispering) Rule nine... Students may visit the toilet, accompanied by a proctor. (looks up) It does not say which toilet."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้อสามของคุณโดนกากบาทไว้ ต้องทำใหม่ทั้งข้อ แม่ยืนรออยู่ห่างไปสองป้ายรถเมล์",
+          "en": "Your question three has been struck out and must be done again. Your mum is waiting, two bus stops away."
+        },
+        "options": [
+          {
+            "id": "toilet",
+            "label": {
+              "th": "(กระซิบ) ขอไปเข้าห้องน้ำ ที่โรงเรียนประถมท้ายซอย",
+              "en": "(whisper) May I go to the toilet? At the primary school down the road"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(หยิบกระดาษคำตอบคุณใส่คลิปบอร์ด) ...กลั้นไว้ก่อนนะครับ ผมถอยรถแป๊บ",
+                "en": "(clips your answer sheet to his board) ...Hold on, then. I’ll bring the car round."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 4,
+              "inky": -2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-line",
+            "label": {
+              "th": "(กระซิบ) ทำข้อสามต่อ แล้วให้แม่อยู่ในสาย",
+              "en": "(whisper) I’ll finish question three, and keep her on the line"
+            },
+            "next": "line",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ข้อเจ็ดห้ามคุณถือโทรศัพท์... ไม่ได้ห้ามผม",
+                "en": "(whispering) Rule seven forbids you to hold a phone... It does not forbid me."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2,
+              "inky": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "walk-out",
+            "label": {
+              "th": "(วางปากกา) ไปรับแม่",
+              "en": "(put down your pen) I’m going to get my mum"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(ลืมกระซิบ) เดี๋ยว! ...เสร็จแล้วฉันตามไป มีร่ม",
+                "en": "(forgets to whisper) Wait! ...I’ll come after you when I’ve done. I’ve got an umbrella."
+              },
+              "who": "mind-topstudent",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1,
+              "inky": -2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "proctor-thana",
+          "believed": {
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ข้อเก้าครับ เชิญทางนี้ เดินเร็วๆ อย่าวิ่ง ข้อสอง",
+                "en": "(whispering) Rule nine. This way. Quickly, but no running. Rule two."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 4,
+              "inky": -2
+            }
+          },
+          "doubted": {
+            "next": "line",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) นั่งลงก่อนครับ... ผมถือโทรศัพท์ให้ คุณทำข้อสาม",
+                "en": "(whispering) Sit down... I’ll hold the phone. You do question three."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1,
+              "inky": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "line",
+      "name": {
+        "th": "สายที่สิบสอง",
+        "en": "The twelfth call"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้คุมสอบนั่งยองข้างโต๊ะคุณ ถือมือถือแนบหูให้ สองร้อยคนหยุดเขียนพร้อมกัน แกล้งทำเป็นเขียนต่อ",
+            "en": "The proctor squats by your desk and holds the phone to your ear. Two hundred people stop writing, and pretend that they have not."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "proctor-thana",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "15:33 น.",
+              "en": "15:33"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงใส) ฮัลโหล! ทำไมพูดเบาจังลูก อยู่ในห้องสมุดเหรอ",
+            "en": "(brightly) Hello! Why are you whispering, love? Are you in the library?"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.02
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) แม่... หาที่ร่มๆ นั่งรอนะ อย่าไปไหน",
+            "en": "(whispering) Mum... find some shade and sit down. Don’t go anywhere."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้จ้ะ นี่แม่ซื้อไข่แล้ว สองแผง แม่จำได้เองเลยนะ!",
+            "en": "I will. I’ve got the eggs. Two trays. I remembered them all by myself!"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ ไม่มองใคร) ...ข้อสาม ทำถึงไหนแล้วครับ ผมเมื่อยแขน แต่ไม่ต้องรีบ",
+            "en": "(whispering, looking at nobody) ...How is question three coming along? My arm aches. But take your time."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ ลุกขึ้น) เราเขียนชื่อครบแล้ว ที่เหลือฝันเอา... เดี๋ยวไปนั่งเป็นเพื่อนแม่แกก่อน",
+            "en": "(whispering, getting up) I’ve written my name. The rest I’ll dream... I’ll go and sit with your mum till you’re done."
+          },
+          "who": "beer-sleepy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณเขียนบรรทัดสุดท้ายของข้อสาม คำตอบคือ 3.5 เหมือนเดิม",
+          "en": "You write the last line of question three. The answer is still 3.5."
+        },
+        "options": [
+          {
+            "id": "done-fast",
+            "label": {
+              "th": "(กระซิบ) เสร็จแล้ว ไม่ต้องตรวจก็ได้",
+              "en": "(whisper) Done. No need to check it"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ตรวจแล้วครับ ตั้งแต่ก่อนจับมือคุณ... ถูกตั้งแต่แรก",
+                "en": "(whispering) I have checked it. I had before I took your hand... It was right all along."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 3,
+              "inky": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "thank-arm",
+            "label": {
+              "th": "(กระซิบ) แขนอาจารย์สั่นแล้ว วางเถอะ",
+              "en": "(whisper) Your arm is shaking. You can put it down"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ข้อสิบสามครับ... ผมเพิ่งแต่งเมื่อกี้ ห้ามวางสายแม่",
+                "en": "(whispering) Rule thirteen... I’ve just made it up. Never hang up on a mother."
+              },
+              "who": "proctor-thana",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 4,
+              "inky": -1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "ห้องน้ำ (ตามใบขออนุญาต)",
+        "en": "The toilet (as per permit)"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "สนามโรงเรียนว่างเปล่า ผู้หญิงคนหนึ่งยืนกอดไข่สองแผง ห้อยบัตรครูที่หมดอายุไปสองปี มองประตูไม่กะพริบ",
+            "en": "An empty school field. A woman stands there with two trays of eggs in her arms and a teacher’s badge two years out of date, and does not take her eyes off the gate."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5400,
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "centre"
+              },
+              {
+                "who": "proctor-thana",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "15:41 น.",
+              "en": "15:41"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว วันนี้เลิกเร็ว! ...เพื่อนใหม่เหรอลูก",
+            "en": "Oh, you’re early today! ...Who’s this? A new friend?"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผู้คุมห้องน้ำครับ",
+            "en": "...I supervise toilets."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหลือข้อสาม กับสิบเก้านาที ม้านั่งตัวนี้ ผมขอประกาศให้เป็นห้องสอบครับ",
+            "en": "One question, and nineteen minutes. I hereby declare this bench an examination hall."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกดู ตาเป็นประกาย) อุ๊ย ลิมิต! ...แม่ไม่บอกหรอกนะ แม่แค่หายใจแรงๆ",
+            "en": "(peering over, eyes alight) Ooh, limits! ...I shan’t say a word. I shall just breathe."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณแม่ครับ หายใจแบบนั้นถือว่าใบ้ครับ ข้อห้า",
+            "en": "Madam. That sort of breathing is a hint. Rule five."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ออดดังยาว สิบห้าสี่สิบห้า ไม่มีเด็กวิ่งออกมาสักคน แต่แม่ยิ้ม เพราะคนที่แม่มารับ แม่รับได้แล้ว",
+            "en": "The bell rings: a quarter to four. No children come running out. But your mum smiles. She has already got the one she came for."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "at": 0.05
+              }
+            ],
+            "music": "chill",
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่จับมือคุณไว้ข้างหนึ่ง คุณทำข้อสอบด้วยอีกข้าง แม่มองคุณเหมือนคุณเจ็ดขวบ",
+          "en": "She is holding one of your hands. You write with the other. She looks at you as if you were seven."
+        },
+        "options": [
+          {
+            "id": "be-seven",
+            "label": {
+              "th": "วันนี้การบ้านเลขยากจังแม่",
+              "en": "We’ve got such hard sums today, Mum"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "ไม่ยากหรอก แค่ยังไม่รู้จักกัน เดี๋ยวก็สนิท",
+                "en": "They’re not hard, love. You just haven’t been introduced."
+              },
+              "who": "mum",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-date",
+            "label": {
+              "th": "แม่ วันนี้สอบมหาลัยนะ โตแล้ว",
+              "en": "Mum, this is my university exam. I’m grown up"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "...ก็ใช่น่ะสิ แม่รู้หรอก แม่แค่ลองดูว่าแกจำได้ไหม",
+                "en": "...Well, of course it is. I knew that. I was only seeing if YOU remembered."
+              },
+              "who": "mum",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "proctor": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "two-palms",
+            "label": {
+              "th": "อาจารย์ แบมือให้แม่ดูหน่อย ข้างที่จับกันเมื่อกี้",
+              "en": "Show Mum your palm, sir. The one we shook on"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "(อ่านมือเขากลับด้าน) ...อ้าว หนูชื่อเดียวกับลูกครูเลย นั่งข้างกันนะ",
+                "en": "(reading his palm back to front) ...Well! You’ve got the same name as my child. You two sit together."
+              },
+              "who": "mum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proctor": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["shake"]
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "mum",
+          "believed": {
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "พูดจารู้เรื่องนี่... ใครสอนมา",
+                "en": "You do talk sense... Now who taught you that?"
+              },
+              "who": "mum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proctor": 1
+            }
+          },
+          "doubted": {
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "ทำหน้าแบบนี้... โดนครูดุมาล่ะสิ",
+                "en": "That face... Did the teacher tell you off?"
+              },
+              "who": "mum",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "badge",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "บัตรครูของแม่",
+            "en": "Mum’s teacher badge"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หมดอายุสองปีแล้ว หลังบัตรมีรูปเด็ก ป.2 ฟันหลอ เขียนว่า \"มารับ 15.45\"",
+            "en": "Two years out of date. Behind it is a photo of a second-grader with a missing tooth. It says: “fetch at 15.45”"
+          },
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "หน้าโรงเรียนประถม",
+        "en": "Outside the primary school"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้หญิงคนหนึ่งนั่งอยู่บนม้านั่ง กอดไข่สองแผงไว้บนตัก เงาของเธอยาวข้ามลู่วิ่งไปถึงประตูแล้ว",
+            "en": "A woman is sitting on the bench with two trays of eggs on her lap. Her shadow has grown right across the track, as far as the gate."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "หลังโรงเรียนเลิก",
+              "en": "After school"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาแล้วเหรอ! วันนี้ครูปล่อยช้าจัง หิวไหมลูก",
+            "en": "There you are! They kept you late today. Are you hungry, love?"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้น คืนที่นั่งให้คุณ) วันนี้ครูชมหนูตั้งสองรอบแน่ะค่ะ",
+            "en": "(getting up, to give you her seat) She told me “well done” twice today."
+          },
+          "who": "noi-cleaner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "centre"
+              },
+              {
+                "who": "noi-cleaner",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...รอนานไหมแม่",
+            "en": "...Have you been waiting long?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวเดียวเอง แม่นับไข่เล่นไปสี่รอบ ได้ห้าสิบเก้าทุกรอบเลย",
+            "en": "No time at all. I’ve been counting the eggs. Four times. I get fifty-nine every time."
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนม้านั่งข้างๆ เธอ มีไข่ฟองที่หกสิบวางอยู่ ห่อทิชชูไว้ เหมือนเก็บไว้ให้ใคร",
+            "en": "Beside her on the bench lies the sixtieth, wrapped in a tissue, as if she had put it by for somebody."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ปัดเหงื่อที่หน้าผากให้คุณ แบบที่ทำกับเด็กเจ็ดขวบ",
+          "en": "She wipes the sweat from your forehead, the way one does with a child of seven."
+        },
+        "options": [
+          {
+            "id": "take-egg",
+            "label": {
+              "th": "ฟองนี้ของเราเหรอแม่",
+              "en": "Is this one mine, Mum?"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "ของเด็กที่รอเก่งที่สุดจ้ะ... วันนี้แม่ขอเป็นเอง",
+                "en": "It’s for whoever waited best... I think I’ve won it today."
+              },
+              "who": "mum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proctor": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "grown",
+            "label": {
+              "th": "แม่ เราโตแล้วนะ แม่มารับถึงนี่เลยเหรอ",
+              "en": "Mum, I’m grown up. You came all this way?"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "(มองคุณอยู่นาน) ...เออ โตเมื่อไหร่เนี่ย ไม่เห็นบอกแม่",
+                "en": "(looks at you for a long time) ...So you are. When did that happen? Nobody told me."
+              },
+              "who": "mum",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mum",
+          "believed": {
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "พูดเพราะจัง ลูกใครเนี่ย",
+                "en": "What lovely manners. Whose child are you?"
+              },
+              "who": "mum",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "ทำหน้าแบบนี้... สอบไม่ได้ล่ะสิ ไม่เป็นไรลูก",
+                "en": "That face... Did it go badly? Never mind, love."
+              },
+              "who": "mum",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "badge-two",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "บัตรครูของแม่",
+            "en": "Mum’s teacher badge"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หมดอายุสองปีแล้ว หลังบัตรมีรูปเด็ก ป.2 ฟันหลอ เขียนว่า \"มารับ 15.45\"",
+            "en": "Two years out of date. Behind it is a photo of a second-grader with a missing tooth. It says: “fetch at 15.45”"
+          },
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "name": {
+        "th": "ร่มหนึ่งคัน",
+        "en": "One umbrella"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "ที่ห้องสอบ อาจารย์ธนากำลังนับกระดาษคำตอบ ที่ป้ายรถเมล์ ฝนลงมาทีเดียวทั้งฟ้า คุณกับแม่ยกมือขึ้นบังหัว ใช้มือข้างที่มีหมึก",
+            "en": "In the hall, Thana is counting the answer sheets. At the bus stop, the whole sky comes down at once. You put a hand over your head. It is the hand with the ink on it."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "rain",
+            "music": "action",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "at": 0.35
+              },
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 6000,
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "16:20 น.",
+              "en": "16:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งมา) มือค่ะ! มือออ! เก็บมือ!",
+            "en": "(running up) Your hand! Your HAND! Put it away!"
+          },
+          "who": "mind-topstudent",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind-topstudent",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "mind-topstudent",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -20,
+                    "y": 0
+                  },
+                  {
+                    "at": 0.35,
+                    "x": 6,
+                    "y": 0
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "มายด์กางร่ม แต่ไม่ได้กางให้หัวใครเลย เธอกางให้ฝ่ามือคุณ สามคนยืนเปียกล้อมมือข้างเดียว",
+            "en": "Mind puts up her umbrella, though not over anybody’s head. She holds it over your palm. Three people stand there getting soaked, in a ring round one hand."
+          },
+          "stage": {
+            "effects": [],
+            "music": "playful",
+            "shots": ["hand"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กคนนี้กางร่มเก่งนะ เรียนที่ไหนลูก",
+            "en": "She’s good with an umbrella, this one. Which school are you at, dear?"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อึกอัก) คุณแม่คะ... หนูได้ท็อปทุกวิชา แต่หนูไม่รู้ว่าไข่แผงนึงมีกี่ฟองค่ะ",
+            "en": "(with difficulty) Ma’am... I’m top in every subject. But I don’t know how many eggs there are in a tray."
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยัดไข่ทั้งแผงใส่มือมายด์) งั้นนับสิจ๊ะ แม่มีเวลา รถยังไม่มา",
+            "en": "(puts the whole tray in her arms) Then count them, dear. We’ve time. The bus isn’t here."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่ง สอง... (เงยหน้า ตาแดง) ไม่เคยมีใครให้หนูนับช้าๆ เลยค่ะ",
+            "en": "One, two... (looks up, red-eyed) Nobody’s ever let me count slowly before."
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถเมล์เลี้ยวหัวมุมมาแล้ว มายด์นับถึงสิบเจ็ด",
+          "en": "The bus comes round the corner. Mind has got to seventeen."
+        },
+        "options": [
+          {
+            "id": "let-bus-go",
+            "label": {
+              "th": "(โบกให้รถเมล์ผ่านไป)",
+              "en": "(wave the bus on)"
+            },
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "...สิบแปด (ยิ้ม) สิบเก้า",
+                "en": "...Eighteen. (smiles) Nineteen."
+              },
+              "who": "mind-topstudent",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "split-umbrella",
+            "label": {
+              "th": "พอแล้วมายด์ กางให้แม่เราเถอะ",
+              "en": "That’s enough, Mind. Hold it over my mum"
+            },
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้อง แม่ไม่ละลาย หมึกละลาย",
+                "en": "Nonsense. I shan’t run. Ink does."
+              },
+              "who": "mum",
+              "pose": "neutral"
+            },
+            "change": {
+              "inky": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "invite-mind",
+            "label": {
+              "th": "เย็นนี้มากินไข่เจียวบ้านเราไหม",
+              "en": "Come and have an omelette at ours tonight"
+            },
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "ใช้ไข่กี่ฟองคะ... เดี๋ยว! ขอหนูลองเดาเองก่อน",
+                "en": "How many eggs does it take?... No, wait! Let me guess."
+              },
+              "who": "mind-topstudent",
+              "pose": "neutral"
+            },
+            "change": {
+              "proctor": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-line",
+      "name": {
+        "th": "บรรทัดสุดท้าย",
+        "en": "The last line"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "(จับมือคุณหงาย) ไหน เขียนอะไรไว้... ลายมือใครเนี่ย สวยเชียว",
+            "en": "(turning up your palm) Now, what’s all this?... Whose writing is it? It’s very neat."
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไข่ ซื้อแล้ว น้ำปลา... อ้าว ลืมน้ำปลา!",
+            "en": "Eggs, done. Fish sauce... Oh! I forgot the fish sauce!"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "scratch",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "3.5 นี่หมูสับใช่ไหมแม่",
+            "en": "And the 3.5? Minced pork?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมูสับที่ไหน น้ำหนักแกไง วันแรกเลย สามโลครึ่ง... หมอว่าตัวใหญ่ แม่ว่าพอดีมือ",
+            "en": "Pork, indeed! That’s YOU. Your very first day. Three and a half kilos... Big, the doctor said. Just right, I said. You fitted my hands."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่พับแขนเสื้อคุณขึ้น บรรทัดสุดท้ายเลือนไปครึ่งหนึ่งแล้ว มันเป็นชื่อของคุณ",
+            "en": "She turns back your cuff. Half of the last line has run. It is your name."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านออกเสียง ช้าๆ เหมือนขานชื่อหน้าห้อง) ...มาหรือเปล่า",
+            "en": "(reads it out slowly, as if calling the register) ...Are you here today?"
+          },
+          "who": "mum",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มา",
+            "en": "...Here."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาลูกลื่นของแม่ยังเหน็บอยู่ในมวยผม",
+          "en": "Her ballpoint is still stuck through the bun in her hair."
+        },
+        "options": [
+          {
+            "id": "her-hand",
+            "label": {
+              "th": "ยื่นมือมาแม่ ตาเราเขียนบ้าง",
+              "en": "Give me your hand, Mum. My turn to write"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยื่นมือให้ เหมือนเด็กรอตรวจเล็บ) เขียนสวยๆ นะ แม่จะให้คะแนน",
+                "en": "(holds it out like a child having her nails checked) Neatly, please. I’ll be marking it."
+              },
+              "who": "mum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "inky": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "red-rings",
+            "label": {
+              "th": "พรุ่งนี้ที่วงแดงไว้... เราไปด้วยนะแม่",
+              "en": "Tomorrow, with the red rings round it... I’m coming with you"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(นานมาก) ...แม่ไม่ได้ลืมบอกหรอกนะ แม่แค่ยังไม่อยากบอก",
+                "en": "(a very long silence) ...I didn’t forget to tell you, love. I just didn’t want to yet."
+              },
+              "who": "mum",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "inky": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["calendar"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fish-sauce",
+            "label": {
+              "th": "ไป ไปซื้อน้ำปลากัน",
+              "en": "Come on. Let’s go and get that fish sauce"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สิบสองบาทนะ เกินนั้นแม่ไม่เอา แม่จำได้",
+                "en": "Twelve baht. Not one more. That I do remember."
+              },
+              "who": "mum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proctor": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "write-again",
+            "label": {
+              "th": "เขียนทับให้หน่อย เส้นมันจาง",
+              "en": "Go over it again, would you? It’s fading"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียนช้าๆ ทีละตัว ไม่ผิดเลยสักตัว)",
+                "en": "(she writes it slowly, letter by letter) ...There. Not one mistake."
+              },
+              "who": "mum",
+              "pose": "neutral"
+            },
+            "change": {
+              "inky": 5
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "proctor-thana",
+    "backdrop": "backdrop.exam-hall"
+  },
+  "endings": [
+    {
+      "id": "red-rings-end",
+      "title": {
+        "th": "วงแดงสามวง",
+        "en": "Three Red Rings"
+      },
+      "text": {
+        "th": "คุณนั่งข้างแม่หน้าห้องตรวจ หมอให้แม่ลบเลขถอยหลังทีละเจ็ดจากร้อย แม่ตอบถูกหมด แล้วหันมากระซิบว่า \"ข้อนี้แม่สอนเขาเองตอน ป.4\" คุณลงทะเบียนเป็นคนจำไว้ให้",
+        "en": "You sit next to her outside the surgery. The doctor has her count down from a hundred in sevens. She gets them all right, leans over, and whispers: “I taught him that. Fourth grade.” On the form, under “person who will remember”, you write your name."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ถ้าวันไหนแม่ขานชื่อผิด... แกก็ตอบว่ามาไปก่อนนะ",
+            "en": "If one day I call out the wrong name... just say “here” anyway, will you?"
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มา",
+            "en": "Here."
+          },
+          "who": "you",
+          "stage": {
+            "ms": 3800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["red-rings"]
+      },
+      "backdrop": "backdrop.nurse-room"
+    },
+    {
+      "id": "her-palm",
+      "title": {
+        "th": "มือของแม่",
+        "en": "Her Palm"
+      },
+      "text": {
+        "th": "ทุกเช้าคุณกับแม่ผลัดกันเขียน บนมือแม่มีเบอร์โทร ทางกลับบ้าน กับชื่อคุณ บนมือคุณมีไข่ น้ำปลา กับเลข 3.5 ผลสอบออกมา คุณได้ C+ แม่ให้ A เพราะลายมือดีขึ้น",
+        "en": "Every morning you take turns. On her palm: a phone number, the way home, and your name. On yours: eggs, fish sauce, and 3.5. You get a C plus in calculus. She gives you an A. Your handwriting has improved."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เบอร์นี้... โทรไปแล้วใครรับ",
+            "en": "And this number... Who answers when I ring it?"
+          },
+          "who": "mum",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่ตัวหนักสามโลครึ่ง",
+            "en": "Somebody who weighs three and a half kilos."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["her-hand"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "her-hand-writing",
+      "title": {
+        "th": "ลายมือแม่",
+        "en": "In Her Hand"
+      },
+      "text": {
+        "th": "คุณไม่ล้างมือข้างนั้นสามวัน วันที่สี่คุณยื่นฝ่ามือให้ช่างสักดู \"เอาตามนี้เลย ทุกเส้น\" แม่มารับตอนเลิก ใส่แว่นอ่านช้าๆ แล้วไม่ได้ดุสักคำ",
+        "en": "You don’t wash that hand for three days. On the fourth you hold it out to a tattooist: “Just like that. Every line.” When she comes to fetch you she puts on her glasses and reads it slowly, and does not scold you at all."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...น้ำปลาก็สักด้วยเหรอลูก",
+            "en": "...Did they have to do the fish sauce as well, love?"
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["write-again"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "walked",
+      "title": {
+        "th": "F ที่ไม่เสียดาย",
+        "en": "An F Worth Having"
+      },
+      "text": {
+        "th": "ข้อสิบสองไม่มีข้อยกเว้น คุณต้องลงเรียนใหม่เทอมหน้า ในรายงานคุมสอบช่องเหตุผล อาจารย์ธนาเขียนไว้คำเดียวว่า \"ถูกต้อง\" มายด์มาเรียนเป็นเพื่อนทั้งที่ได้ A แล้ว เธอบอกว่าอยากรู้เรื่องไข่",
+        "en": "Rule twelve has no exceptions, and next term you take calculus again. In the proctor’s report, under “reason for leaving”, there is one word: “Correct.” Mind comes to every class with you, though she already has her A. She says she wants to learn about eggs."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่คุณ... ฝากฉันซื้ออะไรบ้างไหมคะ อะไรก็ได้",
+            "en": "Does your mum... need me to buy her anything? Anything at all?"
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["walk-out"]
+      },
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
+      "id": "long-toilet",
+      "title": {
+        "th": "ห้องน้ำที่ไกลที่สุด",
+        "en": "The Farthest Toilet"
+      },
+      "text": {
+        "th": "รายงานคุมสอบ: \"15:33 ถึง 16:00 น. ผู้เข้าสอบไปห้องน้ำ มีผู้คุมไปด้วยตามข้อเก้า พบไข่ 60 ฟอง ไม่พบสิ่งผิดปกติ\" คุณได้ B ข้อสามได้เต็ม มีคราบไข่ติดที่มุมกระดาษ",
+        "en": "The proctor’s report: “15:33 to 16:00. Candidate visited the toilet, accompanied under rule nine. Found: 60 eggs. Found nothing irregular.” You get a B, and full marks for question three. There is a trace of egg on one corner."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อเก้า แก้ไขเพิ่มเติม... \"ห้องน้ำ ให้หมายความรวมถึงแม่\" ผมเสนอที่ประชุมแล้วครับ",
+            "en": "Rule nine, amended... “The word ‘toilet’ shall include mothers.” I have put it to the board."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toilet"]
+      },
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
+      "id": "egg-theorem",
+      "title": {
+        "th": "ทฤษฎีบทไข่กลิ้ง",
+        "en": "The Rolling Egg Theorem"
+      },
+      "text": {
+        "th": "ข้อสอบปีถัดมา ข้อสาม: \"ไข่ 2×30 ฟอง กลิ้งจากโต๊ะนาทีละ t ฟอง แม่จะมาเห็นตอนไหน\" ทั้งคณะตอบไม่ได้ ผู้แต่งร่วมคือครูเกษียณคนหนึ่ง ค่าลิขสิทธิ์จ่ายเป็นน้ำปลา",
+        "en": "Next year’s paper, question three: “2×30 eggs roll off a table at t eggs a minute. When does Mother walk in?” Nobody in the faculty can solve it. The co-author is a retired schoolteacher. Her royalties are paid in fish sauce."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณแม่บอกว่าผมลืมใส่หน่วยครับ",
+            "en": "Your mother says I forgot the unit."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หักหนึ่งคะแนนจ้ะ",
+            "en": "One mark off, dear."
+          },
+          "who": "mum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "proctor",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "washed",
+      "title": {
+        "th": "มือที่ล้างแล้ว",
+        "en": "A Clean Hand"
+      },
+      "text": {
+        "th": "คืนนั้นคุณล้างจาน พอนึกได้ มือก็สะอาดแล้ว เช้าต่อมาแม่จับมือคุณเขียนใหม่ ไข่ น้ำปลา 3.5 ถึงบรรทัดสุดท้าย ปากกาหยุด แม่เงยหน้ายิ้มให้คุณ รอให้ใครสักคนใบ้",
+        "en": "That night you do the dishes, and by the time you think of it your hand is clean. In the morning she takes it and begins again. Eggs. Fish sauce. 3.5. At the last line the pen stops. She looks up and smiles at you, waiting for a hint."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) ...เดี๋ยวสะกดให้นะแม่",
+            "en": "(whispering) ...I’ll spell it for you, Mum."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ฝ่ามือ",
+        "en": "palm"
+      },
+      {
+        "th": "ไข่",
+        "en": "eggs"
+      },
+      {
+        "th": "แม่",
+        "en": "mum"
+      },
+      {
+        "th": "น้ำปลา",
+        "en": "fish sauce"
+      },
+      {
+        "th": "ข้อสอบ",
+        "en": "exam"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ลอก",
+        "en": "copy"
+      },
+      {
+        "th": "โพย",
+        "en": "cheat"
+      },
+      {
+        "th": "โกง",
+        "en": "crib"
+      },
+      {
+        "th": "บังเอิญ",
+        "en": "coincidence"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "red-rings-end": {
+      "th": "เมื่อเช้า ที่บ้าน มีอะไรบางอย่างที่แม่วงไว้ แล้วขีดฆ่า",
+      "en": "At home this morning there was something she had circled, and crossed out"
+    },
+    "her-palm": {
+      "th": "คนที่ถูกเขียนให้มาตลอด ลองขอปากกาดูบ้าง",
+      "en": "All your life she has written on your hand. Ask for the pen"
+    },
+    "her-hand-writing": {
+      "th": "ถ้าเส้นมันจาง ก็ขอให้คนเขียนเขียนอีกรอบ",
+      "en": "If it is fading, ask whoever wrote it to write it again"
+    },
+    "walked": {
+      "th": "บางข้อ วางปากกาคือคำตอบ",
+      "en": "To some questions, putting down the pen is the answer"
+    },
+    "long-toilet": {
+      "th": "ระเบียบทุกข้อมีประตูหลังบ้าน ถ้าคนถือกุญแจอยากเปิด",
+      "en": "Every rule has a back door, if whoever holds the key is willing"
+    },
+    "egg-theorem": {
+      "th": "ทำให้ผู้คุมสอบรักตัวเลขบนมือคุณ",
+      "en": "Make the proctor fall in love with the numbers on your hand"
+    },
+    "washed": {
+      "th": "ปล่อยให้หมึกหายไปเฉยๆ",
+      "en": "Simply let the ink go"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-grandma-dentures-canal",
+    "line": {
+      "th": "ยายโทรเข้ามือแม่ เสียงฟังไม่ชัดเลยสักคำ เหมือนคนไม่มีฟัน แล้วมีเสียงน้ำดังจ๋อม",
+      "en": "Granny rings, and you can’t make out a word of it. She sounds as if she had no teeth. Then there is a splash"
+    }
+  }
+}

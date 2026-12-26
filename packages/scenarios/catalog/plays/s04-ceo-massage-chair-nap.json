@@ -1,0 +1,3147 @@
+{
+  "title": {
+    "th": "เก้าอี้นวดท่านประธาน",
+    "en": "The Chairman’s Massage Chair"
+  },
+  "tagline": {
+    "th": "ตีสอง ตึกสามสิบสองชั้น มีคนนอนไม่หลับอยู่สองคน",
+    "en": "Two in the morning, thirty-two floors, and two people who cannot sleep"
+  },
+  "synopsis": {
+    "th": "คุณแค่เอาแฟ้มด่วนขึ้นไปส่งตอนตีหนึ่ง แล้วเก้าอี้นวดของท่านประธานก็ทำให้คุณหลับ ตื่นมาอีกที ท่านยืนถือกาแฟอยู่ปลายเท้า กาแฟเย็นแล้ว",
+    "en": "You only came up to deliver an urgent file. Then the chairman’s massage chair put you to sleep. Now he is standing at your feet with a cup of coffee. The coffee is cold."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "chairman-wiwat",
+      "name": {
+        "th": "ท่านประธานวิวัฒน์",
+        "en": "Chairman Wiwat"
+      },
+      "portrait": "character.chairman",
+      "about": {
+        "th": "พูดช้า ประโยคสั้น ไม่เคยขึ้นเสียง ความเงียบของท่านเคยทำให้คนลาออกมาแล้วสามคน",
+        "en": "Slow, short sentences, never a raised voice. Three people have resigned because of his silences"
+      },
+      "secret": {
+        "th": "ไม่ได้หลับยาวมาสองปี และคิดว่านาฬิกาตัวเองเสีย",
+        "en": "Has not slept a night through in two years, and thinks that his watch is broken"
+      }
+    },
+    {
+      "id": "ally-poon",
+      "name": {
+        "th": "ปูน ฝ่ายไอที",
+        "en": "Poon from IT"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "รู้รหัสผ่านทุกเครื่องในตึก หลับได้ทุกที่ ให้คำปรึกษาได้ทั้งที่ยังไม่ตื่น",
+        "en": "Knows every password in the tower, sleeps anywhere, gives advice without waking up"
+      },
+      "secret": {
+        "th": "แอบเปิดแอร์ห้องเซิร์ฟเวอร์เย็นกว่าที่เครื่องต้องการ สององศา สำหรับห่มผ้า",
+        "en": "Keeps the server room two degrees colder than the servers need. It is better for blankets"
+      }
+    },
+    {
+      "id": "gossip-nok",
+      "name": {
+        "th": "พี่นก เลขาฯ",
+        "en": "Nok the Secretary"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "รู้ทุกเรื่องก่อนเรื่องจะเกิด ขึ้นต้นทุกประโยคด้วย \"พี่ไม่ได้อยากยุ่งนะคะ\"",
+        "en": "Knows everything before it happens. Begins every sentence with “I don’t want to interfere”"
+      },
+      "secret": {
+        "th": "เช็ดเก้าอี้ตัวนั้นทุกเย็นมาสองปี ไม่เคยบอกใคร",
+        "en": "Has wiped that chair every evening for two years, and told nobody"
+      }
+    },
+    {
+      "id": "guard-sak",
+      "name": {
+        "th": "ลุงศักดิ์ ยามกะดึก",
+        "en": "Uncle Sak, the Night Guard"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ยืนยันว่าเฝ้าตึกด้วยหู ไม่ใช่ด้วยตา จึงหลับตาได้",
+        "en": "Insists that he guards by ear, so his eyes may rest"
+      },
+      "secret": {
+        "th": "เคยมีคนลงมาเล่นหมากฮอสด้วยทุกคืน กระดานยังตั้งค้างอยู่",
+        "en": "Somebody used to come down every night and play draughts with him. The board is still set up"
+      }
+    },
+    {
+      "id": "mover-dam",
+      "name": {
+        "th": "พี่ดำ ทีมขนย้าย",
+        "en": "Dam the Mover"
+      },
+      "portrait": "character.moto-rider",
+      "about": {
+        "th": "มาก่อนเวลาเสมอ ร่าเริงเกินตีห้า",
+        "en": "Always early. Far too cheerful for five in the morning"
+      },
+      "secret": {
+        "th": "ขนของที่คนอยากทิ้งมาสิบปี ดูออกว่าใครไม่ได้อยากทิ้งจริง",
+        "en": "Has hauled away unwanted things for ten years, and can tell when they are not unwanted"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "ease",
+      "label": {
+        "th": "ท่านสบายใจ",
+        "en": "His ease"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "calm",
+      "about": {
+        "th": "ขึ้นเมื่อเข้าใจว่าทำไมท่านถึงง่วง",
+        "en": "Rises when you see why the boss is so tired"
+      }
+    },
+    {
+      "id": "rumour",
+      "label": {
+        "th": "ข่าวลือทั้งตึก",
+        "en": "Rumours in the tower"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อพูดอะไรให้ทั้งตึกเอาไปลือ",
+        "en": "Rises when you give the building something to talk about"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shoes",
+      "name": {
+        "th": "ห้องประธาน ชั้น 32",
+        "en": "The chairman’s office, 32nd floor"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "สิ่งแรกที่คุณเห็นคือรองเท้าหนังคู่หนึ่ง เงาวับ ไม่ขยับ และดูเหมือนจะอยู่ตรงนั้นมานานแล้ว",
+            "en": "The first thing you see is a pair of leather shoes. Polished. Not moving. They seem to have been there for some time."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 4600,
+            "card": {
+              "th": "02:10 น.",
+              "en": "2:10 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครืด... ครืด... คุณนึกว่าเป็นเสียงเก้าอี้นวด จนมันหยุดพร้อมกับที่คุณตื่น",
+            "en": "Rrrr... rrrr... You take it for the massage chair, until it stops at the very moment you wake up."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าเพิ่งลุกครับ... มันจับน่องคุณอยู่",
+            "en": "Don’t get up... It has you by the calves."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านประธาน... ยืนอยู่นานหรือยัง",
+            "en": "Mr. Chairman... Have you been standing there long?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองแก้วในมือ) ตอนมา กาแฟแก้วนี้ยังร้อนครับ",
+            "en": "(looks into his cup) When I came, this coffee was hot."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้โกรธนะครับ ผมแค่อยากเข้าใจ",
+            "en": "I’m not angry. I would only like to understand."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านจิบกาแฟเย็นๆ รอ เก้าอี้บีบน่องคุณอีกหนึ่งที",
+          "en": "He sips his cold coffee and waits. The chair gives your calves another squeeze."
+        },
+        "options": [
+          {
+            "id": "testing",
+            "label": {
+              "th": "ฝ่ายทดสอบเก้าอี้ กำลังทดสอบขั้นลึก",
+              "en": "Chair Testing Department. This was the deep test"
+            },
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "บริษัทเรามีฝ่ายนี้ด้วย... ดีครับ ผมกำลังต้องการพอดี",
+                "en": "We have such a department?... Good. I happen to need one."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "heavy-file",
+            "label": {
+              "th": "เอาแฟ้มด่วนมาส่ง แฟ้มมันหนัก เลยพักหน่อย",
+              "en": "I was delivering an urgent file. It was heavy, so I took a rest"
+            },
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "(ยกแฟ้มขึ้นด้วยสองนิ้ว) สามแผ่นครับ",
+                "en": "(lifts the file with two fingers) Three sheets of paper."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "it-started",
+            "label": {
+              "th": "เก้าอี้มันเริ่มก่อน",
+              "en": "The chair started it"
+            },
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "แปลกนะครับ... สองปีมานี้ มันไม่เคยเริ่มกับใครเลย",
+                "en": "How odd... In two years it has never started anything with anybody."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "chairman-wiwat",
+          "believed": {
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "...ฟังขึ้นครับ ผมเคยฟังเหตุผลที่แย่กว่านี้ จากกรรมการทั้งชุด",
+                "en": "...That will do. I have heard worse from an entire board."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "ครับ... (จิบ) ...ครับ",
+                "en": "I see... (sips) ...I see."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "red-button",
+          "asset": "prop.red-button",
+          "name": {
+            "th": "ปุ่มแดงข้างเก้าอี้",
+            "en": "The red button beside the chair"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ปุ่มอื่นใหม่เอี่ยม แต่ปุ่มนี้สีลอกเป็นรอยนิ้วโป้ง ลื่นมือ เหมือนมีคนกดมาหลายพันครั้ง",
+            "en": "All the others are like new. This one is worn smooth, in the shape of a thumb, as if it had been pressed thousands of times"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "urgent-file",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "แฟ้มด่วนที่พี่นกฝากมาส่ง",
+            "en": "The urgent file Nok gave you"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าปกประทับ \"ด่วนที่สุด\" ข้างในมีกระดาษสามแผ่น ว่างเปล่าทั้งสามแผ่น",
+            "en": "The cover is stamped MOST URGENT. Inside are three sheets of paper. All three are blank"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "name": {
+        "th": "ห้องประธาน ข้างเก้าอี้",
+        "en": "The chairman’s office, by the chair"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าอี้ปล่อยน่องขวา คิดดูอีกที แล้วยังไม่ปล่อยน่องซ้าย",
+            "en": "The chair lets go of your right calf, thinks about it, and keeps the left."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["drop"]
+          }
+        },
+        {
+          "say": {
+            "th": "หกโมงเช้า จะมีรถมารับเก้าอี้ตัวนี้ไปทิ้งครับ ผมเซ็นไปแล้ว",
+            "en": "At six, a truck is coming to take this chair to the dump. I have signed for it."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทิ้ง? ตัวนี้เนี่ยนะ",
+            "en": "The dump? This one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในตึกนี้มีคุณคนเดียวที่เคยนั่ง ฉะนั้นคุณคือฝ่ายทดสอบเก้าอี้ครับ... ตีห้าครึ่ง ขอรายงาน ว่าควรเก็บ หรือควรทิ้ง",
+            "en": "You are the only person in this building who has sat in it. So you are the Chair Testing Department... I’d like a report by half past five. Keep it, or not."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดนาฬิกาส่งให้) แล้วฝากไอทีดูนี่ด้วยครับ มันเสีย มันบอกว่าคืนนี้ผมหลับไปสี่สิบนาที",
+            "en": "(takes off his watch) And have IT look at this, would you. It’s broken. It says that I slept for forty minutes tonight."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนแก้มซ้ายของท่าน มีรอยเป็นลายเดียวกับพรม",
+            "en": "On his left cheek there is a mark, in exactly the pattern of the carpet."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านยื่นมือให้จับ เป็นการรับงานที่คุณไม่ได้สมัคร",
+          "en": "He holds out his hand. You are about to shake on a job you never applied for."
+        },
+        "options": [
+          {
+            "id": "overtime",
+            "label": {
+              "th": "ได้ แต่ฝ่ายทดสอบคิดค่าล่วงเวลานะ",
+              "en": "Fine. But my department charges overtime"
+            },
+            "next": "server",
+            "reply": {
+              "say": {
+                "th": "ผมก็อยู่ล่วงเวลาครับ... สองปีแล้ว",
+                "en": "So do I... For two years now."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-dump",
+            "label": {
+              "th": "ถามก่อน ของดีขนาดนี้ จะทิ้งทำไม",
+              "en": "First tell me: why throw out something this good?"
+            },
+            "next": "server",
+            "reply": {
+              "say": {
+                "th": "...มันกินที่ครับ",
+                "en": "...It takes up room."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "leg-first",
+            "label": {
+              "th": "รับ แต่ช่วยบอกมันปล่อยขาซ้ายก่อน",
+              "en": "Deal. But tell it to give me my left leg back"
+            },
+            "next": "server",
+            "reply": {
+              "say": {
+                "th": "(พูดกับเก้าอี้) พอแล้วครับ... (มันปล่อยทันที)",
+                "en": "(to the chair) That will do... (it lets go at once)"
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "server",
+      "name": {
+        "th": "ห้องเซิร์ฟเวอร์",
+        "en": "The server room"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้โต๊ะมีผ้าห่มลายเป็ดหนึ่งก้อน แปะป้ายไว้ว่า \"กำลังอัปเดต ห้ามปิดเครื่อง\"",
+            "en": "Under the desk lies a rolled-up blanket with a sign on it: “Updating. Do not switch off.”"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["drop"],
+            "card": {
+              "th": "02:35 น.",
+              "en": "2:35 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ลืมตา) ...ลองปิดแล้วเปิดใหม่หรือยังครับ",
+            "en": "(eyes shut) ...Have you tried turning it off and on again?"
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-poon",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "mutter",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปูน นี่คน ไม่ใช่เครื่อง",
+            "en": "Poon, I’m a person, not a machine."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นลองปิดแล้วไม่ต้องเปิดครับ... ผมทำอยู่ ดีมาก",
+            "en": "Then try off, and leave it... I’m doing it now. Very good."
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เอานาฬิกาแนบหู) ไม่เสียครับ ตีหนึ่งครึ่งถึงตีสองสิบ หัวใจช้า หายใจลึก... คนใส่หลับสนิทเลย",
+            "en": "(holds the watch to his ear) Not broken. Half past one to ten past two, slow heart, deep breath... Whoever wore this was fast asleep."
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วก่อนหน้านั้น... เจ็ดร้อยกว่าคืน ไม่มีคืนไหนเกินสองชั่วโมงเลย คนนี้เขาอยู่ได้ไงอะครับ",
+            "en": "And before that... seven hundred nights, never more than two hours. How is this person still standing?"
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปูนลืมตาข้างหนึ่ง ซึ่งสำหรับปูนถือว่าตื่นเต้นมาก",
+          "en": "Poon opens one eye. For Poon that is wild excitement."
+        },
+        "options": [
+          {
+            "id": "ask-guard",
+            "label": {
+              "th": "ไปถามลุงยาม คนเฝ้าตึกเห็นทุกอย่าง",
+              "en": "I’ll ask the guard. He sees everything"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "ลุงศักดิ์หลับเก่งกว่าผมอีกครับ... ผมนับถือ",
+                "en": "Uncle Sak is a better sleeper than I am... I look up to him."
+              },
+              "who": "ally-poon",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "call-nok",
+            "label": {
+              "th": "โทรหาพี่นก ตีสองครึ่งแล้ว จะตื่นไหมนะ",
+              "en": "I’ll ring Nok. Half past two... Would she be up?"
+            },
+            "next": "study",
+            "reply": {
+              "say": {
+                "th": "พี่นกไม่หลับหรอกครับ พี่นกแค่พักตา จากเรื่องคนอื่น",
+                "en": "Nok doesn’t sleep. She just rests her eyes from other people’s business."
+              },
+              "who": "ally-poon",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cctv",
+      "name": {
+        "th": "ห้องยาม ชั้นล่าง",
+        "en": "The guard room, ground floor"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(หลับตา) ใครเดินลากเท้าซ้าย... เพิ่งโดนอะไรหนีบมาสิท่า",
+            "en": "(eyes closed) Somebody’s dragging the left foot... Something’s had you by the leg."
+          },
+          "who": "guard-sak",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "guard-sak",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงหลับอยู่นี่",
+            "en": "You were asleep."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงเฝ้าด้วยหู ตามันแค่ของประดับ",
+            "en": "I guard by ear. The eyes are for show."
+          },
+          "who": "guard-sak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนโต๊ะมีกระดานหมากฮอส เล่นค้างไว้กลางเกม ฝุ่นจับทุกตัว ยกเว้นขอบกระดานที่มีคนเช็ด",
+            "en": "On his desk is a draughts board, stopped in the middle of a game. There is dust on every piece, but somebody has wiped the edge."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าแตะนะ ตาเขาเดิน... คุณอรน่ะ ลงมาเล่นกับลุงทุกคืน ระหว่างรอ",
+            "en": "Don’t touch. It’s her move... Khun Orn. Came down for a game every night, while she was waiting."
+          },
+          "who": "guard-sak",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลืมตาเป็นครั้งแรก) เขาโกงด้วย เก่งมาก",
+            "en": "(opens his eyes for the first time) She cheated, too. Beautifully."
+          },
+          "who": "guard-sak",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงศักดิ์เลื่อนเก้าอี้ฝั่งตรงข้ามให้นิดหนึ่ง แล้วก็เลื่อนกลับ",
+          "en": "Uncle Sak pushes the opposite chair out a little. Then he pulls it in again."
+        },
+        "options": [
+          {
+            "id": "who-waits",
+            "label": {
+              "th": "รอใครเหรอ",
+              "en": "Waiting for whom?"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "ก็รอคนที่บอกว่า \"แป๊บเดียว\" สิ",
+                "en": "For somebody who said “I won’t be a minute”."
+              },
+              "who": "guard-sak",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "move-hers",
+            "label": {
+              "th": "ตานี้เดินแทนได้ไหม เดี๋ยวโกงให้ด้วย",
+              "en": "Can I play her move? I’ll cheat for her"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะไม่ออกเสียง) ...เอาไว้ก่อนเถอะ ลุงกำลังจะแพ้พอดี",
+                "en": "(laughs without a sound) ...Leave it for now. I was just about to lose."
+              },
+              "who": "guard-sak",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "night-camera",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "กล้องหน้าห้องประธาน 01:30 น.",
+            "en": "The camera outside his office, 1:30 AM"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 15,
+          "note": {
+            "th": "ท่านยืนฟังเสียงกรนของคุณอยู่ที่ประตู ห้านาที แล้วเดินเข้าไป ลงนอนบนพรมข้างเก้าอี้ ทั้งชุดสูท",
+            "en": "He stands at the door for five minutes, listening to you snore. Then he goes in and lies down on the carpet beside the chair, suit and all"
+          },
+          "act": "watch"
+        },
+        {
+          "id": "logbook",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเข้าออกหลังสี่ทุ่ม",
+            "en": "The after-ten register"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"ส่งแฟ้มด่วน ชั้น 32\" ยี่สิบสามคน คนละแผนก ทุกคนขึ้นไปห้านาที แล้ววิ่งลงมา คนสุดท้ายคือคุณ ยังไม่ลงมา",
+            "en": "“Urgent file, 32nd floor.” Twenty-three people, all from different departments. Every one was up there for five minutes and came down running. The last is you: not down yet"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "name": {
+        "th": "ห้องเก็บของเก่า หลังห้องประธาน",
+        "en": "The old room behind his office"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ไม่ได้อยากยุ่งนะคะ... แต่กุญแจอยู่ใต้แจกันค่ะ",
+            "en": "I don’t want to interfere... But the key is under the vase."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "back-left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรายังไม่ได้บอกเลยว่าโทรมาทำไม",
+            "en": "I haven’t said what I’m calling about."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตู้ที่สามค่ะ ชั้นล่าง... แล้วเมื่อกี้หลับสบายไหมคะ",
+            "en": "Third cupboard, bottom shelf... And did you sleep well?"
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่รู้ได้ไงว่าหลับ",
+            "en": "How do you know I slept?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฮัลโหล? สัญญาณไม่ดีเลยค่ะ ครืดๆ ครืดๆ",
+            "en": "...Hello? Such a bad line. Crackle, crackle."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ผ้าคลุมในตู้ที่สาม มีจักรเย็บผ้าเก่าหนึ่งตัว ด้ายสีแดงยังร้อยเข็มค้างอยู่",
+            "en": "In the third cupboard, under a cloth, stands an old sewing machine. There is still red thread in the needle."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4400,
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะจักรมีรอยบุ๋มเล็กๆ สองรอย ห่างกันเท่าข้อศอกสองข้าง",
+          "en": "There are two small hollows in the wood, as far apart as a pair of elbows."
+        },
+        "options": [
+          {
+            "id": "sit-there",
+            "label": {
+              "th": "(ลองเอาข้อศอกวาง) ...หลังแข็งแน่ๆ คนนี้",
+              "en": "(try them for size) ...Whoever this was, her back must have hurt"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "ถ้านั่งท่านี้สักยี่สิบปี ใครก็อยากได้เก้าอี้ดีๆ สักตัว",
+                "en": "Twenty years like this, and anybody would want a good chair."
+              }
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "call-back",
+            "label": {
+              "th": "(โทรกลับ) พี่นก สัญญาณดีแล้ว จักรนี้ของใคร",
+              "en": "(ring back) Nok, the line’s fine now. Whose machine is this?"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "ของคนที่สอนพี่เย็บกระดุมค่ะ... ครืดๆ",
+                "en": "It belonged to the one who taught me to sew on a button... Crackle."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "shop-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปถ่ายหน้าห้องแถว",
+            "en": "A photo outside a shophouse"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หนุ่มสาวสองคนกับจักรหนึ่งตัว หลังรูปเขียนว่า \"เปิดร้านวันแรก เขาบอกว่าอีกสิบห้านาทีจะพาไปกินข้าว ตอนนี้สามทุ่ม\"",
+            "en": "A young couple and one sewing machine. On the back: “First day of business. He says in fifteen minutes he’ll take me to dinner. It is now nine at night”"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "noodles",
+      "name": {
+        "th": "ห้องครัวผู้บริหาร ตีสามสิบนาที",
+        "en": "The executive pantry, 3:10"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านประธานยืนอยู่หน้าตู้เย็น อ่านฝาบะหมี่ถ้วยเหมือนอ่านสัญญา",
+            "en": "The chairman stands by the open fridge, reading the lid of a noodle cup as if it were a contract."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "03:10 น.",
+              "en": "3:10 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"เปิดฝาถึงเส้นประ\"... มันมีสองเส้นครับ ฝ่ายไหนรับผิดชอบเรื่องนี้",
+            "en": "“Open lid to dotted line”... There are two lines. Which department is responsible for this?"
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเติมน้ำร้อนให้ สามนาทีไม่มีใครพูดอะไร แล้วก็ครบสามนาที ท่านยังไม่แตะ",
+            "en": "You pour the water. For three minutes nobody says a word. Then the three minutes are up. He does not touch it."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออีกสิบห้านาทีครับ",
+            "en": "Another fifteen minutes, please."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันจะอืดนะ",
+            "en": "It’ll go soggy."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ขอโทษครับ มันติดปาก",
+            "en": "...Forgive me. It’s a habit of speech."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านกินจนหมดถ้วย ล้างตะเกียบเอง หยิบแก้วน้ำลงมาสองใบ แล้วเก็บกลับขึ้นไปหนึ่ง",
+            "en": "He eats every noodle, washes his own chopsticks, takes down two glasses, and puts one back."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "\"คุณล่ะครับ\" ท่านถามอ่างล้างจาน \"ทำไมถึงไม่ได้นอนอยู่บ้าน\"",
+          "en": "“And you?” he asks the sink. “Why are you not asleep at home?”"
+        },
+        "options": [
+          {
+            "id": "drums",
+            "label": {
+              "th": "ห้องข้างบนซ้อมกลอง ไม่เคยจบเพลงสักที",
+              "en": "The upstairs neighbour plays the drums. Never finishes a song"
+            },
+            "next": "test",
+            "reply": {
+              "say": {
+                "th": "แล้วคืนที่เขาไม่ซ้อมล่ะครับ... หลับไหม",
+                "en": "And on nights when he doesn’t play... do you sleep?"
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tomorrow",
+            "label": {
+              "th": "กลัวพรุ่งนี้ มันมาทุกวันเลย",
+              "en": "I’m scared of tomorrow. There’s one every day"
+            },
+            "next": "test",
+            "reply": {
+              "say": {
+                "th": "ผมเคยสั่งเลื่อนมันแล้วครับ ไม่สำเร็จ",
+                "en": "I once gave orders to have it postponed. It didn’t work."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "too-quiet",
+            "label": {
+              "th": "ที่ห้องมันเงียบไปหน่อย",
+              "en": "It’s a bit too quiet at my place"
+            },
+            "next": "test",
+            "reply": {
+              "say": {
+                "th": "(เช็ดแก้วใบเดียวอยู่นานมาก) ...ครับ มันเงียบไปหน่อย",
+                "en": "(dries the one glass for a very long time) ...Yes. It is, a bit."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "chairman-wiwat",
+          "believed": {
+            "next": "test",
+            "reply": {
+              "say": {
+                "th": "...ผมไม่เคยคิดว่าจะมีคนเข้าใจเรื่องนี้ ในตึกของผมเอง",
+                "en": "...I did not think that anybody would understand. Not in my own building."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            }
+          },
+          "doubted": {
+            "next": "test",
+            "reply": {
+              "say": {
+                "th": "ครับ... ผมก็ตอบหมอแบบนั้นเหมือนกัน",
+                "en": "I see... That is what I tell my doctor, too."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "test",
+      "name": {
+        "th": "ห้องประธาน การทดสอบอย่างเป็นทางการ",
+        "en": "The official test"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "พร้อมครับ เพื่อวิทยาศาสตร์ โหมดหนึ่ง... \"สายลมอ่อน\"",
+            "en": "Ready. For science. Mode one... “Gentle Breeze”."
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "action",
+            "stand": [
+              {
+                "who": "ally-poon",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "03:40 น.",
+              "en": "3:40 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อะ-อะ-อะ อ่อน ตะ-ตรง ไหน ค-ค-ครับ!",
+            "en": "Wh-wh-what is g-g-gentle about th-th-this!"
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "punch",
+                "power": "soft"
+              },
+              {
+                "id": "punch",
+                "power": "soft",
+                "at": 0.3
+              },
+              {
+                "id": "punch",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            },
+            "moves": [
+              {
+                "who": "ally-poon",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.2,
+                    "x": -4,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": -5
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 4,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 5
+                  },
+                  {
+                    "at": 0.6,
+                    "x": -4,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": -5
+                  },
+                  {
+                    "at": 0.8,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0
+                  }
+                ],
+                "jerky": true
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โหมดสอง \"ทุบมะพร้าว\" ไหวไหม",
+            "en": "Mode two, “Coconut”. Can you take it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีคำตอบ ปูนหลับไปตั้งแต่วินาทีที่เก้า มะพร้าวก็ปลุกเขาไม่ได้",
+            "en": "No answer. Poon fell asleep at second nine. Not even the coconut can wake him."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอโน้ตบุ๊กของปูน ประวัติของเก้าอี้ค่อยๆ เลื่อนขึ้นมา ทีละคืน",
+            "en": "On Poon’s laptop the history of the chair comes scrolling up, night after night."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่ที่ประตู) ...เจออะไรไหมครับ",
+            "en": "(from the door) ...Have you found anything?"
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "far-left"
+              },
+              {
+                "who": "ally-poon",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านไม่ก้าวเข้ามา ท่านมองปุ่มแดง ไม่ได้มองคุณ",
+          "en": "He does not come in. He is looking at the red button, not at you."
+        },
+        "options": [
+          {
+            "id": "who-wore",
+            "label": {
+              "th": "ปุ่มแดงนี่ ใครกดจนสีลอก",
+              "en": "This red button. Who wore the paint off it?"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "มันลอกเองครับ... ผมเข้าใจว่าอย่างนั้น",
+                "en": "It came off by itself... So I have always assumed."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "passed",
+            "label": {
+              "th": "ผ่านการทดสอบ ผู้ทดสอบหมดสติอย่างมีความสุข",
+              "en": "It passed. The tester is happily unconscious"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "เขายิ้มด้วยครับ... พนักงานผมไม่ค่อยยิ้มนะ",
+                "en": "He’s smiling... My staff don’t, as a rule."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "self-destruct",
+            "label": {
+              "th": "ปุ่มแดงนี่ทำลายตัวเองหรือเปล่า ขอถามก่อนกด",
+              "en": "Does this red one make it explode? I ask before I press"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "อย่ากดครับ! ...(เบาลง) ...ขอร้องครับ",
+                "en": "Don’t press it! ...(quieter) ...Please."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "chair-log",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "ประวัติการใช้เก้าอี้",
+            "en": "The chair’s history"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "ปุ่มแดง = นวดต่ออีกสิบห้านาที สามปี กดไป 4,380 ครั้ง ทุกคืน คืนละสี่หน ครั้งสุดท้ายเมื่อสองปีก่อน 21:45 น. แล้วไม่มีอีกเลย",
+            "en": "Red button = fifteen more minutes. In three years it was pressed 4,380 times, four times a night, every night. The last time was two years ago, at 21:45. After that, nothing"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้า เหนือชั้น 32",
+        "en": "The roof, above the 32nd floor"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านพาคุณขึ้นดาดฟ้า ลมแรง ทั้งเมืองหลับหมดแล้ว เหลือไฟอยู่ไม่กี่ดวง",
+            "en": "He takes you up to the roof. It is windy. The whole city is asleep, but for a few lights."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "right"
+              }
+            ],
+            "ms": 4600,
+            "card": {
+              "th": "04:05 น.",
+              "en": "4:05 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟเขียวตรงโน้น เคยเป็นห้องแถวของเรา จักรหนึ่งตัว เธอเย็บ ผมขี่รถส่ง",
+            "en": "That green light used to be our shop. One sewing machine. She sewed, I delivered."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอสร้างตึกนี้เสร็จ เธอขึ้นมายืนตรงนี้ แล้วบอกว่า \"สูงจัง... หิว\"",
+            "en": "When this tower was finished she stood right here and said: “So high up... I’m hungry.”"
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมบอกว่า ขออีกสิบห้านาที แล้วจะพาไปกิน... ผมบอกแบบนั้นมาสามสิบปีครับ",
+            "en": "I said, give me fifteen minutes and we’ll go and eat... I said it for thirty years."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วงแรกๆ มันก็สิบห้านาทีจริงๆ นะ",
+            "en": "In the early days it really was fifteen minutes, you know."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลมพัดเนกไทท่านพาดไหล่ ท่านไม่ได้ปัดมันลง",
+          "en": "The wind has thrown his tie over his shoulder. He leaves it there."
+        },
+        "options": [
+          {
+            "id": "she-pressed",
+            "label": {
+              "th": "ปุ่มแดงคือ \"อีกสิบห้านาที\"... เธอกดมันทุกครั้งที่ท่านพูด",
+              "en": "The red one is “fifteen more minutes”... She pressed it every time you said it"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(นานมาก) ...ผมก็นึกว่า มันลอกเอง",
+                "en": "(after a very long time) ...And I thought it had come off by itself."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["chair-log"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "that-night",
+            "label": {
+              "th": "แล้วคืนสุดท้ายล่ะ",
+              "en": "And the last night?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "เธอกลับบ้านไปก่อนครับ... ผมขออีกสิบห้านาที",
+                "en": "She went home ahead of me... I asked for another fifteen minutes."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hungry-too",
+            "label": {
+              "th": "เธอพูดถูกนะ ขึ้นมาแล้วหิวจริง",
+              "en": "She was right, you know. It does make you hungry"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะ สั้นมาก เหมือนลืมไปแล้วว่าทำยังไง) ...ครับ",
+                "en": "(one very short laugh, as if he had forgotten how) ...Yes."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2,
+              "rumour": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ลิฟต์ ขาลง",
+        "en": "The lift, going down"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์เปิดที่ชั้นยี่สิบ พี่นกยืนอยู่ข้างใน พร้อมโจ๊กหกถุง ตอนตีสี่ครึ่ง",
+            "en": "The lift stops at the twentieth floor. There stands Nok, with six bags of hot rice porridge, at half past four in the morning."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "04:30 น.",
+              "en": "4:30 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ไม่ได้มาเช้านะคะ... พี่แค่ยังไม่ได้กลับ",
+            "en": "I’m not in early... I just haven’t left."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เข้ามาใกล้มาก) แล้วพี่ก็ไม่ได้อยากยุ่ง แต่ในรายงานน่ะค่ะ... เขียนว่า \"เก็บ\" นะคะ",
+            "en": "(very close) And I don’t want to interfere, but in that report... write “keep”."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมพี่ถึงแคร์เก้าอี้",
+            "en": "Why do you care about a chair?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่เช็ดมันทุกเย็นค่ะ ปลั๊กพี่ก็เสียบ... ท่านนึกว่ามันเสียบของมันเอง",
+            "en": "I wipe it down every evening. I’m the one who plugs it in... He thinks it does that by itself."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนไปเลยค่ะ ว่าคุณอรสั่งไว้ ว่าให้เก็บ... ท่านไม่กล้าเถียงคุณอรหรอก",
+            "en": "Just write that Khun Orn left word to keep it... He would never argue with her."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกสิบเก้าชั้น โจ๊กหกถุงแกว่งช้าๆ",
+          "en": "Nineteen floors to go. Six bags of porridge swing slowly to and fro."
+        },
+        "options": [
+          {
+            "id": "blank-pages",
+            "label": {
+              "th": "แฟ้มด่วนที่พี่ให้เอามาส่ง ข้างในมันกระดาษเปล่านะ",
+              "en": "That urgent file you gave me. The pages are blank"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "(หุบยิ้มเป็นครั้งแรกในรอบสองปี) ...คุณเป็นคนที่ยี่สิบสามค่ะ และเป็นคนแรกที่ยอมนั่ง",
+                "en": "(stops smiling, for the first time in two years) ...You’re the twenty-third. And the first who sat down."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["urgent-file"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "forge",
+            "label": {
+              "th": "ได้ เดี๋ยวแต่งคำสั่งเสียให้ ขอซึ้งระดับไหน",
+              "en": "All right, I’ll make up her last words. How moving do you want them?"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องซึ้งค่ะ คุณอรพูดห้วน",
+                "en": "Not moving at all. She was rather blunt."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "own-words",
+            "label": {
+              "th": "ขอเขียนเองดีกว่า จากที่หลับมาจริงๆ",
+              "en": "I’d rather write my own. From actual sleep"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "(ยื่นโจ๊กให้หนึ่งถุง) ...งั้นใส่ไข่ให้ค่ะ",
+                "en": "(hands you a bag of porridge) ...Then you get the one with the egg."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้ ก่อนเวลาหนึ่งชั่วโมง",
+        "en": "The lobby, an hour too early"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีตอนเช้าครับ! มารับเก้าอี้! ผมมาก่อนเวลา ผมเป็นคนตื่นเช้า!",
+            "en": "Good morning! Here for the chair! I’m early! I’m a morning person!"
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.0
+              }
+            ],
+            "stand": [
+              {
+                "who": "mover-dam",
+                "spot": "right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "05:00 น.",
+              "en": "5:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตา) ลุงได้ยินเขาตั้งแต่ปากซอยแล้ว",
+            "en": "(eyes closed) I heard him from the end of the road."
+          },
+          "who": "guard-sak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-sak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบสั่งบอกว่าทิ้งนะครับ แต่ผมไม่ทิ้งหรอก เมียผมปวดหลัง เย็บผ้าทั้งวัน",
+            "en": "It says dump on the order. I wouldn’t dump it, though. My wife’s got a bad back. She sews all day."
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงศักดิ์ลืมตา มองคุณ คุณมองลุงศักดิ์",
+            "en": "Uncle Sak opens his eyes and looks at you. You look at Uncle Sak."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["cuts"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รายงานยังไม่ได้เขียนสักบรรทัด พี่ดำกดลิฟต์แล้ว",
+          "en": "You have not written a line of your report. The mover has pressed the button for the lift."
+        },
+        "options": [
+          {
+            "id": "hide-chair",
+            "label": {
+              "th": "(โทรหาปูน) ปูน ตื่น เข็นเก้าอี้หนีเดี๋ยวนี้",
+              "en": "(ring Poon) Poon, wake up. Get that chair out of there, now"
+            },
+            "next": "push",
+            "reply": {
+              "say": {
+                "th": "...ผมนั่งอยู่บนมันครับ",
+                "en": "...I’m still in it."
+              },
+              "who": "ally-poon",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fifteen",
+            "label": {
+              "th": "ขออีกสิบห้านาที",
+              "en": "Give me another fifteen minutes"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "โห พี่พูดเหมือนเจ้าของบ้านทุกหลังเลยครับ",
+                "en": "Ha! That’s what they say in every house I go to."
+              },
+              "who": "mover-dam",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "push",
+      "name": {
+        "th": "ทางเดินชั้น 32",
+        "en": "The corridor, 32nd floor"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าอี้นวดมีล้อ คุณเพิ่งรู้ ปูนยังนั่งอยู่บนนั้น และพื้นทางเดินมันลาดนิดๆ",
+            "en": "A massage chair has wheels. You did not know that. Poon is still in it, and the corridor slopes, very slightly."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-poon",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ละเมอ) เลี้ยวซ้ายครับ... อัปเดตเส้นทางใหม่...",
+            "en": "(in his sleep) Turn left... Finding a new route..."
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            },
+            "moves": [
+              {
+                "who": "ally-poon",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 80
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 4
+                  },
+                  {
+                    "at": 1,
+                    "x": -50,
+                    "y": 0,
+                    "size": 115,
+                    "tilt": -4
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เบรกอยู่ตรงไหน!",
+            "en": "Where’s the brake?!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณกดปุ่มแรกที่คว้าได้ มันไม่ใช่เบรก มันคือโหมดทุบมะพร้าว",
+            "en": "You hit the first button you can reach. It is not the brake. It is “Coconut”."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "punch"
+              },
+              {
+                "id": "punch",
+                "at": 0.4
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์เปิดพอดี เก้าอี้ไหลเข้าไป แล้วหยุดลงนิ่มๆ ที่ปลายรองเท้าหนังคู่หนึ่ง",
+            "en": "The lift opens just in time. The chair rolls in, and comes gently to rest against a pair of leather shoes."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฝ่ายทดสอบ ทดสอบความเร็วด้วยหรือครับ",
+            "en": "...Does your department test for speed as well?"
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปูนกรนเบาๆ ท่านประธานเอียงหูฟัง เหมือนฟังเพลงเก่า",
+          "en": "Poon is snoring softly. The chairman tilts his head, as one does for an old song."
+        },
+        "options": [
+          {
+            "id": "six-km",
+            "label": {
+              "th": "หกกิโลเมตรต่อชั่วโมง ถือว่าประหยัดน้ำมัน",
+              "en": "Six kilometres an hour. Very economical"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ลงในรายงานด้วยนะครับ",
+                "en": "Put it in the report."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "didnt-want",
+            "label": {
+              "th": "ไม่อยากให้มันไป... ก็เลยพามันหนี",
+              "en": "I didn’t want it to go... So we ran away"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "(เอามือวางบนพนัก) ...ครับ ผมก็เคยคิดจะทำ",
+                "en": "(rests his hand on the back of it) ...Yes. I have thought of doing that."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "porridge",
+      "name": {
+        "th": "ล็อบบี้ โจ๊กหกถุง",
+        "en": "The lobby, six bags of porridge"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ดำกินโจ๊กถุงแรกหมดในสี่คำ แล้วนั่งดูใบสั่งงานอยู่นาน",
+            "en": "The mover finishes his porridge in four mouthfuls, and then sits looking at his order sheet for a while."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mover-dam",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-nok",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผมขนของที่คนอยากทิ้งมาสิบปีนะพี่ คนอยากทิ้งจริงเขาไม่ค่อยเขียนอะไร เขาแค่ชี้",
+            "en": "Ten years I’ve been hauling stuff people don’t want. When they really don’t want it, they don’t write. They just point."
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อันนี้เขียนมาครึ่งหน้า \"ยกเบาๆ อย่าลากพื้น ห้ามโดนฝน ปุ่มแดงอย่าให้ใครกด\"",
+            "en": "This one’s half a page. “Lift gently. Don’t drag it. Keep it out of the rain. Let nobody press the red button.”"
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันไปทางผนัง) ...โจ๊กมันร้อนค่ะ",
+            "en": "(turns to face the wall) ...The porridge is hot."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของแบบนี้ ผมไม่เคยขนทันสักที เจ้าของวิ่งตามรถทุกราย",
+            "en": "This sort of thing, I never get it to the end of the road. They always come running after the truck."
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ดำพับใบสั่ง เก็บใส่กระเป๋าเสื้ออย่างดี",
+          "en": "He folds the order sheet and puts it carefully into his breast pocket."
+        },
+        "options": [
+          {
+            "id": "drive-slow",
+            "label": {
+              "th": "งั้นถ้าต้องขน ขับช้าๆ ได้ไหม",
+              "en": "If you do have to take it, could you drive slowly?"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ผมขับเกียร์หนึ่งให้เลยครับ",
+                "en": "For you, first gear all the way."
+              },
+              "who": "mover-dam",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "may-i-have",
+            "label": {
+              "th": "ขอใบสั่งนั่นหน่อย จะแนบไปกับรายงาน",
+              "en": "Let me have that sheet. It’s going in my report"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "เอาไปเลยพี่ ผมท่องได้แล้ว",
+                "en": "Take it. I know it by heart."
+              },
+              "who": "mover-dam",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "name": {
+        "th": "ห้องประชุมบอร์ด ฟ้ายังไม่สว่างดี",
+        "en": "The boardroom, before sunrise"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าอี้ยี่สิบสี่ตัว ว่างยี่สิบสาม ท่านประธานนั่งหัวโต๊ะ ผูกเนกไทใหม่เรียบร้อย",
+            "en": "Twenty-four chairs, and twenty-three of them empty. The chairman sits at the head of the table. He has done his tie again."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dawn",
+            "music": "tense",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "05:30 น.",
+              "en": "5:30 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เชิญฝ่ายทดสอบครับ",
+            "en": "The Testing Department, please."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือคุณมีกระดาษสามแผ่น จากแฟ้มด่วน ด้านหน้าว่าง ด้านหลังก็ว่าง",
+            "en": "You have three sheets of paper in your hand, from the urgent file. The front is blank. So is the back."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้รีบครับ... (มองข้อมือที่ไม่มีนาฬิกา) ...จริงๆ แล้วไม่เคยต้องรีบเลย",
+            "en": "I’m in no hurry... (looks at his bare wrist) ...As it turns out, I never was."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เก็บ หรือทิ้ง ท่านปิดปากกาแล้ววางลง รอฟัง",
+          "en": "Keep it, or let it go? He caps his pen, lays it down, and listens."
+        },
+        "options": [
+          {
+            "id": "orn-said",
+            "label": {
+              "th": "\"คุณอรสั่งไว้ ให้เก็บเก้าอี้ แล้วให้ท่านพักผ่อนเยอะๆ\"",
+              "en": "“Khun Orn left word. The chair is to be kept, and you are to get plenty of rest”"
+            },
+            "next": "marks",
+            "reply": {
+              "say": {
+                "th": "...เธอไม่เคยพูดว่า \"พักผ่อน\" ครับ เธอพูดว่า \"ไปนอนซะ\"",
+                "en": "...She never in her life said “get plenty of rest”. She said “Go to bed”."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": -10
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["forge"]
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "not-broken",
+            "label": {
+              "th": "นาฬิกาไม่ได้เสีย ท่านหลับจริง สี่สิบนาที ข้างเก้าอี้ตัวนั้น",
+              "en": "The watch isn’t broken. You did sleep. Forty minutes, beside that chair"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "...เสียงกรนคุณ ดังมากครับ (เงียบ) ...ผมไม่ได้ยินเสียงคนหลับ มาสองปีแล้ว",
+                "en": "...You snore very loudly. (pause) ...I had not heard anybody sleep for two years."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "keep-it",
+            "label": {
+              "th": "เก็บ มันรอเก่ง ของที่รอเก่งมีไม่เยอะ",
+              "en": "Keep it. It’s good at waiting. Not many things are"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "ครับ... มันเรียนมาจากคนเก่ง",
+                "en": "Yes... It learned from the best."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "let-go",
+            "label": {
+              "th": "ให้มันไป แต่ไม่ใช่ไปกองขยะ ไปหาคนปวดหลัง",
+              "en": "Let it go. Not to the dump, though. To somebody with a bad back"
+            },
+            "next": "marks",
+            "reply": {
+              "say": {
+                "th": "...เมียคุณคนขับรถ เย็บผ้าใช่ไหมครับ ผมได้ยินเขาคุยกันจากชั้นสามสิบสอง",
+                "en": "...The driver’s wife sews, doesn’t she? I could hear him from the thirty-second floor."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "chairman-wiwat",
+          "believed": {
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "(เขียนบนกระดาษเปล่าหนึ่งคำ แล้วพับเก็บ) ...อนุมัติครับ",
+                "en": "(writes one word on the blank sheet, and folds it away) ...Approved."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            }
+          },
+          "doubted": {
+            "next": "marks",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ... เป็นรายงานที่ดี แต่มันไม่ใช่เรื่องเก้าอี้ตัวนี้",
+                "en": "Thank you... It’s a good report. It just isn’t about this chair."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": -3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "marks",
+      "name": {
+        "th": "ห้องประธาน หกโมงเช้า",
+        "en": "The chairman’s office, six o’clock"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ยกละนะครับ! หนึ่ง... สอง...",
+            "en": "Up she goes! One... two..."
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "mover-dam",
+                "spot": "right"
+              },
+              {
+                "who": "chairman-wiwat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "06:00 น.",
+              "en": "6:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนพรมเหลือรอยบุ๋มสี่รอย กับสายปลั๊กหนึ่งเส้น",
+            "en": "Four dents are left in the carpet, and one cable."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mover-dam",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มลงถอดปลั๊ก ม้วนสายช้าๆ) ...ใครเสียบให้ทุกวันนะ",
+            "en": "(bends down, pulls out the plug, winds up the cable) ...Who was it who plugged it in every day?"
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านถือสายไฟม้วนเล็กๆ ไว้ เหมือนไม่รู้จะวางตรงไหน",
+          "en": "He holds the little coil of cable as if he did not know where to put it."
+        },
+        "options": [
+          {
+            "id": "run-after",
+            "label": {
+              "th": "วิ่งสิ! พี่ดำขับเกียร์หนึ่ง!",
+              "en": "Run! He’s only in first gear!"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "(วิ่งไปแล้ว ทั้งรองเท้าหนัง) คุณดำครับ! เดี๋ยวก่อนครับ!",
+                "en": "(already running, leather shoes and all) Mr. Dam! One moment, please!"
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["drive-slow"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-home",
+            "label": {
+              "th": "กลับบ้านเถอะ เดี๋ยวเดินไปส่ง",
+              "en": "Go home. I’ll walk you there"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ผมไม่ได้กลับบ้านตอนเช้า มานานแล้วครับ",
+                "en": "...It is a long time since I went home in the morning."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "new-chair",
+            "label": {
+              "th": "เดี๋ยวซื้อใหม่ก็ได้ รุ่นใหม่มีบลูทูธ",
+              "en": "You can always buy another. The new ones have Bluetooth"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ครับ... (วางสายไฟลงในลิ้นชัก) ...เชิญทำงานต่อครับ",
+                "en": "I see... (lays the cable in a drawer) ...You may go back to work."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": -10
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chair",
+      "name": {
+        "th": "ห้องประธาน แดดแรก",
+        "en": "The chairman’s office, first light"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าอี้อยู่ที่เดิม ท่านเดินวนรอบมันหนึ่งรอบ เหมือนเดินดูบ้านที่เคยอยู่",
+            "en": "The chair is where it has always been. He walks round it once, as one walks round a house one used to live in."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "chairman-wiwat",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "06:00 น.",
+              "en": "6:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าปี... ผมไม่เคยนั่งมันเลยครับ",
+            "en": "Five years... I have never once sat in it."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านนั่งลง ตัวตรงเหมือนนั่งประชุม เก้าอี้ค่อยๆ เอนรับหลังท่านเอง มันจำท่านั่งของใครอีกคนไว้",
+            "en": "He sits down, straight as a board member. Slowly the chair leans back to meet him. It still remembers how somebody else used to sit."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "music": "lullaby",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตัวเล็กกว่าผมเยอะเลย",
+            "en": "...She was so much smaller than I am."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปุ่มแดงอยู่ใต้มือคุณพอดี เปลือกตาท่านหนักลงทีละนิด",
+          "en": "The red button is just under your hand. His eyelids are getting heavier."
+        },
+        "options": [
+          {
+            "id": "press-it",
+            "label": {
+              "th": "(กดปุ่มแดง) อีกสิบห้านาทีนะ",
+              "en": "(press the red button) Another fifteen minutes"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "...ครับ... แป๊บเดียว...",
+                "en": "...Yes... I won’t be a minute..."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "snore-for-him",
+            "label": {
+              "th": "(นั่งลงบนพรมข้างๆ) งั้นขอกรนเป็นเพื่อน",
+              "en": "(sit down on the carpet) Then I’ll snore, to keep you company"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "เบากว่าเมื่อคืนหน่อยได้ไหมครับ",
+                "en": "A little softer than last night, if you could."
+              },
+              "who": "chairman-wiwat",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หน้าห้องประธาน แปดโมง",
+        "en": "Outside his door, eight o’clock"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านติดประชุมค่ะ... ประชุมสำคัญมาก ห้ามรบกวน",
+            "en": "He’s in a meeting... Very important. Not to be disturbed."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "08:00 น.",
+              "en": "8:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรรมการบริษัทเก้าคนยืนฟังอยู่หน้าประตู ข้างในมีเสียง ครืด... ครืด...",
+            "en": "Nine directors stand listening at the door. From inside comes a sound: rrrr... rrrr..."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตา) ...ประชุมลึกด้วย",
+            "en": "(eyes closed) ...A deep one, too."
+          },
+          "who": "guard-sak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-sak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "cover": {
+    "who": "chairman-wiwat",
+    "backdrop": "backdrop.ceo-office"
+  },
+  "endings": [
+    {
+      "id": "twenty-third",
+      "title": {
+        "th": "คนที่ยี่สิบสาม",
+        "en": "Number Twenty-Three"
+      },
+      "text": {
+        "th": "คุณเป็นคนเดียวที่รู้ พี่นกไม่เคยบอกท่าน และคุณก็ไม่บอก วันศุกร์ถัดมา ตอนตีหนึ่ง คุณเอาแฟ้มด่วนไปวางบนโต๊ะเด็กใหม่ฝ่ายบัญชี แล้วกระซิบว่า ถ้าเห็นเก้าอี้ ให้นั่ง",
+        "en": "You are the only one who knows. Nok never told him, and neither do you. The next Friday, at one in the morning, you put an urgent file on the desk of the new one in Accounts, and whisper: if you see a chair, sit down."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณอรฝากไว้ค่ะ ก่อนไป... \"หาคนไปนั่งเป็นเพื่อนเขาหน่อย แล้วอย่าบอกว่าฉันฝาก\"",
+            "en": "Khun Orn did leave word... “Find somebody to sit with him. And don’t you dare say I asked.”"
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ห้วนจริงด้วย",
+            "en": "...She really was blunt."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["blank-pages", "press-it"]
+      },
+      "backdrop": "backdrop.elevator-inside"
+    },
+    {
+      "id": "nap-department",
+      "title": {
+        "th": "ฝ่ายทดสอบเก้าอี้",
+        "en": "The Chair Testing Department"
+      },
+      "text": {
+        "th": "ฝ่ายที่ตั้งขึ้นตอนตีสองสิบ ตอนนี้มีป้ายหน้าห้องแล้ว มีพนักงานสองคน คุณกับปูน ผลงานไตรมาสแรกคือหลับไปสี่สิบเอ็ดครั้ง ใครโทรเข้าบริษัทแล้วต้องถือสายรอ จะได้ยินเสียงคุณกรน",
+        "en": "The department founded at ten past two in the morning now has a sign on its door. It has a staff of two: you and Poon. Results for the first quarter: forty-one naps. Anybody who rings the company and is put on hold gets to hear you snore."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่ลืมตา) ...สายที่หนึ่งครับ ลองปิดแล้วเปิดใหม่หรือยัง",
+            "en": "(eyes shut) ...Line one. Have you tried turning it off and on again?"
+          },
+          "who": "ally-poon",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "rumour",
+            "min": 2
+          }
+        ],
+        "picked": ["snore-for-him"]
+      },
+      "backdrop": "backdrop.evidence-room"
+    },
+    {
+      "id": "fifteen-minutes",
+      "title": {
+        "th": "อีกสิบห้านาที",
+        "en": "Another Fifteen Minutes"
+      },
+      "text": {
+        "th": "ท่านตื่นตอนสี่โมงเย็น ขอโทษกรรมการทั้งเก้าคน แล้วกลับบ้านตอนห้าโมงครึ่ง เป็นครั้งแรกในรอบสามสิบปี กระดานหมากฮอสที่ห้องยาม มีคนเดินตาที่ค้างไว้แล้ว เดินได้แย่มาก ลุงศักดิ์ชนะ",
+        "en": "He woke at four in the afternoon, apologised to all nine directors, and went home at half past five, for the first time in thirty years. On the board in the guard room somebody has made the missing move. It was a terrible move. Uncle Sak won."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(หลับตา) ...ท่านโกงไม่เป็นเลย",
+            "en": "(eyes closed) ...He can’t cheat at all."
+          },
+          "who": "guard-sak",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["press-it"]
+      },
+      "backdrop": "backdrop.cctv-room"
+    },
+    {
+      "id": "snores",
+      "title": {
+        "th": "ห้องที่ไม่เงียบ",
+        "en": "A Room That Isn’t Quiet"
+      },
+      "text": {
+        "th": "รถขนของกลับไปเปล่าๆ ทุกคืนวันพุธ ใครนอนไม่หลับขึ้นไปชั้น 32 ได้ มีผ้าห่มลายเป็ดหกผืน กับกติกาข้อเดียว ห้ามพูดเรื่องงาน ท่านหลับก่อนทุกครั้ง",
+        "en": "The truck went back empty. On Wednesday nights anybody who cannot sleep may come up to the 32nd floor. There are six blankets with ducks on them, and one rule: no talk about work. He is always the first to drop off."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) ...คนที่กรนเสียงแหลม ฝ่ายไหนครับ",
+            "en": "(whispers) ...The one who whistles when he snores. Which department?"
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["snore-for-him"]
+      },
+      "backdrop": "backdrop.ceo-office"
+    },
+    {
+      "id": "her-hands",
+      "title": {
+        "th": "บ้านที่มีคนเย็บผ้า",
+        "en": "A House Where Somebody Sews"
+      },
+      "text": {
+        "th": "เก้าอี้ไปอยู่บ้านพี่ดำ ท่านไปเยี่ยมมันหนึ่งครั้ง เห็นผู้หญิงคนหนึ่งเอนหลัง หลับตา ข้างจักรที่ยังร้อยด้ายค้างไว้ ท่านไม่ได้เข้าไป ท่านนั่งอยู่ในรถ แล้วก็หลับไปตรงนั้น",
+        "en": "The chair lives at the mover’s house now. The chairman went to visit it, once. He saw a woman leaning back with her eyes shut, beside a machine with the thread still in the needle. He did not go in. He sat in his car, and there he fell asleep."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ เป็นครั้งแรกในชีวิต) ชู่ว... ปล่อยเขานอนเถอะ",
+            "en": "(whispering, for the first time in his life) Shh... Let him sleep."
+          },
+          "who": "mover-dam",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "ease",
+            "min": 0
+          }
+        ],
+        "picked": ["take-home"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "ten-past-two",
+      "title": {
+        "th": "ตีสองสิบ",
+        "en": "Ten Past Two"
+      },
+      "text": {
+        "th": "นาฬิกาของท่านส่งซ่อมแล้ว ช่างบอกว่าไม่ได้เสีย ทุกคืนตอนตีสองสิบ ลุงศักดิ์เห็นในกล้องว่าท่านยืนถือกาแฟ อยู่ข้างรอยบุ๋มสี่รอยบนพรม",
+        "en": "He sent the watch to be repaired. They told him there was nothing wrong with it. Every night at ten past two Uncle Sak can see him on the camera, standing with a cup of coffee beside four dents in the carpet."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...เชิญครับ ที่นั่งว่าง",
+            "en": "...Do sit down. There’s plenty of room."
+          },
+          "who": "chairman-wiwat",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.ceo-office"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เก้าอี้",
+        "en": "chair"
+      },
+      {
+        "th": "รายงาน",
+        "en": "report"
+      },
+      {
+        "th": "ปุ่มแดง",
+        "en": "red button"
+      },
+      {
+        "th": "ทดสอบ",
+        "en": "test"
+      },
+      {
+        "th": "ปวดหลัง",
+        "en": "back pain"
+      },
+      {
+        "th": "สิบห้านาที",
+        "en": "fifteen minutes"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หลับ",
+        "en": "asleep"
+      },
+      {
+        "th": "ง่วง",
+        "en": "tired"
+      },
+      {
+        "th": "ขี้เกียจ",
+        "en": "lazy"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "นอน",
+        "en": "nap"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "twenty-third": {
+      "th": "เปิดแฟ้มด่วนที่คุณเอาไปส่ง ก่อนจะไปเจอพี่นก",
+      "en": "Look inside the urgent file before you meet Nok"
+    },
+    "nap-department": {
+      "th": "ให้ทั้งตึกเมาท์เรื่องคุณให้มากที่สุด",
+      "en": "Give the whole tower something to talk about"
+    },
+    "fifteen-minutes": {
+      "th": "ให้ท่านได้พูดเรื่องเธอ แล้วช่วยกดปุ่มให้",
+      "en": "Let him talk about her. Then press the button for him"
+    },
+    "snores": {
+      "th": "เก็บเก้าอี้ไว้ แล้วอยู่เป็นเพื่อนกันก่อน",
+      "en": "Save the chair, and stay a while"
+    },
+    "her-hands": {
+      "th": "บางทีการเก็บไว้ กับการให้ไป ก็เป็นเรื่องเดียวกัน",
+      "en": "Sometimes to keep a thing is to give it away"
+    },
+    "ten-past-two": {
+      "th": "พูดแทนคนที่คุณไม่เคยรู้จัก",
+      "en": "Speak for somebody you never knew"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-hotel-lobby-pink-diamond",
+    "line": {
+      "th": "เช้าวันจันทร์ ท่านส่งคุณไปโรงแรมห้าดาว \"ไปทดสอบเก้าอี้ในล็อบบี้ให้หน่อยครับ\" ไม่มีใครบอกว่าคืนนั้นจะมีเพชรหาย",
+      "en": "On Monday he sends you to a five-star hotel: “Test the chairs in the lobby, would you?” Nobody mentions the diamond"
+    }
+  }
+}

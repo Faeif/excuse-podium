@@ -96,15 +96,40 @@ const PLANS: Record<Theme, readonly (readonly StageShot[])[]> = {
     ['pan', 'hand', 'shade'],
     ['closer', 'hand'],
   ],
+  sad: [
+    ['blur', 'pull'],
+    ['drop', 'closer'],
+  ],
+  mystery: [
+    ['closer', 'pan'],
+    ['sway', 'closer'],
+    ['rise', 'cuts'],
+  ],
+  action: [['whip', 'closer'], ['cuts', 'whip'], ['manga']],
+  triumph: [
+    ['rise', 'pull'],
+    ['drop', 'pull'],
+  ],
+  festival: [['whip', 'pull'], ['manga'], ['sway', 'pull']],
+  lullaby: [
+    ['blur', 'sway'],
+    ['sway', 'closer'],
+  ],
 }
 
 const CUTS: Record<Theme, readonly StageCut[]> = {
-  playful: ['wipe', 'curtain'],
-  tense: ['black', 'wipe'],
-  romantic: ['black'],
-  chill: ['black', 'wipe'],
-  epic: ['curtain', 'wipe'],
-  spooky: ['black'],
+  playful: ['wipe', 'curtain', 'iris'],
+  tense: ['black', 'blinds'],
+  romantic: ['black', 'iris'],
+  chill: ['black', 'page'],
+  epic: ['curtain', 'doors'],
+  spooky: ['black', 'static'],
+  sad: ['black'],
+  mystery: ['blinds', 'black'],
+  action: ['wipe', 'white'],
+  triumph: ['curtain', 'white'],
+  festival: ['curtain', 'iris'],
+  lullaby: ['black', 'page'],
 }
 
 const LETTERS_PER_SHOT = 60
@@ -149,7 +174,9 @@ export function direct(beats: readonly SoloBeat[], verdict?: { believed: boolean
     const told = index === firstReply ? (verdict?.believed ? 'won' : 'caught') : null
     const ways = WAYS[told ?? feelingOf(beat, theme)].map((ids) => ids.map((id) => ({ id })))
     const wanted = pick(ways, say)
-    return { effects: wasStrong && isStrong(wanted) ? (ways.at(-1) ?? []) : wanted }
+    // What the writer chose for the next line keeps its punch.
+    const hasStrongNeighbour = wasStrong || isStrong(beats[index + 1]?.stage?.effects ?? [])
+    return { effects: hasStrongNeighbour && isStrong(wanted) ? (ways.at(-1) ?? []) : wanted }
   }
   return beats.map((beat, index) => {
     const { effects, shots, cut, moves } = beat.stage ?? {}

@@ -1,0 +1,3810 @@
+{
+  "title": {
+    "th": "เก็บซองแดงกลางน้ำท่วม ได้เจ้าสาวผีแถมมา",
+    "en": "Picked Up a Red Envelope in the Flood, Got a Ghost Bride"
+  },
+  "tagline": {
+    "th": "ทุกฤกษ์ต้องล่ม แต่ต้องล่มอย่างสุภาพ",
+    "en": "Every rite has to go wrong. Politely"
+  },
+  "synopsis": {
+    "th": "คุณเก็บซองแดงลอยน้ำมาเพราะนึกว่ามีแบงก์พัน สิบนาทีต่อมาอากงผีมาถึงพร้อมขบวนขันหมาก ฤกษ์คืนนี้ และเจ้าสาวที่ไม่อยากได้คุณเหมือนกัน",
+    "en": "You fished a red envelope out of the flood, hoping for cash. Ten minutes later a ghost grandpa is here with a procession, a lucky hour, and a bride who doesn’t want you either."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "ghost-grandpa-heng",
+      "name": {
+        "th": "อากงเฮง",
+        "en": "Grandpa Heng"
+      },
+      "portrait": "cast.fantasy-throne.king.neutral",
+      "about": {
+        "th": "อากงผี ตาไม่ดี หูดี ลิ้นดี เชื่อฤกษ์มากกว่าเชื่อหมอ ใส่ชุดกษัตริย์เพราะลูกหลานสั่งชุดกระดาษออนไลน์แล้วร้านส่งผิด",
+        "en": "A ghost. Bad eyes, good ears, a good tongue. Trusts lucky hours more than doctors. Dressed as a king because the family ordered his paper suit online and got the wrong parcel"
+      },
+      "secret": {
+        "th": "เคยไล่คนคนหนึ่งกลับบ้านด้วยคำคำเดียว ตั้งแต่นั้นไม่กล้าพูดเรื่องนี้อีก",
+        "en": "He once sent somebody home with a single word. He has not dared to speak of it since"
+      }
+    },
+    {
+      "id": "ally-boss-nat",
+      "name": {
+        "th": "ณัฐ เพื่อนสายธุรกิจ",
+        "en": "Nat the Hustler"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "เพื่อนคุณ เห็นทุกอย่างเป็นดีล พูดว่า \"วินวิน\" แม้ตอนน้ำเข้ารองเท้า",
+        "en": "Your friend. Everything is a deal. Says “win-win” even with water in his shoes"
+      },
+      "secret": {
+        "th": "เขาเป็นคนยุให้คุณเก็บซอง และรู้สึกผิดกว่าที่แสดงออก",
+        "en": "It was he who told you to pick it up, and he feels worse about it than he shows"
+      }
+    },
+    {
+      "id": "gossip-auntie-pao",
+      "name": {
+        "th": "เจ๊เปา แม่สื่อประจำซอย",
+        "en": "Auntie Pao the Matchmaker"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "จับคู่ทั้งคนเป็นและคนตาย คิดราคาเดียวกัน ทุกคู่ \"เหมาะสมกันที่สุด\"",
+        "en": "Matches the living and the dead at the same price. Every couple is “made for each other”"
+      },
+      "secret": {
+        "th": "ในสี่สิบปี มีคู่เดียวที่เธอไม่กล้าพูดคำนั้น เพราะเห็นว่าเจ้าสาวไม่ยิ้ม",
+        "en": "In forty years there was one couple she could not say it to: the bride was not smiling"
+      }
+    },
+    {
+      "id": "bride-mei",
+      "name": {
+        "th": "เหมย",
+        "en": "Mei"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "เจ้าสาว อายุยี่สิบสี่มาสามสิบปีแล้ว ถือชานมไข่มุกแก้วเดิมทั้งคืน ขี้เล่นเวลากลัว",
+        "en": "The bride. Has been twenty-four for thirty years. Holds on to one milk tea all night. Jokes when she is afraid"
+      },
+      "secret": {
+        "th": "ไม่ใช่ว่าไม่อยากมีงาน แค่ไม่เคยบอกอากงว่าอยากมีกับใคร",
+        "en": "It is not that she wants no wedding. She has never told Grandpa with whom"
+      }
+    },
+    {
+      "id": "tea-dao",
+      "name": {
+        "th": "เจ๊ดาว คนส่งชา",
+        "en": "Dao from the Tea Shop"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "เจ้าของร้านชาสามสาขา แมวสี่ตัว เสียงดังทั้งตลาด น้ำท่วมก็ถ่อเรือมาส่งเอง",
+        "en": "Owns three tea shops and four cats, and has the loudest voice in the market. In a flood she poles the boat over herself"
+      },
+      "secret": {
+        "th": "เก็บซองแดงมายี่สิบเก้าซอง ไม่เคยเปิดสักซอง",
+        "en": "She has picked up twenty-nine red envelopes and never opened one"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "kong",
+      "label": {
+        "th": "อากงวางใจ",
+        "en": "Grandpa’s trust"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อฟังอากง ลงเมื่อรีบให้จบ",
+        "en": "Rises when you hear Grandpa out, falls when you rush"
+      }
+    },
+    {
+      "id": "circus",
+      "label": {
+        "th": "งานเละ",
+        "en": "Banquet in chaos"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้งานแต่งผีเละกว่านี้",
+        "en": "Rises when the ghost wedding falls apart"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "flood",
+      "name": {
+        "th": "น้ำท่วมซอย",
+        "en": "The flooded lane"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "น้ำท่วมถึงหน้าแข้ง ทุกอย่างในซอยลอยได้หมด รองเท้า กะละมัง แล้วก็ซองแดงหนึ่งซอง มันลอยมาชนขาคุณ แล้วไม่ไปต่อ",
+            "en": "The flood is up to your shins. Everything in the lane floats: shoes, a washing-up bowl, one red envelope. It bumps against your leg and goes no further."
+          },
+          "stage": {
+            "mood": "rain",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "18:09 น.",
+              "en": "6:09 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บเลย! ต้นทุนศูนย์บาท กำไรล้วนๆ วินวิน",
+            "en": "Take it! Zero cost, all profit. Win-win!"
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในซองไม่มีแบงก์พัน มีผมหนึ่งปอยผูกด้ายแดง รูปผู้หญิงยิ้มหวาน กับกระดาษเขียนภาษาจีนที่หมึกละลายหมดแล้ว",
+            "en": "There is no money in it. There is a lock of hair tied with red thread, a photo of a smiling young woman, and a slip in Chinese whose ink has run."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฆ้องดังขึ้นที่ปากซอย ขบวนขันหมากลุยน้ำตรงมาหาคุณ คนนำขบวนใส่มงกุฎ",
+            "en": "A gong sounds at the end of the lane. A wedding procession is wading straight towards you. The man at its head is wearing a crown."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "music": "festival",
+            "shots": ["pull"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "เจอแล้ว! คนเก็บซอง! ...อาตี๋หรืออาหมวย อากงตาไม่ดี",
+            "en": "Found you! The one with the envelope! ...Young man or young lady? Grandpa’s eyes are bad."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมท่าน... เป็นคิงครับ",
+            "en": "Why are you... a king, sir?"
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลานๆ สั่งชุดกระดาษออนไลน์มาเผาให้ ร้านมันส่งผิด ...ใส่สบายดี",
+            "en": "The family ordered me a paper suit online, to burn. Wrong parcel. ...Very comfortable."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาตี๋อาหมวยก็เหมือนกันแหละ ซองแดงไม่เคยลอยไปหาใครผิดคน ...ว่าแต่ลื้อชงชาเป็นไหม",
+            "en": "Young man, young lady, it’s all the same. A red envelope never floats to the wrong person. ...Tell me, can you make tea?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อากงยื่นแขนมาให้ควง ข้างหลังเขาไม่มีใครมีเงาในน้ำเลยสักคน",
+          "en": "Grandpa offers you his arm. Behind him, not one of the guests has a reflection in the water."
+        },
+        "options": [
+          {
+            "id": "what-hour",
+            "label": {
+              "th": "ฤกษ์กี่โมงล่ะ อากง",
+              "en": "What time’s the lucky hour, Grandpa?"
+            },
+            "next": "gates",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกาย) สิบแปดสี่สิบเก้า! เด็กสมัยนี้ถามฤกษ์เป็นด้วย",
+                "en": "(his eyes light up) Eighteen forty-nine! A young person who asks for the hour!"
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "float-it-back",
+            "label": {
+              "th": "เดี๋ยวลอยคืนให้ น้ำยังไหลอยู่เลย",
+              "en": "I’ll float it back to you. The water’s still running"
+            },
+            "next": "gates",
+            "reply": {
+              "say": {
+                "th": "ลองดูสิ ...นั่น กลับมาขาลื้ออีกแล้ว",
+                "en": "Go on, try. ...There. Back at your leg."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "circus": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-my-lawyer",
+            "label": {
+              "th": "เรื่องนี้ต้องคุยกับฝ่ายกฎหมาย ...ณัฐ",
+              "en": "You’ll have to talk to my legal department. ...Nat"
+            },
+            "next": "terms",
+            "reply": {
+              "say": {
+                "th": "...ผมเรียนการตลาดมาครับ",
+                "en": "...I did marketing."
+              },
+              "who": "ally-boss-nat",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "ghost-grandpa-heng",
+          "believed": {
+            "next": "gates",
+            "reply": {
+              "say": {
+                "th": "พูดเพราะ อาม่าลื้อต้องชอบ ...อาม่าคนใหม่น่ะ",
+                "en": "Nicely put. Your granny will like you. ...Your new one."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 2
+            }
+          },
+          "doubted": {
+            "next": "terms",
+            "reply": {
+              "say": {
+                "th": "อั๊วฟังไม่ถนัด แต่ฤกษ์มันไม่รอ ไปคุยกันกลางทาง",
+                "en": "I didn’t quite catch that. The hour won’t wait. Tell me on the way."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "photo",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "รูปในซองแดง",
+            "en": "The photos from the envelope"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ผู้หญิงในรูปยิ้มกว้างขึ้นทุกช่อง เธอไม่ได้มองกล้อง เธอมองคนที่ถือกล้อง",
+            "en": "She smiles wider in every picture. She is not looking at the camera. She is looking at whoever holds it"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "gates",
+      "name": {
+        "th": "ประตูเงิน ประตูทอง",
+        "en": "Silver gate, golden gate"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "ปรบมือค่ะ! ปรบมือ! คู่นี้เหมาะสมกันที่สุด! ...คนไหนคะ",
+            "en": "A round of applause! Made for each other, these two! ...Which one is it?"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "18:49 น. ฤกษ์แห่ขันหมาก",
+              "en": "6:49 PM · The procession"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าเจ็ดคนขึงสร้อยทองขวางซอย ใครจะผ่านต้องตอบคำถาม ลมพัดมา ผมอาม่าไม่ขยับสักเส้น",
+            "en": "Seven grannies hold a gold chain across the lane. Nobody passes without answering. A wind comes up. Not one hair on their heads moves."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "อาม่าถามว่า รักหลานเขาตรงไหนคะ!",
+            "en": "The ladies ask: what is it that you love about her?"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ตอบกว้างๆ ไว้ก่อน อย่าผูกมัด",
+            "en": "(whispers) Keep it vague. Don’t commit."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาม่าเจ็ดคนเอียงคอพร้อมกัน ข้างเดียวกัน",
+          "en": "Seven grannies tilt their heads, all at once, all to the same side."
+        },
+        "options": [
+          {
+            "id": "the-smile",
+            "label": {
+              "th": "รอยยิ้มในรูป เหมือนเขารู้จักคนถ่ายดี",
+              "en": "The smile in the photo. As if she knew the one taking it"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "(พัดหยุด) ...รูปนั้นเจ๊ไม่ได้ถ่ายค่ะ",
+                "en": "(the fan stops) ...I didn’t take that one."
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "parking-coupon",
+            "label": {
+              "th": "จ่ายด้วยคูปองจอดรถได้ไหม",
+              "en": "Would you take a parking coupon?"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "อาม่ารับค่ะ! อาม่าจอดอยู่ตรงนี้มาสี่สิบปีแล้ว!",
+                "en": "They would! They’ve been parked here for forty years!"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "never-met",
+            "label": {
+              "th": "ยังไม่เคยเจอกันเลย พูดตรงๆ",
+              "en": "To be honest, we’ve never met"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "อั๊วกับอาม่าก็เจอกันวันงาน อยู่กันสี่สิบปี เขาเพิ่งบอกว่าไม่ชอบเป็ด",
+                "en": "I met Granny on the day itself. Forty years on, she told me that she doesn’t like duck."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 2,
+              "circus": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terms",
+      "name": {
+        "th": "เจรจากลางน้ำ",
+        "en": "Terms, knee-deep"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมขอเสนอโมเดลทดลองใช้เจ็ดวันครับ ไม่พอใจ ยินดีคืนสินสอด",
+            "en": "May I propose a seven-day trial, sir? Not satisfied, dowry back."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "18:49 น. ฤกษ์แห่ขันหมาก",
+              "en": "6:49 PM · The procession"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นับนิ้ว) เจ็ดวันของลื้อ หรือเจ็ดวันของอั๊ว",
+            "en": "(counting on his fingers) Seven of your days, or seven of mine?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต่างกันยังไงครับ",
+            "en": "What’s the difference, sir?"
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็ดวันของอั๊ว หลานลื้อเกษียณพอดี",
+            "en": "After seven of mine, your grandchildren retire."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประทับตราแล้วค่ะ! เหมาะสมกันที่สุด! ทั้งสามฝ่าย!",
+            "en": "Stamped! Made for each other! All three parties!"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สินสอดคืนได้ ของคืนได้ ...คน อั๊วเคยส่งกลับบ้านผิดไปคนหนึ่ง ป่านนี้ยังตามคืนมาไม่ได้เลย",
+            "en": "A dowry I can give back. ...People, no. I sent somebody home once, by mistake. I haven’t been able to get them back since."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bride"
+      },
+      "things": [
+        {
+          "id": "trial",
+          "asset": "prop.contract",
+          "name": {
+            "th": "สัญญาทดลองใช้",
+            "en": "The trial contract"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ณัฐพิมพ์มาจากไหนก็ไม่รู้ มีสามข้อ ข้อสามเขียนว่า \"ห้ามรู้สึกจริง\" ช่องชื่อคู่สัญญายังว่าง",
+            "en": "Heaven knows where Nat printed it. Three clauses. The third says “No real feelings”. The names are still blank"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "bride",
+      "name": {
+        "th": "หน้าห้องเจ้าสาว",
+        "en": "At the bride’s door"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "(จากหลังประตู) ก่อนเข้ามา ขอพูดตรงๆ นะ เราไม่ได้อยากแต่งกับเธอ",
+            "en": "(through the door) Before you come in, let me be frank. I don’t want to marry you."
+          },
+          "who": "bride-mei",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "18:59 น.",
+              "en": "6:59 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โล่งอกไปที",
+            "en": "Oh, thank goodness."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "relieved",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ประตูเปิดผาง) จริงนะ! ดีจัง! ปีก่อนๆ ไม่มีใครโผล่มาเลย ซองหายไปเฉยๆ ทุกปี",
+            "en": "(the door flies open) Really? Wonderful! Nobody’s ever turned up before. The envelope just vanishes, every single year."
+          },
+          "who": "bride-mei",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "strong"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอถือชานมไข่มุกอยู่แก้วหนึ่ง น้ำแข็งยังไม่ละลาย บนหิ้งมีของเผาส่งมาเต็มไปหมด บ้าน รถ ทีวี ไม่มีชานมสักแก้ว",
+            "en": "She is holding a milk tea. The ice has not melted. The shelf is full of paper things burnt for her: a house, a car, a television. No milk tea among them."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วยหน่อยสิ ทุกฤกษ์ต้องล่ม แต่ล่มแบบสุภาพ อากงหัวใจหยุดไปรอบหนึ่งแล้ว",
+            "en": "Help me. Every rite has to go wrong. But politely. Grandpa’s heart has stopped once already."
+          },
+          "who": "bride-mei",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาตายแล้วนะ",
+            "en": "He’s dead, though."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็นั่นไง รอบหนึ่งแล้ว",
+            "en": "Exactly. That was the once."
+          },
+          "who": "bride-mei",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยื่นนิ้วก้อยมาให้เกี่ยว นิ้วเย็นเหมือนก้นแก้ว",
+          "en": "She holds out her little finger for a promise. It is as cold as the bottom of a glass."
+        },
+        "options": [
+          {
+            "id": "why-not-say",
+            "label": {
+              "th": "ทำไมไม่บอกอากงไปตรงๆ ล่ะ",
+              "en": "Why not simply tell him?"
+            },
+            "next": "tea",
+            "reply": {
+              "say": {
+                "th": "(คนไข่มุกในแก้ว) เขาถามทุกปีว่า \"ผู้ชายคนไหน\" ...เราตอบไม่ได้สักปี",
+                "en": "(stirring the pearls) Every year he asks: “Which man is it?” ...And every year I can’t answer."
+              },
+              "who": "bride-mei",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kong": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "deposit",
+            "label": {
+              "th": "ตกลง ขอมัดจำเป็นชานมแก้วนั้น",
+              "en": "Deal. I’ll take that milk tea as a deposit"
+            },
+            "next": "tea",
+            "reply": {
+              "say": {
+                "th": "(กอดแก้วแน่น) อันนี้ไม่ได้! ได้ปีละแก้วเดียว",
+                "en": "(hugs the cup) Not this! I only get one a year."
+              },
+              "who": "bride-mei",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "circus": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "rehearse",
+            "label": {
+              "th": "ซ้อมเลิกกันไว้ก่อนไหม",
+              "en": "Shall we practise breaking up?"
+            },
+            "next": "tea",
+            "reply": {
+              "say": {
+                "th": "เธอดีเกินไป เราขอเวลา... ว้าว ลื่นมาก",
+                "en": "You’re too good for me. I need time... Wow. That went well."
+              },
+              "who": "bride-mei",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 1,
+              "circus": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cup",
+          "asset": "prop.boba",
+          "name": {
+            "th": "ชานมของเหมย",
+            "en": "Mei’s milk tea"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หวานน้อย ข้างแก้วมีลายมือปากกาเมจิก \"ปีนี้น้ำท่วม มาช้าหน่อย\" คนขายชาไม่ได้เขียนแบบนี้ให้ลูกค้าทุกคน",
+            "en": "Not very sweet. On the side, in marker pen: “Flooded this year. Sorry I’m late.” No shop writes that for just any customer"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "name": {
+        "th": "ยกน้ำชา",
+        "en": "The tea ceremony"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ฤกษ์น้ำชามาแล้วค่ะ คนส่งชาก็มาแล้ว ถ่อเรือมาเองเลย!",
+            "en": "The lucky minute for tea! And here’s the tea, brought by boat!"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "left"
+              },
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "19:19 น. ฤกษ์ยกน้ำชา",
+              "en": "7:19 PM · Tea"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้หญิงโพกผ้าเดินเข้ามา มือหนึ่งไม้ถ่อ มือหนึ่งกาน้ำชา ถ้วยในมือเจ้าสาวหล่นแตก",
+            "en": "A woman in a headscarf walks in, a boat pole in one hand and a teapot in the other. The cup drops out of the bride’s fingers."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "at": 0.7
+              }
+            ],
+            "music": "tense",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "far-right"
+              },
+              {
+                "who": "bride-mei",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) อย่าให้เขาพูดนะ! อากงจำเสียงได้!",
+            "en": "(whispers) Don’t let her speak! Grandpa will know the voice!"
+          },
+          "who": "bride-mei",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครมา",
+            "en": "Who is it?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนส่งชาครับอากง เขา... เจ็บคอครับ เจ็บมาก",
+            "en": "The tea lady, sir. She has... a sore throat. A terrible one."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอรินชาโดยไม่หกสักหยด อากงจิบหนึ่งคำ แล้วนิ่งไป นานจนเทียนเอน",
+            "en": "She pours without spilling a drop. Grandpa takes one sip, and goes still, for so long that the candles lean over."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ชาดี",
+            "en": "...Good tea."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถึงตาคุณแล้ว ยกถ้วยให้อากง แล้วพูดอะไรสักคำ",
+          "en": "Now it’s your turn. Offer him a cup, and say something."
+        },
+        "options": [
+          {
+            "id": "call-him-agong",
+            "label": {
+              "th": "อากง... ดื่มชา",
+              "en": "Grandpa... your tea"
+            },
+            "next": "boat",
+            "reply": {
+              "say": {
+                "th": "(มือสั่น ถอดหยกจากคอ) ของอาม่า ...รับไว้ ลื้อเรียกอั๊วว่าอากงแล้วนี่",
+                "en": "(hands shaking, takes the jade from his neck) Granny’s. ...Take it. You’ve called me Grandpa now."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kong": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "slippery-cup",
+            "label": {
+              "th": "อุ๊ย ถ้วยมันลื่น",
+              "en": "Oops. Slippery cup"
+            },
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "น้ำหกแปลว่ารวย! ปรบมือค่ะ!",
+                "en": "Spilt tea means money! Applause, please!"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "too-hot",
+            "label": {
+              "th": "ร้อนไปนะ รอให้เย็นก่อน สักปีสองปี",
+              "en": "It’s too hot. Let it cool. For a year or two"
+            },
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "(เป่าทีเดียว ชากลายเป็นน้ำแข็ง) อ้าว ...ชาเย็นก็ได้",
+                "en": "(blows on it once; it freezes solid) Oh. ...Iced tea, then."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "circus": 2,
+              "kong": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ghost-grandpa-heng",
+          "believed": {
+            "next": "boat",
+            "reply": {
+              "say": {
+                "th": "พูดดี ...มือลื้อสั่น เหมือนอั๊ววันนั้นเลย",
+                "en": "Well said. ...Your hand’s shaking. Mine did too, on my day."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 3
+            }
+          },
+          "doubted": {
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไร ชามันพูดแทนแล้ว",
+                "en": "Never mind. The tea has said it for you."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "altar-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปบนหิ้ง",
+            "en": "The photo on the altar"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "เหมยยืนข้างรถเข็นชา คนข้างๆ โดนพับซ่อนไว้หลังกรอบ รอยพับนิ่มจนเกือบขาด มีคนคลี่ดูแล้วพับกลับ เป็นร้อยครั้ง",
+            "en": "Mei beside a tea cart. Whoever stood next to her has been folded away behind the frame. The fold is soft and nearly worn through: somebody has opened it and folded it back a hundred times"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "boat",
+      "name": {
+        "th": "เรือชาหลังบ้าน",
+        "en": "The tea boat behind the house"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงดังลั่นท่าน้ำ) ยืนบื้ออยู่ทำไม! มาช่วยยกถาดสิ!",
+            "en": "(at the top of her voice) Don’t just stand there! Give me a hand with these trays!"
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "fog",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "19:39 น.",
+              "en": "7:39 PM"
+            },
+            "moves": [
+              {
+                "who": "tea-dao",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 30,
+                    "y": 0,
+                    "size": 96,
+                    "tilt": 3
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนว่าเจ็บคอ",
+            "en": "I thought you had a sore throat."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขายชาในตลาดมาสามสิบปี คอฉันไม่เคยเจ็บ ฉันแค่พูดต่อหน้าเขาไม่ได้",
+            "en": "Thirty years I’ve been shouting in a market. Nothing wrong with my throat. I just can’t speak in front of him."
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าทำหน้าแบบนั้น ฉันไม่ได้รอใคร ฉันมีสามสาขา แมวสี่ตัว ฉันแค่มาขัดงานเขา ปีละครั้ง",
+            "en": "Don’t look at me like that. I’m not waiting for anyone. I’ve three shops and four cats. I just come round once a year to stop a wedding."
+          },
+          "who": "tea-dao",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าต่างชั้นบนมีไฟ มีคนมองลงมา เธอมองขึ้นไป แล้วทั้งสองคนก็หันหนีพร้อมกัน",
+            "en": "There is a light in the window upstairs. Somebody is looking down. She looks up. Both of them turn away at the same moment."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบปีก่อน ฉันยืนตรงนี้ ฝนแบบนี้ กาใบนี้ เขาเปิดประตูมาบอกว่า \"คืนนี้คุยกันในบ้าน คนนอกกลับไปก่อน\"",
+            "en": "Thirty years ago I stood right here. This rain, this pot. He opened the door and said: “Family only tonight. Outsiders go home.”"
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันก็กลับสิ ...คนเราเชื่อฟังผู้ใหญ่ผิดคืนได้ด้วยนะ",
+            "en": "So I went home. ...You can do as you’re told on the wrong night, you know."
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยัดถาดใส่มือคุณ เหมือนไม่ได้พูดอะไรออกไป",
+          "en": "She pushes a tray into your hands as if she had not said anything."
+        },
+        "options": [
+          {
+            "id": "did-he-ask",
+            "label": {
+              "th": "เขารู้ไหม ว่าคืนนั้นไล่ใครกลับ",
+              "en": "Does he know who it was that he sent home?"
+            },
+            "next": "banquet",
+            "reply": {
+              "say": {
+                "th": "...เขาไม่ได้ถาม",
+                "en": "...He never asked."
+              },
+              "who": "tea-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hide-behind-tray",
+            "label": {
+              "th": "เอาถาดบังหน้าไว้ แล้วเดินตามมา",
+              "en": "Hold the tray in front of your face and follow me"
+            },
+            "next": "banquet",
+            "reply": {
+              "say": {
+                "th": "สั่งเก่ง! ถ้าแกไม่ได้กำลังจะแต่ง ฉันจ้างแล้ว",
+                "en": "Bossy! If you weren’t getting married, I’d hire you."
+              },
+              "who": "tea-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 1,
+              "circus": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hiring",
+            "label": {
+              "th": "สามสาขาเลยเหรอ รับคนเพิ่มไหม",
+              "en": "Three shops? Are you hiring?"
+            },
+            "next": "banquet",
+            "reply": {
+              "say": {
+                "th": "รอดคืนนี้ก่อน เงินเดือนค่อยว่ากัน",
+                "en": "Survive tonight first. Then we’ll talk about money."
+              },
+              "who": "tea-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "circus": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "name": {
+        "th": "หน้าต่างห้องเจ้าสาว",
+        "en": "The bride’s window"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "เห็นไหม ผมหงอกตรงนั้น ปีที่แล้วยังไม่มีเลย",
+            "en": "See the grey there, under the scarf? She didn’t have that last year."
+          },
+          "who": "bride-mei",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "19:39 น.",
+              "en": "7:39 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจอกันทุกปีเหรอ",
+            "en": "You see her every year?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีละแวบเดียว เขาเอาชานมมาวางบนกำแพง แล้วก็ยืนด่ากำแพง",
+            "en": "Once a year, for a moment. She puts a milk tea on our wall. Then she stands there and swears at the wall."
+          },
+          "who": "bride-mei",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาด่าว่า \"เข้าฝันฉันบ้างก็ได้!\" ...เราลองแล้ว เข้าผิดไปบ้านข้างๆ ลุงแกตกใจมาก",
+            "en": "“You could visit me in a dream for once!” ...I did try. I got the house next door. The poor man was terrified."
+          },
+          "who": "bride-mei",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "sound": "giggle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างล่าง ผู้หญิงที่ท่าน้ำเงยหน้าขึ้นมา เหมยขยับหลบหลังผ้าม่าน ช้าไปนิดเดียว",
+            "en": "Down on the pier the woman raises her head. Mei steps behind the curtain, a little too late."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["drop"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นอากงบอกเขาที่หน้าประตู \"คนนอกกลับไปก่อน\" ...เราก็วิ่งตามออกไป น้ำมันลึกกว่าที่คิด",
+            "en": "That night Grandpa told her at the door: “Outsiders go home.” ...I ran out after her. The water was deeper than I thought."
+          },
+          "who": "bride-mei",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝนตกใส่หลังคาเบาๆ เธอยิ้มให้คุณ เหมือนเล่าเรื่องของคนอื่น",
+          "en": "Rain on the roof. She smiles at you, as if it had been somebody else’s story."
+        },
+        "options": [
+          {
+            "id": "did-he-know",
+            "label": {
+              "th": "อากงรู้ไหม ว่าเธอวิ่งตามใคร",
+              "en": "Does Grandpa know who you were running after?"
+            },
+            "next": "banquet",
+            "reply": {
+              "say": {
+                "th": "รู้ว่าตามเพื่อน เขาไม่ได้ถามต่อ เราก็ไม่ได้พูดต่อ ...สามสิบปี",
+                "en": "A friend, he knows that. He didn’t ask any more, and I didn’t say any more. ...For thirty years."
+              },
+              "who": "bride-mei",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kong": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dream-map",
+            "label": {
+              "th": "คราวหน้าจะเข้าฝันใคร เปิดแผนที่ก่อนนะ",
+              "en": "Next time you visit a dream, use a map"
+            },
+            "next": "banquet",
+            "reply": {
+              "say": {
+                "th": "ตอนเราตายมีแต่สมุดแผนที่ หน้านี้ขาดด้วย!",
+                "en": "When I died, maps were books. And this page was missing!"
+              },
+              "who": "bride-mei",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "circus": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wave",
+            "label": {
+              "th": "โบกมือให้เขาสิ",
+              "en": "Wave to her"
+            },
+            "next": "banquet",
+            "reply": {
+              "say": {
+                "th": "(ยกมือได้ครึ่งเดียว) ...เขาก้มลงผูกเรือพอดี",
+                "en": "(gets her hand halfway up) ...And that’s when she bends down to tie the boat."
+              },
+              "who": "bride-mei",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kong": 1,
+              "circus": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "banquet",
+      "name": {
+        "th": "โต๊ะจีนห้าสิบโต๊ะ",
+        "en": "A banquet of fifty tables"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้าสิบโต๊ะ นั่งเต็มทุกที่ ใต้เก้าอี้ไม่มีเงาเลยสักตัว ไอร้อนจากซุปลอยลง ไม่ได้ลอยขึ้น",
+            "en": "Fifty tables, every seat taken, and not a shadow under a single chair. The steam from the soup does not rise. It sinks."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["pan"],
+            "ms": 4800,
+            "card": {
+              "th": "20:09 น. ฤกษ์โต๊ะจีน",
+              "en": "8:09 PM · The banquet"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะหนึ่ง นั่งข้างอั๊ว ...ไม่ใช่ตัวนั้น ตัวนั้นมีคนนั่งแล้ว",
+            "en": "Table one. Beside me. ...Not that chair. That one’s taken."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้ตัวนั้นว่าง แต่มีข้าวตักไว้เต็มถ้วย ตะเกียบวางตรง ชารินไว้แล้ว",
+            "en": "The chair is empty. But there is a full bowl of rice in front of it, the chopsticks are laid straight, and the tea has been poured."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะสี่สิบสี่ขอเบอร์ผมครับ ...ทั้งโต๊ะเลย",
+            "en": "Table forty-four wants my number. ...All of it. The whole table."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอเชิญคู่บ่าวสาว... คู่สาวบ่าว... คู่นี้! เล่าค่ะว่าพบรักกันยังไง!",
+            "en": "And now the bride and... the groom and... these two! Tell us how you fell in love!"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) แต่งเรื่องให้มันพังๆ หน่อยนะ",
+            "en": "(whispers) Make it a really bad story."
+          },
+          "who": "bride-mei",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์อยู่ในมือคุณ แขกห้าร้อยคนวางตะเกียบพร้อมกัน",
+          "en": "The microphone is in your hand. Five hundred guests put down their chopsticks at the same moment."
+        },
+        "options": [
+          {
+            "id": "bent-down",
+            "label": {
+              "th": "น้ำพามา ฉันก้มลงเก็บ แล้วก็เงยหน้าไม่ขึ้นอีกเลย",
+              "en": "The water brought her. I bent down, and I’ve not looked up since"
+            },
+            "next": "plum",
+            "reply": {
+              "say": {
+                "th": "(สั่งน้ำมูกใส่ชายผ้าคลุมกษัตริย์) ...เพราะมาก",
+                "en": "(blows his nose on the royal cloak) ...Beautiful."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kong": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "an-hour-ago",
+            "label": {
+              "th": "พบกันเมื่อชั่วโมงที่แล้ว ฉันนึกว่าเป็นแบงก์พัน",
+              "en": "We met an hour ago. I thought she was a banknote"
+            },
+            "next": "plum",
+            "reply": {
+              "say": {
+                "th": "รักแรกพบค่ะ! ปรบมือ!",
+                "en": "Love at first sight! Applause!"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "not-at-me",
+            "label": {
+              "th": "เธอยิ้มสวยมาก แค่ไม่ได้ยิ้มให้ฉัน",
+              "en": "She has a lovely smile. It just isn’t for me"
+            },
+            "next": "plum",
+            "reply": {
+              "say": {
+                "th": "(ตะเกียบหยุดกลางอากาศ) ...แล้วยิ้มให้ใคร",
+                "en": "(his chopsticks stop in mid-air) ...Who is it for?"
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "gossip-auntie-pao",
+          "believed": {
+            "next": "plum",
+            "reply": {
+              "say": {
+                "th": "โต๊ะยี่สิบสองร้องไห้กันทั้งโต๊ะแล้วค่ะ!",
+                "en": "Table twenty-two is in tears!"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 2
+            }
+          },
+          "doubted": {
+            "next": "plum",
+            "reply": {
+              "say": {
+                "th": "แขกบางโต๊ะเริ่มขอดูทะเบียนบ้านค่ะ",
+                "en": "Some of the tables are asking to see your papers."
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "place-card",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "บัตรที่นั่งของเก้าอี้ว่าง",
+            "en": "The place card at the empty chair"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"โต๊ะหนึ่ง ข้างอากง\" ช่องชื่อเว้นว่างไว้ ข้างหลังมีรอยดินสอขีดเรียงกัน ยี่สิบเก้าขีด บัตรใบเดิมทุกปี",
+            "en": "“Table one, next to Grandpa.” No name on it. On the back are pencil strokes in a row, twenty-nine of them. The same card every year"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "plum",
+      "name": {
+        "th": "เป็ดย่างกับคนเจ็บคอ",
+        "en": "Roast duck and a sore throat"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "คนส่งชา ...มานี่หน่อย",
+            "en": "Tea lady. ...Come here a moment."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "20:39 น. เป็ดย่างมาแล้ว",
+              "en": "8:39 PM · The duck arrives"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊ดาวเดินมาหยุดข้างเก้าอี้ว่าง ถาดใบใหญ่บังหน้ามิด มีแต่รองเท้าเปียกโผล่ออกมา",
+            "en": "Dao comes to a stop beside the empty chair. The big tray hides her face. Only a pair of wet shoes sticks out below."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "right"
+              }
+            ],
+            "shots": ["drop"],
+            "ms": 4200
+          }
+        },
+        {
+          "say": {
+            "th": "เขายังเจ็บคออยู่ครับ!",
+            "en": "Her throat’s still bad, sir!"
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ล้วงแขนเสื้อ หยิบบ๊วยเม็ดหนึ่ง) อมไว้ ...เจ็บมานานแล้วใช่ไหม",
+            "en": "(takes a salted plum out of his sleeve) Suck on this. ...It’s been bad for a long time, hasn’t it?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถาดค่อยๆ พยักหน้า",
+            "en": "The tray nods, slowly."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็บนานๆ แบบนี้ ต้องมีคนถามก่อน มันถึงจะหาย",
+            "en": "When it’s been that long, it won’t get better until somebody asks."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาข้างถาด) เอ๊ะ รองเท้าคู่นี้คุ้นๆ เจ๊เคยเห็นที่ไหนนะ",
+            "en": "(popping up beside the tray) Wait. I know those shoes. Where have I seen those shoes?"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พัดของเจ๊เปาค่อยๆ เกี่ยวขอบถาดลง",
+          "en": "Auntie Pao hooks her fan over the edge of the tray and begins to pull."
+        },
+        "options": [
+          {
+            "id": "singles-table",
+            "label": {
+              "th": "เจ๊เปา โต๊ะสี่สิบสี่ยังโสดทั้งโต๊ะเลยนะ",
+              "en": "Auntie Pao, table forty-four: single, the lot of them"
+            },
+            "next": "table44",
+            "reply": {
+              "say": {
+                "th": "(หันขวับ) ทั้งโต๊ะ!!",
+                "en": "(spins round) The LOT of them?"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "duck-moved",
+            "label": {
+              "th": "เจ๊เปา เป็ดโต๊ะหนึ่งมันขยับ",
+              "en": "Auntie Pao, the duck just moved"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "(ปล่อยถาดทันที) ใครอย่าเพิ่งกินนะคะ! มันยังไม่ไปไหน!",
+                "en": "(lets go of the tray at once) Nobody eat! It hasn’t passed on yet!"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "my-guest",
+            "label": {
+              "th": "เขาเป็นแขกของฉันเอง ขอที่นั่งให้เขาได้ไหม",
+              "en": "She’s my guest. Could she have a seat?"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "(มองไปทางเก้าอี้ว่าง) ...ยังก่อน ให้เขาอยากนั่งเอง",
+                "en": "(turns to the empty chair) ...Not yet. Let it be when she wants to."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table44",
+      "name": {
+        "th": "โต๊ะสี่สิบสี่",
+        "en": "Table forty-four"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมแค่ก้มเก็บช้อนครับ! มันมีซองแดงอยู่ใต้โต๊ะ! ผมนึกว่าทิป!",
+            "en": "I only bent down for a spoon! There was a red envelope under the table! I thought it was a tip!"
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "20:59 น.",
+              "en": "8:59 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหมาะสมกันที่สุด! สิบคนกับหนึ่งคน เจ๊ยังไม่เคยทำแพ็กเกจนี้!",
+            "en": "Made for each other! Ten of them, one of him! I’ve never sold this package before!"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมขอเสนอทดลองใช้เจ็ดวัน—",
+            "en": "May I propose a seven-day trial—"
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "none"
+            },
+            "moves": [
+              {
+                "who": "ally-boss-nat",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 8,
+                    "y": 0,
+                    "size": 94,
+                    "tilt": 4
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะสี่สิบสี่บอกว่าเจ็ดวันสั้นไป ขอเจ็ดชาติค่ะ",
+            "en": "Table forty-four says seven days is too short. They want seven lifetimes."
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้สิบตัวเลื่อนเข้ามาหาณัฐเอง ทีละนิด ไม่มีเสียงสักตัว",
+            "en": "Ten chairs slide towards Nat by themselves, inch by inch, without a sound."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pull"],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูมือถือบัง) เดี๋ยวครับ! แอปแปลกระดาษในซองคุณได้แล้ว! \"ถึงคนที่...\" แล้วหมึกเลอะ",
+            "en": "(holds up his phone like a shield) Wait! The app’s read the slip from YOUR envelope! “To the one who...” and then it’s all smudge."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "photo"
+      }
+    },
+    {
+      "id": "doors",
+      "name": {
+        "th": "บันไดหน้าบ้าน",
+        "en": "The front steps"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนถึงฤกษ์ถ่ายรูป อากงหายไปจากงาน คุณเจอเขานั่งอยู่คนเดียวหน้าประตูบ้าน มงกุฎวางข้างตัว กำลังนับนิ้ว",
+            "en": "Before the photograph, Grandpa slips away. You find him alone by the front door, the crown beside him, counting on his fingers."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "sad",
+            "shots": ["rise"],
+            "ms": 4800,
+            "card": {
+              "th": "20:59 น.",
+              "en": "8:59 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นับฤกษ์ไหนอยู่ อากง",
+            "en": "Which hour are you working out, Grandpa?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้นับฤกษ์ นับคน โต๊ะหนึ่งมีสิบที่ นับกี่ทีก็ขาดหนึ่ง",
+            "en": "Not hours. People. Ten chairs at table one. However I count, we’re one short."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนน้ำท่วม มีคนมาส่งชา เปียกทั้งตัว อั๊วพูดกับเขาคำเดียว \"คนนอก\"",
+            "en": "The night of the flood somebody came with tea, soaked to the skin. I had one word for them. “Outsider.”"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วประตูบานนี้ก็ปิด สองที ทีแรกคนส่งชา ...ทีหลัง หลานอั๊ว",
+            "en": "And then this door shut. Twice. The first time, the tea. ...The second time, my granddaughter."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อั๊วได้ยินทั้งสองที ...แล้วก็กินข้าวต่อ",
+            "en": "I heard it both times. ...And went on with my dinner."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ใส่มงกุฎ) ไป ฤกษ์ถ่ายรูป ...อย่าบอกหลาน ว่าอั๊วได้ยิน",
+            "en": "(puts the crown back on) Come. The photograph. ...Don’t tell her that I heard."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "photo"
+      },
+      "things": [
+        {
+          "id": "door",
+          "asset": "prop.door-ajar",
+          "name": {
+            "th": "ประตูหน้าบ้าน",
+            "en": "The front door"
+          },
+          "x": 82,
+          "y": 91,
+          "size": 18,
+          "note": {
+            "th": "กลอนถอดออกไปนานแล้ว เหลือแต่รูตะปู ประตูบานนี้ปิดไม่ได้อีกเลย มีคนตั้งใจให้เป็นแบบนั้น",
+            "en": "The bolt was taken off long ago, only the screw holes are left. This door cannot be shut any more. Somebody wanted it so"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "name": {
+        "th": "รูปถ่ายครอบครัว",
+        "en": "The family photograph"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ฤกษ์ถ่ายรูปค่ะ! ชิดๆ ยิ้มค่ะ! กล้องตัวนี้ถ่ายติดทุกคนนะคะ ไม่เลือกภพ!",
+            "en": "Photograph time! Squeeze in, smile! This camera gets everybody, whichever side they’re on!"
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "night",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "left"
+              },
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "21:19 น. ฤกษ์ถ่ายรูป",
+              "en": "9:19 PM · The photograph"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รูปค่อยๆ ขึ้นมาบนกระดาษ คุณยืนข้างเจ้าสาว แต่เธอไม่ได้มองคุณ เธอมองข้ามไหล่คุณไป ที่ขอบรูป ถาดลดลงมาแล้ว",
+            "en": "The picture comes up slowly on the paper. You are standing next to the bride. She is looking past your shoulder. At the edge of the picture, a tray has been lowered."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองคนนั้นยิ้มให้กัน รอยยิ้มเดียวกับรูปในซอง ไม่มีใครในโต๊ะพูดอะไร",
+            "en": "The two of them are smiling at each other. It is the smile from the envelope. Nobody at the table says a word."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พัดหยุด เสียงเบาผิดปกติ) ...เหมาะสมกัน...",
+            "en": "(the fan stops; for once she is quiet) ...Made for..."
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบกันทำไม ...อากงตาไม่ดี บอกหน่อยสิ ในรูปเป็นยังไง",
+            "en": "Why’s everybody so quiet? ...My eyes are bad. Tell me. What does it look like?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหมยส่ายหน้าช้าๆ อากงยื่นมือมารับรูป หันไปผิดทางนิดหนึ่ง",
+          "en": "Mei shakes her head at you, very slightly. Grandpa holds out his hand for the picture, a little in the wrong direction."
+        },
+        "options": [
+          {
+            "id": "smiling-elsewhere",
+            "label": {
+              "th": "หลานอากงยิ้มกว้างที่สุดเลย แค่ไม่ได้หันมาทางฉัน",
+              "en": "Your granddaughter has the biggest smile of all. It just isn’t turned my way"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "(ลูบรูปด้วยนิ้วโป้ง) ...ยิ้มก็ดีแล้ว หันทางไหนก็ดีแล้ว",
+                "en": "(strokes the picture with his thumb) ...If she’s smiling, that’s good. Any way she likes to turn."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "agong-handsome",
+            "label": {
+              "th": "ทุกคนดูดีหมด แต่อากงหล่อสุด",
+              "en": "Everyone looks lovely. You’re the handsomest, Grandpa"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "ปากหวาน ...แล้วหลานอั๊วล่ะ ยิ้มไหม",
+                "en": "Flatterer. ...And my girl? Is she smiling?"
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 1,
+              "circus": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "all-blurry",
+            "label": {
+              "th": "เบลอหมดเลย มือเจ๊เปาสั่น",
+              "en": "All blurred. Auntie Pao’s hand shook"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "มือเจ๊ไม่เคยสั่นค่ะ! ถ่ายใหม่! ห้าร้อยคน กลับมา!",
+                "en": "My hand has never shaken! Again! All five hundred of you, back here!"
+              },
+              "who": "gossip-auntie-pao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": -2,
+              "circus": 4
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "same-smile",
+            "label": {
+              "th": "ยิ้มเดียวกับรูปในซองเป๊ะเลย ใครถ่ายรูปนั้น",
+              "en": "It’s the very same smile as in the envelope. Who took that one?"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "...คนที่เขามองอยู่ไง",
+                "en": "...Whoever she’s looking at."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["the-smile"]
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ghost-grandpa-heng",
+          "believed": {
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "อืม ...ลื้อเล่าแล้ว อั๊วเห็นเลย",
+                "en": "Mm. ...The way you tell it, I can see it."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 3
+            }
+          },
+          "doubted": {
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "ลื้อเล่ารูป หรือเล่าให้อั๊วสบายใจ",
+                "en": "Are you telling me what’s there, or what I’d like to hear?"
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "camera",
+          "asset": "prop.instant-camera",
+          "name": {
+            "th": "กล้องของเจ๊เปา",
+            "en": "Auntie Pao’s camera"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ในช่องเก็บมีรูปงานหมั้นเมื่อสามสิบปีก่อน เหมยยืนข้างใครก็ไม่รู้ ไม่ยิ้ม ข้างหลังเจ๊เปาเขียนไว้ว่า \"คู่นี้พูดไม่ออก\"",
+            "en": "In the back is a picture from an engagement thirty years ago. Mei beside a man, not smiling. On it Auntie Pao has written: “This pair, I couldn’t say it”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "suitcase",
+      "name": {
+        "th": "กระเป๋าในเรือ",
+        "en": "The suitcase in the boat"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "แก... เปิดซองนั้นเหรอ",
+            "en": "You... opened it?"
+          },
+          "who": "tea-dao",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "mood": "fog",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            },
+            "card": {
+              "th": "21:49 น.",
+              "en": "9:49 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็นึกว่ามีเงิน ...แล้วเจ๊ไม่เคยเปิดเหรอ",
+            "en": "I thought there’d be money. ...Haven’t you ever?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอเปิดกระเป๋าเดินทางใบเก่า ซองแดงเรียงกันอยู่ยี่สิบเก้าซอง ทุกซองยังปิดสนิท ข้างใต้มีตั๋วรถไฟสองใบ วันที่เมื่อสามสิบปีก่อน ยังไม่ได้ใช้",
+            "en": "She opens an old suitcase. Twenty-nine red envelopes in rows, every one still sealed. Under them, two train tickets, thirty years old, never used."
+          },
+          "stage": {
+            "show": "prop.suitcase",
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าฉันไม่เก็บ คนอื่นก็เก็บสิ ฉันเลยมาเก็บก่อนทุกปี ปีนี้น้ำมันมาก่อนฉัน",
+            "en": "If I didn’t pick it up, somebody else would. So I get there first. This year the water was quicker."
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทุกปี ไปเจอมันที่ไหน",
+            "en": "And where do you find it, every year?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าร้านฉันนี่แหละ บันไดขั้นล่างสุด ที่เดิมทุกปี เป๊ะเลย...",
+            "en": "Outside my shop. On the bottom step. Same place every year, to the inch..."
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ที่เดิมทุกปี",
+            "en": "...The same place every year."
+          },
+          "who": "tea-dao",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในบ้านฆ้องดังหนึ่งที เหลืออีกฤกษ์เดียว",
+          "en": "The gong sounds once inside the house. One rite is left."
+        },
+        "options": [
+          {
+            "id": "hand-over-jade",
+            "label": {
+              "th": "หยกนี่ไม่ใช่ของฉัน เจ๊ถือไว้",
+              "en": "This jade isn’t mine. You hold on to it"
+            },
+            "next": "signing",
+            "reply": {
+              "say": {
+                "th": "(แบมือค้าง ไม่กล้ากำ) ...หนักกว่าที่เห็นนะ",
+                "en": "(her palm open, not daring to close it) ...It’s heavier than it looks."
+              },
+              "who": "tea-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["call-him-agong"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-up-together",
+            "label": {
+              "th": "ขึ้นไปด้วยกัน คราวนี้ไม่ต้องกลับบ้านก่อน",
+              "en": "Come up with me. This time, don’t go home first"
+            },
+            "next": "signing",
+            "reply": {
+              "say": {
+                "th": "...สามสิบปีก่อน ไม่มีใครพูดแบบนี้เลย",
+                "en": "...Nobody said that to me, thirty years ago."
+              },
+              "who": "tea-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bigger-tray",
+            "label": {
+              "th": "ถาดอยู่ไหน ต้องใช้อีกรอบ",
+              "en": "Where’s the tray? We need it once more"
+            },
+            "next": "signing",
+            "reply": {
+              "say": {
+                "th": "ถาดเอาไม่อยู่แล้ว! เมื่อกี้มันสั่นจนเป็ดหล่น",
+                "en": "The tray’s no use! It shook so much I dropped the duck."
+              },
+              "who": "tea-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "circus": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "case",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กระเป๋าเดินทางใบเก่า",
+            "en": "The old suitcase"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "จัดไว้สำหรับสองคนที่จะไปเปิดร้านชาที่เชียงใหม่ ซองใบล่างสุดกาวหลุดไปเองตามอายุ กระดาษข้างในแห้งสนิท ไม่โดนน้ำ",
+            "en": "Packed for two people who were going to open a tea shop in Chiang Mai. The glue of the lowest envelope has given way with age. The slip inside is perfectly dry"
+          },
+          "hidden": {
+            "gives": "dry-slip",
+            "hint": {
+              "th": "กระดาษในซองนั้นโผล่ออกมาครึ่งหนึ่ง ดึงดูสิ",
+              "en": "The slip is sticking halfway out. Pull it"
+            }
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "signing",
+      "name": {
+        "th": "ฤกษ์สุดท้าย",
+        "en": "The last rite"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ฤกษ์เซ็นชื่อค่ะ ...ตามธรรมเนียม ถ้ามีใครจะคัดค้าน เชิญพูดเดี๋ยวนี้ ไม่เคยมีใครพูดหรอกค่ะ",
+            "en": "Time to sign. ...As custom has it: if anybody objects, speak now. Nobody ever does."
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "left"
+              },
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "22:19 น. ฤกษ์เซ็นชื่อ",
+              "en": "10:19 PM · The signing"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปากกาในมือเหมยสั่น หมึกหยดหนึ่งหล่นลงตรงช่องชื่อ",
+            "en": "The pen shakes in Mei’s hand. One drop of ink falls where the name should go."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "right"
+              }
+            ],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท้ายห้อง ถาดใบหนึ่งหล่นลงพื้น",
+            "en": "At the back of the hall a tray hits the floor."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "music": "quiet"
+          }
+        },
+        {
+          "say": {
+            "th": "ค้าน!!",
+            "en": "I OBJECT!"
+          },
+          "who": "tea-dao",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "back"
+              }
+            ],
+            "shots": ["whip"],
+            "ms": 3000,
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แขกห้าร้อยคนหันหน้ามาพร้อมกัน บางคนหันมาแต่หน้า ไอซุปหยุดลอย อากงไม่หัน",
+            "en": "Five hundred guests turn to look. Some of them turn only their heads. The steam stands still. Grandpa does not turn round."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pull"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขาหายเจ็บคอแล้วครับ",
+            "en": "...Her throat’s better, sir."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อากงวางมือบนถ้วยชา ถ้วยไม่ขยับเลย",
+          "en": "Grandpa’s hand lies on his teacup. The cup does not move at all."
+        },
+        "options": [
+          {
+            "id": "wrong-one-here",
+            "label": {
+              "th": "คนที่ควรยืนตรงนี้คือคนนั้น ไม่ใช่ฉัน",
+              "en": "The one who ought to be standing here is her. Not me"
+            },
+            "next": "tongue",
+            "reply": {
+              "say": {
+                "th": "(เสียงแทบไม่ออก) ...เธอ...",
+                "en": "(hardly a sound) ...You..."
+              },
+              "who": "bride-mei",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kong": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "i-let-her-in",
+            "label": {
+              "th": "ฉันพาเขาเข้ามาเอง ถ้าจะไล่ ไล่ฉันด้วย",
+              "en": "I brought her in. If you send her home, send me too"
+            },
+            "next": "tongue",
+            "reply": {
+              "say": {
+                "th": "อั๊วเลิกไล่คนแล้ว",
+                "en": "I’ve stopped sending people home."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "it-was-table44",
+            "label": {
+              "th": "เสียงโต๊ะสี่สิบสี่น่ะ อากง",
+              "en": "That was table forty-four, Grandpa"
+            },
+            "next": "tongue",
+            "reply": {
+              "say": {
+                "th": "โต๊ะสี่สิบสี่ไม่มีใครขายชา",
+                "en": "Nobody at table forty-four sells tea."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-sign",
+            "label": {
+              "th": "เซ็นๆ ไปเถอะ จะได้จบ",
+              "en": "Let’s just sign and be done"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ คนนอกพูดได้แค่นี้แหละ",
+                "en": "...Right. That’s as much as an outsider can say."
+              },
+              "who": "tea-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": -6,
+              "circus": -4
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "ghost-grandpa-heng",
+          "believed": {
+            "next": "tongue",
+            "reply": {
+              "say": {
+                "th": "...พูดต่ออีกหน่อย อั๊วฟังอยู่",
+                "en": "...Go on. I’m listening."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 3
+            }
+          },
+          "doubted": {
+            "next": "tongue",
+            "reply": {
+              "say": {
+                "th": "ลื้อพูดอ้อม อั๊วก็อ้อมมาสามสิบปีแล้ว พอเถอะ",
+                "en": "You’re going round it. So have I, for thirty years. Enough."
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tongue",
+      "name": {
+        "th": "ถ้วยแรก",
+        "en": "The first cup"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "อั๊วตาไม่ดี ...แต่ลิ้นดี",
+            "en": "My eyes are bad. ...My tongue’s all right."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              },
+              {
+                "who": "bride-mei",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชาแบบนี้ อั๊วเคยกินถ้วยเดียวในชีวิต คืนฝนตก แล้วก็ไล่คนชงกลับบ้าน",
+            "en": "Tea like this I’ve had once in my life. On a night of rain. Then I sent the one who made it home."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อากงรู้ตั้งแต่ถ้วยแรก... แล้วทำไมไม่พูด!",
+            "en": "You knew, from the first cup... Why didn’t you say anything?"
+          },
+          "who": "bride-mei",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "bride-mei",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 12,
+                    "y": 0,
+                    "size": 106
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อั๊วเคยพูดไปคำหนึ่งแล้ว ...ไม่กล้าพูดอีก",
+            "en": "I did say something, once. ...I haven’t dared since."
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 4800,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กำแก้วแน่น) อากง ...เขาไม่ใช่เพื่อนนะ เขาเป็นผู้หญิงด้วย",
+            "en": "(gripping her cup) Grandpa... She isn’t a friend. And she’s a woman."
+          },
+          "who": "bride-mei",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อั๊วถามเด็กคนนี้ตั้งแต่ปากซอย ว่าอาตี๋หรืออาหมวย ...แล้วอั๊วว่ายังไง",
+            "en": "At the end of the lane I asked this one here: young man, or young lady? ...And what did I say then?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["rise"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เหมือนกันแหละ",
+            "en": "...It’s all the same."
+          },
+          "who": "you",
+          "stage": {
+            "ms": 3600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chair"
+      }
+    },
+    {
+      "id": "chair",
+      "name": {
+        "th": "โต๊ะหนึ่ง ที่นั่งข้างอากง",
+        "en": "Table one, next to Grandpa"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "เลยฤกษ์มายี่สิบนาทีแล้ว อากงไม่ได้นับนิ้ว เขาดึงเก้าอี้ว่างออก ขาเก้าอี้ครูดพื้น เสียงดังมาก",
+            "en": "The lucky minute passed twenty minutes ago. Grandpa is not counting on his fingers. He pulls out the empty chair. Its legs scrape across the floor, very loudly."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5200,
+            "card": {
+              "th": "22:39 น. ไม่มีฤกษ์",
+              "en": "10:39 PM · No rite at all"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่ที่ประตู น้ำหยดจากชายผ้า) ...คนนอก นั่งได้เหรอคะ",
+            "en": "(in the doorway, dripping) ...May an outsider sit there?"
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อากงอ้าปาก แล้วก็หุบ เขาขยับถ้วยข้าวไปทางเก้าอี้นิดหนึ่ง แล้วขยับกลับ",
+            "en": "Grandpa opens his mouth, and shuts it. He moves the bowl of rice a little way towards the chair, and back again."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              },
+              {
+                "who": "bride-mei",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองคุณ) ช่วยหน่อย ...บ้านนี้พูดกันไม่เป็น",
+            "en": "(to you) Help us. ...Nobody in this family knows how to say things."
+          },
+          "who": "bride-mei",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เก้าอี้ว่าง ถ้วยข้าวเต็ม ทั้งโต๊ะมองมาที่คุณ",
+          "en": "An empty chair, a full bowl, and the whole table looking at you."
+        },
+        "options": [
+          {
+            "id": "read-the-slip",
+            "label": {
+              "th": "อ่านกระดาษในซองสิ อากงเขียนไว้ให้ทุกปี",
+              "en": "Read the slip in the envelope. He’s written it for you every year"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(คลี่กระดาษ มือเปียก) \"ถึงคนที่หลานอั๊วรัก...\"",
+                "en": "(unfolds the slip with wet hands) “To the one my granddaughter loves...”"
+              },
+              "who": "tea-dao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kong": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["dry-slip"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "chair-was-waiting",
+            "label": {
+              "th": "ที่นั่งนี้ไม่ได้ว่างนะ มันเก็บไว้ให้คนมาช้า",
+              "en": "That chair isn’t empty. It’s being kept for someone who’s late"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...สามสิบปีนี่ ช้าไปหน่อยไหม",
+                "en": "...Thirty years. A bit late, isn’t it?"
+              },
+              "who": "tea-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "food-gets-cold",
+            "label": {
+              "th": "กินกันก่อนไหม เป็ดเย็นหมดแล้ว",
+              "en": "Shall we eat? The duck’s stone cold"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โล่งใจ) ใช่! เป็ด! คุยเรื่องเป็ดก่อน!",
+                "en": "(hugely relieved) Yes! The duck! Let’s talk about the duck!"
+              },
+              "who": "ghost-grandpa-heng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 1,
+              "circus": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "swap-with-nat",
+            "label": {
+              "th": "ณัฐมีที่ว่างที่โต๊ะสี่สิบสี่อีกเก้าที่นะ",
+              "en": "Nat’s got nine more places at table forty-four"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อย่าดึงผมเข้ามาครับ! ผมนั่งใต้โต๊ะอยู่!",
+                "en": "Leave me out of it! I’m under the table!"
+              },
+              "who": "ally-boss-nat",
+              "pose": "neutral"
+            },
+            "change": {
+              "circus": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "tea-dao",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) พูดเก่ง ...มาทำงานกับฉันเถอะ",
+                "en": "(laughing and crying) You’re good. ...Come and work for me."
+              },
+              "who": "tea-dao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kong": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอบใจนะ แต่คำนี้ต้องให้เขาพูดเอง",
+                "en": "Thank you. But that’s for him to say."
+              },
+              "who": "tea-dao",
+              "pose": "neutral"
+            },
+            "change": {
+              "kong": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "dry-slip",
+      "asset": "prop.letter-crumpled",
+      "name": {
+        "th": "กระดาษจากซองแรก",
+        "en": "The slip from the first envelope"
+      },
+      "note": {
+        "th": "หน้าเป็นภาษาจีน หลังเป็นไทยตัวโย้ๆ \"ถึงคนที่หลานอั๊วรัก อั๊วไม่รู้ชื่อลื้อ ที่ข้างอั๊วว่างอยู่ มากินข้าว\"",
+        "en": "Chinese on the front. On the back, in big wobbly letters: “To the one my granddaughter loves. I don’t know your name. There is a chair beside me. Come and eat”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "ghost-grandpa-heng",
+    "backdrop": "backdrop.flooded-street"
+  },
+  "endings": [
+    {
+      "id": "come-and-eat",
+      "title": {
+        "th": "ซองที่ยี่สิบเก้า",
+        "en": "The Twenty-Ninth Envelope"
+      },
+      "text": {
+        "th": "ทั้งยี่สิบเก้าซองเขียนเหมือนกันหมด ปีแล้วปีเล่า อากงตามกลิ่นชาไปวางไว้ถึงหน้าร้าน แล้วรีบเดินกลับ ไม่กล้าเคาะประตู ปีแล้วปีเล่า เธอเก็บไปซ่อน ไม่กล้าเปิด",
+        "en": "All twenty-nine say the same. Every year he followed the smell of tea to her door, put one on the step, and hurried off without knocking. Every year she took it home and hid it, and did not dare to open it."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ลื้อชื่ออะไร",
+            "en": "What’s your name?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ghost-grandpa-heng",
+                "spot": "centre"
+              },
+              {
+                "who": "bride-mei",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดาวค่ะ",
+            "en": "Dao."
+          },
+          "who": "tea-dao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาดาว ...กินข้าวหรือยัง",
+            "en": "Dao. ...Have you eaten yet?"
+          },
+          "who": "ghost-grandpa-heng",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังเลยค่ะ อากง",
+            "en": "Not yet, Grandpa."
+          },
+          "who": "tea-dao",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "ms": 4800,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["read-the-slip"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "day-one",
+      "title": {
+        "th": "วันที่หนึ่ง จากเจ็ดวัน",
+        "en": "Day One of Seven"
+      },
+      "text": {
+        "th": "เซ็นแล้ว ณัฐต่อรองได้แค่ทดลองเจ็ดวัน เจ๊เปาประทับตรา แขกปรบมือ คนส่งชาเก็บถาดแล้วถ่อเรือกลับไปก่อนไฟดับ ตอนเช้าคุณตื่นมา ข้างหมอนมีน้ำชาเย็นชืดสองถ้วย กับผู้หญิงที่นั่งมองหน้าต่างทั้งคืน",
+        "en": "Signed. Stamped. All Nat could get was a seven-day trial. The tea lady picks up her tray and poles away before the lights go out. In the morning there are two cups of cold tea by your pillow, and a young woman who has been looking out of the window all night."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ็ดวันของฝั่งนี้มันยาวหน่อยนะ ...เธอชอบเล่นไพ่ไหม",
+            "en": "A week’s rather long, on our side. ...Do you play cards?"
+          },
+          "who": "bride-mei",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "bride-mei",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["just-sign"]
+      },
+      "backdrop": "backdrop.thai-wooden-house"
+    },
+    {
+      "id": "nat-and-pao",
+      "title": {
+        "th": "บริษัท เหมาะสมกันที่สุด จำกัด",
+        "en": "Made For Each Other, Ltd."
+      },
+      "text": {
+        "th": "งานล่มครบทุกฤกษ์ แขกบอกว่าสนุกที่สุดในรอบร้อยปี ณัฐกับเจ๊เปาเปิดบริษัทหาคู่ข้ามภพ ทดลองใช้เจ็ดวัน โต๊ะสี่สิบสี่เป็นลูกค้ากลุ่มแรก และยังไม่ยอมคืนเบอร์เขา",
+        "en": "Every single rite failed, and the guests call it the best party in a hundred years. Nat and Auntie Pao open a dating agency for both worlds, with a seven-day trial. Table forty-four are its first customers. They still won’t give him his number back."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "มีคนโทรมาจองแล้วค่ะ! จะแต่งปีหน้า! ...ปีหน้าเขาถึงจะตาย",
+            "en": "Our first booking! For next year! ...They’re not dying until next year."
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อันนี้ผมขอมัดจำครับ",
+            "en": "...For that one I’d like a deposit."
+          },
+          "who": "ally-boss-nat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-boss-nat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "circus",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.flooded-street"
+    },
+    {
+      "id": "duck-leg",
+      "title": {
+        "th": "น่องเป็ดข้างซ้าย",
+        "en": "The Left Duck Leg"
+      },
+      "text": {
+        "th": "เธอนั่งลง อากงไม่ได้พูดอะไรสักคำ แค่คีบน่องเป็ดใส่ถ้วยเธอ แล้วคีบอีกน่องใส่ถ้วยหลาน ส่วนของคุณเป็นคอเป็ด อากงบอกว่าหลานบุญธรรมต้องเริ่มจากคอก่อน",
+        "en": "She sits down. Grandpa doesn’t say a word. He puts a duck leg in her bowl, and the other one in his granddaughter’s. You get the neck. Adopted grandchildren, he says, begin with the neck."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เบามาก ไม่มีใครปรบมือ) ...เหมาะสมกันที่สุดค่ะ",
+            "en": "(very quietly; nobody claps) ...Made for each other."
+          },
+          "who": "gossip-auntie-pao",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-auntie-pao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "kong",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "bottom-step",
+      "title": {
+        "th": "บันไดขั้นล่างสุด",
+        "en": "The Bottom Step"
+      },
+      "text": {
+        "th": "คืนนั้นเธอยังไม่ได้นั่ง แต่เธอลืมกาน้ำชาไว้บนโต๊ะ แบบที่คนเราตั้งใจลืม ปีต่อมาซองแดงวางอยู่ที่บันไดขั้นล่างสุดเหมือนเดิม คราวนี้มีเสียงเคาะประตูด้วย",
+        "en": "She does not sit down that night. But she forgets her teapot on the table, the way one forgets a thing on purpose. Next year the red envelope lies on the bottom step as always. This time there is also a knock."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ตะโกนลงมา) ประตูไม่ได้ล็อกค่ะ! ...ไม่เคยล็อก!",
+            "en": "(shouting down the stairs) It isn’t locked! ...It never was!"
+          },
+          "who": "tea-dao",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "stand": [
+              {
+                "who": "tea-dao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.flooded-street"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ซองแดง",
+        "en": "envelope"
+      },
+      {
+        "th": "ฤกษ์",
+        "en": "lucky hour"
+      },
+      {
+        "th": "อากง",
+        "en": "Grandpa"
+      },
+      {
+        "th": "โต๊ะจีน",
+        "en": "banquet"
+      },
+      {
+        "th": "สมพงษ์",
+        "en": "match"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แต่งงาน",
+        "en": "marry"
+      },
+      {
+        "th": "ไม่เอา",
+        "en": "no thanks"
+      },
+      {
+        "th": "หนี",
+        "en": "run"
+      },
+      {
+        "th": "ผี",
+        "en": "ghost"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "come-and-eat": {
+      "th": "มีซองหนึ่งในกระเป๋าที่กาวหลุดเอง",
+      "en": "In the suitcase there is one envelope whose glue gave way by itself"
+    },
+    "day-one": {
+      "th": "บอกให้ทุกคนรีบเซ็นให้จบๆ",
+      "en": "Tell them all to get it over with"
+    },
+    "nat-and-pao": {
+      "th": "ทำให้งานเละจนแขกไม่อยากกลับ",
+      "en": "Make such a mess that nobody wants to go home"
+    },
+    "duck-leg": {
+      "th": "พูดแทนคนที่พูดไม่ออก ทีละฤกษ์",
+      "en": "Rite by rite, say it for those who can’t"
+    },
+    "bottom-step": {
+      "th": "ให้พวกเขามีเวลาอีกหน่อย",
+      "en": "Let them have a little more time"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-misty-mountain-fake-couple",
+    "line": {
+      "th": "สัญญาสามข้อของณัฐยังว่างช่องชื่อ เพื่อนคุณโทรมา ต้องพาแฟนขึ้นดอยเสาร์นี้ และยังไม่มีแฟน",
+      "en": "Nat’s contract with the three clauses still has no names on it. A friend calls: Saturday, the mountains, bring your partner. There is no partner"
+    }
+  }
+}

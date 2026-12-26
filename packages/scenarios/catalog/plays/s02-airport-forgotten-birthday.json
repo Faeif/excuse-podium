@@ -1,0 +1,2774 @@
+{
+  "title": {
+    "th": "วันนี้วันอะไร",
+    "en": "What Day Is It Today?"
+  },
+  "tagline": {
+    "th": "มีเวลาถึงเที่ยงคืน กับร้านที่ยังเปิดอยู่ร้านเดียว",
+    "en": "You have until midnight, and one shop that is still open"
+  },
+  "synopsis": {
+    "th": "เขาถามยิ้มๆ ว่าวันนี้วันอะไร แล้วมือถือคุณก็ตอบให้ คุณบอกไปแล้วว่าเตรียมเซอร์ไพรส์ไว้ ไฟลต์ดีเลย์ถึงตีสอง มีเวลาห้าชั่วโมงทำให้มันเป็นจริง",
+    "en": "He asks, with a smile, what day it is. Then your phone answers. You have already said there is a surprise. The flight is delayed till two. You have five hours to make that true."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "pakin-boyfriend",
+      "name": {
+        "th": "ภาคิน",
+        "en": "Pakin"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "แฟนคุณ วางแผนเที่ยวญี่ปุ่นเป็นตารางสี่ร้อยบรรทัด มีบรรทัดเผื่อไว้สำหรับ \"มองหิมะเฉยๆ\"",
+        "en": "Your boyfriend. Has planned Japan in a spreadsheet of four hundred lines. One of them is “just look at the snow”"
+      },
+      "secret": {
+        "th": "ถามคำถามเดิมปีละครั้ง และไม่เคยบอกว่าอยากได้คำตอบแบบไหน",
+        "en": "Asks the same question once a year, and has never said what answer he is hoping for"
+      }
+    },
+    {
+      "id": "air-ground-staff",
+      "name": {
+        "th": "พี่แอร์",
+        "en": "Sister Air"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "พนักงานภาคพื้น พูดได้แต่ภาษาประกาศ แม้แต่ตอนกระซิบ",
+        "en": "Ground staff. Can only speak in announcements, even when she whispers"
+      },
+      "secret": {
+        "th": "ประกาศมาสิบสองปี ไม่เคยได้ประกาศเรื่องดีๆ เลยสักครั้ง",
+        "en": "Twelve years of announcements, and never once a happy one"
+      }
+    },
+    {
+      "id": "pink-sister",
+      "name": {
+        "th": "พิงค์",
+        "en": "Pink"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "น้องสาวภาคิน มาญี่ปุ่นด้วย เสียงดัง ถือชานม กับของขวัญสามกล่อง",
+        "en": "Pakin’s little sister, coming along to Japan. Loud. Has a bubble tea and three presents"
+      },
+      "secret": {
+        "th": "หิ้วกล่องใบที่สามมาทุกปี และหิ้วกลับทุกปี",
+        "en": "Brings the third box every year, and takes it home again every year"
+      }
+    },
+    {
+      "id": "loong-khem",
+      "name": {
+        "th": "ลุงเข้ม",
+        "en": "Uncle Khem"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "รปภ. ผู้ดูแลกล่องของต้องห้าม จำได้ทุกชิ้นว่ายึดมาจากใคร",
+        "en": "The guard. Keeps the box of confiscated things, and remembers whose each of them was"
+      },
+      "secret": {
+        "th": "มีไม้ขีดก้านหนึ่ง ที่ไม่ได้อยู่ในบัญชี",
+        "en": "Has one match that is not on the list"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "glow",
+      "label": {
+        "th": "ภาคินยิ้มถึงตา",
+        "en": "Pakin smiles with his eyes"
+      },
+      "start": 2,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้วันนี้เป็นวันของภาคิน",
+        "en": "Rises when you make the day about Pakin"
+      }
+    },
+    {
+      "id": "kit",
+      "label": {
+        "th": "ของขวัญกำลังเป็นรูปเป็นร่าง",
+        "en": "The present takes shape"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อหาของใกล้มือมาทำของขวัญได้",
+        "en": "Rises when you turn what is at hand into a present"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "question",
+      "name": {
+        "th": "หน้าประตู C9",
+        "en": "At gate C9"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "เรียนผู้โดยสารทุกท่าน... กรุณาอย่าแกะกล่องขนมของฝาก ก่อนถึงมือผู้รับค่ะ",
+            "en": "Attention, passengers... Please do not open your gifts of food before they reach the persons they are for."
+          },
+          "who": "air-ground-staff",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "through": "phone"
+            },
+            "card": {
+              "th": "พุธ · 18:40 น.",
+              "en": "Wednesday · 6:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณวางกล่องคุกกี้ลง ภาคินนั่งข้างคุณ ตารางเที่ยวสี่ร้อยบรรทัดเปิดอยู่บนตัก",
+            "en": "You put down the box of biscuits. Pakin sits next to you. On his knees is a spreadsheet: Japan, four hundred lines."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บรรทัดที่สองร้อยสิบสอง \"มองหิมะเฉยๆ\" ผมให้ไว้สี่นาที พอไหม",
+            "en": "Line two hundred and twelve: “Just look at the snow”. I’ve allowed four minutes. Is that enough?"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เผื่อเป็นห้าไหม",
+            "en": "Could we stretch to five?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พิมพ์ \"5\" แล้วปิดเครื่อง หันมาทั้งตัว) ...นี่ วันนี้วันอะไร",
+            "en": "(types “5”; shuts the laptop; turns right round to you) ...Tell me. What day is it today?"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายิ้มนิดๆ ตาเป็นประกาย เหมือนกำลังเล่นอะไรอยู่ แล้วรอ",
+          "en": "He is smiling a little. His eyes are bright, as if this were a game. He waits."
+        },
+        "options": [
+          {
+            "id": "wednesday",
+            "label": {
+              "th": "วันพุธ",
+              "en": "Wednesday"
+            },
+            "next": "alert",
+            "reply": {
+              "say": {
+                "th": "ใช่ วันพุธ (หัวเราะ เหมือนเป็นคำตอบที่ถูก)",
+                "en": "Yes. Wednesday. (laughs, as if that had been the right answer)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "snow-day",
+            "label": {
+              "th": "วันแรกที่จะได้เห็นหิมะด้วยกัน",
+              "en": "The day we go and see snow together"
+            },
+            "next": "alert",
+            "reply": {
+              "say": {
+                "th": "...อันนี้ก็ได้ (พยักหน้าช้าๆ)",
+                "en": "...That’ll do, too. (nods slowly)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "trick-question",
+            "label": {
+              "th": "มีบรรทัดนี้ในตารางไหม ขอเปิดดูก่อน",
+              "en": "Is it in the spreadsheet? Let me look it up"
+            },
+            "next": "alert",
+            "reply": {
+              "say": {
+                "th": "ไม่มี... มีบรรทัดว่างอยู่บรรทัดเดียว",
+                "en": "No... There’s only one empty line."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "spreadsheet",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "ตารางของภาคิน",
+            "en": "Pakin’s spreadsheet"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ทุกนาทีมีชื่อ ยกเว้นวันนี้ 06:00 บรรทัดนั้นว่าง แต่ไม่ได้ลบ ลากลงมาแบบนี้ทุกปี ห้าปีแล้ว",
+            "en": "Every minute has a name, except today at 06:00. That line is empty. He hasn’t deleted it. It has been copied over like that, year after year, for five years"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "name": {
+        "th": "มือถือของคุณ",
+        "en": "Your phone"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ภาคินลุกไปซื้อน้ำ มือถือคุณสั่น ปฏิทินเด้งขึ้นมาหนึ่งบรรทัด คุณอ่านมันสามรอบ",
+            "en": "Pakin goes to get some water. Your phone buzzes. One line comes up on the calendar. You read it three times."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "away"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...",
+            "en": "..."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "knock"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนเขาเดินกลับมา คุณยังอ้าปากอยู่",
+            "en": "When he comes back, your mouth is still open."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นอะไร หน้าซีดเลย",
+            "en": "What’s wrong? You’ve gone white."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายื่นขวดน้ำให้ เปิดฝาให้แล้ว เขารอฟังว่าทำไมคุณถึงจ้องเขาแบบนั้น",
+          "en": "He holds out a bottle of water. He has already opened it for you. Why are you staring at him like that? He would like to know."
+        },
+        "options": [
+          {
+            "id": "surprise-midnight",
+            "label": {
+              "th": "ฉันเตรียมเซอร์ไพรส์ไว้ ก่อนเที่ยงคืนเดี๋ยวรู้",
+              "en": "I’ve got a surprise for you. You’ll see. Before midnight"
+            },
+            "next": "delay",
+            "reply": {
+              "say": {
+                "th": "...ให้ผมเหรอ (ปิดนาฬิกาจับเวลา คุณไม่เคยเห็นเขาทำแบบนั้น)",
+                "en": "...For me? (turns off his timer; you have never seen him do that)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "nothing-wrong",
+            "label": {
+              "th": "เปล่า แค่คิดว่าเธอหล่อผิดปกติ วันนี้",
+              "en": "Nothing. You’re just unusually handsome today"
+            },
+            "next": "delay",
+            "reply": {
+              "say": {
+                "th": "แค่วันนี้เหรอ... (จัดผม) แปลว่าคุณรู้แล้วใช่ไหม คุณเตรียมอะไรไว้ใช่ไหม",
+                "en": "Only today?... (tidies his hair) So you do know. You’ve planned something, haven’t you?"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "plane-scared",
+            "label": {
+              "th": "ฉันกลัวเครื่องบิน เพิ่งนึกได้",
+              "en": "I’m afraid of flying. I’ve only just remembered"
+            },
+            "next": "delay",
+            "reply": {
+              "say": {
+                "th": "คุณเป็นคนจองตั๋ว... (ตาโต) อ๋อ มีเซอร์ไพรส์ใช่ไหม",
+                "en": "You booked the tickets... (his eyes widen) Oh! It’s a surprise, isn’t it?"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "pakin-boyfriend",
+          "believed": {
+            "next": "delay",
+            "reply": {
+              "say": {
+                "th": "โอเค ไม่ถามแล้ว... (นั่งหลังตรง ยิ้มให้ประตูทางออก) ไม่มีใครทำเซอร์ไพรส์ให้ผมมานานแล้ว",
+                "en": "All right, I won’t ask... (sits up very straight, and smiles at the exit sign) It’s a long time since anybody surprised me."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            }
+          },
+          "doubted": {
+            "next": "delay",
+            "reply": {
+              "say": {
+                "th": "คุณโกหกไม่เก่งเลย... แปลว่ามีเซอร์ไพรส์แน่ๆ",
+                "en": "You’re no good at fibs... So there IS a surprise."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "calendar-alert",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ปฏิทิน",
+                  "en": "Calendar"
+                },
+                "portrait": "cast.case.heir.neutral",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "วันนี้: วันเกิดภาคิน (แจ้งเตือนล่วงหน้า 7 วัน: คุณกดเลื่อน)",
+                      "en": "TODAY: Pakin’s birthday (7-day reminder: you pressed snooze)"
+                    },
+                    "at": "18:44"
+                  },
+                  {
+                    "text": {
+                      "th": "แจ้งเตือนล่วงหน้า 3 วัน: คุณกดเลื่อน",
+                      "en": "3-day reminder: you pressed snooze"
+                    },
+                    "at": "18:44"
+                  },
+                  {
+                    "text": {
+                      "th": "แจ้งเตือนเมื่อเช้า: คุณกดเลื่อน แล้วพิมพ์ว่า \"รู้แล้วน่า\"",
+                      "en": "This morning’s reminder: you pressed snooze, and typed “I KNOW”"
+                    },
+                    "at": "18:44"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "delay",
+      "name": {
+        "th": "เรียนผู้โดยสาร",
+        "en": "Attention, passengers"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "เรียนผู้โดยสาร ไฟลต์ไปญี่ปุ่นขอเลื่อนเป็นเวลาตีสอง สายการบินขออภัย ที่ไม่ได้ขออภัยเร็วกว่านี้",
+            "en": "Attention, please. The flight to Japan will now leave at two in the morning. The airline regrets not having regretted it sooner."
+          },
+          "who": "air-ground-staff",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "air-ground-staff",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "19:05 น.",
+              "en": "7:05 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสอง... (นิ่งไปนิดหนึ่ง) ไม่เป็นไร ผมมีแผนสำรอง",
+            "en": "Two in the morning... (goes still for a moment) Never mind. I have a plan B."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ชายยยย! มาแล้วววว! สามกล่อง! นับเลย!",
+            "en": "Big broooother! I’m heeeere! Three boxes! Count them!"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "left"
+              },
+              {
+                "who": "air-ground-staff",
+                "spot": "away"
+              }
+            ],
+            "music": "festival",
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิงค์วางกล่องสามใบบนเก้าอี้ แล้วหันมาหาคุณ ดูดชานมเสียงดังปรื๊ด",
+            "en": "Pink sets three boxes on a chair, turns to you, and takes a long, loud pull at her bubble tea."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วของพี่ล่ะ",
+            "en": "So where’s yours?"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภาคินก้มดูนาฬิกา ทำเป็นไม่ได้ฟัง หูแดงทั้งสองข้าง",
+          "en": "Pakin studies his watch, and pretends not to listen. Both his ears are red."
+        },
+        "options": [
+          {
+            "id": "too-big",
+            "label": {
+              "th": "ใหญ่ไป โหลดใต้ท้องเครื่องแล้ว",
+              "en": "It’s too big. I had to check it in"
+            },
+            "next": "night-shop",
+            "reply": {
+              "say": {
+                "th": "ใหญ่แค่ไหน! มีล้อไหม!",
+                "en": "HOW big! Has it got wheels!"
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pink-toilet",
+            "label": {
+              "th": "พิงค์ ไปห้องน้ำเป็นเพื่อนหน่อย เดี๋ยวนี้",
+              "en": "Pink, come to the bathroom with me. NOW"
+            },
+            "next": "night-shop",
+            "reply": {
+              "say": {
+                "th": "ห้องน้ำอยู่ทางนู้— อ๋อ (มองหน้าคุณ) ...อ๋อ ไม่นะ ไม่ไม่ไม่",
+                "en": "The bathroom’s that w— Oh. (looks at your face) ...Oh no. No, no, no."
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "still-coming",
+            "label": {
+              "th": "ยังมาไม่ถึง... มันกำลังเดินทาง",
+              "en": "It isn’t here yet... It’s on its way"
+            },
+            "next": "night-shop",
+            "reply": {
+              "say": {
+                "th": "(กระซิบกับตาราง) มันกำลังเดินทาง...",
+                "en": "(whispers to his spreadsheet) It’s on its way..."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "third-box",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "กล่องใบที่สาม",
+            "en": "The third box"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "สองกล่องแรกห่อกระดาษใหม่ มีชื่อพิงค์ กับชื่อพ่อ ใบที่สามกระดาษสีซีดแล้ว เทปเหลือง ไม่มีชื่อใคร บนโบมีฝุ่น",
+            "en": "Two of them are in new paper, from Pink and from Dad. On the third the paper has faded and the tape is yellow. There is no name on it. There’s dust on the bow"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "night-shop",
+      "name": {
+        "th": "ร้านเดียวที่เปิดอยู่",
+        "en": "The only shop still open"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่จำไม่ได้! พี่จำไม่ได้จริงๆ ด้วย!",
+            "en": "You didn’t remember! You really didn’t REMEMBER!"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "21:20 น.",
+              "en": "9:20 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งร้านหันมา ในร้านมีคนเดียว คือคนขายที่กำลังนึ่งซาลาเปา",
+            "en": "The whole shop turns round. The whole shop is one man, who is steaming buns."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนชั้นมีสายชาร์จ ปลาหมึกแห้ง หมอนรองคอรูปกุ้ง และเค้กหน้านิ่มก้อนสุดท้าย ติดป้ายลดราคา",
+            "en": "On the shelves: chargers, dried squid, a neck pillow shaped like a prawn. And one last small cake, marked down."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ดูวันหมดอายุดิ",
+            "en": "Look at the date on it."
+          },
+          "who": "pink-sister",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ควรบริโภคก่อน\" วันนี้",
+            "en": "“Best before”: today."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "music": "quiet",
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบาลงเป็นครั้งแรก) ...รู้ไหม เขาไม่ได้กินเค้กมาห้าปีแล้วนะ",
+            "en": "(quietly, for the first time) ...You know he hasn’t had a cake for five years?"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนขายมองเค้ก มองคุณ มองนาฬิกา เค้กก้อนนี้มีเวลาเท่ากับคุณพอดี",
+          "en": "The man looks at the cake, at you, at the clock. The cake has exactly as much time as you have."
+        },
+        "options": [
+          {
+            "id": "why-five",
+            "label": {
+              "th": "ทำไมถึงห้าปี",
+              "en": "Why five years?"
+            },
+            "next": "scanner",
+            "reply": {
+              "say": {
+                "th": "...ให้เขาเล่าเองดีกว่า (ดูดชานมที่หมดไปแล้ว)",
+                "en": "...He’d better tell you himself. (sucks at a cup with nothing in it)"
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cake-and-prawn",
+            "label": {
+              "th": "เอาเค้ก เอาหมอนกุ้ง เอาซาลาเปาสี่ลูก ห่อของขวัญด้วย",
+              "en": "The cake, the prawn, and four buns. Gift-wrapped"
+            },
+            "next": "scanner",
+            "reply": {
+              "say": {
+                "th": "คนขายห่อให้ด้วยใบเสร็จ ยาวพอดี เขาผูกโบให้ด้วยสายชาร์จ",
+                "en": "He wraps it all in the receipt. It is just long enough. He ties the bow with a charging cable."
+              }
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-lights",
+            "label": {
+              "th": "มีเทียนไหม",
+              "en": "Have you any candles?"
+            },
+            "next": "scanner",
+            "reply": {
+              "say": {
+                "th": "คนขายส่ายหน้า แล้วชี้ไปทางด่านตรวจ \"ของแบบนั้น ลุงเข้มเก็บไว้หมดแล้วครับ\"",
+                "en": "He shakes his head, and points towards security. “Uncle Khem’s got all that sort of thing.”"
+              }
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "shop-cake",
+          "asset": "prop.cake-eaten",
+          "name": {
+            "th": "เค้กก้อนสุดท้าย",
+            "en": "The last cake"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "แหว่งไปมุมหนึ่ง เพราะโดนหมอนรูปกุ้งทับ กลิ่นใบเตย ลดจากสี่สิบห้าเหลือยี่สิบเก้า",
+            "en": "One corner is missing. The prawn has been lying on it. Pandan. Down from forty-five baht to twenty-nine"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "scanner",
+      "name": {
+        "th": "สายพาน",
+        "en": "The conveyor belt"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ทางกลับไปประตู C9 ต้องผ่านเครื่องสแกน ลุงเข้มจ้องจออยู่สิบเอ็ดวินาที ไม่กะพริบตา",
+            "en": "The only way back to C9 is through the scanner. Uncle Khem looks at his screen for eleven seconds without blinking."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 5000,
+            "card": {
+              "th": "22:04 น. ด่านตรวจ",
+              "en": "22:04 Security"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในถุงนี้... มีกุ้งหนึ่งตัว",
+            "en": "In this bag... there is a prawn."
+          },
+          "who": "loong-khem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "loong-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอนค่ะลุง!",
+            "en": "It’s a pillow!"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีเค้กหนึ่งก้อน ครีมเกินร้อยมิลลิลิตรหรือเปล่า",
+            "en": "And a cake. Would you say that’s more than a hundred millilitres of cream?"
+          },
+          "who": "loong-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงจะบีบครีมออกมาตวงเหรอ!",
+            "en": "Are you going to squeeze it out and MEASURE it?"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลื่อนสายพานช้าลง) แล้วก็... คนเหงื่อแตกหนึ่งคน อันนี้น่าสงสัยที่สุด",
+            "en": "(slows the belt down) And... one person, sweating. That’s the most suspicious thing I’ve seen all night."
+          },
+          "who": "loong-khem",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "loong-khem",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.7,
+                    "x": -8,
+                    "y": 0,
+                    "size": 110
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครีมเริ่มเอียงไปข้างหนึ่ง ไฟด่านตรวจยังเป็นสีแดง",
+          "en": "The cream is starting to lean. The light is still red."
+        },
+        "options": [
+          {
+            "id": "not-liquid",
+            "label": {
+              "th": "เค้กไม่ใช่ของเหลวนะลุง มันคือความหวัง",
+              "en": "It isn’t a liquid, Uncle. It’s hope"
+            },
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "ความหวังเกินร้อยมิลก็ต้องโหลดใต้เครื่อง ...ไปๆ",
+                "en": "Hope over a hundred mil goes in the hold. ...Go on, go on."
+              },
+              "who": "loong-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "half-hour-ago",
+            "label": {
+              "th": "ของขวัญ ...ที่เพิ่งนึกได้เมื่อครึ่งชั่วโมงก่อน",
+              "en": "It’s a present. ...I remembered it half an hour ago"
+            },
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "(กดไฟเขียว) ...ลุงเคยซื้อดอกไม้ที่ปั๊มน้ำมัน ยังเหม็นน้ำมันอยู่เลย",
+                "en": "(presses the green light) ...I once bought flowers at a petrol station. They smelled of it, too."
+              },
+              "who": "loong-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-prawn",
+            "label": {
+              "th": "กุ้งเป็นตัวการทั้งหมด",
+              "en": "The prawn made me do it"
+            },
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "หนูเป็นพยาน กุ้งเริ่มก่อน",
+                "en": "I saw it. The prawn started it."
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "kit": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "loong-khem",
+          "believed": {
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "(กดไฟเขียว) ...ถือดีๆ ครีมมันเอียงไปทางซ้าย",
+                "en": "(presses the green light) ...Hold it straight. It’s leaning to the left."
+              },
+              "who": "loong-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "kit": 2
+            }
+          },
+          "doubted": {
+            "next": "lost-things",
+            "reply": {
+              "say": {
+                "th": "ไม่เชื่อ ...แต่เค้กไม่มีความผิด ผ่านได้",
+                "en": "I don’t believe you. ...But the cake’s done nothing wrong. Off you go."
+              },
+              "who": "loong-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "kit": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "xray-screen",
+          "asset": "prop.xray",
+          "name": {
+            "th": "จอของลุงเข้ม",
+            "en": "Uncle Khem’s screen"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ก้นกล่องเค้กมีส้อมพลาสติกสองคัน คนขายแอบใส่มาให้เอง คุณไม่ได้บอกเขาสักคำว่ากินกี่คน",
+            "en": "In the bottom of the cake box are two plastic forks. The man in the shop put them in. You never told him it was for two"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "lost-things",
+      "name": {
+        "th": "กล่องของต้องห้าม",
+        "en": "The box of forbidden things"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "กรรไกรตัดเล็บสี่ร้อยเล่ม ดาบซามูไรพลาสติก ทุเรียนสอง น้ำพริกแม่ใครก็ไม่รู้ ลุงจำได้หมดว่าของใคร",
+            "en": "Four hundred nail scissors. One plastic samurai sword. Two durians. Somebody’s mother’s chilli paste. I remember who each one came from."
+          },
+          "who": "loong-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "loong-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "22:10 น.",
+              "en": "10:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงคะ มีเทียนไหม",
+            "en": "Have you got a candle, Uncle?"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟในสนามบินนี่... ห้ามเด็ดขาดนะหนู (ปิดกล่อง แล้วไม่เดินไปไหน)",
+            "en": "A flame, in an airport?... Strictly forbidden, my girl. (shuts the box; does not go away)"
+          },
+          "who": "loong-khem",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของใคร",
+            "en": "Who’s it for?"
+          },
+          "who": "loong-khem",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงเข้มวางมือบนฝากล่อง เขาไม่ได้ถามตามหน้าที่ เขาอยากรู้จริงๆ",
+          "en": "Uncle Khem’s hand is on the lid. He is not asking as a guard. He would really like to know."
+        },
+        "options": [
+          {
+            "id": "five-years-cake",
+            "label": {
+              "th": "คนที่ไม่ได้เป่าเทียนมาห้าปี",
+              "en": "Somebody who hasn’t blown one out for five years"
+            },
+            "next": "five-minutes",
+            "reply": {
+              "say": {
+                "th": "...(ล้วงกระเป๋าเสื้อ) ก้านนี้ไม่ได้อยู่ในบัญชี ลุงเลิกบุหรี่ไปแล้ว เหลือไว้ก้านเดียว",
+                "en": "...(feels in his shirt pocket) This one isn’t on the list. I gave up smoking. I kept one."
+              },
+              "who": "loong-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "snoozed-it",
+            "label": {
+              "th": "คนที่ฉันกดเลื่อนเขาไปสามครั้ง",
+              "en": "Somebody I pressed snooze on. Three times"
+            },
+            "next": "five-minutes",
+            "reply": {
+              "say": {
+                "th": "ลุงกดเลื่อนเมียมาสามสิบปี เอาไป (ยื่นไม้ขีดก้านเดียว)",
+                "en": "I’ve been pressing snooze on my wife for thirty years. Here. (holds out one single match)"
+              },
+              "who": "loong-khem",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "trade-prawn",
+            "label": {
+              "th": "แลกกับหมอนกุ้งไหมลุง",
+              "en": "I’ll swap you a prawn pillow for it"
+            },
+            "next": "five-minutes",
+            "reply": {
+              "say": {
+                "th": "(มองกุ้ง มองซ้ายขวา) ...ลุงเข้ากะถึงหกโมงเช้า (แลก)",
+                "en": "(looks at the prawn; looks left and right) ...I’m on till six in the morning. (swaps)"
+              },
+              "who": "loong-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "five-minutes",
+      "name": {
+        "th": "เขารออยู่",
+        "en": "He is waiting"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ภาคินยังนั่งอยู่ที่เดิม หวีผมใหม่แล้ว ข้างเขามีบะหมี่ถ้วยสองถ้วย ถ้วยของคุณเขาเอาหนังสือเดินทางทับฝาไว้ให้",
+            "en": "Pakin is where you left him. He has combed his hair. Beside him are two cups of noodles. He has put his passport on the lid of yours, to keep it warm."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 6200,
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "22:45 น.",
+              "en": "10:45 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามนาทีสี่สิบวินาที ตอนนี้กำลังพอดีเลย",
+            "en": "Three minutes and forty seconds. It’s just right."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอรู้ได้ไงว่าฉันจะกลับมาตอนนี้",
+            "en": "How did you know I’d be back by now?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่รู้หรอก นี่ถ้วยที่สามแล้ว (มีถ้วยอืดสองถ้วยซ่อนอยู่ใต้เก้าอี้)",
+            "en": "I didn’t. This is the third cup. (two soggy ones are hidden under his seat)"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเพิ่มบรรทัดใหม่แล้วนะ 23:59 \"เซอร์ไพรส์\" ไม่ได้ใส่รายละเอียด... ใจเต้นดีเหมือนกัน",
+            "en": "I’ve put in a new line. 23:59, “Surprise”. No details... It’s rather exciting, not knowing."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณซ่อนเค้กไว้ข้างหลัง ใบเสร็จดังกรอบแกรบ เขาทำเป็นไม่ได้ยิน",
+          "en": "The cake is behind your back. The receipt crackles. He is pretending not to hear it."
+        },
+        "options": [
+          {
+            "id": "go-ask-air",
+            "label": {
+              "th": "ฉันต้องไปคุยกับพี่ประกาศแป๊บนึง",
+              "en": "I need a quick word with the lady who makes the announcements"
+            },
+            "next": "microphone",
+            "reply": {
+              "say": {
+                "th": "เรื่องไฟลต์เหรอ... เรื่องเซอร์ไพรส์! ผมไม่ได้ยินอะไรทั้งนั้น!",
+                "en": "About the flight?... About the SURPRISE! I didn’t hear a thing!"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-ask-pink",
+            "label": {
+              "th": "พิงค์หายไปไหน ฉันไปตามให้",
+              "en": "Where’s Pink got to? I’ll go and find her"
+            },
+            "next": "pink-tells",
+            "reply": {
+              "say": {
+                "th": "เธอนั่งเฝ้ากล่องใบนั้นอยู่... ทุกปีเลย",
+                "en": "She’s sitting with that box... She always does."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-voice",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือเก่าของภาคิน",
+            "en": "Pakin’s old phone"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "จอแตก แต่ชาร์จเต็มร้อย มีข้อความเสียงปักหมุดไว้อันเดียว หกโมงเช้า เสียงผู้หญิง \"ตื่นหรือยังลูก รู้ไหมวันนี้วันอะไร\" แล้วก็เสียงหัวเราะ",
+            "en": "The glass is cracked, but it’s fully charged. One voice message is pinned: six in the morning, a woman. “Are you up, darling? Do you know what day it is today?” And then she laughs"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "microphone",
+      "name": {
+        "th": "ไมโครโฟนของพี่แอร์",
+        "en": "Sister Air’s microphone"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "เรียนผู้โดยสารหนึ่งท่าน... มีอะไรให้ช่วยคะ (กระซิบ)",
+            "en": "Attention, one passenger... How may we help you? (whispering)"
+          },
+          "who": "air-ground-staff",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "air-ground-staff",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใกล้เที่ยงคืน ช่วยทำให้เครื่องจับควันมองไปทางอื่นสักสิบวินาทีได้ไหม",
+            "en": "Just before midnight, could the smoke detector look the other way? For ten seconds?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สายการบินขอแจ้งว่า สายการบินไม่ได้ยินคำถามนี้ค่ะ",
+            "en": "The airline wishes to announce that the airline did not hear that."
+          },
+          "who": "air-ground-staff",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สิบสองปี ฉันประกาศแต่เรื่องดีเลย์ กระเป๋าหาย กับเรียกคนที่ไม่มา ไม่เคยได้ประกาศเรื่องดีๆ เลย",
+            "en": "...Twelve years. Delays, lost bags, people who don’t come. I have never had anything nice to announce."
+          },
+          "who": "air-ground-staff",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 5800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟไมค์บนโต๊ะเธอเป็นสีแดง คุณเพิ่งสังเกต",
+          "en": "There is a red light on her microphone. You have only just noticed it."
+        },
+        "options": [
+          {
+            "id": "mic-is-on",
+            "label": {
+              "th": "พี่... ไมค์เปิดอยู่หรือเปล่า",
+              "en": "Um... Is that thing on?"
+            },
+            "next": "overheard",
+            "reply": {
+              "say": {
+                "th": "เรียนผู้โดยสารทุกท่าน... (เสียงก้องทั้งอาคาร) ...อุ๊ย",
+                "en": "Attention, ALL passengers... (it echoes through the building) ...Oops."
+              },
+              "who": "air-ground-staff",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sing-announce",
+            "label": {
+              "th": "ถ้าร้องเพลงเป็นภาษาประกาศได้ไหม",
+              "en": "Could you sing, in announcements?"
+            },
+            "next": "overheard",
+            "reply": {
+              "say": {
+                "th": "ประตู C9... พร้อมให้บริการค่ะ (ตาแดง ทั้งอาคารได้ยินคำนี้)",
+                "en": "Gate C9... is now ready. (her eyes are wet; the whole building has heard that)"
+              },
+              "who": "air-ground-staff",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pink-tells",
+      "name": {
+        "th": "พิงค์กับกล่องใบที่สาม",
+        "en": "Pink and the third box"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "พิงค์ไม่ได้ตะโกน เธอนั่งกอดกล่องสีซีดใบนั้นอยู่ข้างเสา เป่าฝุ่นออกจากโบ",
+            "en": "Pink isn’t shouting. She is sitting by a pillar with the faded box in her lap, blowing the dust off its bow."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กล่องนี้ของแม่ แม่ห่อไว้เสร็จแล้วปีนั้น แล้วแม่ก็... เหลืออีกแปดวันเอง",
+            "en": "This one’s from Mum. She’d already wrapped it, that year. And then she... There were only eight days to go."
+          },
+          "who": "pink-sister",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีนั้นพี่คินจัดการทุกอย่างเลย วัด แขก ดอกไม้ ไม่พลาดสักนาที",
+            "en": "Pakin saw to everything that year. The temple, the guests, the flowers. He didn’t miss a minute."
+          },
+          "who": "pink-sister",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วตีสอง เขาโทรมาหาหนู ถามว่า... \"พิงค์ วันนี้วันอะไร\"",
+            "en": "Then at two in the morning he rang me. And he said... “Pink, what day is it today?”"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 5800,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พิงค์ยื่นกล่องให้คุณถือ เบากว่าที่คิดมาก",
+          "en": "Pink gives you the box to hold. It is much lighter than you had thought."
+        },
+        "options": [
+          {
+            "id": "what-said",
+            "label": {
+              "th": "แล้วพิงค์ตอบว่าอะไร",
+              "en": "What did you tell him?"
+            },
+            "next": "overheard",
+            "reply": {
+              "say": {
+                "th": "หนูบอกว่า \"วันพฤหัสแล้วพี่\"... หนูน่าจะร้องเพลง",
+                "en": "I said, “It’s Thursday now”... I should have sung."
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "open-this-year",
+            "label": {
+              "th": "ปีนี้ลองให้เขาอีกทีไหม",
+              "en": "Shall we try again, this year?"
+            },
+            "next": "overheard",
+            "reply": {
+              "say": {
+                "th": "หนูลองทุกปีแหละ... แต่ปีนี้มีพี่ถือให้",
+                "en": "I try every year... But this year there’s someone to help me carry it."
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hug-pink",
+            "label": {
+              "th": "เอาชานมไหม เดี๋ยวฉันไปซื้อให้",
+              "en": "Do you want another bubble tea? I’ll get it"
+            },
+            "next": "overheard",
+            "reply": {
+              "say": {
+                "th": "(สูดจมูก) ...หวานร้อยยี่สิบ",
+                "en": "(sniffs) ...A hundred and twenty per cent sugar."
+              },
+              "who": "pink-sister"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "overheard",
+      "name": {
+        "th": "ทั้งอาคารได้ยิน",
+        "en": "The whole building heard"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "เรียนคุณภาคิน ประตู C9... เค้กราคายี่สิบเก้าบาทของท่าน... พบแล้วค่ะ... เอ่อ... นี่ไมค์เปิดอยู่เหรอคะ",
+            "en": "Mr Pakin, gate C9... Your twenty-nine-baht cake... has been found... Er... Is this thing on?"
+          },
+          "who": "air-ground-staff",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "through": "phone"
+            },
+            "card": {
+              "th": "23:32 น.",
+              "en": "11:32 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่แอร์!!!",
+            "en": "AIR!!!"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณวิ่งกลับมาถึง ภาคินยืนถือมือถือของคุณ มันดังอยู่ เขาแค่จะปิดเสียงให้",
+            "en": "You come running back. Pakin is standing there with your phone. It had been ringing. He only wanted to turn it off for you."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              },
+              {
+                "who": "pink-sister",
+                "spot": "away"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"แจ้งเตือนล่วงหน้าเจ็ดวัน... คุณกดเลื่อน\"",
+            "en": "“Seven-day reminder... You pressed snooze.”"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 4600,
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เป็นไรนะ แค่อยากรู้เฉยๆ ว่าจำได้ไหม",
+            "en": "It’s all right. I was only wondering if you’d remembered."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลบบรรทัด 23:59 ออกจากตาราง ทีละตัวอักษร)",
+            "en": "(deletes line 23:59 from the spreadsheet, one letter at a time)"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "window"
+      }
+    },
+    {
+      "id": "window",
+      "name": {
+        "th": "ริมกระจก",
+        "en": "At the window"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "เขาไปยืนมองเครื่องบินที่ยังไม่ไปไหน คุณเห็นเขาในกระจก เขาเห็นคุณในกระจก",
+            "en": "He has gone to look at the plane, which isn’t going anywhere. You can see him in the glass. He can see you."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 5400,
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "back-right"
+              }
+            ],
+            "card": {
+              "th": "23:41 น.",
+              "en": "11:41 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้โกรธเลยจริงๆ นะ ปีนึงผมก็จำไม่ได้เหมือนกัน",
+            "en": "I’m honestly not angry. One year I didn’t remember it myself."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่... ตอนที่คุณบอกว่ามีเซอร์ไพรส์ ผมดีใจไปแล้วน่ะ",
+            "en": "It’s just... when you said there was a surprise, I went and got happy."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันเก็บกลับยาก",
+            "en": "It’s hard to put back."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาไม่หันมา แต่ขยับไปทางซ้ายหนึ่งก้าว เผื่อที่ให้คนยืนข้างๆ",
+          "en": "He doesn’t turn round. But he takes one step to the left, and leaves room for somebody beside him."
+        },
+        "options": [
+          {
+            "id": "truth-hours",
+            "label": {
+              "th": "มันหลุดจากหัวฉันไปเลย แล้วฉันก็วิ่งมาห้าชั่วโมง เค้กหมดอายุเที่ยงคืนนะ",
+              "en": "It went clean out of my head. Then I ran for five hours. The cake’s good till midnight"
+            },
+            "next": "one-match",
+            "reply": {
+              "say": {
+                "th": "(มองใบเสร็จที่ห่อเค้ก อ่านเวลาบนนั้น) ...สามทุ่มยี่สิบเอ็ด คุณวิ่งจริงๆ ด้วย",
+                "en": "(looks at the receipt round the cake, and reads the time on it) ...Nine twenty-one. You really did run."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dont-put-back",
+            "label": {
+              "th": "ไม่ต้องเก็บกลับ ขอเวลาอีกสิบเก้านาที",
+              "en": "Don’t put it back. Give me nineteen more minutes"
+            },
+            "next": "one-match",
+            "reply": {
+              "say": {
+                "th": "...(เปิดเครื่อง พิมพ์ 23:59 ลงไปใหม่ ไม่ใส่ชื่อ)",
+                "en": "...(opens the laptop; types 23:59 again; leaves the rest blank)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "never-snoozed",
+            "label": {
+              "th": "มือถือมันรวน ฉันรู้มาตลอดนะ",
+              "en": "My phone’s gone wrong. I knew all along"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ครับ (ยิ้ม แบบที่ยิ้มให้พนักงานเช็กอิน) ผมเชื่อคุณ",
+                "en": "Yes. (smiles, the way he smiles at check-in clerks) I believe you."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "pakin-boyfriend",
+          "believed": {
+            "next": "one-match",
+            "reply": {
+              "say": {
+                "th": "(ขยับซ้ายอีกก้าว) ...มายืนตรงนี้สิ ตรงนี้ลมแอร์ไม่ลง",
+                "en": "(one more step to the left) ...Come and stand here. It’s out of the draught."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "glow": 2
+            }
+          },
+          "doubted": {
+            "next": "one-match",
+            "reply": {
+              "say": {
+                "th": "ผมฟังไม่ค่อยเข้าใจเลย... แต่คุณมีครีมติดหูอยู่นะ",
+                "en": "I didn’t follow all of that... But you’ve got icing on your ear."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "one-match",
+      "name": {
+        "th": "ไม้ขีดก้านเดียว",
+        "en": "One match"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม้ขีดมันไหม้สิบวินาทีนะ ลุงจับเวลามาแล้ว",
+            "en": "A match burns for ten seconds. I’ve timed it."
+          },
+          "who": "loong-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "loong-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "23:52 น.",
+              "en": "11:52 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรียนผู้โดยสาร... ขณะนี้เครื่องจับควัน... กำลังมองไปทางอื่นค่ะ (เอาหมวกครอบมันไว้)",
+            "en": "Attention, please... The smoke detector... is looking the other way. (she has put her hat over it)"
+          },
+          "who": "air-ground-staff",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แชะ ไฟดวงเล็กๆ ปักอยู่บนเค้กที่แหว่งไปมุมหนึ่ง พิงค์เอามือบังลมแอร์ ทั้งประตู C9 กลั้นหายใจ",
+            "en": "Scratch. One very small flame stands on a cake with a corner missing. Pink shields it from the air conditioning. All of gate C9 is holding its breath."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "music": "romantic",
+            "ms": 6200
+          }
+        },
+        {
+          "say": {
+            "th": "สิบวินาที... ผมขออะไรทันไหมเนี่ย",
+            "en": "Ten seconds... Is that long enough to wish for anything?"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              },
+              {
+                "who": "loong-khem",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทัน หายใจก่อน",
+            "en": "It is. Breathe first."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่เป่า เขามองมันจนดับไปเอง)",
+            "en": "(he doesn’t blow it out; he watches it until it goes out by itself)"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "pakin-boyfriend",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.8,
+                    "x": -10,
+                    "y": 0,
+                    "size": 108
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ควันเส้นบางๆ ลอยขึ้น เขายังมองตรงที่ไฟเคยอยู่",
+          "en": "A thin thread of smoke goes up. He is still looking at the place where the flame was."
+        },
+        "options": [
+          {
+            "id": "what-wish",
+            "label": {
+              "th": "ขออะไรไป",
+              "en": "What did you wish for?"
+            },
+            "next": "last-minute",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ขอ... ผมแค่ดูให้ครบสิบวินาที",
+                "en": "Nothing... I just wanted to see all ten seconds."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "clap-soft",
+            "label": {
+              "th": "ปรบมือแบบไม่มีเสียง แล้วชวนทั้งประตูทำด้วย",
+              "en": "Clap without a sound, and get the whole gate to do it"
+            },
+            "next": "last-minute",
+            "reply": {
+              "say": {
+                "th": "ผู้โดยสารหนึ่งร้อยแปดสิบคน ปรบมือเงียบๆ... ผมต้องลงไว้ในตาราง",
+                "en": "A hundred and eighty passengers, clapping in silence... I’ve got to put that in the spreadsheet."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cake-fork",
+            "label": {
+              "th": "กินเลย เหลือเจ็ดนาทีก่อนหมดอายุ",
+              "en": "Eat! It’s got seven minutes to live"
+            },
+            "next": "last-minute",
+            "reply": {
+              "say": {
+                "th": "(กินคำใหญ่) ...ใบเตย (เคี้ยวช้าลง) ...แม่ผมชอบใบเตย",
+                "en": "(takes a big bite) ...Pandan. (chews more slowly) ...My mum liked pandan."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-minute",
+      "name": {
+        "th": "นาทีสุดท้ายของวัน",
+        "en": "The last minute of the day"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "รู้ไหม แต่ก่อนมีคนโทรมาหาผม หกโมงเช้าทุกปี",
+            "en": "You know, somebody used to ring me up. Six in the morning, every year."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "card": {
+              "th": "23:58 น.",
+              "en": "11:58 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมต้องทำเป็นง่วง ทำเป็นไม่รู้เรื่อง ทุกปีเลย... (หัวเราะ แล้วหยุด) ตอนนี้ผมตื่นหกโมงเองได้แล้ว",
+            "en": "I had to pretend to be sleepy, and not to know a thing. Every single year... (laughs, and stops) These days I wake up at six by myself."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกล่องสีซีดลงข้างเค้ก ไม่พูดอะไร ครั้งแรกในชีวิต)",
+            "en": "(puts the faded box down beside the cake, and says nothing, for the first time in her life)"
+          },
+          "who": "pink-sister",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink-sister",
+                "spot": "left"
+              }
+            ],
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาฬิกาเหนือประตูเปลี่ยนเป็น 23:59",
+            "en": "The clock above the gate changes to 23:59."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือหนึ่งนาที ภาคินมองกล่อง มองพิงค์ แล้วมองคุณ",
+          "en": "One minute left. Pakin looks at the box, at Pink, and then at you."
+        },
+        "options": [
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "ภาคิน... รู้ไหมวันนี้วันอะไร",
+              "en": "Pakin... Do you know what day it is today?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนานมาก)",
+                "en": "(for a long time he does not move)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["spreadsheet", "old-voice"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "open-box",
+            "label": {
+              "th": "เปิดกล่องนั้นกันไหม ฉันจับเทปให้",
+              "en": "Shall we open that box? I’ll hold the tape"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ผมกลัวว่าเปิดแล้วมันจะหมด",
+                "en": "...I’m afraid that once it’s open there won’t be any more."
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "glow": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fill-line",
+            "label": {
+              "th": "ขอเครื่องหน่อย ฉันจะเติมบรรทัดหกโมงเช้า",
+              "en": "Give me the laptop. I’m filling in the line at six"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "บรรทัดนั้นมันล็อก... (ปลดล็อก)",
+                "en": "That line is locked... (unlocks it)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "rest-eyes",
+            "label": {
+              "th": "หลับตาแป๊บนึงนะ แค่ห้านาที เดี๋ยวเขาก็เรียก",
+              "en": "Let’s shut our eyes. Five minutes. They’ll call us"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ผมตั้งปลุกไว้แล้ว... (ไม่ได้ตั้ง)",
+                "en": "I’ve set an alarm... (he hasn’t)"
+              },
+              "who": "pakin-boyfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kit": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "pakin-boyfriend",
+    "backdrop": "backdrop.airport-gate"
+  },
+  "endings": [
+    {
+      "id": "no-idea",
+      "title": {
+        "th": "ไม่รู้สิ",
+        "en": "No Idea"
+      },
+      "text": {
+        "th": "พิงค์เอามือปิดปาก ภาคินมองคุณ เหมือนได้ยินเสียงโทรศัพท์ดังมาจากห้องเก่า เขาหลับตา ทำผมยุ่ง ทำเสียงง่วงๆ เขาจำได้ว่าต้องตอบว่าอะไร เขาไม่ได้ใช้คำตอบนี้มาห้าปีแล้ว",
+        "en": "Pink puts her hand over her mouth. Pakin looks at you as if a phone were ringing in some old room. He shuts his eyes. He messes up his hair. He makes his voice sleepy. He still knows what he is supposed to say. He hasn’t needed it for five years."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...ไม่รู้สิ... วันอะไรเหรอ",
+            "en": "...No idea... What day is it?"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "centre"
+              }
+            ],
+            "ms": 6500,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-him"]
+      },
+      "backdrop": "backdrop.airport-gate"
+    },
+    {
+      "id": "window-seat",
+      "title": {
+        "th": "บรรทัดที่สองร้อยสิบสอง",
+        "en": "Line Two Hundred and Twelve"
+      },
+      "text": {
+        "th": "เขาไม่ถามอะไรอีก เค้กหมดอายุตอนเที่ยงคืน ลุงเข้มรับไปเก็บในกล่อง สี่วันต่อมาหิมะตก สวยมาก เขายืนมองอยู่ห้านาทีพอดี แล้วบอกว่าไปกันเถอะ มันสวยเหมือนในตารางทุกอย่าง",
+        "en": "He asks no more questions. At midnight the cake runs out of time, and Uncle Khem puts it away in his box. Four days later it snows. It is beautiful. He looks at it for exactly five minutes, and says, “Shall we go?” Everything is just as it says in the spreadsheet."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ปีหน้า... ผมไม่ถามแล้วก็ได้นะ",
+            "en": "Next year... I needn’t ask, you know."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "snow",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "right"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["never-snoozed"]
+      },
+      "backdrop": "backdrop.airport-gate"
+    },
+    {
+      "id": "her-list",
+      "title": {
+        "th": "ลายมือเดียวกัน",
+        "en": "The Same Hand"
+      },
+      "text": {
+        "th": "ในกล่องไม่มีของแพง มีสมุดกราฟเล่มเล็ก แม่ตีตารางด้วยไม้บรรทัด \"06:00 โทรปลุก 06:01 ร้องเพลง 07:00 ให้กินเส้น 19:00 เค้กใบเตย\" ทุกปี ตั้งแต่เขาหนึ่งขวบ หน้าสุดท้ายเผื่อช่องว่างไว้อีกหลายสิบปี",
+        "en": "There is nothing expensive in the box. It is a small squared notebook. Mum had ruled the lines herself. “06:00 ring him. 06:01 sing. 07:00 long noodles. 19:00 pandan cake.” Every year, since he was one. At the end she has ruled empty lines for years and years to come."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...ผมนึกว่าผมคิดเรื่องตารางขึ้นมาเอง",
+            "en": "...And I thought spreadsheets were my idea."
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pakin-boyfriend",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["open-box"]
+      },
+      "backdrop": "backdrop.airport-gate"
+    },
+    {
+      "id": "line-six",
+      "title": {
+        "th": "หกโมงเช้า เวลาญี่ปุ่น",
+        "en": "Six in the Morning, Japan Time"
+      },
+      "text": {
+        "th": "คุณพิมพ์ลงไปว่า \"มีคนโทรหา\" เขาถามว่าใคร คุณบอกว่าไม่บอก ปีต่อมาหกโมงเช้า มือถือเขาดัง เป็นคุณ โทรจากในครัว หกโมงหนึ่งนาที พิงค์ หกโมงสองนาที พ่อ หกโมงสามนาที เรียนผู้โดยสาร...",
+        "en": "You type: “Somebody rings.” He asks who. You won’t say. The next year, at six in the morning, his phone goes. It’s you, calling from the kitchen. At 6:01 it’s Pink. At 6:02 it’s Dad. At 6:03: “Attention, please...”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอนอนต่ออีกห้านาที... (ไม่วางสาย)",
+            "en": "Let me sleep five more minutes... (he does not hang up)"
+          },
+          "who": "pakin-boyfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "dawn",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "low",
+              "sound": "chuckle",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["fill-line"]
+      },
+      "backdrop": "backdrop.mountain-cabin"
+    },
+    {
+      "id": "final-call",
+      "title": {
+        "th": "ประกาศครั้งสุดท้าย",
+        "en": "Final Call"
+      },
+      "text": {
+        "th": "ตีสอง ผู้โดยสารหนึ่งร้อยแปดสิบคนขึ้นเครื่องไปหมดแล้ว เหลือสามคนหลับซบกันอยู่หน้าประตู C9 มีครีมที่หู ที่จมูก และที่หลอดชานม พี่แอร์ยืนถือไมค์มองอยู่ห้านาที ทำใจประกาศไม่ลง ลุงเข้มเอาหมอนกุ้งมาหนุนให้",
+        "en": "At two in the morning a hundred and eighty passengers have boarded. Three people are asleep in a heap at gate C9, with icing on an ear, on a nose, and on a straw. Air stands there with her microphone for five minutes, and can’t bring herself to do it. Uncle Khem brings a prawn pillow and tucks it in."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เรียนผู้โดยสารสามท่านสุดท้าย... (กระซิบ) ...ฝันดีค่ะ",
+            "en": "Attention, last three passengers... (whispers) ...Sweet dreams."
+          },
+          "who": "air-ground-staff",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "air-ground-staff",
+                "spot": "left"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.airport-gate"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไฟลต์",
+        "en": "flight"
+      },
+      {
+        "th": "เค้ก",
+        "en": "cake"
+      },
+      {
+        "th": "เทียน",
+        "en": "candle"
+      },
+      {
+        "th": "ญี่ปุ่น",
+        "en": "Japan"
+      },
+      {
+        "th": "ตีสอง",
+        "en": "midnight"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "วันเกิด",
+        "en": "birthday"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ไม่ได้ซื้อ",
+        "en": "didn’t buy"
+      },
+      {
+        "th": "ยุ่ง",
+        "en": "busy"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "no-idea": {
+      "th": "มันไม่เคยเป็นข้อสอบ ลองฟังว่าใครเคยถามเขา",
+      "en": "It never was a test. Listen for the person who used to ask him"
+    },
+    "window-seat": {
+      "th": "บอกว่ารู้มาตลอด",
+      "en": "Tell him you knew all along"
+    },
+    "her-list": {
+      "th": "กล่องที่หิ้วไปหิ้วกลับห้าปี เบากว่าที่คิด",
+      "en": "A box that has gone to and fro for five years is lighter than it looks"
+    },
+    "line-six": {
+      "th": "มีบรรทัดหนึ่งว่างอยู่ทุกปี",
+      "en": "One line is empty, year after year"
+    },
+    "final-call": {
+      "th": "ห้าชั่วโมงที่วิ่งมา ร่างกายมันจำได้",
+      "en": "Five hours of running have to be paid for somehow"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-last-call-gate-c9",
+    "line": {
+      "th": "ประตู C9 เรียกชื่อผู้โดยสารคนหนึ่งมาห้ารอบแล้ว เขาหลับอยู่บนเก้าอี้นวด เสียงพี่แอร์เริ่มสั่น",
+      "en": "Gate C9 has called one name five times. He is asleep in a massage chair. Sister Air’s voice is beginning to shake"
+    }
+  }
+}

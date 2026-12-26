@@ -1,0 +1,3124 @@
+{
+  "title": {
+    "th": "ฟันยายไปทางเรือ",
+    "en": "Granny’s Teeth Went by Boat"
+  },
+  "tagline": {
+    "th": "ฟันหนึ่งชุด เรือสามลำ ญาติร้อยยี่สิบคน",
+    "en": "One set of teeth, three boats, a hundred and twenty relatives"
+  },
+  "synopsis": {
+    "th": "ยายฝากกล่องฟันปลอมไว้ คุณยกมือเซลฟี่ แล้วมันก็ลอยไปกับคลื่นเรือก๋วยเตี๋ยว อีกสองชั่วโมงยายต้องนำสวดทั้งวัด และน้าแต๋วกดไลฟ์ไปแล้ว",
+    "en": "Granny gave you her teeth to hold. You raised your arm for a selfie, and off they floated behind a noodle boat. In two hours she leads the chanting at the temple, and Aunt Taew is already live."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "grandma-boonruen",
+      "name": {
+        "th": "ยายบุญเรือน",
+        "en": "Granny Boonruen"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "แปดสิบสอง แต่งเต็มยศไปวัด พัดไม่เคยห่างปาก ปากคมแม้ไม่มีฟัน เรียกคุณว่าไอ้ตัวเล็ก",
+        "en": "Eighty-two and dressed to the nines for the temple. The fan never leaves her mouth. Sharp-tongued even without teeth. Calls you Little One"
+      },
+      "secret": {
+        "th": "กลัวคำหนึ่งคำในบทสวด มาห้าสิบปีแล้ว",
+        "en": "Has been afraid of one single word in the chant for fifty years"
+      }
+    },
+    {
+      "id": "ally-tor",
+      "name": {
+        "th": "พี่ต่อ นักพายเรือ",
+        "en": "Cousin Tor, Rower"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "นักกีฬาเรือพาย ลงมือก่อนคิด นับหนึ่งสองสามก่อนทำทุกอย่าง พายแรงข้างขวาข้างเดียว",
+        "en": "A rowing champion who acts first and thinks later. Counts to three before everything. Only strong on his right side"
+      },
+      "secret": {
+        "th": "ว่ายน้ำไม่เป็น และไม่เคยบอกใคร",
+        "en": "Cannot swim, and has never told anybody"
+      }
+    },
+    {
+      "id": "gossip-aunt-taew",
+      "name": {
+        "th": "น้าแต๋ว สำนักข่าว",
+        "en": "Aunt Taew, News Desk"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "แอดมินกลุ่มไลน์ญาติสามรุ่น พูดเป็นพาดหัวข่าว ถ่ายงานบุญทุกปีไม่เคยขาด",
+        "en": "Runs the family chat for three generations. Speaks in headlines. Has filmed the merit-making every single year"
+      },
+      "secret": {
+        "th": "ไลฟ์ทุกอย่าง เพราะกลัวว่าวันหนึ่งจะไม่เหลือเสียงใครให้ฟัง",
+        "en": "Films everything because she is afraid that one day there will be no voices left to listen to"
+      }
+    },
+    {
+      "id": "jua-noodles",
+      "name": {
+        "th": "เจ๊จั๊ว เรือก๋วยเตี๋ยว",
+        "en": "Jua of the Noodle Boat"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "ลวกเส้นเร็วที่สุดในคลอง ไม่ให้อะไรใครฟรี แม้แต่ข่าว",
+        "en": "The fastest noodles on the canal. Gives nothing away for free, news included"
+      },
+      "secret": {
+        "th": "ต่อราคาเพราะสนุก ไม่ได้งก",
+        "en": "Haggles for fun, not for money"
+      }
+    },
+    {
+      "id": "uncle-khlang",
+      "name": {
+        "th": "ลุงคลัง เรือของหาย",
+        "en": "Uncle Khlang, Lost Things"
+      },
+      "portrait": "character.charm-uncle",
+      "about": {
+        "th": "งมของในคลองมาทั้งชีวิต ในเรือมีทุกอย่างที่ใครเคยทำตก",
+        "en": "Has fished things out of this canal all his life. His boat holds whatever anybody ever dropped"
+      },
+      "secret": {
+        "th": "จำได้ทุกชิ้นว่าใครทำตก และใครตั้งใจ",
+        "en": "Remembers who dropped each thing, and who meant to"
+      }
+    },
+    {
+      "id": "luang-por",
+      "name": {
+        "th": "หลวงพ่อ",
+        "en": "The Abbot"
+      },
+      "portrait": "character.monk",
+      "about": {
+        "th": "พูดน้อย ยิ้มเก่ง ไม่เคยเร่งใคร",
+        "en": "A man of few words and a kind smile, who has never hurried anybody"
+      },
+      "secret": {
+        "th": "ได้ยินเสียงไอทุกปี และไม่เคยถาม",
+        "en": "Heard the cough every year, and never asked"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "see",
+      "label": {
+        "th": "มองเห็นยาย",
+        "en": "Really looking at Granny"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสังเกตสิ่งที่ยายไม่พูด",
+        "en": "Rises when you notice what Grandma does not say"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "splash",
+      "name": {
+        "th": "วงน้ำ",
+        "en": "A ring on the water"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "กล่องฟันปลอมของยายหมุนอยู่บนน้ำหนึ่งรอบ สวยมาก แล้วลอยตามเรือก๋วยเตี๋ยวไป",
+            "en": "Granny’s denture box turns once on the water, rather gracefully, and sails off behind a noodle boat."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "ตลาดน้ำ · 09:10 น.",
+              "en": "The floating market · 09:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พัดปิดปาก) ไอ้ตัวเย็ก ...ฟันยายไปหนายยย",
+            "en": "(fan over her mouth) Yittle one... where have my teef gone?"
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เป็นไร พี่จัดให้! หนึ่ง สอง... คลองนี้ลึกเท่าไหร่นะ",
+            "en": "Leave it to me! One, two... How deep is this canal, by the way?"
+          },
+          "who": "ally-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ด่วน! ฟันคุณยายวัยแปดสิบสอง หายกลางตลาดน้ำ! หลานยืนมองตาปริบๆ!",
+            "en": "Breaking! Teeth of woman, 82, lost at floating market! Grandchild stands there blinking!"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-aunt-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือคุณยังชูค้างอยู่ในท่าเซลฟี่ ยายมองมือนั้น",
+          "en": "Your arm is still up in selfie position. Granny is looking at it."
+        },
+        "options": [
+          {
+            "id": "gone-travelling",
+            "label": {
+              "th": "ฟันยายไปเที่ยว เดี๋ยวหิวก็กลับ",
+              "en": "Your teeth have gone on a trip. They’ll be back when they’re hungry"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "ถ้ามันหิว มันก็ต้องกลับมาหาปากยายฉิ",
+                "en": "If they’re hungry they’ll need my mouf, won’t they?"
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-boat",
+            "label": {
+              "th": "เรือก๋วยเตี๋ยวตัดหน้า ลูกชิ้นเป็นพยานได้ทุกลูก",
+              "en": "The noodle boat cut in. Every meatball is a witness"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "ด่วนกว่า! เรือก๋วยเตี๋ยวชนฟันแล้วหนี!",
+                "en": "More breaking! Noodle boat in hit-and-run with teeth!"
+              },
+              "who": "gossip-aunt-taew",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "my-arm",
+            "label": {
+              "th": "มือนี้แหละ ยกสูงไปคืบเดียว",
+              "en": "It was this arm. One inch too high"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(มองคุณ แล้วมองไปทางวัด) ...ช่างมันเถอะ",
+                "en": "(looks at you, then towards the temple) ...Never mind it."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "grandma-boonruen",
+          "believed": {
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "ปากเอ็งนี่ ...มีฟันครบ แต่ไม่ค่อยได้ใช้เคี้ยวความจริงเลยนะ",
+                "en": "That mouf of yours. All its teef, and it never chews on the truth."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            }
+          },
+          "doubted": {
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "ยายเลี้ยงเอ็งมา กลิ่นโกหกเนี่ย ยายได้กลิ่นก่อนทุเรียน",
+                "en": "I brought you up. I smell a fib before I smell a durian."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "selfie",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "รูปเซลฟี่ของคุณ",
+            "en": "Your selfie"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "รูปชัดมาก คุณหน้าตาดี ข้างหลังกล่องฟันกำลังลอยอยู่กลางอากาศ ฝาเปิด ข้างในไม่มีอะไร...หรือแสงมันจ้า",
+            "en": "Very sharp. You look great. Behind you the box is in mid-air with its lid open. Nothing inside... or is that the glare?"
+          },
+          "as": "look",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "name": {
+        "th": "ไลฟ์ครอบครัว",
+        "en": "The family broadcast"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "กราบสวัสดีญาติทุกสายค่ะ! คุณแม่จะนำสวดสิบเอ็ดโมงตรง ขาดแต่ฟัน!",
+            "en": "Good morning to every branch of the family! Mother leads the chanting at eleven sharp. All she needs is teeth!"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "gossip-aunt-taew",
+                "spot": "centre"
+              },
+              {
+                "who": "grandma-boonruen",
+                "spot": "left"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ม่ายต้องบอกใครก็ได้ อีแต๋ว",
+            "en": "You needn’t tell everybody, Taew."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บอกไปแล้วค่ะ สี่สิบสามคนกำลังขึ้นรถ! แม่ไม่เคยขาดสักปี ห้าสิบปีแล้ว!",
+            "en": "Already have. Forty-three of them are getting into cars! She’s never missed a year. Fifty years!"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              },
+              {
+                "id": "message",
+                "at": 0.6
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายพัดเร็วขึ้น นิดเดียว",
+            "en": "Granny’s fan goes a little faster."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องหันมาหาคุณ ไฟแดงติด ญาติสี่สิบสามคนรอฟัง",
+          "en": "The camera swings round. Forty-three relatives are waiting for you to speak."
+        },
+        "options": [
+          {
+            "id": "promise-teeth",
+            "label": {
+              "th": "สิบเอ็ดโมงตรง ฟันถึงปาก สัญญา",
+              "en": "Eleven sharp, teeth in mouth. That’s a promise"
+            },
+            "next": "rowing",
+            "reply": {
+              "say": {
+                "th": "หลานให้สัญญา! แชร์เลยค่ะ แชร์!",
+                "en": "The grandchild has promised! Share it! Share it!"
+              },
+              "who": "gossip-aunt-taew",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "technical",
+            "label": {
+              "th": "ฟันเข้าศูนย์บริการตามระยะ",
+              "en": "The teeth are in for their regular service"
+            },
+            "next": "rowing",
+            "reply": {
+              "say": {
+                "th": "เอ๊ะ แล้วศูนย์อยู่ไหน",
+                "en": "Oh? Where’s the garage?"
+              },
+              "who": "gossip-aunt-taew",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "point-tor",
+            "label": {
+              "th": "ดูพี่ต่อสิ ถอดเสื้อแล้ว",
+              "en": "Look, Tor’s taking his shirt off"
+            },
+            "next": "rowing",
+            "reply": {
+              "say": {
+                "th": "ยังไม่ได้ถอด! ...ถอดก็ได้",
+                "en": "I’m not! ...All right, I am."
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "family-chat",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของน้าแต๋ว",
+            "en": "Aunt Taew’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "น้าแต๋ว",
+              "en": "Aunt Taew"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ลูกหลานยายบุญเรือน",
+                  "en": "Boonruen’s Brood"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ลุงหมู: ฟันแม่หาย?? ออกจากนครปฐมแล้ว",
+                      "en": "Uncle Moo: Mother’s teeth?? Leaving Nakhon Pathom now"
+                    },
+                    "at": {
+                      "th": "09:14",
+                      "en": "09:14"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "ป้านก: ปีนี้ต้องไป ปีแรกที่ไม่มีพ่อ",
+                      "en": "Auntie Nok: I must be there. It’s the first year without Dad"
+                    },
+                    "at": {
+                      "th": "09:16",
+                      "en": "09:16"
+                    }
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "แม่บอกไม่ต้องมา แต่แม่พูดงี้ทุกที มาเลย!!",
+                      "en": "Mother says don’t come, but she always says that. Come!!"
+                    },
+                    "at": {
+                      "th": "09:17",
+                      "en": "09:17"
+                    }
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "คลิปงานบุญทุกปี",
+                  "en": "Merit-making, every year"
+                },
+                "text": {
+                  "th": "2562 แม่สวดเพราะมาก พ่อไอ · 2563 แม่สวดเพราะมาก พ่อไอ · 2564 แม่สวดเพราะมาก พ่อไอ (บอกให้ไปหาหมอแล้ว)",
+                  "en": "2019 Mother chants beautifully. Dad coughs · 2020 Mother chants beautifully. Dad coughs · 2021 Mother chants beautifully. Dad coughs (told him to see a doctor)"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rowing",
+      "name": {
+        "th": "หนึ่ง สอง สาม",
+        "en": "One, two, three"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "หนึ่ง สอง สาม พาย!",
+            "en": "One, two, three, row!"
+          },
+          "who": "ally-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรือหมุนกลับมาที่ท่าเดิม พี่ต่อแข็งแรงข้างขวาข้างเดียว",
+            "en": "The boat goes round and arrives back at the same pier. Tor is only strong on his right side."
+          },
+          "stage": {
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.7
+              }
+            ],
+            "music": "playful"
+          }
+        },
+        {
+          "say": {
+            "th": "ข่าวไวกว่าเรือว่ะ ลำเมื่อกี้ถามว่าฟันยายหายหกสิบซี่จริงไหม",
+            "en": "The news is faster than we are. That last boat asked if it’s true she lost sixty teeth."
+          },
+          "who": "ally-tor",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายเป็นคน ไม่ใช่จระเข้",
+            "en": "She’s a grandmother, not a crocodile."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ต่อยื่นไม้พายให้คุณ มืออีกข้างเกาะกราบเรือแน่นมาก",
+          "en": "Tor holds out a paddle. His other hand is gripping the side of the boat very hard."
+        },
+        "options": [
+          {
+            "id": "you-cant-swim",
+            "label": {
+              "th": "พี่ต่อ ...ว่ายน้ำเป็นใช่ไหม",
+              "en": "Tor... you can swim, can’t you?"
+            },
+            "next": "noodle-boat",
+            "reply": {
+              "say": {
+                "th": "เป็นนักพายเรือไง ถ้าทำถูก ก็ไม่ต้องว่าย",
+                "en": "I’m a rower. If you do it right, you never need to."
+              },
+              "who": "ally-tor",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "left-side",
+            "label": {
+              "th": "ฉันพายซ้าย พี่พายขวา ห้ามคุยกัน",
+              "en": "I’ll row left, you row right. No talking"
+            },
+            "next": "noodle-boat",
+            "reply": {
+              "say": {
+                "th": "หนึ่ง สอง... อันนี้นับในใจนะ",
+                "en": "One, two... I’m counting in my head."
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sixty-teeth",
+            "label": {
+              "th": "หกสิบก็ดี จะได้มีสำรอง",
+              "en": "Sixty’s fine. Then she has spares"
+            },
+            "next": "noodle-boat",
+            "reply": {
+              "say": {
+                "th": "พี่ตอบเขาไปแล้วว่าแปดสิบ",
+                "en": "I told them eighty."
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "noodle-boat",
+      "name": {
+        "th": "เรือเจ๊จั๊ว",
+        "en": "Jua’s boat"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "กล่องสีชมพูน่ะเหรอ เห็น",
+            "en": "A pink box? Saw it."
+          },
+          "who": "jua-noodles",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "jua-noodles",
+                "spot": "right"
+              },
+              {
+                "who": "ally-tor",
+                "spot": "left"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไปทางไหนครับเจ๊!",
+            "en": "Which way did it go?"
+          },
+          "who": "ally-tor",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข่าวชามละห้าสิบ ลูกชิ้นห้าลูก",
+            "en": "News is fifty a bowl. Five meatballs."
+          },
+          "who": "jua-noodles",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณล้วงกระเป๋า มีแต่ถุงข้าวเหนียวมะม่วงเปล่าของยาย",
+            "en": "You feel in your pocket. All you have is Granny’s empty mango sticky rice bag."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ๊จั๊วชี้ทัพพีไปที่คิวเรือลูกค้ายาวแปดลำ แล้วชี้มาที่คุณ",
+          "en": "Jua points her ladle at eight boats of waiting customers, and then at you."
+        },
+        "options": [
+          {
+            "id": "shout-menu",
+            "label": {
+              "th": "เดี๋ยวเรียกลูกค้าให้ เสียงฉันดังถึงปทุม",
+              "en": "I’ll call in the customers. They can hear me in the next province"
+            },
+            "next": "call-out",
+            "reply": {
+              "say": {
+                "th": "ถึงปทุมไม่ต้อง เอาแค่ฝั่งโน้น",
+                "en": "Never mind the province. Just the other bank."
+              },
+              "who": "jua-noodles",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-ladle",
+            "label": {
+              "th": "ให้ลวกเส้นให้ก็ได้ ...ในคลองมีน้ำเยอะดี",
+              "en": "I could do the noodles. There’s plenty of water about"
+            },
+            "next": "ladle",
+            "reply": {
+              "say": {
+                "th": "น้ำคลองไม่ใช่น้ำซุป จำไว้ข้อเดียว",
+                "en": "Canal is not soup. Remember that and you’ll be fine."
+              },
+              "who": "jua-noodles",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "for-granny",
+            "label": {
+              "th": "ฟันนั่นของยายฉัน วันนี้ยายต้องสวดให้ตา",
+              "en": "They’re my granny’s teeth. She’s chanting for Grandpa today"
+            },
+            "next": "ladle",
+            "reply": {
+              "say": {
+                "th": "(วางทัพพี) ...ตาบุญมีน่ะเหรอ คนที่ขี้ไอ",
+                "en": "(puts down the ladle) ...Old Boonmee? The one with the cough?"
+              },
+              "who": "jua-noodles",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "call-out",
+      "name": {
+        "th": "เสียงถึงฝั่งโน้น",
+        "en": "Heard on the other bank"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ก๋วยเตี๋ยวเรือเจ้านี้ อร่อยจนฟันหลุด!",
+            "en": "Noodles so good your teeth fall out!"
+          },
+          "who": "you",
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "shots": ["whip"],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งคลองเงียบไปหนึ่งวินาที แล้วเรือสิบสองลำก็หันหัวมาพร้อมกัน",
+            "en": "The whole canal goes quiet for a second. Then twelve boats turn round at once."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดสิบชามในสิบนาที! เอ็งมาทำงานกับเจ๊ไหม เรื่องยายค่อยว่ากัน",
+            "en": "Eighty bowls in ten minutes! Do you want a job? Your granny can wait."
+          },
+          "who": "jua-noodles",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin"
+              },
+              {
+                "id": "coin",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "jua-noodles",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล่องไปติดเรือลุงคลัง เอาชามนี้ไปให้แกด้วย แกแลกของกับของเท่านั้น",
+            "en": "Your box is caught on Uncle Khlang’s boat. Take him this bowl. He only swaps things for things."
+          },
+          "who": "jua-noodles",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jua-noodles",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lost-things"
+      }
+    },
+    {
+      "id": "ladle",
+      "name": {
+        "th": "ห้าลูกหรือหกลูก",
+        "en": "Five or six"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณลวกเส้น พี่ต่อเสิร์ฟ เรือโคลงทุกครั้งที่เขานับสาม",
+            "en": "You do the noodles. Tor serves. The boat rocks every time he counts to three."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "left"
+              },
+              {
+                "who": "jua-noodles",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตาบุญมีแกมาซื้อทุกปี เช้าวันงานบุญ ชามเดียว ให้ยาย ส่วนแกกินยาอมแก้ไอ",
+            "en": "Old Boonmee came every year, the morning of the merit-making. One bowl, for her. He just sucked cough sweets."
+          },
+          "who": "jua-noodles",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตาไม่ได้เป็นหวัดนะครับ แข็งแรงจะตาย",
+            "en": "But he never had a cold. Strong as an ox."
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็นั่นสิ ...เอ้า ชามนี้หกลูก เอาไปแลกลุงคลัง กล่องอยู่เรือแก",
+            "en": "That’s what I thought. ...Here, six meatballs. Swap it with Uncle Khlang. He’s got your box."
+          },
+          "who": "jua-noodles",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "jua-noodles",
+                "spot": "near"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "coin",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lost-things"
+      }
+    },
+    {
+      "id": "lost-things",
+      "name": {
+        "th": "เรือของหาย",
+        "en": "The boat of lost things"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ยินดีต้อนรับ! ใครทำอะไรตกไว้! รองเท้าข้างซ้าย? แหวนหมั้น? พัดลม?",
+            "en": "Welcome! Who’s dropped what? Left shoe? Engagement ring? Electric fan?"
+          },
+          "who": "uncle-khlang",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "iris",
+            "music": "mystery",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "uncle-khlang",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-tor",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟันยาย กล่องสีชมพู",
+            "en": "My granny’s teeth. Pink box."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "กล่องมี ฟันไม่มี ตอนลุงช้อนขึ้นมา ข้างในแห้งสนิทเลย",
+            "en": "The box I’ve got. No teeth. When I scooped it out it was bone dry inside."
+          },
+          "who": "uncle-khlang",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ลุงมีชุดนี้! ของคณะลิเก ตกเมื่อปีก่อน ใหญ่นิดหน่อย มีเขี้ยว",
+            "en": "But I do have these! From a folk opera troupe, last year. A little big. With fangs."
+          },
+          "who": "uncle-khlang",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นฟันยักษ์ ซี่ละหนึ่งนิ้ว ทาสีทอง",
+            "en": "They are ogre’s teeth. An inch each, and painted gold."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงคลังดมชามก๋วยเตี๋ยว ตาเป็นประกาย ยื่นฟันยักษ์มาข้างหน้า",
+          "en": "Uncle Khlang sniffs the noodles, his eyes shining, and holds out the ogre’s teeth."
+        },
+        "options": [
+          {
+            "id": "take-ogre",
+            "label": {
+              "th": "เอา! ยายดุอยู่แล้ว เข้ากัน",
+              "en": "Done! She’s fierce enough already. They’ll suit her"
+            },
+            "next": "lotus",
+            "reply": {
+              "say": {
+                "th": "ถูกใจก็เอาไป ของในคลองหาเจ้าของเองเสมอ",
+                "en": "Take them. Things from the canal always find their owner."
+              },
+              "who": "uncle-khlang",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-dry",
+            "label": {
+              "th": "กล่องตกน้ำ แล้วทำไมข้างในแห้ง",
+              "en": "It fell in the water. Why is it dry inside?"
+            },
+            "next": "lotus",
+            "reply": {
+              "say": {
+                "th": "กล่องเปล่ามันลอย ฟันจริงมันจม ...ลุงงมของมาหกสิบปี รู้แค่นี้แหละ",
+                "en": "An empty box floats. Teeth sink. ...Sixty years on this canal, and that’s all I know."
+              },
+              "who": "uncle-khlang",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "two-kinds",
+            "label": {
+              "th": "ลุง คนมาตามของคืนกันทุกคนไหม",
+              "en": "Does everybody come back for their things?"
+            },
+            "next": "lotus",
+            "reply": {
+              "say": {
+                "th": "ของที่ตกมีสองแบบ แบบที่คนร้องไห้ กับแบบที่คนโล่งใจ",
+                "en": "There are two kinds of lost things. The kind people cry over, and the kind they’re relieved about."
+              },
+              "who": "uncle-khlang",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-tin",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "กล่องสังกะสีเก่าในเรือ",
+            "en": "An old tin on the boat"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ฟันปลอมเก่าหนึ่งชุด มีกระดาษแปะว่า \"บุญมี · เช้าวันงานบุญ · ห้าสิบปีก่อน · ไม่มาตามคืน ยิ้มด้วย\"",
+            "en": "A very old set of dentures, with a label: “Boonmee. Morning of the merit-making, fifty years ago. Never came back for them. Was smiling.”"
+          },
+          "act": "open"
+        },
+        {
+          "id": "pink-box",
+          "asset": "prop.ring-box",
+          "name": {
+            "th": "กล่องฟันของยาย",
+            "en": "Granny’s denture box"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "ข้างในแห้ง ไม่มีกลิ่นน้ำยาแช่ฟัน มีแต่กลิ่นยาอมแก้ไอ",
+            "en": "Dry inside. It does not smell of denture cleaner at all. It smells of cough sweets"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "lotus",
+      "name": {
+        "th": "กลีบบัว",
+        "en": "Lotus petals"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ยายนั่งพับกลีบบัวอยู่ที่ท่าน้ำคนเดียว พับหนึ่งดอก วางไว้ข้างขวา ตรงที่ว่าง",
+            "en": "Granny is alone on the pier, folding lotus petals. She finishes one, and lays it on her right, where nobody is sitting."
+          },
+          "stage": {
+            "cut": "iris",
+            "music": "quiet",
+            "mood": "clear",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "10:05 น.",
+              "en": "10:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มานี่ พับเข้าหาตัว อย่ารีด กลีบมันช้ำแล้วไม่หาย เหมือนคน",
+            "en": "Come here. Fold it towards you. Don’t press. Once a petal’s bruised it stays bruised. Like people."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตาเอ็งพับไม่เป็น ห้าสิบปี พับเละทุกดอก ยายต้องแอบพับใหม่",
+            "en": "Your grandpa never learnt. Fifty years, and every one a mess. I used to redo them when he wasn’t looking."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วตารู้ไหม",
+            "en": "Did he know?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้สิ มันก็แอบทำอะไรให้ยายเหมือนกัน ...ปีละหน",
+            "en": "Of course. He had a thing he did for me, too. ...Once a year."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายพูดชัดทุกคำ แล้วนึกขึ้นได้ ยกพัดขึ้นปิดปาก",
+          "en": "Every word came out quite clearly. Then she remembers, and up goes the fan."
+        },
+        "options": [
+          {
+            "id": "once-a-year",
+            "label": {
+              "th": "ปีละหน ...ทำอะไร",
+              "en": "Once a year... what was it?"
+            },
+            "next": "ogre",
+            "reply": {
+              "say": {
+                "th": "ไอ",
+                "en": "He coughed."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fold-badly",
+            "label": {
+              "th": "ของฉันก็เละ (วางไว้ข้างขวาของยาย)",
+              "en": "Mine’s a mess too. (Put it on her right)"
+            },
+            "next": "ogre",
+            "reply": {
+              "say": {
+                "th": "(มองดอกบัวเละอยู่นาน) ...อย่าไปพับใหม่นะ เอาแบบนี้",
+                "en": "(looks at the ruined lotus for a long time) ...Nobody’s to redo that one. I want it like that."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "found-news",
+            "label": {
+              "th": "ยาย ข่าวดี ได้ฟันมาแล้ว",
+              "en": "Granny, good news. I’ve got you some teeth"
+            },
+            "next": "ogre",
+            "reply": {
+              "say": {
+                "th": "(มือหยุด) ...เร็วจัง",
+                "en": "(her hands stop) ...That was quick."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "grandma-boonruen",
+          "believed": {
+            "next": "ogre",
+            "reply": {
+              "say": {
+                "th": "เอ็งเหมือนตาเอ็ง พูดมาก แต่นั่งเป็นเพื่อนเก่ง",
+                "en": "You take after him. Talks too much. But good at sitting beside a person."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            }
+          },
+          "doubted": {
+            "next": "ogre",
+            "reply": {
+              "say": {
+                "th": "พับไป ไม่ต้องพูด",
+                "en": "Less talking. More folding."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ogre",
+      "name": {
+        "th": "ลองฟัน",
+        "en": "A fitting"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ยาย! ลองเลย! หนึ่ง สอง สาม อ้า!",
+            "en": "Granny! Try them on! One, two, three, open!"
+          },
+          "who": "ally-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "left"
+              },
+              {
+                "who": "grandma-boonruen",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายหันหลังให้ ใส่ฟันยักษ์ แล้วค่อยๆ ลดพัดลง",
+            "en": "Granny turns her back, puts in the ogre’s teeth, and slowly lowers the fan."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน่ายยย ใครเป็นคนยกมือเซลฟี่",
+            "en": "Nowww then. Who was it that took the selfie?"
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            },
+            "moves": [
+              {
+                "who": "grandma-boonruen",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.25,
+                    "x": -8,
+                    "y": 0,
+                    "size": 116
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระโดดหลบหลังคุณ เรือโคลง) แม่จ๋า!",
+            "en": "(jumps behind you; the pier shakes) Mummy!"
+          },
+          "who": "ally-tor",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-tor",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.3,
+                    "x": -22,
+                    "y": -6,
+                    "size": 84
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ยายหัวเราะจนพัดหลุดมือ ในถุงข้างตัวมีถั่วคั่วพร่องไปครึ่งถุง",
+            "en": "Granny laughs until she drops her fan. Beside her is a bag of roasted peanuts, half eaten."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "chill"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ระฆังวัดดังมาไกลๆ หนึ่งที ยายหยุดหัวเราะ",
+          "en": "Far away the temple bell rings once. Granny stops laughing."
+        },
+        "options": [
+          {
+            "id": "peanuts",
+            "label": {
+              "th": "ยาย ...ถั่วอร่อยไหม กรอบดีไหม",
+              "en": "Granny... were the peanuts good? Nice and crunchy?"
+            },
+            "next": "crossing",
+            "reply": {
+              "say": {
+                "th": "ยาย... อม",
+                "en": "I... sucked them."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dont-have-to",
+            "label": {
+              "th": "วันนี้ไม่ต้องสวดก็ได้นะ",
+              "en": "You don’t have to chant today, you know"
+            },
+            "next": "crossing",
+            "reply": {
+              "say": {
+                "th": "พูดง่าย ...คนมาตั้งกี่คนแล้ว",
+                "en": "Easily said. ...How many of them are here by now?"
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ogre-chant",
+            "label": {
+              "th": "ใส่ชุดนี้สวดเลย เสียงก้องถึงสวรรค์",
+              "en": "Chant in those. They’ll hear you in heaven"
+            },
+            "next": "crossing",
+            "reply": {
+              "say": {
+                "th": "ตาเอ็งอยู่บนนั้น เดี๋ยวมันตกใจลงมา",
+                "en": "Your grandpa’s up there. He’d fall off."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crossing",
+      "name": {
+        "th": "ร้อยยี่สิบคน",
+        "en": "A hundred and twenty"
+      },
+      "backdrop": "backdrop.temple-courtyard",
+      "lines": [
+        {
+          "say": {
+            "th": "ร้อยยี่สิบคนค่ะ! มาจากเจ็ดจังหวัด! ลุงหมูเหมารถบัส!",
+            "en": "A hundred and twenty! From seven provinces! Uncle Moo’s hired a coach!"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "horn"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-aunt-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "ลานวัด · 10:50 น.",
+              "en": "The temple · 10:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนอยากฟังเสียงแม่ ปีแรกที่ไม่มีพ่อ ใครจะพลาด",
+            "en": "They all want to hear her. The first year without Dad. Who’d miss that?"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ว... ยายล่ะ เมื่อกี้ยังเดินข้างพี่อยู่เลย",
+            "en": "And... where’s Granny? She was right beside me."
+          },
+          "who": "ally-tor",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "left"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โยมยายเดินไปหลังศาลา ถือกระเป๋าไปด้วย ...อาตมาไม่รีบนะ โยม",
+            "en": "She went round behind the hall, with her handbag. ...I am in no hurry, you know."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "luang-por",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้าแต๋วยกมือถือขึ้น เตรียมเดินตามไปถ่าย",
+          "en": "Aunt Taew lifts her phone, ready to follow with the camera."
+        },
+        "options": [
+          {
+            "id": "film-monk",
+            "label": {
+              "th": "น้า ถ่ายญาติก่อน ลุงหมูใส่เสื้อกลับด้าน",
+              "en": "Film the family first. Uncle Moo’s got his shirt on inside out"
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "ตายแล้ว! ลุงหมู! หันมา!",
+                "en": "Good heavens! Moo! Turn round!"
+              },
+              "who": "gossip-aunt-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tor-count",
+            "label": {
+              "th": "พี่ต่อ นับญาติให้ที ทีละสาม",
+              "en": "Tor, count the relatives. In threes"
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "หนึ่ง สอง สาม! หนึ่ง สอง สาม! ...เดี๋ยว นับถึงไหนแล้ว",
+                "en": "One, two, three! One, two, three! ...Wait, where was I?"
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-old-clip",
+            "label": {
+              "th": "น้า ...คลิปปีก่อนๆ ตรงไหนที่ตาไอ",
+              "en": "Auntie... in your old videos, where does Grandpa cough?"
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "ที่เดิมทุกปี เสียดนะ ทับคำของแม่พอดีเลย ...เอ๊ะ",
+                "en": "Same place every year. Such a shame, right on top of one of Mother’s words. ...Hang on."
+              },
+              "who": "gossip-aunt-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["family-chat"]
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "behind",
+      "name": {
+        "th": "หลังศาลา",
+        "en": "Behind the hall"
+      },
+      "backdrop": "backdrop.temple-courtyard",
+      "lines": [
+        {
+          "say": {
+            "th": "ยายยืนหันหน้าเข้ากำแพง สวดเบาๆ คนเดียว ถึงคำหนึ่งก็หยุด แล้วเริ่มใหม่ ถึงคำนั้นก็หยุดอีก",
+            "en": "Granny stands facing the wall, chanting under her breath. She comes to one word, and stops. She starts again. She stops at the same word."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["sway"],
+            "effects": [],
+            "ms": 6000,
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตรงนี้แหละ ทุกทีเลย",
+            "en": "...Here. It’s always here."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยาย",
+            "en": "Granny."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พัดขึ้นปิดปาก) ฟันยายยยังม่ายมาใช่มาย",
+            "en": "(up goes the fan) My teef haven’t come yet, have vey?"
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กระเป๋าถือของยายเปิดอยู่ ยายเห็นว่าคุณเห็น",
+          "en": "Her handbag is open. She sees that you have seen."
+        },
+        "options": [
+          {
+            "id": "close-bag",
+            "label": {
+              "th": "(ปิดกระเป๋าให้) ฟันยายยังหาไม่เจอเลย",
+              "en": "(Close the bag for her) No sign of them, Granny"
+            },
+            "next": "handkerchief",
+            "reply": {
+              "say": {
+                "th": "(พัดค่อยๆ ลดลง) ...เอ็งนี่ ...ลูกหลานตาบุญมีจริงๆ",
+                "en": "(the fan comes down slowly) ...You really are one of Boonmee’s."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "which-word",
+            "label": {
+              "th": "คำไหนที่หาย",
+              "en": "Which word is it that’s missing?"
+            },
+            "next": "handkerchief",
+            "reply": {
+              "say": {
+                "th": "ถ้ายายรู้ มันก็ไม่หายสิ",
+                "en": "If I knew that, it wouldn’t be missing."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "teeth-play",
+            "label": {
+              "th": "ฟันยายกลับจากเที่ยวแล้วนี่ ไม่เห็นบอกกัน",
+              "en": "So they’re back from their trip. You might have said"
+            },
+            "next": "handkerchief",
+            "reply": {
+              "say": {
+                "th": "...มันไปไม่ไกลหรอก ไปถึงแค่กระเป๋า",
+                "en": "...They never got very far. Only as far as my bag."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["gone-travelling"]
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "grandma-boonruen",
+          "believed": {
+            "next": "handkerchief",
+            "reply": {
+              "say": {
+                "th": "...เสียงเอ็งนุ่มเหมือนมันเลย",
+                "en": "...Your voice goes soft like his."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            }
+          },
+          "doubted": {
+            "next": "handkerchief",
+            "reply": {
+              "say": {
+                "th": "อย่ามาสงสารยาย ยายตบหลานได้แม้ไม่มีฟัน",
+                "en": "Don’t you feel sorry for me. I don’t need teeth to clip an ear."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "prayer-book",
+          "asset": "prop.diary",
+          "name": {
+            "th": "สมุดสวดมนต์ของตา",
+            "en": "Grandpa’s prayer book"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายมือตา ทุกหน้าสะอาด มีหน้าเดียวที่เปื่อย ริมกระดาษเขียนว่า \"ตรงนี้ ไอ\"",
+            "en": "In Grandpa’s handwriting. Every page is clean but one, worn soft as cloth. In the margin he has written: “Here: cough.”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "hanky",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ผ้าเช็ดหน้าในกระเป๋า",
+            "en": "A handkerchief in the bag"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ผ้าเช็ดหน้าผู้ชาย ห่อของแข็งๆ ไว้ รูปร่างเหมือนรอยยิ้ม",
+            "en": "A man’s handkerchief, wrapped round something hard. It has the shape of a smile"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "handkerchief",
+      "name": {
+        "th": "ข้างขวา",
+        "en": "On her right"
+      },
+      "backdrop": "backdrop.temple-courtyard",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้าสิบปี ยายไม่เคยจำคำนั้นได้เลยสักหน พอถึงตรงนั้น มันก็ไอ ไอแล้วกระซิบ",
+            "en": "Fifty years, and I’ve never once remembered that word. When I got there he’d cough. He’d cough, and whisper it."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนชมว่ายายสวดเพราะ มันนั่งยิ้ม ไม่เคยบอกใคร",
+            "en": "They’d all tell me how lovely it was. And he’d sit there grinning, and never told a soul."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีนี้ยายฟังทั้งคืน ...ข้างหลังมันเงียบ",
+            "en": "This year I lay and listened all night. ...It’s quiet behind me."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระฆังดังอีกที สองทีติดกัน",
+            "en": "The bell rings again. Twice."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "bell",
+                "at": 0.5
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายหยิบผ้าเช็ดหน้าขึ้นมา ยังไม่ตัดสินใจว่าจะแกะ",
+          "en": "She takes out the handkerchief. She has not decided whether to unfold it."
+        },
+        "options": [
+          {
+            "id": "go-stall",
+            "label": {
+              "th": "ยายหายใจก่อน เดี๋ยวฉันออกไปแถให้",
+              "en": "You breathe. I’ll go out there and talk rubbish"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "เรื่องนี้ ยายไม่ห่วงเอ็งเลย",
+                "en": "On that score I’ve no worries about you at all."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "try-again",
+            "label": {
+              "th": "ลองอีกที ฉันนั่งข้างหลังเอง",
+              "en": "Try it once more. I’ll sit behind you"
+            },
+            "next": "practise",
+            "reply": {
+              "say": {
+                "th": "เอ็งรู้คำนั้นเหรอ",
+                "en": "Do you know the word?"
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "row-home",
+            "label": {
+              "th": "เรือพี่ต่อจอดอยู่ หนีไหม",
+              "en": "Tor’s boat is right there. Shall we make a run for it?"
+            },
+            "next": "practise",
+            "reply": {
+              "say": {
+                "th": "เรือไอ้ต่อมันหมุนอยู่กับที่ หนีไม่พ้นหรอก",
+                "en": "That boy’s boat goes in circles. We’d never get away."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stall",
+      "name": {
+        "th": "ถ่วงเวลา",
+        "en": "Playing for time"
+      },
+      "backdrop": "backdrop.temple-courtyard",
+      "lines": [
+        {
+          "say": {
+            "th": "ร้อยยี่สิบคนพนมมือค้าง คุณเดินขึ้นไปที่ไมค์ ไมค์หอน",
+            "en": "A hundred and twenty people, hands together, waiting. You step up to the microphone. It howls."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "strong"
+              }
+            ],
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "หลานขึ้นไมค์! ฟันมาแล้วใช่ไหมคะ!",
+            "en": "The grandchild’s at the mike! Have the teeth come?"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-aunt-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟันมาแล้ว... แต่ใหญ่ไปหนึ่งเบอร์",
+            "en": "They have... but they’re one size too big."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูฟันยักษ์ขึ้นสุดแขน) นี่ครับ!",
+            "en": "(holds up the ogre’s teeth at arm’s length) Here they are!"
+          },
+          "who": "ally-tor",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "fanfare"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้ม) งั้นเรานั่งคุยกันเรื่องตาบุญมีไปก่อนก็ได้นะ โยม",
+            "en": "(smiles) Then perhaps we might talk about Boonmee for a while."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "luang-por",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ร้อยยี่สิบคนเงียบ ใครสักคนต้องเริ่ม",
+          "en": "A hundred and twenty people fall silent. Somebody has to begin."
+        },
+        "options": [
+          {
+            "id": "he-folded",
+            "label": {
+              "th": "ตาพับกลีบบัวเละทุกดอก ยายแอบพับใหม่มาห้าสิบปี",
+              "en": "He ruined every lotus he folded. Granny’s been secretly redoing them for fifty years"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ แล้วเสียงเปลี่ยน) ...พ่อรู้ พ่อบอกน้าเอง",
+                "en": "(laughs, and then her voice changes) ...He knew. He told me so."
+              },
+              "who": "gossip-aunt-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "he-coughed",
+            "label": {
+              "th": "ตาไอปีละหน ใครเคยได้ยินบ้าง",
+              "en": "He coughed once a year. Who’s heard it?"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "มือค่อยๆ ยกขึ้น ทีละข้าง จนเต็มลานวัด",
+                "en": "Hands go up, one at a time, until the whole courtyard is full of them."
+              }
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ogre-story",
+            "label": {
+              "th": "ก่อนอื่น ขอแนะนำฟันชุดนี้ครบทุกซี่",
+              "en": "First, allow me to introduce these teeth, one by one"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "ซี่นี้ชื่อสมศักดิ์!",
+                "en": "This one’s Somsak!"
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "practise",
+      "name": {
+        "th": "ซ้อม",
+        "en": "A rehearsal"
+      },
+      "backdrop": "backdrop.temple-courtyard",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณนั่งลงข้างหลังยาย บนขั้นบันไดหิน ตรงที่มันเรียบกว่าที่อื่น เหมือนมีคนเคยนั่งนานๆ",
+            "en": "You sit down behind her, on a stone step worn smoother than the rest, as if somebody had sat there a great deal."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่งใกล้ไป มันนั่งห่างกว่านี้ศอกหนึ่ง ...เออ ตรงนั้น",
+            "en": "Too close. He sat an arm further back. ...Yes. There."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายสวดเบาๆ เสียงไม่สั่นเลย จนถึงคำนั้น นกพิราบบินขึ้นทั้งฝูง แล้วก็เงียบ",
+            "en": "She chants softly, and her voice does not shake at all, up to the word. All the pigeons fly up. Then it is quiet."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เห็นไหม พอไม่มีใครไอ ยายก็เป็นแค่คนแก่ยืนอ้าปาก",
+            "en": "...You see? Without the cough I’m only an old woman with her mouth open."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายไม่หันมา ไหล่เล็กกว่าที่คุณเคยจำได้",
+          "en": "She doesn’t turn round. Her shoulders are smaller than you remember."
+        },
+        "options": [
+          {
+            "id": "fifty-years",
+            "label": {
+              "th": "ห้าสิบปี ยายก็ลุกขึ้นไปยืนทุกปี ทั้งที่รู้ว่าจะลืม",
+              "en": "Fifty years. And every year you got up there knowing you’d forget"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "เพราะข้างหลังมีคน ...เออ ก็จริงของเอ็ง",
+                "en": "Because there was somebody behind me. ...Well. You may have a point."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "i-cough-bad",
+            "label": {
+              "th": "ฉันไอเป็น แต่กระซิบไม่เก่ง",
+              "en": "I can do the cough. I’m not much good at the whispering"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "มันก็ไม่เก่ง ปีแรกๆ ทั้งศาลาได้ยินหมด",
+                "en": "Nor was he. The first few years the whole hall could hear."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "open-hanky",
+            "label": {
+              "th": "ใส่ฟันก่อนเถอะ คนแก่ยืนอ้าปาก ต้องมีฟัน",
+              "en": "Put your teeth in, then. If you’re going to stand there open-mouthed, do it properly"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะพรืด แกะผ้าเช็ดหน้า) ปากเอ็งนี่",
+                "en": "(snorts, and unfolds the handkerchief) That mouth of yours."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "บทยาว",
+        "en": "The long one"
+      },
+      "backdrop": "backdrop.ayutthaya-palace",
+      "lines": [
+        {
+          "say": {
+            "th": "โยมยายพร้อมเมื่อไหร่ เมื่อนั้นแหละ",
+            "en": "Whenever you are ready. Not before."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "luang-por",
+                "spot": "back"
+              },
+              {
+                "who": "grandma-boonruen",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "card": {
+              "th": "11:20 น.",
+              "en": "11:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายนั่งหลังตรง พัดวางอยู่ข้างตัว เป็นครั้งแรกของวัน",
+            "en": "Granny sits up very straight. The fan is lying beside her, for the first time today."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงยายเต็มศาลา ชัดทุกคำ น้าแต๋วลืมยกมือถือ",
+            "en": "Her voice fills the hall, clear on every word. Aunt Taew forgets to lift her phone."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วก็ถึงคำนั้น",
+            "en": "And then she comes to the word."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "sad",
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายหยุด หนึ่งวินาที สองวินาที ไม่มีเสียงอะไรอยู่ข้างหลังยาย",
+          "en": "She stops. One second. Two. There is no sound behind her."
+        },
+        "options": [
+          {
+            "id": "ask-all",
+            "label": {
+              "th": "(หันไปหาญาติร้อยยี่สิบคน แล้วพยักหน้า)",
+              "en": "(Turn to the hundred and twenty, and nod)"
+            },
+            "next": "evening",
+            "reply": {
+              "say": {
+                "th": "เสียงแรกคือลุงหมู ผิดคีย์ แล้วก็ตามมาอีกร้อยสิบเก้าเสียง",
+                "en": "Uncle Moo goes first, off key. Then come a hundred and nineteen more."
+              }
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hold-hand",
+            "label": {
+              "th": "(วางดอกบัวที่พับเละลงข้างขวาของยาย)",
+              "en": "(Lay the badly folded lotus on her right)"
+            },
+            "next": "evening",
+            "reply": {
+              "say": {
+                "th": "(มองดอกบัว) ...บุญมี",
+                "en": "(looks at the lotus) ...Boonmee."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cough",
+            "label": {
+              "th": "แค่ก",
+              "en": "(Cough)"
+            },
+            "next": "evening",
+            "reply": {
+              "say": {
+                "th": "ไหล่ยายนิ่งไป แล้วค่อยๆ ลดลง คำนั้นออกมาชัดมาก",
+                "en": "Her shoulders go still, and then they come down. The word, when it comes, is perfectly clear."
+              }
+            },
+            "change": {
+              "see": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["prayer-book"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ogre-smile",
+            "label": {
+              "th": "(ใส่ฟันยักษ์เอง แล้วยิ้มให้ยาย)",
+              "en": "(Put in the ogre’s teeth yourself, and smile at her)"
+            },
+            "next": "evening",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะ คำนั้นหลุดออกมาด้วย)",
+                "en": "(a laugh gets out, and the word comes with it)"
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["take-ogre"]
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "evening",
+      "name": {
+        "th": "ทำบุญเสร็จแล้ว",
+        "en": "After the merit-making"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ร้อยยี่สิบคนกลับไปหมดแล้ว เหลือชามก๋วยเตี๋ยวร้อยยี่สิบใบ เจ๊จั๊วส่งบิลมาให้คุณ",
+            "en": "A hundred and twenty people have gone home. A hundred and twenty noodle bowls remain. Jua has sent you the bill."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "grandma-boonruen",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "ท่าน้ำ เย็นนั้น",
+              "en": "The pier, that evening"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลง ปิดไลฟ์) แม่ ...คลิปปีนี้หนูไม่ได้ถ่ายตรงนั้นไว้นะคะ แบตหมด",
+            "en": "(sits down, and turns off the camera) Mother... I didn’t get that bit this year. My battery died."
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-aunt-taew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบตยังเหลือเก้าสิบสองเปอร์เซ็นต์",
+            "en": "Her battery is at ninety-two per cent."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อีแต๋ว วันนี้ข่าวไม่ค่อยไวเลยนะ",
+            "en": "...Slow news day, Taew."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายยื่นถุงถั่วให้คุณ แล้วกรอบไปด้วยกันสามคน",
+          "en": "Granny passes you the peanuts. The three of you sit there and crunch."
+        },
+        "options": [
+          {
+            "id": "next-year",
+            "label": {
+              "th": "ปีหน้าฉันนั่งข้างหลังนะ ห่างศอกหนึ่ง",
+              "en": "Next year I’ll sit behind you. An arm’s length back"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ปีหน้าเอ็งพับบัวให้ดีกว่านี้ก่อน ...ไม่สิ พับแบบเดิม",
+                "en": "Next year you’ll fold a better lotus. ...No. Fold it the same."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "change": {
+              "see": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "grandpas-tin",
+            "label": {
+              "th": "(วางกล่องสังกะสีของลุงคลังลงตรงหน้ายาย)",
+              "en": "(Put Uncle Khlang’s old tin down in front of her)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(อ่านป้าย) ...ไอ้แก่",
+                "en": "(reads the label) ...The old devil."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["old-tin", "pink-box"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bill-ogre",
+            "label": {
+              "th": "เอาฟันยักษ์จ่ายค่าก๋วยเตี๋ยวได้ไหม",
+              "en": "Could I pay for the noodles in ogre’s teeth?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ ยายจะเก็บไว้ใส่รับหลานเขย หลานสะใภ้",
+                "en": "You could not. I’m saving them for whoever you bring home."
+              },
+              "who": "grandma-boonruen",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "grandma-boonruen",
+    "backdrop": "backdrop.floating-market"
+  },
+  "endings": [
+    {
+      "id": "boonmees-tin",
+      "title": {
+        "th": "ของบุญมี",
+        "en": "Boonmee’s"
+      },
+      "text": {
+        "th": "ห้าสิบปีก่อน คนที่ต้องนำสวดคือตา เขากลัวจนฟันตกคลองตอนเช้าพอดี ยายเลยต้องลุกขึ้นแทน แล้วลืมคำหนึ่งคำ เขารู้คำนั้น เพราะเขาท่องมาทั้งคืน ตั้งแต่นั้นเขาก็นั่งข้างหลังยายทุกปี",
+        "en": "Fifty years ago it was Grandpa who was to lead. He was so frightened that his teeth “fell in the canal” that morning. So she stood up in his place, and forgot one word. He knew it. He had been practising all night. He sat behind her every year from then on."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้าสิบปี ...ยายก็นึกว่ายายเก่งอยู่คนเดียวที่โกหกเรื่องฟัน",
+            "en": "Fifty years. ...And I thought I was the only one who’d thought of the teeth."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["grandpas-tin"]
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "arms-length",
+      "title": {
+        "th": "ห่างศอกหนึ่ง",
+        "en": "An Arm’s Length Back"
+      },
+      "text": {
+        "th": "ปีต่อมายายนำสวดเหมือนเดิม คนชมว่าเพราะเหมือนเดิม มีหลานคนหนึ่งนั่งข้างหลัง ห่างศอกหนึ่ง และเป็นหวัดปีละหนึ่งครั้ง หลวงพ่อวางยาอมแก้ไอไว้ให้ตรงขั้นบันไดนั้น ไม่ได้ถามอะไร",
+        "en": "The next year Granny leads as she always has, and they tell her how lovely it was. A grandchild sits behind her, an arm’s length back, and catches cold once a year. The abbot leaves cough sweets on that step. He asks no questions."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ไอดังไป ไอ้ตัวเล็ก",
+            "en": "Too loud, Little One."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cough"]
+      },
+      "backdrop": "backdrop.temple-courtyard"
+    },
+    {
+      "id": "everybodys-word",
+      "title": {
+        "th": "คำของทุกคน",
+        "en": "Everybody’s Word"
+      },
+      "text": {
+        "th": "ตั้งแต่ปีนั้น พอถึงคำนั้นยายจะหยุดเอง แล้วทั้งศาลาจะรับพร้อมกัน เด็กที่เกิดทีหลังนึกว่ามันเป็นธรรมเนียม ลุงหมูยังผิดคีย์อยู่ทุกปี",
+        "en": "Ever since, Granny stops at that word of her own accord, and the whole hall says it for her. Children born later think it is the custom. Uncle Moo is still off key."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ด่วน! ปีหน้าเหมารถสองคัน!",
+            "en": "Breaking! Next year we need two coaches!"
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "festival",
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-all"]
+      },
+      "backdrop": "backdrop.temple-courtyard"
+    },
+    {
+      "id": "ogre-of-the-hall",
+      "title": {
+        "th": "ยักษ์ประจำศาลา",
+        "en": "The Ogre of the Hall"
+      },
+      "text": {
+        "th": "คลิปหลานใส่ฟันยักษ์กลางงานบุญถูกแชร์ไปเจ็ดจังหวัด คณะลิเกโทรมาขอฟันคืน แล้วขอตัวคุณไปด้วย ยายไปดูทุกรอบ นั่งแถวหน้า กรอบถั่วเสียงดังมาก",
+        "en": "The video of a grandchild in ogre’s teeth goes round seven provinces. The opera troupe rings up to ask for its teeth back, and for you as well. Granny comes to every show. She sits in the front row and crunches peanuts, very loudly."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "นั่นหลานฉันเอง ตัวที่มีเขี้ยว",
+            "en": "That’s my grandchild. The one with the fangs."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ogre-smile"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "slow-news",
+      "title": {
+        "th": "ข่าวช้า",
+        "en": "Slow News"
+      },
+      "text": {
+        "th": "น้าแต๋วไม่ลงคลิปวันนั้น เธอลงรูปเดียว ยายกับหลานพับดอกบัว คนละแบบ สวยหนึ่ง เละหนึ่ง ใต้รูปไม่มีคำว่าด่วน มีแค่ว่า \"วันนี้แม่กินถั่วหมดถุง\"",
+        "en": "Aunt Taew never posts the video. She puts up one photo: Granny and you, folding lotuses, one perfect, one ruined. For once it doesn’t say “breaking”. It says: “Mother finished the whole bag of peanuts today.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "มียอดกดหัวใจร้อยยี่สิบ ...ครบทุกคนเลย",
+            "en": "A hundred and twenty hearts. ...That’s all of them."
+          },
+          "who": "gossip-aunt-taew",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "see",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "his-name",
+      "title": {
+        "th": "ชื่อที่พอดีกับช่องว่าง",
+        "en": "A Name That Fitted"
+      },
+      "text": {
+        "th": "ตรงคำนั้น ยายพูดชื่อตาแทน แล้วสวดต่อจนจบ ไม่มีใครทัก ร้อยยี่สิบคนคิดว่าตัวเองฟังผิด คืนนั้นยายนั่งที่ท่าน้ำคนเดียวจนดึก คุณเห็นไฟ แต่ไม่รู้จะเดินไปบอกว่าอะไร",
+        "en": "Where the word should have been, she said his name, and went on to the end. Nobody mentioned it. A hundred and twenty people thought they had misheard. That night she sat alone on the pier till late. You saw the light, and did not know what to go and say."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(เบามาก) ...ได้ยินไหม บุญมี ปีนี้ไม่มีใครไอเลย",
+            "en": "(very softly) ...Did you hear, Boonmee? Nobody coughed this year."
+          },
+          "who": "grandma-boonruen",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.misty-pier"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ฟัน",
+        "en": "teeth"
+      },
+      {
+        "th": "ยาย",
+        "en": "granny"
+      },
+      {
+        "th": "ก๋วยเตี๋ยว",
+        "en": "noodles"
+      },
+      {
+        "th": "กลีบบัว",
+        "en": "lotus"
+      },
+      {
+        "th": "ถั่ว",
+        "en": "peanuts"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ซุ่มซ่าม",
+        "en": "clumsy"
+      },
+      {
+        "th": "ทำหาย",
+        "en": "lost them"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "หมอฟัน",
+        "en": "dentist"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "boonmees-tin": {
+      "th": "ในเรือของหาย มีของที่ไม่มีใครมาตามคืน และในศาลามีเสียงหนึ่งที่หายไป",
+      "en": "There is a thing nobody ever came back for, and a sound that is missing from the hall"
+    },
+    "arms-length": {
+      "th": "หาให้เจอว่าอะไรหายไปจากข้างหลังยาย",
+      "en": "Find out what is missing behind her"
+    },
+    "everybodys-word": {
+      "th": "บางทีคนที่มาดู ก็มาช่วยได้",
+      "en": "People who came to watch can also help"
+    },
+    "ogre-of-the-hall": {
+      "th": "ของบางชิ้นใหญ่ไปสำหรับยาย แต่พอดีกับคุณ",
+      "en": "Some things are too big for Granny, and just right for you"
+    },
+    "slow-news": {
+      "th": "คุยกับยาย มากกว่าคุยกับกล้อง",
+      "en": "Talk to Granny more than to the camera"
+    },
+    "his-name": {
+      "th": "บางวันเราหาฟันเจอ แต่หาเหตุผลไม่เจอ",
+      "en": "Some days one finds the teeth, but not the reason"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-buzzer-bluff-million",
+    "line": {
+      "th": "น้าแต๋วส่งชื่อคุณไปแล้ว รายการเกมโชว์ รางวัลหนึ่งล้าน เขาขอคนที่ \"ไม่รู้คำตอบ แต่ตอบเสียงดัง\"",
+      "en": "Aunt Taew has already sent in your name to a game show. A million baht. They want “someone who doesn’t know the answer, but says it loudly”"
+    }
+  }
+}

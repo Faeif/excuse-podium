@@ -1,0 +1,3226 @@
+{
+  "title": {
+    "th": "กีฬาเฟรชชี่: ปลาหมึกในล็อกเกอร์ 14",
+    "en": "Freshers’ Games: The Squid in Locker 14"
+  },
+  "tagline": {
+    "th": "แผนเจ็ดขั้น ทีมสามคน โทรโข่งหนึ่งอัน",
+    "en": "Seven steps, three people, one megaphone"
+  },
+  "synopsis": {
+    "th": "คุณดูแลหัวมาสคอตไก่ทอดของคณะ วันนี้เปิดล็อกเกอร์มา ไก่หาย มีหัวปลาหมึกของคณะคู่แข่งอยู่แทน และกัปตันของเขายืนอยู่ข้างหลังคุณ",
+    "en": "You look after your faculty’s giant fried-chicken head. Today it’s gone. In your locker is the rival faculty’s squid, and behind you is their captain."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "captain-tae",
+      "name": {
+        "th": "เต้ กัปตันคณะวิทย์",
+        "en": "Captain Tae"
+      },
+      "portrait": "character.gen-98bcc0",
+      "about": {
+        "th": "ถอนหายใจก่อนพูดทุกครั้ง ชี้หน้าคนด้วยน่องไก่",
+        "en": "Sighs before every sentence. Points at people with a drumstick"
+      },
+      "secret": {
+        "th": "ซื้อไก่ทอดของคณะคู่แข่งทุกวัน และไม่ได้ซื้อมากินคนเดียว",
+        "en": "Buys the enemy’s fried chicken every day, and not only for himself"
+      }
+    },
+    {
+      "id": "bank-striker",
+      "name": {
+        "th": "แบงก์ เบอร์ 9",
+        "en": "Bank, Number 9"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "กองหน้าที่ยิ้มตลอด พูดเหมือนพากย์บอลตลอด",
+        "en": "The striker who never stops smiling, or commentating"
+      },
+      "secret": {
+        "th": "พากย์ได้ทุกอย่าง ยกเว้นเรื่องเดียว",
+        "en": "Can commentate on anything but one thing"
+      }
+    },
+    {
+      "id": "fah-cheer",
+      "name": {
+        "th": "ฟ้า แม่มดเชียร์",
+        "en": "Fah the Cheer Witch"
+      },
+      "portrait": "character.gen-9b46d0",
+      "about": {
+        "th": "หัวหน้าเชียร์ มีโทรโข่ง ประกาศทุกเรื่อง ปิดท้ายว่า \"เย้\"",
+        "en": "Head of cheering. Has a megaphone. Announces everything, and ends it with “Yay”"
+      },
+      "secret": {
+        "th": "โทรโข่งมีปุ่มปิดเสียง",
+        "en": "The megaphone has a mute button"
+      }
+    },
+    {
+      "id": "ohm-maker",
+      "name": {
+        "th": "โอม คนทำหัว",
+        "en": "Ohm the Head-Maker"
+      },
+      "portrait": "cast.case.forensic.neutral",
+      "about": {
+        "th": "สร้างหัวมาสคอตทุกหัวในมหาวิทยาลัย ไม่มีใครเคยถามเขาสักคำ",
+        "en": "Built every mascot head in the university. Nobody has ever asked him a single question about it"
+      },
+      "secret": {
+        "th": "เก็บข้อมูลไว้ทุกหยด",
+        "en": "Has the data, drop by drop"
+      }
+    },
+    {
+      "id": "nurse-ratree",
+      "name": {
+        "th": "พยาบาลราตรี",
+        "en": "Nurse Ratree"
+      },
+      "portrait": "character.head-nurse",
+      "about": {
+        "th": "กดตรงที่เจ็บแม่นมาก รักษาความลับแม่นกว่า",
+        "en": "Never misses the place where it hurts, and never says whose it was"
+      },
+      "secret": {
+        "th": "มีคนไข้ประจำตอนหกโมงครึ่ง",
+        "en": "Has a regular at half past six"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "crew",
+      "label": {
+        "th": "ความเป็นทีม",
+        "en": "The crew"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "team",
+      "about": {
+        "th": "ขึ้นเมื่อคิดถึงทีมก่อนคิดถึงหน้าตัวเอง",
+        "en": "Rises when the team comes before your pride"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "locker",
+      "name": {
+        "th": "ล็อกเกอร์เบอร์ 14",
+        "en": "Locker 14"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ในล็อกเกอร์ของคุณ ควรมีหัวไก่ทอดยักษ์อยู่หนึ่งหัว คุณเป็นคนดูแลมัน เป็นตำแหน่งเดียวในคณะบริหารที่ไม่ต้องสอบเข้า",
+            "en": "In your locker there should be one giant fried-chicken head. You are its keeper. It is the only post in the Business faculty without an entrance exam."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "action",
+            "shots": ["pan"],
+            "ms": 5600,
+            "card": {
+              "th": "ขั้นที่ 0: ยังไม่มีแผน",
+              "en": "Step 0: There is no plan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเปิดประตู หัวปลาหมึกสีม่วงของคณะวิทย์มองกลับมา ตาข้างหนึ่งเปียก",
+            "en": "You open the door. The purple squid of the Science faculty looks back at you. One of its eyes is wet."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไก่ไปไหน",
+            "en": "...Where’s the chicken?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังคุณมีคนถอนหายใจ ยาวประมาณหนึ่งสนามฟุตบอล",
+            "en": "Behind you somebody sighs. It is about the length of a football pitch."
+          },
+          "stage": {
+            "ms": 3600
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้อ... (ชี้ด้วยน่องไก่) อธิบายมา ก่อนชิ้นนี้จะเย็น",
+            "en": "(sigh) ... (points with a drumstick) Explain. Before this gets cold."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "right"
+              }
+            ],
+            "music": "tense",
+            "shots": ["whip"],
+            "voice": {
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกเป็นกัปตันคณะวิทย์ แต่กินไก่ทอดเนี่ยนะ",
+            "en": "You’re the captain of Science, and you’re eating fried chicken?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันอร่อย คนละเรื่องกัน",
+            "en": "It’s delicious. That’s a separate matter."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น่องไก่ยังชี้หน้าคุณอยู่ ไอร้อนกำลังจะหมด",
+          "en": "The drumstick is still pointing at you. It has almost stopped steaming."
+        },
+        "options": [
+          {
+            "id": "evolved",
+            "label": {
+              "th": "เมื่อเช้ามันยังเป็นไก่อยู่เลย",
+              "en": "It was a chicken this morning"
+            },
+            "next": "crew",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยวอยู่นาน) ...วิวัฒนาการใช้เวลานานกว่านั้น",
+                "en": "(chews for a long time) ...Evolution is slower than that."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "trade",
+            "label": {
+              "th": "เอาปลาหมึกไป แล้วคืนไก่เรามา",
+              "en": "Take your squid, and give us back our chicken"
+            },
+            "next": "crew",
+            "reply": {
+              "say": {
+                "th": "ไก่ไม่ได้อยู่กับเรา (เหลือบมองล็อกเกอร์ข้างๆ แล้วรีบมองเพดาน)",
+                "en": "We haven’t got it. (glances at the next locker, and then hard at the ceiling)"
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "shut-it",
+            "label": {
+              "th": "(ปิดล็อกเกอร์ แล้วยิ้ม)",
+              "en": "(shut the locker, and smile)"
+            },
+            "next": "crew",
+            "reply": {
+              "say": {
+                "th": "หนวดเส้นหนึ่งยังโผล่ออกมา มันโบกมือ",
+                "en": "One tentacle is still sticking out. It waves."
+              }
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "captain-tae",
+          "believed": {
+            "next": "crew",
+            "reply": {
+              "say": {
+                "th": "เฮ้อ... หกโมงครึ่งพักครึ่งนัดชิง มันต้องอยู่ข้างสนาม ไม่งั้นฉันยื่นประท้วง สามแผ่น",
+                "en": "(sigh) ...Half-time in the final is at six thirty. That squid is by the pitch, or I hand in a protest. Three pages."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            }
+          },
+          "doubted": {
+            "next": "crew",
+            "reply": {
+              "say": {
+                "th": "เฮ้อ... หกโมงครึ่ง ไม่งั้นยื่นประท้วง สามแผ่น หน้าหลัง",
+                "en": "(sigh) ...Six thirty. Or I hand in a protest. Three pages. Both sides."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "squid-bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "กระเป๋าที่ใส่หัวปลาหมึกมา",
+            "en": "The bag the squid head came in"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กลิ่นยาหม่อง กลิ่นลูกอมมิ้นต์ กับกลิ่นไก่ทอดจางๆ ซึ่งปลาหมึกไม่น่าจะมี",
+            "en": "It smells of muscle balm, of mints, and very faintly of fried chicken, which is odd in a squid."
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "crew",
+      "name": {
+        "th": "ห้องสามศูนย์หนึ่ง",
+        "en": "Room 301"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "แผนมีเจ็ดขั้น เอาปลาหมึกไปคืน เอาไก่กลับมา แล้วไม่มีใครรู้อะไรเลย แผนในหนังก็มีเจ็ดขั้นทุกเรื่อง",
+            "en": "The plan has seven steps. Put back the squid, bring back the chicken, and nobody ever knows. In films, too, it’s always seven."
+          },
+          "stage": {
+            "cut": "blinds",
+            "music": "mystery",
+            "shots": ["pan"],
+            "ms": 5400,
+            "card": {
+              "th": "ขั้นที่ 1: รวมทีมที่ไว้ใจได้",
+              "en": "Step 1: Put together a crew you can trust"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบงก์มาแล้วครับ! มาถึงก่อนใคร! เบรกไม่อยู่! (คว้าโต๊ะไว้) เข้าาา!",
+            "en": "And here comes Bank! First on the scene! He can’t stop! (grabs a desk) GOAL!"
+          },
+          "who": "bank-striker",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้นัดชิง แกไม่ไปวอร์มเหรอ",
+            "en": "It’s the final today. Aren’t you warming up?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "โค้ชให้พักครับ! ฟอร์มดีเกินไป! เดี๋ยวอีกฝั่งเสียใจ!",
+            "en": "Coach is resting me! I’m in such good form! He doesn’t want the other side to feel bad!"
+          },
+          "who": "bank-striker",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ผ่านโทรโข่ง) หนึ่ง สอง สาม! แผนลับ! ห้องสามศูนย์หนึ่ง! เย้!",
+            "en": "(through a megaphone) One, two, three! Secret plan! Room 301! Yay!"
+          },
+          "who": "fah-cheer",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "stand": [
+              {
+                "who": "fah-cheer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟ้า... ลับ",
+            "en": "Fah... SECRET."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ผ่านโทรโข่ง เบาลงนิดเดียว) ลับค่ะ เย้",
+            "en": "(through the megaphone, a little lower) Secret. Yay."
+          },
+          "who": "fah-cheer",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีเวลาชั่วโมงครึ่ง ต้องเข้าเขตคณะวิทย์ให้ได้",
+          "en": "You have an hour and a half, and you must get into Science territory."
+        },
+        "options": [
+          {
+            "id": "as-patient",
+            "label": {
+              "th": "ปลอมเป็นคนเจ็บ ไปเอาผ้าพันแผลที่ห้องพยาบาล",
+              "en": "We go as casualties. Bandages, from the nurse"
+            },
+            "next": "nurse",
+            "reply": {
+              "say": {
+                "th": "ห้องพยาบาลไม่ต้องหรอกครับ! ไกล! ...ไกลมาก",
+                "en": "Not the nurse! It’s miles! ...Miles and miles."
+              },
+              "who": "bank-striker",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "as-repair",
+            "label": {
+              "th": "ปลอมเป็นช่างซ่อมหัว ไปหาคนที่สร้างมัน",
+              "en": "We go as repair men. Let’s see who built it"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "ชื่อโอมค่ะ! ไม่เคยมีใครคุยกับเขาเกินสองนาที! เย้!",
+                "en": "That’s Ohm! Nobody’s ever talked to him for more than two minutes! Yay!"
+              },
+              "who": "fah-cheer",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-right",
+            "label": {
+              "th": "ถามก่อน ทำไมท่าเชียร์เทอมนี้กระโดดขาขวาข้างเดียว",
+              "en": "First: why are this term’s cheers all on the right leg?"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "แฟชั่นค่ะ! เย้! (ลดโทรโข่งลง) ...เมื่อยไหมคะ",
+                "en": "It’s the fashion! Yay! (lowers the megaphone) ...Does it ache?"
+              },
+              "who": "fah-cheer",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "plan",
+          "asset": "prop.blueprint",
+          "name": {
+            "th": "แผนเจ็ดขั้น",
+            "en": "The seven-step plan"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลายมือคุณทั้งแผ่น ยกเว้นใต้ขั้นที่ 3 \"เอาปลาหมึกไปคืน\" มีลายมืออีกคนเขียนตัวเล็กๆ ว่า \"หรือไม่ต้องคืนก็ได้มั้งครับ?\"",
+            "en": "All in your writing. But under step 3, “Return the squid”, somebody has added in very small letters: “Or maybe not?”"
+          },
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "mute",
+          "asset": "prop.megaphone",
+          "name": {
+            "th": "โทรโข่งของฟ้า",
+            "en": "Fah’s megaphone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ปุ่มเปิดเสียงยังใหม่เอี่ยม ปุ่มปิดเสียงขัดจนลาย ตัวหนังสือหายหมดแล้ว",
+            "en": "The ON button is as good as new. The MUTE button has been pressed so often that the letters have worn away."
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "nurse",
+      "name": {
+        "th": "เข่าข้างที่ไม่ว่าง",
+        "en": "The knee that is taken"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "นั่งค่ะ เจ็บตรงไหน",
+            "en": "Sit down. Where does it hurt?"
+          },
+          "who": "nurse-ratree",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "nurse-ratree",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "ขั้นที่ 2: ปลอมตัว",
+              "en": "Step 2: Disguise"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เข่า",
+            "en": "My knee."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ซ้ายหรือขวาคะ",
+            "en": "Left or right?"
+          },
+          "who": "nurse-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ข้างไหนว่างอยู่",
+            "en": "...Which one’s free?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขวาค่ะ เข่าซ้ายมีเจ้าประจำแล้ว มาทุกเย็นหกโมงครึ่ง ดิฉันกดตรงไหนก็หัวเราะ",
+            "en": "The right. I’ve a regular for the left. Half past six, every evening. Wherever I press, he laughs."
+          },
+          "who": "nurse-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่หัวเราะตอนดิฉันกดเข่ามีสองแบบค่ะ แบบแรกคือจั๊กจี้",
+            "en": "There are two kinds who laugh when I press a knee. The first kind is ticklish."
+          },
+          "who": "nurse-ratree",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(พันผ้าให้เสร็จ) แบบที่สอง ดิฉันปิดประตูให้",
+            "en": "(ties off the bandage) For the second kind, I close the door."
+          },
+          "who": "nurse-ratree",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอเก็บกรรไกร เข้าที่เดิมเป๊ะ",
+          "en": "She puts her scissors back exactly where they were."
+        },
+        "options": [
+          {
+            "id": "alone",
+            "label": {
+              "th": "แล้วเขามาคนเดียวเหรอ",
+              "en": "Does he come alone?"
+            },
+            "next": "inside",
+            "reply": {
+              "say": {
+                "th": "มีเพื่อนมาส่งค่ะ หน้าบึ้งมาก นั่งกินไก่ทอดรออยู่หน้าห้องทุกวัน",
+                "en": "A friend brings him. Very cross-looking. Sits outside, eating fried chicken, until we’ve done."
+              },
+              "who": "nurse-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "to-the-neck",
+            "label": {
+              "th": "พันเยอะๆ เลย เอาให้สมจริง",
+              "en": "Use plenty. It has to look real"
+            },
+            "next": "inside",
+            "reply": {
+              "say": {
+                "th": "บอกว่าเข่านะคะ ดิฉันพันมาถึงคอแล้ว",
+                "en": "You did say knee. I’m up to your neck."
+              },
+              "who": "nurse-ratree",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "will-he",
+            "label": {
+              "th": "แล้วเข่าเขาจะหายไหม",
+              "en": "Will it get better?"
+            },
+            "next": "inside",
+            "reply": {
+              "say": {
+                "th": "เดินได้ค่ะ วิ่งได้ ...เตะบอล ดิฉันบอกเขาไปแล้ว เขาหัวเราะนานเลย",
+                "en": "He’ll walk. He’ll run. ...As for football, I’ve told him. He laughed for a long time."
+              },
+              "who": "nurse-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "xray",
+          "asset": "prop.xray",
+          "name": {
+            "th": "ฟิล์มเอกซเรย์บนชั้น",
+            "en": "An X-ray on the shelf"
+          },
+          "x": 80,
+          "y": 92,
+          "size": 10,
+          "note": {
+            "th": "เข่าซ้าย ชื่อเขียนด้วยดินสอแล้วลบออก เหลือร่องรอยเลข 9 อยู่จางๆ",
+            "en": "A left knee. There was a name on it in pencil, rubbed out. You can still just see a 9."
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": {
+        "th": "พัดลมสองตัว",
+        "en": "Two little fans"
+      },
+      "backdrop": "backdrop.science-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่หันมา) หัวไก่ หรือหัวปลาหมึกครับ",
+            "en": "(without turning round) Chicken, or squid?"
+          },
+          "who": "ohm-maker",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ohm-maker",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "ขั้นที่ 2: ปลอมตัว",
+              "en": "Step 2: Disguise"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปลาหมึก มาตรวจเช็กตามรอบ",
+            "en": "Squid. It’s due for its service."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมทำมันมาสองปี ไม่เคยมีใครถามถึงมันเลยครับ (หันมา ตาเป็นประกาย) มีพัดลมสองตัว กับเซนเซอร์ความชื้น!",
+            "en": "I made it two years ago, and nobody’s ever asked about it! (turns round, eyes shining) It’s got two fans in it, and a humidity sensor!"
+          },
+          "who": "ohm-maker",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปกติเหงื่อขึ้นที่หน้าผากครับ แต่สามอาทิตย์นี้มันขึ้นที่ตา ทุกวัน ห้าโมงสิบห้า",
+            "en": "Sweat shows up at the forehead. But for three weeks now it’s been at the eyes. Every day, at a quarter past five."
+          },
+          "who": "ohm-maker",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าโมงสิบห้ามีอะไร",
+            "en": "What happens at a quarter past five?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ฝั่งคุณเริ่มซ้อมบอลครับ",
+            "en": "Your side starts football practice."
+          },
+          "who": "ohm-maker",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เส้นกราฟขึ้นเป็นภูเขาลูกเล็กๆ ทุกวัน ลูกละวัน",
+          "en": "There is a small mountain on the graph for every day."
+        },
+        "options": [
+          {
+            "id": "leak",
+            "label": {
+              "th": "หัวมันรั่วหรือเปล่า",
+              "en": "Is there a leak?"
+            },
+            "next": "inside",
+            "reply": {
+              "say": {
+                "th": "ผมก็คิดอย่างนั้น อุดไปสามรอบแล้วครับ... มันไม่ได้รั่ว มันเค็ม",
+                "en": "That’s what I thought. I’ve sealed it three times... It isn’t a leak. It’s salty."
+              },
+              "who": "ohm-maker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fan-up",
+            "label": {
+              "th": "เปิดพัดลมให้แรงกว่านี้ได้ไหม",
+              "en": "Could the fans go any faster?"
+            },
+            "next": "inside",
+            "reply": {
+              "say": {
+                "th": "ได้ครับ แต่ดัง... คนข้างในเขาขอแบบดังๆ อยู่แล้ว ผมไม่ได้ถามว่าทำไม",
+                "en": "Yes, but they’re noisy... Whoever’s in there asked for noisy. I didn’t like to say why."
+              },
+              "who": "ohm-maker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "three-min",
+            "label": {
+              "th": "เราคุยกันเกินสองนาทีแล้วนะ",
+              "en": "That’s more than two minutes, you know"
+            },
+            "next": "inside",
+            "reply": {
+              "say": {
+                "th": "(ดูนาฬิกา) สามนาทีสิบวินาที... สถิติใหม่ครับ",
+                "en": "(looks at his watch) Three minutes ten... That’s a record."
+              },
+              "who": "ohm-maker",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "graph",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "กราฟความชื้นข้างในหัว",
+            "en": "The humidity inside the head"
+          },
+          "x": 79,
+          "y": 92,
+          "size": 12,
+          "note": {
+            "th": "ลูกที่สูงที่สุดคือคืนวันพุธ สองทุ่ม ไม่มีซ้อม ไม่มีแข่ง เขาใส่หัวนั้นไว้เฉยๆ อยู่สองชั่วโมง",
+            "en": "The highest peak is on Wednesday, at eight in the evening. There was no practice, and no match. He just sat there with the head on, for two hours."
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "name": {
+        "th": "รูเท่าเหรียญสิบ",
+        "en": "Two holes the size of coins"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "วิธีพาปลาหมึกเข้าเขตคณะวิทย์ โดยไม่มีใครสงสัย คือเป็นปลาหมึก",
+            "en": "There is one way to get a squid into Science territory without anybody asking. You have to be the squid."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "action",
+            "shots": ["pan"],
+            "ms": 4600,
+            "card": {
+              "th": "ขั้นที่ 3: เดินเข้าไปเฉยๆ",
+              "en": "Step 3: Just walk in"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างในร้อน มืด มีรูให้มองสองรู เล็กเท่าเหรียญสิบ โลกเหลืออยู่แค่ตรงที่คุณหันไป",
+            "en": "It is hot in here, and dark. There are two holes to look through, no bigger than coins. All that is left of the world is what you turn your head to."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dark",
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "ก้มตรงคานด้วยครับ... แล้วถ้าคอแห้ง มีลูกอมอยู่ข้างซ้าย",
+            "en": "Mind the beam... And if your mouth gets dry, there are mints on the left."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากในหัว) แกรู้ได้ไง",
+            "en": "(from inside the head) How do you know?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มาสคอตทุกหัวมีลูกอมข้างซ้ายครับ! กฎสากล!",
+            "en": "...There are always mints on the left! It’s an international rule!"
+          },
+          "who": "bank-striker",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กปีหนึ่งคณะวิทย์คนหนึ่งวิ่งมากอดเอวคุณ ไม่พูดอะไรสักคำ แล้ววิ่งกลับไป",
+            "en": "A Science fresher runs up, throws her arms round your middle, says not a word, and runs off again."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "ms": 4400
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เพดานต่ำลงเรื่อยๆ ข้างหน้ามีเสียงคนทั้งอัฒจันทร์",
+          "en": "The ceiling gets lower and lower. Ahead you can hear a whole grandstand."
+        },
+        "options": [
+          {
+            "id": "last-mint",
+            "label": {
+              "th": "(หยิบลูกอมข้างซ้าย)",
+              "en": "(take a mint from the left)"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "รสมิ้นต์ เหลือเม็ดสุดท้าย คนในนี้อยู่มานาน",
+                "en": "Peppermint. It was the last one. Somebody has spent a long time in here."
+              }
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-hug",
+            "label": {
+              "th": "ทำไมเขามากอดเรา",
+              "en": "What was the hug for?"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "ตัวนี้เขากอดเก่งครับ เวลาฝั่งโน้นแพ้... เอ่อ ได้ยินมา",
+                "en": "This one’s a good hugger. When they lose... er, so I’ve heard."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "which-arm",
+            "label": {
+              "th": "แขนตั้งแปดข้าง อันไหนของเรา",
+              "en": "Eight arms. Which ones are mine?"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "สองอันหน้าครับ ที่เหลือไว้ให้กำลังใจ",
+                "en": "The front two. The others are for moral support."
+              },
+              "who": "bank-striker",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "steps",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โน้ตที่แปะไว้ข้างในหัว",
+            "en": "Notes stuck inside the head"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายมือรีบๆ \"นาทีที่ 1 โบก / นาทีที่ 10 กระโดด (ขาขวาเท่านั้น!) / ถ้าฝั่งโน้นยิงเข้า ห้ามเฮ ห้ามเฮ ห้ามเฮ\"",
+            "en": "In a hurried hand: “Minute 1, wave. Minute 10, hop (RIGHT leg only!). If the other side scores, don’t cheer. Don’t cheer. Don’t cheer.”"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "dance",
+      "name": {
+        "th": "แปดร้อยคน",
+        "en": "Eight hundred people"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผ่านโทรโข่ง จากอัฒจันทร์ฝั่งโน้น) ปลาหมึกมาแล้ว! ขอท่าเต้นหน่อยค่ะ! เย้!",
+            "en": "(through the megaphone, from the opposite stand) It’s the squid! Give us a dance! Yay!"
+          },
+          "who": "fah-cheer",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "applause",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "fah-cheer",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "ขั้นที่ 4: อย่าเป็นจุดสนใจ",
+              "en": "Step 4: Do not attract attention"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนแปดร้อยคนมองคุณ ในแผนไม่ได้เขียนไว้ว่าปลาหมึกเต้นยังไง",
+            "en": "Eight hundred people are looking at you. The plan does not say how a squid dances."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "คุณกระโดดสองขา หนวดหกเส้นไปทางหนึ่ง คุณไปอีกทางหนึ่ง",
+            "en": "You jump, with both feet. Six of your arms go one way. You go the other."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "shots": ["sway"],
+            "ms": 4200
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งลงมาจากอัฒจันทร์ จับหนวดเส้นที่สาม) กระโดดขาซ้ายทำไม",
+            "en": "(comes running down from the stand, and takes hold of your third arm) What are you doing on your left leg?"
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "right"
+              },
+              {
+                "who": "fah-cheer",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            },
+            "moves": [
+              {
+                "who": "captain-tae",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.3,
+                    "x": -6,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เขาพูดเบา เบาผิดปกติ และเขาไม่ได้ถอนหายใจ",
+            "en": "He says it quietly. Much too quietly. And he has not sighed."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็บก็ไม่ต้องลง บอกกี่ครั้งแล้ว... ไก่ฉันซื้อมาเผื่อแล้ว กินก่อน",
+            "en": "If it hurts, you don’t come out. How many times have I said it?... I’ve got chicken for you. Eat something first."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หัวปลาหมึกพยักหน้าไม่ได้ คุณเพิ่งลอง",
+          "en": "A squid’s head cannot nod. You have just tried."
+        },
+        "options": [
+          {
+            "id": "one-arm",
+            "label": {
+              "th": "(ไม่พูด ยกหนวดขึ้นหนึ่งเส้น)",
+              "en": "(say nothing, and lift one arm)"
+            },
+            "next": "caught",
+            "reply": {
+              "say": {
+                "th": "เฮ้อ... ดื้อ (ยัดน่องไก่เข้ามาทางปากปลาหมึก)",
+                "en": "(sigh) ...Stubborn. (pushes a drumstick in through the squid’s mouth)"
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-hurt",
+            "label": {
+              "th": "...ใครเจ็บ",
+              "en": "...Who’s hurt?"
+            },
+            "next": "caught",
+            "reply": {
+              "say": {
+                "th": "(ปล่อยหนวดทันที) ...เสียงไม่ใช่",
+                "en": "(lets go of the arm at once) ...That’s not his voice."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blub",
+            "label": {
+              "th": "บุ๋งๆ",
+              "en": "Blub, blub"
+            },
+            "next": "caught",
+            "reply": {
+              "say": {
+                "th": "...เขาไม่เคยทำเสียงนี้",
+                "en": "...He’s never made that noise."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "caught",
+      "name": {
+        "th": "ห้องเก็บลูกบอล",
+        "en": "The ball cupboard"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "เฮ้อ... ถอดออก",
+            "en": "(sigh) ...Take it off."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "ขั้นที่ 5: ห้ามโดนจับ",
+              "en": "Step 5: Do not get caught"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดหัว) แกพูดกับปลาหมึก ดีกว่าพูดกับคนอีก",
+            "en": "(taking off the head) You’re nicer to that squid than you are to people."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปลาหมึกไม่เคยเขียนโพสต์",
+            "en": "The squid never wrote a post."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหันมือถือมา โพสต์ของคุณ วันพุธ สองทุ่ม \"ประกาศหาทหารหนีทัพ เสื้อเบอร์ 9 พบเห็นแล้วช่วยไล่กลับมาซ้อม\" สองพันสี่สิบเอ็ดไลก์",
+            "en": "He turns his phone round. It’s yours, from Wednesday, eight in the evening. “WANTED: deserter. Shirt number 9. If seen, chase back to practice.” It has 2,041 likes."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "ms": 7000
+          }
+        },
+        {
+          "say": {
+            "th": "ก็... มันแค่มุก",
+            "en": "Well... it was a joke."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนแรกที่กดไลก์คือเบอร์ 9 ...เขาบอกฉันว่ามุกดี บอกอยู่สามรอบ",
+            "en": "The first person to like it was number 9. ...He told me it was a good joke. He told me three times."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาวางน่องไก่ลง คุณไม่เคยเห็นเขาวางมันลงมาก่อน",
+          "en": "He puts down the drumstick. You have never seen him do that before."
+        },
+        "options": [
+          {
+            "id": "delete-it",
+            "label": {
+              "th": "(ลบโพสต์ ตรงนั้นเลย)",
+              "en": "(delete it, there and then)"
+            },
+            "next": "fifteen",
+            "reply": {
+              "say": {
+                "th": "ลบไลก์ได้สองพันอัน ...เหลืออยู่อันเดียว",
+                "en": "That takes care of two thousand of them. ...There’s one left."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "he-left",
+            "label": {
+              "th": "แต่เขาไม่มาซ้อมสามอาทิตย์แล้วจริงๆ นี่",
+              "en": "But he hasn’t been to practice for three weeks"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "เขามาทุกวัน แกแค่ไม่เคยเห็น",
+                "en": "He’s been there every day. You just didn’t see him."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "chicken-only",
+            "label": {
+              "th": "เราแค่อยากได้ไก่คืน",
+              "en": "I only want my chicken back"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(ยื่นกล่องไก่ให้)",
+                "en": "(holds out the box)"
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "captain-tae",
+          "believed": {
+            "next": "fifteen",
+            "reply": {
+              "say": {
+                "th": "เฮ้อ... ตู้แกเบอร์ 14 ข้างๆ เบอร์ 15 คนรีบๆ มันก็เปิดผิดได้ ...ฉันพูดเรื่องตู้นะ",
+                "en": "(sigh) ...You’re 14. Next door is 15. Somebody in a hurry can open the wrong one. ...I’m talking about lockers."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            }
+          },
+          "doubted": {
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "ฉันสัญญากับเขาไว้ เพราะงั้นฉันไม่พูด ...ลองไปนั่งที่ม้านั่งสำรองดู",
+                "en": "I gave him my word, so I’m saying nothing. ...Go and sit on the substitutes’ bench."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "aid",
+          "asset": "prop.first-aid",
+          "name": {
+            "th": "กล่องยาของเต้",
+            "en": "Tae’s first-aid box"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ยานวด ผ้ายืด ลูกอมมิ้นต์หนึ่งถุงใหญ่ กับใบนัดหมอที่ชื่อคนไข้โดนพับซ่อนไว้ มีลายมือเต้เขียนว่า \"ห้ามลืมพาไป\"",
+            "en": "Balm, bandages, a large bag of mints, and a hospital appointment with the patient’s name folded out of sight. Tae has written on it: “DO NOT FORGET TO TAKE HIM.”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fifteen",
+      "name": {
+        "th": "ล็อกเกอร์เบอร์ 15",
+        "en": "Locker 15"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ล็อกเกอร์เบอร์ 15 อยู่ติดกับของคุณ มันไม่ได้ล็อก ไม่เคยล็อกเลย คุณเพิ่งรู้วันนี้",
+            "en": "Locker 15 is right beside yours. It isn’t locked. It never has been. You find this out today."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "ขั้นที่ 6: เอาไก่กลับมา",
+              "en": "Step 6: Bring back the chicken"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีหัวไก่ มีแต่รองเท้าสตั๊ดคู่หนึ่ง ขัดจนเห็นเงาตัวเอง ใต้พื้นไม่มีดินเลยสักเม็ด",
+            "en": "No chicken. There is only a pair of football boots, so well polished that you can see your face in them. There is not a crumb of earth on the soles."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "เขาขัดมันทุกวันค่ะ",
+            "en": "He polishes them every day."
+          },
+          "who": "fah-cheer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fah-cheer",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟ้า... แกพูดเบาเป็นด้วยเหรอ",
+            "en": "Fah... You can talk quietly?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นค่ะ (ยกโทรโข่งขึ้น) แต่อย่าไปบอกใครนะคะ! เย้!",
+            "en": "I can. (raises the megaphone) But don’t tell anybody! Yay!"
+          },
+          "who": "fah-cheer",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงนกหวีดดังมาจากสนาม ครึ่งแรกเริ่มแล้ว",
+          "en": "A whistle blows on the pitch. The first half has begun."
+        },
+        "options": [
+          {
+            "id": "take-boots",
+            "label": {
+              "th": "(หยิบสตั๊ดติดมือไปด้วย)",
+              "en": "(take the boots along)"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ใส่ไม่ได้หรอกค่ะ... แต่เอาไปเถอะ เขาอยู่ใต้อัฒจันทร์",
+                "en": "They’re no use now... But do take them. He’s under the stand."
+              },
+              "who": "fah-cheer",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "announce",
+            "label": {
+              "th": "แล้วทำไมเรื่องนี้ไม่ประกาศ",
+              "en": "Then why haven’t you announced it?"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ฟ้าประกาศทุกเรื่องค่ะ... ยกเว้นเรื่องจริง",
+                "en": "I announce everything... except the real things."
+              },
+              "who": "fah-cheer",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "chicken-where",
+            "label": {
+              "th": "แล้วไก่อยู่ไหน",
+              "en": "So where’s the chicken?"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ใต้อัฒจันทร์ค่ะ ไก่เขาหัดเดินอยู่",
+                "en": "Under the stand. It’s learning to walk."
+              },
+              "who": "fah-cheer",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "ม้านั่งสำรอง",
+        "en": "The substitutes’ bench"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "บนม้านั่งสำรองฝั่งคุณ มีเสื้อเบอร์ 9 พับวางไว้ เรียบมาก ไม่มีใครกล้านั่งทับ",
+            "en": "On your side’s bench lies a number 9 shirt, very neatly folded. Nobody likes to sit on it."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "ขั้นที่ 6: เอาไก่กลับมา",
+              "en": "Step 6: Bring back the chicken"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขามานั่งตรงนี้ทุกเย็นค่ะ ห้าโมงตรง ก่อนใครมา นั่งสิบนาที แล้วก็หายไป",
+            "en": "He comes here every day, at five o’clock, before anybody else. Sits for ten minutes. Then he’s gone."
+          },
+          "who": "fah-cheer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fah-cheer",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟ้า... แกพูดเบาเป็นด้วยเหรอ",
+            "en": "Fah... You can talk quietly?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นค่ะ (ยกโทรโข่งขึ้น) แต่อย่าไปบอกใครนะคะ! เย้!",
+            "en": "I can. (raises the megaphone) But don’t tell anybody! Yay!"
+          },
+          "who": "fah-cheer",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าโมงสิบห้าทุกวัน ปลาหมึกคณะวิทย์จะออกมาเต้นข้างสนามพวกคุณ คุณเคยคิดว่าคณะเขาขยัน",
+            "en": "At a quarter past five every day the Science squid comes out and dances beside your pitch. You used to think that they were very keen."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีรอยเท้าไก่ยักษ์ เดินไปทางใต้อัฒจันทร์ ก้าวซ้ายสั้นกว่าก้าวขวา",
+          "en": "The prints of two giant chicken feet lead away under the stand. The left step is shorter than the right."
+        },
+        "options": [
+          {
+            "id": "take-shirt",
+            "label": {
+              "th": "(หยิบเสื้อเบอร์ 9 ไปด้วย)",
+              "en": "(take the number 9 shirt along)"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "พับกลับให้เหมือนเดิมนะคะ... เขาพับสวย",
+                "en": "Fold it back the same way, won’t you?... He does it so nicely."
+              },
+              "who": "fah-cheer",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "since-when",
+            "label": {
+              "th": "ฟ้ารู้มานานแค่ไหนแล้ว",
+              "en": "How long have you known?"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "รู้อะไรคะ? (กดปุ่มปิดเสียงที่โทรโข่ง ทั้งที่มันปิดอยู่แล้ว)",
+                "en": "Known what? (presses the mute button, which is already on)"
+              },
+              "who": "fah-cheer",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "follow-feet",
+            "label": {
+              "th": "รอยเท้าไก่... เบอร์สี่สิบสอง",
+              "en": "Chicken feet... size nine"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "สืบเก่งมากค่ะ! เย้!",
+                "en": "Brilliant detective work! Yay!"
+              },
+              "who": "fah-cheer",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "under",
+      "name": {
+        "th": "ใต้อัฒจันทร์",
+        "en": "Under the stand"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้อัฒจันทร์ มีไก่ทอดยักษ์นั่งอยู่บนบันได ตัวคนเดียว",
+            "en": "Under the stand, on the stairs, sits a giant piece of fried chicken, all by itself."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4600,
+            "card": {
+              "th": "ขั้นนี้ไม่มีในแผน",
+              "en": "There is no such step"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พัดลมในหัวไก่ดังมาก แต่ดังไม่พอ",
+            "en": "The fan inside it is very loud. It isn’t loud enough."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แบงก์",
+            "en": "...Bank?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดหัวไก่ ยิ้มอยู่ ตาแดง) เข้าาา! ...เอ้ย มาได้ไงครับ",
+            "en": "(takes off the chicken. He is smiling. His eyes are red) GOAL! ...I mean, how did you get here?"
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงพากย์) นาทีที่เจ็ดสิบสองครับ แบงก์ได้บอล ทางโล่งเลย ไม่มีใครแตะเขาสักคน... แล้วเขาก็ล้มครับ",
+            "en": "(as a commentator) The seventy-second minute. Bank has the ball. It’s wide open. Nobody touches him... And down he goes."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ท่านผู้ชมครับ เขาไม่ลุก",
+            "en": "...Ladies and gentlemen, he isn’t getting up."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังยิ้มอยู่ เหมือนลืมว่าต้องปิดตรงไหน",
+          "en": "He is still smiling, as if he had forgotten where to switch it off."
+        },
+        "options": [
+          {
+            "id": "go-on",
+            "label": {
+              "th": "แล้วยังไงต่อ ผู้บรรยาย",
+              "en": "And then, commentator?"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "หมดครึ่งแรกครับ... เขาไม่ได้ลงครึ่งหลัง",
+                "en": "That was the first half... He didn’t come out for the second."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "my-post",
+            "label": {
+              "th": "โพสต์วันพุธนั่น เราเขียนเอง",
+              "en": "That post on Wednesday was mine"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "รู้ครับ! มุกดี! ...มุกดีจริงๆ ครับ (รอบที่สี่)",
+                "en": "I know! Good joke! ...It was a really good joke. (that makes four times)"
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-squid",
+            "label": {
+              "th": "ทำไมต้องเป็นปลาหมึก",
+              "en": "Why the squid?"
+            },
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "ข้างในนั้นไม่มีใครรู้ว่าใครครับ... แล้วมันได้อยู่ข้างสนาม ฝั่งไหนก็ได้",
+                "en": "In there, nobody knows who you are... And you get to be beside the pitch. I didn’t mind which side."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "bank-striker",
+          "believed": {
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "...พูดอีกทีได้ไหมครับ เมื่อกี้ปิดพัดลมไม่ทัน",
+                "en": "...Would you say that again? I hadn’t turned off the fan."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            }
+          },
+          "doubted": {
+            "next": "rain",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องห่วงครับ! แบงก์สบายมาก! (เสียงแตกตรงคำว่า \"มาก\")",
+                "en": "Don’t worry about me! I’m absolutely fine! (his voice cracks on “fine”)"
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rain",
+      "name": {
+        "th": "สามร้อยเมตร",
+        "en": "Three hundred metres"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนตก สนามว่าง เขามาซ้อมคนเดียว เพราะอยากเก่งกว่าเมื่อวาน",
+            "en": "It is raining. The pitch is empty. He had come to train by himself, because he wanted to be better than yesterday."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "rain",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5200,
+            "card": {
+              "th": "สามอาทิตย์ก่อน",
+              "en": "Three weeks ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นอนอยู่กลางสนาม พากย์เบาๆ) ...กรรมการไม่เป่าครับ ไม่มีกรรมการ",
+            "en": "(lying in the middle of the pitch, commentating under his breath) ...The referee hasn’t blown. There isn’t a referee."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แถวนั้นมีคนอยู่คนเดียว กัปตันคณะวิทย์ ที่แอบมาซื้อไก่ทอดหน้าคณะคู่แข่ง",
+            "en": "There was only one other person about: the captain of Science, who had crept over to buy the enemy’s fried chicken."
+          },
+          "stage": {
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้อ... ขึ้นหลังมา",
+            "en": "(sigh) ...Get on my back."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวคนเห็นครับ นายเป็นคู่แข่งนะ",
+            "en": "Somebody will see. You’re on the other side."
+          },
+          "who": "bank-striker",
+          "pose": "neutral"
+        },
+        {
+          "say": {
+            "th": "(คาบกล่องไก่ไว้ในปาก) อื้อ อื้ออื้อ",
+            "en": "(with the box between his teeth) Mm. Mm-mm."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลว่า \"หุบปาก\" หรือไม่ก็ \"กินไหม\" ไม่มีใครรู้จนถึงวันนี้ เขาแบกไปสามร้อยเมตร ไก่ไม่หล่นสักชิ้น",
+            "en": "It meant either “Shut up” or “Want some?” Nobody knows to this day. He carried him three hundred metres, and did not drop one piece."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "captain-tae",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 1,
+                    "x": 70,
+                    "y": 0,
+                    "size": 92
+                  }
+                ]
+              },
+              {
+                "who": "bank-striker",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 26,
+                    "y": -6,
+                    "size": 96
+                  },
+                  {
+                    "at": 1,
+                    "x": 96,
+                    "y": -6,
+                    "size": 88
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "seven"
+      }
+    },
+    {
+      "id": "seven",
+      "name": {
+        "th": "ใครจะเป็นปลาหมึก",
+        "en": "Who will be the squid?"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้วันสุดท้ายแล้วครับ อยากอยู่ฝั่งตัวเองสักครั้ง... เลยไปแลกหัวกัน แล้วก็เปิดผิดตู้",
+            "en": "It’s the last day. I wanted to be on our side, just once... So I went to change heads. And I opened the wrong door."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "ขั้นที่ 7: (กำลังเขียนใหม่)",
+              "en": "Step 7: (being rewritten)"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มา ไม่มีโทรโข่ง) อีกสิบนาทีพักครึ่งค่ะ มีดวลจุดโทษ ไก่กับปลาหมึก... ฟ้าเพิ่งประกาศไป",
+            "en": "(appears, without the megaphone) Half-time in ten minutes. There’s a penalty contest. The chicken against the squid... I’ve just announced it."
+          },
+          "who": "fah-cheer",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fah-cheer",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประกาศไปแล้ว?!",
+            "en": "You’ve ANNOUNCED it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เย้",
+            "en": "...Yay."
+          },
+          "who": "fah-cheer",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้อ... แล้วใครจะเป็นปลาหมึก",
+            "en": "(sigh) ...And who’s going to be the squid?"
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนมองคุณ",
+            "en": "They all look at you."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 2600,
+            "shots": ["closer"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หัวปลาหมึกอยู่ในมือคุณ มันแห้งแล้ว",
+          "en": "You are holding the squid’s head. It is dry now."
+        },
+        "options": [
+          {
+            "id": "be-squid",
+            "label": {
+              "th": "(สวมหัวปลาหมึก)",
+              "en": "(put on the squid)"
+            },
+            "next": "penalty",
+            "reply": {
+              "say": {
+                "th": "ลูกอมอยู่ข้างซ้ายนะครับ... เติมให้แล้ว",
+                "en": "Mints on the left... I’ve filled it up."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "as-bank",
+            "label": {
+              "th": "แบงก์ ลงไปแบบไม่ใส่หัวไหม",
+              "en": "Bank, how about going out without a head?"
+            },
+            "next": "penalty",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มค้าง) ...ไก่ก่อนครับ ขอเป็นไก่ก่อน",
+                "en": "(the smile sticks) ...Chicken first. Let me be the chicken first."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "old-plan",
+            "label": {
+              "th": "เอาตามแผนเดิม คืนหัวให้ถูกตู้ แล้วจบ",
+              "en": "Stick to the plan. Every head in its own locker, and that’s that"
+            },
+            "next": "clean",
+            "reply": {
+              "say": {
+                "th": "ครับ! แผนดีครับ! (ตอบเร็วเกินไป)",
+                "en": "Right! Great plan! (he says it too quickly)"
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean",
+      "name": {
+        "th": "ครบเจ็ดขั้น",
+        "en": "All seven steps"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ปลาหมึกเข้าตู้ปลาหมึก ไก่เข้าตู้ไก่ ไม่มีใครเห็น ไม่มีใครถาม ไม่เคยมีแผนไหนในมหาวิทยาลัยนี้สำเร็จขนาดนี้",
+            "en": "The squid is where the squid belongs, and the chicken where the chicken does. Nobody saw. Nobody asked. No plan at this university has ever gone so well."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 6000,
+            "card": {
+              "th": "ขั้นที่ 7: ไม่มีใครรู้อะไรเลย",
+              "en": "Step 7: Nobody ever knows"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สุดยอดครับ! ทีมเวิร์ก! ไร้ที่ติ!",
+            "en": "Magnificent! What teamwork! Flawless!"
+          },
+          "who": "bank-striker",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเอาสตั๊ดออกจากตู้ 15 ใส่ถุงพลาสติก มัดปากถุง",
+            "en": "He takes the boots out of locker 15, puts them into a plastic bag, and ties a knot in it."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "ตู้นี้ว่างแล้วนะครับ... เผื่อใครอยากใช้",
+            "en": "This one’s free now... If anybody wants it."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูตู้เบอร์ 15 เปิดค้างอยู่ ข้างในไม่มีอะไรเลย",
+          "en": "The door of number 15 stands open. There is nothing inside."
+        },
+        "options": [
+          {
+            "id": "ask-knee",
+            "label": {
+              "th": "เข่าเป็นไงบ้าง",
+              "en": "How’s the knee?"
+            },
+            "next": "penalty",
+            "reply": {
+              "say": {
+                "th": "(หยุดมือ) ...ยังไม่เคยมีใครถามเลยครับ (ยื่นมือมารับหัวไก่)",
+                "en": "(his hands stop) ...Nobody’s ever asked. (he reaches for the chicken)"
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "give-head",
+            "label": {
+              "th": "(เปิดตู้ 14 หยิบหัวไก่ออกมา ยื่นให้)",
+              "en": "(open 14, take out the chicken, hold it out)"
+            },
+            "next": "penalty",
+            "reply": {
+              "say": {
+                "th": "...ผิดแผนนะครับ (รับไปแล้ว)",
+                "en": "...That’s not in the plan. (he has already taken it)"
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "see-you",
+            "label": {
+              "th": "โอเค งั้นเจอกันนะ",
+              "en": "Okay. See you around, then"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ครับ! เจอกันครับ!",
+                "en": "Yes! See you!"
+              },
+              "who": "bank-striker",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "penalty",
+      "name": {
+        "th": "ไก่ปะทะปลาหมึก",
+        "en": "Chicken against squid"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผ่านโทรโข่ง) ดวลจุดโทษมาสคอต! ไก่! ปะทะ! ปลาหมึก! เย้!",
+            "en": "(through the megaphone) The mascot penalty! It’s chicken! Against! Squid! Yay!"
+          },
+          "who": "fah-cheer",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "curtain",
+            "music": "epic",
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft",
+                "at": 0.05
+              },
+              {
+                "id": "applause",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "fah-cheer",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "พักครึ่ง 18:30 น.",
+              "en": "Half-time, 18:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยืนอยู่ในประตู มีแปดแขน ใช้ได้สอง",
+            "en": "You are standing in goal. You have eight arms, and the use of two."
+          },
+          "stage": {
+            "mood": "clear",
+            "shots": ["pull"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "ไก่วางลูกบอล ถอยหลังสามก้าว แล้วหยุด ยืนอยู่บนขาขวาข้างเดียว",
+            "en": "The chicken sets down the ball, takes three steps back, and stops. It is standing on its right leg."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "(ข้างเสาประตู) เขาเตะขวา... เตะขวามันต้องยืนด้วยซ้าย",
+            "en": "(beside the goalpost) He kicks with his right... To kick with your right you’ve got to stand on your left."
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "right"
+              },
+              {
+                "who": "fah-cheer",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดร้อยคนค่อยๆ เงียบ ได้ยินแต่พัดลมตัวเล็กๆ ในหัวไก่",
+            "en": "Eight hundred people slowly fall silent. All you can hear is a little fan, inside a chicken."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลูกบอลอยู่ตรงนั้น เขาไม่ขยับ",
+          "en": "There is the ball. He does not move."
+        },
+        "options": [
+          {
+            "id": "dive-early",
+            "label": {
+              "th": "(พุ่งไปผิดทางสุดตัว ทั้งที่ยังไม่มีใครเตะ)",
+              "en": "(hurl yourself the wrong way, though nobody has kicked it yet)"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "ทั้งสนามขำ ไก่ก็ขำ แล้วเขาก็เขี่ยบอลเบาๆ มันกลิ้งอยู่สิบเอ็ดวินาที",
+                "en": "The whole ground laughs. So does the chicken. Then he gives the ball a tap. It rolls for eleven seconds."
+              }
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "lend-arm",
+            "label": {
+              "th": "(เดินออกจากประตู ไปยืนให้เขาเกาะ)",
+              "en": "(walk out of the goal, and stand where he can lean on you)"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "ไก่วางปีกบนหนวดเส้นที่สอง ทิ้งน้ำหนักลงมาทั้งตัว แล้วเตะ",
+                "en": "The chicken puts a wing on your second arm, leans on it with his whole weight, and kicks."
+              }
+            },
+            "change": {
+              "crew": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tae-stand",
+            "label": {
+              "th": "เต้ มายืนข้างซ้ายเขาหน่อย",
+              "en": "Tae, come and stand on his left"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "เฮ้อ... (ยืนอยู่ตรงนั้นก่อนคุณพูดจบ)",
+                "en": "(sigh) ... (he was there before you had finished saying it)"
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "right-leg",
+            "label": {
+              "th": "ฟ้า! ท่าขาขวา! ทั้งสนามเลย!",
+              "en": "Fah! The right-leg one! Everybody!"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(วางโทรโข่งลง ตะโกนเอง) ...ขวา!",
+                "en": "(puts down the megaphone, and uses her own voice) ...RIGHT!"
+              },
+              "who": "fah-cheer",
+              "pose": "neutral"
+            },
+            "change": {
+              "crew": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["steps", "mute"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after",
+      "name": {
+        "th": "ไม่มีใครนับคะแนน",
+        "en": "Nobody is counting"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "(จากในหัวไก่ เสียงพากย์สั่น) เข้าครับ... ท่านผู้ชมครับ... เข้าแล้วครับ",
+            "en": "(from inside the chicken, in a commentator’s voice that shakes) It’s in... Ladies and gentlemen... it’s in."
+          },
+          "who": "bank-striker",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft",
+                "at": 0.05
+              },
+              {
+                "id": "applause",
+                "at": 0.3
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "bank-striker",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝั่งคุณเฮ ฝั่งคณะวิทย์ก็เฮ แล้วทั้งสองฝั่งก็มองหน้ากัน งงๆ",
+            "en": "Your side cheers. The Science side cheers, too. Then the two sides look at each other, rather puzzled."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้อ... เย็นหมดแล้ว (ยื่นกล่องไก่มา เหลือสามชิ้น)",
+            "en": "(sigh) ...It’s gone cold. (holds out the box. There are three pieces left)"
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "stand": [
+              {
+                "who": "captain-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อัฒจันทร์ร้องพร้อมกัน \"ไก่! ไก่! ไก่!\" ไม่มีใครรู้ว่าใครอยู่ข้างใน",
+            "en": "“Chick-en! Chick-en!” chants the stand. Not one of them knows who is in there."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pull"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พัดลมในหัวไก่หยุดหมุนแล้ว",
+          "en": "The fan in the chicken has stopped."
+        },
+        "options": [
+          {
+            "id": "swap-rest",
+            "label": {
+              "th": "ที่เหลือของเทอม เราเป็นปลาหมึกให้เอง",
+              "en": "I’ll be the squid for the rest of term"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "แกเต้นแย่มาก ...ตกลง",
+                "en": "You’re a terrible dancer. ...Done."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "next-year",
+            "label": {
+              "th": "กินไก่กันก่อน แล้วมาคุยเรื่องมาสคอตปีหน้า",
+              "en": "Let’s eat, and talk about next year’s mascot"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หยุดเคี้ยว) ...ปลาหมึกทอด",
+                "en": "(stops chewing) ...Fried squid."
+              },
+              "who": "captain-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "borrow-mega",
+            "label": {
+              "th": "ฟ้า ยืมโทรโข่งแป๊บนึง",
+              "en": "Fah, lend me the megaphone"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยื่นให้ เป็นครั้งแรกในชีวิต) ...ปุ่มขวาค่ะ",
+                "en": "(hands it over, for the first time in her life) ...The button on the right."
+              },
+              "who": "fah-cheer",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "off-it",
+            "label": {
+              "th": "แบงก์... ร้อนไหม",
+              "en": "Bank... Is it hot in there?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ถอดหัวไก่เอง) ...ร้อนครับ ร้อนมาสามอาทิตย์แล้ว",
+                "en": "(takes off the chicken himself) ...Yes. It’s been hot for three weeks."
+              },
+              "who": "bank-striker",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "crew",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "bank-striker",
+    "backdrop": "backdrop.school-football-field"
+  },
+  "endings": [
+    {
+      "id": "right-leg-only",
+      "title": {
+        "th": "ขาขวาเท่านั้น",
+        "en": "Right Leg Only"
+      },
+      "text": {
+        "th": "สองอัฒจันทร์กระโดดขาขวาพร้อมกัน แปดร้อยคน จนไม่มีใครดูออกว่ามีคนเดียวที่ยืนขาซ้ายไม่ได้ วันที่ฝนตก ฟ้าเก็บพู่อยู่บนอัฒจันทร์ เธอเห็นหมด คืนนั้นเธอแก้ท่าเชียร์ใหม่ทั้งเทอม แล้วกดปุ่มปิดเสียง",
+        "en": "Both stands hop on their right legs, eight hundred people at once, till nobody could tell that one of them can’t stand on his left. On the day of the rain Fah was up there putting away her pompoms. She saw it all. That night she rewrote every cheer of the term. Then she pressed MUTE."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ฟ้าประกาศทุกเรื่องค่ะ... เรื่องนี้ฟ้าเต้นเอา",
+            "en": "I announce everything... This one I danced."
+          },
+          "who": "fah-cheer",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["right-leg"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "number-nine",
+      "title": {
+        "th": "เบอร์ 9",
+        "en": "Number 9"
+      },
+      "text": {
+        "th": "สนามเงียบไปสามวินาที แล้วมีคนเริ่มนับเสียงเบาๆ จากแถวหลังสุด \"เก้า... เก้า...\" จนดังทั้งสองฝั่ง โพสต์ใหม่ของคุณมีคำเดียว \"เจอแล้ว\" เทอมหน้าเขาไม่ได้ลงเตะ แต่ทุกนัดมีคนพากย์บอลอยู่ข้างสนาม เสียงดังกว่าโทรโข่ง",
+        "en": "For three seconds the ground is silent. Then somebody starts it, softly, in the very last row: “Nine... Nine...” until both sides have it. Your new post is one word long: “Found.” Next term he doesn’t play. But at every match there is a commentator by the touchline, louder than the megaphone."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้เล่นหมายเลขเก้า... (หายใจ) ลงสนามแล้วครับ",
+            "en": "And number nine... (breathes) is on the pitch."
+          },
+          "who": "bank-striker",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["off-it"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "fried-squid",
+      "title": {
+        "th": "ปลาหมึกทอด",
+        "en": "Fried Squid"
+      },
+      "text": {
+        "th": "ปีต่อมาสองคณะยุบมาสคอตรวมกัน เป็นปลาหมึกทอดสูงสองเมตรครึ่ง โอมใส่พัดลมให้หกตัว ข้างในนั่งได้สองคน ไม่มีใครรู้ว่าใครเป็นขาซ้าย ใครเป็นขาขวา กล่องไก่ทอดมีช่องพิเศษ อยู่ฝั่งซ้าย ข้างลูกอม",
+        "en": "The next year the two faculties merge their mascots. It is a fried squid, two and a half metres tall. Ohm gives it six fans. There’s room for two inside, and nobody can tell who is the left leg and who is the right. There is a special shelf for the chicken. On the left, by the mints."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "มีคนมาถามผมเรื่องพัดลมครับ... สิบเจ็ดคนแล้ว วันนี้วันเดียว",
+            "en": "People keep asking me about the fans... Seventeen. Just today."
+          },
+          "who": "ohm-maker",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["next-year"]
+      },
+      "backdrop": "backdrop.science-lab"
+    },
+    {
+      "id": "squid-for-hire",
+      "title": {
+        "th": "ปลาหมึกจำเป็น",
+        "en": "The Acting Squid"
+      },
+      "text": {
+        "th": "คุณเป็นปลาหมึกจนจบเทอม เต้นแย่ลงทุกนัด คณะวิทย์รักคุณมาก ส่วนฝั่งคุณมีไก่ตัวหนึ่งที่กอดคนเก่งที่สุดในลีก ทุกหกโมงครึ่ง ปลาหมึกกับกัปตันหน้าบึ้งจะนั่งรออยู่หน้าห้องพยาบาล มีไก่ทอดสามที่",
+        "en": "You are the squid until the end of term. Your dancing gets worse with every match, and Science adores you. On your own side there is a chicken who gives the best hugs in the league. At half past six every evening a squid and a cross-looking captain sit waiting outside the nurse’s door, with chicken for three."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนต่อไปค่ะ... (มองปลาหมึก) เข่าข้างไหนคะ",
+            "en": "Next, please... (looks at the squid) Which knee?"
+          },
+          "who": "nurse-ratree",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["swap-rest"]
+      },
+      "backdrop": "backdrop.nurse-room"
+    },
+    {
+      "id": "two-thousand",
+      "title": {
+        "th": "แก้ไขโพสต์",
+        "en": "Post Edited"
+      },
+      "text": {
+        "th": "คุณอ่านโพสต์วันพุธออกโทรโข่งทั้งโพสต์ แล้วอ่านว่าคนเขียนชื่ออะไร เรียนคณะไหน เคยถามเพื่อนตัวเองสักคำหรือเปล่า เงียบทั้งสนาม แล้วมีเสียงจากในหัวไก่พูดว่า \"มุกดีครับ\" รอบที่ห้า คราวนี้คนขำจริงๆ เขาด้วย",
+        "en": "You read Wednesday’s post aloud over the megaphone, every word. Then you read out who wrote it, and whether that person had ever once asked his friend. The whole ground is silent. From inside the chicken a voice says: “Good joke.” It is the fifth time. This time people really laugh, and so does he."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เฮ้อ... (ไม่มีอะไรตามมา เขาแค่ยิ้มไม่เป็น)",
+            "en": "(sigh) ... (nothing follows. It is just how he smiles)"
+          },
+          "who": "captain-tae",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "voice": {
+              "sound": "sigh",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["borrow-mega"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "plan-worked",
+      "title": {
+        "th": "แผนสำเร็จ",
+        "en": "The Plan Worked"
+      },
+      "text": {
+        "th": "ไม่มีใครรู้อะไรเลย ตลอดไป ตามขั้นที่เจ็ด เทอมหน้าล็อกเกอร์เบอร์ 15 เป็นของคนอื่น โพสต์ของคุณขึ้นมาเตือนความจำ ครบหนึ่งปี สองพันสี่สิบเอ็ดไลก์ คุณกดเข้าไปดูว่าคนแรกคือใคร",
+        "en": "Nobody ever knew: step seven, to the letter. Next term locker 15 is somebody else’s. A year later your phone reminds you of a memory: your post, 2,041 likes. You look to see who was the first."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ในหัวปลาหมึก ลูกอมข้างซ้ายยังเต็มอยู่ ไม่มีใครรู้ว่าใครเติม",
+            "en": "In the squid’s head the mints on the left are still full. Nobody knows who filled them."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.gym"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไก่ทอด",
+        "en": "fried chicken"
+      },
+      {
+        "th": "ปลาหมึก",
+        "en": "squid"
+      },
+      {
+        "th": "แผน",
+        "en": "plan"
+      },
+      {
+        "th": "ล็อกเกอร์",
+        "en": "locker"
+      },
+      {
+        "th": "ลูกอม",
+        "en": "mint"
+      },
+      {
+        "th": "โทรโข่ง",
+        "en": "megaphone"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "โกหก",
+        "en": "liar"
+      },
+      {
+        "th": "หนีทัพ",
+        "en": "deserter"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "right-leg-only": {
+      "th": "อ่านสิ่งที่แปะอยู่ข้างใน แล้วขอเพลงจากคนที่เสียงดังที่สุด",
+      "en": "Read what is stuck inside, and ask the loudest person for a tune"
+    },
+    "number-nine": {
+      "th": "ถามเขาเบาๆ ตอนที่เขาไว้ใจพอ",
+      "en": "Ask him softly, once he trusts you enough"
+    },
+    "fried-squid": {
+      "th": "คุยเรื่องใหญ่ตอนไก่เย็น",
+      "en": "Discuss great matters over cold chicken"
+    },
+    "squid-for-hire": {
+      "th": "มีคนต้องเข้าไปอยู่ในนั้นแทน",
+      "en": "Somebody else has to climb in there"
+    },
+    "two-thousand": {
+      "th": "เรื่องที่พูดเสียงดัง ต้องแก้ด้วยเสียงดัง",
+      "en": "What was said out loud must be put right out loud"
+    },
+    "plan-worked": {
+      "th": "ทำตามแผนให้ครบทุกขั้น แล้วบอกลา",
+      "en": "Follow the plan to the last step, and say goodbye"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-principal-toupee-case",
+    "line": {
+      "th": "ฟ้าประกาศของหายชิ้นใหม่ \"โรงเรียนข้างๆ โทรมาค่ะ วิกของ ผอ. หาย! พบขนนกสีดำหนึ่งเส้น! เย้!\"",
+      "en": "Fah has another lost item to announce. “It’s the school next door! Their principal’s wig is gone! They’ve found one black feather! Yay!”"
+    }
+  }
+}

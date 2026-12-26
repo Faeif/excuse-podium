@@ -1,0 +1,3120 @@
+{
+  "title": {
+    "th": "ผีหัวหน้าหอเช็กชื่อตอนตีหนึ่ง",
+    "en": "The 1 AM Roll Call"
+  },
+  "tagline": {
+    "th": "เรียกสามครั้งไม่ขาน ลุงจะออกไปตาม",
+    "en": "Three calls without an answer, and he comes looking for you"
+  },
+  "synopsis": {
+    "th": "ฝนตก หอปิดแล้ว คุณปีนหน้าต่างกลับห้อง ปลายทางเดินมีผีหัวหน้าหอถือสมุดเช็กชื่อ ปี 2530 ยืนรอ คืนนี้ขาดหลายคน และคุณต้องตอบแทนทุกคน",
+    "en": "Rain, a locked dorm, you climb in at the window. At the end of the corridor stands a dead dorm head with a roll book from 1987. Some rooms are missing tonight, and you must answer for all of them."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "ghost-somjeed",
+      "name": {
+        "th": "ลุงสมจิต หัวหน้าหอ",
+        "en": "Uncle Somjit, Dorm Head"
+      },
+      "portrait": "cast.case.dorm-ghost.neutral",
+      "about": {
+        "th": "ผีหัวหน้าหอสาม เสียชีวิตปี 2530 แต่บอกว่างานยังไม่เสร็จ ไม่รู้จักไวไฟ นับคนจากรองเท้าหน้าห้อง",
+        "en": "Ghost of the head of Dorm 3. Died in 1987 but says the job isn’t finished. Has never met Wi-Fi. Counts people by the shoes at their doors"
+      },
+      "secret": {
+        "th": "ไม่เคยเช็กว่าใครผิดระเบียบ เช็กว่าใครยังไม่ถึงบ้าน",
+        "en": "He never checked who had broken a rule. He checks who has not come home"
+      }
+    },
+    {
+      "id": "ally-ton",
+      "name": {
+        "th": "ต้น รูมเมทขี้เซา",
+        "en": "Ton the Sleepy Roommate"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หลับได้ทุกที่ ตกใจช้ากว่าคนอื่นสิบวินาที จำระเบียบหอได้เพราะใช้แทนนิทานก่อนนอน",
+        "en": "Can sleep anywhere. Gets frightened ten seconds after everybody else. Knows the dorm rules because he reads them to fall asleep"
+      },
+      "secret": {
+        "th": "เปิดหน้าต่างรอคุณทุกคืนที่คุณกลับช้า ไม่เคยบอก",
+        "en": "Leaves the window open for you every night you are late, and never mentions it"
+      }
+    },
+    {
+      "id": "gossip-jay",
+      "name": {
+        "th": "เจ ห้อง 303",
+        "en": "Jay from 303"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "รู้ว่าใครไปไหนมา ถือหลักฐานไว้ในมือถือ ทำหน้าตกใจกับเรื่องที่ตัวเองเป็นคนปล่อย",
+        "en": "Knows where everybody has been and has the pictures. Looks shocked at rumours he started himself"
+      },
+      "secret": {
+        "th": "ทำการบ้านส่งแทนรูมเมทมาสามอาทิตย์แล้ว",
+        "en": "Has been doing his roommate’s homework for three weeks"
+      }
+    },
+    {
+      "id": "auntie-somjai",
+      "name": {
+        "th": "เจ๊สมใจ ร้านกระทะริมทาง",
+        "en": "Sis Somjai of the Barbecue Place"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "เจ้าของร้านฝั่งตรงข้ามหอ ปากร้าย แถมหมูให้คนกินคนเดียว ฝนตกเมื่อไหร่ปิดร้านสี่ทุ่มตรง",
+        "en": "Runs the place across from the dorm. Sharp tongue, extra pork for whoever eats alone. When it rains she closes at ten sharp"
+      },
+      "secret": {
+        "th": "คืนสุดท้ายของปี 2530 เธออยู่ใต้เตียง ได้ยินเขาเรียกชื่อครบสามครั้ง",
+        "en": "On the last night of 1987 she was under the bed, and heard him call her name three times"
+      }
+    },
+    {
+      "id": "lukmee",
+      "name": {
+        "th": "ลูกหมี ห้อง 306",
+        "en": "Lukmee from 306"
+      },
+      "portrait": "character.gen-2f2e50",
+      "about": {
+        "th": "ห้องริมสุด ปิดไฟ ไม่ค่อยมีใครรู้ว่าอยู่หรือไม่อยู่",
+        "en": "The last room, lights off. Nobody ever knows whether she is in"
+      },
+      "secret": {
+        "th": "อยู่ทุกคืน",
+        "en": "She is in every night"
+      }
+    },
+    {
+      "id": "praew",
+      "name": {
+        "th": "แพรว ห้อง 302",
+        "en": "Praew from 302"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "หัวเราะกับทุกอย่าง ใส่เสื้อเหลืองตัวเดิมเพราะเป็นยูนิฟอร์ม",
+        "en": "Laughs at everything. Wears the same yellow top every day, because it is a uniform"
+      },
+      "secret": {
+        "th": "ทำกะดึกร้านขนมปัง ส่งน้องเรียน",
+        "en": "Works nights in a bakery to keep her brother in school"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "fond",
+      "label": {
+        "th": "ลุงสมจิตเอ็นดู",
+        "en": "He is fond of you"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อขานชื่อที่ไม่มีใครขาน",
+        "en": "Rises when you call the name nobody calls"
+      }
+    },
+    {
+      "id": "chaos",
+      "label": {
+        "th": "ทั้งชั้นตื่น",
+        "en": "The whole floor is up"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อปลุกคนทั้งชั้นมาด้วยกัน",
+        "en": "Rises when you wake the whole floor"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shop",
+      "name": {
+        "th": "ร้านกระทะริมทาง หน้าหอสาม",
+        "en": "The barbecue place across from Dorm 3"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่ทุ่ม ปิดร้าน เอาหมูใส่ถุงไป ไม่ต้องเถียง",
+            "en": "Ten o’clock. We’re closed. Take the pork in a bag, and don’t argue."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-somjai",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              },
+              {
+                "id": "shutter",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "22:00 น. ฝนตก",
+              "en": "10 PM, raining"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกตั้งสามชิ้นยังไม่สุกเลยเจ๊",
+            "en": "But three of those aren’t even done yet."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝนตกวันไหน ร้านนี้ปิดสี่ทุ่ม สามสิบเก้าปีไม่เคยเปลี่ยน... แล้วนี่กลับทันไหมลูก",
+            "en": "When it rains, I close at ten. Thirty-nine years, never once later... Will you be home in time, love?"
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอยัดร่มไม้คันเก่าใส่มือคุณ แล้วไม่ยอมปล่อยอยู่ครู่หนึ่ง",
+            "en": "She pushes an old wooden umbrella into your hand, and for a moment she does not let go of it."
+          },
+          "stage": {
+            "show": "prop.umbrella",
+            "shots": ["closer"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "auntie-somjai",
+                "spot": "near"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้ามีใครเรียกชื่อ... ให้ขานนะ เข้าใจไหม ขานเลย",
+            "en": "If anybody calls your name tonight... answer. You hear me? Just answer."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "corridor"
+      },
+      "things": [
+        {
+          "id": "umbrella",
+          "asset": "prop.umbrella",
+          "name": {
+            "th": "ร่มของเจ๊สมใจ",
+            "en": "Somjai’s umbrella"
+          },
+          "x": 81,
+          "y": 91,
+          "size": 20,
+          "note": {
+            "th": "ด้ามไม้สลักตัว ส.จ. กับคำว่า หอ 3 เก่ากว่าคุณมาก แต่ผ้าร่มเพิ่งเย็บใหม่ รอยเย็บซ้อนกันสิบกว่ารอบ",
+            "en": "“S.J., Dorm 3” is carved in the handle. It is much older than you are, and has been mended a dozen times, one seam over another"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินชั้นสาม",
+        "en": "Third-floor corridor"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "กว่าฝนจะซาก็ตีหนึ่ง คุณปีนหน้าต่างเข้ามา มือหนึ่งถือรองเท้า อีกมือถือหมู",
+            "en": "It is one before the rain lets up a little. You climb in at the window with your shoes in one hand and the pork in the other."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              },
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "card": {
+              "th": "01:00 น.",
+              "en": "1:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปลายทางเดินมีแสงสีฟ้าจางๆ เสียงเคาะประตูเบาๆ สามที แล้วก็เสียงพลิกกระดาษ",
+            "en": "At the far end there is a pale blue light. Three soft knocks on a door. Then the sound of a page being turned."
+          },
+          "stage": {
+            "music": "spooky",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้อง 305 เตียงซ้าย",
+            "en": "Room 305. Left bed."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นเตียงคุณ น้ำหยดจากแขนเสื้อเขา แต่ไม่มีหยดไหนตกถึงพื้น",
+            "en": "That is your bed. Water is dripping from his sleeves. None of it ever reaches the floor."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ครั้งที่สองนะลูก ...305 เตียงซ้าย",
+            "en": "That’s the second time, child. ...305, left bed."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "moves": [
+              {
+                "who": "ghost-somjeed",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 20,
+                    "y": 0,
+                    "size": 84
+                  },
+                  {
+                    "at": 0.8,
+                    "x": 4,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาจ่ออยู่บนสมุดปกแข็ง เขาไม่ได้ดูโกรธ ดูเหมือนคนยืนรอรถเมล์",
+          "en": "His pen waits on the hard-covered book. He does not look angry. He looks like a man waiting for a bus."
+        },
+        "options": [
+          {
+            "id": "present",
+            "label": {
+              "th": "มา! อยู่นี่! เปียกนิดหน่อย แต่มาครบทุกชิ้นส่วน",
+              "en": "Here! Present! A bit wet, but all of me is here"
+            },
+            "next": "roll",
+            "reply": {
+              "say": {
+                "th": "(ขีดถูกหนึ่งที ช้าๆ เหมือนเสียดาย) ...ดี... ดีมาก ถึงห้องแล้ว",
+                "en": "(makes one tick, slowly, as if to enjoy it) ...Good... Very good. Home."
+              },
+              "who": "ghost-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "never-left",
+            "label": {
+              "th": "อยู่ในห้องตั้งแต่หัวค่ำแล้ว นี่แค่พารองเท้าออกมาเดินเล่น",
+              "en": "I’ve been in all evening. I’m just taking my shoes for a walk"
+            },
+            "next": "roll",
+            "reply": {
+              "say": {
+                "th": "รองเท้าเปียกถึงข้อเท้านะลูก ...มันว่ายน้ำมาหรือ",
+                "en": "Those shoes are wet to the ankle, child. ...Did they swim?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 2,
+              "fond": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-are-you",
+            "label": {
+              "th": "ลุงเป็นใคร ปิดหอแล้วคนนอกห้ามเข้านะ",
+              "en": "And who are you? No visitors after closing time"
+            },
+            "next": "roll",
+            "reply": {
+              "say": {
+                "th": "ถูกต้อง! ...ลุงเป็นคนเขียนข้อนั้นเอง ปี 2524",
+                "en": "Quite right! ...I wrote that rule myself. In 1981."
+              },
+              "who": "ghost-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "chaos": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ghost-somjeed",
+          "believed": {
+            "next": "roll",
+            "reply": {
+              "say": {
+                "th": "อืม... ฟังแล้วอยากเชื่อ ลุงติ๊กให้ก่อน",
+                "en": "Hm... I should like to believe that. I’ll give you your tick."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 3
+            }
+          },
+          "doubted": {
+            "next": "roll",
+            "reply": {
+              "say": {
+                "th": "สมัยลุง เด็กแก้ตัวด้วยควายหาย ฟังขึ้นกว่านี้เยอะ",
+                "en": "In my day they blamed a lost buffalo. It was a good deal more convincing."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "shoe-rack",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าหน้าห้อง 306",
+            "en": "The shoe outside 306"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "ข้างเดียว ลายหมี ฝุ่นไม่จับ แปลว่ามีคนใส่ทุกวัน แต่คุณไม่เคยเห็นหน้าเจ้าของเลย",
+            "en": "One slipper, with a bear on it. No dust, so it is worn every day. You have never once seen whose it is"
+          },
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "roll",
+      "name": {
+        "th": "หน้าห้อง 305",
+        "en": "Outside 305"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "(กรนดังผิดธรรมชาติ) คร่อก... ผมหลับอยู่ครับ... คร่อก",
+            "en": "(an unnatural snore) Hhhkkk... I’m asleep, sir... hhhkkk."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "305 เตียงขวา... หลับ แต่ขานได้ ลุงให้มา",
+            "en": "305, right bed... Asleep, but answering. I’ll call that present."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้ย คุยกับใคร... โห คอสเพลย์เหรอลุง เน็ตตายทั้งชั้นอีกแล้วเนี่ย",
+            "en": "Who’s out here... Whoa, is that cosplay? And the router’s died again."
+          },
+          "who": "gossip-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            },
+            "moves": [
+              {
+                "who": "gossip-jay",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 70,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 18,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตาย? ใครตาย! ห้องไหน!",
+            "en": "Died? Who died? Which room?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ค่อยๆ ลืมตา) ...เราเตอร์ครับลุง ตายบ่อยครับ เดี๋ยวก็ฟื้น",
+            "en": "(opening one eye) ...The router, sir. It dies a lot. It always comes back."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เหมือนลุงเลย",
+            "en": "...Just like me."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางมือถือลงช้าๆ) ...คอสเพลย์นี่... มองทะลุได้ด้วยเหรอ",
+            "en": "(lowers his phone very slowly) ...This cosplay... should I be able to see through it?"
+          },
+          "who": "gossip-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขาดสองห้อง 302 กับ 303 ใครตอบแทนได้บ้าง ลุงเรียกได้แค่สามครั้ง แล้วลุงต้องออกไปตาม",
+            "en": "Two rooms missing: 302 and 303. Who can answer for them? I only get three calls. Then I have to go out and look."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างนอกฟ้าร้อง ลุงสมจิตมองฝนเหมือนคนมองงานที่ค้างไว้",
+          "en": "Thunder outside. He looks at the rain the way one looks at unfinished work."
+        },
+        "options": [
+          {
+            "id": "for-302",
+            "label": {
+              "th": "แพรวห้อง 302 เดี๋ยวโทรหาให้ อย่าเพิ่งออกไปนะลุง",
+              "en": "Praew, 302. I’ll ring her. Don’t go out yet"
+            },
+            "next": "room-302",
+            "reply": {
+              "say": {
+                "th": "โทร... ตู้โทรศัพท์อยู่ชั้นล่างนะ มีเหรียญไหม",
+                "en": "Ring her... The telephone is downstairs. Have you got a coin?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "for-303",
+            "label": {
+              "th": "303 นี่รูมเมทเจไม่ใช่เหรอ เจ... ทำไมหน้าซีด",
+              "en": "303 is your roommate, Jay. ...Why have you gone pale?"
+            },
+            "next": "room-303",
+            "reply": {
+              "say": {
+                "th": "ก็มีผีอยู่ตรงนี้ไง! ...เออ แล้วก็เรื่องนั้นด้วย",
+                "en": "There’s a GHOST right here! ...And, all right. That as well."
+              },
+              "who": "gossip-jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "chaos": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "room-302",
+      "name": {
+        "th": "หน้าห้อง 302",
+        "en": "Outside 302"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงรอสายสองที ลุงสมจิตก้มมองมือถือคุณ เหมือนมองกล่องที่ขังคนไว้",
+            "en": "It rings twice. Uncle Somjit bends over your phone as if somebody were locked up in it."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฮัลโหล! เร็วๆ นะ แป้งกำลังขึ้น!",
+            "en": "Hello! Make it quick, the dough’s rising!"
+          },
+          "who": "praew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนใส่มือถือ) ห้อง 302! ทำไมยังไม่กลับหอ!",
+            "en": "(shouting at the phone) ROOM 302! WHY ARE YOU NOT HOME?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กะดึกค่ะ เลิกหกโมง น้องชายขึ้น ม.4 ค่าเทอมมันแพงกว่าของหนูอีก... ใครอะ พ่อเธอเหรอ",
+            "en": "Night shift. Off at six. My brother’s just started high school, and he costs more than I do... Who’s that, your dad?"
+          },
+          "who": "praew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปากกาลุงสมจิตค้างอยู่นานมาก ในสมุดมีแค่สองช่อง มา กับ ขาด",
+            "en": "His pen hangs there for a long time. The book has only two columns: present, and absent."
+          },
+          "stage": {
+            "music": "quiet",
+            "ms": 3800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาหันมาหาคุณ ถามเหมือนเป็นเรื่องของคุณ",
+          "en": "He turns to you, as if it were yours to say."
+        },
+        "options": [
+          {
+            "id": "at-work",
+            "label": {
+              "th": "เขียนว่า \"มา\" เถอะลุง มาแล้ว แค่มาถึงช้าหน่อย ทุกวัน",
+              "en": "Put “present”. She does come home. Just late, every day"
+            },
+            "next": "room-306",
+            "reply": {
+              "say": {
+                "th": "(ขีดถูก แล้วเขียนตัวเล็กๆ ว่า 06:20) ...ลุงจะรอเปิดประตูให้",
+                "en": "(ticks, and writes very small: 6:20) ...I shall wait up and get the door."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "new-column",
+            "label": {
+              "th": "เพิ่มช่องสิลุง \"ขาด แต่เก่ง\"",
+              "en": "Add a column. “Absent, but doing brilliantly”"
+            },
+            "next": "room-306",
+            "reply": {
+              "say": {
+                "th": "(จากในมือถือ) เอาช่องนั้นด้วยคน!",
+                "en": "(from the phone) Put me down for that one!"
+              },
+              "who": "praew",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 3,
+              "fond": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bring-bread",
+            "label": {
+              "th": "แพรว ขากลับเอาขนมปังมาด้วย ลุงเขาจะได้หายโกรธ",
+              "en": "Praew, bring some bread home. It’ll calm him down"
+            },
+            "next": "room-306",
+            "reply": {
+              "say": {
+                "th": "ลุงไม่ได้โกรธ! ...ไส้อะไร",
+                "en": "I am not angry! ...What sort of filling?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "chaos": 2,
+              "fond": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "room-303",
+      "name": {
+        "th": "ในห้อง 303",
+        "en": "Inside 303"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เตียงซ้ายเรียบตึง ไม่มีคนนอนมาหลายคืน บนโต๊ะมีการบ้านสองชุด ชื่อคนละชื่อ ลายมือเดียวกัน",
+            "en": "The left-hand bed is smooth. Nobody has slept in it for a while. On the desk lie two sets of homework: two names, one handwriting."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "right"
+              },
+              {
+                "who": "ghost-somjeed",
+                "spot": "back"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บอสกลับบ้านไปเฝ้าแม่ที่โรงพยาบาล สามอาทิตย์แล้ว มันไม่ให้บอกใคร กลัวหมดสิทธิ์สอบ",
+            "en": "Boss went home. His mum’s in hospital. Three weeks now. He made me swear, he’s scared they won’t let him sit the exams."
+          },
+          "who": "gossip-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นายทำการบ้านส่งให้มันเหรอ",
+            "en": "...You’ve been doing his homework?"
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็แค่ก๊อปวาง! ...แล้วเปลี่ยนคำตอบให้ผิดมั่ง มันไม่ได้เก่งขนาดนั้น",
+            "en": "Just copying! ...With a few mistakes put in. He isn’t that clever."
+          },
+          "who": "gossip-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปี 2526 มีเด็กคนหนึ่งทำอย่างนี้ให้เพื่อนเหมือนกัน ลุงเขียนว่า \"มา\" ทั้งคู่ แล้วก็ปิดสมุด",
+            "en": "In 1983 a boy here did the same for his friend. I wrote “present” for both of them, and closed the book."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายื่นสมุดมาทางคุณ รอให้คุณเป็นคนพูด",
+          "en": "He holds the book out to you. He would like you to say it."
+        },
+        "options": [
+          {
+            "id": "boss-present",
+            "label": {
+              "th": "บอส 303 มา อยู่ที่ที่ควรอยู่ที่สุดแล้ว",
+              "en": "Boss, 303: present. He’s exactly where he should be"
+            },
+            "next": "room-306",
+            "reply": {
+              "say": {
+                "th": "(หันไปทางหน้าต่าง) ...ฝนเข้าตา ในห้องเนี่ยแหละ",
+                "en": "(turns to the window) ...Rain in my eye. Yes, indoors."
+              },
+              "who": "gossip-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "jay-saint",
+            "label": {
+              "th": "เจ นายเป็นคนดี ฉันจะไปบอกทุกคนพรุ่งนี้",
+              "en": "Jay, you’re a good person, and tomorrow I’m telling everyone"
+            },
+            "next": "room-306",
+            "reply": {
+              "say": {
+                "th": "อย่านะเว้ย! ชื่อเสียงฉันพังหมด!",
+                "en": "Don’t you dare! I’ve got a reputation!"
+              },
+              "who": "gossip-jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "chaos": 3,
+              "fond": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "call-hospital",
+            "label": {
+              "th": "โทรหาบอสกันเลยไหม ให้มันขานเอง",
+              "en": "Shall we ring Boss? Let him answer for himself"
+            },
+            "next": "room-306",
+            "reply": {
+              "say": {
+                "th": "ตีหนึ่งกว่าแล้วลูก... ปล่อยให้เขาฟังเสียงแม่หายใจเถอะ",
+                "en": "It’s past one, child... Let him listen to his mother breathing."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "room-306",
+      "name": {
+        "th": "หน้าห้อง 306 ริมสุด",
+        "en": "Outside 306, the last door"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "306... (รอ) ...306... (รอ)",
+            "en": "306... (waits) ...306... (waits)"
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องนั้นไม่มีคนอยู่มั้งลุง เทอมนี้ไม่เคยเห็นเลย",
+            "en": "I don’t think anybody lives there. Haven’t seen a soul all term."
+          },
+          "who": "gossip-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ประตูไม่มีแสง แต่มีเงาเท้าสองข้างยืนอยู่ข้างใน นิ่งมาก",
+            "en": "There is no light under the door. But there are the shadows of two feet, just inside, keeping very still."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "fear",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ เหลือบดูฝน) อีกครั้งเดียว ลุงต้องออกไปแล้วนะ",
+            "en": "(whispering, one eye on the rain) One more, and I have to go out."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ผ่านประตู) ...อยู่ค่ะ แต่เขียนว่าไม่อยู่ก็ได้ ไม่มีใครถามหาหรอก",
+            "en": "(through the door) ...I’m here. But you can put absent. Nobody will ask."
+          },
+          "who": "lukmee",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูแง้มออกแค่นิ้วเดียว",
+          "en": "The door has opened by the width of a finger."
+        },
+        "options": [
+          {
+            "id": "pork-delivery",
+            "label": {
+              "th": "มีหมูสามชิ้น ยังอุ่นอยู่ ไม่มีใครช่วยกิน",
+              "en": "I’ve got three bits of pork, still warm, and nobody to eat them with"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "(ประตูเปิดอีกสองนิ้ว) ...มีน้ำจิ้มไหม",
+                "en": "(two more fingers) ...Is there sauce?"
+              },
+              "who": "lukmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-for-her",
+            "label": {
+              "th": "ลุงแกถามหาอยู่นี่ไง ถามมาสามรอบแล้ว ตัวเปียกด้วย",
+              "en": "He’s asking. He’s asked three times. And he’s soaking wet"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "...เปียกเพราะหนูเหรอคะ",
+                "en": "...Is he wet because of me?"
+              },
+              "who": "lukmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "slipper-thief",
+            "label": {
+              "th": "รองเท้าหมีน่ารักมาก ถ้าไม่มีเจ้าของ ขอนะ",
+              "en": "Lovely bear slippers. If they’re nobody’s, I’ll have them"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "(ประตูเปิดผาง) ไม่ได้ค่ะ!",
+                "en": "(the door flies open) You will NOT!"
+              },
+              "who": "lukmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "lukmee",
+          "believed": {
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "...งั้นเขียนว่า มา ก็ได้ค่ะ",
+                "en": "...All right. Put me down as here."
+              },
+              "who": "lukmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 3
+            }
+          },
+          "doubted": {
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "ฝันดีค่ะ (ประตูปิด แล้วเปิดใหม่) ...หมูนั่นหอมดี",
+                "en": "Good night. (the door shuts, and opens again) ...That does smell good."
+              },
+              "who": "lukmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "laundry",
+      "name": {
+        "th": "ห้องซักผ้า เครื่องที่ไม่มีใครเปิด",
+        "en": "The laundry room, and the machine nobody started"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "ตุบ... ตุบ... ตุบ... ห้องซักผ้าชั้นล่าง เครื่องซ้ายสุดหมุนอยู่ในที่มืด ไม่มีใครอยู่เลย",
+            "en": "Thud... thud... thud... In the laundry room downstairs the machine on the left is turning in the dark. There is nobody there."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dark",
+            "music": "spooky",
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.3
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["drop"],
+            "ms": 4800,
+            "card": {
+              "th": "01:31 น.",
+              "en": "1:31 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีเด็กตกน้ำ!! เห็นมือแล้ว! ลายทาง!",
+            "en": "There’s a child in the water! I can see an arm! A striped one!"
+          },
+          "who": "ghost-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถุงเท้าครับลุง... มันคือเครื่องซักผ้า",
+            "en": "It’s a sock, sir... That’s a washing machine."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ซักเองได้เลยเหรอ แล้วเด็กสมัยนี้คุยกันตอนไหน",
+            "en": "...It washes by itself? Then when do you children talk to each other?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาครึ่งตัวที่ประตู) ...ของหนูค่ะ ซักตอนนี้... เพราะไม่มีใครอยู่",
+            "en": "(half of her appears in the doorway) ...It’s mine. I do it at this hour... because there’s nobody here."
+          },
+          "who": "lukmee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "lukmee",
+                "spot": "far-right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องหยุด ในนั้นมีรองเท้าหมีอีกข้างหนึ่ง เสียงตุบๆ คือมันเดินอยู่คนเดียวทั้งคืน",
+            "en": "The machine stops. Inside is the other bear slipper. That was the thud: one shoe, walking round and round all night by itself."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลูกหมีรับรองเท้าไป แต่ยังไม่ยอมกลับห้อง",
+          "en": "Lukmee takes the slipper. She does not go back to her room, though."
+        },
+        "options": [
+          {
+            "id": "laundry-club",
+            "label": {
+              "th": "คราวหน้าซักตอนทุ่มนึงสิ ฉันซักวันพุธ มีขนมด้วย",
+              "en": "Do it at seven next time. I’m here on Wednesdays. There are snacks"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "...หนูมีถุงเท้าข้างเดียวเยอะมากเลยค่ะ",
+                "en": "...I have got an awful lot of odd socks."
+              },
+              "who": "lukmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "swim-lesson",
+            "label": {
+              "th": "ลุง ถุงเท้ายังไม่ได้ขานชื่อนะ",
+              "en": "Uncle, you haven’t called the sock’s name yet"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "(เปิดสมุดจริงๆ) ...ถุงเท้า ลายทาง ข้างซ้าย",
+                "en": "(really does open the book) ...Sock. Striped. Left foot."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 3,
+              "fond": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-knock",
+            "label": {
+              "th": "ลุงเคาะประตูสามทีทุกห้องเลยเหรอ ทำไมต้องเบาขนาดนั้น",
+              "en": "Do you knock three times at every door? Why so softly?"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ถ้าหลับอยู่จะได้ไม่ตื่น... ถ้ากลัวอยู่ จะได้รู้ว่ามีคนมา",
+                "en": "So as not to wake the ones who sleep... And so the ones who are frightened know that somebody came."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "washer",
+          "asset": "prop.sock-odd",
+          "name": {
+            "th": "ถุงเท้าลายทาง",
+            "en": "The striped sock"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "อุ่นและนุ่มมาก มีคนเย็บป้ายชื่อเล็กๆ ไว้ข้างใน \"ลูกหมี ถ้าเหงาโทรหาแม่นะ\"",
+            "en": "Warm, and very soft. Somebody has sewn a little label inside: “Lukmee, ring Mum if you’re lonely”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "blackout",
+      "name": {
+        "th": "ห้อง 305 ไฟดับ",
+        "en": "Room 305, lights out"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ฟ้าผ่า ไฟดับทั้งชั้น พอเปิดไฟฉาย ลุงสมจิตนั่งอยู่บนเตียงคุณแล้ว เรียบร้อย มือวางบนเข่า",
+            "en": "Lightning. The whole floor goes dark. When somebody finds a torch, Uncle Somjit is sitting on your bed, very properly, hands on his knees."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "01:47 น.",
+              "en": "1:47 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลุงครับ นั่งทับชีตสอบผมอยู่",
+            "en": "...Sir, you’re sitting on my lecture notes."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้ครบทุกห้อง เหลือหน้าสุดท้าย",
+            "en": "Every room is done. There is only the last page."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษเหลืองกรอบ เทอมปลาย 2530 ทั้งหน้าติ๊กถูก ยกเว้นบรรทัดเดียว \"305 เตียงซ้าย สมใจ ขาด\"",
+            "en": "The paper is brown and brittle. End of term, 1987. A tick on every line but one. “305, left bed. Somjai. Absent.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นฝนหนักกว่านี้ ลุงเรียกสามครั้ง ไม่มีใครขาน... ลุงก็เลยออกไปตาม",
+            "en": "It rained harder than this. I called three times. Nobody answered... so I went out to look for her."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ว... เจอไหมลุง",
+            "en": "And... did you find her?"
+          },
+          "who": "gossip-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยัง",
+            "en": "Not yet."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 3600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ๊เจ้าของร้านฝั่งตรงข้ามก็ชื่อสมใจ และเธอบอกให้คุณ \"ขาน\"",
+          "en": "The woman across the road is called Somjai. And she told you to answer."
+        },
+        "options": [
+          {
+            "id": "go-with-him",
+            "label": {
+              "th": "คืนนี้ลุงไม่ต้องออกไปคนเดียว เดี๋ยวกางร่มให้",
+              "en": "You’re not going out there alone tonight. I’ve got an umbrella"
+            },
+            "next": "bus-stop",
+            "reply": {
+              "say": {
+                "th": "(มองร่มในมือคุณนานมาก) ...คันนี้ของลุงนี่",
+                "en": "(looks at the umbrella for a long time) ...That one is mine."
+              },
+              "who": "ghost-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ring-somjai",
+            "label": {
+              "th": "ขอโทรหาคนคนหนึ่งก่อน ลุงห้ามไปไหนนะ",
+              "en": "Let me ring somebody first. Don’t you go anywhere"
+            },
+            "next": "phone-call",
+            "reply": {
+              "say": {
+                "th": "ลุงไม่ไปไหนหรอกลูก สามสิบเก้าปีแล้วนี่",
+                "en": "Where would I go, child? It’s been thirty-nine years."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 1,
+              "fond": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "carving",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "รอยสลักใต้เตียงคุณ",
+            "en": "Scratches under your bed"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ต้องนอนหงายใต้เตียงถึงจะเห็น ใครบางคนเอากิ๊บขูดไม้ไว้ \"ได้ยินแล้วค่ะ ขอโทษค่ะ\" ขูดซ้ำจนลึก",
+            "en": "You can only see it lying on your back under there. With a hairpin, over and over, somebody has scratched: “I can hear you. I’m sorry.”"
+          },
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "clipping",
+          "asset": "prop.newspaper",
+          "name": {
+            "th": "หนังสือพิมพ์คั่นสมุด",
+            "en": "The newspaper in the book"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"พบหัวหน้าหอเสียชีวิตที่ป้ายรถเมล์ เช้าวันปิดเทอม ในท่านั่งรอรถเที่ยวสุดท้าย แพทย์ระบุหัวใจวาย ผู้พบเห็นเก็บร่มไว้คันหนึ่ง\"",
+            "en": "“Dorm head found dead at bus stop on last day of term, seated as if waiting for the last bus. Doctors give heart failure. An umbrella was picked up by a passer-by.”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "roll-book",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "สมุดเช็กชื่อ",
+            "en": "The roll book"
+          },
+          "x": 50,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มีแค่สองช่อง มา กับ ขาด ทุกหน้าสะอาด ยกเว้นขอบบวมน้ำฝน",
+            "en": "Two columns only, present and absent. Every page is neat, and swollen with rain at the edges"
+          },
+          "as": "paper",
+          "hidden": {
+            "gives": "row-zero",
+            "hint": {
+              "th": "บรรทัดแรกสุดของทุกหน้า มีอะไรแปลกๆ",
+              "en": "There is something odd about the very first line of every page"
+            }
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "bus-stop",
+      "name": {
+        "th": "ป้ายรถเมล์หน้าหอ",
+        "en": "The bus stop outside the dorm"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "ร่มคันเดียว คนหนึ่งเปียก อีกคนเปียกมาสามสิบเก้าปี คุณเอียงร่มไปทางเขา ทั้งที่รู้ว่าไม่ช่วยอะไร",
+            "en": "One umbrella. One of you is getting wet, the other has been wet for thirty-nine years. You tilt it towards him all the same."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              },
+              {
+                "id": "wind",
+                "power": "soft",
+                "at": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สมัยก่อนเที่ยวสุดท้ายห้าทุ่มครึ่ง ลุงมานั่งนับเด็กลงรถตรงนี้ ครบแล้วค่อยปิดประตู",
+            "en": "The last bus used to come at half past eleven. I’d sit here and count them getting off. Then I’d lock up."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูปิดสี่ทุ่มไม่ใช่เหรอลุง",
+            "en": "I thought the gate was shut at ten."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดสี่ทุ่ม... แต่ล็อกตอนครบ อย่าไปบอกใคร",
+            "en": "Shut at ten... Locked when they were all in. Don’t tell anybody."
+          },
+          "who": "ghost-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กๆ นึกว่าลุงเช็กว่าใครทำผิด ไม่ใช่เลย... ลุงเช็กว่าใครยังไม่ถึงบ้าน",
+            "en": "They thought I was checking who had been bad. It was never that... I was checking who wasn’t home yet."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟร้านฝั่งตรงข้ามสว่างขึ้น ม้วนเหล็กเลื่อนเปิดครึ่งบาน มีคนยืนมองร่มคันนี้อยู่",
+            "en": "Across the road a light comes on. The shutter goes up halfway. Somebody is standing there, looking at this umbrella."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "spot",
+                "power": "soft"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gate"
+      }
+    },
+    {
+      "id": "phone-call",
+      "name": {
+        "th": "ห้อง 305 สายที่รับทันที",
+        "en": "Room 305, picked up on the first ring"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(รับตั้งแต่ตู๊ดแรก) ...เขามาแล้วใช่ไหม",
+            "en": "(on the first ring) ...He’s there, isn’t he?"
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊รู้ได้ไง",
+            "en": "How did you know?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝนตกนี่... ฝนตกทีไร ฉันก็ไม่ได้นอน นั่งดูไฟชั้นสามอยู่ฝั่งนี้แหละ",
+            "en": "It’s raining... I never sleep when it rains. I sit over here and watch your floor."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นฉันกลับช้า ปีนหน้าต่างเข้ามา แล้วมุดอยู่ใต้เตียง กลัวโดนตัดสิทธิ์หอ... ฉันได้ยินเขาเรียกนะ ทั้งสามครั้ง",
+            "en": "I was late that night. I climbed in at the window and hid under the bed, I was so scared of losing my place... I heard him call. All three times."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ค่อยๆ ก้มมองใต้เตียงตัวเอง) ...เปล่าครับ แค่เช็กดู",
+            "en": "(slowly bends down and looks under his own bed) ...Nothing. Just checking."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอเดี๋ยว ...เจ๊ข้ามถนนก่อน",
+            "en": "Wait there. ...I’m crossing the road."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gate"
+      }
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "ประตูหอ",
+        "en": "The dormitory gate"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "มีเสียงเคาะประตูหอ เบาๆ สามที ข้างนอกมีผู้หญิงอายุห้าสิบเก้า โรลม้วนผมครบทุกอัน เปียกตั้งแต่หัวจรดเท้า",
+            "en": "Three soft knocks at the gate. Outside stands a woman of fifty-nine, curlers in, wet from head to foot."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "tense",
+            "shots": ["pull"],
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-somjai",
+                "spot": "back"
+              },
+              {
+                "who": "ghost-somjeed",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "02:20 น.",
+              "en": "2:20 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ปิดหอหรือยังคะลุง",
+            "en": "...Is the gate shut yet, Uncle?"
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดสี่ทุ่มลูก... (หยิบพวงกุญแจ มือสั่น) ...แต่ยังไม่ได้ล็อก",
+            "en": "At ten, child... (takes out his keys; his hand shakes) ...But I haven’t locked it."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูไม่ได้ไปไหนเลยค่ะลุง หนูอยู่ใต้เตียง... หนูได้ยินลุงเรียก หนูไม่กล้าขาน",
+            "en": "I never went anywhere, Uncle. I was under the bed... I heard you calling. I was too scared to answer."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-somjai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "sound": "sob",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊... อยู่ในห้องตลอดเลยเหรอ",
+            "en": "You were... in the room the whole time?"
+          },
+          "who": "gossip-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงสมจิตไม่พูดอะไร นานจนน้ำที่หยดจากแขนเสื้อเขาหยุดไปเอง",
+            "en": "Uncle Somjit says nothing. He says it for so long that the water stops dripping from his sleeves."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ๊สมใจมองคุณ เหมือนขอให้ใครก็ได้พูดอะไรสักอย่าง",
+          "en": "Somjai looks at you. Would somebody, anybody, please say something."
+        },
+        "options": [
+          {
+            "id": "i-hid-too",
+            "label": {
+              "th": "เมื่อกี้ฉันก็เกือบไม่ขานเหมือนกัน มันน่ากลัวจริงๆ นะลุง ตอนโดนเรียกชื่อ",
+              "en": "I nearly didn’t answer tonight either. It’s frightening, being called"
+            },
+            "next": "last-page",
+            "reply": {
+              "say": {
+                "th": "...น่ากลัวเหรอ ลุงนึกว่าเสียงลุงอบอุ่น",
+                "en": "...Frightening? I always thought I had a warm voice."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "thirty-nine-rain",
+            "label": {
+              "th": "สามสิบเก้าปี ฝนตกทีไร เธอปิดร้านมาไล่ถามเด็กว่ากลับทันไหม",
+              "en": "For 39 years, whenever it rains, she’s asked every one of us if we’d be home in time"
+            },
+            "next": "last-page",
+            "reply": {
+              "say": {
+                "th": "(เงยหน้าขึ้น) ...เธอเช็กชื่อแทนลุงเหรอ",
+                "en": "(looks up) ...You have been doing my roll call?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fond": 5
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "older-now",
+            "label": {
+              "th": "ลุง... ตอนนี้เธอแก่กว่าลุงแล้วนะ จะดุก็เกรงใจหน่อย",
+              "en": "Uncle... she’s older than you now. Mind your manners if you scold her"
+            },
+            "next": "last-page",
+            "reply": {
+              "say": {
+                "th": "ปากดีนะแก! ...เออ จริงด้วย หนูแก่กว่าลุงแล้ว",
+                "en": "Cheeky! ...Oh. It’s true, though. I’m older than you are, Uncle."
+              },
+              "who": "auntie-somjai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "chaos": 4,
+              "fond": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "ghost-somjeed",
+          "believed": {
+            "next": "last-page",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ...ฟังแล้วค่อยหายใจออก ทั้งที่ลุงไม่ได้หายใจ",
+                "en": "(nods slowly) ...I can breathe again. And I don’t even breathe."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 4
+            }
+          },
+          "doubted": {
+            "next": "last-page",
+            "reply": {
+              "say": {
+                "th": "...ขอลุงคิดก่อนนะ คิดช้า มันนานแล้ว",
+                "en": "...Let me think. I’m slow. It has been a while."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "last-page",
+      "name": {
+        "th": "ล็อบบี้หอสาม",
+        "en": "The lobby of Dorm 3"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "อยู่ในห้อง... อยู่ในห้องตลอดเลยเหรอ...",
+            "en": "In the room... You were in the room all along..."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "auntie-somjai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แล้วเขาก็หัวเราะ น้ำตาไหล) งั้นคืนนั้น... ทุกคนก็ถึงบ้านแล้วสิ",
+            "en": "(and then he laughs, with tears running down) Then that night... everybody was home."
+          },
+          "who": "ghost-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "romantic",
+            "ms": 5000,
+            "voice": {
+              "tone": "relieved",
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลุงไม่โกรธหนูเหรอคะ",
+            "en": "...You’re not angry with me?"
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "sound": "sob"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โกรธสิ ปีนหน้าต่างชั้นสามตอนฝนตก ตกลงมาทำยังไง!",
+            "en": "Of course I’m angry! Third floor, in the rain! What if you had fallen?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเปิดหน้าสุดท้าย เด็กทั้งชั้นนั่งเต็มบันได ถือเทียนกับไฟฉายมือถือ ไม่มีใครนอนเลยสักคน",
+            "en": "He opens the last page. The whole floor is sitting on the stairs with candles and phone torches. Nobody has gone to bed."
+          },
+          "stage": {
+            "mood": "evening",
+            "shots": ["rise"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาแตะกระดาษ เขาสูดหายใจ แบบคนที่ไม่จำเป็นต้องหายใจ",
+          "en": "His pen touches the paper. He takes a breath, which he does not need."
+        },
+        "options": [
+          {
+            "id": "call-him",
+            "label": {
+              "th": "บรรทัดแรกยังไม่มีใครเคยเรียก ขออ่านเอง... หัวหน้าหอ นายสมจิต",
+              "en": "Nobody has ever called the first line. Let me... Dorm head: Somjit"
+            },
+            "next": "breakfast",
+            "reply": {
+              "say": {
+                "th": "(มองซ้ายมองขวา เหมือนมีคนชื่อเดียวกัน) ...เรียกลุงเหรอ",
+                "en": "(looks left and right, as if there might be another one) ...Do you mean me?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fond": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["row-zero"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "let-her",
+            "label": {
+              "th": "เรียกเธออีกครั้งเดียวก็พอลุง คราวนี้เธออยู่ตรงนี้",
+              "en": "Call her once more, Uncle. She’s right here this time"
+            },
+            "next": "breakfast",
+            "reply": {
+              "say": {
+                "th": "(ก่อนเขาจะทันอ้าปาก) มาค่ะ! มาแล้วค่ะ!",
+                "en": "(before he can open his mouth) Here! I’m here!"
+              },
+              "who": "auntie-somjai",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "chorus",
+            "label": {
+              "th": "ทั้งชั้น พร้อมกันนะ ขานให้ลุงฟังหน่อย หนึ่ง สอง—",
+              "en": "The whole floor, all together, let him hear it. One, two—"
+            },
+            "next": "breakfast",
+            "reply": {
+              "say": {
+                "th": "\"มา!\" หนังสือพิมพ์ฉบับเช้ารายงานว่าเกิดแผ่นดินไหวเล็กน้อยบริเวณมหาวิทยาลัย",
+                "en": "“HERE!” The morning papers report a slight earthquake near the university."
+              }
+            },
+            "change": {
+              "chaos": 5,
+              "fond": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-absent",
+            "label": {
+              "th": "ปล่อยบรรทัดนั้นไว้เถอะ แก้สมุดย้อนหลังมันผิดระเบียบ",
+              "en": "Leave the line as it is. You can’t go changing old records"
+            },
+            "next": "breakfast",
+            "reply": {
+              "say": {
+                "th": "...ระเบียบลุงเองนี่นะ",
+                "en": "...My own rule. Yes."
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": -6,
+              "chaos": -3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "breakfast",
+      "name": {
+        "th": "ครัวหอ ก่อนสว่าง",
+        "en": "The dorm kitchen, before dawn"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "หมูสามชิ้นแบ่งกันสิบเอ็ดคน เจ๊สมใจพลิกกระทะ ด่าทุกคนที่เอาตะเกียบมาจิ้มก่อนสุก",
+            "en": "Three pieces of pork between eleven people. Somjai is at the pan, swearing at everyone who pokes it before it’s done."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-somjai",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "05:10 น.",
+              "en": "5:10 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ที่นั่งตรงนี้มีคนไหมคะ",
+            "en": "...Is anybody sitting here?"
+          },
+          "who": "lukmee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "lukmee",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีครับ ...คุณไง",
+            "en": "Yes. ...You are."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงถามหน่อย... สมัยนี้ปิดหอกี่โมง",
+            "en": "Tell me something... What time do you shut the gate these days?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันปิดเองลุง สี่ทุ่ม ประตูอัตโนมัติ ใครไม่ทันก็ปีน ไม่มีใครรู้หรอกว่าใครกลับหรือไม่กลับ",
+            "en": "It shuts itself. Ten o’clock, automatic. If you miss it, you climb. Nobody knows who’s back and who isn’t."
+          },
+          "who": "gossip-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่มีใครรู้เลยเหรอ",
+            "en": "...Nobody at all?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาวางสมุดลงบนโต๊ะ ระหว่างน้ำจิ้มกับมือคุณ",
+          "en": "He puts the book on the table, between the sauce and your hand."
+        },
+        "options": [
+          {
+            "id": "take-book",
+            "label": {
+              "th": "เดี๋ยวฉันรู้เอง ทุกคืน จะถามทีละห้อง",
+              "en": "I’ll know. Every night. I’ll go round and ask"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(ถอดปากกาจากกระเป๋าเสื้อ ยื่นให้สองมือ) ...น้ำหมึกซึมหน่อยนะลูก",
+                "en": "(takes the pen from his pocket and gives it to you with both hands) ...It leaks a little, child."
+              },
+              "who": "ghost-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "group-chat",
+            "label": {
+              "th": "ตั้งกลุ่มไลน์ดีกว่า ชื่อกลุ่ม \"ถึงยัง\" ลุงเป็นแอดมิน",
+              "en": "Let’s make a group chat. Name: “Home yet?” You’re the admin"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "แอดมิน... ต้องแต่งตัวยังไง",
+                "en": "Admin... What does one wear?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "chaos": 4,
+              "fond": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "old-days",
+            "label": {
+              "th": "สมัยนี้ต่างคนต่างอยู่แล้วลุง",
+              "en": "It’s everyone for themselves these days, Uncle"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...อย่างนั้นเหรอ",
+                "en": "...Is it?"
+              },
+              "who": "ghost-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "fond": -5,
+              "chaos": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "หกโมงยี่สิบ",
+        "en": "Twenty past six"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนหยุดแล้ว ลุงสมจิตยืนอยู่ข้างประตู จางลงทุกนาทีที่ฟ้าสว่าง แต่ไม่ยอมไปไหน",
+            "en": "The rain has stopped. Uncle Somjit stands by the gate. He gets a little paler with every minute of daylight, and will not leave."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ghost-somjeed",
+                "spot": "right"
+              }
+            ],
+            "ms": 5000,
+            "card": {
+              "th": "06:20 น.",
+              "en": "6:20 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุง... เช้าแล้วนะ ผีเขากลับกันหมดแล้ว",
+            "en": "Uncle... it’s morning. The other ghosts have all gone home."
+          },
+          "who": "gossip-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขาด 302 อยู่คนหนึ่ง",
+            "en": "There is one missing. 302."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงรองเท้าวิ่งบนพื้นเปียก แพรวมาถึงพร้อมถุงขนมปัง แป้งเต็มผม เอื้อมมือจะผลักประตู ประตูเปิดให้ก่อน",
+            "en": "Running steps on the wet ground. It is Praew with a bag of bread and flour in her hair. She reaches for the gate, and it opens for her."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps"
+              },
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อุ๊ย... ขอบคุณค่ะ ไม่เคยมีใครเปิดประตูให้เลยนะเนี่ย... ลุงยามใหม่เหรอ",
+            "en": "Oh... Thank you. Nobody’s ever held it for me before... Are you the new night man?"
+          },
+          "who": "praew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนเก่าลูก (ก้มลงขีดถูก ช่องสุดท้าย) ...ครบแล้ว",
+            "en": "The old one, child. (bends down and makes the last tick) ...That’s everybody."
+          },
+          "who": "ghost-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "music": "lullaby",
+            "ms": 4600,
+            "voice": {
+              "tone": "relieved",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับยืนพิงเสา) ...ลุง กลับไปนอนได้แล้วครับ",
+            "en": "(asleep on his feet, against a pillar) ...You can go to bed now, sir."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "sound": "yawn"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "row-zero",
+      "asset": "prop.case-file",
+      "name": {
+        "th": "บรรทัดแรกของทุกหน้า",
+        "en": "The first line of every page"
+      },
+      "note": {
+        "th": "\"หัวหน้าหอ: สมจิต\" เขียนไว้ทุกคืน ทุกปี ทั้งช่อง มา และช่อง ขาด ว่างเปล่า ไม่เคยมีใครเรียกชื่อเขา",
+        "en": "“Dorm head: Somjit.” It stands there every night, every year. Both columns are empty. Nobody ever called his name"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "ghost-somjeed",
+    "backdrop": "backdrop.rainy-dorm-corridor"
+  },
+  "endings": [
+    {
+      "id": "row-zero-present",
+      "title": {
+        "th": "มาครับ",
+        "en": "Present"
+      },
+      "text": {
+        "th": "คุณเรียกครั้งเดียว ลุงสมจิตยืดตัวตรงเหมือนเด็กใหม่ คุณขีดถูกให้ ช่องแรกของหน้าสุดท้าย เขาอ่านทวนตั้งแต่บนลงล่าง ครบทุกคน แล้วปิดสมุด แดดแรกเข้ามาพอดี บนเตียงคุณเหลือแค่ปากกา กับที่นอนที่แห้งสนิท",
+        "en": "You only have to call once. He stands up straight, like a new boy. You make the tick yourself, first line, last page. He reads it from top to bottom. Everybody. He shuts the book, and the first sun comes in. On your bed there is a pen, and the sheet is perfectly dry."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...มาครับ",
+            "en": "...Present."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถึงบ้านแล้วนะคะลุง",
+            "en": "You’re home now, Uncle."
+          },
+          "who": "auntie-somjai",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-him"]
+      },
+      "backdrop": "backdrop.dorm-lobby"
+    },
+    {
+      "id": "admin-somjit",
+      "title": {
+        "th": "แอดมินกลุ่ม \"ถึงยัง\"",
+        "en": "Admin of “Home Yet?”"
+      },
+      "text": {
+        "th": "กลุ่มไลน์มีสมาชิก 214 คน แอดมินไม่มีรูปโปรไฟล์ เบอร์โทรเลิกใช้ไปตั้งแต่ปี 2530 ส่งข้อความเดียวทุกคืนตอนตีหนึ่ง ใครไม่ตอบสามครั้ง จะมีคนเคาะประตู พร้อมหมูหนึ่งถุง",
+        "en": "The group has 214 members. The admin has no picture, and a number that was cut off in 1987. He sends one message a night, at 1 AM. Ignore it three times and somebody knocks on your door, with a bag of pork."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(พิมพ์สองนิ้ว) ถึง... ยัง... แล้วไอ้หน้าเหลืองๆ ยิ้มๆ นี่ใคร อยู่ห้องไหน",
+            "en": "(typing with two fingers) Home... yet... And who is this little yellow smiling fellow? Which room is he in?"
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "chaos",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    },
+    {
+      "id": "next-dorm-head",
+      "title": {
+        "th": "หัวหน้าหอคนต่อไป",
+        "en": "The Next Dorm Head"
+      },
+      "text": {
+        "th": "สมุดเล่มเก่าอยู่ที่คุณ ช่อง \"ขาด\" ถูกขีดฆ่า เขียนใหม่ว่า \"ยังไม่ถึง\" ทุกคืนคุณเดินทีละห้อง 306 เปิดประตูก่อนคุณเคาะเสมอ และคืนไหนฝนตก จะมีคนเดินอยู่ข้างๆ เปียกน้อยลงทุกที",
+        "en": "You have the book now. You have crossed out “absent” and written “not home yet”. Every night you go from door to door, and 306 always opens before you knock. When it rains, somebody walks beside you, a little drier each time."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(งัวเงีย) เปิดหน้าต่างไว้ให้นะ... เผื่อหัวหน้าหอกลับช้า",
+            "en": "(half asleep) I’ve left the window open... in case the dorm head is late."
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "mood": "night",
+            "voice": {
+              "tone": "warm",
+              "sound": "yawn"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "fond",
+            "min": 5
+          }
+        ],
+        "picked": ["take-book"]
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    },
+    {
+      "id": "answered",
+      "title": {
+        "th": "ขานช้าไปสามสิบเก้าปี",
+        "en": "An Answer, Thirty-Nine Years Late"
+      },
+      "text": {
+        "th": "คืนนั้นลุงสมจิตขีดฆ่าคำว่า \"ขาด\" แล้วเขียนว่า \"มา (ใต้เตียง)\" เจ๊สมใจเลิกปิดร้านตอนสี่ทุ่ม คืนฝนตกร้านเปิดถึงเช้า มีเก้าอี้ตัวหนึ่งเก็บไว้ริมประตู สำหรับคนที่ชอบนั่งนับ",
+        "en": "That night he crosses out “absent” and writes “present (under bed)”. Somjai no longer closes at ten. When it rains she stays open until morning, and keeps one chair by the door, for somebody who likes to count."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "กลับทันไหมลูก... เออ ไม่ทันก็ไม่เป็นไร มีคนรออยู่",
+            "en": "Will you be home in time, love?... Well, if not, never mind. Somebody’s waiting up."
+          },
+          "who": "auntie-somjai",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "mood": "rain",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "fond",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "not-yet",
+      "title": {
+        "th": "ยัง",
+        "en": "Not Yet"
+      },
+      "text": {
+        "th": "ลุงสมจิตขอบคุณทุกคนอย่างสุภาพ คืนนี้ครบแล้ว แต่ไม่มีใครบอกเขาได้ว่าพรุ่งนี้ใครจะนับ เขาจึงยังเดินต่อ ตั้งแต่นั้นทุกคืนที่ฝนตก คุณนอนไม่หลับ เพราะรู้แล้วว่าใครกำลังเดินอยู่ข้างล่าง",
+        "en": "He thanks everyone politely. Tonight they are all in. But nobody could tell him who will count tomorrow, and so he goes on walking. Since then you cannot sleep on wet nights, because you know who is walking about down there."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไกลออกไป) 305... เตียงซ้าย...",
+            "en": "(far away) 305... left bed..."
+          },
+          "who": "ghost-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "spooky",
+            "shots": ["pull"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rainy-bus-stop"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เช็กชื่อ",
+        "en": "roll call"
+      },
+      {
+        "th": "สมุด",
+        "en": "book"
+      },
+      {
+        "th": "ปิดหอ",
+        "en": "gate"
+      },
+      {
+        "th": "ฝนตก",
+        "en": "rain"
+      },
+      {
+        "th": "ถึงบ้าน",
+        "en": "got home"
+      }
+    ],
+    "banned": [
+      {
+        "th": "กระทะ",
+        "en": "barbecue"
+      },
+      {
+        "th": "ปีนหน้าต่าง",
+        "en": "window"
+      },
+      {
+        "th": "ปาร์ตี้",
+        "en": "party"
+      },
+      {
+        "th": "ไม่เกี่ยว",
+        "en": "not my problem"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "row-zero-present": {
+      "th": "คนที่นับทุกคน มีใครเคยนับเขาไหม",
+      "en": "He counts everybody. Has anybody ever counted him?"
+    },
+    "admin-somjit": {
+      "th": "ปลุกให้ตื่นกันทั้งชั้น",
+      "en": "Wake the whole floor"
+    },
+    "next-dorm-head": {
+      "th": "สัญญากับเขาว่าจะมีคนรู้",
+      "en": "Promise him that somebody will know"
+    },
+    "answered": {
+      "th": "พาคนที่ไม่กล้าขาน มายืนตรงหน้าเขา",
+      "en": "Bring the one who was afraid to answer face to face with him"
+    },
+    "not-yet": {
+      "th": "บอกเขาว่าสมัยนี้ไม่มีใครนับใครแล้ว",
+      "en": "Tell him that nobody counts anybody any more"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-library-whisper-ghost",
+    "line": {
+      "th": "ในสมุดเช็กชื่อมีบัตรห้องสมุดคั่นอยู่ ยืมไปปี 2530 ยังไม่คืน มีคนกระซิบว่า \"เกินกำหนดแล้วนะคะ\"",
+      "en": "In the roll book there is a library slip from 1987, never returned. Somebody whispers: “That is overdue.”"
+    }
+  }
+}

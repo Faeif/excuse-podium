@@ -1,0 +1,3218 @@
+{
+  "title": {
+    "th": "เพื่อนเจ้าบ่าวฉุกเฉิน",
+    "en": "Emergency Best Man"
+  },
+  "tagline": {
+    "th": "คุณแค่จะเข้าห้องน้ำ",
+    "en": "You only came in for the toilet"
+  },
+  "synopsis": {
+    "th": "น้ำท่วมถึงเข่า คุณวิ่งเข้าโรงแรมไปหาห้องน้ำ แต่มีคนติดดอกไม้ให้ที่อก แล้วบอกว่าอีกสี่สิบนาทีคุณต้องกล่าวอวยพร เจ้าบ่าวเป็นใครก็ไม่รู้",
+    "en": "The street is knee-deep. You run into a hotel to find a toilet. Somebody pins a flower on you: best man, speech in forty minutes. You have never met the groom."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "fern-maid-of-honor",
+      "name": {
+        "th": "เฟิร์น",
+        "en": "Fern"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "เพื่อนเจ้าสาว คุมงานด้วยกระดานแผ่นเดียว พูดเป็นข้อๆ แม้แต่ตอนตกใจ",
+        "en": "Maid of honour. Runs the wedding from one clipboard and speaks in numbered points, even when she panics"
+      },
+      "secret": {
+        "th": "ไม่ได้กินอะไรมาตั้งแต่เมื่อวาน และรู้ว่าโต๊ะแปดแปลก แต่ไม่กล้าถาม",
+        "en": "Has not eaten since yesterday. Knows there is something odd about table eight and is afraid to ask"
+      }
+    },
+    {
+      "id": "boss-groom",
+      "name": {
+        "th": "เจ้าบ่าว",
+        "en": "The groom"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "สุภาพ นิ่ง ยิ้มตลอด เรียกทุกคนว่า \"เพื่อนรัก\" เพราะจำชื่อใครไม่ได้",
+        "en": "Polite, calm, always smiling. Calls everybody “my dear friend”, because he cannot remember a single name"
+      },
+      "secret": {
+        "th": "ไม่มีเพื่อนมาสักคน โต๊ะแปดแต่งขึ้นเองทั้งโต๊ะ",
+        "en": "Not one friend of his is coming. He made up the whole of table eight"
+      }
+    },
+    {
+      "id": "auntie-jiw",
+      "name": {
+        "th": "ป้าจิ๋ว",
+        "en": "Auntie Jiw"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ป้าเจ้าสาว คุมกล่องซอง ได้กลิ่นพิรุธก่อนได้กลิ่นอาหาร",
+        "en": "The bride’s aunt, guardian of the envelope box. Smells a secret before she smells lunch"
+      },
+      "secret": {
+        "th": "นับแล้ว ซองโต๊ะแปดสิบซอง ลายมือเดียวกันหมด",
+        "en": "Has noticed that the ten envelopes from table eight are all in one handwriting"
+      }
+    },
+    {
+      "id": "bride-nubdao",
+      "name": {
+        "th": "นับดาว เจ้าสาว",
+        "en": "Nubdao, the bride"
+      },
+      "portrait": "character.bride",
+      "about": {
+        "th": "พูดทุกเรื่องด้วยเสียงตะโกน รวมทั้งเรื่องที่หวานที่สุด",
+        "en": "Shouts everything she says, the sweetest things included"
+      },
+      "secret": {
+        "th": "รู้มาตลอดว่าโต๊ะแปดไม่มีจริง",
+        "en": "Has known all along that table eight does not exist"
+      }
+    },
+    {
+      "id": "rider-best-man",
+      "name": {
+        "th": "คนที่มาสาย",
+        "en": "The late arrival"
+      },
+      "portrait": "cast.case.rider.neutral",
+      "about": {
+        "th": "จดบทไว้บนฝ่ามือ แล้วลุยน้ำมา",
+        "en": "Wrote his lines on the palm of his hand, then waded through a flood"
+      },
+      "secret": {
+        "th": "เพื่อนเจ้าบ่าวตัวจริง แพ็กเกจพื้นฐาน จองออนไลน์",
+        "en": "The real best man: basic package, booked online"
+      }
+    },
+    {
+      "id": "guard-uncle-chuay",
+      "name": {
+        "th": "ลุงยาม",
+        "en": "The hotel guard"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "กินข้าวเที่ยงตรงเวลากว่านาฬิกาโรงแรม",
+        "en": "Takes his lunch more punctually than the hotel clock"
+      },
+      "secret": {
+        "th": "เก็บเงินสามสิบห้าบาทของใครบางคนใส่โหลมาสองปี",
+        "en": "Has been putting somebody’s thirty-five bahts into a jar for two years"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "fern",
+      "label": {
+        "th": "เฟิร์นไว้ใจ",
+        "en": "Fern’s trust"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อบอกเฟิร์นว่าจริงๆ มาทำอะไร",
+        "en": "Rises when you tell Fern why you are really here"
+      }
+    },
+    {
+      "id": "cover",
+      "label": {
+        "th": "ความเนียน",
+        "en": "Your cover"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อแต่งอดีตกับเจ้าบ่าวได้ลื่น",
+        "en": "Rises when you invent a past with the groom"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้โรงแรม",
+        "en": "The hotel lobby"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนหยุดแล้ว แต่ถนนยังท่วมถึงเข่า คุณวิ่งเข้าโรงแรมที่ใกล้ที่สุด ด้วยเหตุผลเดียวในโลก คือห้องน้ำ",
+            "en": "The rain has stopped, but the street is knee-deep. You run into the nearest hotel for one reason only: the toilet."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash"
+              },
+              {
+                "id": "steps",
+                "at": 0.5
+              }
+            ],
+            "ms": 4600,
+            "card": {
+              "th": "11:20 น. · อีกสี่สิบนาทีเที่ยง",
+              "en": "11:20 AM · Forty minutes to noon"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาแล้ว! ในที่สุด! เพื่อนเจ้าบ่าว!",
+            "en": "Here at last! The best man!"
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอ่อ... ห้องน้ำไปทาง—",
+            "en": "Um... which way is the—"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง ไม่มีเวลา ข้อสอง คุณกล่าวอวยพรเที่ยงตรง ข้อสาม ทำไมกางเกงเปียก... ไม่ต้องตอบค่ะ",
+            "en": "One: there’s no time. Two: your speech is at noon. Three: why are your trousers wet... Don’t answer that."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอกลัดดอกไม้ที่อกคุณ ริบบิ้นเขียนว่า \"เพื่อนเจ้าบ่าว\" เข็มกลัดสั่น เพราะมือเธอสั่น",
+            "en": "She pins a flower on your chest. The ribbon says BEST MAN. The pin is shaking, because her hand is."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "near"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ขอบคุณที่มานะคะ นึกว่าฝั่งเขาจะไม่มีใครมาเลย",
+            "en": "...Thank you for coming. I was starting to think there’d be nobody on his side."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาของเธอจ่ออยู่ที่ช่อง \"สาเหตุที่มาสาย\"",
+          "en": "Her pen hovers over a box marked “Reason for being late”."
+        },
+        "options": [
+          {
+            "id": "swam",
+            "label": {
+              "th": "ว่ายน้ำมา เจ็ดซอย ท่ากบ",
+              "en": "I swam. Seven streets. Breaststroke"
+            },
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "เจ็ดซอย... ท่ากบ... ขอเบอร์ครูสอนว่ายน้ำด้วยค่ะ",
+                "en": "Seven streets... breaststroke... I’ll need your coach’s number."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-toilet",
+            "label": {
+              "th": "ฉันแค่มาเข้าห้องน้ำ จริงๆ นะ",
+              "en": "I only came in for the toilet. Honestly"
+            },
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "ค่ะ แขกครึ่งงานก็แค่มากินฟรี ไปค่ะ",
+                "en": "And half the guests only came in for the lobster. This way."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "ready",
+            "label": {
+              "th": "พร้อมแล้ว ไมโครโฟนอยู่ไหน แล้วของว่างอยู่ไหน",
+              "en": "I’m ready. Where’s the microphone? And where are the snacks?"
+            },
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "อย่าพูดเรื่องของกินค่ะ... ตั้งแต่เมื่อวานฉันกินไปแค่ฝาปากกา",
+                "en": "Please don’t mention food... All I’ve had since yesterday is a pen lid."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "fern-maid-of-honor",
+          "believed": {
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้นค่ะ ข้อสี่ บอกทุกคนให้เหมือนกันนะคะ",
+                "en": "That’ll do. Four: tell everybody the same thing."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "ข้อสี่ ฉันไม่เชื่อค่ะ ข้อห้า ฉันไม่มีตัวเลือก",
+                "en": "Four: I don’t believe a word. Five: I haven’t got a choice."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "plan",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "กระดานของเฟิร์น",
+            "en": "Fern’s clipboard"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"11:25 หายใจ (ถ้าทัน) / 12:00 อวยพร / 12:15 เฟิร์นกินข้าว\" บรรทัดสุดท้ายถูกขีดฆ่าไปแล้วสามครั้ง",
+            "en": "“11:25, breathe (if time). 12:00, speech. 12:15, Fern eats.” The last line has been crossed out three times"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "sign",
+          "asset": "prop.bouquet",
+          "name": {
+            "th": "ช่อดอกไม้บังป้าย",
+            "en": "The bouquet in front of the sign"
+          },
+          "x": 20,
+          "y": 92,
+          "size": 15,
+          "note": {
+            "th": "\"ยินดีต้อนรับสู่งานแต่งงานของ นับดาว และ...\" ชื่อเจ้าบ่าวอยู่หลังช่อดอกไม้ ซึ่งหนักมาก ยกไม่ขึ้น",
+            "en": "“Welcome to the wedding of Nubdao and...” The groom’s name is behind the bouquet, which is too heavy to move"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "groom",
+      "name": {
+        "th": "หน้าห้องจัดเลี้ยง",
+        "en": "Outside the ballroom"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "เพื่อนรัก!",
+            "en": "My dear friend!"
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-groom",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "11:24 น.",
+              "en": "11:24 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ชายที่คุณไม่เคยเห็นหน้ามาก่อน กอดคุณเหมือนเพิ่งกลับจากสงคราม",
+            "en": "A man you have never seen in your life hugs you as if you were both back from a war."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) แพ็กเกจพื้นฐาน สามชั่วโมง รวมน้ำตาหนึ่งครั้ง ตามที่ตกลงกันนะครับ",
+            "en": "(in your ear) Basic package. Three hours, one tear included. As agreed."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...น้ำตาของใคร",
+            "en": "...Whose tear?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต๊าย นี่เพื่อนเจ้าบ่าวเหรอจ๊ะ ป้าหามาทั้งงาน ยังไม่เจอเพื่อนเขาสักคนเลย",
+            "en": "Well! So you’re the best man, dear? I’ve been all round the room, and I haven’t found one friend of his yet."
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-jiw",
+                "spot": "right"
+              },
+              {
+                "who": "boss-groom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วสองคนนี้ รู้จักกันได้ยังไงจ๊ะ",
+            "en": "And how do you two know each other?"
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เจ้าบ่าวยังยิ้มอยู่ แต่จับแขนคุณแน่นขึ้นเรื่อยๆ",
+          "en": "The groom is still smiling. His grip on your arm is getting tighter."
+        },
+        "options": [
+          {
+            "id": "homework",
+            "label": {
+              "th": "นั่งติดกันตอนมอหนึ่ง เขาลอกการบ้านฉัน ผิดหมดทุกข้อ",
+              "en": "We sat together in year seven. He copied my homework. All of it was wrong"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ผิดทุกข้อเลยครับ! ...นั่งติดกัน... ดีจังเลยเนอะ",
+                "en": "Every single answer! ...We sat together... How nice."
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "born",
+            "label": {
+              "th": "เกิดห้องคลอดเดียวกัน ห่างกันสามนาที",
+              "en": "Same delivery room. Three minutes apart"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "งั้นคุณแม่เขาต้องจำหนูได้สิจ๊ะ... นั่งอยู่ตรงนั้นไง",
+                "en": "Then his mother will remember you, dear... She’s sitting right there."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "train",
+            "label": {
+              "th": "บนรถไฟฟ้า เขาลุกให้ป้านั่ง ฉันเลยรีบนั่งแทน",
+              "en": "On the train. He gave his seat to an old lady, and I got there first"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "รถไฟฟ้า! ใครพูดเรื่องรถไฟฟ้าครับ! ผมไม่เคยขึ้น!",
+                "en": "The train! Who said anything about trains? I’ve never been on one!"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "auntie-jiw",
+          "believed": {
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ซึ้งจังเลยจ้ะ... เดี๋ยวป้าไปเล่าต่อนะ ทั้งงานเลย",
+                "en": "That’s so touching, dear... I’ll just go and tell everybody."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "อ๋อจ้ะ... ป้าเชื่อจ้ะ (จดอะไรบางอย่าง)",
+                "en": "Of course, dear... I believe you. (writes something down)"
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table",
+      "name": {
+        "th": "โต๊ะแปด",
+        "en": "Table eight"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะแปดค่ะ เพื่อนเจ้าบ่าวทั้งโต๊ะ สิบคน ติดน้ำท่วมพร้อมกันทั้งสิบคน",
+            "en": "Table eight. The groom’s friends, all ten of them. All ten are stuck in the flood. At the same time."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-jiw",
+                "spot": "away"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเก้าอี้ว่าง สิบป้ายชื่อ ผ้าเช็ดปากพับเป็นหงส์สิบตัว มองหน้ากันเอง",
+            "en": "Ten empty chairs. Ten name cards. Ten napkins folded into swans, with nobody to look at but each other."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "แปลกนะจ๊ะ คนไม่มา แต่ซองมาครบสิบซอง ลายมือเดียวกันหมดเลย",
+            "en": "It’s funny, dear. The people aren’t here, but the envelopes are. All ten. All in one handwriting."
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-jiw",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คง... เรียนคัดลายมือที่เดียวกันค่ะ",
+            "en": "Maybe they... went to the same handwriting class."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่างคุณเอกมัยเนี่ย ทำงานอะไรเหรอจ๊ะ",
+            "en": "This Mr Ekkamai, for example. What does he do?"
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เฟิร์นมองคุณ ป้าจิ๋วมองคุณ หงส์สิบตัวมองคุณ",
+          "en": "Fern looks at you. Auntie Jiw looks at you. So do ten swans."
+        },
+        "options": [
+          {
+            "id": "transport",
+            "label": {
+              "th": "ขนส่งมวลชน คนขึ้นๆ ลงๆ เขาทั้งวัน",
+              "en": "Public transport. People get on and off him all day"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "ตายแล้ว... น่าสงสารจังเลยจ้ะ",
+                "en": "Goodness... The poor man."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["name-cards"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dentist",
+            "label": {
+              "th": "หมอฟัน แต่กลัวน้ำ วันนี้เลยหนักเป็นพิเศษ",
+              "en": "A dentist. Terrified of water. So today’s been very hard on him"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "หมอฟันกลัวน้ำ... แล้วเวลาคนไข้บ้วนปากล่ะจ๊ะ",
+                "en": "Afraid of water... So what does he do when they rinse?"
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-groom",
+            "label": {
+              "th": "เรื่องนี้ต้องถามเจ้าบ่าว เดี๋ยวฉันไปถามให้",
+              "en": "Only the groom would know. I’ll go and ask him"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "ข้างเวทีค่ะ... ถามให้ฉันด้วยนะคะ",
+                "en": "Next to the stage... Ask him for me, too."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toilet-now",
+            "label": {
+              "th": "ขอเข้าห้องน้ำก่อน ขอมาตั้งแต่สิบเอ็ดโมงยี่สิบแล้ว",
+              "en": "The toilet first. I’ve been asking since 11:20"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "ข้อเจ็ด... ห้องน้ำพนักงานค่ะ หลังโรงอาหาร ห้านาที!",
+                "en": "Point seven... Staff toilet. Behind the canteen. Five minutes!"
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "name-cards",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "ป้ายชื่อสิบใบ",
+            "en": "Ten name cards"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"คุณอโศก คุณพร้อมพงษ์ คุณทองหล่อ คุณเอกมัย คุณพระโขนง คุณอ่อนนุช...\" อ่านแล้วอยากลุกให้คนแก่นั่ง",
+            "en": "“Mr Asok. Mr Phrom Phong. Mr Thong Lo. Mr Ekkamai. Mr Phra Khanong. Mr On Nut...” Reading them, you feel you ought to give up your seat"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": {
+        "th": "โรงอาหารพนักงาน",
+        "en": "The staff canteen"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่นาทีต่อมา คุณเดินออกจากห้องน้ำ เป็นคนใหม่",
+            "en": "Four minutes later you walk out of the toilet a new person."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "card": {
+              "th": "11:33 น. · ในที่สุด",
+              "en": "11:33 AM · At last"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มากับงานคุณสามสิบห้าบาทเหรอ วันนี้เขาหล่อเนอะ",
+            "en": "You’re here with Mr Thirty-Five Baht? Doesn’t he look smart today?"
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณ... สามสิบห้าบาท",
+            "en": "Mr... Thirty-Five Baht?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าบ่าวไง เขามากินข้าวที่นี่ทุกเที่ยง สองปีแล้ว นึกว่าเป็นร้านข้าวแกง",
+            "en": "The groom. He’s had his lunch here every day for two years. He thinks it’s a curry shop."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครกล้าบอกหรอก วันแรกเขาชมแกงส้ม จนแม่ครัวร้องไห้",
+            "en": "Nobody had the heart. The first day, he said such nice things about the curry that Cook cried."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "sound": "chuckle",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาจำชื่อพวกเราไม่ได้สักคนนะ... แต่ลูกแม่บ้านสอบวันไหน เขาจำได้",
+            "en": "He can’t remember one of our names... But he knows which day the cleaner’s boy has his exam."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงยามเลื่อนจานข้าวมาให้คุณ ข้างๆ มีที่ว่างหนึ่งที่ กับช้อนที่วางรอไว้แล้ว",
+          "en": "The guard slides you a plate. Next to it there is one empty place, with a spoon already laid."
+        },
+        "options": [
+          {
+            "id": "his-name",
+            "label": {
+              "th": "แล้วลุงรู้ไหม ว่าเจ้าบ่าวชื่ออะไร",
+              "en": "So what is he called, the groom?"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "...เออ สองปี ไม่เคยถามเลย",
+                "en": "...You know, in two years, none of us ever asked."
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "upstairs",
+            "label": {
+              "th": "ทำไมลุงไม่ขึ้นไปนั่งข้างบน",
+              "en": "Why aren’t you all upstairs?"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครเชิญนี่... ใครเขาเชิญร้านข้าวแกงไปงานแต่ง",
+                "en": "We weren’t asked... Who invites a curry shop to his wedding?"
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "rice-first",
+            "label": {
+              "th": "ขอข้าวก่อนจานนึง เรื่องซึ้งไว้หลังของหวาน",
+              "en": "Lunch first. Save the touching part for dessert"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนเขาเป๊ะ จานนี้สามสิบห้าบาท",
+                "en": "That’s just what he’d say. Thirty-five baht."
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "jar",
+          "asset": "prop.money-bag",
+          "name": {
+            "th": "ถุงเงินในตู้กับข้าว",
+            "en": "The money bag in the cupboard"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ป้ายเขียนว่า \"ของคุณสามสิบห้าบาท 500 มื้อ = 17,500\" ข้างล่างมีอีกลายมือ: \"ใส่ซองให้เขาวันแต่ง... ถ้าเขาชวน\"",
+            "en": "The label says: “Mr 35 Baht. 500 lunches = 17,500.” Below, in another hand: “For his wedding envelope... if he asks us”"
+          },
+          "as": "paper",
+          "act": "open"
+        },
+        {
+          "id": "his-list",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "กระดาษที่เขาลืมไว้",
+            "en": "A note he left behind"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "\"ลุงยาม กาแฟ น้ำตาลสามก้อน / แม่ครัว เข่าซ้าย ห้ามยกของ / ลูกแม่บ้าน สอบวันพฤหัส\" ไม่มีชื่อสักชื่อ",
+            "en": "“Guard: coffee, three sugars. Cook: left knee, mustn’t lift. Cleaner’s boy: exam on Thursday.” Not one name"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "backstage",
+      "name": {
+        "th": "ห้องข้างเวที",
+        "en": "The room beside the stage"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "นั่งเลยครับ เพื่อนรัก... ช่วยดูบทของคุณให้หน่อย ผมเขียนเอง",
+            "en": "Do sit down, my dear friend... Would you look at your speech? I wrote it myself."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-groom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "11:33 น.",
+              "en": "11:33 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนการ์ดมีครึ่งบรรทัด \"เขาเป็นคน...\" กระดาษตรงนั้นบางเฉียบ เพราะถูกลบมาหลายสิบครั้ง",
+            "en": "There is half a line on the card. “He is a man who...” The paper there is worn thin. It has been rubbed out dozens of times."
+          },
+          "stage": {
+            "show": "prop.love-letter",
+            "music": "quiet",
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "สามอาทิตย์แล้วครับ... ผมไม่รู้ว่าคนอื่นเขามองเห็นอะไร",
+            "en": "I’ve been at it for three weeks... I don’t know what other people see."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วนับดาวล่ะ เห็นอะไร",
+            "en": "What does Nubdao see?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอว่าผมฟังเก่งครับ ...จริงๆ คือสองเดือนแรก ผมจำชื่อเธอไม่ได้ เลยไม่กล้าพูด",
+            "en": "She says I’m a good listener... The truth is, for two months I couldn’t remember her name, so I didn’t dare speak."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเลยท่องบนรถไฟฟ้าทุกเช้า... นับดาว นับดาว ทุกสถานี",
+            "en": "So I practised, on the train, every morning... Nubdao, Nubdao. At every station."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาหมุนการ์ดมาทางคุณ \"เขาเป็นคน...\" แล้วยื่นปากกาให้",
+          "en": "He turns the card towards you. “He is a man who...” Then he holds out the pen."
+        },
+        "options": [
+          {
+            "id": "chairs",
+            "label": {
+              "th": "\"...ที่เตรียมเก้าอี้ไว้ให้ แม้แต่คนที่ไม่มา\"",
+              "en": "“...who puts out a chair even for the people who aren’t coming”"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณครับ (ลบไม่ลง)",
+                "en": "...Thank you. (for once, he does not reach for the rubber)"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ironing",
+            "label": {
+              "th": "\"...ที่รีดเสื้อเก่งมาก\"",
+              "en": "“...who irons a very good shirt”"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "อันนี้ผมใช้ได้เลยครับ... เตารีดเป็นเรื่องจริง",
+                "en": "I can use that... The ironing part is true."
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "not-hired",
+            "label": {
+              "th": "พูดตรงๆ นะ ฉันไม่ใช่คนที่คุณจ้างมา",
+              "en": "I’ve got to be honest. I’m not the one you hired"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "ครับ ผมเริ่มสงสัยแล้ว แพ็กเกจพื้นฐานไม่น่าจะปวดห้องน้ำขนาดนี้",
+                "en": "Yes, I’d begun to wonder. The basic package shouldn’t need the toilet this badly."
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "boss-groom",
+          "believed": {
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "...ขออนุญาตจดนะครับ ช้าๆ ได้ไหม",
+                "en": "...May I write that down? Could you say it slowly?"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "ใจดีจังเลยครับ... แต่นั่นไม่ใช่ผมหรอก",
+                "en": "That’s very kind... But I don’t think that’s me."
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "train-map",
+          "asset": "prop.map-folded",
+          "name": {
+            "th": "แผนที่ในสูทเจ้าบ่าว",
+            "en": "The map from the groom’s jacket"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "แผนที่รถไฟฟ้า สายเดียว วงปากกาไว้สิบสถานีติดกัน ข้างสถานีเอกมัยเขียนว่า \"ใจดี ชอบตกปลา\"",
+            "en": "A map of one train line. Ten stations in a row are circled. Next to Ekkamai he has written: “Kind. Likes fishing”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "name": {
+        "th": "ประตูหน้าโรงแรม",
+        "en": "The front steps"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "กลางน้ำท่วมมีคนลุยมาคนหนึ่ง ชูมือข้างหนึ่งเหนือหัวมาตลอดทาง เหมือนมีคำถามสำคัญมาก",
+            "en": "Somebody is wading up the flooded street with one hand held high above his head, like a man with a very important question."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "card": {
+              "th": "11:45 น. · อีกสิบห้านาที",
+              "en": "11:45 AM · Fifteen minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับ ผมเพื่อนเจ้าบ่าว! รู้จักกันมา... (อ่านฝ่ามือ) ...สิบ... หมึกเลอะครับ",
+            "en": "Hello! I’m the best man! I’ve known him for... (reads his palm) ...ten... It’s smudged."
+          },
+          "who": "rider-best-man",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "rider-best-man",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "rider-best-man",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 70,
+                    "y": 0,
+                    "size": 86
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 102
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อนเจ้าบ่าว... อยู่ตรงนี้แล้วนี่คะ",
+            "en": "But the best man... is standing right here."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว ออเดอร์ซ้ำเหรอครับ ผมแพ็กเกจพื้นฐาน สามชั่วโมง รวมน้ำตาหนึ่งครั้ง",
+            "en": "Oh, was it ordered twice? I’m the basic package. Three hours, one tear included."
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แพ็กเกจ",
+            "en": "...Package."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจิ๋วกำลังเดินมาทางประตู สมุดจดเปิดอยู่แล้ว",
+          "en": "Auntie Jiw is heading for the door with her notebook already open."
+        },
+        "options": [
+          {
+            "id": "split",
+            "label": {
+              "th": "แบ่งกัน ฉันพูด คุณร้องไห้",
+              "en": "Let’s split it. I talk, you cry"
+            },
+            "next": "fern",
+            "reply": {
+              "say": {
+                "th": "ดีเลยครับ ผมถนัดร้องไห้ พูดมันมีเรตเพิ่ม",
+                "en": "Suits me. I’m good at crying. Talking’s extra."
+              },
+              "who": "rider-best-man",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thong-lo",
+            "label": {
+              "th": "คุณทองหล่อ! มาแล้วเหรอ! โต๊ะแปดทางนี้",
+              "en": "Mr Thong Lo! You made it! Table eight’s this way"
+            },
+            "next": "fern",
+            "reply": {
+              "say": {
+                "th": "ใครครับ... อ๋อ! ผม! ทองหล่อ! ...มีกุ้งมังกรไหมครับ",
+                "en": "Who? ...Oh! Me! Thong Lo! ...Is there lobster?"
+              },
+              "who": "rider-best-man",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "towel",
+            "label": {
+              "th": "เข้ามาก่อนเถอะ เปียกหมดแล้ว เดี๋ยวค่อยคิดว่าใครเป็นใคร",
+              "en": "Come in, you’re soaked. We’ll work out who’s who later"
+            },
+            "next": "fern",
+            "reply": {
+              "say": {
+                "th": "...ไม่เคยมีลูกค้าให้ผ้าเช็ดตัวเลยครับ",
+                "en": "...No customer’s ever given me a towel before."
+              },
+              "who": "rider-best-man",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fern",
+      "name": {
+        "th": "หลังช่อดอกไม้ช่อใหญ่",
+        "en": "Behind the big bouquet"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง... ถ้าคนนั้นคือเพื่อนเจ้าบ่าว",
+            "en": "One... if that’s the best man."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสอง... แล้วคุณคือใครคะ",
+            "en": "Two... then who are you?"
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นครั้งแรกของวันที่เธอไม่มีข้อสาม",
+            "en": "For the first time today, she has no point three."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท้องเธอร้องดังมาก ทั้งสองคนทำเป็นไม่ได้ยิน",
+          "en": "Her stomach gives a very loud growl. You both pretend not to hear it."
+        },
+        "options": [
+          {
+            "id": "told-you",
+            "label": {
+              "th": "บอกตั้งแต่แรกแล้ว ฉันแค่มาเข้าห้องน้ำ",
+              "en": "I did tell you. I only came in for the toilet"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "...คุณพูดจริงเหรอคะ! ฉันจดไว้ด้วย! ฉันนึกว่ามุก!",
+                "en": "...That was TRUE? I wrote it down! I thought it was a joke!"
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fern": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["just-toilet"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bread",
+            "label": {
+              "th": "คนที่มีขนมปังอยู่ในกระเป๋าหนึ่งก้อน กินก่อน แล้วค่อยโกรธ",
+              "en": "Somebody with a bread roll in their pocket. Eat first. Then be angry"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยว) ...ข้อสาม ฉันโกรธมากค่ะ (เคี้ยว) ข้อสี่ มีอีกไหมคะ",
+                "en": "(chewing) ...Three: I’m furious. (chewing) Four: is there another one?"
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "spare",
+            "label": {
+              "th": "อะไหล่ งานใหญ่ขนาดนี้ต้องมีสำรอง",
+              "en": "The spare. A wedding this size needs a backup"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "...งั้นฉันขออะไหล่ตัวเองด้วยหนึ่งคนค่ะ",
+                "en": "...Then I’d like a spare one of me, please."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-now",
+            "label": {
+              "th": "คนที่กำลังจะเดินออกประตูหมุนนั่น",
+              "en": "Somebody who’s about to walk out of that revolving door"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "อีกสิบนาทีเที่ยงค่ะ... ประตูมันหมุนกลับมาที่เดิมนะคะ",
+                "en": "It’s ten to twelve... That door does go all the way round, you know."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "fern-maid-of-honor",
+          "believed": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "...ข้อสาม ฉันเชื่อคุณค่ะ ไม่รู้ทำไม",
+                "en": "...Three: I believe you. I’ve no idea why."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fern": 4
+            }
+          },
+          "doubted": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "ข้อสาม ฉันจะโมโหตอนบ่ายสองค่ะ ตอนนี้ไม่มีเวลา",
+                "en": "Three: I’ll be angry at two o’clock. I haven’t got time now."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "ด่านกั้นประตูทอง",
+        "en": "The golden gate"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนถึงห้องเจ้าสาวต้องผ่านประตูทอง คือสร้อยหนึ่งเส้น กับญาติผู้หญิงหนึ่งคนที่ไม่ยอมใคร",
+            "en": "Nobody reaches the bride without passing the golden gate. It is one gold chain, held by one aunt who has never lost."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "11:49 น.",
+              "en": "11:49 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ด่านนี้ป้าไม่เอาซองจ้ะ ป้าเอาคำตอบ",
+            "en": "This gate doesn’t take envelopes, dear. It takes answers."
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-jiw",
+                "spot": "right"
+              },
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "back-right"
+              },
+              {
+                "who": "boss-groom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่ถือสร้อยกับป้าอยู่เนี่ย ชื่ออะไรจ๊ะ เจอกันมาตั้งปีนึงแล้วนะ",
+            "en": "The young lady holding the other end. What’s her name? You’ve known her a whole year."
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "shots": ["whip"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เพื่อนรัก",
+            "en": "...My dear friend."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเรียกฉันแบบนี้ตั้งแต่วันแรกแล้วค่ะ ฉันนึกว่าเขาให้เกียรติ",
+            "en": "He’s called me that since the day we met. I took it as an honour."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอ... ดื่มกาแฟไม่ใส่นม แพ้เกสรดอกไม้ แต่จัดดอกไม้เองทั้งงาน แล้วก็ร้องไห้ตอนดูโฆษณาประกันครับ",
+            "en": "She... takes her coffee black. Pollen makes her sneeze, and she did every flower in this building herself. And she cries at insurance adverts."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันไม่เคยบอกใครเลยนะ เรื่องโฆษณา",
+            "en": "...I’ve never told anybody about the adverts."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจิ๋วไม่ปล่อยสร้อย เจ้าบ่าวมองมาที่คุณ เขาขาดไปแค่คำเดียว",
+          "en": "Auntie Jiw does not let go of the chain. The groom looks at you. He is short of a single word."
+        },
+        "options": [
+          {
+            "id": "whisper-fern",
+            "label": {
+              "th": "(ไอ) เฟิร์น (ไอ)",
+              "en": "(cough) Fern (cough)"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "เฟิ... เฟอร์นิเจอร์!",
+                "en": "Fer... Furniture!"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "enough",
+            "label": {
+              "th": "ป้า ชื่อใครๆ ก็จำได้ แต่เรื่องโฆษณาน่ะ มีเขารู้คนเดียว",
+              "en": "Auntie, anybody can learn a name. He’s the only one who knew about the adverts"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "...ลุงแกก็จำวันเกิดป้าไม่ได้จ้ะ แต่จำได้ว่าป้ากลัวฟ้าร้อง (ปล่อยสร้อย)",
+                "en": "...My old man never knew my birthday, dear. But he knew I was afraid of thunder. (lets go of the chain)"
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "crawl",
+            "label": {
+              "th": "เจ้าบ่าว ก้ม ลอดใต้สร้อยไปเลย ฉันล่อไว้ให้",
+              "en": "Groom. Duck. Go under the chain. I’ll keep her talking"
+            },
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "กรี๊ด! ขี้โกงจ้ะ! ...ผ่าน! ป้าชอบ!",
+                "en": "Eek! That’s cheating! ...You may pass! I like it!"
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "auntie-jiw",
+          "believed": {
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "พูดเข้าท่าจ้ะ... ผ่าน",
+                "en": "Nicely put, dear... You may pass."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "bride",
+            "reply": {
+              "say": {
+                "th": "ไม่ผ่านจ้ะ... แต่ป้าเมื่อยแขนแล้ว",
+                "en": "You don’t pass, dear... But my arm’s tired."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "bride-door",
+          "asset": "prop.door-ajar",
+          "name": {
+            "th": "ประตูห้องเจ้าสาว",
+            "en": "The bride’s door"
+          },
+          "x": 19,
+          "y": 90,
+          "size": 26,
+          "note": {
+            "th": "เสียงผู้หญิงกระซิบ ดังได้ยินไปถึงลิฟต์: \"คุณเอกมัย... เอกมัย!\" แล้วก็หัวเราะอยู่คนเดียวนานมาก",
+            "en": "A woman is whispering, so loudly that they can hear it in the lift: “Mr Ekkamai... EKKAMAI!” Then she laughs, all by herself, for a long time"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "bride",
+      "name": {
+        "th": "หลังประตูทอง",
+        "en": "Past the golden gate"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "นี่เหรอเพื่อนเขา!",
+            "en": "So THIS is his friend!"
+          },
+          "who": "bride-nubdao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "stand": [
+              {
+                "who": "bride-nubdao",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "11:54 น.",
+              "en": "11:54 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่มีเพื่อน! ฉันรู้มาตั้งนานแล้ว!",
+            "en": "He hasn’t GOT any friends! I’ve known for ages!"
+          },
+          "who": "bride-nubdao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นับดาว เบาๆ แขกได้ยินถึงลานจอดรถแล้ว",
+            "en": "Nubdao, quietly. They can hear you in the car park."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่ฉันกระซิบอยู่!",
+            "en": "I AM whispering!"
+          },
+          "who": "bride-nubdao",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่จำชื่อใครไม่ได้เลยสักคน... นั่งแต่งชื่อมาให้ฉันตั้งสิบชื่อ",
+            "en": "A man who can’t remember one single name... sat down and made up ten of them. For me."
+          },
+          "who": "bride-nubdao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-nubdao",
+                "spot": "centre"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอกำช่อดอกไม้แน่นจนก้านหัก เหมือนมีคำถามแต่ไม่กล้าถามเบาๆ",
+          "en": "She grips the bouquet until a stem snaps. There is something she wants from you, and she does not know how to ask it softly."
+        },
+        "options": [
+          {
+            "id": "why-him",
+            "label": {
+              "th": "แล้วแต่งกับเขาทำไม",
+              "en": "So why are you marrying him?"
+            },
+            "next": "speech",
+            "reply": {
+              "say": {
+                "th": "เขาเรียกคนทั้งโลกว่าเพื่อนรัก! แต่เขาเรียกฉันว่านับดาว!",
+                "en": "He calls the whole world “my dear friend”! But he calls ME Nubdao!"
+              },
+              "who": "bride-nubdao",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "what-say",
+            "label": {
+              "th": "อยากให้ฉันพูดอะไรบนเวที",
+              "en": "What do you want me to say up there?"
+            },
+            "next": "speech",
+            "reply": {
+              "say": {
+                "th": "อะไรก็ได้ ที่คนจะปรบมือให้เขา! เขาไม่เคยได้!",
+                "en": "Anything that’ll make them clap for him! Nobody ever has!"
+              },
+              "who": "bride-nubdao",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "secret-safe",
+            "label": {
+              "th": "ฉันจะไม่บอกเขาว่าคุณรู้ เสียงคุณบอกไปแล้ว",
+              "en": "I won’t tell him that you know. Your voice already has"
+            },
+            "next": "speech",
+            "reply": {
+              "say": {
+                "th": "ดี! ถ้าบอก ฉันฟาดด้วยช่อนี้! ...ขอบใจนะ!",
+                "en": "Good! If you do, I’ll hit you with this! ...THANK YOU!"
+              },
+              "who": "bride-nubdao",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "speech",
+      "name": {
+        "th": "เที่ยงตรง",
+        "en": "Noon"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "แขกสามร้อยคน ไมโครโฟนหนึ่งตัว โต๊ะแปดมีคนเปียกๆ นั่งอยู่คนเดียว กับหงส์เก้าตัว",
+            "en": "Three hundred guests. One microphone. At table eight, one wet man and nine swans."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "boss-groom",
+                "spot": "back"
+              },
+              {
+                "who": "bride-nubdao",
+                "spot": "back-right"
+              },
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "far-left"
+              }
+            ],
+            "card": {
+              "th": "12:00 น.",
+              "en": "12:00 noon"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขยับปาก) ข้อเดียวค่ะ... หายใจ",
+            "en": "(just her lips) Only one point... Breathe."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮือ... ฮือออ!",
+            "en": "Boo... hoo-hoo-HOO!"
+          },
+          "who": "rider-best-man",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "rider-best-man",
+                "spot": "right"
+              },
+              {
+                "who": "bride-nubdao",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "sound": "sob",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันยังไม่ได้พูดเลยนะ",
+            "en": "I haven’t said anything yet."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครบหนึ่งครั้งแล้วครับ (นั่งลง)",
+            "en": "That’s the one tear. (sits down)"
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมโครโฟนหอน เจ้าบ่าวยืดตัวตรง เหมือนรอฟังผลสอบ",
+          "en": "The microphone squeals. The groom sits up straight, like a boy waiting for his marks."
+        },
+        "options": [
+          {
+            "id": "who-chairs",
+            "label": {
+              "th": "\"เขาเป็นคนที่เตรียมเก้าอี้ไว้ให้ แม้แต่คนที่ไม่มา\"",
+              "en": "“He is a man who puts out a chair even for the people who aren’t coming”"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "(พับการ์ดใบนั้น เก็บใส่กระเป๋าเสื้อ)",
+                "en": "(folds the little card and puts it in his breast pocket)"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["chairs"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "remembers",
+            "label": {
+              "th": "\"เขาจำชื่อคุณไม่ได้หรอก แต่เขาจำได้ว่าคุณเจ็บเข่าข้างไหน\"",
+              "en": "“He won’t know your name. But he’ll know which of your knees hurts”"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "ข้างซ้าย! ของฉันข้างซ้าย! เขาจำได้!",
+                "en": "The LEFT one! Mine’s the LEFT! He KNOWS!"
+              },
+              "who": "bride-nubdao",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "forty-minutes",
+            "label": {
+              "th": "\"ฉันรู้จักเจ้าบ่าวมานานมาก... สี่สิบนาทีเต็ม\"",
+              "en": "“I’ve known the groom for a very long time... Forty whole minutes”"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "ทั้งห้องหัวเราะลั่น นึกว่าเป็นมุก มีเจ้าบ่าวคนเดียวที่ก้มหน้าหัวเราะช้ากว่าคนอื่น",
+                "en": "The room roars. They think it is a joke. Only the groom laughs a moment later than the rest, looking down."
+              }
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "lobster",
+            "label": {
+              "th": "\"ก่อนอื่น... กุ้งมังกรพร้อมหรือยัง\"",
+              "en": "“First of all... is the lobster ready?”"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "เสียงปรบมือถล่มทลาย ครั้งแรกในประวัติศาสตร์ที่คำอวยพรสั้นขนาดนี้",
+                "en": "Thunderous applause. No wedding speech in history has ever come to the point so fast."
+              }
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "name": {
+        "th": "กลางห้องจัดเลี้ยง",
+        "en": "The middle of the ballroom"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าขอถามหน่อยจ้ะ",
+            "en": "May I ask something, dear?"
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-jiw",
+                "spot": "centre"
+              },
+              {
+                "who": "boss-groom",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเพื่อนเจ้าบ่าวไปไหนหมดล่ะจ๊ะ โต๊ะแปดน่ะ... มีคนมาคนเดียว แล้วก็กินของเก้าคนไปแล้วด้วย",
+            "en": "Where are all his friends? Table eight, I mean... One man came, and he’s already eaten for nine."
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากเต็ม) ทองหล่อครับ",
+            "en": "(mouth full) Thong Lo."
+          },
+          "who": "rider-best-man",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-best-man",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามร้อยคนหันไปมองเก้าอี้ว่าง เจ้าบ่าวยังยิ้มอยู่ นิ้วเขารีดรอยยับบนผ้าปูโต๊ะ ทั้งที่มันไม่มี",
+            "en": "Three hundred heads turn to the empty chairs. The groom goes on smiling. With one finger he smooths a crease out of the tablecloth. There is no crease."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมโครโฟนยังอยู่ในมือคุณ",
+          "en": "You are still holding the microphone."
+        },
+        "options": [
+          {
+            "id": "doors",
+            "label": {
+              "th": "อยู่หลังประตูครัวนั่น เปิดเลย",
+              "en": "They’re behind that kitchen door. Open it"
+            },
+            "next": "full",
+            "reply": {
+              "say": {
+                "th": "หลังประตู... ครัวเหรอจ๊ะ",
+                "en": "Behind the... kitchen door?"
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["jar"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "between",
+            "label": {
+              "th": "คุณอโศกติดอยู่ที่พร้อมพงษ์ คุณพร้อมพงษ์ติดอยู่ที่ทองหล่อ",
+              "en": "Mr Asok’s stuck at Phrom Phong. Mr Phrom Phong’s stuck at Thong Lo"
+            },
+            "next": "answer",
+            "reply": {
+              "say": {
+                "th": "เงียบไปสามวินาที แล้วโต๊ะสิบสองก็เริ่มนับสถานีด้วยนิ้ว",
+                "en": "Three seconds of silence. Then table twelve begins to count stations on its fingers."
+              }
+            },
+            "change": {
+              "cover": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["name-cards"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ten-people",
+            "label": {
+              "th": "โต๊ะแปดมีฉัน ฉันหิวเท่าสิบคน",
+              "en": "Table eight’s got me. And I’m hungry enough for ten"
+            },
+            "next": "answer",
+            "reply": {
+              "say": {
+                "th": "คุณลงไปนั่งโต๊ะแปด หงส์ผ้าเช็ดปากล้มไปหนึ่งตัว",
+                "en": "You go and sit down at table eight. One of the swans falls over."
+              }
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nobody",
+            "label": {
+              "th": "ไม่มีใครเลย แม้แต่ฉันก็แค่มาเข้าห้องน้ำ",
+              "en": "There’s nobody. Even I only came in for the toilet"
+            },
+            "next": "answer",
+            "reply": {
+              "say": {
+                "th": "...ป้าว่าแล้ว (ปิดสมุด) ...แต่ป้าไม่น่าถามเลย",
+                "en": "...I knew it. (closes her notebook) ...I do wish I hadn’t asked."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "auntie-jiw",
+          "believed": {
+            "next": "answer",
+            "reply": {
+              "say": {
+                "th": "งั้นป้านั่งโต๊ะแปดด้วยคนจ้ะ โต๊ะป้ามีแต่ญาติ",
+                "en": "Then I’m coming to sit at table eight, dear. Mine’s nothing but relatives."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "answer",
+            "reply": {
+              "say": {
+                "th": "จ้ะ... ป้าจะไม่ถามต่อแล้วจ้ะ",
+                "en": "Yes, dear... I won’t ask any more."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "full",
+      "name": {
+        "th": "ประตูครัวเปิด",
+        "en": "The kitchen door opens"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "เอ่อ... พวกผมแค่ยกจานขึ้นมาครับ",
+            "en": "Um... We’ve only come up with the plates."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว... วันนี้ร้านปิดเหรอครับ",
+            "en": "Oh... is the restaurant closed today?"
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-groom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นไม่ใช่ร้านครับ มันคือโรงอาหารพนักงาน",
+            "en": "It isn’t a restaurant. It’s the staff canteen."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สองปีเลยเหรอครับ",
+            "en": "...For two years?"
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ครัวตักข้าวเผื่อไว้ให้ทุกวัน วันไหนคุณไม่มา ไม่มีใครเริ่มกินก่อนเลย",
+            "en": "Cook puts your plate out every day. When you’re late, none of us will start."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "left"
+              }
+            ],
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ครัว แม่บ้าน คนล้างจาน ลูกแม่บ้านที่เพิ่งสอบเสร็จ เก้าคนพอดี หงส์ผ้าเช็ดปากก็เหลือเก้าตัว",
+            "en": "The cook. The cleaner. The dishwashers. The cleaner’s boy, straight from his exam. Nine of them. And there are nine swans left."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["pan"],
+            "ms": 5000
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งสองฝั่งยืนยิ้มให้กัน ไม่มีใครรู้ว่าต้องเริ่มยังไง",
+          "en": "Both sides stand there and beam at each other. Nobody knows how to begin."
+        },
+        "options": [
+          {
+            "id": "names",
+            "label": {
+              "th": "แนะนำตัวกันก่อนดีไหม ทีละคน ช้าๆ",
+              "en": "How about names? One at a time. Slowly"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หยิบปากกา) ...ผมขอจดนะครับ",
+                "en": "(takes out a pen) ...May I write them down?"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sit-eat",
+            "label": {
+              "th": "นั่งเลย กุ้งมังกรจะเย็นแล้ว วันนี้ไม่ต้องจ่ายสามสิบห้าบาท",
+              "en": "Sit down, the lobster’s getting cold. And today it isn’t thirty-five baht"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ครับ ต้องจ่าย เดี๋ยวนิสัยเสีย",
+                "en": "Oh no, he pays. We don’t want to spoil him."
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer",
+      "name": {
+        "th": "เจ้าบ่าวขอไมโครโฟน",
+        "en": "The groom asks for the microphone"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมย้ายโรงเรียนเก้าครั้งครับ ปีละสามสิบชื่อ... พออายุสิบสอง ผมเลยเลิกจำ",
+            "en": "I changed school nine times. Thirty new names a year... When I was twelve, I stopped learning them."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-groom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะแปด... ผมแต่งขึ้นเองบนรถไฟฟ้าครับ ขอโทษครับ",
+            "en": "Table eight... I made it up on the train. I’m sorry."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันรู้แล้ว! รู้ตั้งแต่เอกมัย! ไม่มีใครชื่อเอกมัย!",
+            "en": "I KNOW! I’ve known since EKKAMAI! Nobody’s called EKKAMAI!"
+          },
+          "who": "bride-nubdao",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "stand": [
+              {
+                "who": "bride-nubdao",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สามีป้าชื่อเอกมัยจ้ะ",
+            "en": "...My husband was called Ekkamai, dear."
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-jiw",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็เพราะคุณไม่มีใครไง ฉันถึงมา! จะได้มีคนนึง!",
+            "en": "You had NOBODY! That’s why I CAME! So you’d have ONE!"
+          },
+          "who": "bride-nubdao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-nubdao",
+                "spot": "near"
+              },
+              {
+                "who": "auntie-jiw",
+                "spot": "away"
+              }
+            ],
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครขยับ เจ้าบ่าวมองนับดาว แล้วหันมามองคุณ",
+          "en": "Nobody moves. The groom looks at Nubdao. Then he looks at you."
+        },
+        "options": [
+          {
+            "id": "second-name",
+            "label": {
+              "th": "งั้นจำเพิ่มอีกสักชื่อไหม ของฉันสั้นมาก",
+              "en": "Could you manage one more? Mine’s very short"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ขอยืมปากกาหน่อยครับ",
+                "en": "...Could somebody lend me a pen?"
+              },
+              "who": "boss-groom",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "clap",
+            "label": {
+              "th": "ปรบมือสิ รออะไรกันอยู่",
+              "en": "Well, clap! What are you all waiting for?"
+            },
+            "next": "book",
+            "reply": {
+              "say": {
+                "th": "เริ่มจากโต๊ะแปด หนึ่งคน แล้วสามร้อย เจ้าบ่าวหันไปมองข้างหลัง นึกว่าปรบให้คนอื่น",
+                "en": "It begins at table eight, with one man. Then three hundred. The groom looks behind him to see who it is for."
+              }
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-ekkamai",
+            "label": {
+              "th": "แด่คุณเอกมัย ทั้งสองคน",
+              "en": "To Mr Ekkamai. Both of them"
+            },
+            "next": "book",
+            "reply": {
+              "say": {
+                "th": "(ยกแก้ว) ...เขาก็ชอบตกปลาจ้ะ",
+                "en": "(raises her glass) ...He liked fishing, too."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "book",
+      "name": {
+        "th": "โต๊ะลงทะเบียน",
+        "en": "The registration table"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนกลับ เซ็นสมุดให้ป้าด้วยจ้ะ เหลือช่องเดียว \"ความสัมพันธ์กับเจ้าบ่าว\"",
+            "en": "Sign the book before you go, dear. There’s just one box left. “Relationship to the groom.”"
+          },
+          "who": "auntie-jiw",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "14:00 น.",
+              "en": "2:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปลดเข็มกลัดจากอกคุณ) ...ดอกไม้คืนได้แล้วค่ะ งานจบแล้ว",
+            "en": "(unpins the flower from your chest) ...You can give this back now. It’s over."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "near"
+              },
+              {
+                "who": "auntie-jiw",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง ถนนแห้งแล้ว ข้อสอง... ไม่มีค่ะ",
+            "en": "One: the street’s dry. Two... no. That’s all."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              }
+            ],
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาอยู่ในมือคุณ ช่องว่างยาวพอดีหนึ่งบรรทัด",
+          "en": "The pen is in your hand. The box is exactly one line long."
+        },
+        "options": [
+          {
+            "id": "with-fern",
+            "label": {
+              "th": "\"มากับเฟิร์น\"",
+              "en": "“With Fern”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ตัวสะกดถูกด้วยค่ะ",
+                "en": "...You’ve even spelt it right."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fern": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hourly",
+            "label": {
+              "th": "\"เพื่อน รายชั่วโมง\"",
+              "en": "“Friend, paid by the hour”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ชะโงกมาดู) ...ขอนามบัตรหน่อยครับ",
+                "en": "(looking over your shoulder) ...Have you got a business card?"
+              },
+              "who": "rider-best-man",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "toilet-guest",
+            "label": {
+              "th": "\"คนมาเข้าห้องน้ำ\"",
+              "en": "“Came in for the toilet”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ป้าว่าเป็นคนเดียวในสมุดที่พูดจริงนะจ๊ะ",
+                "en": "I’d say you’re the only honest one in the book, dear."
+              },
+              "who": "auntie-jiw",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "fern-maid-of-honor",
+    "backdrop": "backdrop.wedding"
+  },
+  "endings": [
+    {
+      "id": "table-full",
+      "title": {
+        "th": "โต๊ะแปด เต็มแล้ว",
+        "en": "Table Eight Is Full"
+      },
+      "text": {
+        "th": "พวกเขาเอาซองมาให้ หนา 17,500 บาท เจ้าบ่าวนับไม่ออกว่าทำไมมันลงตัวกับห้าร้อยมื้อพอดี ลุงยามได้กาแฟ น้ำตาลสามก้อน โดยไม่ต้องสั่ง แล้วก็มีใครคนหนึ่งนึกขึ้นได้ว่าสองปีมานี้ ลืมถามเรื่องหนึ่งไป",
+        "en": "They have brought an envelope, 17,500 baht thick. He cannot think why it comes to exactly five hundred lunches. The guard is given a coffee, three sugars, without asking for it. And then somebody remembers that in two years there is one thing they never asked."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมชื่อช่วยครับ... แล้วคุณล่ะ",
+            "en": "I’m Chuay... What’s your name?"
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมชื่อพลครับ",
+            "en": "...My name’s Phon."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["doors"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "second",
+      "title": {
+        "th": "ชื่อที่สอง",
+        "en": "The Second Name"
+      },
+      "text": {
+        "th": "เขาจดชื่อคุณไว้บนฝ่ามือ แล้วไม่ยอมล้างมือข้างนั้นทั้งวัน สามอาทิตย์ต่อมา บนรถไฟฟ้า สถานีเอกมัย มีคนตะโกนเรียกชื่อคุณเต็มเสียงจากอีกฝั่งของชานชาลา คนหันมามองทั้งสถานี เขายืนโบกมือ ภูมิใจมาก",
+        "en": "He writes your name on his palm and will not wash that hand all day. Three weeks later, at Ekkamai station, somebody shouts your name across the platform at the top of his voice. Everybody turns round. There he stands, waving, extremely proud."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ก้มมองฝ่ามือ แล้วยิ้ม) ...ไม่ต้องดูแล้วครับ",
+            "en": "(looks at his palm, and smiles) ...I don’t have to look any more."
+          },
+          "who": "boss-groom",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "ms": 4400,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["second-name"]
+      },
+      "backdrop": "backdrop.skytrain-platform"
+    },
+    {
+      "id": "no-point-three",
+      "title": {
+        "th": "ไม่มีข้อสาม",
+        "en": "No Point Three"
+      },
+      "text": {
+        "th": "บ่ายสองโมงครึ่ง ห้องจัดเลี้ยงว่างแล้ว เฟิร์นนั่งขัดสมาธิบนพื้น แกะกุ้งมังกรด้วยมือเปล่า กระดานวางคว่ำอยู่ข้างๆ คุณ เป็นครั้งแรกตั้งแต่เมื่อวานที่ไม่มีอะไรอยู่ในรายการ",
+        "en": "Half past two. The ballroom is empty. Fern sits cross-legged on the floor, taking a lobster apart with her bare hands. Her clipboard lies face down beside you. For the first time since yesterday, there is nothing on the list."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง อร่อยมาก ข้อสอง... อย่าเพิ่งกลับนะคะ",
+            "en": "One: this is delicious. Two... don’t go just yet."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "ms": 4400,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "fern",
+            "min": 5
+          }
+        ],
+        "picked": ["with-fern"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "agency",
+      "title": {
+        "th": "บริษัท เพื่อนเฉพาะกิจ จำกัด",
+        "en": "Friends at Short Notice, Ltd."
+      },
+      "text": {
+        "th": "ป้าจิ๋วเล่าไปทั้งจังหวัด สามเดือนต่อมา คุณกับคนที่มาสายมีสำนักงาน มีนามบัตร และมีโปรโมชัน \"จองเพื่อนสองคน แถมน้ำตาหนึ่งครั้ง\" ลูกค้าประจำอันดับหนึ่งคือป้าจิ๋ว จองทุกวันอาทิตย์ ให้มานั่งตกปลาด้วย",
+        "en": "Auntie Jiw has told the entire province. Three months later you and the late arrival have an office, business cards and a special offer: “Book two friends, get one tear free.” Your best customer is Auntie Jiw. She books you every Sunday, to come fishing."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(อ่านฝ่ามือ) งานใหม่ครับ... งานศพ ห้ามปรบมือ",
+            "en": "(reads his palm) New job... It’s a funeral. No clapping."
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "cover",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.startup-stage"
+    },
+    {
+      "id": "whoever",
+      "title": {
+        "th": "ถึงใครก็ตามที่มา",
+        "en": "To Whoever Comes"
+      },
+      "text": {
+        "th": "คุณเดินออกประตูหมุน ถนนแห้งแล้ว ไม่มีใครเรียกไว้ ที่ป้ายรถเมล์คุณเพิ่งเห็นว่าริบบิ้นยังติดอยู่ในกระเป๋า ด้านหลังมีลายมือเจ้าบ่าว เขียนไว้ตั้งแต่ก่อนคุณมา \"ถึงใครก็ตามที่มา ขอบคุณครับ\"",
+        "en": "You walk out through the revolving door. The street is dry. Nobody calls you back. At the bus stop you find the ribbon in your pocket. On the back is the groom’s handwriting, from before you ever came: “To whoever comes: thank you.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ตะโกนตามหลังมา) ข้อสุดท้าย! คุณชื่ออะไรคะ!",
+            "en": "(running after you) Last point! What’s your NAME?"
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "ms": 4400,
+            "voice": {
+              "tone": "shout",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.flooded-street"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ห้องน้ำ",
+        "en": "toilet"
+      },
+      {
+        "th": "น้ำท่วม",
+        "en": "flood"
+      },
+      {
+        "th": "กุ้งมังกร",
+        "en": "lobster"
+      },
+      {
+        "th": "โต๊ะแปด",
+        "en": "table eight"
+      },
+      {
+        "th": "ไมโครโฟน",
+        "en": "microphone"
+      }
+    ],
+    "banned": [
+      {
+        "th": "จำไม่ได้",
+        "en": "forgot"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ความลับ",
+        "en": "secret"
+      },
+      {
+        "th": "จ้าง",
+        "en": "hired"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "table-full": {
+      "th": "มีคนเก็บที่นั่งไว้ให้เขามาสองปีแล้ว ใกล้ห้องน้ำนิดเดียว",
+      "en": "Somebody has been keeping a seat for him for two years. Not far from the toilet"
+    },
+    "second": {
+      "th": "เขาจำได้แค่ชื่อเดียว ลองชวนให้จำอีกชื่อ",
+      "en": "He only knows one name. Offer him another"
+    },
+    "no-point-three": {
+      "th": "มีคนหนึ่งในงานนี้ที่ยังไม่ได้กินอะไรเลย",
+      "en": "One person at this wedding still has not eaten"
+    },
+    "agency": {
+      "th": "เนียนให้สุด จนคนอยากจ้าง",
+      "en": "Be so convincing that people want to hire you"
+    },
+    "whoever": {
+      "th": "มาเพราะห้องน้ำ กลับไปแค่เพราะถนนแห้ง",
+      "en": "Come for the toilet, and leave because the street is dry"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-wedding-envelope-hundred",
+    "line": {
+      "th": "ป้าจิ๋วนับซองเสร็จแล้ว ขาดไปซองหนึ่ง แต่เกินมาหนึ่งซอง บางมาก ไม่มีชื่อ เธอยกขึ้นส่องไฟ",
+      "en": "Auntie Jiw has finished counting the envelopes. One is missing, and there is one too many. It is very thin, and has no name on it. She holds it up to the light"
+    }
+  }
+}

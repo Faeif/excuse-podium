@@ -1,0 +1,2956 @@
+{
+  "title": {
+    "th": "คลิปผีคาราโอเกะที่ผีตัวจริงขอเครดิต",
+    "en": "The Fake Karaoke Ghost Clip the Real Ghost Wants Credit For"
+  },
+  "tagline": {
+    "th": "ออกสดทั้งประเทศ มีคุณคนเดียวที่ได้ยินเธอ",
+    "en": "Live to the whole country, and only you can hear her"
+  },
+  "synopsis": {
+    "th": "คลิปผีที่คุณถ่ายเล่นกับเพื่อนมีคนดูสิบล้าน คืนนี้รายการข่าวเชิญไปออกสด อีกแปดนาทีจะเริ่ม แล้วเสียงผู้หญิงในหูฟังก็บอกว่า คุณร้องคีย์ผิด",
+    "en": "Your home-made ghost clip has ten million views, and tonight the news wants you live. Eight minutes to go. Then a woman’s voice in your earpiece says: wrong key."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "ghost-diva-orn",
+      "name": {
+        "th": "พี่อรดา นักร้องห้องเจ็ด",
+        "en": "Orada of Room Seven"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "ผีนักร้องประจำห้องเจ็ด ลากเสียงยาว มั่นใจเรื่องคีย์ที่สุดในโลก มีแต่คุณที่ได้ยินเธอ",
+        "en": "The resident ghost of room seven. Draws out her vowels, and is never wrong about a key. Only you can hear her"
+      },
+      "secret": {
+        "th": "บอกทุกคนว่ามาทวงเครดิต",
+        "en": "She tells everybody that she has come about the credit"
+      }
+    },
+    {
+      "id": "ally-dome",
+      "name": {
+        "th": "โดม ช่างตัดต่อ",
+        "en": "Dome the Editor"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "เพื่อนคุณ หลับได้ทุกที่รวมทั้งหน้ากล้อง คุยเป็นศัพท์ตัดต่อ",
+        "en": "Your friend. Can sleep anywhere, on camera included. Talks in editing terms"
+      },
+      "secret": {
+        "th": "เขาคือผีในคลิป เสียงร้องก็เขา เสียงหาวก็เขา",
+        "en": "He is the ghost in the clip. The singing is his, and so is the yawn"
+      }
+    },
+    {
+      "id": "gossip-anchor-som",
+      "name": {
+        "th": "ส้มโอ ผู้ประกาศข่าว",
+        "en": "Som-O the Anchor"
+      },
+      "portrait": "character.shark-legal",
+      "about": {
+        "th": "หน้าข่าวภาคค่ำ สิบสองปีหน้าไม่เคยขยับ เรียกทุกคนว่า \"ท่านผู้ชมคะ\" แม้แต่แมวที่บ้าน",
+        "en": "The face of the evening news. In twelve years it has never moved. Says “viewers” even to her cat"
+      },
+      "secret": {
+        "th": "ในประวัติเขียนว่าคุณแม่เป็นครูสอนดนตรี เธอเขียนเอง ตอนอายุยี่สิบสอง",
+        "en": "Her biography says that her mother taught music. She wrote that herself, at twenty-two"
+      }
+    },
+    {
+      "id": "producer-kong",
+      "name": {
+        "th": "พี่ก้อง โปรดิวเซอร์",
+        "en": "Kong the Producer"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "รักทุกคนที่ทำเรตติ้งได้ รักน้อยลงทุกครั้งที่กราฟตก",
+        "en": "Loves everybody who brings in ratings, and a little less with every dip in the curve"
+      },
+      "secret": {
+        "th": "ผ่อนบ้านอยู่ เหลืออีกยี่สิบเก้าปี",
+        "en": "Has a mortgage. Twenty-nine years to go"
+      }
+    },
+    {
+      "id": "boss-tukta",
+      "name": {
+        "th": "เจ๊ตุ๊กตา เจ้าของร้าน",
+        "en": "Auntie Tukta, Karaoke Owner"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "เจ้าของคาราโอเกะยี่สิบห้อง ให้เช่าสิบเก้าห้อง",
+        "en": "Owns twenty karaoke rooms and rents out nineteen"
+      },
+      "secret": {
+        "th": "เปลี่ยนถ่านไมค์ห้องเจ็ดทุกเดือน มายี่สิบกว่าปี",
+        "en": "Has changed the batteries in room seven’s microphone every month for more than twenty years"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "credit",
+      "label": {
+        "th": "พี่อรดาพอใจ",
+        "en": "Orada is pleased"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อยกงานให้เจ้าของเสียงตัวจริง",
+        "en": "Rises when you credit whose voice it really is"
+      }
+    },
+    {
+      "id": "rating",
+      "label": {
+        "th": "เรตติ้ง",
+        "en": "Ratings"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อปล่อยให้ทุกอย่างลงกล้อง",
+        "en": "Rises when you let the camera have it all"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "green",
+      "name": {
+        "th": "ห้องรับรอง",
+        "en": "The green room"
+      },
+      "backdrop": "backdrop.talk-show-set",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบล้านวิว! น้องรักของพี่! คืนนี้เรตติ้งมา บ้านพี่มา!",
+            "en": "Ten million views! My darlings! Tonight we get the ratings, and I get to keep my house!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "อีก 8 นาที ออกอากาศสด",
+              "en": "8 minutes to air"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาว) ...นี่เฟดเข้ามาแล้วเหรอ นึกว่ายังอยู่ในฝัน",
+            "en": "(yawning) ...Did we fade in already? I thought I was still dreaming."
+          },
+          "who": "ally-dome",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คลิป \"ผีห้องเจ็ด\" ยาวสิบเก้าวินาที ผีในคลิปคือโดมคลุมผ้าปูที่นอน เสียงร้องก็โดม เรื่องนี้มีคนรู้อยู่สองคน",
+            "en": "“The Ghost of Room Seven” runs for nineteen seconds. The ghost is Dome under a bedsheet. The singing is Dome as well. Two people know this."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "(ติดหูฟังให้คุณ) พี่สั่งคิวผ่านอันนี้นะครับ ใครพูดอะไรในหู ก็ทำตามไปเลย",
+            "en": "(fits an earpiece in your ear) I’ll cue you through this. Whatever the voice in your ear says, just do it."
+          },
+          "who": "producer-kong",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮัลโหลลล เทสต์ เทสต์ ...ผีในคลิปน่ะ ร้องคีย์ผิดนะจ๊ะ",
+            "en": "Hellooo. Testing, testing. ...That ghost in your clip, sweetheart. Wrong key."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก้องยังไม่ได้เปิดไมค์เลย ในจอทีวีที่ปิดอยู่ มีผู้หญิงคนหนึ่งยืนอยู่ข้างหลังคุณ",
+            "en": "Kong’s microphone is not even on. In the dark television screen, a woman is standing right behind you."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["drop"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในหูคุณ มีคนเอานิ้วเคาะไมค์ ก๊อก ก๊อก",
+          "en": "In your ear somebody taps a microphone with one finger. Tock, tock."
+        },
+        "options": [
+          {
+            "id": "right-key",
+            "label": {
+              "th": "แล้วคีย์ไหนถึงจะถูก",
+              "en": "So what’s the right key?"
+            },
+            "next": "anchor",
+            "reply": {
+              "say": {
+                "th": "(ปลื้ม) ...ไม่เคยมีใครถามพี่เรื่องคีย์เลยนะ",
+                "en": "(touched) ...Nobody has ever asked me that."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-is-this",
+            "label": {
+              "th": "นั่นใครพูด",
+              "en": "Who’s speaking?"
+            },
+            "next": "anchor",
+            "reply": {
+              "say": {
+                "th": "ห้องเจ็ดจ้ะ เจ้าของห้อง เจ้าของเสียง ...ว่าแต่เครดิตพี่อยู่ตรงไหน",
+                "en": "Room seven, dear. It’s my room and my voice. ...So where’s my credit?"
+              },
+              "who": "ghost-diva-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 1,
+              "rating": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dome-hear-that",
+            "label": {
+              "th": "โดม แกได้ยินไหม",
+              "en": "Dome, can you hear that?"
+            },
+            "next": "anchor",
+            "reply": {
+              "say": {
+                "th": "ได้ยินดิ เสียงแกไง ...หน้าแกซีดมาก ใส่ฟิลเตอร์เหรอ",
+                "en": "Sure. That’s you talking. ...You’re really pale. Is that a filter?"
+              },
+              "who": "ally-dome",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "slip",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ใบขอเพลงที่ติดกระเป๋ามา",
+            "en": "A request slip stuck to your bag"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ขอเพลงหมายเลข 7\" กระดาษเหลืองกรอบ แต่หมึกยังเปียก ลายมือเด็ก เอียงทุกตัว ตรงช่องผู้ขอวาดรูปส้มไว้หนึ่งผล",
+            "en": "“Song number 7 please.” The paper is old and brittle, the ink still wet. A child’s slanting letters. Under “requested by” somebody has drawn an orange"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "anchor",
+      "name": {
+        "th": "หลังโต๊ะข่าว",
+        "en": "Behind the news desk"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ส้มโอค่ะ ดิฉันจะถามสามข้อ ข้อที่สามคุณจะไม่ชอบ",
+            "en": "Som-O. I shall ask you three questions. You will not like the third."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "อีก 3 นาที",
+              "en": "3 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งประเทศรู้จักหน้านี้ สิบสองปี น้ำท่วม ไฟไหม้ ลูกแพนด้าเกิด หน้าเดียวกันหมด",
+            "en": "The whole country knows this face. Twelve years of floods, fires and newborn pandas, and it was the same face for all of them."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนเรียงกระดาษ เธอฮัมเพลงเบาๆ ทำนองเก่ามาก แล้วหยุดก่อนจบ เริ่มใหม่ แล้วก็หยุดที่เดิม",
+            "en": "While she straightens her papers she hums. An old tune. It stops before the end. She starts again, and stops in the same place."
+          },
+          "stage": {
+            "music": "quiet",
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในหูคุณ คนที่พูดไม่หยุดมาห้านาที เงียบสนิท",
+            "en": "In your ear, somebody who has been talking for five minutes without a pause has gone completely silent."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังอยู่ไหม",
+            "en": "...Are you still there?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันอยู่ตรงนี้ค่ะ",
+            "en": "I am right here."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบามาก) ...หน้าม้าเขาเบี้ยวนิดหนึ่ง บอกเขาทีสิจ๊ะ",
+            "en": "(very softly) ...Her fringe is a tiny bit crooked. Do tell her."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ส้มโอมองคุณ ไม่กะพริบตา",
+          "en": "Som-O looks at you without blinking."
+        },
+        "options": [
+          {
+            "id": "fringe",
+            "label": {
+              "th": "หน้าม้าเบี้ยวนิดหนึ่งนะ",
+              "en": "Your fringe is a tiny bit crooked"
+            },
+            "next": "live1",
+            "reply": {
+              "say": {
+                "th": "(แตะผม นิ่งไปครึ่งวินาที) ...สิบสองปี ไม่มีใครกล้าบอกดิฉันค่ะ",
+                "en": "(touches her hair; half a second goes by) ...In twelve years nobody has dared to tell me."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "what-tune",
+            "label": {
+              "th": "เมื่อกี้ฮัมเพลงอะไร",
+              "en": "What was that you were humming?"
+            },
+            "next": "live1",
+            "reply": {
+              "say": {
+                "th": "ดิฉันไม่ได้ฮัมค่ะ",
+                "en": "I do not hum."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "third-first",
+            "label": {
+              "th": "ข้ามไปข้อสามเลยได้ไหม",
+              "en": "Can we start with the third one?"
+            },
+            "next": "live1",
+            "reply": {
+              "say": {
+                "th": "ได้ค่ะ แต่จะมีคนร้องไห้ก่อนโฆษณา",
+                "en": "We can. But then somebody will be in tears before the commercials."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "live1",
+      "name": {
+        "th": "ข้อที่หนึ่ง",
+        "en": "Question one"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านผู้ชมคะ คืนนี้ พบกับคลิปที่ทำให้คนทั้งประเทศ ไม่กล้าไปร้องคาราโอเกะคนเดียว",
+            "en": "Good evening, viewers. Tonight: the clip that has stopped a whole nation from going to karaoke alone."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "ออกสด 20:00",
+              "en": "ON AIR 8:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คลิปขึ้นจอใหญ่ ผ้าขาวโบกไปมา เสียงร้องโหยหวนเพี้ยนไปครึ่งเพลง วินาทีที่สิบเจ็ด ผีหาว",
+            "en": "The clip fills the big screen. A white sheet waves about. A hollow voice wails, half a song out of tune. At second seventeen, the ghost yawns."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "โอ๊ยยย! นั่นเรียกร้องเพลงเหรอ! นั่นมันคนปวดฟัน!",
+            "en": "Ohhh! You call that singing? That’s a man with toothache!"
+          },
+          "who": "ghost-diva-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สะดุ้ง) ปวดฟัน!",
+            "en": "(jumping) Toothache!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แขกรับเชิญของเราปวดฟันค่ะ ท่านผู้ชม",
+            "en": "...Our guest has toothache, viewers."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อที่หนึ่งค่ะ คืนนั้น ในห้องเจ็ด คุณได้ยินอะไร",
+            "en": "Question one. That night, in room seven: what did you hear?"
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอบดีๆ นะจ๊ะ พี่ฟังอยู่",
+            "en": "Mind what you say, dear. I’m listening."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนถามมีสองคน คำตอบมีได้คำเดียว",
+          "en": "Two people want to know. You can only give one answer."
+        },
+        "options": [
+          {
+            "id": "lovely-voice",
+            "label": {
+              "th": "เสียงผู้หญิง เพราะกว่าในคลิปเยอะเลย",
+              "en": "A woman’s voice. Far better than the one in the clip"
+            },
+            "next": "phone",
+            "reply": {
+              "say": {
+                "th": "(สะบัดผม) ต่อเลยจ้ะ พูดต่อเลย",
+                "en": "(tosses her hair) Go on, dear. Do go on."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "right-behind-me",
+            "label": {
+              "th": "ตอนนี้เขายืนอยู่ข้างหลังฉันเลย",
+              "en": "She’s standing right behind me at this moment"
+            },
+            "next": "monitors",
+            "reply": {
+              "say": {
+                "th": "(กระซิบจากหลังกล้อง) กราฟพุ่งแล้ว!! อย่าหันไปดูนะครับ!",
+                "en": "(hissing from behind the camera) The curve’s going UP! Whatever you do, don’t look round!"
+              },
+              "who": "producer-kong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "rating": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "second-seventeen",
+            "label": {
+              "th": "ได้ยินคนหาว ตรงวินาทีที่สิบเจ็ด",
+              "en": "Somebody yawning, at second seventeen"
+            },
+            "next": "phone",
+            "reply": {
+              "say": {
+                "th": "...ดิฉันก็ได้ยินค่ะ",
+                "en": "...So did I."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 1,
+              "rating": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "gossip-anchor-som",
+          "believed": {
+            "next": "phone",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจค่ะ คุณตอบเหมือนคุยอยู่กับใครอีกคน",
+                "en": "Interesting. You answer as if you were talking to somebody else."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 2
+            }
+          },
+          "doubted": {
+            "next": "monitors",
+            "reply": {
+              "say": {
+                "th": "ตอบอะไรของเธอน่ะ มา พี่ช่วย",
+                "en": "What sort of answer is that? Here, let me help."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "floor-screen",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอที่คนดูไม่เห็น",
+            "en": "The screen the viewers can’t see"
+          },
+          "x": 84,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ในจอมีโต๊ะข่าว มีส้มโอ มีคุณ และมีผู้หญิงชุดราตรียืนข้างหลังคุณ เธอไม่ได้มองกล้อง เธอมองส้มโอ",
+            "en": "It shows the news desk, Som-O and you, and behind you a woman in an evening gown. She isn’t looking at the camera. She is looking at Som-O"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "monitors",
+      "name": {
+        "th": "ไฟซ้ายอีกนิด",
+        "en": "A little more light on the left"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "จอทุกจอในสตูดิโอดับพร้อมกัน แล้วติดขึ้นมาทีละจอ ทุกจอเป็นห้องคาราโอเกะว่างๆ ห้องเดียวกัน",
+            "en": "Every screen in the studio goes black at once. Then they come on again, one by one, and all of them show the same empty karaoke room."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "alarm",
+            "music": "mystery",
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "ใครสั่งภาพชุดนี้! ขึ้นเงินเดือนให้มัน!",
+            "en": "Who set that up? Give them a raise!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เพิ่งตื่น) ...เราเปล่า",
+            "en": "(just waking up) ...Wasn’t me."
+          },
+          "who": "ally-dome",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แสงแข็งไปนะจ๊ะ ขอนุ่มๆ ซ้ายอีกนิด ...นั่นแหละ",
+            "en": "Bit harsh, this light, dears. Softer. More on the left. ...There."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านผู้ชมคะ ไฟสตูดิโอเราหันเองได้แล้วค่ะ ...งบปีนี้ไม่มีรายการนี้นะคะ",
+            "en": "Viewers, our studio lights can now turn by themselves. ...This was not in the budget."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              },
+              {
+                "who": "producer-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดตรงจอที่ฉายหน้าส้มโอ) ...จอนี้ไม่ต้องแก้ จอนี้สวยแล้ว",
+            "en": "(stops at the screen with Som-O’s face on it) ...That one needs nothing. That one’s lovely as it is."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "ghost-diva-orn",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 14,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "break1"
+      }
+    },
+    {
+      "id": "phone",
+      "name": {
+        "th": "สายจากทางบ้าน",
+        "en": "A caller on the line"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "มีสายเข้ามาค่ะ เจ้าของร้านคาราโอเกะ เชิญค่ะ",
+            "en": "We have a caller. The owner of the karaoke bar. Go ahead, please."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮัลโหล! ห้องเจ็ดเจ๊ไม่เคยเปิดให้ใครเช่า! พวกแกเข้าไปได้ยังไง!",
+            "en": "Hello? I have NEVER let anybody rent room seven! How did you get in there?"
+          },
+          "who": "boss-tukta",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูมันเปิดเองนะ",
+            "en": "The door opened by itself."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เปิดเองเหรอ ...เขาให้เข้าเหรอ",
+            "en": "...By itself? ...She let you in?"
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"เขา\" ไหนคะ",
+            "en": "Who is “she”?"
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปล่าจ้ะ! สัญญาณไม่ดี! ...แล้วถ่านไมค์ยังดีอยู่ไหม เจ๊เปลี่ยนให้ทุกเดือน",
+            "en": "Nobody! Bad line! ...Are the batteries in the microphone still all right? I change them every month."
+          },
+          "who": "boss-tukta",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะในคอ) ตุ๊กตา... ขี้บ่นเหมือนเดิม",
+            "en": "(laughing under her breath) Tukta... Still grumbling."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back-left"
+              },
+              {
+                "who": "boss-tukta",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "break1"
+      }
+    },
+    {
+      "id": "break1",
+      "name": {
+        "th": "ห้องตัดต่อ",
+        "en": "The editing room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(ตื่นเต็มตาครั้งแรกในชีวิต) แก ไฟล์ดิบมีสองแทร็ก แทร็กหนึ่งเรา แทร็กสอง... เราไม่ได้อัด",
+            "en": "(wide awake for the first time in his life) Hey. The raw file’s got two tracks. One’s me. The other... I never recorded."
+          },
+          "who": "ally-dome",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "พักโฆษณา เหลือ 02:30",
+              "en": "COMMERCIALS 02:30 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขากดเล่น เสียงผู้หญิงใสๆ อุ่นๆ ลอยออกมา คุณรู้จักเสียงนี้ ใครๆ ก็รู้จัก แต่ไม่มีใครนึกออกว่าใคร",
+            "en": "He presses play. A woman’s voice, clear and warm. You know this voice. Everybody knows this voice. Nobody could tell you whose it is."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงไกด์ไงจ๊ะ ที่ร้องนำเบาๆ ให้เธอร้องตาม พันสองร้อยเพลง เสียงพี่ทั้งนั้น",
+            "en": "The guide vocal, dear. The one that sings along softly, so you don’t get lost. Twelve hundred songs. They’re all me."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันร้องคู่กับพี่มาตั้งแต่ประถม",
+            "en": "...I’ve been singing duets with you since primary school."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในจอเขาเขียนว่า \"ขับร้องโดย นักร้องหญิง\" ทุกเพลงเลย",
+            "en": "On the screen it says: “Sung by: female vocalist.” On every single one."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ก็ถูกของเขานะ พี่ก็เป็นหญิง",
+            "en": "...Well, they’re not wrong. I am one."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนจอ นาฬิกาโฆษณาเหลือหนึ่งนาที",
+          "en": "On the wall the clock shows one minute of commercials left."
+        },
+        "options": [
+          {
+            "id": "your-name",
+            "label": {
+              "th": "แล้วพี่ชื่ออะไร",
+              "en": "What’s your name, then?"
+            },
+            "next": "live2",
+            "reply": {
+              "say": {
+                "th": "อรดาจ้ะ ...นั่นชื่อในวงการ ชื่อจริงมันไม่เพราะ",
+                "en": "Orada. ...That’s for the stage. The real one isn’t pretty."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "i-sing-flat",
+            "label": {
+              "th": "ฉันร้องเพี้ยนทุกงาน พี่ทนได้ไง",
+              "en": "I’m always flat. How did you put up with me?"
+            },
+            "next": "live2",
+            "reply": {
+              "say": {
+                "th": "พี่ก็ร้องดังขึ้นให้นิดหนึ่งไง ไม่เคยรู้สึกเหรอ",
+                "en": "I just sang up a little for you. Did you never notice?"
+              },
+              "who": "ghost-diva-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "credit": 2,
+              "rating": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ready-track-two",
+            "label": {
+              "th": "โดม เตรียมแทร็กสองไว้",
+              "en": "Dome, keep track two ready"
+            },
+            "next": "live2",
+            "reply": {
+              "say": {
+                "th": "เฟดอินเมื่อไหร่ ก็สะกิดนะ ...เผื่อหลับ",
+                "en": "Give me a nudge when you want it faded in. ...In case I’m asleep."
+              },
+              "who": "ally-dome",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 1,
+              "rating": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "raw",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "ไฟล์ดิบ แทร็กสอง",
+            "en": "The raw file, track two"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "เพลงหยุดก่อนท่อนสุดท้าย แล้วมีเสียงผ้าห่มถูกดึงขึ้นมา กับเสียงกระซิบไกลจากไมค์มาก \"ชู่ว... หลับแล้ว\"",
+            "en": "The song stops before the last verse. Then a blanket being pulled up, and a whisper, a long way from the microphone: “Shh... She’s asleep”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "live2",
+      "name": {
+        "th": "ข้อที่สอง",
+        "en": "Question two"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อที่สองค่ะ ทีมข่าวตรวจภาพแล้ว ใต้ผ้าขาว ผีตนนี้ใส่ฮู้ดสีเขียว",
+            "en": "Question two. Our team has examined the pictures. Under the sheet this ghost is wearing a green hoodie."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "ออกสด 20:21",
+              "en": "ON AIR 8:21 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตัวเดียวกับคนที่หลับอยู่หลังกล้องสอง",
+            "en": "The same as the person who is asleep behind camera two."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล้องหนึ่งหันไปช้าๆ โดมหลับอยู่ อ้าปาก ทั้งประเทศมองเขา",
+            "en": "Camera one swings round, slowly. Dome is asleep with his mouth open. The entire country is looking at him."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบลั่น) อย่ารับ! อย่ารับนะครับ! คิดถึงบ้านพี่!",
+            "en": "(whispering at the top of his voice) Deny it! Deny everything! Think of my house!"
+          },
+          "who": "producer-kong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูดไปเถอะจ้ะ ...ร้องเพี้ยน ยังดีกว่าไม่ได้ร้อง",
+            "en": "Just say it, dear. ...Better to sing it wrong than not to sing."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณมีเวลายี่สิบวินาทีค่ะ",
+            "en": "You have twenty seconds."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แปดล้านคนกำลังดู กับอีกหนึ่งคนกำลังฟัง",
+          "en": "Eight million people are watching. One is listening."
+        },
+        "options": [
+          {
+            "id": "we-made-the-clip",
+            "label": {
+              "th": "คลิปนี้เราทำกันเอง แต่เสียงผู้หญิงในห้องนั้นมีจริง",
+              "en": "We made the clip ourselves. But the woman’s voice in that room is real"
+            },
+            "next": "voice",
+            "reply": {
+              "say": {
+                "th": "(วางปากกา) ...พิสูจน์ค่ะ",
+                "en": "(puts down her pen) ...Prove it."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ghosts-get-cold",
+            "label": {
+              "th": "ผีก็หนาวเป็นนะ",
+              "en": "Ghosts get cold too, you know"
+            },
+            "next": "storm",
+            "reply": {
+              "say": {
+                "th": "ท่านผู้ชมคะ จดไว้นะคะ \"ผีก็หนาวเป็น\"",
+                "en": "Viewers, do make a note. “Ghosts get cold too.”"
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": -2,
+              "rating": 5
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "method-actor",
+            "label": {
+              "th": "เขาไม่ได้หลับ เขากำลังเข้าถึงบทบาท",
+              "en": "He isn’t asleep. He’s getting into character"
+            },
+            "next": "storm",
+            "reply": {
+              "say": {
+                "th": "(กรน)",
+                "en": "(snores)"
+              },
+              "who": "ally-dome",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-anchor-som",
+          "believed": {
+            "next": "voice",
+            "reply": {
+              "say": {
+                "th": "ดิฉันเชื่อครึ่งหนึ่งค่ะ อีกครึ่ง ขอฟังด้วยหูตัวเอง",
+                "en": "I believe half of it. The other half I should like to hear for myself."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 3
+            }
+          },
+          "doubted": {
+            "next": "storm",
+            "reply": {
+              "say": {
+                "th": "หมดเวลาค่ะ ท่านผู้ชมคงมีความเห็น",
+                "en": "Time is up. I expect the viewers will have opinions."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "voice",
+      "name": {
+        "th": "แทร็กสอง",
+        "en": "Track two"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลืมตา) ...เฟดอิน",
+            "en": "(opens his eyes) ...Fading in."
+          },
+          "who": "ally-dome",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงนั้นออกอากาศ ไม่มีภาพ ไม่มีผ้าขาว มีแต่เสียงผู้หญิงร้องเพลงเบาๆ เหมือนร้องอยู่อีกห้องหนึ่งของบ้าน",
+            "en": "The voice goes out on air. No pictures, no sheet. Only a woman singing softly, as if she were in another room of your own house."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["rise"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สายเข้าเจ็ดพันสาย! \"เสียงที่แม่เปิดตอนล้างจาน\" \"เสียงที่สอนผมอ่านหนังสือ\" ...ผมก็ด้วย ผมก็อ่านออกเพราะเนื้อคาราโอเกะ",
+            "en": "Seven thousand calls! “Mum had that voice on when she did the dishes.” “That voice taught me to read.” ...Me too. I learnt to read off karaoke lyrics."
+          },
+          "who": "producer-kong",
+          "pose": "facepalm-done",
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือปิดปาก) ...เขาจำพี่ได้",
+            "en": "(hand over her mouth) ...They know me."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "sound": "sob",
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส้มโออ่านข่าวต่อ ไม่ผิดสักคำ มีแค่คุณที่เห็นว่ากระดาษในมือเธอกลับหัวอยู่",
+            "en": "Som-O goes on reading, without one mistake. Only you can see that the paper in her hands is upside down."
+          },
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "break2"
+      }
+    },
+    {
+      "id": "storm",
+      "name": {
+        "th": "ผีก็หนาวเป็น",
+        "en": "Ghosts get cold too"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ติดเทรนด์อันดับหนึ่ง! บริษัทผ้าห่มโทรมาขอเป็นสปอนเซอร์!",
+            "en": "We’re trending! Number one! A blanket company wants to sponsor us!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "festival",
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านผู้ชมคะ รายการนี้สนับสนุนโดย ผ้าห่ม ค่ะ",
+            "en": "Viewers, this programme is brought to you by blankets."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้อยใจ) ...ถามถึงผ้าห่มกันหมดเลย ไม่มีใครถามถึงเสียงสักคน",
+            "en": "(hurt) ...They’re all asking about the blanket. Not one of them has asked about the voice."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โดมพลิกตัวทั้งที่ยังหลับ ข้อศอกโดนปุ่มเล่นพอดี เสียงผู้หญิงร้องเพลงดังออกอากาศ ข้อความในจอหยุดวิ่งหมด",
+            "en": "Dome turns over in his sleep. His elbow lands on the play button. A woman’s singing goes out on air. The comments on the screen stop dead."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เสียงนี้ แม่ผมเปิดตอนล้างจาน",
+            "en": "...My mum used to have that voice on, when she did the dishes."
+          },
+          "who": "producer-kong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส้มโออ่านข่าวต่อ ไม่ผิดสักคำ มีแค่คุณที่เห็นว่ากระดาษในมือเธอกลับหัวอยู่",
+            "en": "Som-O goes on reading, without one mistake. Only you can see that the paper in her hands is upside down."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "break2"
+      }
+    },
+    {
+      "id": "break2",
+      "name": {
+        "th": "ฉากที่ปิดไฟแล้ว",
+        "en": "A set with the lights off"
+      },
+      "backdrop": "backdrop.talk-show-set",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณไปเอาเพลงนั้นมาจากไหนคะ",
+            "en": "Where did you get that song?"
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "พักโฆษณา ไมค์ปิดหมด 01:50",
+              "en": "COMMERCIALS All microphones off. 01:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงเธอสั่น แต่หน้าเธอไม่ขยับเลย มันลืมวิธีไปแล้ว",
+            "en": "Her voice is shaking. Her face does not move. It has forgotten how."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผ่นคาราโอเกะ เพลงหมายเลขเจ็ด",
+            "en": "It’s on a karaoke disc. Song number seven."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนอื่นคิดว่ามันจบแค่นั้นค่ะ ...ดิฉันรู้ว่ามีอีกท่อน คุณแม่ดิฉันเป็นครูสอนดนตรี",
+            "en": "Other people think that is where it ends. ...I know there is one more verse. My mother taught music."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครูเหรอ",
+            "en": "...Taught music?"
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 3800,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เพราะดีนะ ฟังดูดีกว่าเยอะเลย",
+            "en": "...That’s nice. That sounds much better."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าบอกเขานะจ๊ะ ว่าพี่อยู่ตรงนี้ เขามาได้ไกลขนาดนี้แล้ว อย่าเอาห้องเจ็ดไปแปะเขาเลย",
+            "en": "Don’t tell her I’m here, dear. She’s come such a long way. Don’t go sticking room seven on her."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนหนึ่งขอให้ตอบ อีกคนขอให้เงียบ ทั้งคู่มองหน้าคุณ",
+          "en": "One of them is asking you to speak, the other not to. Both are looking at you."
+        },
+        "options": [
+          {
+            "id": "taught-us-all",
+            "label": {
+              "th": "ครูคนนั้น สอนคนทั้งประเทศร้องเพลงเลยนะ",
+              "en": "That teacher taught the whole country how to sing"
+            },
+            "next": "room7",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ (นานมาก) ...ค่ะ เขาสอน",
+                "en": "...Yes. (a long time) ...Yes. She did."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "whose-writing",
+            "label": {
+              "th": "ใบขอเพลงนี้ ลายมือใคร",
+              "en": "This request slip. Whose handwriting is it?"
+            },
+            "next": "room7",
+            "reply": {
+              "say": {
+                "th": "(ถือไว้สองมือ) ...ตอนนั้นดิฉันวาดส้มยังไม่กลมค่ะ",
+                "en": "(holding it in both hands) ...I couldn’t draw a round orange yet, in those days."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "more-powder",
+            "label": {
+              "th": "เหลืออีกนาทีกว่า เติมแป้งไหม",
+              "en": "There’s a minute left. More powder?"
+            },
+            "next": "room7",
+            "reply": {
+              "say": {
+                "th": "ค่ะ ...ขอบคุณที่ไม่ถามค่ะ",
+                "en": "Yes. ...Thank you for not asking."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 2,
+              "credit": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-anchor-som",
+          "believed": {
+            "next": "room7",
+            "reply": {
+              "say": {
+                "th": "(เบาๆ) ...พูดเก่งนะเรา ไม่ได้บอก แต่ก็บอกหมดแล้ว",
+                "en": "(softly) ...Clever. You didn’t tell her a thing, and you told her everything."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 3
+            }
+          },
+          "doubted": {
+            "next": "room7",
+            "reply": {
+              "say": {
+                "th": "ดิฉันสัมภาษณ์คนมาสามพันคนค่ะ คุณกำลังซ่อนอะไรไว้ในหูข้างซ้าย",
+                "en": "I have interviewed three thousand people. You are hiding something in your left ear."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "powder",
+          "asset": "prop.mirror-cracked",
+          "name": {
+            "th": "กระจกแต่งหน้าของส้มโอ",
+            "en": "Som-O’s make-up mirror"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กลิ่นแป้งเด็ก ไม่ใช่แป้งในกองถ่าย ที่มุมกระจกเสียบรูปถ่ายใบเล็ก กลับด้านไว้ หลังรูปมีรอยส้มวาดด้วยสีเทียน",
+            "en": "It smells of baby powder, not of the studio’s. A small photo is stuck in the corner, face to the glass. On its back is an orange, in crayon"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "room7",
+      "name": {
+        "th": "หลังโซฟาห้องเจ็ด",
+        "en": "Behind the sofa in room seven"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังโซฟาตัวยาว มีหมอนใบเล็กกับผ้าห่มลายส้ม",
+            "en": "Behind the long sofa there is a small pillow, and a blanket with oranges on it."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "ms": 4600,
+            "card": {
+              "th": "ห้องเจ็ด ยี่สิบกว่าปีก่อน",
+              "en": "Room seven, more than twenty years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีลูกค้าคนไหนขอเพลงพี่หรอก ...แต่มีใบขอเพลงเบอร์เจ็ดมาทุกคืน คืนละใบ ตัวหนังสือเอียงๆ",
+            "en": "No customer ever asked for my song. ...But every night there was one slip for number seven. Slanting letters."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ก็ประกาศออกไมค์เลย \"มีแขกขอมานะคะ\" ...แขกสูงแค่นี้เอง",
+            "en": "And I’d say it over the microphone: “This one’s a request.” ...From a guest about so high."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอถึงท่อนสุดท้าย เขาหลับทุกที พี่เลยไม่เคยร้องท่อนนั้นใส่ไมค์ กลัวเขาตื่น",
+            "en": "By the last verse she was always asleep. So I never once sang it into the microphone. It would’ve woken her."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันอัดแผ่น เขาบอกว่าเพลงยังขาดอีกท่อน พี่บอกว่า ไม่ขาดจ้ะ ...ครบพอดี",
+            "en": "When we made the disc they said: there’s a verse missing. No, I said, there isn’t. ...That’s all of it."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พี่ไม่ได้มาทวงเครดิตเลยนี่",
+            "en": "...You didn’t come about the credit at all."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขาว่ารายการนี้ คนอ่านข่าวสวย",
+            "en": "...I’d heard that on this programme they have a pretty newsreader."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงหน้าสตูดิโอเริ่มกะพริบ อีกสามสิบวินาที",
+          "en": "The red lamp outside the studio begins to blink. Thirty seconds."
+        },
+        "options": [
+          {
+            "id": "still-hums",
+            "label": {
+              "th": "เขายังฮัมเพลงนี้อยู่ ทุกวันก่อนอ่านข่าว",
+              "en": "She still hums it. Every day, before the news"
+            },
+            "next": "live3",
+            "reply": {
+              "say": {
+                "th": "(มือปิดปาก) ...แล้วหยุดก่อนท่อนสุดท้ายใช่ไหม",
+                "en": "(hand over her mouth) ...And stops before the last verse?"
+              },
+              "who": "ghost-diva-orn",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "any-message",
+            "label": {
+              "th": "อยากฝากบอกอะไรเขาไหม",
+              "en": "Is there anything you want me to tell her?"
+            },
+            "next": "live3",
+            "reply": {
+              "say": {
+                "th": "บอกว่าอ่านข่าวดึก ให้ใส่เสื้อหนาๆ ...ไม่สิ ไม่ต้องบอก แอร์มันหนาวน่ะ",
+                "en": "To put on something warm for the late news. ...No. Don’t. It’s just that they keep it so cold in here."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "how-big",
+            "label": {
+              "th": "เครดิตเอาตัวใหญ่แค่ไหน",
+              "en": "How big do you want that credit?"
+            },
+            "next": "live3",
+            "reply": {
+              "say": {
+                "th": "เท่าบ้านจ้ะ! ...ล้อเล่น ตัวเล็กๆ วิ่งเร็วๆ ก็พอ",
+                "en": "As big as a house! ...I’m joking. Small and fast will do."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "credit": 1,
+              "rating": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mic",
+          "asset": "prop.microphone",
+          "name": {
+            "th": "ไมค์ห้องเจ็ด",
+            "en": "The microphone of room seven"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ถ่านใหม่เอี่ยม ฟองน้ำเก่าจนลอก มีรอยลิปสติกสีเดียว ฝาถ่านข้างล่างพันเทปไว้ มีตัวหนังสืออยู่ใต้เทป",
+            "en": "Brand-new batteries, foam so old that it crumbles, lipstick of one single shade. There is tape round the battery cover, and writing under the tape"
+          },
+          "hidden": {
+            "gives": "real-name",
+            "hint": {
+              "th": "เทปที่ฝาถ่านลอกอยู่มุมหนึ่ง",
+              "en": "One corner of the tape has come loose"
+            }
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "live3",
+      "name": {
+        "th": "ข้อที่สาม",
+        "en": "Question three"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) สองนาทีสุดท้าย! เอาผีมาเลย! เรตติ้งสูงสุดในรอบสิบสองปี!",
+            "en": "(whispering) Last two minutes! Give me the ghost! It’s our best rating in twelve years!"
+          },
+          "who": "producer-kong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "clear",
+            "music": "action",
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "ออกสด 20:55",
+              "en": "ON AIR 8:55 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อที่สามค่ะ (เปิดกระดาษ แล้วคว่ำลง) ...ดิฉันเขียนไว้ว่า \"คุณได้เงินจากคลิปนี้เท่าไหร่\"",
+            "en": "Question three. (looks at her paper, and turns it face down) ...What I wrote was: “How much have you made out of this clip?”"
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอเปลี่ยนคำถามค่ะ ผู้หญิงในห้องเจ็ด ...เขาเหงาไหมคะ",
+            "en": "I should like to change the question. The woman in room seven. ...Is she lonely?"
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เร็วมาก) ไม่เหงาจ้ะ! บอกเขาว่าไม่เหงา!",
+            "en": "(very fast) No! Tell her no! Not a bit!"
+          },
+          "who": "ghost-diva-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งสตูดิโอเงียบ แม้แต่กราฟเรตติ้งยังหยุดวิ่ง",
+          "en": "The studio is silent. Even the ratings curve has stopped moving."
+        },
+        "options": [
+          {
+            "id": "said-it-fast",
+            "label": {
+              "th": "เขาบอกว่าไม่เหงา ...แต่ตอบเร็วไปหน่อย",
+              "en": "She says no. ...She said it a bit too fast"
+            },
+            "next": "credits",
+            "reply": {
+              "say": {
+                "th": "(มุมปากขยับ ครั้งแรกในรอบสิบสองปี) ...ค่ะ เขาโกหกไม่เก่ง",
+                "en": "(for the first time in twelve years a corner of her mouth moves) ...No. She was never any good at lying."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "duet-every-night",
+            "label": {
+              "th": "เขามีคนร้องคู่ด้วยทุกคืน ทั้งประเทศ",
+              "en": "She’s got the whole country to sing with, every night"
+            },
+            "next": "credits",
+            "reply": {
+              "say": {
+                "th": "...จริงด้วย พี่ไม่เคยคิดแบบนั้นเลย",
+                "en": "...So I have. I’ve never thought of it like that."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "credit": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "request-it",
+            "label": {
+              "th": "ลองขอเพลงดูสิ เบอร์เจ็ด",
+              "en": "Why don’t you put in a request? Number seven"
+            },
+            "next": "credits",
+            "reply": {
+              "say": {
+                "th": "ไมค์ทุกตัวในสตูดิโอเปิดเองพร้อมกัน แล้วรออยู่อย่างนั้น อย่างสุภาพ",
+                "en": "Every microphone in the studio switches itself on. And then they wait, politely."
+              }
+            },
+            "change": {
+              "rating": 4,
+              "credit": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-anchor-som",
+          "believed": {
+            "next": "credits",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ ...ดิฉันไม่มีคำถามแล้ว",
+                "en": "Thank you. ...I have no more questions."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 3
+            }
+          },
+          "doubted": {
+            "next": "credits",
+            "reply": {
+              "say": {
+                "th": "คุณตอบไม่ตรงคำถามค่ะ ...แต่ดิฉันก็ถามไม่ตรงเหมือนกัน",
+                "en": "That was not what I asked. ...But then, I did not quite ask it, either."
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "credits",
+      "name": {
+        "th": "เครดิตท้ายรายการ",
+        "en": "The closing credits"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(ตื่นเต็มตา นิ้วอยู่บนคีย์บอร์ด) เครดิตท้ายรายการเราเป็นคนพิมพ์ เหลือบรรทัดเดียว \"ขับร้องโดย\" ...ใส่อะไร",
+            "en": "(wide awake, fingers on the keys) I’m doing the closing credits. One line left. “Sung by”... what?"
+          },
+          "who": "ally-dome",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-dome",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "อีก 30 วินาที จบรายการ",
+              "en": "30 seconds to the end"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่ชื่อพี่ก็ได้นะครับ พี่เสียงดี",
+            "en": "You could put mine. I’ve got a nice voice."
+          },
+          "who": "producer-kong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนว่านักร้องหญิงเหมือนเดิมก็ได้จ้ะ ...พี่ชินแล้ว",
+            "en": "“Female vocalist” will do, same as always. ...I’m used to it."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เคอร์เซอร์กะพริบอยู่ท้ายบรรทัด ส้มโอนั่งหลังตรง มองกล้อง รอเพลงปิดรายการ",
+            "en": "The cursor blinks at the end of the line. Som-O sits up straight, eyes on the camera, waiting for the closing music."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โดมมองคุณ พี่อรดามองพื้น",
+          "en": "Dome looks at you. Orada looks at the floor."
+        },
+        "options": [
+          {
+            "id": "print-real-name",
+            "label": {
+              "th": "ใส่ชื่อจริง บุญเรือน แล้วส่งบทให้ส้มโออ่านเอง",
+              "en": "Her real name. Boonruean. And let Som-O read it out"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ไปเอาชื่อนั้นมาจากไหน ...อย่านะ ชื่อมันเชย",
+                "en": "...Where did you get that? ...Oh, don’t. It’s such an old-fashioned name."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "credit": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["real-name"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "give-earpiece",
+            "label": {
+              "th": "ถอดหูฟัง ยื่นข้ามโต๊ะไปให้ส้มโอ",
+              "en": "Take out the earpiece and hand it across the desk to Som-O"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองมันอยู่นาน แล้วใส่หูข้างซ้าย) ...ฮัลโหลคะ",
+                "en": "(looks at it for a long time, and puts it in her left ear) ...Hello?"
+              },
+              "who": "gossip-anchor-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "credit": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "credit-everybody",
+            "label": {
+              "th": "ใส่ให้หมด ทั้งคนร้อง คนหาว คนกรน กับผ้าห่ม",
+              "en": "Everyone. The singer, the yawner, the snorer and the blanket"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เครดิตยาวกว่ารายการแล้วเนี่ย ...เฟดไม่ออก",
+                "en": "The credits are longer than the show now. ...I can’t fade out."
+              },
+              "who": "ally-dome",
+              "pose": "neutral"
+            },
+            "change": {
+              "rating": 5
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cut-there",
+            "label": {
+              "th": "หมดเวลาแล้ว คัตเลย",
+              "en": "We’re out of time. Cut"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...จ้ะ ไม่เป็นไรจ้ะ",
+                "en": "...Yes, dear. That’s quite all right."
+              },
+              "who": "ghost-diva-orn",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "credit": -6,
+              "rating": -4
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "real-name",
+      "asset": "prop.id-card",
+      "name": {
+        "th": "ป้ายชื่อใต้เทป",
+        "en": "The name under the tape"
+      },
+      "note": {
+        "th": "ใต้เทปมีบัตรพนักงานใบเล็กตัดครึ่ง ลายมือเจ๊ตุ๊กตา \"ไมค์ของบุญเรือน ห้ามใครยืม จนกว่าเจ้าตัวจะมาเอา\"",
+        "en": "Half a little staff card, in Auntie Tukta’s handwriting: “Boonruean’s microphone. Not to be lent to anyone, until she comes for it herself”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "ghost-diva-orn",
+    "backdrop": "backdrop.karaoke"
+  },
+  "endings": [
+    {
+      "id": "sung-by",
+      "title": {
+        "th": "ขับร้องโดย",
+        "en": "Sung By"
+      },
+      "text": {
+        "th": "ตัวหนังสือขึ้นมาบนจอทีละตัว ช้ากว่าเครดิตบรรทัดไหนในโลก ส้มโอวางบทลง เธอไม่ต้องอ่านแล้ว สิบสองปีที่ผ่านมา นี่เป็นครั้งแรกที่ผู้ชมเห็นว่าเธอมีลักยิ้ม",
+        "en": "The letters come up one by one, slower than any credit has ever run. Som-O puts the script down. She has no need to read this. After twelve years the viewers find out that she has a dimple."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ขับร้องโดย บุญเรือน ...แม่ดิฉันเองค่ะ แม่ร้องคาราโอเกะ อยู่ห้องเจ็ด",
+            "en": "Sung by Boonruean. ...That is my mum. She was a karaoke singer. In room seven."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              },
+              {
+                "who": "ghost-diva-orn",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คีย์ถูกแล้วจ้ะ ลูก",
+            "en": "...That’s the right key, darling."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "ms": 4800,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["print-real-name"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "dead-air",
+      "title": {
+        "th": "นักร้องหญิง",
+        "en": "Female Vocalist"
+      },
+      "text": {
+        "th": "รายการจบตรงเวลา บรรทัดสุดท้ายขึ้นว่า \"ขับร้องโดย นักร้องหญิง\" วิ่งผ่านไปในครึ่งวินาที หูฟังของคุณเงียบ ไม่มีแม้แต่เสียงซ่า ส้มโอเก็บกระดาษ ฮัมเพลง แล้วหยุดก่อนท่อนสุดท้าย",
+        "en": "The programme ends on time. The last line says: “Sung by: female vocalist.” It is gone in half a second. Your earpiece is silent. There is not even static. Som-O gathers up her papers, humming, and stops before the last verse."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เมื่อกี้มีใครเรียกดิฉันไหมคะ ...ไม่มีเหรอคะ",
+            "en": "Did somebody call me just now? ...No?"
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cut-there"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "fully-booked",
+      "title": {
+        "th": "ห้องเจ็ดเต็มถึงปีหน้า",
+        "en": "Room Seven Is Booked Until Next Year"
+      },
+      "text": {
+        "th": "เครดิตยาวสี่สิบนาที เรตติ้งไม่ตกเลย ทั้งประเทศแห่มาขอร้องเพลงคู่กับผี เจ๊ตุ๊กตาขึ้นค่าห้องสามเท่า โดมได้รางวัลนักแสดงหลับยอดเยี่ยม พี่อรดาขอห้องแต่งตัวส่วนตัว มีดาวติดหน้าประตู",
+        "en": "The credits run for forty minutes, and nobody switches off. The whole country wants to sing a duet with a ghost. Auntie Tukta triples the price. Dome wins an award for best sleeping actor. Orada demands a dressing room, with a star on the door."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเจ็ดเต็มจ้ะ! ...ห้องเก้าว่าง แต่คิวห้องน้ำยาวหน่อยนะ",
+            "en": "Room seven’s full, love! ...Room nine’s free. But there’s a bit of a queue for the loo."
+          },
+          "who": "boss-tukta",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "neon",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-tukta",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "rating",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.karaoke"
+    },
+    {
+      "id": "mum-on-the-line",
+      "title": {
+        "th": "สายเข้า",
+        "en": "Incoming Call"
+      },
+      "text": {
+        "th": "สี่สิบวินาทีที่ไม่มีใครพูดอะไรเลย ออกอากาศทั่วประเทศ ส้มโอนั่งฟังอยู่คนเดียว หน้าไม่ขยับ น้ำตาไหลลงมาตรงๆ สองเส้น ไม่มีใครเปลี่ยนช่อง",
+        "en": "Forty seconds of silence, live, all over the country. Som-O sits and listens. Her face does not move. Two tears run down it, perfectly straight. Nobody changes the channel."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านผู้ชมคะ ...ดิฉันขอเวลาสักครู่ค่ะ แม่โทรมา",
+            "en": "Viewers. ...Would you excuse me for a moment? It’s my mother."
+          },
+          "who": "gossip-anchor-som",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-anchor-som",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["give-earpiece"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "twelve-hundred",
+      "title": {
+        "th": "พันสองร้อยเพลง",
+        "en": "Twelve Hundred Songs"
+      },
+      "text": {
+        "th": "คืนนั้นคาราโอเกะทุกเครื่องในประเทศขึ้นชื่อใหม่พร้อมกัน ไม่มีใครรู้ว่าใครแก้ โดมบอกว่าเปล่า เขาหลับอยู่ พันสองร้อยเพลง \"ขับร้องโดย อรดา\" ตัวเล็กๆ วิ่งเร็วๆ ทุกคนหยุดร้องเพื่ออ่าน",
+        "en": "That night every karaoke machine in the country shows a new line, all at the same moment. Nobody knows who did it. Not me, says Dome, I was asleep. Twelve hundred songs: “Sung by Orada.” Small and fast. Everyone stops singing to read it."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ฮัลโหลลล เทสต์ เทสต์ ...เพลงต่อไป แขกขอมานะคะ",
+            "en": "Hellooo. Testing, testing. ...This next one’s a request."
+          },
+          "who": "ghost-diva-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "neon",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "ghost-diva-orn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.karaoke"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ห้องเจ็ด",
+        "en": "room seven"
+      },
+      {
+        "th": "ออกสด",
+        "en": "live"
+      },
+      {
+        "th": "เรตติ้ง",
+        "en": "ratings"
+      },
+      {
+        "th": "คีย์",
+        "en": "key"
+      },
+      {
+        "th": "เครดิต",
+        "en": "credit"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "ตัดต่อ",
+        "en": "edited"
+      },
+      {
+        "th": "เอฟเฟกต์",
+        "en": "effects"
+      },
+      {
+        "th": "ยอดวิว",
+        "en": "views"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "sung-by": {
+      "th": "ไมค์ตัวหนึ่งมีคนเปลี่ยนถ่านให้ทุกเดือน ลองดูใต้ฝาถ่าน",
+      "en": "One microphone gets new batteries every month. Look under the cover"
+    },
+    "dead-air": {
+      "th": "รีบคัตก่อนใครจะทันอ่าน",
+      "en": "Cut before anybody can read it"
+    },
+    "fully-booked": {
+      "th": "ให้ทั้งประเทศดูจนลืมไปนอน",
+      "en": "Keep the whole country up past its bedtime"
+    },
+    "mum-on-the-line": {
+      "th": "ให้คนที่ควรได้ยิน ได้ยินเอง",
+      "en": "Let the one who ought to hear it hear it for herself"
+    },
+    "twelve-hundred": {
+      "th": "อย่าลืมว่าใครเป็นคนร้อง",
+      "en": "Remember who did the singing"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-magical-idol-zipper",
+    "line": {
+      "th": "ใบขอเพลงกลัดไว้ด้วยเข็มกลัดตัวเล็ก สตูดิโอข้างๆ มีคนตะโกนหาเข็มกลัด อีกเจ็ดนาทีจะอังกอร์",
+      "en": "A small safety pin holds the request slip. In the studio next door somebody is screaming for one: seven minutes to the encore"
+    }
+  }
+}

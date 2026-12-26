@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import {
   DRAFT_VERSION,
   findStoryProblems,
+  GUEST_STORIES,
   ListenRequest,
   Locale,
   Slug,
@@ -28,6 +29,7 @@ import { z } from 'zod'
 import { createFileStore } from '../adapters/fileStore.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
+import { pastFor, withPast } from '../domain/soloPast.ts'
 import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
 import {
   keepWholeLine,
@@ -51,7 +53,7 @@ import { extractClientIp } from './rooms.ts'
 const MAX_BODY_BYTES = 48 * 1024
 const MAX_TRY_BYTES = 1_000_000
 const MINUTE_MS = 60_000
-/** Nobody signs in to play solo, so these cap what one visitor, and everyone together, can spend. */
+/** These cap what one player, and everyone together, can spend. */
 const AI_REPLIES_PER_VISITOR = 20
 const AI_REPLIES_IN_TOTAL = 200
 const DAY_MS = 24 * 60 * MINUTE_MS
@@ -150,17 +152,31 @@ export function registerSoloRoutes(
     secret: env.ROOM_TOKEN_SECRET,
   })
 
+  /** Who is playing: an account, or for the stories anybody may try, an address. */
+  async function playerOf(req: Request, id: string | undefined): Promise<string> {
+    const user = await getUserId?.(req)
+    if (user) return user
+    if (id && GUEST_STORIES.includes(id)) return extractClientIp(req)
+    throw new AppError(401, 'UNAUTHORIZED')
+  }
+
   const listenerFor =
-    (req: Request, requestId: string, story: SoloStory, locale: Locale): Ask =>
+    (
+      player: string,
+      requestId: string,
+      story: SoloStory,
+      locale: Locale,
+      past?: readonly string[],
+    ): Ask =>
     async (heard) => {
-      const allowed = visitorLimiter.allow(extractClientIp(req)) && totalLimiter.allow('all')
+      const allowed = visitorLimiter.allow(player) && totalLimiter.allow('all')
       if (!allowed) return null
       const onFailure = (reason: string) => logger?.warn({ requestId, reason }, 'solo_reply_failed')
-      return askListener({ ...heard, story, locale }, { env, fetchFn, onFailure })
+      return askListener({ ...heard, story, locale, past }, { env, fetchFn, onFailure })
     }
 
   app.post('/api/my-stories/try', limitTo(MAX_TRY_BYTES), async (c) => {
-    if (!(await getUserId?.(c.req.raw))) throw new AppError(401, 'UNAUTHORIZED')
+    const player = await playerOf(c.req.raw, undefined)
     const request = TryExcuseRequest.safeParse(await c.req.json().catch(() => null))
     if (!request.success) throw new AppError(400, 'BAD_REQUEST')
     const { story: whole, scene, text } = request.data
@@ -169,7 +185,7 @@ export function registerSoloRoutes(
     const story = createdSoloStory(alone)
     const { bonds } = startStory(story)
     const state = { nodeId: `q-${scene}`, bonds: { ...bonds }, clues: [], flags: [], usedWords: [] }
-    const ask = listenerFor(c.req.raw, c.get('requestId'), story, whole.locale)
+    const ask = listenerFor(player, c.get('requestId'), story, whole.locale)
     const move = { kind: 'say' as const, state, text }
     return c.json(SoloTurnResponse.parse(await playSoloTurn(story, move, loadSoloRules(), ask)))
   })
@@ -188,6 +204,7 @@ export function registerSoloRoutes(
   })
 
   app.post('/api/solo/:id', limitBody, async (c) => {
+    const player = await playerOf(c.req.raw, c.req.param('id'))
     const turn = SoloTurnRequest.safeParse(await c.req.json().catch(() => null))
     if (!turn.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, move } = turn.data
@@ -201,8 +218,9 @@ export function registerSoloRoutes(
       wanted,
     )
     try {
-      const ask = listenerFor(req.raw, c.get('requestId'), story, locale)
-      const played = await playSoloTurn(story, move, loadSoloRules(), ask)
+      const past = pastFor(story, move)
+      const ask = listenerFor(player, c.get('requestId'), story, locale, past)
+      const played = withPast(await playSoloTurn(story, move, loadSoloRules(), ask), past)
       const isDraft = version === DRAFT_VERSION
       if (isDraft && played.next.kind === 'ending') {
         await created?.finishDraft(req.raw, req.param('id'))
@@ -213,8 +231,7 @@ export function registerSoloRoutes(
       const beats = voiceKey ? voiceBeats(played.beats, speakers, kept) : played.beats
       const thinking = voiceKey && thinkingOf(played, story, speakers)
       const isStart = move.kind === 'start'
-      const isCounted =
-        !isDraft && created && (!isStart || playLimiter.allow(extractClientIp(req.raw)))
+      const isCounted = !isDraft && created && (!isStart || playLimiter.allow(player))
       const play = isStart ? randomUUID() : move.state.play
       if (isCounted && play) {
         const turn = { play, slug: req.param('id'), version, isStart, at: played.state.nodeId }
@@ -225,6 +242,7 @@ export function registerSoloRoutes(
       }
       const state = {
         ...played.state,
+        ...(past && { past }),
         ...(version !== undefined && { version }),
         ...(isCounted && play && { play }),
       }
@@ -237,12 +255,13 @@ export function registerSoloRoutes(
   })
 
   app.post('/api/solo/:id/chat', limitBody, async (c) => {
+    const player = await playerOf(c.req.raw, c.req.param('id'))
     const texted = SoloChatRequest.safeParse(await c.req.json().catch(() => null))
     if (!texted.success) throw new AppError(400, 'BAD_REQUEST')
     const { state } = texted.data
     const found = await findStory(c.req.raw, c.req.param('id'), texted.data.locale, state.version)
     const { story, locale } = found
-    if (!visitorLimiter.allow(extractClientIp(c.req.raw)) || !totalLimiter.allow('all')) {
+    if (!visitorLimiter.allow(player) || !totalLimiter.allow('all')) {
       throw new AppError(429, 'RATE_LIMITED')
     }
     const onFailure = (reason: string) =>
@@ -257,11 +276,12 @@ export function registerSoloRoutes(
   })
 
   app.post('/api/solo/:id/mic', limitBody, async (c) => {
+    const player = await playerOf(c.req.raw, c.req.param('id'))
     const request = SoloMicRequest.safeParse(await c.req.json().catch(() => null))
     if (!request.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, version } = request.data
     const { story, locale } = await findStory(c.req.raw, c.req.param('id'), asked, version)
-    if (!visitorMicLimiter.allow(extractClientIp(c.req.raw)) || !totalMicLimiter.allow('all')) {
+    if (!visitorMicLimiter.allow(player) || !totalMicLimiter.allow('all')) {
       throw new AppError(429, 'RATE_LIMITED')
     }
     const { speakSeconds, pauseMs } = loadSoloRules()
