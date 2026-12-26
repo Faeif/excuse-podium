@@ -1,0 +1,3198 @@
+{
+  "title": {
+    "th": "ป่วยจริง ครั้งแรกในชีวิต",
+    "en": "Really Ill, for Once"
+  },
+  "tagline": {
+    "th": "คราวนี้ป่วยจริง แต่ไม่มีใครเชื่อ แม้แต่ป้ายข้อมือ",
+    "en": "This time you really are ill, and nobody believes it, not even your wristband"
+  },
+  "synopsis": {
+    "th": "ไส้ติ่งคุณอักเสบจริง แต่หลังวันเสาร์ไม่มีใครเชื่ออีกแล้ว ผู้อำนวยการขอวิดีโอคอลดูอาการ แล้วบุรุษพยาบาลก็มาเข็นคุณไปเปลี่ยนลิ้นหัวใจ เพราะป้ายข้อมือเขียนว่า \"บัวผัน อายุ 81\"",
+    "en": "Your appendix really hurts, but after Saturday nobody believes you. The director wants a video call. Then a porter comes to take you to heart surgery: your wristband says “Buaphan, aged 81”."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "boss-wanwisa",
+      "name": {
+        "th": "คุณวันวิสา",
+        "en": "Wanwisa, the director"
+      },
+      "portrait": "character.shark-legal",
+      "about": {
+        "th": "ผู้อำนวยการ ไม่เคยลาแม้แต่วันเดียวมาสิบปี ประชุมได้แม้ในลิฟต์ที่ค้าง",
+        "en": "The director. Has not had a day off in ten years. Once held a meeting in a lift that was stuck"
+      },
+      "secret": {
+        "th": "บอกทุกคนว่าอาทิตย์นี้ไปสัมมนา",
+        "en": "Has told everybody that she is at a conference this week"
+      }
+    },
+    {
+      "id": "ally-tong",
+      "name": {
+        "th": "ต๋อง พนักงานเปล",
+        "en": "Tong the porter"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "เข็นเปลเหมือนขับรถแข่ง เชื่อป้ายข้อมือมากกว่าเชื่อคน",
+        "en": "Drives a hospital bed like a racing car. Trusts a wristband more than a person"
+      },
+      "secret": {
+        "th": "ให้ยายๆ เลือกเพลงระหว่างทางไปห้องผ่าตัดเสมอ",
+        "en": "Always lets the old ladies choose the music on the way to the theatre"
+      }
+    },
+    {
+      "id": "gossip-kong",
+      "name": {
+        "th": "พี่ก้อง สายไฮป์",
+        "en": "Kong the hype guy"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "รุ่นพี่ในทีม โพสต์ทุกอย่างลงสตอรี่ มาเยี่ยมพร้อมไฟวงแหวน",
+        "en": "From your team. Posts everything. Has come to visit you with a ring light"
+      },
+      "secret": {
+        "th": "กลัวโรงพยาบาลมาก เลยพูดไม่หยุด",
+        "en": "Is terrified of hospitals. That is why he never stops talking"
+      }
+    },
+    {
+      "id": "grandma-buaphan",
+      "name": {
+        "th": "ยายบัวผัน เตียงข้างๆ",
+        "en": "Grandma Buaphan, the next bed"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "อายุแปดสิบเอ็ด กินเยลลี่ของทุกคนในวอร์ด นับเวลาเก่งกว่านาฬิกา",
+        "en": "Eighty-one. Eats everybody’s jelly. Keeps better time than the clock"
+      },
+      "secret": {
+        "th": "ตื่นตอนตีสี่ และทำอะไรบางอย่าง",
+        "en": "Was up at four in the morning, and did something"
+      }
+    },
+    {
+      "id": "boss-anan",
+      "name": {
+        "th": "หัวหน้าอนันต์",
+        "en": "Anan, the boss"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "หัวหน้าคุณ สุภาพมาก เดินกะเผลก ยังมีงวงช้างพันข้อเท้า",
+        "en": "Your boss. Very polite. Limps, and still has an elephant’s trunk round his ankle"
+      },
+      "secret": {
+        "th": "เป็นคนเดียวที่จดไว้ว่าคราวนี้คุณกุมท้องข้างขวา",
+        "en": "The only one who noted that this time you held your right side"
+      }
+    },
+    {
+      "id": "sister-khing",
+      "name": {
+        "th": "พี่ขิง",
+        "en": "Sister Khing"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "พี่สาวคุณ อดีตนักศึกษาแพทย์ เย็บหมวกช้างขาย อ่านแฟ้มคนไข้เร็วกว่าหมอ",
+        "en": "Your sister. Once a medical student, now sews elephant hats. Reads a chart faster than the doctors"
+      },
+      "secret": {
+        "th": "กลับเข้าโรงพยาบาลครั้งแรกในรอบหลายเดือน เพื่อคุณ",
+        "en": "Has not set foot in a hospital for months. She has come for you"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "proof",
+      "label": {
+        "th": "ความน่าเชื่อ",
+        "en": "How believable you are"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อพูดความจริง ลงเมื่อเติมสีสัน",
+        "en": "Rises with the truth, falls when you add to it"
+      }
+    },
+    {
+      "id": "minutes",
+      "label": {
+        "th": "นาทีที่สิบสอง",
+        "en": "The twelfth minute"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "time",
+      "about": {
+        "th": "ขึ้นเมื่อสนใจยายเตียงข้างๆ",
+        "en": "Rises when you care about the lady in the next bed"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "call",
+      "name": {
+        "th": "พิสูจน์สิ",
+        "en": "Prove it"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "(ในจอ เปิดกล้องชัดมาก) หันกล้องไปที่ขวดน้ำเกลือค่ะ ...ช้าๆ ...หยดจริงไหม",
+            "en": "(on the screen, very sharp) Turn the camera to the drip. ...Slowly. ...Is it really dripping?"
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "stern",
+              "gap": "long"
+            },
+            "card": {
+              "th": "วันจันทร์ 7:40 น.",
+              "en": "Monday, 7:40 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หยดจริง ทุกอย่างจริงหมดเลยคราวนี้",
+            "en": "It is. It’s all real, this time."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "sound": "groan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสาร์ที่แล้ว เจ็ดคนก็ \"จริง\" ค่ะ ฉันดูถ่ายสดสองรอบ คุณโหม่งสวยมาก",
+            "en": "It was “real” last Saturday, too. Seven times. I’ve watched it twice. A lovely header."
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "through": "phone",
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังเธอเป็นผนังสีเขียวอ่อน กับราวม่านโค้งๆ คุณมองราวม่านเหนือเตียงตัวเอง มันโค้งเหมือนกัน",
+            "en": "Behind her is a pale green wall, and a curved curtain rail. You look up at the rail over your own bed. It has the same curve."
+          },
+          "stage": {
+            "music": "mystery",
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอรอหลักฐาน สายน้ำเกลือรออยู่ ท้องคุณก็รออยู่",
+          "en": "She is waiting for proof. So is the drip. So is your stomach."
+        },
+        "options": [
+          {
+            "id": "plain",
+            "label": {
+              "th": "ข้างขวา ตั้งแต่ตีสอง ผ่าคืนนี้",
+              "en": "On the right. Since two in the morning. They’re operating tonight"
+            },
+            "next": "band",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนิด) ...สั้นดีค่ะ ปกติคนโกหกจะยาว",
+                "en": "(a short pause) ...That was brief. Liars usually go on for longer."
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "dramatic",
+            "label": {
+              "th": "(เสียงสั่น) ถ้าฉันไม่รอด ฝากรดน้ำต้นไม้ที่โต๊ะด้วย",
+              "en": "(in a trembling voice) If I don’t make it, water the plant on my desk"
+            },
+            "next": "band",
+            "reply": {
+              "say": {
+                "th": "ต้นไม้พลาสติกค่ะ",
+                "en": "It’s plastic."
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": -2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "where-you",
+            "label": {
+              "th": "คุณวันวิสาอยู่ที่ไหน ผนังสวยจัง",
+              "en": "Where are you? Nice wall"
+            },
+            "next": "band",
+            "reply": {
+              "say": {
+                "th": "สัมมนาค่ะ (ภาพดับทันที)",
+                "en": "At a conference. (the picture goes black at once)"
+              },
+              "who": "boss-wanwisa",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "minutes": 2
+            },
+            "tone": "sneaky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "band",
+      "name": {
+        "th": "บัวผัน อายุ 81",
+        "en": "Buaphan, aged 81"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "อรุณสวัสดิ์ครับคุณยายบัวผัน! วันนี้เปลี่ยนลิ้นหัวใจ อยากฟังเพลงอะไรครับ",
+            "en": "Good morning, Mrs Buaphan! New heart valve today! What would you like to listen to?"
+          },
+          "who": "ally-tong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-tong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-tong",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 108,
+                    "y": 6,
+                    "size": 86
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 82,
+                    "y": 6,
+                    "size": 92
+                  },
+                  {
+                    "at": 1,
+                    "x": 78,
+                    "y": 6,
+                    "size": 92
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันไม่ใช่ยาย",
+            "en": "...I’m not a grandma."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกข้อมือคุณ อ่าน) \"บัวผัน 81 ปี ลิ้นหัวใจ 8:30\" ผิวดีมากเลยนะครับยาย",
+            "en": "(turns your wrist over, and reads) “Buaphan, 81, heart valve, 8:30.” You’ve got wonderful skin."
+          },
+          "who": "ally-tong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายข้อมือเป็นของจริง ตราโรงพยาบาลจริง แต่ปลายข้างหนึ่งแปะไว้ด้วยสติกเกอร์รูปสตรอว์เบอร์รี",
+            "en": "The wristband is real, with the hospital’s stamp. But one end has been stuck down with a small sticker of a strawberry."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกสี่สิบห้านาทีจะแปดโมงครึ่ง ต๋องปลดล็อกล้อเตียงแล้ว",
+          "en": "It is three quarters of an hour until half past eight. Tong has taken the brakes off your bed."
+        },
+        "options": [
+          {
+            "id": "not-me",
+            "label": {
+              "th": "ป้ายผิด! ฉันเจ็บไส้ติ่ง! ถามใครก็ได้!",
+              "en": "It’s the wrong band! It’s my appendix! Ask anybody!"
+            },
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "ถามแล้วครับ ที่บริษัทบอกว่า \"มันโกหกเก่ง ระวัง\"",
+                "en": "I did. Your office said: “Careful. That one’s a good liar.”"
+              },
+              "who": "ally-tong",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "play-gran",
+            "label": {
+              "th": "(เสียงแก่) ขอเพลงลูกกรุงหน่อยลูก",
+              "en": "(in an old voice) Something from before the war, dear"
+            },
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "ได้เลยครับยาย! ...เสียงยายหนุ่มจัง",
+                "en": "Coming up! ...You sound very young, Mrs Buaphan."
+              },
+              "who": "ally-tong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proof": -2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sticker",
+            "label": {
+              "th": "สติกเกอร์สตรอว์เบอร์รีนี่มาจากไหน",
+              "en": "Where does this strawberry come from?"
+            },
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "ฝาถ้วยเยลลี่ครับ วอร์ดนี้แจกทุกเย็น ...แต่เยลลี่หายทุกวันเลย",
+                "en": "The lid of a jelly cup. They hand them out in the evening. ...They keep disappearing, though."
+              },
+              "who": "ally-tong",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wrist",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "ป้ายข้อมือ",
+            "en": "The wristband"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ใต้ชื่อเธอมีลายมือสั่นๆ เขียนเพิ่ม \"ผ่าวันที่ลูกว่าง\"",
+            "en": "Under the name somebody has added in shaky writing: “Operate on a day when my girl is free”"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "curtain",
+      "name": {
+        "th": "หลังม่าน",
+        "en": "Behind the curtain"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ม่านข้างเตียงขยับ มือเหี่ยวๆ มือหนึ่งยื่นออกมา หยิบเยลลี่บนถาดคุณ แล้วหดกลับ",
+            "en": "The curtain beside your bed moves. A wrinkled hand comes out, takes the jelly from your tray, and goes back in."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "plop"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากหลังม่าน เคี้ยวอยู่) อย่าเพิ่งบอกเขานะหนู ขอยายเป็นไส้ติ่งอีกครึ่งชั่วโมง",
+            "en": "(from behind it, with her mouth full) Don’t tell him yet, dear. Let me be the appendix for another half-hour."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเปิดม่าน หญิงชราตัวเล็กนั่งขัดสมาธิ ข้างตัวมีถ้วยเยลลี่เปล่าหกใบ บนข้อมือเธอ ป้ายเขียนชื่อคุณ",
+            "en": "You pull the curtain aside. A tiny old woman is sitting there cross-legged, with six empty jelly cups. The band on her wrist has your name on it."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "bang",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายไม่ได้หลงนะ ยายแค่... ยังไม่พร้อม",
+            "en": "I’m not confused, you know. I’m only... not ready yet."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยื่นเยลลี่ถ้วยสุดท้ายให้คุณ เหมือนจ่ายค่าจ้าง",
+          "en": "She offers you the last jelly, as if it were your wages."
+        },
+        "options": [
+          {
+            "id": "why-swap",
+            "label": {
+              "th": "ยายกลัวผ่าตัดเหรอ",
+              "en": "Are you afraid of the operation?"
+            },
+            "next": "heels",
+            "reply": {
+              "say": {
+                "th": "แปดสิบเอ็ดแล้ว ไม่กลัวมีดหรอก กลัวหลับไปตอนที่ลูกประชุมอยู่",
+                "en": "At eighty-one you’re not afraid of knives. I’m afraid of falling asleep while my girl’s in a meeting."
+              },
+              "who": "grandma-buaphan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "swap-back",
+            "label": {
+              "th": "สลับคืนเดี๋ยวนี้เลย!",
+              "en": "We’re swapping back this minute!"
+            },
+            "next": "heels",
+            "reply": {
+              "say": {
+                "th": "(ซ่อนมือใต้ผ้าห่ม) มือยายสั่น แกะไม่ออก (มือนิ่งสนิท)",
+                "en": "(hides her hand under the blanket) My hands shake. I can’t undo it. (her hands are perfectly steady)"
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "price",
+            "label": {
+              "th": "ครึ่งชั่วโมง สองถ้วย",
+              "en": "Half an hour is two jellies"
+            },
+            "next": "heels",
+            "reply": {
+              "say": {
+                "th": "(ล้วงใต้หมอน) สามถ้วย ยายมีคลัง",
+                "en": "(reaches under her pillow) Three. I’ve got stocks."
+              },
+              "who": "grandma-buaphan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "minutes": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "grandma-buaphan",
+          "believed": {
+            "next": "heels",
+            "reply": {
+              "say": {
+                "th": "(ตบหลังมือคุณ) ...พูดจาเหมือนคนที่มีคนรออยู่ที่บ้าน ดีแล้วลูก",
+                "en": "(pats your hand) ...You talk like somebody who has people waiting at home. That’s good, dear."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 3
+            }
+          },
+          "doubted": {
+            "next": "heels",
+            "reply": {
+              "say": {
+                "th": "อืม ลูกสาวยายก็พูดสวยแบบนี้ ทางโทรศัพท์",
+                "en": "Mm. My girl says nice things like that, too. On the telephone."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "jellies",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "คลังเยลลี่ใต้เตียง",
+            "en": "The jelly store under the bed"
+          },
+          "x": 20,
+          "y": 90,
+          "size": 17,
+          "note": {
+            "th": "สี่สิบเอ็ดถ้วย ทุกถ้วยเขียนวันที่ \"เก็บไว้ให้วันวิ ชอบรสสตรอว์เบอร์รี\" ไม่มีถ้วยไหนถูกหยิบไป",
+            "en": "Forty-one cups, each with a date on it. “For Wan. She likes strawberry.” Not one has been collected"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "heels",
+      "name": {
+        "th": "เสียงส้นสูง",
+        "en": "High heels"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "(หูผึ่ง) เจ็ดโมงห้าสิบ ตรงเวลา ปิดม่าน!",
+            "en": "(pricks up her ears) Ten to eight. On time. Close the curtain!"
+          },
+          "who": "grandma-buaphan",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "music": "tense",
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส้นสูงเดินเข้ามา หยุดที่เตียงข้างๆ ห่างจากคุณสี่สิบเซนติเมตร มีผ้าม่านกั้นอยู่ผืนเดียว",
+            "en": "The heels come in, and stop at the next bed. She is forty centimetres away from you, with nothing but a curtain between."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบามาก) แม่... หนูมาแล้ว มีเวลาสิบเอ็ดนาทีนะคะ",
+            "en": "(very quietly) Mum... It’s me. I’ve got eleven minutes."
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงนั้น คุณเพิ่งคุยด้วยเมื่อสิบนาทีก่อน \"สัมมนา\" อยู่หลังม่านนี่เอง",
+            "en": "You know that voice. You were talking to it ten minutes ago. The “conference” is behind your curtain."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "music": "mystery",
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือถือคุณสั่น ข้อความจากเธอ ส่งมาจากหลังม่าน \"ขอรูปใบรับรองแพทย์ด้วยค่ะ\"",
+          "en": "Your phone buzzes. It is a message from her, from the other side of the curtain: “Send me a photo of the medical certificate.”"
+        },
+        "options": [
+          {
+            "id": "hold-breath",
+            "label": {
+              "th": "(กลั้นหายใจ พิมพ์ช้าๆ) \"เดี๋ยวส่งให้\"",
+              "en": "(holds your breath, and types slowly) “In a minute”"
+            },
+            "next": "visitors",
+            "reply": {
+              "say": {
+                "th": "หลังม่านมีเสียงติ๊งดังขึ้น เธอมองมือถือ แล้วมองผ้าม่าน นานไปนิด",
+                "en": "Behind the curtain her phone goes ping. She looks at it. Then she looks at the curtain, a little too long."
+              }
+            },
+            "change": {
+              "minutes": 1
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "cough-loud",
+            "label": {
+              "th": "(ไอเสียงแก่ๆ) แค่กๆ",
+              "en": "(coughs like an old man)"
+            },
+            "next": "visitors",
+            "reply": {
+              "say": {
+                "th": "ขอโทษค่ะคุณตา รบกวนหรือเปล่าคะ",
+                "en": "I’m so sorry, sir. Did I wake you?"
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": -1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "listen",
+            "label": {
+              "th": "(ฟัง)",
+              "en": "(listens)"
+            },
+            "next": "minutes",
+            "reply": {
+              "say": {
+                "th": "(หลังม่าน) กินข้าวหรือยังลูก",
+                "en": "(behind the curtain) Have you eaten, dear?"
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "visitors",
+      "name": {
+        "th": "กระเช้าผลไม้กับไฟวงแหวน",
+        "en": "A fruit basket and a ring light"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ฮัลโหลลลล! อยู่ไหนครับ คนป่วยแห่งปีของเรา!! (ไฟวงแหวนสว่างวาบ)",
+            "en": "Hellooo! Where’s our Patient of the Year? (a ring light flares up)"
+          },
+          "who": "gossip-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คอนเทนต์วันนี้ \"แฉหรือจริง\" คนดูโหวตว่าแฉเก้าสิบสี่เปอร์เซ็นต์! ขอดูแผลหน่อย!",
+            "en": "Today’s show: “Fake or Real?” Ninety-four per cent say fake! Let’s see the scar!"
+          },
+          "who": "gossip-kong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังไม่ได้ผ่าเลย!",
+            "en": "They haven’t cut me open yet!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "angry",
+              "sound": "groan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาพูดเร็วขึ้นเรื่อยๆ มือที่ถือไฟสั่น เขาไม่ยอมมองสายน้ำเกลือเลย",
+            "en": "He talks faster and faster. The hand that holds the light is trembling. He will not look at the drip."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลังม่าน เสียงคุยเงียบไป มีคนเก็บเสียงหายใจ",
+          "en": "Behind the curtain the talking has stopped. Somebody is trying not to breathe."
+        },
+        "options": [
+          {
+            "id": "you-ok",
+            "label": {
+              "th": "ก้อง... กลัวโรงพยาบาลเหรอ",
+              "en": "Kong... Are you scared of hospitals?"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "(ปิดไฟ) ...นิดนึง เลยเอาคนดูมาเป็นเพื่อนสามพันคน",
+                "en": "(switches off the light) ...A bit. So I brought three thousand people along."
+              },
+              "who": "gossip-kong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "proof": 2,
+              "minutes": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "band-show",
+            "label": {
+              "th": "(ชูข้อมือ) ดู! ป้ายจริง!",
+              "en": "(holds up your wrist) Look! A real wristband!"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "(อ่าน) \"อายุ 81\" ...คอมเมนต์ลุกเป็นไฟเลยเพื่อน",
+                "en": "(reads) “Aged 81.” ...The comments are on fire."
+              },
+              "who": "gossip-kong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "proof": -3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "off-camera",
+            "label": {
+              "th": "ปิดกล้องก่อน เตียงข้างๆ มีคนป่วยจริง",
+              "en": "Turn it off. There’s somebody really ill in the next bed"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "(มองม่าน ลดเสียงลงทันที) ...ขอโทษครับคุณยาย",
+                "en": "(looks at the curtain, and at once lowers his voice) ...I’m sorry, ma’am."
+              },
+              "who": "gossip-kong",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 1,
+              "minutes": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "basket",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "กระเช้าของก้อง",
+            "en": "Kong’s basket"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "กลิ่นทุเรียนทะลุพลาสติก การ์ดเขียนว่า \"หายไวๆ (ถ้าป่วยจริง)\"",
+            "en": "You can smell the durian through the plastic. The card says: “Get well soon (if you’re really ill)”"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "minutes",
+      "name": {
+        "th": "สิบเอ็ดนาที",
+        "en": "Eleven minutes"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "กินแล้วค่ะ (ท้องร้อง) หมอว่าไงบ้างคะ แม่นอนหลับไหม ยาเปลี่ยนหรือยัง (พิมพ์งานไปด้วย)",
+            "en": "I have. (her stomach growls) What did the doctor say? Did you sleep? Have they changed the pills? (she is typing all the while)"
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "typing"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "fast",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงพิมพ์ดังดีนะ แม่ชอบ แปลว่าลูกยังอยู่",
+            "en": "It’s a nice sound, that typing. It means you’re still here."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงพิมพ์หยุด เงียบไปสามวินาที แล้วก็เริ่มใหม่ ช้าลง",
+            "en": "The typing stops. Three seconds of silence. Then it begins again, more slowly."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเอ็ดนาทีแล้วลูก ไปเถอะ",
+            "en": "That’s eleven minutes, dear. Off you go."
+          },
+          "who": "grandma-buaphan",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ส้นสูงยังไม่เดินไป เธอยืนอยู่ตรงนั้น คุณเห็นปลายรองเท้าใต้ม่าน",
+          "en": "The heels do not move. She is still standing there. You can see the tips of her shoes under the curtain."
+        },
+        "options": [
+          {
+            "id": "shoe",
+            "label": {
+              "th": "(มองรองเท้า) มันหันมาทางเตียง ไม่ได้หันไปทางประตู",
+              "en": "(looks at the shoes) They point to the bed, not to the door"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "ปลายรองเท้าขยับเข้าหาเตียงหนึ่งนิ้ว โทรศัพท์ดัง แล้วมันก็หันไป",
+                "en": "They move an inch closer to the bed. The phone rings, and they turn away."
+              }
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "tell-mum",
+            "label": {
+              "th": "(กระซิบผ่านม่าน) ยาย บอกเขาสิว่าวันนี้ผ่าตัด",
+              "en": "(whispers through the curtain) Tell her that it’s today!"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "(กระซิบกลับ) เขารู้ เขาเขียนไว้ในปฏิทิน \"8:30 แม่\" ข้างบนเขียนว่า \"8:30 ประชุมทั้งบริษัท\"",
+                "en": "(whispers back) She knows. It’s in her calendar: “8:30 Mum”. Just above it says: “8:30 Company meeting”."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "jelly-pass",
+            "label": {
+              "th": "(ส่งเยลลี่ลอดใต้ม่าน)",
+              "en": "(pushes a jelly under the curtain)"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "...แม่ เยลลี่มันเดินได้ค่ะ",
+                "en": "...Mum? The jelly’s walking."
+              },
+              "who": "boss-wanwisa",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "minutes": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "calendar",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินข้างเตียงยาย",
+            "en": "The calendar by her bed"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ทุกวันมีเลข 11 เขียนด้วยดินสอ มีวันเดียวที่เขียนว่า 14 วงไว้สามวง ข้างๆ เขียนว่า \"ฝนตก ลูกไม่มีร่ม\"",
+            "en": "Every day has an 11 in pencil. Only one says 14, with three circles round it. Next to it: “It rained. She had no umbrella”"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "anan",
+      "name": {
+        "th": "คนเดียวที่จดไว้",
+        "en": "The one who wrote it down"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "(กะเผลกเข้ามา ถือน้ำขวดหนึ่ง มีป้ายชื่อคุณ) ขอโทษที่มาช้าครับ ผมเดินได้ข้างเดียว",
+            "en": "(limps in, with a bottle of water that has your name on it) I’m sorry I’m late. Only one of my feet works."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันเสาร์คุณกุมข้างซ้าย เมื่อคืนในรูปคุณกุมข้างขวาครับ (เปิดใบเหลือง) ผมเลยเชื่อ",
+            "en": "On Saturday you held your left side. In last night’s picture it was the right. (shows you a yellow card) So I believed you."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้ำตาซึม) คนเดียวในบริษัทเลยนะ",
+            "en": "(with wet eyes) You’re the only one in the entire firm."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมจะบอกคุณวันวิสาให้ครับ เธอไปสัมมนา (มองใต้ม่าน) ...รองเท้าคู่นั้นไปสัมมนาด้วยเหรอครับ",
+            "en": "I’ll tell Wanwisa. She’s at a conference. (looks under the curtain) ...Are those shoes at it, too?"
+          },
+          "who": "boss-anan",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["drop"],
+            "music": "mystery",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณกับหัวหน้ามองรองเท้าส้นสูงใต้ม่าน พร้อมกัน เงียบๆ",
+          "en": "You and your boss look at the high heels under the curtain, together, in silence."
+        },
+        "options": [
+          {
+            "id": "shh",
+            "label": {
+              "th": "(จุ๊ปาก) เธอมาหาแม่ ไม่มีใครรู้",
+              "en": "(a finger to your lips) It’s her mother. Nobody knows"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า เก็บใบเหลืองที่กำลังจะจด) ...เรื่องนี้ผมไม่จดครับ",
+                "en": "(nods, and puts away the card he was about to write on) ...I shan’t write this one down."
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "gotcha",
+            "label": {
+              "th": "เธอโกหก! เหมือนพวกเราเลย!",
+              "en": "She lied! Just like us!"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "ไม่เหมือนครับ พวกเราโกหกไปเตะบอล",
+                "en": "Not quite. We lied so that we could play football."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 1
+            },
+            "tone": "blame"
+          },
+          {
+            "id": "leave-days",
+            "label": {
+              "th": "ทำไมเธอไม่ลาล่ะ ใช้สิทธิ์ก็ได้",
+              "en": "Why doesn’t she take leave? She’s entitled to it"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "สิบปีก่อนเธอลาครบสามสิบวันครับ ไปเฝ้าพ่อ วันที่สามสิบเอ็ดเธอกลับมาประชุม ...พ่อเสียตอนสิบเอ็ดโมง",
+                "en": "Ten years ago she took all her thirty days, to sit with her father. On day thirty-one she was back at a meeting. ...He died at eleven."
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 5
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "boss-anan",
+          "believed": {
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "(วางใบเหลืองไว้ใต้หมอนคุณ) ถ้าใครไม่เชื่อ ให้เขาดูใบนี้ครับ ผมเซ็นไว้แล้ว",
+                "en": "(puts the yellow card under your pillow) If anybody doubts you, show them this. I’ve signed it."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 4
+            }
+          },
+          "doubted": {
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "ผมเชื่อเรื่องไส้ติ่งครับ เรื่องอื่นขอจดไว้ก่อน",
+                "en": "I believe the appendix. I’ll make a note of the rest."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "water",
+          "asset": "prop.flask",
+          "name": {
+            "th": "น้ำขวดของหัวหน้า",
+            "en": "The boss’s water"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "บนป้ายเขียนว่า \"ห้ามดื่มก่อนผ่าตัด เอามาให้ถือเฉยๆ จะได้มีอะไรอยู่ในมือ\"",
+            "en": "The label says: “Not to be drunk before the operation. It’s just so you have something to hold”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "name": {
+        "th": "ประชุมทั้งบริษัท จากข้างเตียง",
+        "en": "A company meeting, from a bedside"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "(หลังม่าน เสียงเปลี่ยนเป็นอีกคน) สวัสดีค่ะทุกคน ดิฉันอยู่ที่สัมมนา ขอเริ่มประชุมเร็วขึ้นสิบนาที",
+            "en": "(behind the curtain, in the voice of a different person) Good morning, everybody. I’m at the conference. We’ll start ten minutes early."
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            },
+            "card": {
+              "th": "8:10 น.",
+              "en": "8:10 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันวิ แม่ขอหมอนอีกใบ",
+            "en": "Wan, could I have another pillow?"
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นั่นคือ... วิทยากรค่ะ",
+            "en": "...That was... our speaker."
+          },
+          "who": "boss-wanwisa",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนมือถือคุณ หน้าจอประชุมเปิดขึ้น หนึ่งร้อยแปดสิบคน ข้างหลังเธอมีม่านสีเขียว และเท้าข้างหนึ่งโผล่ออกมา เท้านั้นเป็นของคุณ",
+            "en": "The meeting opens on your phone, with a hundred and eighty people. Behind her is a green curtain. A foot is sticking out from under it. The foot is yours."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "bang",
+                "power": "soft"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีคนพิมพ์ในแชตประชุมว่า \"เท้าใครคะ\"",
+          "en": "Somebody writes in the chat: “Whose foot is that?”"
+        },
+        "options": [
+          {
+            "id": "foot-wave",
+            "label": {
+              "th": "(ขยับนิ้วเท้าทักทาย)",
+              "en": "(waves with your toes)"
+            },
+            "next": "khing",
+            "reply": {
+              "say": {
+                "th": "หนึ่งร้อยแปดสิบคนพิมพ์ \"555\" พร้อมกัน คุณวันวิสาบอกว่าเป็นงานศิลปะ",
+                "en": "A hundred and eighty people write “haha”. Wanwisa says that it is a work of art."
+              }
+            },
+            "change": {
+              "proof": -1,
+              "minutes": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "foot-hide",
+            "label": {
+              "th": "(ดึงเท้ากลับ)",
+              "en": "(pulls it back)"
+            },
+            "next": "khing",
+            "reply": {
+              "say": {
+                "th": "(ยื่นมือลอดม่านมาห่มผ้าให้เท้าคุณ) เดี๋ยวหนาว",
+                "en": "(reaches under the curtain, and puts a blanket over your foot) You’ll catch cold."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "cover-for",
+            "label": {
+              "th": "(พิมพ์ในแชต) \"สัญญาณสัมมนาไม่ค่อยดี เริ่มจากทีมบัญชีก่อนไหม\"",
+              "en": "(writes in the chat) “Bad signal at the conference. Shall Accounts go first?”"
+            },
+            "next": "khing",
+            "reply": {
+              "say": {
+                "th": "(อ่านชื่อคนพิมพ์ เงียบไปหนึ่งวินาที) ...ดีค่ะ บัญชีก่อน",
+                "en": "(reads who wrote it. A second of silence) ...Good. Accounts, please."
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 2,
+              "proof": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "khing",
+      "name": {
+        "th": "พี่สาวอ่านแฟ้ม",
+        "en": "Your sister reads the chart"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "(หยิบแฟ้มปลายเตียง อ่านสามวินาที) ...นี่ใครจะเปลี่ยนลิ้นหัวใจให้เธอ",
+            "en": "(takes the chart from the end of the bed, and reads for three seconds) ...Who’s giving you a new heart valve?"
+          },
+          "who": "sister-khing",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรื่องมันยาว",
+            "en": "It’s a long story."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายเตียงนั้นต้องผ่าแปดโมงครึ่ง ถ้าเลื่อน คิวหน้าอีกสองเดือน หัวใจแกรอไม่ได้ถึงตอนนั้น",
+            "en": "That lady’s due at half past eight. If she misses it, the next slot’s in two months. Her heart won’t wait that long."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังม่าน ถ้วยเยลลี่ใบหนึ่งหล่นลงพื้น ยายได้ยินทุกคำ",
+            "en": "Behind the curtain a jelly cup falls to the floor. She has heard every word."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "plop"
+              }
+            ],
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แปดโมงสิบแปด พี่ขิงจับข้อมือคุณ มือเธอเย็น",
+          "en": "It is 8:18. Khing takes your wrist. Her hand is cold."
+        },
+        "options": [
+          {
+            "id": "you-ok-here",
+            "label": {
+              "th": "พี่... กลับเข้ามาในโรงพยาบาลไหวไหม",
+              "en": "Are you all right, being back in a hospital?"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "(มองพื้น) ...วันนี้เปิดประตูรถออกเลย ไม่ได้คิดด้วยซ้ำ",
+                "en": "(looks at the floor) ...I just opened the car door this morning. I didn’t even think."
+              },
+              "who": "sister-khing",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "proof": 1,
+              "minutes": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "talk-gran",
+            "label": {
+              "th": "(เปิดม่าน) ยาย ได้ยินใช่ไหม ต้องเป็นวันนี้",
+              "en": "(opens the curtain) You heard, didn’t you? It has to be today"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "(กอดถ้วยเยลลี่) ...วันนี้ลูกยายประชุมทั้งวันเลยหนู",
+                "en": "(hugs a jelly cup) ...But my girl’s in meetings all day."
+              },
+              "who": "grandma-buaphan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "go-instead",
+            "label": {
+              "th": "งั้นฉันไปแทนแล้วกัน",
+              "en": "Then I’ll just go instead of her"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "หัวใจเธอดีอยู่แล้ว ไอ้บ้า ...ดีเกินไปด้วย",
+                "en": "There’s nothing wrong with your heart, you idiot. ...Quite the opposite."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": -1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "truth",
+      "name": {
+        "th": "ม่านเปิด",
+        "en": "The curtain opens"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ม่านถูกดึงออกจากอีกฝั่ง คุณวันวิสายืนอยู่ตรงหน้า หูฟังข้างหนึ่งยังประชุมอยู่ เธอมองสายน้ำเกลือ มองหน้าซีดๆ ของคุณ แล้วมองป้ายข้อมือ",
+            "en": "The curtain is pulled back from the other side. Wanwisa stands before you, with the meeting still going on in one ear. She looks at the drip, at your white face, and at the band on your wrist."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "epic",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คุณป่วยจริง",
+            "en": "...You really are ill."
+          },
+          "who": "boss-wanwisa",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านป้าย) แล้วทำไมคุณใส่ชื่อแม่ฉัน",
+            "en": "(reads the band) And why are you wearing my mother’s name?"
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบาๆ) แม่ทำเอง ลูก",
+            "en": "(softly) I did that, dear."
+          },
+          "who": "grandma-buaphan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในหูฟังเธอมีคนถามว่า \"คุณวันวิสา ได้ยินไหมคะ\"",
+          "en": "In her earpiece somebody says: “Wanwisa? Can you hear us?”"
+        },
+        "options": [
+          {
+            "id": "she-waits",
+            "label": {
+              "th": "ยายไม่ได้กลัวผ่าตัด ยายรอวันที่คุณว่าง",
+              "en": "She isn’t afraid of the operation. She’s waiting for a day when you’re free"
+            },
+            "next": "ride",
+            "reply": {
+              "say": {
+                "th": "(อ้าปาก ไม่มีเสียง เป็นครั้งแรกที่เธอไม่มีคำตอบ)",
+                "en": "(opens her mouth, and nothing comes out. For the first time she has no answer)"
+              },
+              "who": "boss-wanwisa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 5
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "both-lied",
+            "label": {
+              "th": "คุณบอกว่าสัมมนา ฉันบอกว่าไส้ติ่ง เสาร์ที่แล้ว ...เราเสมอกัน",
+              "en": "You said “conference”. I said “appendix”, last Saturday. ...We’re even"
+            },
+            "next": "ride",
+            "reply": {
+              "say": {
+                "th": "(เกือบยิ้ม) ...ของคุณมีโหม่งด้วยค่ะ",
+                "en": "(almost smiles) ...Yours had a header in it."
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 2,
+              "minutes": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fourteen",
+            "label": {
+              "th": "รู้ไหมว่ายายจดเวลาไว้ วันที่ฝนตกคุณอยู่สิบสี่นาที แกวงไว้สามวง",
+              "en": "She writes down your minutes. When it rained you stayed fourteen. She circled it, thrice"
+            },
+            "next": "ride",
+            "reply": {
+              "say": {
+                "th": "(เอามือปิดปาก) ...",
+                "en": "(puts a hand to her mouth) ..."
+              },
+              "who": "boss-wanwisa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["calendar"]
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "boss-wanwisa",
+          "believed": {
+            "next": "ride",
+            "reply": {
+              "say": {
+                "th": "(ถอดหูฟังข้างหนึ่ง) ...ฉันอ่านใบลาป่วยมาสองพันใบ ไม่เคยถามใครเลยว่าใครอยู่เฝ้า",
+                "en": "(takes the earpiece out) ...I’ve read two thousand sick notes. I never once asked who was sitting with them."
+              },
+              "who": "boss-wanwisa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 4
+            }
+          },
+          "doubted": {
+            "next": "ride",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ เดี๋ยวประชุมเสร็จแล้วค่อยคุยกัน (หันไปหาแม่) ...แม่ รอหนูแป๊บนะ",
+                "en": "Thank you. We’ll talk after the meeting. (to her mother) ...Wait for me, Mum. I shan’t be long."
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ride",
+      "name": {
+        "th": "เปลสองคัน",
+        "en": "Two beds"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "(เข็นเปลมา มองป้ายข้อมือคุณ มองป้ายยาย มองคุณ) ...ผมว่าผมเข็นผิดคนมาทั้งเช้าแล้วครับ",
+            "en": "(arrives with a bed; looks at your band, at hers, and at you) ...I think I’ve had the wrong one all morning."
+          },
+          "who": "ally-tong",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-tong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายแกะป้ายที่ข้อมือตัวเอง มือไม่สั่นเลย เธอแปะมันกลับให้คุณ ลูบให้เรียบด้วยนิ้วโป้ง",
+            "en": "The old lady undoes the band on her wrist. Her hands are perfectly steady. She puts it back on yours, and smooths it down with her thumb."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชื่อหนูดีอยู่แล้ว เก็บไว้ใช้นานๆ นะ",
+            "en": "It’s a good name, yours. See that you use it for a long time."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยายครับ เพลงอะไรดี",
+            "en": "What would you like to hear, Mrs Buaphan?"
+          },
+          "who": "ally-tong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยายยังไม่ตอบ เธอมองลูกสาว ลูกสาวมองโทรศัพท์ที่กำลังสั่น",
+          "en": "She does not answer. She looks at her daughter. Her daughter looks at the phone, which is ringing."
+        },
+        "options": [
+          {
+            "id": "walk-with",
+            "label": {
+              "th": "(ลุกขึ้น ลากเสาน้ำเกลือ) ฉันเดินไปส่งด้วย",
+              "en": "(gets up, with your drip) I’ll walk with you"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(ยื่นแขนให้) ผมก็เดินช้าพอดีครับ",
+                "en": "(offers you his arm) I’m slow today as well."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "song-pick",
+            "label": {
+              "th": "เอาเพลงที่ลูกสาวชอบสิ",
+              "en": "Ask for one that your girl likes"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "\"สุขกันเถอะเรา\" ตอนเด็กๆ เขาร้องผิดทุกท่อนเลย",
+                "en": "An old dance tune. When she was small she got every line of it wrong."
+              },
+              "who": "grandma-buaphan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "hurry",
+            "label": {
+              "th": "แปดโมงยี่สิบหกแล้ว!",
+              "en": "It’s 8:26!"
+            },
+            "next": "ramp",
+            "reply": {
+              "say": {
+                "th": "(จับพวงมาลัย) รัดเข็มขัดครับยาย!",
+                "en": "(grips the handles) Seat belts, please!"
+              },
+              "who": "ally-tong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proof": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ลิฟต์ไม่มีสัญญาณ",
+        "en": "No signal in the lift"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์คนไข้ใหญ่พอสำหรับเปลหนึ่งคัน เสาน้ำเกลือหนึ่งต้น และคนห้าคนที่ไม่กล้าสบตากัน ประตูปิด แล้วลิฟต์ก็หยุด ระหว่างชั้นสามกับชั้นสี่",
+            "en": "The bed lift has room for one bed, one drip, and five people who dare not look at each other. The doors close. Between the third and the fourth floor it stops."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮัลโหล? ฮัลโหล... ไม่มีสัญญาณ (มองโทรศัพท์ เหมือนเพิ่งเห็นว่ามันเป็นแค่กระจก)",
+            "en": "Hello? Hello... No signal. (looks at the phone, as if she has only just noticed that it is a piece of glass)"
+          },
+          "who": "boss-wanwisa",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(บนเปล สบายใจมาก) นาทีนี้นับไหมลูก หรือว่าแถม",
+            "en": "(on the bed, perfectly happy) Does this minute count, dear, or is it extra?"
+          },
+          "who": "grandma-buaphan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แถมค่ะ (นั่งลงบนขอบเปล เป็นครั้งแรก)",
+            "en": "...Extra. (sits down on the edge of the bed, for the first time)"
+          },
+          "who": "boss-wanwisa",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลิฟต์เงียบมาก ได้ยินแม้แต่น้ำเกลือหยด",
+          "en": "It is so quiet that you can hear the drip."
+        },
+        "options": [
+          {
+            "id": "face-wall",
+            "label": {
+              "th": "(หันหน้าเข้าผนัง ให้สองคนนั้นได้อยู่ด้วยกัน)",
+              "en": "(turns to face the wall, to leave the two of them alone)"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "(หันตามทันที) ผนังสวยนะครับ",
+                "en": "(at once does the same) It’s a nice wall."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sing",
+            "label": {
+              "th": "(ฮัมเพลงที่ยายชอบ ผิดคีย์)",
+              "en": "(hums her favourite song, out of tune)"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "นั่นแหละ! วันวิร้องผิดแบบนี้เป๊ะเลย!",
+                "en": "That’s it! That’s just how Wan used to get it wrong!"
+              },
+              "who": "grandma-buaphan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "minutes": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "push-alarm",
+            "label": {
+              "th": "(กดปุ่มฉุกเฉินรัวๆ)",
+              "en": "(hammers on the alarm button)"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "ลิฟต์ตัวนี้หยุดเองทุกวันครับ หนึ่งนาทีพอดี ...ผมเลยชอบพาคนมาตัวนี้",
+                "en": "This one stops every day, for exactly a minute. ...That’s why I like to bring people this way."
+              },
+              "who": "ally-tong",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ramp",
+      "name": {
+        "th": "ทางลาดสนามแข่ง",
+        "en": "The racing ramp"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์ช้าครับ! ใช้ทางลาด! ผมทำเวลาไว้ห้าสิบเอ็ดวินาที!",
+            "en": "The lift’s too slow! We’ll take the ramp! My record’s fifty-one seconds!"
+          },
+          "who": "ally-tong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-tong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-tong",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 104,
+                    "y": 6,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 70,
+                    "y": 8,
+                    "size": 96
+                  },
+                  {
+                    "at": 1,
+                    "x": 74,
+                    "y": 6,
+                    "size": 94
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "วี้ดดด!",
+            "en": "Wheee!"
+          },
+          "who": "grandma-buaphan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณวันวิสาวิ่งตาม ส้นสูงข้างหนึ่งหลุด เธอไม่ได้หยุดเก็บ โทรศัพท์ยังแนบหู \"ค่ะท่านประธาน ดิฉัน... กำลังวิ่งค่ะ\"",
+            "en": "Wanwisa runs behind. One of her heels comes off, and she does not stop for it. The phone is still at her ear. “Yes, Chairman. I’m... running.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กะเผลกสุดแรง ถือส้นสูงข้างนั้นมาด้วย) ผม... ตามทัน... ครับ",
+            "en": "(limps along as fast as he can, with her shoe in his hand) I’m... keeping... up."
+          },
+          "who": "boss-anan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โค้งสุดท้าย เปลเอียง ยายกางแขนสองข้าง",
+          "en": "The last bend. The bed tilts. The old lady spreads her arms."
+        },
+        "options": [
+          {
+            "id": "ride-on",
+            "label": {
+              "th": "(กระโดดขึ้นท้ายเปล พร้อมเสาน้ำเกลือ)",
+              "en": "(jumps on to the back, with your drip)"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "สี่สิบเก้าวินาที!! สถิติใหม่!!",
+                "en": "FORTY-NINE SECONDS! A new record!"
+              },
+              "who": "ally-tong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "proof": -1,
+              "minutes": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hold-hand",
+            "label": {
+              "th": "(จับมือยายไว้ ให้อีกมือว่าง)",
+              "en": "(holds one of her hands, and leaves the other free)"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "(มองมือข้างที่ว่าง วิ่งเร็วขึ้น)",
+                "en": "(looks at the free hand, and runs faster)"
+              },
+              "who": "boss-wanwisa",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "slow-down",
+            "label": {
+              "th": "ช้าหน่อย! ฉันก็คนไข้นะ!",
+              "en": "Slow down! I’m a patient, too!"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "(เบรก) ...จริงด้วย คุณป่วยจริงนี่ครับ",
+                "en": "(brakes) ...So you are. You’re really ill, aren’t you?"
+              },
+              "who": "ally-tong",
+              "pose": "neutral"
+            },
+            "change": {
+              "proof": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "doors",
+      "name": {
+        "th": "ประตูห้องผ่าตัด",
+        "en": "The theatre doors"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูสองบาน ป้ายไฟแดง เลยเส้นเหลืองไปคือเข้าได้คนเดียว เปลจอดคร่อมเส้นพอดี",
+            "en": "Two doors, and a red light. Beyond the yellow line only one person may go in. The bed has stopped right across it."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "quiet",
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "8:29 น.",
+              "en": "8:29 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โทรศัพท์แนบหู) ค่ะท่านประธาน... ค่ะ ตัวเลขไตรมาสสี่... ค่ะ อีกหนึ่งนาที",
+            "en": "(with the phone at her ear) Yes, Chairman... Yes, the figures for the fourth quarter... Yes, in one minute."
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "right"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "fast",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับชายเสื้อสูทลูกไว้ สองนิ้ว แล้วก็ปล่อย) ...ไปเถอะลูก แม่หลับแป๊บเดียว",
+            "en": "(holds on to the hem of her jacket with two fingers, and lets go) ...Off you go, dear. I’ll only be asleep for a little while."
+          },
+          "who": "grandma-buaphan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "music": "sad",
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือถือ มีหนึ่งร้อยแปดสิบคนรออยู่ บนเปล มีคนหนึ่งคนไม่ได้บอกว่ารอ",
+            "en": "A hundred and eighty people are waiting on the phone. On the bed is one who does not say that she is."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณยืนอยู่ตรงกลาง มีเสาน้ำเกลือ มีมือถือที่ยังต่อสายประชุม",
+          "en": "You stand between them, with a drip, and a phone that is still in the meeting."
+        },
+        "options": [
+          {
+            "id": "leave-form",
+            "label": {
+              "th": "(ยื่นใบลาที่อยู่ในกระเป๋าโน้ตบุ๊กของเธอ) กรอกไว้แล้วตั้งสิบปี ขาดแค่วันที่",
+              "en": "(gives her the form from her bag) You wrote this ten years ago. It only needs a date"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองลายมือตัวเอง) ...ฉันเขียนไว้ วันที่สามสิบเอ็ด แล้วไม่กล้ายื่น",
+                "en": "(looks at her own writing) ...I wrote this on day thirty-one. I didn’t dare to hand it in."
+              },
+              "who": "boss-wanwisa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "minutes": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["bag"]
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "ill-present",
+            "label": {
+              "th": "(หยิบโทรศัพท์จากมือเธอ) ตัวเลขไตรมาสสี่ เดี๋ยวฉันอ่านเอง",
+              "en": "(takes the phone out of her hand) I’ll read out the fourth quarter"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คุณป่วยอยู่นะคะ!",
+                "en": "But you’re ILL!"
+              },
+              "who": "boss-wanwisa",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "proof": 5
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "gran-mic",
+            "label": {
+              "th": "(ยื่นมือถือให้ยาย) ยาย คนทั้งบริษัทอยู่ในนี้ อยากบอกอะไรเขาไหม",
+              "en": "(holds the phone out to her mother) Would you like to tell the whole firm something?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(จับไมค์เหมือนจับคาราโอเกะ) ฮัลโหล... นี่แม่วันวินะ",
+                "en": "(holds it as if it were karaoke) Hello... This is Wan’s mum."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-nothing",
+            "label": {
+              "th": "(ก้มหน้า ไม่ใช่เรื่องของเรา)",
+              "en": "(looks at the floor. It is none of your business)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มให้คุณ) ไม่เป็นไรหนู",
+                "en": "(smiles at you) Never mind, dear."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "minutes": -3
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "กระเป๋าโน้ตบุ๊ก",
+            "en": "The laptop bag"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "ช่องหลังสุดมีใบลาเก่าหนึ่งใบ พับจนขาดตามรอย กรอกครบทุกช่อง \"เหตุผล: อยู่เป็นเพื่อนพ่อ\" ช่องวันที่ว่างอยู่",
+            "en": "In the last pocket is an old leave form, worn through along the folds. Everything is filled in. “Reason: to be with my father.” Only the date is missing"
+          },
+          "act": "open"
+        }
+      ]
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "boss-wanwisa",
+    "backdrop": "backdrop.hospital-ward"
+  },
+  "follows": {
+    "story": "s04-sick-day-football-referee",
+    "title": {
+      "th": "ลาป่วยไส้ติ่ง กับกรรมการคนเดิม",
+      "en": "Off Sick, and the Referee Knows You"
+    },
+    "part": 3,
+    "openings": [
+      {
+        "ending": "over-the-bar",
+        "title": {
+          "th": "ข้ามคาน",
+          "en": "Over the Bar"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คืนวันเสาร์ คุณหัวเราะจนเจ็บท้อง ตอนตีสองคุณเลิกหัวเราะแล้ว แต่ยังเจ็บอยู่ ข้างขวา คุณส่งข้อความในกลุ่มทีม ทุกคนตอบมาพร้อมกันว่า \"555 เนียน\"",
+              "en": "On Saturday night you laughed until your stomach hurt. By two in the morning you had stopped laughing, and it still hurt. On the right. You told the team chat. They all wrote back at once: “Haha, good one.”"
+            },
+            "stage": {
+              "mood": "night",
+              "music": "playful",
+              "shots": ["drop"],
+              "sounds": [
+                {
+                  "id": "message"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "extra-spoon",
+        "title": {
+          "th": "ช้อนคันที่สอง",
+          "en": "The Second Spoon"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังหมูกระทะ ท้องคุณปวด ทุกคนบอกว่ากินเยอะไป ตีสองคุณรู้ว่าไม่ใช่ มันปวดข้างขวา ข้างที่ถูกต้อง คุณส่งใบลาป่วยไป หัวหน้าไม่อนุมัติใน 6:01 เป็นครั้งแรก เขาโทรมาแทน",
+              "en": "After the barbecue your stomach hurt. You ate too much, they said. By two in the morning you knew better. It was on the right. You sent in a sick note. For the first time it did not come back at 6:01. He rang you instead."
+            },
+            "stage": {
+              "mood": "night",
+              "music": "quiet",
+              "shots": ["drop"],
+              "sounds": [
+                {
+                  "id": "ring",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "seven-operations",
+        "title": {
+          "th": "เจ็ดคนเจ็ดเตียง",
+          "en": "Seven Patients, Seven Beds"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "อีกหกคนกลับบ้านไปแล้ว หมอเอาฟิล์มมาให้ดู \"ไหนๆ ก็มาแล้ว\" กลายเป็น \"โชคดีที่มา\" ไส้ติ่งคุณอักเสบจริง คุณส่งรูปฟิล์มเข้ากลุ่มบริษัท มีคนตอบว่า \"ตัดต่อเก่งขึ้นนะ\"",
+              "en": "The other six have gone home. The doctor showed you a scan. “As you’re here” had become “Lucky that you came”. Your appendix really is inflamed. You sent it to the company chat. Somebody wrote: “Your editing’s getting better.”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["hand"],
+              "sounds": [
+                {
+                  "id": "message"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "your-card",
+        "title": {
+          "th": "ใบเหลืองของคุณ",
+          "en": "Your Yellow Card"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณแปะใบเหลืองใบนั้นไว้ข้างเตียง \"วิ่งได้ แปลว่าหายแล้ว\" คืนวันอาทิตย์คุณวิ่งไม่ได้ เดินก็ไม่ได้ คนเดียวในบริษัทที่ไม่หัวเราะ คือคนที่จดใบนั้น",
+              "en": "You stuck that yellow card up by your bed: “Can run, so must be better.” On Sunday night you could not run. You could not even walk. Only one person at work did not laugh: the one who had written it."
+            },
+            "stage": {
+              "mood": "night",
+              "music": "quiet",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "approved-6-01",
+        "title": {
+          "th": "อนุมัติ 6:01 น.",
+          "en": "Approved, 6:01 AM"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณโทรชวนหัวหน้า เขามา เขายิงประตูได้หนึ่งลูก แล้วคุณก็ล้มลง ไม่มีใครวิ่งมา ทุกคนปรบมือให้การแสดง มีแต่หัวหน้าที่นั่งลงข้างๆ แล้วถามว่า \"ข้างไหนครับ\" คุณตอบว่าขวา",
+              "en": "You rang your boss, and he came, and scored. Then you fell down. Nobody ran. They all clapped your performance. Only he sat down next to you. “Which side?” he asked. You said: “The right.”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["drop"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "เสาร์ที่แล้วคุณลาป่วยปลอมไปเตะบอล และทั้งบริษัทเห็นถ่ายสด คืนวันอาทิตย์ไส้ติ่งคุณอักเสบขึ้นมาจริงๆ",
+              "en": "Last Saturday you called in sick and went to play football, and the entire firm watched it live. On Sunday night your appendix really did begin to hurt."
+            },
+            "stage": {
+              "mood": "night",
+              "music": "playful",
+              "shots": ["drop"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "day-thirty-one",
+      "title": {
+        "th": "วันที่สามสิบเอ็ด",
+        "en": "Day Thirty-One"
+      },
+      "text": {
+        "th": "เธอขีดคำว่า \"พ่อ\" ออก เขียนว่า \"แม่\" แล้วใส่วันที่ของวันนี้ หัวหน้าอนันต์เซ็นอนุมัติเดี๋ยวนั้น เวลา 8:30 พอดี เธอกดวางสายประธาน ถอดส้นสูง แล้วเดินข้ามเส้นเหลืองไปเท่าที่เขายอมให้เดิน จับมือแม่ไว้จนยาสลบออกฤทธิ์ ยายหลับไปทั้งที่ยังนับอยู่ \"สิบเอ็ด... สิบสอง...\"",
+        "en": "She crosses out “father”, writes “mother”, and puts in today’s date. Anan signs it on the spot, at 8:30 exactly. She hangs up on the chairman, takes off her heels, crosses the yellow line as far as they let her, and holds her mother’s hand. The old lady falls asleep counting. “Eleven... twelve...”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องพักฟื้น บ่ายสอง เตียงสองเตียงติดกัน ไม่มีม่าน ยายลืมตา",
+            "en": "The recovery room, two in the afternoon. Two beds, side by side, with no curtain. The old lady opens her eyes."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...กี่นาทีแล้วลูก",
+            "en": "...How many minutes is it, dear?"
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กินเยลลี่สตรอว์เบอร์รีถ้วยที่เจ็ด) ไม่ได้นับค่ะ",
+            "en": "(on her seventh strawberry jelly) I haven’t been counting."
+          },
+          "who": "boss-wanwisa",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["leave-form"]
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "stand-in",
+      "title": {
+        "th": "ผู้ป่วยนำเสนอ",
+        "en": "Presented by the Patient"
+      },
+      "text": {
+        "th": "คุณนำเสนอตัวเลขไตรมาสสี่จากบนเปล ในชุดคนไข้ มีเสาน้ำเกลือเป็นไม้ชี้ พี่ขิงถือสไลด์ ก้องส่องไฟวงแหวนให้ หนึ่งร้อยแปดสิบคนเงียบกริบ พอจบ ประธานถามว่า \"คุณป่วยจริงเหรอ\" คุณตอบว่าใช่ แล้วสลบไปอย่างสวยงาม คราวนี้ทุกคนเชื่อ",
+        "en": "You presented the fourth quarter from a hospital bed, in a gown, pointing with your drip. Khing held up the slides, and Kong the ring light. A hundred and eighty people did not make a sound. At the end the chairman said: “Are you really ill?” You said yes, and fainted beautifully. This time they believed you."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ข้างเตียงคุณ ตอนค่ำ) แม่ผ่านแล้วค่ะ ...ของคุณอีกสิบนาทีเข้าห้องผ่าตัด ฉันจะอยู่ตรงนี้",
+            "en": "(by your bed, that evening) Mum’s through it. ...You go in, in ten minutes. I’ll be here."
+          },
+          "who": "boss-wanwisa",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเอ็ดนาทีเหรอ",
+            "en": "For eleven minutes?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "sound": "groan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดโน้ตบุ๊ก) ไม่ได้ตั้งเวลาไว้ค่ะ",
+            "en": "(shuts her laptop) I haven’t set a timer."
+          },
+          "who": "boss-wanwisa",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["hand"],
+            "music": "romantic",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ill-present"]
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "whole-company",
+      "title": {
+        "th": "ประชุมที่สั้นที่สุดในโลก",
+        "en": "The Shortest Meeting in the World"
+      },
+      "text": {
+        "th": "\"ลูกแม่ไม่ได้ไปสัมมนานะ มันมาเฝ้าแม่ มันอายเลยโกหก แล้วพวกหนูล่ะ วันนี้โทรหาแม่กันหรือยัง\" หนึ่งร้อยแปดสิบช่องดับลงทีละช่อง จนเหลือช่องเดียว ท่านประธาน เขากระแอม \"ขอตัวก่อนนะครับ ...แม่ผมรับสายช้า\" บริษัทหยุดงานหนึ่งวันโดยไม่มีใครประกาศ",
+        "en": "“She isn’t at a conference. She’s been sitting with me, and she was ashamed, so she fibbed. And you, dears? Have you rung your mothers today?” A hundred and eighty windows go dark, one after another, until only the chairman is left. He clears his throat. “Excuse me. ...My mum’s slow to pick up.”"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมโทรหาแม่แล้วครับ! แม่ถามว่า \"ไลฟ์อยู่หรือเปล่า\" ...ผมปิดแล้ว",
+            "en": "I’ve rung my mum! She said: “Is this live?” ...I’d turned it off."
+          },
+          "who": "gossip-kong",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(บนเปล ประตูกำลังปิด) วันวิ แม่พูดดีไหม",
+            "en": "(on the bed, as the doors close) Wan, did I speak well?"
+          },
+          "who": "grandma-buaphan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะทั้งน้ำตา) ดีกว่าหนูทุกครั้งเลยค่ะ",
+            "en": "(laughs through her tears) Better than I ever did."
+          },
+          "who": "boss-wanwisa",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["hand"],
+            "music": "romantic",
+            "stand": [
+              {
+                "who": "boss-wanwisa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["gran-mic"]
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "good-heart",
+      "title": {
+        "th": "หัวใจดีมาก",
+        "en": "A Very Good Heart"
+      },
+      "text": {
+        "th": "ในความวุ่นวาย ต๋องเข็นผิดคนอีกจนได้ หมอหัวใจเปิดผ้าคลุม มองหน้าคุณ ฟังเสียงหัวใจ แล้วพูดว่า \"ยายครับ นี่คือหัวใจที่ดีที่สุดที่ผมเคยฟัง ...แต่ไส้ติ่งแย่มาก\" เขาเรียกห้องข้างๆ คุณได้ผ่าก่อนคิวแปดชั่วโมง ส่วนยายตัวจริงเข้าห้องถัดไป พร้อมลูกสาวที่วิ่งเท้าเปล่าตามเปลมา",
+        "en": "In the confusion Tong wheels in the wrong one again. The heart surgeon lifts the sheet, and listens. “Mrs Buaphan, that’s the best heart I’ve ever heard. ...But your appendix is dreadful.” You are done eight hours early. The real Mrs Buaphan is next door, with a daughter who ran after her bed barefoot."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมขอโทษนะครับ! ...แต่เพลงที่เปิดให้ เพราะไหม",
+            "en": "I’m so sorry! ...But did you like the music?"
+          },
+          "who": "ally-tong",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-tong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูใบเหลือง) \"ป่วยจริง ยืนยันแล้ว โดยแพทย์หัวใจ\"",
+            "en": "(holds up a yellow card) “Really ill. Confirmed by a heart surgeon.”"
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เตียงข้างๆ เสียงอ่อนแรง) หนู... เยลลี่",
+            "en": "(from the next bed, weakly) Dear... Jelly."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "chill",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "proof",
+            "max": 1
+          }
+        ],
+        "picked": ["say-nothing"]
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "fourteen-minutes",
+      "title": {
+        "th": "สิบสี่นาที",
+        "en": "Fourteen Minutes"
+      },
+      "text": {
+        "th": "ประตูปิด ตัวเลขไตรมาสสี่ออกมาดีมาก การผ่าตัดก็เช่นกัน บ่ายสองยายลืมตาขึ้นมา คนแรกที่เห็นคือคุณ เพิ่งผ่าเสร็จ นอนหน้าซีดอยู่เตียงข้างๆ เธอมองเก้าอี้ว่าง แล้วหยิบดินสอ เขียนเลขศูนย์ในปฏิทิน แล้วลบออก เปลี่ยนเป็น \"ลูกโทรมา\" ซึ่งไม่จริง",
+        "en": "The doors closed. The fourth quarter was excellent. So was the operation. At two the old lady opened her eyes, and saw you, white-faced, in the next bed. She looked at the empty chair. She took her pencil and wrote a nought in the calendar. Then she rubbed it out, and put: “She rang.” It wasn’t true."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(เอื้อมมือข้ามช่องว่างระหว่างเตียง) ยาย เยลลี่ไหม ของฉันสตรอว์เบอร์รี",
+            "en": "(reaches across the gap) Would you like a jelly? Mine’s strawberry."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["hand"],
+            "voice": {
+              "tone": "soft",
+              "sound": "groan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บไว้ให้วันวิ",
+            "en": "Keep it for Wan."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "grandma-buaphan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าทุ่ม มีเสียงฝีเท้าเปล่าเดินเข้ามาในวอร์ด ถือส้นสูงไว้ในมือ เธอนั่งลงบนเก้าอี้ เธอไม่ได้เปิดคอมพิวเตอร์",
+            "en": "At eleven that night somebody comes into the ward barefoot, with her heels in her hand. She sits down in the chair. She does not open her laptop."
+          },
+          "stage": {
+            "mood": "night",
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.hospital-ward"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไส้ติ่ง",
+        "en": "appendix"
+      },
+      {
+        "th": "ป้ายข้อมือ",
+        "en": "wristband"
+      },
+      {
+        "th": "ยาย",
+        "en": "grandma"
+      },
+      {
+        "th": "เยลลี่",
+        "en": "jelly"
+      },
+      {
+        "th": "สิบเอ็ดนาที",
+        "en": "eleven minutes"
+      },
+      {
+        "th": "ม่าน",
+        "en": "curtain"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ประกันชีวิต",
+        "en": "life insurance"
+      },
+      {
+        "th": "ค่าห้อง",
+        "en": "hospital bill"
+      },
+      {
+        "th": "โควิด",
+        "en": "covid"
+      },
+      {
+        "th": "วัคซีน",
+        "en": "vaccine"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "day-thirty-one": {
+      "th": "ค้นกระเป๋าของคนที่ไม่เคยลา",
+      "en": "Look in the bag of somebody who never takes a day off"
+    },
+    "stand-in": {
+      "th": "ทำงานแทนเธอ ตอนที่เธอต้องอยู่ที่อื่น",
+      "en": "Do her work while she is needed elsewhere"
+    },
+    "whole-company": {
+      "th": "ยื่นไมค์ให้คนที่มีเรื่องจะพูด",
+      "en": "Give the microphone to somebody with something to say"
+    },
+    "good-heart": {
+      "th": "แถจนไม่มีใครรู้ว่าใครเป็นใคร แล้วเงียบ",
+      "en": "Fib until nobody knows who is who, and then keep quiet"
+    },
+    "fourteen-minutes": {
+      "th": "บางครั้งเรื่องของคนอื่น ก็รอให้ใครสักคนยุ่ง",
+      "en": "Now and then other people’s business is waiting for somebody to interfere"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-wfh-beach-boss-same-flight",
+    "line": {
+      "th": "คุณวันวิสาได้วันหยุดค้างสิบปี สามร้อยวัน เธอโทรหาคุณ เสียงกระซิบ \"สอนฉันหยุดงานหน่อย ฉันอยู่ที่สนามบิน\"",
+      "en": "Wanwisa has ten years of leave to use up. That is three hundred days. She rings you, in a whisper: “Teach me how to have a holiday. I’m at the airport”"
+    }
+  }
+}
