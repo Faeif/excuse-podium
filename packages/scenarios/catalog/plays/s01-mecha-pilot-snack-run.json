@@ -2570,6 +2570,13 @@
         },
         {
           "say": {
+            "th": "ผู้บัญชาการเก็บรายงานเมื่อวานไว้ในลิ้นชักส่วนตัวค่ะ ที่เขียนว่า \"{lie}\" ท่านอ่านสองรอบ แล้วยิ้มหนึ่งครั้ง",
+            "en": "The commander keeps yesterday's report in her own drawer. The one that says \"{lie}\". Read twice. Smiled once."
+          },
+          "who": "ai-tonkla"
+        },
+        {
+          "say": {
             "th": "เขาเล่าว่า เมื่อก่อนในทะเล ทุกคืนก่อนนอน ทั้งฝูงจะเรียกชื่อกันให้ครบ แล้วถึงหลับค่ะ",
             "en": "It says that in the sea, before they slept, they used to call one another’s names. All of them, every night."
           },
@@ -3229,5 +3236,30 @@
       "th": "บิวเจอถุงผ้าลายแมวลืมไว้ที่เคาน์เตอร์ ในนั้นมีมือถือที่ดังไม่หยุด ปลายสายพูดว่า \"นั่นกระเป๋าฉัน แล้วนี่ของใคร\"",
       "en": "Bew finds a cat tote left at the counter, with a phone in it that won’t stop ringing. “That’s my bag. So whose is this?”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "commander-wasana",
+      "ask": {
+        "th": "บันทึกการบินเมื่อวานขาดไปสิบเจ็ดนาที รายงานเหตุผล",
+        "en": "Seventeen minutes are missing from yesterday's flight log. Report."
+      },
+      "ideas": [
+        {
+          "th": "หุ่นอยากดูนก",
+          "en": "the robot wanted to watch birds"
+        },
+        {
+          "th": "หลบเมฆที่หน้าตาไม่น่าไว้ใจ",
+          "en": "avoiding a cloud I did not trust"
+        },
+        {
+          "th": "ซ้อมจอดเทียบข้าง",
+          "en": "practising parallel parking"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

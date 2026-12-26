@@ -111,6 +111,8 @@ export function ChatList({
 
 interface ShownMessage {
   mine?: true | undefined
+  /** Who wrote it, where several people write. */
+  from?: { name: string; portrait: string } | undefined
   text: string
   at?: string | undefined
   /** Something they sent a picture of. */
@@ -127,8 +129,10 @@ export function ChatView({
   const { t } = useTranslation('solo')
   return (
     <ol className="flex flex-1 flex-col justify-end gap-0.5 px-3 py-4">
-      {messages.map(({ mine, text, at, photo, asset }, index) => {
-        const isLast = messages[index + 1]?.mine !== mine
+      {messages.map(({ mine, from, text, at, photo, asset }, index) => {
+        const next = messages[index + 1]
+        const isLast = next?.mine !== mine || next?.from?.name !== from?.name
+        const isFirst = messages[index - 1]?.from?.name !== from?.name
         const isNewTime = at && at !== messages.slice(0, index).findLast((one) => one.at)?.at
         const side = mine ? 'self-end' : 'self-start'
         return (
@@ -140,6 +144,11 @@ export function ChatView({
             {isNewTime && (
               <span className="my-2 self-center text-caption font-bold text-cream-dim tabular-nums">
                 {at}
+              </span>
+            )}
+            {from && isFirst && (
+              <span className="mt-1 mb-0.5 flex items-center gap-1.5 text-caption text-cream-dim">
+                <Face name={from.name} portrait={from.portrait} size="size-6" /> {from.name}
               </span>
             )}
             {photo && (
@@ -161,7 +170,7 @@ export function ChatView({
             <p
               className={`relative ${side} max-w-[78%] rounded-bubble px-3.5 py-2 text-body leading-snug ${mine ? 'bg-logic text-paper' : 'bg-ink-soft text-cream'} ${isLast ? (mine ? 'rounded-br-tail' : 'rounded-bl-tail') : ''}`}
             >
-              <span className="sr-only">{mine ? t('phone.sent') : name}: </span>
+              <span className="sr-only">{mine ? t('phone.sent') : (from?.name ?? name)}: </span>
               {keepThaiWords(text)}
             </p>
           </li>

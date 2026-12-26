@@ -2122,6 +2122,18 @@
         },
         {
           "say": {
+            "th": "คืนก่อนมันให้ผมบอกแม่ว่า \"{lie}\" ...แม่มันยังรอฟังว่าถึงหรือยังอยู่เลยป้า",
+            "en": "I was told to tell this one's mum \"{lie}\"... She is still up, waiting to hear we arrived."
+          },
+          "who": "ally-golf",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "แล้วรถบัสล่ะป้า",
             "en": "And the bus?"
           },
@@ -3113,5 +3125,30 @@
       "th": "ลุงประเสริฐฝากสมุดเล่มหนึ่งไปส่งที่หอพักเก่า หน้าปกเขียนว่า \"เช็กชื่อ\"",
       "en": "Uncle Prasert asks you to take a book to an old dormitory. On the cover: “Roll Call”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-golf",
+      "ask": {
+        "th": "เพื่อน พรุ่งนี้ขึ้นรถไฟแล้ว แม่แกถามว่าไปทำอะไรที่เชียงใหม่ ให้ตอบว่าไร",
+        "en": "We take the train tomorrow. Your mum asks why Chiang Mai. What do I say?"
+      },
+      "ideas": [
+        {
+          "th": "ไปรับลมหนาวมาฝาก",
+          "en": "to bring her some cold air"
+        },
+        {
+          "th": "ไปทวงร่มที่ลืมไว้ปีก่อน",
+          "en": "to get back last year's umbrella"
+        },
+        {
+          "th": "ไปดูงานเรื่องข้าวซอย",
+          "en": "a study trip on noodles"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

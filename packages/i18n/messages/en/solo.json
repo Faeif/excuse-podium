@@ -39,7 +39,6 @@
     "listening": "Listening…"
   },
   "send": "Say it",
-  "thinking": "{{name}} is thinking…",
   "talk": {
     "leaning": "How convinced {{name}} is",
     "left": "{{left}} tries left",
@@ -176,7 +175,9 @@
     "onePhoto": "A photo on the phone",
     "youSaid": "You told {{name}}",
     "goal": "Right now",
-    "emptyBag": "Nothing yet"
+    "emptyBag": "Nothing yet",
+    "group": "The betting circle",
+    "groupQuiet": "No bets yet"
   },
   "cases": {
     "heading": "Case Files",
@@ -259,5 +260,61 @@
     "justReached": "You reached the flag! Hold it until the end",
     "goals": "Get the meters to their flags",
     "stirs": "Affects {{names}}"
+  },
+  "waiting": {
+    "alone": [
+      "{{name}} tilts their head and looks at you a little too long",
+      "{{name}} is counting how often you blink",
+      "{{name}} opens their mouth, closes it, opens it again",
+      "It is so quiet that everybody hears you swallow",
+      "{{name}} repeats your words in their head, slowly"
+    ],
+    "watched": [
+      "{{other}} holds their breath and watches {{name}}",
+      "{{other}} glances at you and quickly looks away",
+      "{{name}} looks at {{other}} before answering"
+    ]
+  },
+  "near": {
+    "hears": "Also listening",
+    "tap": "Tap to ask for backup",
+    "pull": "Ask {{name}} to back you up",
+    "arranged": "{{name}} knows what you asked",
+    "title": "A word with {{name}}",
+    "explain": "Ask {{name}} to confirm your story. If they like how you ask, they back you up. If not, they tell on you in front of everybody.",
+    "write": "Whisper to {{name}}",
+    "example": "Say we were together, lunch is on me",
+    "whisper": "Whisper",
+    "waiting": "{{name}} looks left and right…",
+    "ignored": "{{name}} pretends not to hear. Try again, or just go and answer.",
+    "wonder": "Will {{name}} really help? You are about to find out.",
+    "back": "Back to answer"
+  },
+  "bets": {
+    "for": "For you",
+    "against": "Not buying it",
+    "survives": "Gets away with it",
+    "falls": "Gets caught"
+  },
+  "yesterday": {
+    "when": "Yesterday",
+    "title": "Before it all began, {{name}} asked you something",
+    "write": "What do you tell them?",
+    "send": "Send your excuse",
+    "ideas": "No idea? Try one of these",
+    "seen": "{{name}} has read it, and has doubts",
+    "warn": "Remember what you said. It will come back to you.",
+    "begin": "Raise the curtain",
+    "letter": "From {{name}}"
+  },
+  "share": {
+    "title": "A picture to share",
+    "open": "Make a picture",
+    "line": "Make a picture of what {{name}} said",
+    "drawing": "Drawing…",
+    "failed": "That did not work. Close this and try again.",
+    "send": "Share",
+    "save": "Save picture",
+    "invite": "Talk your way out of it at"
   }
 }

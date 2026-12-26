@@ -12,9 +12,11 @@ import { StoryPace } from '../settings/StoryPace.tsx'
 import { restAfterVoice } from './lineRest.ts'
 import { restTime, useLineReveal } from './lineReveal.ts'
 import type { LineLook } from './Script.tsx'
+import { ShareDialog } from './ShareDialog.tsx'
 import { SoloLine } from './SoloLine.tsx'
 import { Spoken } from './Spoken.tsx'
-import type { PastLine } from './useSoloGame.ts'
+import type { SharedLine } from './shareCard.ts'
+import { type PastLine, shareable } from './useSoloGame.ts'
 
 /** One line coming up on stage: a tap finishes it, the next tap goes on. */
 export function SoloReader({
@@ -74,6 +76,7 @@ export function SoloReader({
   return (
     <>
       <ReaderTools
+        turn={turn}
         lines={lines}
         isOpen={isLookingBack}
         onOpen={setIsLookingBack}
@@ -109,12 +112,14 @@ interface Search {
 }
 
 function ReaderTools({
+  turn,
   lines,
   isOpen,
   onOpen,
   onSkip,
   search,
 }: {
+  turn: SoloTurnResponse
   lines: PastLine[]
   isOpen: boolean
   onOpen: (isOpen: boolean) => void
@@ -123,6 +128,7 @@ function ReaderTools({
 }) {
   const { t } = useTranslation('solo')
   const { autoPlay } = usePreferences()
+  const [shared, setShared] = useState<SharedLine | null>(null)
   return (
     <>
       {/* No height of its own, so the tools float over the stage instead of pushing it up. */}
@@ -182,6 +188,16 @@ function ReaderTools({
               ) : (
                 keepThaiWords(line.say.replaceAll('*', ''))
               )}
+              {line.name && (
+                <button
+                  type="button"
+                  aria-label={t('share.line', { name: line.name })}
+                  onClick={() => setShared(shareable(turn, lines, index))}
+                  className="ml-1 inline-flex size-11 cursor-pointer items-center justify-center rounded-pill align-middle text-lead hover:bg-cream/10 focus-visible:outline-3 focus-visible:outline-cream"
+                >
+                  <span aria-hidden="true">📸</span>
+                </button>
+              )}
             </li>
           ))}
         </ol>
@@ -189,6 +205,7 @@ function ReaderTools({
           <StoryPace />
         </div>
       </Modal>
+      {shared && <ShareDialog line={shared} onClose={() => setShared(null)} />}
     </>
   )
 }

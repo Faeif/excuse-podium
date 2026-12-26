@@ -5,9 +5,11 @@ import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Deals } from './Deals.tsx'
+import { Earshot, type Whispering } from './Earshot.tsx'
 import { EvidenceRow } from './EvidenceRow.tsx'
 import { lookOf, type ShownMeter } from './meters.ts'
 import { SayBox } from './SayBox.tsx'
+import { SuspenseLine } from './Suspense.tsx'
 import type { PlayedStory } from './soloApi.ts'
 
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
@@ -37,6 +39,9 @@ interface SoloAnswerProps {
   onDeal: (id: string) => void
   onMap: () => void
   meters: readonly ShownMeter[]
+  /** Everybody else on stage. */
+  near: SoloTurnResponse['cast']
+  whispering: Whispering
 }
 
 /** Talk your way out of it, or tap one of the written answers. */
@@ -52,6 +57,8 @@ export function SoloAnswer({
   onDeal,
   onMap,
   meters,
+  near,
+  whispering,
   ...talking
 }: SoloAnswerProps) {
   const { t } = useTranslation('solo')
@@ -63,7 +70,11 @@ export function SoloAnswer({
     >
       <div className="flex items-center justify-between gap-3">
         <p className="font-display text-label font-bold text-marquee">
-          {sending && say ? t('thinking', { name: say.to }) : prompt}
+          {sending && say ? (
+            <SuspenseLine name={say.to} others={near.map(({ name }) => name)} />
+          ) : (
+            prompt
+          )}
         </p>
         {say?.talk && <Needle talk={say.talk} name={say.to} />}
         {map && (
@@ -78,6 +89,7 @@ export function SoloAnswer({
           </Button>
         )}
       </div>
+      {!sending && <Earshot near={near} whispering={whispering} />}
       {deals && <Deals deals={deals} isBusy={sending} onDeal={onDeal} />}
       <ul data-options className="grid auto-cols-fr gap-2 empty:hidden md:grid-flow-col">
         {options.map(({ index, label, tone, missing, stirs = [] }) => {

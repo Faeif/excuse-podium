@@ -1,7 +1,11 @@
 import {
   type Locale,
+  SoloAsideReply,
+  type SoloAsideRequest,
   SoloChatReply,
   type SoloChatRequest,
+  SoloGroupReply,
+  type SoloGroupRequest,
   type SoloTurnRequest,
   SoloTurnResponse,
 } from '@ep/contracts'
@@ -31,17 +35,28 @@ export async function sendSoloMove(
   return SoloTurnResponse.parse(await response.json())
 }
 
-/** Texts somebody in the story and waits for what they text back. */
-export async function sendSoloChat(id: string, request: SoloChatRequest): Promise<SoloChatReply> {
-  const response = await fetch(`/api/solo/${encodeURIComponent(id)}/chat`, {
+async function talkOutside<T>(id: string, how: string, request: object, reply: z.ZodType<T>) {
+  const response = await fetch(`/api/solo/${encodeURIComponent(id)}/${how}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(request),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
-  if (!response.ok) throw new Error(`solo chat ${response.status}`)
-  return SoloChatReply.parse(await response.json())
+  if (!response.ok) throw new Error(`solo ${how} ${response.status}`)
+  return reply.parse(await response.json())
 }
+
+/** Texts somebody in the story and waits for what they text back. */
+export const sendSoloChat = (id: string, request: SoloChatRequest) =>
+  talkOutside(id, 'chat', request, SoloChatReply)
+
+/** Whispers to somebody before facing the one who asks. */
+export const sendSoloAside = (id: string, request: SoloAsideRequest) =>
+  talkOutside(id, 'aside', request, SoloAsideReply)
+
+/** What the cast writes in the group about the player. */
+export const sendSoloGroup = (id: string, request: SoloGroupRequest) =>
+  talkOutside(id, 'group', request, SoloGroupReply)
 
 /** Lets the server stop a skipped line when this page asks for the next one. Needs https. */
 const listener = globalThis.isSecureContext ? crypto.randomUUID() : ''

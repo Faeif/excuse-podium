@@ -2746,6 +2746,13 @@
         },
         {
           "say": {
+            "th": "บนจอขึ้นเคล็ดลับว่า \"{lie}\" แต่ในมือถือถุงใบเดียวค่ะ... ข้อมูลไม่ตรงกันเลย",
+            "en": "The screen says the secret is \"{lie}\". All I see is one bag... The data does not match."
+          },
+          "who": "caster-namwan"
+        },
+        {
+          "say": {
             "th": "แชมป์หยุดค่ะ ข้อมูลบอกว่า... (เงียบ) ...ไม่มีข้อมูลค่ะ",
             "en": "The champion has stopped. The data says... (silence) ...I have no data."
           },
@@ -3498,5 +3505,30 @@
       "th": "จ่าเหล็กไหลได้บัตรเชิญไปคาเฟ่เกมหมาป่า เขาถือการ์ดหมาป่าอยู่ และเหงื่อออกจนการ์ดเปียก เขาถามว่าคุณโกหกเก่งขนาดนี้ ไปด้วยกันไหม",
       "en": "Sergeant Iron is invited to a werewolf game at a café. He holds the wolf card, and is sweating on it. You lie so well, he says. Would you come along?"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "caster-namwan",
+      "ask": {
+        "th": "ขอข้อมูลลงจอใหญ่ค่ะ เคล็ดลับพลังของคุณคืออะไร",
+        "en": "For the big screen: what is the secret of your power?"
+      },
+      "ideas": [
+        {
+          "th": "กินส้มตำไม่ใส่พริก",
+          "en": "papaya salad, no chilli"
+        },
+        {
+          "th": "หลับวันละสิบสี่ชั่วโมง",
+          "en": "fourteen hours of sleep a day"
+        },
+        {
+          "th": "ตบยุงมาทั้งชีวิต",
+          "en": "a lifetime of swatting mosquitoes"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

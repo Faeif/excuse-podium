@@ -3,6 +3,7 @@ import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { StoryMood } from './mood.ts'
+import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
@@ -21,6 +22,7 @@ export const CREATED_STORY_LIMITS = {
   lines: 8,
   options: 4,
   words: 8,
+  stake: 40,
   title: 80,
   tagline: 140,
   synopsis: 600,
@@ -175,9 +177,18 @@ export const StoryRules = z
     judge: z.enum(['ai', 'words']).default('ai'),
     rounds: z.number().int().min(1).max(5).default(3),
     strictness: z.enum(['easy', 'normal', 'strict']).default('normal'),
+    /** The player may ask somebody to back them up before they answer. On unless switched off. */
+    witness: z.boolean().optional(),
+    /** The cast bets on the player in a group chat. On unless switched off. */
+    bets: z.boolean().optional(),
+    /** What they bet, like "a pack of noodles". */
+    stake: text(LIMITS.stake).optional(),
   })
   .strict()
 export type StoryRules = z.infer<typeof StoryRules>
+
+export const OldLie = z.object({ id: Id, who: Id, ...OldLieShape }).strict()
+export type OldLie = z.infer<typeof OldLie>
 
 /** What the card and the page of a story show. Whatever is left out comes from its first scene. */
 export const StoryCover = z
@@ -200,6 +211,8 @@ export const CreatedStory = z
     scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
     /** What characters hand over and what is hidden in things. */
     items: z.array(StoryItem).max(ITEM_LIMITS.inStory).optional(),
+    /** One of these is asked before the story begins; the answer stands wherever a line says {lie}. */
+    oldLies: z.array(OldLie).max(OLD_LIE_LIMITS.inStory).optional(),
     /** Scenes to walk between freely. A scene that is not on it holds the player until they answer. */
     map: z.array(MapPlace).max(ITEM_LIMITS.map).optional(),
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),

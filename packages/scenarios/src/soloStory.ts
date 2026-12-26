@@ -7,6 +7,7 @@ import {
   type CreatedStory,
   compileCreatedStory,
   type Locale,
+  type OldLie,
   type OwnEffect,
   type SoloEpisode,
   SoloRules,
@@ -30,6 +31,8 @@ export type SoloStory = StoryGraph & {
   rules?: StoryRules
   /** Written for this story; its lines name them. */
   effects?: readonly OwnEffect[]
+  /** What the player may be asked before it begins. */
+  oldLies?: readonly OldLie[]
   /** The story to go on to when this one is over. */
   leadsTo?: { id: string; title: string; line: string }
 }
@@ -417,5 +420,15 @@ function nextAfter({ leadsTo: { id, line } }: WrittenPlay, locale: Locale) {
 
 export function createdSoloStory(story: CreatedStory): SoloStory {
   const { words, rules, effects } = story
-  return { ...compileCreatedStory(story), words, acts: 1, rules, ...(effects && { effects }) }
+  const oldLies = story.oldLies
+    ?.map((lie) => ({ ...lie, ideas: lie.ideas.filter(Boolean) }))
+    .filter(({ ask, ideas }) => ask && ideas.length > 0)
+  return {
+    ...compileCreatedStory(story),
+    words,
+    acts: 1,
+    rules,
+    ...(effects && { effects }),
+    ...(oldLies?.length && { oldLies }),
+  }
 }

@@ -5,7 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
+import { Switch } from '../../ui/Switch.tsx'
 import { Labelled } from './Labelled.tsx'
+import { OldLiesEditor } from './OldLiesEditor.tsx'
 import { useStudioContext } from './studioContext.ts'
 
 const ROUNDS = ['1', '2', '3', '4', '5'] as const
@@ -50,7 +52,38 @@ export function RulesPanel() {
       )}
       <WordList kind="must" />
       <WordList kind="banned" />
+      <OldLiesEditor />
+      {rules.judge === 'ai' && <CastRules />}
       <WithFriends />
+    </>
+  )
+}
+
+/** What the cast does around a question, unless the story is better without it. */
+function CastRules() {
+  const { story, edit } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const { witness = true, bets = true, stake = '' } = story.rules
+  return (
+    <>
+      <Switch isOn={witness} onChange={(isOn) => edit(patchRules({ witness: isOn }))}>
+        <strong className="block font-display text-label">{t('rules.witness')}</strong>
+        <span className="text-small text-cream-dim">{t('rules.witnessHint')}</span>
+      </Switch>
+      <Switch isOn={bets} onChange={(isOn) => edit(patchRules({ bets: isOn }))}>
+        <strong className="block font-display text-label">{t('rules.bets')}</strong>
+        <span className="text-small text-cream-dim">{t('rules.betsHint')}</span>
+      </Switch>
+      {bets && (
+        <Labelled label={t('rules.stake')}>
+          <Input
+            value={stake}
+            maxLength={LIMITS.stake}
+            placeholder={t('rules.stakeExample')}
+            onChange={({ target }) => edit(patchRules({ stake: target.value }))}
+          />
+        </Labelled>
+      )}
     </>
   )
 }

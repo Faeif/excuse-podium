@@ -261,7 +261,13 @@
     "must": "Must-say words, they help",
     "banned": "Banned words, they hurt",
     "addWord": "Add",
-    "removeWord": "Remove {{word}}"
+    "removeWord": "Remove {{word}}",
+    "witness": "Characters can be witnesses",
+    "witnessHint": "Before answering, the player taps somebody on stage to ask for backup",
+    "bets": "The cast bets in a group chat",
+    "betsHint": "It shows the player who is on their side",
+    "stake": "What they bet",
+    "stakeExample": "A pack of noodles"
   },
   "try": {
     "label": "Try an excuse",
@@ -314,7 +320,8 @@
     "needs-words": "needs at least one must-say word",
     "unknown-name": "uses something that was removed",
     "same-name": "has a duplicate",
-    "nothing-to-find": "Nobody can get this yet. Write something on it, or let somebody hand it over"
+    "nothing-to-find": "Nobody can get this yet. Write something on it, or let somebody hand it over",
+    "lie-not-told": "Quotes the old lie {lie} before the player was asked"
   },
   "start": {
     "heading": "Make your own story",
@@ -446,7 +453,8 @@
       "put_item": "Making an item",
       "remove_item": "Taking an item out",
       "set_deals": "Deciding who trades what",
-      "set_map": "Drawing the map"
+      "set_map": "Drawing the map",
+      "set_old_lies": "Thinking of an old lie"
     },
     "effort": {
       "heading": "How long to think",
@@ -523,6 +531,14 @@
       "items": {
         "name": "Items and tools",
         "about": "Searching, trading, buying and walking around"
+      },
+      "first-story": {
+        "name": "First story",
+        "about": "The quick way from one line to a story you can play"
+      },
+      "comebacks": {
+        "name": "Comebacks",
+        "about": "Old lies, witnesses and bets"
       }
     },
     "left": "{{count}} coins left for the AI",
@@ -1332,5 +1348,20 @@
     "open": "Open",
     "watch": "Watch",
     "dig": "Dig"
+  },
+  "lies": {
+    "heading": "Old lies",
+    "hint": "Before it begins, a character asks the player one question. The answer turns up wherever you write {lie} in a later scene.",
+    "add": "Add a question",
+    "remove": "Remove this question",
+    "who": "Who asks",
+    "ask": "The question",
+    "askExample": "Where were you all day yesterday?",
+    "idea": "Idea {{n}} for an answer",
+    "by": "How it arrives",
+    "ways": {
+      "phone": "Message",
+      "letter": "Letter"
+    }
   }
 }

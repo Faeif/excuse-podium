@@ -6,9 +6,14 @@ import {
   ListenRequest,
   Locale,
   Slug,
+  SoloAsideReply,
+  SoloAsideRequest,
   SoloChatReply,
   SoloChatRequest,
+  SoloGroupReply,
+  SoloGroupRequest,
   SoloMicRequest,
+  type SoloState,
   SoloTurnRequest,
   SoloTurnResponse,
   startStory,
@@ -23,11 +28,13 @@ import {
   loadStoryVoices,
   type SoloStory,
 } from '@ep/scenarios'
-import type { Hono } from 'hono'
+import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { createFileStore } from '../adapters/fileStore.ts'
+import { whisperTo } from '../domain/soloAside.ts'
 import { answerText } from '../domain/soloChat.ts'
+import { gossip } from '../domain/soloGroup.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { pastFor, withPast } from '../domain/soloPast.ts'
 import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
@@ -67,11 +74,21 @@ const COUNTED_PLAYS_PER_VISITOR = 20
 const MIC_SPARE_SECONDS = 5
 
 type Next = SoloTurnResponse['next']
+type SoloContext = Context<{ Variables: { requestId: string } }, '/api/solo/:id'>
+type OutsideAi = Parameters<typeof answerText>[1]
 
 /** What the listener mumbles over the answer that is wanted now. */
 function thinkingOf({ state }: SoloTurnResponse, story: SoloStory, speakers: Speakers) {
   const listener = questionAt(story.nodes.find(({ id }) => id === state.nodeId))?.say?.to
   return listener && thinkAloud(speakers, listener, state.talk?.said.length ?? 0)
+}
+
+/** A different question every time, as far as the story has them. */
+function askBefore({ oldLies = [] }: SoloStory) {
+  const lie = oldLies[Math.floor(Math.random() * oldLies.length)]
+  if (!lie) return undefined
+  const { id: _, ...asked } = lie
+  return asked
 }
 
 function withExtras(
@@ -247,32 +264,64 @@ export function registerSoloRoutes(
         ...(isCounted && play && { play }),
       }
       const next = withExtras(played.next, { canRemix, thinking })
-      return c.json(SoloTurnResponse.parse({ ...played, state, beats, next }))
+      const asked = isStart && askBefore(story)
+      return c.json(
+        SoloTurnResponse.parse({ ...played, ...(asked && { asked }), state, beats, next }),
+      )
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
       throw error
     }
   })
 
-  app.post('/api/solo/:id/chat', limitBody, async (c) => {
-    const player = await playerOf(c.req.raw, c.req.param('id'))
-    const texted = SoloChatRequest.safeParse(await c.req.json().catch(() => null))
-    if (!texted.success) throw new AppError(400, 'BAD_REQUEST')
-    const { state } = texted.data
-    const found = await findStory(c.req.raw, c.req.param('id'), texted.data.locale, state.version)
-    const { story, locale } = found
+  /** Everything the cast does outside of a turn: one AI reply each, from the same allowance. */
+  async function talkOutside<T extends { locale: Locale; state: SoloState }, R>(
+    c: SoloContext,
+    schema: z.ZodType<T>,
+    answer: (asked: T & { story: SoloStory }, ai: OutsideAi, voices: string[]) => Promise<R>,
+  ): Promise<R> {
+    const id = c.req.param('id')
+    const player = await playerOf(c.req.raw, id)
+    const asked = schema.safeParse(await c.req.json().catch(() => null))
+    if (!asked.success) throw new AppError(400, 'BAD_REQUEST')
+    const { locale: wanted, state } = asked.data
+    const { story, locale, voices } = await findStory(c.req.raw, id, wanted, state.version)
     if (!visitorLimiter.allow(player) || !totalLimiter.allow('all')) {
       throw new AppError(429, 'RATE_LIMITED')
     }
     const onFailure = (reason: string) =>
       logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_chat_failed')
     try {
-      const reply = await answerText({ ...texted.data, story, locale }, { env, fetchFn, onFailure })
-      return c.json(SoloChatReply.parse(reply))
+      return await answer({ ...asked.data, story, locale }, { env, fetchFn, onFailure }, voices)
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
       throw error
     }
+  }
+
+  app.post('/api/solo/:id/chat', limitBody, async (c) =>
+    c.json(SoloChatReply.parse(await talkOutside(c, SoloChatRequest, answerText))),
+  )
+
+  app.post('/api/solo/:id/group', limitBody, async (c) =>
+    c.json(SoloGroupReply.parse(await talkOutside(c, SoloGroupRequest, gossip))),
+  )
+
+  app.post('/api/solo/:id/aside', limitBody, async (c) => {
+    const reply = await talkOutside(c, SoloAsideRequest, async (asked, ai, voices) => {
+      const whispered = await whisperTo(asked, ai)
+      if (!whispered) return {}
+      const beat = {
+        who: asked.to,
+        say: whispered.say,
+        stage: { voice: { tone: 'whisper' as const } },
+        place: { name: '', backdrop: '' },
+      }
+      const speakers = speakersOf(asked.story.cast, asked.locale, voices)
+      const [spoken] = voiceKey ? voiceBeats([beat], speakers, new Set()) : []
+      return { ...whispered, ...(spoken?.voice && { voice: spoken.voice }) }
+    })
+    return c.json(SoloAsideReply.parse(reply))
   })
 
   app.post('/api/solo/:id/mic', limitBody, async (c) => {

@@ -2386,6 +2386,21 @@
         },
         {
           "say": {
+            "th": "ทำไมไม่มีใครบอกอะไรผมเลย! คนนี้ก็ \"{lie}\"! คนนั้นก็หายไปเฉยๆ!",
+            "en": "Why does nobody tell me anything! This one says \"{lie}\"! That one just vanishes!"
+          },
+          "who": "producer-kong",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
             "th": "(เสียงเดียวในความมืด) พร้อมนะคะทุกคน. ...สีที่ไม่มีใครใช้.",
             "en": "(one voice in the dark) Ready, everybody. ...The colour nobody uses."
           },
@@ -3041,5 +3056,30 @@
       "th": "ในกล่องจดหมายแฟนคลับมีบัตรเชิญงานเลี้ยงรุ่นของคุณเอง ลายมือที่คุณจำได้ เขียนว่า \"ขอเพลงแรกที่เธอเคยร้องให้ฉันฟัง\"",
       "en": "In the fan mail is an invitation to your own class reunion, in a hand you know. “Please sing the first song you ever sang to me”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "producer-kong",
+      "ask": {
+        "th": "ซ้อมใหญ่เมื่อวานหายไปยี่สิบนาที! ยี่สิบนาทีไม่อยู่ในสคริปต์! ไปไหนมา!",
+        "en": "Twenty minutes missing at the dress rehearsal! That is not in the script! Where were you!"
+      },
+      "ideas": [
+        {
+          "th": "ติดอยู่ในกล่องกลิตเตอร์",
+          "en": "stuck in the glitter box"
+        },
+        {
+          "th": "ปลอบไมโครโฟนที่ประหม่า",
+          "en": "calming a nervous microphone"
+        },
+        {
+          "th": "แมวประจำวงขอลายเซ็น",
+          "en": "the band cat wanted an autograph"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -35,7 +35,15 @@ const METER_GOAL = 1
 const dealsOf = ({ scenes }: Pick<CreatedStory, 'scenes'>) =>
   scenes.flatMap(({ deals = [] }) => deals)
 
-const idsOf = ({ cast, meters, scenes, endings, effects = [], items = [] }: CreatedStory) =>
+const idsOf = ({
+  cast,
+  meters,
+  scenes,
+  endings,
+  effects = [],
+  items = [],
+  oldLies = [],
+}: CreatedStory) =>
   new Set(
     [
       cast,
@@ -44,6 +52,7 @@ const idsOf = ({ cast, meters, scenes, endings, effects = [], items = [] }: Crea
       endings,
       effects,
       items,
+      oldLies,
       scenes.flatMap(optionsOf),
       thingsIn({ scenes }),
       dealsOf({ scenes }),
@@ -505,7 +514,8 @@ export const removeCast =
       ...ending,
       lines: ending.lines.map(leaves),
     }))
-    return { ...story, cast, scenes, endings }
+    const oldLies = story.oldLies?.filter(({ who }) => who !== id)
+    return { ...story, cast, scenes, endings, ...(oldLies && { oldLies }) }
   }
 
 export const addMeter =

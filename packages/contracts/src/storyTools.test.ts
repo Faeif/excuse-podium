@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
+import { findStoryProblems } from './createdStoryCheck.ts'
 import { blankStory, setEndings, stageLine, withoutPicturesOfOthers } from './storyEdit.ts'
 import { runStoryTool, STORY_TOOLS } from './storyTools.ts'
 
@@ -109,6 +110,30 @@ describe('story tools', () => {
     expect(voiceAfter(undefined, 'character.detective')).toBe('character.detective')
     const lent = withoutPicturesOfOthers({ ...story, cast: [{ ...lead, voice: own }] }, [])
     expect(lent.cast[0]?.voice).toBeUndefined()
+  })
+
+  test('old lies are asked by somebody in the story, and quoted only once they were told', () => {
+    const lie = { id: 'late', who: 'lead', ask: 'เมื่อวานไปไหน', ideas: ['ช่วยแมว'], by: 'letter' }
+    const [lead] = story.cast
+    const lies = [{ ...lie, who: lead?.id }]
+    expect(
+      runStoryTool(story, 'set_old_lies', { lies: [{ ...lie, who: 'nobody' }] }, limits),
+    ).toEqual({ ok: false, why: 'there is no character "nobody"' })
+    const asked = runStoryTool(story, 'set_old_lies', { lies }, limits)
+    if (!asked.ok) throw new Error(asked.why)
+    const quoted = (from: typeof story) => ({
+      ...from,
+      endings: from.endings.map((ending) => ({ ...ending, text: 'ที่แท้ก็ {lie}' })),
+    })
+    const codes = (from: typeof story) => findStoryProblems(from).map(({ code }) => code)
+    expect(codes(quoted(asked.story))).not.toContain('lie-not-told')
+    expect(codes(quoted(story))).toContain('lie-not-told')
+    const [first, ...others] = asked.story.scenes
+    if (!first) throw new Error('no scene')
+    const early = { ...first, lines: [{ say: 'ไหนว่า {lie}' }] }
+    expect(codes({ ...asked.story, scenes: [early, ...others] })).toContain('lie-not-told')
+    const none = runStoryTool(asked.story, 'set_old_lies', { lies: [] }, limits)
+    expect(none.ok && none.story.oldLies).toBeUndefined()
   })
 
   test('refusals say why, and leave the story as it was', () => {

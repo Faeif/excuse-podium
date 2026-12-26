@@ -1,0 +1,161 @@
+import type { SoloPact, SoloTurnResponse } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
+import { type FormEvent, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { readSavedPlayerName } from '../../lib/storyFormat.ts'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
+import { play } from '../../sfx/sfx.ts'
+import { Button } from '../../ui/Button.tsx'
+import { Input } from '../../ui/Field.tsx'
+import { Modal } from '../../ui/Modal.tsx'
+import { Face } from './phone/PhoneApps.tsx'
+import { sendSoloAside } from './soloApi.ts'
+
+type Person = SoloTurnResponse['cast'][number]
+const WHISPER_CHARS = 200
+
+export interface Whispering {
+  storyId: string
+  turn: SoloTurnResponse
+  onPact: (pact: SoloPact) => void
+  onVoice: (voice: string | undefined) => void
+}
+
+/** Who else will hear the answer, and what they bet on it. One of them can be asked to back the player up. */
+export function Earshot({ near, whispering }: { near: readonly Person[]; whispering: Whispering }) {
+  const { t } = useTranslation('solo')
+  const { next, state, without } = whispering.turn
+  const [person, setPerson] = useState<Person>()
+  if (near.length === 0) return null
+  const pact = state.pact?.at === state.nodeId ? state.pact : undefined
+  const helper = near.find(({ id }) => id === pact?.who)
+  const canWhisper =
+    next.kind === 'answer' && next.say !== undefined && !pact && !without?.includes('witness')
+  return (
+    <div data-earshot className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-cream">
+      <span className="text-cream-dim">{t('near.hears')}</span>
+      {near.map((one) =>
+        canWhisper ? (
+          <button
+            key={one.id}
+            type="button"
+            aria-label={t('near.pull', { name: one.name })}
+            onClick={() => {
+              play('tap')
+              setPerson(one)
+            }}
+            className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-dashed border-cream/40 py-0.5 pr-3 pl-1 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
+          >
+            <Face name={one.name} portrait={one.portrait} size="size-8" />
+            <span className="max-w-32 truncate">{one.name}</span>
+            <BetMark bet={state.bets?.[one.id]} />
+          </button>
+        ) : (
+          <span key={one.id} className="flex items-center gap-1.5">
+            <Face name={one.name} portrait={one.portrait} size="size-7" />
+            <span className="max-w-32 truncate">{one.name}</span>
+            <BetMark bet={state.bets?.[one.id]} />
+          </span>
+        ),
+      )}
+      {canWhisper && <span className="text-cream-dim">{t('near.tap')}</span>}
+      {helper && !pact?.done && (
+        <strong className="text-marquee">{t('near.arranged', { name: helper.name })}</strong>
+      )}
+      {person && (
+        <Whisper person={person} whispering={whispering} onClose={() => setPerson(undefined)} />
+      )}
+    </div>
+  )
+}
+
+/** Says in one word on whose side they are. */
+function BetMark({ bet }: { bet: boolean | undefined }) {
+  const { t } = useTranslation('solo')
+  if (bet === undefined) return null
+  return (
+    <strong
+      className={`rounded-pill px-2 font-display text-caption ${bet ? 'bg-saved text-ink' : 'bg-onair text-cream'}`}
+    >
+      {t(bet ? 'bets.for' : 'bets.against')}
+    </strong>
+  )
+}
+
+function Whisper({
+  person: { id, name, portrait },
+  whispering: { storyId, turn, onPact, onVoice },
+  onClose,
+}: {
+  person: Person
+  whispering: Whispering
+  onClose: () => void
+}) {
+  const { t, i18n } = useTranslation('solo')
+  const [text, setText] = useState('')
+  const [status, setStatus] = useState<'idle' | 'waiting' | 'ignored' | 'failed'>('idle')
+  const [answer, setAnswer] = useState<{ say: string; pact: SoloPact }>()
+  const close = () => {
+    if (answer) onPact(answer.pact)
+    onClose()
+  }
+  const ask = async (event: FormEvent) => {
+    event.preventDefault()
+    const said = text.trim()
+    if (!said || status === 'waiting') return
+    setStatus('waiting')
+    const called = readSavedPlayerName().slice(0, 20)
+    try {
+      const { say, pact, voice } = await sendSoloAside(storyId, {
+        locale: normalizeLocale(i18n.language),
+        state: turn.state,
+        to: id,
+        text: said,
+        ...(called && { name: called }),
+      })
+      if (!say || !pact) return setStatus('ignored')
+      setAnswer({ say, pact })
+      onVoice(voice)
+      setStatus('idle')
+    } catch {
+      setStatus('failed')
+    }
+  }
+  return (
+    <Modal open title={t('near.title', { name })} onClose={close}>
+      <div className="flex flex-col items-center gap-4 text-center">
+        <Face name={name} portrait={portrait} size="size-28" />
+        {answer ? (
+          <>
+            <blockquote className="rounded-bubble bg-cream px-4 py-3 text-lead text-ink italic">
+              {keepThaiWords(answer.say)}
+            </blockquote>
+            <p className="text-small text-cream-dim">{t('near.wonder', { name })}</p>
+            <Button size="lg" onClick={close}>
+              {t('near.back')}
+            </Button>
+          </>
+        ) : (
+          <form onSubmit={ask} className="flex w-full flex-col gap-3">
+            <p className="text-body text-cream-dim">{t('near.explain', { name })}</p>
+            <Input
+              value={text}
+              maxLength={WHISPER_CHARS}
+              aria-label={t('near.write', { name })}
+              placeholder={t('near.example')}
+              onChange={({ target }) => setText(target.value)}
+            />
+            <p role="status" className="min-h-5 text-small text-cream">
+              {status === 'waiting' && t('near.waiting', { name })}
+              {status === 'ignored' && t('near.ignored', { name })}
+              {status === 'failed' && t('phone.chatFailed')}
+            </p>
+            <Button type="submit" size="lg" disabled={!text.trim() || status === 'waiting'}>
+              {t('near.whisper')}
+            </Button>
+          </form>
+        )}
+      </div>
+    </Modal>
+  )
+}

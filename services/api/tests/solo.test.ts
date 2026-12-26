@@ -324,7 +324,7 @@ describe('texting somebody in the story', () => {
     const response = await chat(body, app)
     expect(await response.json()).toEqual({
       bubbles: bubbles.slice(0, 3),
-      noted: { to: body.to, fact: 'อยู่ที่บ้าน' },
+      noted: { to: body.to, fact: 'อยู่ที่บ้าน', quiet: true },
     })
     const asked = JSON.parse(sent[0] ?? '{}')
     expect(asked.message).toMatch(/^<PLAYER_TEXT_(\w+)>อยู่ไหนคะ<\/PLAYER_TEXT_\1>$/)
@@ -340,6 +340,142 @@ describe('texting somebody in the story', () => {
   test('nobody can text somebody who is not in the story', async () => {
     const body = { ...(await message()), to: 'stranger' }
     expect((await chat(body, answering({ bubbles: ['ใคร'] }))).status).toBe(409)
+  })
+})
+
+describe('walls have ears', () => {
+  const AI = { LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }
+  const asked: Record<string, unknown>[] = []
+  const answering = (...replies: unknown[]) => {
+    asked.length = 0
+    return buildApp(AI, async (_url, init) => {
+      asked.push(JSON.parse(JSON.parse(String(init?.body)).messages[1].content))
+      const content = JSON.stringify(replies[asked.length - 1] ?? replies.at(-1))
+      return Response.json({ choices: [{ message: { content } }] })
+    })
+  }
+  const send = (path: string, body: object, app: ReturnType<typeof buildApp>) =>
+    app.request(`/api/solo/${EPISODE}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ locale: 'th', ...body }),
+    })
+  const read = async (response: Response) => SoloTurnResponse.parse(await response.json())
+  const cast = getSoloStory(EPISODE, 'th')?.cast.map(({ id }) => id) ?? []
+
+  async function atTalk() {
+    const state = await untilSpeech(await play({ kind: 'start' }))
+    const node = getSoloStory(EPISODE, 'th')?.nodes.find(({ id }) => id === state.nodeId)
+    const listener = (node?.kind === 'choice' && node.say?.to) || ''
+    return { state, listener, others: cast.filter((id) => id !== listener) }
+  }
+  const whisper = { line: 'จะลองดู', moved: 2, cover: 'เขาอยู่กับข้าจริง', tell: 'เขาขอให้ข้าโกหก' }
+  const reaction = { sway: 0, line: 'อืม', remember: 'อยู่กับลุง' }
+
+  test('a claim reaches only those who stood close enough', async () => {
+    const { state, others } = await atTalk()
+    const [near = '', far = ''] = others
+    const app = answering(reaction, { bubbles: ['ว่าไง'] })
+    const text = excuseWith('ลม')
+    const said = await read(
+      await send('', { move: { kind: 'say', state, text, near: [near, 'stranger'] } }, app),
+    )
+    expect(said.noted).toMatchObject({ fact: 'อยู่กับลุง', heard: [near] })
+    const chat = { state: said.state, text: 'หวัดดี', thread: [] }
+    await send('/chat', { ...chat, to: near }, app)
+    await send('/chat', { ...chat, to: far }, app)
+    expect(asked[1]?.toldOthers).toContain('อยู่กับลุง')
+    expect(asked[2]?.toldOthers).toBeUndefined()
+  })
+
+  test.each([
+    [2, true, 1, whisper.cover],
+    [0, false, -1, whisper.tell],
+  ])('somebody moved by %i speaks up: loyal %s', async (moved, keeps, sway, line) => {
+    const { state, others } = await atTalk()
+    const app = answering({ ...whisper, moved }, reaction)
+    const reply = await (
+      await send('/aside', { state, to: others[0], text: 'ช่วยพูดให้หน่อย' }, app)
+    ).json()
+    expect(reply).toMatchObject({ say: whisper.line, pact: { keeps, who: others[0] } })
+    const pacted = { ...state, pact: reply.pact }
+    const move = { kind: 'say', state: pacted, text: 'ข้าน้อยไม่ได้ทำอะไรเลยนะขอรับ' }
+    const turn = await read(await send('', { move }, app))
+    expect(turn.beats.slice(0, 2).map(({ who, say }) => [who, say])).toEqual([
+      ['you', move.text],
+      [others[0], line],
+    ])
+    expect(turn.state.talk?.sway).toBe(sway)
+    expect(turn.state.pact?.done).toBe(true)
+    const again = await send('', { move: { ...move, state: turn.state } }, app)
+    expect((await read(again)).beats[1]?.say).not.toBe(line)
+  })
+
+  test('the one who waits for an answer cannot be pulled aside, and nobody twice', async () => {
+    const { state, listener, others } = await atTalk()
+    const app = answering(whisper)
+    const body = { state, text: 'ช่วยหน่อย' }
+    expect((await send('/aside', { ...body, to: listener }, app)).status).toBe(409)
+    const { pact } = await (await send('/aside', { ...body, to: others[0] }, app)).json()
+    const second = { ...body, state: { ...state, pact }, to: others[1] }
+    expect((await send('/aside', second, app)).status).toBe(409)
+  })
+
+  test('whoever has a bet on the player is easier to win over', async () => {
+    const { state, others } = await atTalk()
+    const [who = ''] = others
+    const app = answering({ ...whisper, moved: 0 })
+    const ask = async (bet: boolean) => {
+      const body = { state: { ...state, bets: { [who]: bet } }, to: who, text: 'ช่วยหน่อย' }
+      return (await (await send('/aside', body, app)).json()).pact.keeps
+    }
+    expect([await ask(true), await ask(false)]).toEqual([true, false])
+  })
+
+  test('the group bets on the next excuse, and keeps private talk private', async () => {
+    const { state, listener, others } = await atTalk()
+    const [mine = '', another = ''] = others
+    const messages = [
+      { who: mine, text: 'รอบนี้รอดแน่' },
+      { who: 'stranger', text: 'ฉันด้วย' },
+    ]
+    const app = answering({ messages, bets: { [mine]: true, [another]: false, stranger: true } })
+    const memory = [
+      { to: mine, fact: 'ขโมยมาม่า', quiet: true },
+      { to: listener, fact: 'อยู่กับลุง', heard: [] },
+    ]
+    const before = { ...state, memory, bets: { [mine]: false, [another]: true } }
+    const settled = { excuse: 'อยู่กับลุงนะ', worked: true }
+    const body = { state: before, members: cast, settled, thread: [] }
+    expect(await (await send('/group', body, app)).json()).toEqual({
+      messages: [messages[0]],
+      bets: { [mine]: true, [another]: false },
+    })
+    expect(asked[0]?.claims).toContain('อยู่กับลุง')
+    expect(asked[0]?.claims).not.toContain('ขโมยมาม่า')
+    const names = getSoloStory(EPISODE, 'th')?.cast ?? []
+    const nameOf = (id: string) => names.find((member) => member.id === id)?.name
+    expect(asked[0]?.settled).toMatchObject({ won: [nameOf(another)], lost: [nameOf(mine)] })
+  })
+
+  test('without an AI nobody whispers and nobody bets', async () => {
+    const { state, others } = await atTalk()
+    const aside = await send('/aside', { state, to: others[0], text: 'ช่วยหน่อย' }, writtenOnly)
+    expect(await aside.json()).toEqual({})
+    const body = { state, members: cast, thread: [] }
+    expect(await (await send('/group', body, writtenOnly)).json()).toEqual({ messages: [] })
+  })
+
+  test('what the player told somebody before the story is held against them', async () => {
+    const { state } = await play({ kind: 'start' })
+    const [who = '', another = ''] = cast
+    const before = { who, ask: 'เมื่อวานหายไปไหน', said: 'ติดอยู่บนต้นมะม่วง' }
+    const app = answering({ bubbles: ['ว่าไง'] })
+    const chat = { state: { ...state, before }, text: 'หวัดดี', thread: [] }
+    await send('/chat', { ...chat, to: who }, app)
+    await send('/chat', { ...chat, to: another }, app)
+    expect(JSON.stringify(asked[0]?.oldLie)).toContain(before.said)
+    expect(asked[1]?.oldLie).toBeUndefined()
   })
 })
 

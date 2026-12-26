@@ -13,6 +13,7 @@ import {
   meetsCondition,
   phoneInWords,
   placed,
+  quoteLie,
   SOLO_MEMORY_LIMITS,
   type SoloBeat,
   type SoloMemory,
@@ -30,6 +31,7 @@ import {
 } from '@ep/contracts'
 import type { SoloStory } from '@ep/scenarios'
 import { type HeardExcuse, questionAt, type SoloReaction } from './soloJudge.ts'
+import { checkSafeText } from './textSafety.ts'
 
 type Verdict = NonNullable<SoloTurnResponse['verdict']>
 type Move = SoloTurnRequest['move']
@@ -112,13 +114,18 @@ export function shownThing(
 /** What the listener makes a note of, unless somebody knows it already. */
 function newNote(
   story: SoloStory,
-  { nodeId, memory = [] }: SoloState,
+  { state: { nodeId, memory = [] }, near }: Extract<Move, { kind: 'say' }>,
   fact: string | null | undefined,
 ): SoloMemory | undefined {
   const to = questionAt(story.nodes.find(({ id }) => id === nodeId))?.say?.to
   if (!fact || !to || memory.some((entry) => entry.fact === fact)) return undefined
-  return { to, fact }
+  const heard = near?.filter((id) => id !== to && story.cast.some((member) => member.id === id))
+  return { to, fact, ...(heard && { heard }) }
 }
+
+/** Whoever the player pulled aside at this very question, if they have not spoken up yet. */
+const witnessOf = ({ nodeId, pact }: SoloState) =>
+  pact && pact.at === nodeId && !pact.done ? pact : undefined
 
 /** The oldest claims are forgotten first. */
 const withNote = (memory: readonly SoloMemory[] = [], noted?: SoloMemory) =>
@@ -165,6 +172,13 @@ async function hearExcuse(
   const proof =
     shown && !usedWords.includes(proofMark(move.show)) ? proofMark(move.show) : undefined
   const heardBy = judge === 'ai' ? ask : () => null
+  const pact = witnessOf(move.state)
+  const witness = pact && {
+    name: story.cast.find(({ id }) => id === pact.who)?.name ?? pact.who,
+    asked: pact.asked,
+    says: pact.line,
+    isLoyal: pact.keeps,
+  }
   const reaction = await heardBy({
     nodeId: move.state.nodeId,
     excuse: move.text,
@@ -174,6 +188,8 @@ async function hearExcuse(
     shown,
     memory: move.state.memory,
     name: move.name,
+    toldBefore: move.state.before,
+    witness,
     couldGive: open.map(({ deal }) => offerInWords(story, deal)),
   })
   const word = ruling.believed ? ruling.word : undefined
@@ -183,7 +199,7 @@ async function hearExcuse(
       reply: reaction.line,
       tone: reaction.tone,
       leansTo: reaction.leansTo,
-      noted: newNote(story, move.state, reaction.remember),
+      noted: newNote(story, move, reaction.remember),
     }),
   }
   if (mustDoubt) return { ...heard, verdict: ruling }
@@ -196,10 +212,20 @@ async function hearExcuse(
     const said = [...talk.said, { you: move.text, them: reply }].slice(-rounds)
     return { ...heard, deal: agreed.index, talk: { said, sway: talk.sway } }
   }
-  if (!reaction) return { ...heard, verdict: talk.sway > 0 || proof ? { believed: true } : ruling }
+  const backing = pact ? (pact.keeps ? 1 : -1) : 0
+  if (!reaction) {
+    if (talk.sway + backing > 0 || proof) return { ...heard, verdict: { believed: true } }
+    return {
+      ...heard,
+      verdict: backing < 0 ? { believed: false, reason: 'not-convincing' } : ruling,
+    }
+  }
 
   const moved =
-    clamp(Math.round(reaction.sway), maxSway) + (word ? wordBonus : 0) + (proof ? wordBonus : 0)
+    clamp(Math.round(reaction.sway), maxSway) +
+    (word ? wordBonus : 0) +
+    (proof ? wordBonus : 0) +
+    backing
   const sway = clamp(talk.sway + moved, winAt)
   const said = [...talk.said, { you: move.text, them: reaction.line }]
   if (Math.abs(sway) < winAt && said.length < rounds) return { ...heard, talk: { said, sway } }
@@ -358,6 +384,7 @@ function describeNext(
     ...(listener && {
       say: {
         to: listener.name,
+        id: listener.id,
         must: story.words.must.map((word) => ({ word, used: usedWords.includes(word) })),
         banned: [...story.words.banned],
         maxChars: rules.maxExcuseChars,
@@ -433,6 +460,7 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
     ({ id, phone }) => (phone && (near.has(id) || inReach.has(id)) ? [[id, phone] as const] : []),
   )
   const effects = story.effects?.filter(({ id }) => played.has(id)) ?? []
+  const without = (['witness', 'bets'] as const).filter((part) => story.rules?.[part] === false)
   return {
     title: story.title,
     state: {
@@ -463,6 +491,7 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
     ...(phones.length > 0 && { phones: Object.fromEntries(phones) }),
     ...(noted && { noted }),
     ...(effects.length > 0 && { effects }),
+    ...(without.length > 0 && { without }),
     next: describeNext(story, node, { state, usedWords, talk }, rules),
   }
 }
@@ -531,8 +560,64 @@ function makeDeal(story: SoloStory, before: SoloState, node: Decision, index: nu
   }
 }
 
-/** Back in a place that has nothing new to tell. */
+/** What was arranged in secret comes out right after the player's own words. */
+function withWitness({ beats, ...turn }: SoloTurnResponse, state: SoloState): SoloTurnResponse {
+  const pact = witnessOf(state)
+  const [you, ...answer] = beats
+  if (!pact || you?.who !== 'you') return { ...turn, beats }
+  const pose = pact.keeps ? 'neutral' : 'facepalm-done'
+  const spoken = { who: pact.who, say: pact.line, pose, place: you.place } as const
+  return { ...turn, beats: [you, spoken, ...answer] }
+}
+
+/** What the story quotes: the player's own words, or what the writer thought of when nobody was asked. */
+function lieToQuote({ oldLies = [] }: SoloStory, move: Move): string {
+  const said = move.kind === 'start' ? undefined : move.state.before?.said
+  return said && !checkSafeText(said) ? said : (oldLies[0]?.ideas[0] ?? '...')
+}
+
+function withLie(turn: SoloTurnResponse, lie: string): SoloTurnResponse {
+  const { beats, next } = turn
+  const quoted = (text: string) => quoteLie(text, lie)
+  return {
+    ...turn,
+    beats: beats.map((beat) => ({ ...beat, say: quoted(beat.say) })),
+    next:
+      next.kind === 'ending'
+        ? { ...next, text: quoted(next.text) }
+        : {
+            ...next,
+            prompt: quoted(next.prompt),
+            options: next.options.map((option) => ({ ...option, label: quoted(option.label) })),
+          },
+  }
+}
+
+/** What a turn does not touch, the player keeps. */
+function carriedOn({ kind, state }: Exclude<Move, { kind: 'start' }>, nodeId: string) {
+  const { pact, before, bets } = state
+  const isKept = pact?.at === nodeId
+  return {
+    ...(before && { before }),
+    ...(bets && { bets }),
+    ...(isKept && { pact: kind === 'say' ? { ...pact, done: true as const } : pact }),
+  }
+}
+
 export async function playSoloTurn(
+  story: SoloStory,
+  move: Move,
+  sharedRules: SoloRules,
+  ask: Ask,
+): Promise<SoloTurnResponse> {
+  const lie = lieToQuote(story, move)
+  const turn = withLie(await takeTurn(story, move, sharedRules, ask), lie)
+  if (move.kind === 'start') return turn
+  const told = move.kind === 'say' ? withWitness(turn, move.state) : turn
+  return { ...told, state: { ...told.state, ...carriedOn(move, told.state.nodeId) } }
+}
+
+async function takeTurn(
   story: SoloStory,
   move: Move,
   sharedRules: SoloRules,

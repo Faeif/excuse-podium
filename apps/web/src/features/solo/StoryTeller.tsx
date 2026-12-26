@@ -41,6 +41,8 @@ interface StoryTellerProps {
   onFind?: (id: string) => void
   /** The player's phone, bag and map, while one of them is out. */
   carried?: (what: Carried, onClose: () => void, search: Search | undefined) => ReactNode
+  /** What just came in on the player's phone, and a way to read it. */
+  news?: { count: number; show: (open: () => void) => ReactNode } | undefined
 }
 
 /** Plays the lines of one turn on stage, with everything that goes with them. */
@@ -55,6 +57,7 @@ export function StoryTeller({
   children,
   onFind,
   carried,
+  news,
 }: StoryTellerProps) {
   const { next, beats, state } = turn
   const line = beats[beat]
@@ -100,7 +103,11 @@ export function StoryTeller({
           soundOn={voice.soundOn}
           onToggleSound={voice.toggleSound}
           {...(carried && {
-            carries: { bag: bag.length, hasMap: next.kind === 'answer' && next.map !== undefined },
+            carries: {
+              bag: bag.length,
+              hasMap: next.kind === 'answer' && next.map !== undefined,
+              news: news?.count ?? 0,
+            },
             onTakeOut: setOut,
           })}
         />
@@ -147,6 +154,7 @@ export function StoryTeller({
           </SoloReader>
         </div>
       )}
+      {!out && news?.show(() => setOut('phone'))}
       {out && carried?.(out, () => setOut(null), canSearch ? search : undefined)}
       {searching && here && onFind && (
         <SearchPlace

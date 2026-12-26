@@ -7,6 +7,7 @@ import {
   CreatedStory,
   CREATED_STORY_LIMITS as LIMITS,
   MapPlace,
+  OldLie,
   StoryDeal,
   type StoryLine,
   StoryRules,
@@ -15,6 +16,7 @@ import {
 } from './createdStory.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { readVoiceName } from './library.ts'
+import { OLD_LIE_LIMITS } from './oldLie.ts'
 import { OwnEffect } from './ownEffect.ts'
 import { picturesOnPhone } from './phone.ts'
 import { ClipName, STAGE_SOUNDS, STAGE_SPOTS, STAGING_LIMITS, Staging } from './staging.ts'
@@ -107,6 +109,7 @@ export const STORY_TOOLS = {
       'Set what players see before they start, or the rules. Leave out what should stay.',
       'tagline is one line under the title; synopsis says in two to four sentences what the player is caught in, without giving an ending away. mood and genre say where it is found. cover is the picture on its card: who (id of a character), pose (their expression) and backdrop; what it leaves out comes from the first scene.',
       'words: must help an excuse, banned hurt it.',
+      'rules: judge, rounds and strictness say how hard it is to talk somebody round. witness lets the player ask somebody on stage to back them up, bets lets the cast bet on them in a group chat; both are on unless you say false. stake is what they bet.',
     ].join(' '),
     input: z
       .object({
@@ -256,6 +259,20 @@ export const STORY_TOOLS = {
       return wrong && `"${wrong.scene}" is not a scene that asks the player something`
     },
     run: (story, { places }) => setMap(places)(story),
+  }),
+  set_old_lies: tool({
+    description:
+      'What somebody asked the player before the story begins; one of these is used each time it is played. who asks, ask is the question in their own way of talking, ideas are one to three answers for players who cannot think of one, and by is how it reaches them: phone, or letter in a world without phones. What the player answers stands wherever a later line, option or ending says {lie}, so write at least one that does, after the first question of the story. An empty list takes them away. Read the skill "comebacks" first.',
+    input: z.object({ lies: z.array(OldLie).max(OLD_LIE_LIMITS.inStory) }).strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ cast }, { lies }) => {
+      const wrong = lies.find(({ who }) => cast.every(({ id }) => id !== who))
+      return wrong && `there is no character "${wrong.who}"`
+    },
+    run: ({ oldLies: _, ...story }, { lies }) => ({
+      ...story,
+      ...(lies.length > 0 && { oldLies: lies }),
+    }),
   }),
   put_ending: tool({
     description:

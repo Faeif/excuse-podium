@@ -59,7 +59,7 @@ export function SoloHud({
   turn: SoloTurnResponse
   soundOn: boolean
   onToggleSound: () => void
-  carries?: { bag: number; hasMap: boolean }
+  carries?: { bag: number; hasMap: boolean; news: number }
   onTakeOut?: (what: Carried) => void
 }) {
   const { t } = useTranslation('solo')
@@ -89,6 +89,7 @@ export function SoloHud({
             )}
             <TakeOut
               label={t('phone.mine')}
+              count={carries?.news}
               picture={<AppIcon id="chats" />}
               onClick={() => onTakeOut('phone')}
             />

@@ -1,6 +1,6 @@
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
@@ -11,6 +11,8 @@ import { Pill } from '../../ui/Pill.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { CatalogStandingBar, StandingBar } from '../creators/StandingBar.tsx'
+import { ShareDialog } from './ShareDialog.tsx'
+import type { SharedLine } from './shareCard.ts'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
 
 export type Ending = Extract<SoloTurnResponse['next'], { kind: 'ending' }>
@@ -30,9 +32,20 @@ interface SoloEndingProps {
   ending: Ending
   isNew: boolean
   onRestart: () => void
+  /** The best exchange of this play, to show others. */
+  shared?: SharedLine | null
 }
 
-export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }: SoloEndingProps) {
+export function SoloEnding({
+  storyId,
+  home,
+  isDraft,
+  ending,
+  isNew,
+  onRestart,
+  shared,
+}: SoloEndingProps) {
+  const [isSharing, setSharing] = useState(false)
   const { t, i18n } = useTranslation('solo')
   const found = readSoloSave(storyId).endings.length
   const catalog = useCatalog()
@@ -78,6 +91,11 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
         <Button size="lg" onClick={onRestart}>
           {t('again')}
         </Button>
+        {shared && (
+          <Button size="lg" variant="secondary" onClick={() => setSharing(true)}>
+            {t('share.open')}
+          </Button>
+        )}
         <Link href={home} className={buttonClass(isDraft ? 'danger' : 'secondary', 'lg')}>
           {t(isDraft ? 'draft.back' : 'seeEndings')}
         </Link>
@@ -87,6 +105,7 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
           </Link>
         )}
       </div>
+      {shared && isSharing && <ShareDialog line={shared} onClose={() => setSharing(false)} />}
     </section>
   )
 }

@@ -9,6 +9,7 @@ import {
   type StoryOutcome,
   thingsIn,
 } from './createdStory.ts'
+import { LIE } from './oldLie.ts'
 import { canExamine, canTake } from './thing.ts'
 
 export const STORY_PROBLEMS = [
@@ -24,6 +25,7 @@ export const STORY_PROBLEMS = [
   'nothing-to-find',
   'unknown-name',
   'same-name',
+  'lie-not-told',
 ] as const
 /** `at` is the scene, ending or character to fix, or `story` for the story itself. */
 export interface StoryProblem {
@@ -143,6 +145,7 @@ function unknownNames(story: CreatedStory): StoryProblem[] {
       !scene.after.say ||
       (scene.after.say.to !== 'you' && cast.has(scene.after.say.to)))
   return [
+    ...(story.oldLies ?? []).filter(({ who }) => who === 'you' || !cast.has(who)),
     ...story.scenes.filter((scene) => !isFine(scene)),
     ...story.endings.filter((ending) => !speaks(ending.lines) || !knows(ending.when)),
     ...(story.map ?? [])
@@ -192,6 +195,33 @@ function itemProblems(story: CreatedStory): StoryProblem[] {
   ])
 }
 
+/** A line can only quote what the player was asked, and they answer before the first question, not before the curtain. */
+function earlyLies(story: CreatedStory): StoryProblem[] {
+  const isAsked = story.oldLies?.some(({ ask, ideas }) => ask && ideas.some(Boolean))
+  const opening = new Set<string>()
+  for (let at = story.scenes[0]; at && !opening.has(at.id); ) {
+    opening.add(at.id)
+    const { after } = at
+    if (after.kind !== 'go') break
+    at = story.scenes.find(({ id }) => id === after.next)
+  }
+  const quotes = (texts: readonly (string | undefined)[]) =>
+    texts.some((text) => text?.includes(LIE))
+  const wordsOf = (scene: CreatedScene) =>
+    scene.after.kind === 'ask'
+      ? [scene.after.prompt, ...scene.after.options.map(({ label }) => label)]
+      : []
+  return [
+    ...story.scenes.filter((scene) => {
+      const first = quotes([...scene.lines.map(({ say }) => say), ...wordsOf(scene)])
+      return isAsked ? opening.has(scene.id) && first : quotes(heardIn(scene).map(({ say }) => say))
+    }),
+    ...(isAsked
+      ? []
+      : story.endings.filter(({ text, lines }) => quotes([text, ...lines.map(({ say }) => say)]))),
+  ].map(({ id }) => ({ code: 'lie-not-told' as const, at: id }))
+}
+
 /** What has to be fixed before anyone else can play the story. Fast enough to run on every edit. */
 export function findStoryProblems(story: CreatedStory): StoryProblem[] {
   const { cast, meters, words, rules, scenes } = story
@@ -211,6 +241,7 @@ export function findStoryProblems(story: CreatedStory): StoryProblem[] {
       : []),
     ...repeatedNames(story),
     ...unknownNames(story),
+    ...earlyLies(story),
     ...sceneProblems(story),
     ...itemProblems(story),
     ...endingProblems(story),

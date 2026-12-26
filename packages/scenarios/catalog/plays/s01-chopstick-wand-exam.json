@@ -2424,6 +2424,21 @@
         },
         {
           "say": {
+            "th": "ขอโทษนะคะ แต่ในใบสมัครเขียนว่า \"{lie}\" ...ถ้าน้ำรั่ว ดิฉันว่ายน้ำไม่เป็นค่ะ",
+            "en": "Excuse me, but the application says \"{lie}\"... If the ceiling leaks, I cannot swim."
+          },
+          "who": "gossip-queen-kaimuk",
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
             "th": "ติ๋ง... หยดหนึ่งลงบนหัวโมจิ ทั้งที่เธอยังไม่ได้พูดอะไรเลย",
             "en": "Drip... One drop lands on Moji’s head. She has not even said anything yet."
           },
@@ -3344,5 +3359,30 @@
       "th": "เรือลำข้างๆ มีคนต่างชาติยืนถือกระดาษแผ่นเดียว มีภาษาไทยหนึ่งประโยค เขาถามว่าคุณอ่านให้ได้ไหม",
       "en": "On the next boat a foreigner is holding a sheet of paper with one Thai sentence on it. He asks if you could read it for him"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ajarn-pae-archmage",
+      "ask": {
+        "th": "ใบสมัครสอบ ข้อสี่ โปรดระบุ: ผู้สมัครฝึกเวทมาจากที่ใด",
+        "en": "Application, item four. State where you were trained in magic."
+      },
+      "ideas": [
+        {
+          "th": "หลังร้านก๋วยเตี๋ยว ตอนน้ำเดือด",
+          "en": "behind a noodle shop, while it boiled"
+        },
+        {
+          "th": "ฝันเอาครับท่าน ฝันทุกคืน",
+          "en": "in my dreams, nightly"
+        },
+        {
+          "th": "อาจารย์เป็นแมว พูดไม่เยอะ",
+          "en": "my master is a cat of few words"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
 }
