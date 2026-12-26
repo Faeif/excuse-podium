@@ -37,6 +37,7 @@ test('a story can be left, resumed and played alone to an ending', async ({ page
   await answerFirst(page)
   await expect(inSecondScene(page)).toBeVisible()
 
+  await expect(page.getByRole('link', { name: 'ออก' })).toBeInViewport({ ratio: 1 })
   await page.getByRole('link', { name: 'ออก' }).click()
   await page.getByRole('link', { name: 'เล่นต่อจากที่ค้างไว้' }).click()
   await expect(inSecondScene(page)).toBeVisible()

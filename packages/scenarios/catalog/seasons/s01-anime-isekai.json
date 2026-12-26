@@ -2667,8 +2667,8 @@
       {
         "id": "maid-jampa",
         "assetId": "avatar.f2-cafe",
-        "nameTh": "จำปา สาวใช้ประจำตัว",
-        "nameEn": "Jampa the Personal Maid",
+        "nameTh": "จำปา สาวใช้",
+        "nameEn": "Jampa the Maid",
         "titleTh": "สาวใช้ผู้รับใช้ตระกูลคุณมาสิบปี",
         "titleEn": "Maid Who Has Served Your Family for Ten Years",
         "personalityTh": "ภักดี ไหวพริบดี และเป็นคนเดียวที่สังเกตว่าคุณนิสัยเปลี่ยนไปตั้งแต่เมื่อวาน",
@@ -2687,8 +2687,8 @@
       {
         "id": "heroine-dao",
         "assetId": "character.gen-1c00f7",
-        "nameTh": "ดาว นางเอกผู้ใสซื่อ",
-        "nameEn": "Dao the Innocent Heroine",
+        "nameTh": "ดาว",
+        "nameEn": "Dao",
         "titleTh": "สามัญชนผู้ได้รับเลือกจากหินศักดิ์สิทธิ์",
         "titleEn": "Commoner Chosen by the Sacred Stone",
         "personalityTh": "ดูใสซื่อ ร้องไห้ง่าย แต่ตาไวผิดปกติ และดูเหมือนรู้บทล่วงหน้าทุกฉาก",

@@ -8,10 +8,12 @@ interface MeterBarProps {
   index: number
   /** Starts from where it stood before the last answer, so that one sees it move. */
   isMoving?: boolean
+  /** On a phone or tablet the flag alone has to say how far it still is. */
+  isBrief?: boolean
 }
 
 /** A meter with a flag where the player has to get it. */
-export function MeterBar({ meter, index, isMoving = false }: MeterBarProps) {
+export function MeterBar({ meter, index, isMoving = false, isBrief = false }: MeterBarProps) {
   const { t } = useTranslation('solo')
   const { label, value, goal, change } = meter
   const { key, left } = standingOf(meter)
@@ -19,11 +21,11 @@ export function MeterBar({ meter, index, isMoving = false }: MeterBarProps) {
     <>
       <div className="flex items-baseline gap-1.5">
         <span aria-hidden="true">{lookOf(meter)}</span>
-        <span className="line-clamp-1 min-w-0 flex-1 font-display text-caption font-bold text-cream">
+        <span className="min-w-0 flex-1 truncate font-display text-caption font-bold text-cream">
           {label}
         </span>
         <span
-          className={`shrink-0 font-display text-caption font-bold tabular-nums ${key === 'reached' ? 'text-saved' : key === 'low' ? 'text-onair' : 'text-cream-dim'}`}
+          className={`shrink-0 font-display text-caption font-bold tabular-nums ${isBrief ? 'max-lg:hidden' : ''} ${key === 'reached' ? 'text-saved' : key === 'low' ? 'text-onair' : 'text-cream-dim'}`}
         >
           {t(`meter.${key}`, { left })}
         </span>

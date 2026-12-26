@@ -109,10 +109,10 @@ export function SoloHud({
           </Link>
         )}
       </div>
-      <ul className="flex gap-2 md:w-96">
+      <ul className="flex min-w-0 gap-2 md:w-96">
         {turn.meters.map((meter, index) => (
           <li key={meter.label} className="min-w-0 flex-1 rounded-md bg-ink/80 px-3 py-2">
-            <MeterBar meter={meter} index={index} />
+            <MeterBar meter={meter} index={index} isBrief />
           </li>
         ))}
       </ul>

@@ -112,15 +112,17 @@ export function StoryTeller({
         ending
       ) : (
         <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
-          {/* The reading buttons float in the room left below it. */}
-          <div className="mb-12 flex flex-col items-center gap-2 empty:hidden">
-            {past.length === 0 && isLeadIn(turn, beat) && <MeterGoals meters={turn.meters} />}
-            {beat <= 1 && verdict}
-            {beat <= 1 && (
-              <MeterMoment meters={turn.meters} onCue={(cue) => voice.mixer.playSfx(cue)} />
-            )}
-            {beat <= 1 && turn.passed && <PassedToast passed={turn.passed} />}
-            {beat <= 1 && turn.noted && <NotedToast turn={turn} noted={turn.noted} />}
+          {/* No height of its own, so the cast keeps standing behind the words; right above the reading buttons. */}
+          <div className="pointer-events-none relative z-10 h-0 w-full">
+            <div className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2">
+              {past.length === 0 && isLeadIn(turn, beat) && <MeterGoals meters={turn.meters} />}
+              {beat <= 1 && verdict}
+              {beat <= 1 && (
+                <MeterMoment meters={turn.meters} onCue={(cue) => voice.mixer.playSfx(cue)} />
+              )}
+              {beat <= 1 && turn.passed && <PassedToast passed={turn.passed} />}
+              {beat <= 1 && turn.noted && <NotedToast turn={turn} noted={turn.noted} />}
+            </div>
           </div>
           <p aria-live="polite" className="sr-only">
             {said?.name} {said?.say.replaceAll('*', '')}
