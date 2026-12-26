@@ -94,5 +94,32 @@
     "believed": "{{name}} talked their way out · {{points}} points",
     "doubted": "{{name}} did not get away with it · only {{points}} points",
     "silent": "Nobody spoke this round"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "CAP! FLOOD",
+      "line0": "Nobody is buying that — the room smashed CAP!",
+      "line1": "How did that excuse even happen? Unanimous CAP!",
+      "line2": "The podium is on fire — tough crowd tonight!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 Sharp Jurors",
+      "bestBet": "Best pick: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "Ending Card",
+    "copyCta": "Copy Summary",
+    "copied": "Copied!",
+    "eyebrow": "EXCUSE PODIUM · ENDING CARD",
+    "roomLabel": "Room {{code}}",
+    "ending": {
+      "saved": "Smooth Escape!",
+      "cap": "Caught Red-Handed",
+      "chaos": "Total chaos!"
+    },
+    "scoreLabel": "Total Score",
+    "shareSummary": "Excuse Podium Room {{code}} — {{ending}} | Champion: {{name}} ({{score}} pts)"
   }
 }
