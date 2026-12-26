@@ -36,7 +36,11 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
     vip?.nextLevelPoints ??
     visibleTiers.find((tier) => tier.level === currentLevel + 1)?.minPoints ??
     null
-  const pct = nextPoints ? Math.min(100, Math.round((lifetimePoints / nextPoints) * 100)) : 100
+  const pct = nextPoints
+    ? Math.min(100, Math.round((lifetimePoints / nextPoints) * 100))
+    : currentLevel > 0
+      ? 100
+      : 0
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">

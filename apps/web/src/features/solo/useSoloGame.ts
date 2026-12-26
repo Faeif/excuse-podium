@@ -37,7 +37,7 @@ export interface PastLine {
 }
 
 export type SoloGame =
-  | { status: 'loading' | 'missing' | 'failed' | 'adults' | 'signedOut' }
+  | { status: 'loading' | 'missing' | 'failed' | 'adults' | 'signedOut' | 'locked' }
   | {
       status: 'playing'
       turn: SoloTurnResponse
@@ -152,7 +152,7 @@ function resumed(id: string): SoloGame {
 }
 
 /** A draft keeps changing, so it always starts over and leaves nothing on the device. */
-export function useSoloGame(id: string, isDraft = false) {
+export function useSoloGame(id: string, isDraft = false, after?: string) {
   const { i18n } = useTranslation()
   const locale = normalizeLocale(i18n.language)
   const [game, setGame] = useState<SoloGame>(() => (isDraft ? { status: 'loading' } : resumed(id)))
@@ -167,6 +167,7 @@ export function useSoloGame(id: string, isDraft = false) {
         sent === 'changed' ? await sendSoloMove(id, { locale, move: { kind: 'start' } }) : sent
       if (!turn && !isDraft) dropSoloTurn(id)
       if (!turn || turn === 'changed' || turn === 'signedOut') return setGame({ status: 'missing' })
+      if (turn === 'locked') return setGame({ status: 'locked' })
       if (turn === 'adults') return setGame({ status: 'adults' })
       if (move.kind === 'start' && !isDraft) dropSoloTurn(id)
       const newEnding = !isDraft && saveSoloTurn(id, turn)
@@ -189,10 +190,11 @@ export function useSoloGame(id: string, isDraft = false) {
   const restart = useCallback(() => {
     setGame({ status: 'loading' })
     forgetChats(id)
-    play({ kind: 'start', ...(isDraft ? { draft: true } : { past: saidElsewhere(id) }) }).catch(
-      () => setGame({ status: 'failed' }),
-    )
-  }, [id, play, isDraft])
+    const start = isDraft
+      ? { draft: true as const, ...(after && { after }) }
+      : { past: saidElsewhere(id) }
+    play({ kind: 'start', ...start }).catch(() => setGame({ status: 'failed' }))
+  }, [id, play, isDraft, after])
 
   useEffect(() => {
     if (isDraft || !readSoloSave(id).turn) restart()
@@ -218,6 +220,14 @@ export function useSoloGame(id: string, isDraft = false) {
     const begun = { ...turn, state: { ...turn.state, before: { who, ask, said } } }
     if (!isDraft) saveSoloTurn(id, begun)
     setGame({ ...game, turn: begun })
+  }
+
+  /** They have been reminded of what happened. */
+  const beginPart = () => {
+    if (game.status !== 'playing') return
+    const { recap: _, ...turn } = game.turn
+    if (!isDraft) saveSoloTurn(id, turn)
+    setGame({ ...game, turn })
   }
 
   const readTo = useCallback((beat: number) => {
@@ -259,5 +269,5 @@ export function useSoloGame(id: string, isDraft = false) {
       }),
     }))
 
-  return { game, restart, answerBefore, decide, readTo, find, note, arrange, placeBets }
+  return { game, restart, answerBefore, beginPart, decide, readTo, find, note, arrange, placeBets }
 }

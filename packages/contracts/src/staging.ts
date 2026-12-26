@@ -186,6 +186,23 @@ export const STAGE_SPOTS = [
 ] as const
 export type StageSpot = (typeof STAGE_SPOTS)[number]
 
+/** What kind of answer it is, shown on it before the player picks. */
+export const ANSWER_TONES = [
+  'sweet',
+  'playful',
+  'risky',
+  'bold',
+  'honest',
+  'kind',
+  'dodge',
+  'blame',
+  'bluff',
+  'sneaky',
+  'silent',
+] as const
+export const AnswerTone = z.enum(ANSWER_TONES)
+export type AnswerTone = z.infer<typeof AnswerTone>
+
 /** How a line is said. */
 export const VOICE_TONES = [
   'calm',

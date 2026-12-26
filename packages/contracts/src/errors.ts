@@ -14,6 +14,7 @@ export const ApiErrorCode = z.enum([
   'QUOTA_EXCEEDED',
   'CONTENT_REFUSED',
   'ADULTS_ONLY',
+  'PART_LOCKED',
   'PICTURE_GONE',
   'ALREADY_VOTED',
   'INVALID_PHASE',

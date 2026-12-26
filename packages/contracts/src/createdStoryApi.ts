@@ -56,6 +56,11 @@ export const StoryPoster = z
     remix: z.boolean(),
     adult: z.boolean(),
     basedOn: CreatedStory.shape.basedOn,
+    /** The part before this one, which has to be finished first. */
+    part: z
+      .object({ number: z.number().int(), after: Slug, title: z.string() })
+      .strict()
+      .optional(),
     /** Who drew the pictures its creator brought. */
     artists: z.array(z.string()),
   })

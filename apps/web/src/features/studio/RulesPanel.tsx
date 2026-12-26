@@ -9,6 +9,7 @@ import { Picker } from '../../ui/Picker.tsx'
 import { Switch } from '../../ui/Switch.tsx'
 import { Labelled } from './Labelled.tsx'
 import { OldLiesEditor } from './OldLiesEditor.tsx'
+import { PartEditor } from './PartEditor.tsx'
 import { useStudioContext } from './studioContext.ts'
 
 const ROUNDS = ['1', '2', '3', '4', '5'] as const
@@ -53,6 +54,7 @@ export function RulesPanel() {
       )}
       <WordList kind="must" />
       <WordList kind="banned" />
+      <PartEditor />
       <OldLiesEditor />
       {rules.judge === 'ai' && <CastRules />}
       <WithFriends />

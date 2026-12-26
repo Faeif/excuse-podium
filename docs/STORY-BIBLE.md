@@ -27,6 +27,17 @@ Branch and come back: the ways part for a scene or two and meet again at the big
 
 `shape` is how it is built; no two neighbours share one. `heart` is what it is about. `object` is what travels.
 
+### Stories in parts
+
+Part two opens only after part one, with an opening for each of its endings. The people carry over, so a later part may only follow a story whose characters it shares.
+
+| Part one | Part two |
+|---|---|
+| `dorm-night` | `s10-food-court-tissue-claim` |
+| `office-meeting` | `s04-rooftop-headhunter-whistleblower` |
+| `s02-rainy-cafe-anonymous-notes` | `s09-rainy-bus-stop-no-show` |
+| `s02-airport-forgotten-birthday` | `s09-last-call-gate-c9` |
+
 | Story | Shape | Heart | Object | Leads to |
 |---|---|---|---|---|
 | `s01-summoned-rider-hero` | Delivery run: every scene is a stop on one route through the castle, each with something to hand over | The king never eats with anyone; the order really was his: somebody finally sends him dinner | the heat bag with one box still warm | `s08-foodcourt-crush-squad` |

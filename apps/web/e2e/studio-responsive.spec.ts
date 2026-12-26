@@ -1,6 +1,7 @@
 import { CreatedStory, type SavedStory } from '@ep/contracts'
 import { expect, type Page, test } from '@playwright/test'
 import { copyWrittenStory } from '../../../packages/scenarios/src/storyCopy.ts'
+import written from './solo-story.json' with { type: 'json' }
 
 const ID = '55555555-5555-4555-8555-555555555555'
 const SLUG = '66666666-6666-4666-8666-666666666666'
@@ -10,8 +11,8 @@ const SESSION = {
 }
 
 /** Keeps the story the way the server would, and says what was sent to it. */
-async function account(page: Page, { finished = false } = {}) {
-  let saved: SavedStory | null = null
+async function account(page: Page, { finished = false, draft = null as CreatedStory | null } = {}) {
+  let saved: SavedStory | null = draft && { id: ID, slug: SLUG, draft, finished, version: null }
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/my-stories', (route) => {
     if (route.request().method() === 'GET') return route.fulfill({ json: [] })
@@ -787,4 +788,24 @@ test('a meter gets a face, says what raises it, and can be tried out', async ({ 
     })
   await panel(page).getByRole('button', { name: 'ลองขยับ' }).first().click()
   await expect(panel(page).locator('[data-meter-moment]').first()).toContainText(/\+\d/)
+})
+
+test('a creator tries the opening that belongs to one ending', async ({ page }) => {
+  const follows = {
+    story: 'dorm-night',
+    title: 'ไก่ชิ้นสุดท้าย',
+    part: 2,
+    openings: [
+      { ending: 'paid', title: 'จ่ายครบ', lines: [{ say: 'มีคนโอนเงินคืน' }] },
+      { lines: [{ say: 'เช้านี้เงียบ' }] },
+    ],
+  }
+  await account(page, { draft: CreatedStory.parse({ ...written, follows }) })
+  const asked = page.waitForRequest(`**/api/solo/${SLUG}`)
+  await page.goto(`/create/${ID}?lang=th`)
+  await tab(page, 'กติกา').click()
+  const opening = page.getByRole('group', { name: 'ถ้าจบแบบ "จ่ายครบ"' })
+  await opening.getByRole('button', { name: 'ลองเล่นบทเปิดนี้' }).click()
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}/play\\?after=paid$`))
+  expect((await asked).postDataJSON().move).toEqual({ kind: 'start', draft: true, after: 'paid' })
 })

@@ -9,6 +9,7 @@ import { CatalogStandingBar } from '../features/creators/StandingBar.tsx'
 import { genrePath } from '../features/explore/GenreRail.tsx'
 import { Shelf } from '../features/explore/Shelf.tsx'
 import { StoryCard } from '../features/explore/StoryCard.tsx'
+import { PartList } from '../features/solo/PartList.tsx'
 import { PlayerName } from '../features/solo/PlayerName.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
@@ -96,7 +97,16 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             {L(episode.titleTh, episode.titleEn)}
           </h1>
           <p className="text-lead text-cream">{L(episode.hookTh, episode.hookEn)}</p>
-          <SoloEntry storyId={episode.id} />
+          <PartList storyId={episode.id} />
+          <SoloEntry
+            storyId={episode.id}
+            after={
+              episode.part && {
+                id: episode.part.after,
+                title: L(episode.part.titleTh, episode.part.titleEn),
+              }
+            }
+          />
           <CatalogStandingBar story={episode.id} here={`/stories/${episode.id}`} />
         </header>
         <section aria-labelledby="story-cast" className="flex flex-col gap-4">
@@ -161,7 +171,7 @@ function MoreLikeThis({ episode }: { episode: PublicCatalogEpisode }) {
   )
 }
 
-function SoloEntry({ storyId }: { storyId: string }) {
+function SoloEntry({ storyId, after }: Parameters<typeof SoloPlayLinks>[0]) {
   const { t } = useTranslation('solo')
   return (
     <>
@@ -174,7 +184,7 @@ function SoloEntry({ storyId }: { storyId: string }) {
         ))}
       </ol>
       <div className="flex flex-wrap gap-3">
-        <SoloPlayLinks storyId={storyId} />
+        <SoloPlayLinks storyId={storyId} after={after} />
         <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
           {t('withFriends')}
         </Link>

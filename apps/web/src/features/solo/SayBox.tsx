@@ -7,6 +7,7 @@ import { TextArea } from '../../ui/Field.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { canDictate } from './dictation.ts'
 import { dropFirstWords, readFirstWords } from './firstWords.ts'
+import { Starters } from './Starters.tsx'
 import type { PlayedStory } from './soloApi.ts'
 import { type MicState, useDictation } from './useDictation.ts'
 
@@ -27,6 +28,9 @@ interface SayBoxProps {
 export function SayBox({ story, say, sending, handsFree, onListening, onSay }: SayBoxProps) {
   const { t, i18n } = useTranslation('solo')
   const [text, setText] = useState(() => readFirstWords(story.id).slice(0, say.maxChars))
+  /** What they were given to begin with. By itself it is no answer yet. */
+  const [begin, setBegin] = useState('')
+  const field = useRef<HTMLTextAreaElement>(null)
   const [hasMic] = useState(canDictate)
   const { mic, start, stop } = useDictation(story, normalizeLocale(i18n.language), {
     onText: (heard) => setText(heard.slice(0, say.maxChars)),
@@ -38,7 +42,8 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
   }
   const micBusy = mic.status === 'opening' || mic.status === 'on' || mic.status === 'finishing'
   const words = useId()
-  const ready = text.trim() !== '' && !sending && !micBusy
+  const isUnsaid = text.trim() === '' || text === begin
+  const ready = !isUnsaid && !sending && !micBusy
   const problem = mic.status === 'failed' || mic.status === 'silent' ? mic.status : null
 
   const listen = () => {
@@ -67,23 +72,39 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
     >
       <WordHints id={words} say={say} text={text} />
       <div className="flex items-end gap-2">
-        <TextArea
-          rows={1}
-          value={text}
-          maxLength={say.maxChars}
-          readOnly={micBusy}
-          aria-label={t('placeholder', { name: say.to })}
-          aria-describedby={words}
-          placeholder={t(mic.status === 'on' ? 'mic.listening' : 'placeholder', { name: say.to })}
-          onChange={(event) => setText(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
-            event.preventDefault()
-            event.currentTarget.form?.requestSubmit()
-          }}
-          className="field-sizing-content max-h-28 min-h-13 resize-none text-lead"
-        />
-        {hasMic && (text.trim() === '' || micBusy) ? (
+        <div className="relative min-w-0 flex-1">
+          <TextArea
+            ref={field}
+            rows={1}
+            value={text}
+            maxLength={say.maxChars}
+            readOnly={micBusy}
+            aria-label={t('placeholder', { name: say.to })}
+            aria-describedby={words}
+            placeholder={
+              mic.status === 'on' ? begin || t('mic.listening') : t('placeholder', { name: say.to })
+            }
+            onChange={(event) => setText(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+              event.preventDefault()
+              event.currentTarget.form?.requestSubmit()
+            }}
+            className={`field-sizing-content max-h-28 min-h-13 resize-none text-lead ${isUnsaid ? 'pr-13' : ''}`}
+          />
+          {isUnsaid && !micBusy && (
+            <Starters
+              current={begin}
+              disabled={sending}
+              onPick={(next) => {
+                setBegin(next)
+                setText(next)
+                field.current?.focus()
+              }}
+            />
+          )}
+        </div>
+        {hasMic && (isUnsaid || micBusy) ? (
           <MicButton mic={mic} disabled={sending} onStart={listen} onStop={stop} />
         ) : (
           <Button type="submit" variant="danger" size="lg" disabled={!ready} className="shrink-0">

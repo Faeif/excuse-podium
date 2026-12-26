@@ -44,6 +44,15 @@ export function saveSoloTurn(id: string, turn: SoloTurnResponse): boolean {
   return isNew
 }
 
+/** Says whether any of these was not known on this device yet. */
+export function addEndings(id: string, found: readonly string[]): boolean {
+  const save = readSoloSave(id)
+  const all = [...new Set([...save.endings, ...found])].slice(0, 8)
+  if (all.length === save.endings.length) return false
+  writeSoloSave(id, { ...save, endings: all })
+  return true
+}
+
 /** Forgets the unfinished run but keeps every ending already found. */
 export function dropSoloTurn(id: string): void {
   writeSoloSave(id, { endings: readSoloSave(id).endings })

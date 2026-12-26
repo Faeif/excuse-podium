@@ -61,6 +61,8 @@ export interface Studio {
   onEffectEnd: EffectEnd
   /** Hands the chat something to do. Null where there is no AI to ask. */
   askAi: ((text: string) => void) | null
+  /** Plays a later part as somebody who ended the one before this way. */
+  tryOpening: (after?: string) => void
   /** The pictures they brought themselves. */
   library: ReturnType<typeof useLibrary>
 }

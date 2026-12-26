@@ -7,7 +7,7 @@ import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
-import { Staging } from './staging.ts'
+import { AnswerTone, Staging } from './staging.ts'
 import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -32,6 +32,7 @@ export const CREATED_STORY_LIMITS = {
   label: 90,
   say: 320,
   word: 32,
+  parts: 12,
 } as const
 const LIMITS = CREATED_STORY_LIMITS
 
@@ -115,7 +116,7 @@ const After = z.discriminatedUnion('kind', [
           Outcome.extend({
             id: Id,
             label: text(LIMITS.label),
-            tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+            tone: AnswerTone.optional(),
             needs: StoryCondition.optional(),
           }).strict(),
         )
@@ -192,6 +193,29 @@ export type StoryRules = z.infer<typeof StoryRules>
 export const OldLie = z.object({ id: Id, who: Id, ...OldLieShape }).strict()
 export type OldLie = z.infer<typeof OldLie>
 
+/** How a part opens for somebody whose last part ended like that; without `ending`, for everybody else. */
+export const StoryOpening = z
+  .object({
+    ending: Id.optional(),
+    /** What that ending is called, for whoever writes this part. */
+    title: text(LIMITS.title).optional(),
+    lines: Lines,
+  })
+  .strict()
+export type StoryOpening = z.infer<typeof StoryOpening>
+
+/** The part before this one. This one stays closed until the player has finished that. */
+export const StoryFollows = z
+  .object({
+    story: Slug,
+    title: text(LIMITS.title),
+    /** Which part this one is. */
+    part: z.number().int().min(2).max(LIMITS.parts),
+    openings: z.array(StoryOpening).max(LIMITS.endings + 1),
+  })
+  .strict()
+export type StoryFollows = z.infer<typeof StoryFollows>
+
 /** What the card and the page of a story show. Whatever is left out comes from its first scene. */
 export const StoryCover = z
   .object({ who: Id.optional(), pose: CastPose.optional(), backdrop: AssetId.optional() })
@@ -226,6 +250,7 @@ export const CreatedStory = z
     rules: StoryRules.prefault({}),
     /** Others may start their own story from this one, and then see all of it, secrets included. */
     remix: z.boolean().default(false),
+    follows: StoryFollows.optional(),
     /** Where it stands on the public page, next to the stories of the game. */
     genre: CatalogSeasonId.optional(),
     /** Only for players who said they are 18 or older. */
@@ -251,6 +276,21 @@ export const coverOf = ({
     pose: cover?.pose ?? ('neutral' as const),
   }
 }
+
+/** How this part opens, or nothing when it is a story of its own. */
+export const openingsOf = ({ follows }: Pick<CreatedStory, 'follows'>) => follows?.openings ?? []
+
+/** The same change for the lines of every opening. */
+export const withOpeningLines = (
+  { follows }: Pick<CreatedStory, 'follows'>,
+  change: (lines: StoryLine[]) => StoryLine[],
+) =>
+  follows && {
+    follows: {
+      ...follows,
+      openings: follows.openings.map((opening) => ({ ...opening, lines: change(opening.lines) })),
+    },
+  }
 
 export const thingsIn = ({ scenes }: Pick<CreatedStory, 'scenes'>) =>
   scenes.flatMap(({ things = [] }) => things)

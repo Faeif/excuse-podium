@@ -16,6 +16,7 @@ import { Face } from './phone/PhoneApps.tsx'
 import { ShareDialog } from './ShareDialog.tsx'
 import type { SharedLine } from './shareCard.ts'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
+import { InFrontOf, Teller } from './Teller.tsx'
 
 export type Ending = Extract<SoloTurnResponse['next'], { kind: 'ending' }>
 
@@ -73,15 +74,17 @@ export function SoloEnding({
         {!isDraft && <Pill>{t('found', { found, total: ending.total ?? SOLO_ENDINGS })}</Pill>}
         {isDraft && <Pill tone="marquee">{t('draft.finished')}</Pill>}
       </p>
-      {ending.leadsTo && (
-        <p className="max-w-2xl text-lead text-cream">{keepThaiWords(ending.leadsTo.line)}</p>
-      )}
+      {ending.leadsTo && <NextUp leadsTo={ending.leadsTo} />}
       {upNext && (
         <Link
           href={`/stories/${upNext.id}/play`}
           className={`${buttonClass('danger', 'lg')} max-w-full`}
         >
-          <span className="truncate">{t('upNext', { title: upNext.title })}</span>
+          <span className="truncate">
+            {ending.leadsTo?.part
+              ? t('parts.play', { part: ending.leadsTo.part, title: upNext.title })
+              : t('upNext', { title: upNext.title })}
+          </span>
         </Link>
       )}
       <div className="flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
@@ -113,6 +116,27 @@ export function SoloEnding({
       )}
       {shared && isSharing && <ShareDialog line={shared} onClose={() => setSharing(false)} />}
     </section>
+  )
+}
+
+/** A look at what comes next, from the cat who has seen it already. */
+function NextUp({ leadsTo }: { leadsTo: NonNullable<Ending['leadsTo']> }) {
+  const { t } = useTranslation('solo')
+  const { backdrop, line, part } = leadsTo
+  return (
+    <motion.div
+      initial={{ y: 40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 180, damping: 22, delay: 1.4 }}
+      className="flex w-full justify-center"
+    >
+      <InFrontOf {...(backdrop && { backdrop })}>
+        <p className="self-start rounded-sm bg-onair px-3 py-1 font-display text-label font-black text-cream italic">
+          {part ? t('parts.number', { number: part }) : t('parts.nextStory')}
+        </p>
+        <Teller>{keepThaiWords(line)}</Teller>
+      </InFrontOf>
+    </motion.div>
   )
 }
 

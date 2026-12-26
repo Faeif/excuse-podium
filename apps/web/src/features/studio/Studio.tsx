@@ -121,13 +121,14 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           void chat.send({ text, mode: 'auto' })
         }
       : null
-  const context = { ...base, lineTools, library, brokenEffects, onEffectEnd, askAi }
   const [isHelping, setHelping] = useState(false)
-  const play = async () => {
+  const play = async (after?: string) => {
     if (problems.length > 0 || !signedIn) return setPublishing(true)
     const saved = await persist()
-    if (saved) navigate(`/create/${saved.id}/play`)
+    if (saved) navigate(`/create/${saved.id}/play${after ? `?after=${after}` : ''}`)
   }
+  const tryOpening = (after?: string) => void play(after)
+  const context = { ...base, lineTools, library, brokenEffects, onEffectEnd, askAi, tryOpening }
   const step = (by: number) => {
     if (spot.directing === 'moves') return goTo({ frame: Math.max(0, spot.frame + by) })
     const { lines, at } = chosenLine(base)

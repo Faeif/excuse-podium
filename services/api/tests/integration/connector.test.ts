@@ -196,6 +196,22 @@ describe.skipIf(!isLocal)('an AI app somebody connects', { timeout: 20_000 }, ()
     expect((await connections(cookie)).edits.used).toBe(2)
   })
 
+  test('starts the next part of a story, and writes how it opens', async () => {
+    const { token } = await connect()
+    const made = await use(token, 'new_story', { locale: 'en', title: 'Cake' })
+    const first = JSON.parse(made.text).story_id
+    const next = JSON.parse(
+      (await use(token, 'next_part', { story_id: first, title: 'Crumbs' })).text,
+    )
+    expect(next.story).toMatchObject({ title: 'Crumbs', follows: { title: 'Cake', part: 2 } })
+    const openings = [{ lines: [{ say: 'The next morning.' }] }]
+    const written = await use(token, 'set_openings', { story_id: next.story_id, openings })
+    expect(written.isError).toBe(false)
+    expect((await use(token, 'set_openings', { story_id: first, openings })).isError).toBe(true)
+    const strange = await use(token, 'next_part', { story_id: randomUUID(), title: 'x' })
+    expect(strange.isError).toBe(true)
+  })
+
   test('hears why a change was refused, and that does not count', async () => {
     const { token, cookie } = await connect()
     const { story_id } = JSON.parse(

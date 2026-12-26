@@ -180,6 +180,14 @@ function endingsOf({ id, endings }: CatalogEpisode): PublicEnding[] {
   })
 }
 
+function partOf(id: string) {
+  const play = playInBoth(id)
+  const { follows } = play?.th.story ?? {}
+  if (!play || !follows) return undefined
+  const titleEn = play.en.story.follows?.title ?? follows.title
+  return { number: follows.part, after: follows.story, titleTh: follows.title, titleEn }
+}
+
 export function loadAllCatalogEpisodes(catalogDir = CATALOG_DIR): readonly CatalogEpisode[] {
   if (catalogDir === CATALOG_DIR && cachedEpisodes) return cachedEpisodes
   const all = CATALOG_SEASONS.flatMap((seasonId) => loadSeasonEpisodes(seasonId, catalogDir)).map(
@@ -195,7 +203,9 @@ export function loadAllCatalogEpisodes(catalogDir = CATALOG_DIR): readonly Catal
 
 export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
   const lead = ep.cast[0]
+  const part = partOf(ep.id)
   return {
+    ...(part && { part }),
     id: ep.id,
     episodeNumber: ep.episodeNumber,
     seasonId: ep.seasonId,
@@ -224,7 +234,7 @@ export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
 
 export function toPublicCatalogEpisode(ep: CatalogEpisode): PublicCatalogEpisode {
   const { directorSecretNotes: _stripped, ...pub } = ep
-  return PublicCatalogEpisode.parse({ ...pub, endings: endingsOf(ep) })
+  return PublicCatalogEpisode.parse({ ...pub, endings: endingsOf(ep), part: partOf(ep.id) })
 }
 
 export function getCatalogEpisodeById(id: string, catalogDir = CATALOG_DIR): CatalogEpisode | null {

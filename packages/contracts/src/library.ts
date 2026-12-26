@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { type CreatedStory, thingsIn } from './createdStory.ts'
+import { type CreatedStory, openingsOf, thingsIn } from './createdStory.ts'
 import { ApiErrorCode } from './errors.ts'
 import { KeptEffect } from './ownEffect.ts'
 import { picturesOnPhone } from './phone.ts'
@@ -33,18 +33,25 @@ export function readOwnAsset(asset: string) {
   }
 }
 
-const assetsIn = ({ cast, cover, scenes, endings }: CreatedStory) => [
-  ...(cover?.backdrop ? [cover.backdrop] : []),
-  ...cast.map(({ portrait }) => portrait),
-  ...[...scenes, ...endings].flatMap(({ backdrop }) => backdrop ?? []),
-  ...thingsIn({ scenes }).flatMap(({ asset, phone }) => [
-    asset,
-    ...(phone ? picturesOnPhone(phone) : []),
-  ]),
-  ...[...scenes, ...endings].flatMap(({ lines }) =>
-    lines.flatMap(({ stage }) => stage?.show ?? []),
-  ),
+const spokenParts = (story: CreatedStory) => [
+  ...story.scenes,
+  ...story.endings,
+  ...openingsOf(story),
 ]
+
+const assetsIn = (story: CreatedStory) => {
+  const { cast, cover, scenes, endings } = story
+  return [
+    ...(cover?.backdrop ? [cover.backdrop] : []),
+    ...cast.map(({ portrait }) => portrait),
+    ...[...scenes, ...endings].flatMap(({ backdrop }) => backdrop ?? []),
+    ...thingsIn({ scenes }).flatMap(({ asset, phone }) => [
+      asset,
+      ...(phone ? picturesOnPhone(phone) : []),
+    ]),
+    ...spokenParts(story).flatMap(({ lines }) => lines.flatMap(({ stage }) => stage?.show ?? [])),
+  ]
+}
 
 /** Every own picture a story shows. */
 export const ownPicturesIn = (story: CreatedStory): string[] => [
@@ -71,9 +78,9 @@ export const voicesIn = (cast: readonly { voice?: string | undefined }[]): strin
 ]
 
 /** Every clip a story plays. */
-export const clipsIn = ({ scenes, endings }: CreatedStory): string[] => [
+export const clipsIn = (story: CreatedStory): string[] => [
   ...new Set(
-    [...scenes, ...endings]
+    spokenParts(story)
       .flatMap(({ lines }) => lines)
       .flatMap(({ stage }) => (stage?.clip && readClipName(stage.clip)) || []),
   ),

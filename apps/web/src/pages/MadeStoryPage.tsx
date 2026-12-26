@@ -58,7 +58,10 @@ function MadeStory({ slug, story }: { slug: string; story: Poster }) {
   const { t } = useTranslation('create')
   const links = (
     <>
-      <SoloPlayLinks storyId={slug} />
+      <SoloPlayLinks
+        storyId={slug}
+        after={story.part && { id: story.part.after, title: story.part.title }}
+      />
       {story.party && (
         <Link
           href={`/room/new/setup?stage=${slug}`}

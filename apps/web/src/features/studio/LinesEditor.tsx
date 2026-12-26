@@ -20,7 +20,8 @@ interface LinesEditorProps {
   min?: number
   current?: number
   onFocus?: (index: number) => void
-  onDirect: (index: number) => void
+  /** Without it, the lines are only written here. */
+  onDirect?: (index: number) => void
   onChange: (lines: Line[], field?: string) => void
 }
 
@@ -106,22 +107,24 @@ export function LinesEditor({
               className="field-sizing-content resize-none"
             />
             <NotSpoken line={line} onChange={(say) => replace(index, { ...line, say })} />
-            <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
-                aria-label={t('direct.open', { number: index + 1 })}
-                onClick={() => onDirect(index)}
-                className="flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-md px-2 font-display text-caption font-bold text-cream-dim hover:bg-ink hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
-              >
-                <Sticker id="sticker.sparkles" size="xs" />
-                {line.stage ? t('direct.byHand') : t('direct.byItself')}
-              </button>
-              <PickLine
-                label={t('line.pick', { number: index + 1 })}
-                isOn={lineTools.picked.includes(index)}
-                onPick={(isRange) => lineTools.pick(index, isRange)}
-              />
-            </div>
+            {onDirect && (
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  aria-label={t('direct.open', { number: index + 1 })}
+                  onClick={() => onDirect(index)}
+                  className="flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-md px-2 font-display text-caption font-bold text-cream-dim hover:bg-ink hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
+                >
+                  <Sticker id="sticker.sparkles" size="xs" />
+                  {line.stage ? t('direct.byHand') : t('direct.byItself')}
+                </button>
+                <PickLine
+                  label={t('line.pick', { number: index + 1 })}
+                  isOn={lineTools.picked.includes(index)}
+                  onPick={(isRange) => lineTools.pick(index, isRange)}
+                />
+              </div>
+            )}
           </li>
         ))}
       </ol>

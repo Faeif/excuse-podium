@@ -547,6 +547,10 @@
       "comebacks": {
         "name": "Comebacks",
         "about": "Old lies, witnesses and bets"
+      },
+      "parts": {
+        "name": "Stories in parts",
+        "about": "A next part that opens differently after every ending"
       }
     },
     "left": "{{count}} coins left for the AI",
@@ -1411,5 +1415,13 @@
     "lights": "Lights up the room",
     "sound": "Sound while it is on",
     "silent": "No sound"
+  },
+  "part": {
+    "heading": "How part {{part}} opens",
+    "hint": "It goes on from \"{{title}}\". Players finish that one first and then get the opening for the ending they had. Put {lie} where a character should repeat their last excuse.",
+    "after": "After \"{{ending}}\"",
+    "otherwise": "Everybody else",
+    "write": "Write the next part",
+    "try": "Try this opening"
   }
 }

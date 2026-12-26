@@ -10,6 +10,7 @@ import {
   type StoryLine,
   type StoryOutcome,
   thingsIn,
+  withOpeningLines,
 } from './createdStory.ts'
 import type { StoryItem } from './item.ts'
 import { clipName, readOwnAsset, readVoiceName } from './library.ts'
@@ -553,6 +554,7 @@ export const removeCast =
     const { helper, ...rest } = story
     return {
       ...rest,
+      ...withOpeningLines(story, (lines) => lines.map(leaves)),
       cast,
       scenes,
       endings,
@@ -655,6 +657,45 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   remix: true,
 })
 
+/** A new story with the same people, which goes on from each ending of this one. */
+export function nextPartOf(story: CreatedStory, slug: string, copy: BlankCopy): CreatedStory {
+  const { cover, cast, meters, words, rules, effects, genre, mood, adult, locale } = story
+  const part = (story.follows?.part ?? 1) + 1
+  const blank = blankStory(locale, copy)
+  const place = story.scenes.at(-1)?.backdrop ?? DEFAULT_BACKDROP
+  return {
+    ...blank,
+    cast,
+    meters: meters.length > 0 ? meters : blank.meters,
+    words,
+    rules,
+    remix: story.remix,
+    ...(cover && { cover }),
+    ...(effects && { effects }),
+    ...(genre && { genre }),
+    ...(mood && { mood }),
+    ...(adult && { adult }),
+    scenes: blank.scenes.map((scene) => ({ ...scene, backdrop: place })),
+    endings: meters[0]
+      ? blank.endings.map(({ when, ...ending }) => ({
+          ...ending,
+          ...(when && {
+            when: { ...when, meters: [{ id: meters[0]?.id ?? '', min: meters[0]?.goal }] },
+          }),
+        }))
+      : blank.endings,
+    follows: {
+      story: slug,
+      title: story.title,
+      part: Math.min(part, CREATED_STORY_LIMITS.parts),
+      openings: [
+        ...story.endings.map(({ id, title }) => ({ ending: id, title, lines: [] })),
+        { lines: [] },
+      ],
+    },
+  }
+}
+
 const withoutClip = ({ clip: _, ...stage }: Staging): Staging => stage
 const withoutShow = ({ show: _, ...stage }: Staging): Staging => stage
 
@@ -684,6 +725,7 @@ export function withoutPicturesOfOthers(story: CreatedStory, own: readonly strin
   )
   const kept: CreatedStory = {
     ...rest,
+    ...withOpeningLines(story, lines),
     ...(cover && { cover: isLent(cover.backdrop) ? plainCover : cover }),
     cast: story.cast.map((member) =>
       withOwnVoice(
@@ -724,6 +766,7 @@ export const removeEffect =
     return {
       ...story,
       effects: story.effects?.filter((effect) => effect.id !== id),
+      ...withOpeningLines(story, (lines) => lines.map(without)),
       scenes: inLines(story.scenes),
       endings: inLines(story.endings),
     }

@@ -105,8 +105,9 @@ export function thinkAloud(
 
 /** The lines the story itself brings, which are worth keeping once spoken. */
 export const writtenLines = (story: SoloStory) =>
-  new Set(
-    story.nodes.flatMap((node) => {
+  new Set([
+    ...(story.follows?.openings.flatMap(({ lines }) => lines.map(({ say }) => say)) ?? []),
+    ...story.nodes.flatMap((node) => {
       if (node.kind === 'scene') return node.lines.map(({ say }) => say)
       const question = questionAt(node)
       if (!question) return []
@@ -115,7 +116,7 @@ export const writtenLines = (story: SoloStory) =>
         ({ reply }) => reply?.say ?? [],
       )
     }),
-  )
+  ])
 
 /** Where lines of a cloned voice are kept, so that they go when the voice does. */
 export const clonedVoiceShelf = (voice: string) => `cloned/${voice}/`

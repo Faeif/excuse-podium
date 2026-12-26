@@ -1,10 +1,12 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import { usePreferences } from '../features/settings/preferencesStore.ts'
+import { useSyncedEndings } from '../features/solo/useSyncedEndings.ts'
 import { AppRouter } from './router.tsx'
 
 export function App() {
   const prefs = usePreferences()
+  useSyncedEndings()
 
   useEffect(() => {
     if (typeof document !== 'undefined') {

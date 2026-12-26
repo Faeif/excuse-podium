@@ -16,6 +16,7 @@ import {
   type SoloState,
   SoloTurnRequest,
   SoloTurnResponse,
+  StoryProgress,
   startStory,
   storyAround,
   TryExcuseRequest,
@@ -32,12 +33,13 @@ import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { createFileStore } from '../adapters/fileStore.ts'
+import type { StoryProgressStore } from '../adapters/storyProgress.ts'
 import { whisperTo } from '../domain/soloAside.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { gossip } from '../domain/soloGroup.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { pastFor, withPast } from '../domain/soloPast.ts'
-import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
+import { type Ask, type CameFrom, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
 import {
   keepWholeLine,
   readSpokenLine,
@@ -74,6 +76,7 @@ const COUNTED_PLAYS_PER_VISITOR = 20
 const MIC_SPARE_SECONDS = 5
 
 type Next = SoloTurnResponse['next']
+type StartMove = Extract<SoloTurnRequest['move'], { kind: 'start' }>
 type SoloContext = Context<{ Variables: { requestId: string } }, '/api/solo/:id'>
 type OutsideAi = Parameters<typeof answerText>[1]
 
@@ -93,10 +96,15 @@ function askBefore({ oldLies = [] }: SoloStory) {
 
 function withExtras(
   next: Next,
-  extras: { canRemix: boolean; thinking?: string | undefined },
+  extras: {
+    canRemix: boolean
+    thinking?: string | undefined
+    leadsTo?: Extract<Next, { kind: 'ending' }>['leadsTo']
+  },
 ): Next {
-  const { canRemix, thinking } = extras
-  if (next.kind === 'ending') return canRemix ? { ...next, canRemix } : next
+  const { canRemix, thinking, leadsTo } = extras
+  if (next.kind === 'ending')
+    return { ...next, ...(canRemix && { canRemix }), ...(leadsTo && { leadsTo }) }
   return next.say && thinking ? { ...next, say: { ...next.say, thinking } } : next
 }
 
@@ -105,13 +113,14 @@ interface SoloRouteDeps {
   logger?: Pick<Logger, 'warn'>
   fetchFn?: typeof fetch
   created?: CreatedStorySource | undefined
+  progress?: StoryProgressStore | undefined
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
 export function registerSoloRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, logger, fetchFn, created, getUserId }: SoloRouteDeps,
+  { env, logger, fetchFn, created, getUserId, progress }: SoloRouteDeps,
 ): void {
   const visitorLimiter = new SlidingWindowLimiter(AI_REPLIES_PER_VISITOR, MINUTE_MS)
   const totalLimiter = new SlidingWindowLimiter(AI_REPLIES_IN_TOTAL, MINUTE_MS)
@@ -155,6 +164,30 @@ export function registerSoloRoutes(
     const { version: current, story, voices } = made
     const canRemix = story.remix && current !== DRAFT_VERSION
     return { story: createdSoloStory(story), locale, version: current, canRemix, voices }
+  }
+
+  /** A part opens once the one before it is finished, unless nobody can play that one any more. */
+  async function cameFrom(
+    req: Request,
+    { follows }: SoloStory,
+    move: StartMove,
+  ): Promise<CameFrom | undefined> {
+    if (move.draft) return move.after ? { ending: `e-${move.after}`, title: '' } : undefined
+    const user = follows && progress && (await getUserId?.(req))
+    if (!user) return undefined
+    const last = await progress.last(user, follows.story)
+    if (last) return last
+    const isThere = await findStory(req, follows.story, 'th').catch(() => null)
+    if (isThere) throw new AppError(403, 'PART_LOCKED')
+    return undefined
+  }
+
+  /** Remembered with the account, so the next part opens on any device. */
+  async function rememberEnding(req: Request, story: string, { state, next }: SoloTurnResponse) {
+    const user = next.kind === 'ending' && (await getUserId?.(req))
+    if (next.kind !== 'ending' || !user || !progress) return
+    const { memory, told = state.before } = state
+    await progress.finish(user, story, { ending: next.id, title: next.title, told, memory })
   }
 
   const speakersOf = (
@@ -220,6 +253,12 @@ export function registerSoloRoutes(
     return c.json(copy)
   })
 
+  app.get('/api/solo-progress', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    return c.json(StoryProgress.parse((await progress?.all(user)) ?? { stories: [] }))
+  })
+
   app.post('/api/solo/:id', limitBody, async (c) => {
     const player = await playerOf(c.req.raw, c.req.param('id'))
     const turn = SoloTurnRequest.safeParse(await c.req.json().catch(() => null))
@@ -237,11 +276,13 @@ export function registerSoloRoutes(
     try {
       const past = pastFor(story, move)
       const ask = listenerFor(player, c.get('requestId'), story, locale, past)
-      const played = withPast(await playSoloTurn(story, move, loadSoloRules(), ask), past)
+      const came = move.kind === 'start' ? await cameFrom(req.raw, story, move) : undefined
+      const played = withPast(await playSoloTurn(story, move, loadSoloRules(), ask, came), past)
       const isDraft = version === DRAFT_VERSION
       if (isDraft && played.next.kind === 'ending') {
         await created?.finishDraft(req.raw, req.param('id'))
       }
+      if (!isDraft) await rememberEnding(req.raw, req.param('id'), played)
       // A draft still changes, so its lines are not worth keeping.
       const kept = isDraft ? new Set<string>() : writtenLines(story)
       const speakers = speakersOf(story.cast, locale, voices)
@@ -263,8 +304,10 @@ export function registerSoloRoutes(
         ...(version !== undefined && { version }),
         ...(isCounted && play && { play }),
       }
-      const next = withExtras(played.next, { canRemix, thinking })
-      const asked = isStart && askBefore(story)
+      const isOver = played.next.kind === 'ending' && !isDraft && version !== undefined
+      const leadsTo = isOver ? await created?.nextPart(req.param('id')) : undefined
+      const next = withExtras(played.next, { canRemix, thinking, leadsTo })
+      const asked = isStart && !came?.told && askBefore(story)
       return c.json(
         SoloTurnResponse.parse({ ...played, ...(asked && { asked }), state, beats, next }),
       )

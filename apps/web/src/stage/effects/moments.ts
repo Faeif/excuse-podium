@@ -27,6 +27,37 @@ const moments = {
     sounds: [{ id: 'sword', power: 'soft' }],
     buzz: 25,
   },
+  honest: {
+    effects: [{ id: 'spot', power: 'soft' }],
+    sounds: [{ id: 'chime', power: 'soft' }],
+    buzz: 15,
+  },
+  kind: {
+    effects: [{ id: 'love', power: 'soft' }],
+    sounds: [{ id: 'chime', power: 'soft' }],
+    buzz: 10,
+  },
+  dodge: {
+    effects: [{ id: 'tilt', power: 'soft' }],
+    sounds: [{ id: 'zip', power: 'soft' }],
+    buzz: 10,
+  },
+  blame: { effects: [{ id: 'snap' }], sounds: [{ id: 'gasp', power: 'soft' }], buzz: 25 },
+  bluff: {
+    effects: [{ id: 'spot' }],
+    sounds: [{ id: 'fanfare', power: 'soft' }],
+    buzz: 15,
+  },
+  sneaky: {
+    effects: [{ id: 'whisper' }],
+    sounds: [{ id: 'steps', power: 'soft' }],
+    buzz: [10, 30, 10],
+  },
+  silent: {
+    effects: [{ id: 'freeze', power: 'soft' }],
+    sounds: [{ id: 'clock', power: 'soft' }],
+    buzz: 10,
+  },
   said: { effects: [{ id: 'push' }], sounds: [{ id: 'zip', power: 'soft' }], buzz: 15 },
   shown: { effects: [{ id: 'flash', power: 'soft' }], sounds: [{ id: 'paper' }], buzz: 10 },
   waiting: {

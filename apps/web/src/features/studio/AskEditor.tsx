@@ -1,4 +1,4 @@
-import { CREATED_STORY_LIMITS as LIMITS, type StoryOutcome } from '@ep/contracts'
+import { ANSWER_TONES, CREATED_STORY_LIMITS as LIMITS, type StoryOutcome } from '@ep/contracts'
 import {
   type Ask,
   addOption,
@@ -21,7 +21,6 @@ import { Thumb } from './Thumb.tsx'
 import { TryExcuse } from './TryExcuse.tsx'
 
 const NONE = ''
-const TONES = ['sweet', 'playful', 'risky', 'bold'] as const
 const fold =
   'group rounded-md border-2 border-cream/15 bg-ink-soft open:border-cream/40 [&>div]:flex [&>div]:flex-col [&>div]:gap-3 [&>div]:p-3 [&>div]:pt-0'
 const foldHead =
@@ -96,7 +95,7 @@ function OptionEditor({
           value={tone ?? NONE}
           options={[
             { value: NONE, label: t('ask.noTone') },
-            ...TONES.map((value) => ({ value, label: t(`tone.${value}`, { ns: 'solo' }) })),
+            ...ANSWER_TONES.map((value) => ({ value, label: t(`tone.${value}`, { ns: 'solo' }) })),
           ]}
           onPick={(next) => patch({ tone: next === NONE ? undefined : next })}
         />

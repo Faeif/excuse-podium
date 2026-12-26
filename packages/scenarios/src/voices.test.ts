@@ -21,20 +21,20 @@ describe.each(ids)('voices in %s', (id) => {
   const cast = story?.cast ?? []
 
   test('everyone, the narrator included, has a voice of their own', () => {
-    const voices = cast.map(({ portrait }) => portraits[portrait ?? '']?.voice)
+    const voices = cast.map(({ portrait = '', voice }) => portraits[voice ?? portrait]?.voice)
     expect(voices).not.toContain(undefined)
     expect(new Set([...voices, narrator]).size).toBe(cast.length + 1)
   })
 
   test('nobody talks like a man in a woman’s voice, or the other way round', () => {
-    const wrong = cast.filter(({ id: who, portrait }) => {
+    const wrong = cast.filter(({ id: who, portrait = '', voice }) => {
       const said = (story?.nodes ?? [])
         .flatMap((node) => (node.kind === 'scene' ? node.lines : []))
         .filter((line) => line.who === who)
         .map(({ say }) => say)
         .join(' ')
       const lead = (said.match(MALE_WORDS) ?? []).length - (said.match(FEMALE_WORDS) ?? []).length
-      const gender = portraits[portrait ?? '']?.gender
+      const gender = portraits[voice ?? portrait]?.gender
       return gender === 'male' ? lead <= -CLEAR_LEAD : lead >= CLEAR_LEAD
     })
     expect(wrong.map(({ name }) => name)).toEqual([])

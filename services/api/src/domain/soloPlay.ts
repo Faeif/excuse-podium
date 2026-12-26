@@ -12,6 +12,7 @@ import {
   LIE,
   matchesLiveWord,
   meetsCondition,
+  OLD_LIE_LIMITS,
   phoneInWords,
   placed,
   quoteLie,
@@ -28,6 +29,7 @@ import {
   type StoryState,
   saysWholeWord,
   startStory,
+  ToldBefore,
   type VoiceTone,
 } from '@ep/contracts'
 import type { SoloStory } from '@ep/scenarios'
@@ -593,9 +595,57 @@ function withWitness({ beats, ...turn }: SoloTurnResponse, state: SoloState): So
   return { ...turn, beats: [you, spoken, ...answer] }
 }
 
+/** How the part before ended for this player, and what they said and did there. */
+export interface CameFrom {
+  ending: string
+  title: string
+  told?: ToldBefore | undefined
+  memory?: readonly SoloMemory[] | undefined
+}
+
+/** The same part opens differently after each ending of the one before. */
+function openPart(story: SoloStory, turn: SoloTurnResponse, came?: CameFrom): SoloTurnResponse {
+  const { follows, cast } = story
+  const place = turn.beats[0]?.place
+  if (!follows || !place) return turn
+  const { openings, title, part } = follows
+  const opening =
+    openings.find(({ ending }) => ending && `e-${ending}` === came?.ending) ??
+    openings.find(({ ending }) => !ending)
+  const beats = [...(opening?.lines ?? []).map((line) => ({ ...line, place })), ...turn.beats]
+  if (!came) return { ...turn, beats }
+  const memory = came.memory?.filter(({ to }) => cast.some(({ id }) => id === to)) ?? []
+  const said = came.told && !checkSafeText(came.told.said) ? came.told.said : undefined
+  return {
+    ...turn,
+    beats,
+    recap: { part, title, ending: came.title, ...(said && { said }) },
+    state: {
+      ...turn.state,
+      ...(came.told && { before: came.told }),
+      ...(memory.length > 0 && { memory }),
+    },
+  }
+}
+
+/** Kept short enough to be quoted: a whole speech does not fit into somebody else's line. */
+function toldNow(story: SoloStory, move: Extract<Move, { kind: 'say' }>): ToldBefore | undefined {
+  // Dots say nothing worth quoting: a room, and whoever keeps silent, sends just those.
+  if (!/\p{L}/u.test(move.text)) return undefined
+  const question = questionAt(story.nodes.find(({ id }) => id === move.state.nodeId))
+  const letters = [...move.text.replace(/\s+/g, ' ')]
+  const said =
+    letters.length > OLD_LIE_LIMITS.said
+      ? `${letters.slice(0, OLD_LIE_LIMITS.said - 1).join('')}…`
+      : letters.join('')
+  const ask = question?.prompt?.slice(0, OLD_LIE_LIMITS.ask) || '...'
+  const told = ToldBefore.safeParse({ who: question?.say?.to, ask, said })
+  return told.success ? told.data : undefined
+}
+
 /** What the story quotes: the player's own words, or what the writer thought of when nobody was asked. */
-function lieToQuote({ oldLies = [] }: SoloStory, move: Move): string {
-  const said = move.kind === 'start' ? undefined : move.state.before?.said
+function lieToQuote({ oldLies = [] }: SoloStory, move: Move, came?: CameFrom): string {
+  const said = move.kind === 'start' ? came?.told?.said : move.state.before?.said
   return said && !checkSafeText(said) ? said : (oldLies[0]?.ideas[0] ?? '...')
 }
 
@@ -622,11 +672,12 @@ function withLie(turn: SoloTurnResponse, lie: string): SoloTurnResponse {
 
 /** What a turn does not touch, the player keeps. */
 function carriedOn({ kind, state }: Exclude<Move, { kind: 'start' }>, nodeId: string) {
-  const { pact, before, bets } = state
+  const { pact, before, bets, told } = state
   const isKept = pact?.at === nodeId
   return {
     ...(before && { before }),
     ...(bets && { bets }),
+    ...(told && { told }),
     ...(isKept && { pact: kind === 'say' ? { ...pact, done: true as const } : pact }),
   }
 }
@@ -636,12 +687,16 @@ export async function playSoloTurn(
   move: Move,
   sharedRules: SoloRules,
   ask: Ask,
+  came?: CameFrom,
 ): Promise<SoloTurnResponse> {
-  const lie = lieToQuote(story, move)
-  const turn = withLie(await takeTurn(story, move, sharedRules, ask), lie)
-  if (move.kind === 'start') return turn
-  const told = move.kind === 'say' ? withWitness(turn, move.state) : turn
-  return { ...told, state: { ...told.state, ...carriedOn(move, told.state.nodeId) } }
+  const lie = lieToQuote(story, move, came)
+  const taken = await takeTurn(story, move, sharedRules, ask)
+  if (move.kind === 'start') return withLie(openPart(story, taken, came), lie)
+  const turn = withLie(taken, lie)
+  const heard = move.kind === 'say' ? withWitness(turn, move.state) : turn
+  const told = move.kind === 'say' ? toldNow(story, move) : undefined
+  const state = { ...heard.state, ...carriedOn(move, heard.state.nodeId), ...(told && { told }) }
+  return { ...heard, state }
 }
 
 async function takeTurn(

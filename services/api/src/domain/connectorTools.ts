@@ -1,5 +1,5 @@
 import { type CreatedStory, findStoryProblems, Locale, playTest, SkillId } from '@ep/contracts'
-import { type BlankCopy, blankStory } from '@ep/contracts/story-edit'
+import { type BlankCopy, blankStory, nextPartOf } from '@ep/contracts/story-edit'
 import {
   runStoryTool,
   STORY_TOOLS,
@@ -19,6 +19,8 @@ export interface StoryDesk {
   list: () => Promise<{ id: string; title: string; updatedAt: string }[]>
   open: (id: string) => Promise<CreatedStory | null>
   add: (story: CreatedStory) => Promise<string>
+  /** The address players know a story by. */
+  slugOf: (id: string) => Promise<string | null>
   change: (id: string, change: (story: CreatedStory) => Changed) => Promise<Changed | null>
   /** The game's pictures and their own. */
   shelf: () => Promise<PictureShelf>
@@ -145,6 +147,23 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
     ({ locale, title }) =>
       spendingAnEdit(async () => {
         const story = { ...blankStory(locale, blank[locale]), title }
+        const id = await desk.add(story)
+        return say({ story_id: id, link: desk.linkTo(id), story })
+      }),
+  )
+  server.registerTool(
+    'next_part',
+    {
+      description:
+        'Start the next part of a story as a new story: the same characters, meters and rules, one empty scene, and an opening to write for every ending of the part before (set_openings). Players can only open it once they have finished the part before, and it remembers their ending and their last excuse.',
+      inputSchema: z.object({ story_id: storyId, title: z.string().max(80) }),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    ({ story_id, title }) =>
+      spendingAnEdit(async () => {
+        const [before, slug] = await Promise.all([desk.open(story_id), desk.slugOf(story_id)])
+        if (!before || !slug) return refuse(NOT_FOUND)
+        const story = { ...nextPartOf(before, slug, blank[before.locale]), title }
         const id = await desk.add(story)
         return say({ story_id: id, link: desk.linkTo(id), story })
       }),

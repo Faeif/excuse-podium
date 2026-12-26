@@ -1,0 +1,3151 @@
+{
+  "title": {
+    "th": "ประตู C9 เรียกครั้งที่ห้า",
+    "en": "Gate C9, Fifth Call"
+  },
+  "tagline": {
+    "th": "คนทั้งลำรอผู้ชายคนเดียว ที่แกล้งหลับ",
+    "en": "A whole plane is waiting for one man, who is only pretending to sleep"
+  },
+  "synopsis": {
+    "th": "เที่ยวบินไปเลยยังไปไม่ได้ เพราะผู้โดยสารหนึ่งคนหลับอยู่บนเก้าอี้นวดหยอดเหรียญ ปลุกยังไงก็ไม่ตื่น แต่ทุกสิบนาที มือเขาจะหยอดเหรียญเพิ่มเอง",
+    "en": "The flight to Loei cannot leave, because one passenger is asleep in a coin-operated massage chair. Nothing wakes him. But every ten minutes his hand puts in another coin."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "leader-jeab",
+      "name": {
+        "th": "พี่แอร์",
+        "en": "Sister Air"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "พนักงานภาคพื้น พูดได้แต่ภาษาประกาศ แม้แต่ตอนกระซิบ",
+        "en": "Ground staff. Can only speak in announcements, even when she whispers"
+      },
+      "secret": {
+        "th": "รู้ว่าใครยืนรอรับผู้โดยสารคนนั้นอยู่ปลายทาง ทุกวันเสาร์ มาสิบเอ็ดปี",
+        "en": "Knows who is waiting for that passenger at the other end, every Saturday for eleven years"
+      }
+    },
+    {
+      "id": "chairman-thong",
+      "name": {
+        "th": "ท่านประธานทอง",
+        "en": "Chairman Thong"
+      },
+      "portrait": "character.chairman",
+      "about": {
+        "th": "เจ้าของบริษัทพัดลมที่ใหญ่ที่สุดในประเทศ หลับอยู่ หรือเปล่า",
+        "en": "Owns the biggest electric-fan company in the country. Asleep. Or is he"
+      },
+      "secret": {
+        "th": "ไม่ได้กลับบ้านมาสิบเอ็ดปี เดือนก่อนแม่เรียกเขาด้วยชื่อพ่อ",
+        "en": "Has not been home for eleven years. Last month his mother called him by his father’s name"
+      },
+      "voice": "character.gen-e94f8c"
+    },
+    {
+      "id": "ally-bank",
+      "name": {
+        "th": "แบงก์ เลขาฯ",
+        "en": "Bank, his Secretary"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "โกหกไม่เป็นเลย หูแดงทุกครั้งที่ต้องแต่งเรื่อง วันนี้หูแดงตั้งแต่เช้า",
+        "en": "Cannot lie. His ears turn red when he tries. They have been red since this morning"
+      },
+      "secret": {
+        "th": "เป็นคนจองตั๋วเที่ยวนี้ และบอกท่านว่าไปภูเก็ต",
+        "en": "He booked this flight, and told the Chairman it was going to Phuket"
+      }
+    },
+    {
+      "id": "gossip-pim",
+      "name": {
+        "th": "พี่พิม ฝ่ายการตลาด",
+        "en": "Pim from Marketing"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "ไลฟ์ตั้งแต่เช็กอินกระเป๋า คนดูในไลฟ์คือครอบครัวที่สองของเธอ",
+        "en": "Has been live since the luggage counter. Her viewers are her second family"
+      },
+      "secret": {
+        "th": "ครอบครัวที่หนึ่ง เธอไม่ได้โทรหามาสองเดือนแล้ว",
+        "en": "As for the first one, she has not rung them for two months"
+      }
+    },
+    {
+      "id": "pakin",
+      "name": {
+        "th": "ภาคิน",
+        "en": "Pakin"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "แฟนคุณ วันนี้ไม่มีตาราง มีแค่กุญแจบ้านหนึ่งดอก",
+        "en": "Your boyfriend. Has no spreadsheet today, only the key to a house"
+      },
+      "secret": {
+        "th": "กำลังจะกลับไปเปิดบ้านแม่เป็นครั้งแรกตั้งแต่งานศพ",
+        "en": "On his way to open his mother’s house, for the first time since the funeral"
+      }
+    },
+    {
+      "id": "pink",
+      "name": {
+        "th": "พิงค์",
+        "en": "Pink"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "น้องสาวภาคิน เสียงดัง ถือชานม ร้องไห้แล้วยังดูดชานมได้",
+        "en": "Pakin’s little sister. Loud. Can cry and drink bubble tea at the same time"
+      },
+      "secret": {
+        "th": "คุยกับคนหลับเก่งมาก เพราะคุยกับรูปแม่ทุกคืน",
+        "en": "Very good at talking to people who do not answer. She talks to Mum’s photo every night"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "awake",
+      "label": {
+        "th": "ท่านประธานใกล้ลืมตา",
+        "en": "The Chairman is nearly awake"
+      },
+      "start": -3,
+      "goal": 5,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อพูดกับเขาเหมือนคนที่ตื่นอยู่",
+        "en": "Rises when you talk to him as if he was awake"
+      }
+    },
+    {
+      "id": "cabin",
+      "label": {
+        "th": "ทั้งเที่ยวบินช่วยกันปลุก",
+        "en": "The whole flight joins in"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อการปลุกกลายเป็นงานวัด",
+        "en": "Rises when waking him turns into a fair"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fifth",
+      "name": {
+        "th": "ประตู C9",
+        "en": "Gate C9"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ประกาศครั้งที่ห้าค่ะ ผู้โดยสารทองดี เที่ยวบินไปเลย กรุณามาที่ประตู C9... กรุณาเถอะค่ะ",
+            "en": "Fifth and final call for passenger Thongdee, travelling to Loei. Please come to gate C9... Please. Please do."
+          },
+          "who": "leader-jeab",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "leader-jeab",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            },
+            "card": {
+              "th": "เที่ยวบินไปเลย ยังไม่ไป",
+              "en": "The flight to Loei. Not leaving"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่แอร์! จำเราได้ไหม! สามคนที่หลับซบกันอะ!",
+            "en": "Sister Air! Remember us? The cake people!"
+          },
+          "who": "pink",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดไมค์ กระซิบ) เรียนผู้โดยสารทุกท่าน... ช่วยด้วยค่ะ",
+            "en": "(hand over the microphone, whispers) Ladies and gentlemen... Help."
+          },
+          "who": "leader-jeab",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เที่ยวบินไปเลย... แล้วทำไมยังไม่ไปล่ะครับ",
+            "en": "The flight to Loei... Why isn’t it going?"
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอชี้ไปที่เก้าอี้นวดหยอดเหรียญ มีผู้ชายใส่สูทนอนอ้าปาก บัตรขึ้นเครื่องปิดอยู่ครึ่งหน้า",
+            "en": "She points to the massage chairs. A man in a suit is lying there with his mouth open, and a boarding pass over half his face."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "music": "playful"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กระเป๋าเขาอยู่ใต้ท้องเครื่องแล้ว ถ้าเขาไม่ขึ้น ก็ไม่มีใครได้ไป",
+          "en": "His suitcase is already in the hold. If he does not board, nobody flies."
+        },
+        "options": [
+          {
+            "id": "i-wake",
+            "label": {
+              "th": "เดี๋ยวฉันปลุกเอง ฉันปลุกคนเก่ง",
+              "en": "I’ll do it. I’m good at waking people"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "ผู้โดยสารผู้กล้าหาญหนึ่งท่านค่ะ... ขอบคุณค่ะ",
+                "en": "One brave passenger... Thank you."
+              },
+              "who": "leader-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "cabin": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-shaking",
+            "label": {
+              "th": "พี่แอร์ เสียงสั่นทำไม",
+              "en": "Air, why is your voice shaking?"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "เป็นเหตุขัดข้อง... ทางความรู้สึกค่ะ",
+                "en": "Due to a technical problem... with my feelings."
+              },
+              "who": "leader-jeab",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "take-seat",
+            "label": {
+              "th": "ขอที่นั่งเขาได้ไหม ริมหน้าต่างหรือเปล่า",
+              "en": "Can I have his seat? Is it by the window?"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "(ดึงแขนเสื้อคุณ) อย่า... แต่ถามให้หน่อยว่าแถวไหน",
+                "en": "(tugs your sleeve) Don’t... But do ask which row."
+              },
+              "who": "pakin",
+              "pose": "neutral"
+            },
+            "change": {
+              "cabin": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pass",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "บัตรขึ้นเครื่องเปื้อนน้ำลาย",
+            "en": "A boarding pass with a dribble"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "เปียกอยู่มุมเดียว มุมที่พิมพ์ชื่อปลายทาง เหมือนมีคนเอานิ้วถูจนหมึกเลือน",
+            "en": "Only one corner is wet: the one with the destination. It looks as if somebody had been rubbing at the word with a finger"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "chair",
+      "name": {
+        "th": "เก้าอี้นวดหมายเลขสาม",
+        "en": "Massage chair number three"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "(พัดให้เจ้านายด้วยแฟ้ม) ท่านหลับลึกครับ ปกติมาก ท่านชอบ... หลับ (หูแดงแจ๋)",
+            "en": "(fanning him with a folder) He’s in a deep sleep. Quite normal. He loves... sleeping. (his ears are bright red)"
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-bank",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้ครบสิบนาที หยุดสั่น เงียบ คุณก้มลงไปใกล้",
+            "en": "The ten minutes are up. The chair stops humming. You bend closer."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือเขาล้วงกระเป๋าสูท หยิบเหรียญสิบ หยอดลงช่อง กริ๊ง ทั้งที่ตาปิดสนิท แล้วก็กรนต่อ",
+            "en": "His hand goes into his pocket, takes out a coin, and drops it in the slot. Clink. His eyes never open. He goes on snoring."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พี่เห็นไหมนั่น",
+            "en": "...Did you see that?"
+          },
+          "who": "pink",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แบงก์มองคุณ ส่ายหน้าช้าๆ อ้อนวอน หูแดงถึงคอ",
+          "en": "Bank looks at you and shakes his head, slowly, begging. He is red down to his collar."
+        },
+        "options": [
+          {
+            "id": "he-is-awake",
+            "label": {
+              "th": "(กระซิบแบงก์) เขาตื่นอยู่ ใช่ไหม",
+              "en": "(whispers to Bank) He’s awake, isn’t he?"
+            },
+            "next": "whisper",
+            "reply": {
+              "say": {
+                "th": "(หูแดงจนมีไอ) ...ท่านไม่ได้ตื่นครับ ท่านแค่ไม่ได้หลับ",
+                "en": "(practically steaming) ...He isn’t awake. He’s just not asleep."
+              },
+              "who": "ally-bank",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "coin-back",
+            "label": {
+              "th": "(แอบหยิบเหรียญในช่องคืน)",
+              "en": "(quietly takes the coin back out)"
+            },
+            "next": "show",
+            "reply": {
+              "say": {
+                "th": "เก้าอี้หยุดสั่น คิ้วเขาขมวด มือล้วงกระเป๋าหาเหรียญอีกอัน",
+                "en": "The chair stops. He frowns in his sleep. The hand goes looking for another coin."
+              }
+            },
+            "change": {
+              "cabin": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sing-loud",
+            "label": {
+              "th": "(ร้องเพลงชาติ)",
+              "en": "(sings the national anthem)"
+            },
+            "next": "show",
+            "reply": {
+              "say": {
+                "th": "คนทั้งประตูลุกขึ้นยืนตรง ยกเว้นเขา แต่หลังเขายืดขึ้นหนึ่งนิ้ว",
+                "en": "Everybody at the gate stands to attention, except him. But his back straightens, by an inch."
+              }
+            },
+            "change": {
+              "cabin": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "whisper",
+      "name": {
+        "th": "พิงค์คุยกับคนหลับ",
+        "en": "Pink talks to a sleeping man"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "(นั่งยองๆ ข้างเก้าอี้) ลุงคะ หนูพิงค์นะ ไม่ต้องตื่นก็ได้ หนูแค่อยากเล่า",
+            "en": "(squats by the chair) Hello, sir. I’m Pink. You needn’t wake up. I only want to tell you something."
+          },
+          "who": "pink",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pink",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่หนูห่อของขวัญให้เฮียไว้ล่วงหน้า แล้วก็เสีย เฮียไม่กล้าแกะอยู่ห้าปี หนูหิ้วไปหิ้วกลับ มือหนูจำน้ำหนักได้เลย",
+            "en": "Mum had already wrapped my brother’s present when she died. For five years he didn’t dare open it. I carried it there and back. My hands know the weight by heart."
+          },
+          "who": "pink",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดูดชานม) ลุงมีอะไรหนักๆ ที่ยังไม่กล้าแกะปะคะ",
+            "en": "(sucks at her tea) Have you got something heavy that you don’t dare open?"
+          },
+          "who": "pink",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้ยังสั่นอยู่ แต่เขาหยุดหายใจไปหนึ่งจังหวะ",
+            "en": "The chair is still humming. But for one beat he has stopped breathing."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พิงค์เงยหน้ามองคุณ ปากคาบหลอด",
+          "en": "Pink looks up at you with the straw in her mouth."
+        },
+        "options": [
+          {
+            "id": "he-heard",
+            "label": {
+              "th": "เขาได้ยิน",
+              "en": "He heard you"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "รู้ค่ะ... รูปแม่ก็ไม่เคยตอบ แต่หนูรู้ว่าได้ยิน",
+                "en": "I know... Mum’s photo never answers either. But I know."
+              },
+              "who": "pink",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "your-turn",
+            "label": {
+              "th": "(นั่งยองๆ ลงข้างพิงค์) ลุง ฉันขอเล่าบ้าง",
+              "en": "(squats down next to her) My turn, sir"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "เก้าอี้ครบเวลา มือเขาหยอดเหรียญเร็วกว่าทุกครั้ง เหมือนอยากฟังต่อ",
+                "en": "The time is up. The coin goes in faster than ever, as if he wanted to hear the rest."
+              }
+            },
+            "change": {
+              "awake": 1,
+              "cabin": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "straw",
+          "asset": "prop.boba",
+          "name": {
+            "th": "ชานมของพิงค์",
+            "en": "Pink’s bubble tea"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "บนฝาเขียนว่า \"ของแม่ หวานร้อย\" เธอสั่งแบบเดียวกับแม่ทุกแก้ว",
+            "en": "On the lid it says: “Mum’s. Full sugar.” She orders every one the way her mother did"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "name": {
+        "th": "มหกรรมปลุกท่านประธาน",
+        "en": "The Great Awakening"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ! ภารกิจปลุกท่านประธาน! ใครปลุกได้ พิมให้พัดลมหนึ่งตัว!",
+            "en": "Everyone! Operation Wake the Chairman! Whoever does it wins an electric fan!"
+          },
+          "who": "gossip-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "curtain",
+            "music": "festival",
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "ผู้ท้าชิง 28 คน",
+              "en": "Twenty-eight challengers"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้โดยสารต่อคิว คนแรกเป่าแตร คนที่สองเอาทุเรียนมาจ่อจมูก คนที่สามเป็นเด็กห้าขวบ กระซิบข้างหูว่า \"ฉี่จะราด\"",
+            "en": "The passengers queue up. The first blows a horn. The second holds a durian to his nose. The third is five years old, and whispers in his ear: “I need to pee.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "horn"
+              },
+              {
+                "id": "trombone",
+                "at": 0.5
+              }
+            ],
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "bars"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เปลือกตาเขากระตุกหนึ่งที ตรงคำว่าฉี่ แล้วก็กรนดังกว่าเดิม",
+            "en": "One of his eyelids twitches, at the word “pee”. Then he snores louder than ever."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านครับ... ท่านกรนไม่ตรงจังหวะแล้วครับ",
+            "en": "Sir... You’re snoring out of time."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่พิมหันกล้องมาหาคุณ ผู้ท้าชิงคนสุดท้าย",
+          "en": "Pim turns her camera on you, the last challenger."
+        },
+        "options": [
+          {
+            "id": "ask-day",
+            "label": {
+              "th": "(ก้มลงถามเบาๆ) วันนี้วันอะไร",
+              "en": "(bends down and asks, softly) What day is it today?"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "(หลับตา พึมพำ) ...เสาร์",
+                "en": "(eyes shut, mumbling) ...Saturday."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fan-price",
+            "label": {
+              "th": "พัดลมยี่ห้อนี้พังง่ายเนอะ",
+              "en": "They break easily, these fans, don’t they?"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "(หลับตา กัดฟัน) ...ประกันสิบปี",
+                "en": "(eyes shut, through his teeth) ...Ten-year guarantee."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "cabin": 2,
+              "awake": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "stop-show",
+            "label": {
+              "th": "พอเถอะ ปิดกล้องก่อน",
+              "en": "That’s enough. Switch it off"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "...ก็ได้ค่ะ ทุกคน พักแป๊บนะคะ",
+                "en": "...All right. Everyone, short break."
+              },
+              "who": "gossip-pim",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "fan",
+          "asset": "prop.electric-fan",
+          "name": {
+            "th": "พัดลมรางวัล",
+            "en": "The prize fan"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "รุ่นขายดีที่สุด ชื่อรุ่น \"แม่บุญมา\" ไม่มีใครในบริษัทรู้ว่าตั้งตามใคร",
+            "en": "Their best-seller. The model is called “Mother Boonma”. Nobody in the company knows who she is"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "name": {
+        "th": "หลังตู้น้ำ",
+        "en": "Behind the water cooler"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมบอกท่านว่าไปภูเก็ตครับ... พนักงานรวมเงินกันซื้อตั๋วให้ท่านกลับบ้าน เป็นเซอร์ไพรส์",
+            "en": "I told him it was Phuket... The staff all chipped in to fly him home. It was going to be a surprise."
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "music": "mystery",
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอท่านเห็นป้ายเหนือประตู ท่านก็บอกว่า \"ผมง่วง\" แล้วเดินไปนั่งเลย",
+            "en": "Then he saw the sign above the gate. “I’m sleepy,” he said, and went and lay down."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่ได้กลับบ้านมานานแค่ไหน",
+            "en": "How long since he was last home?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเอ็ดปีครับ... แต่ในกระเป๋าใบนั้น ท่านไม่ยอมให้ใครยกเลย หนักมาก",
+            "en": "Eleven years... And that suitcase. He won’t let anybody lift it. It’s ever so heavy."
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างหลังคุณ เสียงเหรียญตกลงช่องอีกหนึ่งเหรียญ กริ๊ง",
+          "en": "Behind you another coin drops. Clink."
+        },
+        "options": [
+          {
+            "id": "sit-beside",
+            "label": {
+              "th": "เดี๋ยวฉันไปนั่งข้างๆ เขาเอง",
+              "en": "I’ll go and sit next to him"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "(ยื่นเหรียญสิบให้) ...ฝากท่านด้วยนะครับ อ้าว พี่แอร์กวักมือเรียกแน่ะ",
+                "en": "(gives you a coin) ...Look after him, please. Ah... Air is waving at you."
+              },
+              "who": "ally-bank",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "ask-air",
+            "label": {
+              "th": "ปลายทางมีใครรอเขาหรือเปล่า",
+              "en": "Is anybody waiting for him over there?"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "ผมไม่ทราบครับ แต่พี่แอร์รับสายจากที่นั่น แล้วก็เสียงสั่นเลย",
+                "en": "I don’t know. But Air got a call from there, and her voice has been shaking since."
+              },
+              "who": "ally-bank",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "booth",
+      "name": {
+        "th": "หลังเคาน์เตอร์ C9",
+        "en": "Behind the counter at C9"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอเรียนให้ทราบว่า... พนักงานที่สนามบินเลย ส่งรูปนี้มาค่ะ",
+            "en": "This is to inform you... that our staff at Loei have sent this picture."
+          },
+          "who": "leader-jeab",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "dark",
+            "music": "sad",
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "leader-jeab",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในรูป คุณยายตัวเล็กนั่งรถเข็นอยู่หน้าประตูผู้โดยสารขาเข้า ถือกระดาษลังแผ่นใหญ่กว่าตัว เขียนว่า \"ทองดี\" ตัวหนังสือเก่าจนต้องเขียนทับหลายรอบ",
+            "en": "A tiny old woman in a wheelchair, at the arrivals door. She holds a piece of cardboard bigger than herself. “THONGDEE”, it says, gone over so many times that the letters are thick as rope."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาบอกว่าคุณยายมารับเที่ยวบินวันเสาร์... ทุกเสาร์ค่ะ สิบเอ็ดปี",
+            "en": "They say she comes to meet the Saturday flight... Every Saturday. For eleven years."
+          },
+          "who": "leader-jeab",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันประกาศมาสิบสองปี ไม่เคยได้ประกาศเรื่องดีๆ เลยสักครั้ง... ไม่อยากให้วันนี้เป็นอีกครั้งค่ะ",
+            "en": "Twelve years of announcements, and never a happy one... I don’t want today to be like the rest."
+          },
+          "who": "leader-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยื่นมือถือให้คุณ รูปนั้นยังเปิดอยู่",
+          "en": "She holds the phone out to you, with the picture still on the screen."
+        },
+        "options": [
+          {
+            "id": "take-photo",
+            "label": {
+              "th": "(รับมือถือ) ฉันจะเอาไปให้เขาดู",
+              "en": "(takes the phone) I’ll show him"
+            },
+            "next": "beside",
+            "reply": {
+              "say": {
+                "th": "...ขอให้เดินทางโดยสวัสดิภาพค่ะ สิบแปดก้าว",
+                "en": "...We wish you a safe journey. It’s eighteen steps."
+              },
+              "who": "leader-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "let-him-say",
+            "label": {
+              "th": "ยังไม่ให้ดู ให้เขาเล่าเองก่อน",
+              "en": "Not yet. Let him tell it himself first"
+            },
+            "next": "beside",
+            "reply": {
+              "say": {
+                "th": "รับทราบค่ะ... ดิฉันจะถ่วงเวลาให้",
+                "en": "Understood... I shall cause a delay."
+              },
+              "who": "leader-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "log",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "บันทึกสายจากปลายทาง",
+            "en": "The call log from Loei"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"คุณยายบุญมา อายุ 86 ถามเหมือนเดิม เครื่องลงหรือยัง บอกว่ายัง ยายบอกไม่เป็นไร ข้าวยังอุ่น\" ลงวันที่ทุกวันเสาร์",
+            "en": "“Grandma Boonma, 86. Same question: has it landed? Told her not yet. She says never mind, the rice is still warm.” There is an entry for every Saturday"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "beside",
+      "name": {
+        "th": "เก้าอี้นวดหมายเลขสอง",
+        "en": "Massage chair number two"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณหยอดเหรียญ นอนลงข้างๆ เขา เก้าอี้สองตัวสั่นพร้อมกัน เพดานสนามบินสูงมาก",
+            "en": "You put in your coin and lie down next to him. The two chairs hum together. The airport ceiling is very high."
+          },
+          "stage": {
+            "music": "chill",
+            "cut": "none",
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(มองเพดาน) ไม่ต้องลืมตาก็ได้",
+            "en": "(to the ceiling) You needn’t open your eyes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...",
+            "en": "..."
+          },
+          "who": "chairman-thong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ลืมตา ขยับปากนิดเดียว) ...อย่าบอกใครนะ",
+            "en": "(eyes shut, lips hardly moving) ...Don’t tell anyone."
+          },
+          "who": "chairman-thong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือเวลาเก้านาที ก่อนเก้าอี้จะหยุด",
+          "en": "You have nine minutes before the chairs stop."
+        },
+        "options": [
+          {
+            "id": "me-too-hide",
+            "label": {
+              "th": "ฉันก็เคยแกล้งหลับ ตอนไม่อยากตอบ",
+              "en": "I pretend to be asleep too, when I don’t want to answer"
+            },
+            "next": "story",
+            "reply": {
+              "say": {
+                "th": "...ได้ผลไหม",
+                "en": "...Does it work?"
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "snore-bad",
+            "label": {
+              "th": "ท่านกรนไม่เนียนเลย",
+              "en": "Your snoring isn’t very convincing"
+            },
+            "next": "story",
+            "reply": {
+              "say": {
+                "th": "...ผมไม่เคยได้ยินตัวเองกรน ไม่มีใครกล้าบอก",
+                "en": "...I’ve never heard myself. Nobody dares to tell me."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1,
+              "cabin": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-photo",
+            "label": {
+              "th": "มีคนรอรับท่านอยู่",
+              "en": "Somebody has come to meet you"
+            },
+            "next": "story",
+            "reply": {
+              "say": {
+                "th": "(กำบัตรขึ้นเครื่องแน่นขึ้น) ...เธอถือป้ายหรือเปล่า",
+                "en": "(his fingers close on the boarding pass) ...Is she holding a sign?"
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "chairman-thong",
+          "believed": {
+            "next": "story",
+            "reply": {
+              "say": {
+                "th": "...คุณพูดกับผมเหมือนผมตื่นอยู่ ไม่มีใครทำมานานแล้ว",
+                "en": "...You talk to me as if I was awake. Nobody has for a long time."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 3
+            }
+          },
+          "doubted": {
+            "next": "story",
+            "reply": {
+              "say": {
+                "th": "(กรนใส่) ครอก",
+                "en": "(snores at you) Honk."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "cabin": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "story",
+      "name": {
+        "th": "สองเก้าอี้ หนึ่งเพดาน",
+        "en": "Two chairs, one ceiling"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "วันที่ผมออกจากบ้าน ผมบอกแม่ว่า เป็นใครสักคนเมื่อไหร่จะกลับ",
+            "en": "The day I left, I told my mother: I’ll be back when I’m somebody."
+          },
+          "who": "chairman-thong",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["sway"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็เป็นแล้วนี่",
+            "en": "Well, you are."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีแรกยังไม่พอ ปีที่ห้ายังไม่พอ... พอรู้ตัวว่าพอ มันก็ช้าไปแล้ว ยิ่งช้า ยิ่งอายที่จะกลับ",
+            "en": "The first year wasn’t enough. Nor the fifth... By the time it was, it was late. And the later it gets, the more ashamed you are to go."
+          },
+          "who": "chairman-thong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดือนก่อนผมโทรไป แม่เรียกผมด้วยชื่อพ่อ",
+            "en": "Last month I rang her. She called me by my father’s name."
+          },
+          "who": "chairman-thong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วท่านขานหรือเปล่า",
+            "en": "Did you answer?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมวางสาย ผมวางสายใส่แม่",
+            "en": "...I hung up. I hung up on my mother."
+          },
+          "who": "chairman-thong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้หยุดสั่น คราวนี้ไม่มีมือไหนหยิบเหรียญ",
+            "en": "The chair stops. This time no hand reaches for a coin."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำตาหยดหนึ่งไหลลงข้างหูเขา เปียกบัตรขึ้นเครื่องตรงคำว่าเลย",
+          "en": "A tear runs down past his ear and wets the boarding pass, at the word “Loei”."
+        },
+        "options": [
+          {
+            "id": "go-say-name",
+            "label": {
+              "th": "ก็ไปบอกชื่อเธอใหม่ ทุกครั้งที่เธอลืม",
+              "en": "Then tell her your name again. Every time she forgets"
+            },
+            "next": "pakin",
+            "reply": {
+              "say": {
+                "th": "...ผมกลัวว่าวันหนึ่ง เธอจะถามว่าผมมาหาใคร",
+                "en": "...I’m afraid that one day she’ll ask whom I’ve come to see."
+              },
+              "who": "chairman-thong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "coin-more",
+            "label": {
+              "th": "(หยอดเหรียญให้อีกอัน) อีกสิบนาที แล้วค่อยกลัวต่อ",
+              "en": "(drops in another coin) Ten more minutes. Then you can go on being afraid"
+            },
+            "next": "pakin",
+            "reply": {
+              "say": {
+                "th": "...คุณทำธุรกิจเก่งนะ",
+                "en": "...You have a head for business."
+              },
+              "who": "chairman-thong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "photo-now",
+            "label": {
+              "th": "(วางมือถือที่มีรูปคุณยายลงบนอกเขา)",
+              "en": "(lays the phone with the picture on his chest)"
+            },
+            "next": "pakin",
+            "reply": {
+              "say": {
+                "th": "(ลืมตาข้างหนึ่ง มองนานมาก) ...ป้ายนั่น ผมเขียนให้แม่เอง ตอน ป.สอง",
+                "en": "(opens one eye and looks for a long time) ...That sign. I made it for her. I was seven."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["take-photo"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pakin",
+      "name": {
+        "th": "หน้าประตู C9",
+        "en": "In front of gate C9"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือกุญแจบ้านไว้ในมือ) ถ้าเครื่องไม่ออกก็ดีเหมือนกันนะ... เรากลับกันเลยไหม",
+            "en": "(the house key in his hand) It might be just as well if we didn’t fly... Shall we go home?"
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "centre"
+              },
+              {
+                "who": "pink",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดูดชานม ตาแดง) เฮีย... บ้านแม่ไม่ได้น่ากลัวขนาดนั้น",
+            "en": "(sucks at her tea, red-eyed) Pakin... It’s only a house."
+          },
+          "who": "pink",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่กลัวว่าเปิดประตูไป แล้วมันไม่มีกลิ่นแม่แล้ว",
+            "en": "I’m afraid I’ll open the door and it won’t smell of her any more."
+          },
+          "who": "pakin",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วถ้ายังมีล่ะ",
+            "en": "And if it does?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ก็น่ากลัวกว่าอีก",
+            "en": "...That scares me even more."
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่เก้าอี้หมายเลขสาม คนแกล้งหลับหยุดกรน เขากำลังฟัง",
+            "en": "In chair number three the snoring has stopped. He is listening."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนสองคนไม่อยากลงจอดที่เดียวกัน",
+          "en": "Two people do not want to land in the same place."
+        },
+        "options": [
+          {
+            "id": "open-together",
+            "label": {
+              "th": "เปิดด้วยกัน สามคน ถ้าไม่มีกลิ่น เราก็ทำแกงของแม่",
+              "en": "We’ll open it together. If it doesn’t smell of her, we’ll cook her curry"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "(กำกุญแจ) ...ใบเตยด้วยนะ",
+                "en": "(closes his hand on the key) ...With pandan."
+              },
+              "who": "pakin",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-him",
+            "label": {
+              "th": "พูดให้คนที่เก้าอี้สามฟังสิ เขายังมีคนรอ",
+              "en": "Tell it to the man in chair three. He still has somebody waiting"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "(เดินไปหยุดหน้าเก้าอี้) ท่านครับ... แม่ผมโทรไม่ได้แล้ว ของท่านยังโทรได้",
+                "en": "(goes and stands before the chair) Sir... Mine can’t ring me any more. Yours still can."
+              },
+              "who": "pakin",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "lets-go-home",
+            "label": {
+              "th": "ก็ได้ กลับบ้านกัน",
+              "en": "All right. Let’s go home"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "...อือ",
+                "en": "...Mm."
+              },
+              "who": "pakin",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": -2
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "pakin",
+          "believed": {
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "(เป่าปาก) โอเค... ไปก็ไป อย่าปล่อยมือนะ",
+                "en": "(breathes out) All right... Let’s do it. Don’t let go of my hand."
+              },
+              "who": "pakin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "awake": 2
+            }
+          },
+          "doubted": {
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนในโบรชัวร์เลย... แต่ขอบใจ",
+                "en": "You sound like a brochure... Thanks, though."
+              },
+              "who": "pakin",
+              "pose": "neutral"
+            },
+            "change": {
+              "cabin": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "suitcase",
+      "name": {
+        "th": "กระเป๋าใบที่หนักที่สุด",
+        "en": "The heaviest suitcase"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออภัยในความล่าช้าค่ะ เรากำลังนำกระเป๋าหนึ่งใบ... ลงจากเครื่อง",
+            "en": "We apologise for the delay. We are now taking one suitcase... off the plane."
+          },
+          "who": "leader-jeab",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "cut": "wipe",
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "leader-jeab",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            },
+            "card": {
+              "th": "เหลือ 10 นาที",
+              "en": "Ten minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รถเข็นสะดุด กระเป๋าหล่น ตัวล็อกเด้ง ผ้าถุงสีสดพุ่งออกมาเต็มพื้น สิบเอ็ดผืน แต่ละผืนมีป้ายปี",
+            "en": "The trolley hits a bump. The suitcase falls, the locks spring open, and bright cloth pours over the floor: eleven silk sarongs, each with a year on its tag."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash"
+              }
+            ],
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "petals"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ได้เปิดกล้อง) ...ปีละผืน ท่านซื้อทุกปีเลย ไม่เคยส่ง",
+            "en": "(the camera is off) ...One a year. He bought one every year. He never sent them."
+          },
+          "who": "gossip-pim",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "right"
+              }
+            ],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมนึกว่าเป็นตัวอย่างสินค้า ผมเคยแซวท่านด้วยซ้ำ",
+            "en": "...I thought they were samples. I even teased him about them."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้โดยสารยี่สิบแปดคนก้มลงช่วยกันเก็บ พับทีละผืน ไม่มีใครพูดอะไร",
+            "en": "Twenty-eight passengers kneel down and fold them up, one by one. Nobody speaks."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผืนสุดท้ายอยู่ในมือคุณ ป้ายเขียนว่าปีนี้",
+          "en": "The last one is in your hands. The tag says this year."
+        },
+        "options": [
+          {
+            "id": "put-on-lap",
+            "label": {
+              "th": "(วางลงบนตักท่านประธาน)",
+              "en": "(lay it on the Chairman’s lap)"
+            },
+            "next": "last",
+            "reply": {
+              "say": {
+                "th": "(มือลูบผ้า ตายังปิด) ...สีนี้แม่ชอบ",
+                "en": "(his hand strokes the cloth, his eyes still shut) ...She likes this colour."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "wear-it",
+            "label": {
+              "th": "(นุ่งโชว์ เดินแบบ) ผืนนี้ใส่แล้วขึ้นเครื่องสวย",
+              "en": "(puts it on and walks the catwalk) Perfect for boarding"
+            },
+            "next": "last",
+            "reply": {
+              "say": {
+                "th": "แถวหลัง! ปรบมือ!",
+                "en": "Back row! Applause!"
+              },
+              "who": "pink",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cabin": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tell-staff",
+            "label": {
+              "th": "ใส่กลับขึ้นเครื่องเลย เขาจะไป",
+              "en": "Put it back on the plane. He’s going"
+            },
+            "next": "last",
+            "reply": {
+              "say": {
+                "th": "ยังไม่ได้รับการยืนยันจากผู้โดยสารค่ะ... แต่ดิฉันจะทำเป็นไม่ได้ยิน",
+                "en": "We have had no confirmation from the passenger... But I shall pretend not to have heard."
+              },
+              "who": "leader-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "awake": 1,
+              "cabin": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "oldest",
+          "asset": "prop.scroll",
+          "name": {
+            "th": "ผืนแรกสุด",
+            "en": "The oldest one"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ป้ายเขียนว่า \"ปีที่ 1 ผืนนี้ถูกสุดในร้าน ขอโทษครับแม่ ปีหน้าจะดีกว่านี้\"",
+            "en": "The tag says: “Year 1. The cheapest in the shop. Sorry, Mum. Next year will be better.”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "name": {
+        "th": "ประกาศครั้งสุดท้าย",
+        "en": "The last announcement"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยกไมค์ อ้าปาก ไม่มีเสียงออกมา) ...",
+            "en": "(lifts the microphone, opens her mouth; nothing comes) ..."
+          },
+          "who": "leader-jeab",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "leader-jeab",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "เหลือ 3 นาที",
+              "en": "Three minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านครับ... ผมโกหกท่าน ไม่ใช่ภูเก็ต ท่านไล่ผมออกก็ได้ แต่ช่วยไล่ออกบนเครื่องได้ไหมครับ",
+            "en": "Sir... I lied. It isn’t Phuket. You can sack me. But could you do it on the plane?"
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงคะ! ของในกล่องของเฮีย พอแกะแล้วมันไม่ได้น่ากลัวเลยนะ! มันเป็นสมุด!",
+            "en": "Sir! When my brother opened that box, it wasn’t frightening at all! It was a notebook!"
+          },
+          "who": "pink",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไมค์ยังเปิดอยู่ ได้ยินไปทั้งสนามบิน เก้าอี้นวดหยุดพอดี",
+            "en": "The microphone is still on. The whole airport can hear. At that moment the massage chair stops."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่แอร์ยื่นไมค์ให้คุณ มือเธอสั่น",
+          "en": "Sister Air holds the microphone out to you. Her hand is shaking."
+        },
+        "options": [
+          {
+            "id": "air-says",
+            "label": {
+              "th": "(ดันไมค์กลับ) ประกาศเรื่องดีๆ สักครั้งสิ พี่รู้ว่าต้องพูดอะไร",
+              "en": "(pushes it back) Your first happy one. You know what to say"
+            },
+            "next": "jet",
+            "reply": {
+              "say": {
+                "th": "(สูดหายใจ) ...ประกาศค่ะ คุณแม่บุญมาแจ้งว่า ข้าวยังอุ่น ไม่ต้องวิ่ง",
+                "en": "(a deep breath) ...Attention, please. Mother Boonma says: the rice is still warm. No need to run."
+              },
+              "who": "leader-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 3
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "awake",
+                  "min": 2
+                }
+              ],
+              "picked": []
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "i-say",
+            "label": {
+              "th": "(รับไมค์) ผู้โดยสารทองดี... ไม่ต้องเป็นใครก็กลับบ้านได้",
+              "en": "(takes it) Passenger Thongdee... You needn’t be anybody to go home"
+            },
+            "next": "jet",
+            "reply": {
+              "say": {
+                "th": "(ลืมตา ทั้งสองข้าง)",
+                "en": "(opens his eyes. Both of them)"
+              },
+              "who": "chairman-thong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "everyone-call",
+            "label": {
+              "th": "(ให้ทั้งเที่ยวบินตะโกนพร้อมกัน) ทองดี! กลับบ้าน!",
+              "en": "(gets the whole flight to shout) THONGDEE! GO HOME!"
+            },
+            "next": "jet",
+            "reply": {
+              "say": {
+                "th": "หนึ่ง สอง สาม!",
+                "en": "One, two, three!"
+              },
+              "who": "gossip-pim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cabin": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "close-gate",
+            "label": {
+              "th": "ปล่อยเขาหลับเถอะ ปิดประตูเลย",
+              "en": "Let him sleep. Close the gate"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ประตูปิดแล้วค่ะ",
+                "en": "...The gate is closed."
+              },
+              "who": "leader-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": -3
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jet",
+      "name": {
+        "th": "งวงช้าง ก้าวสุดท้าย",
+        "en": "The jet bridge, the last step"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านประธานเดินมาแล้ว ผมข้างหนึ่งชี้โด่ มีรอยเก้าอี้บนแก้ม เขาหยุดตรงรอยต่อก่อนเข้าเครื่อง เท้าหนึ่งอยู่บนพื้น อีกเท้าไม่ยอมก้าว",
+            "en": "Here comes the Chairman, his hair up on one side, the pattern of the chair on his cheek. He stops at the gap before the cabin door. One foot is on the bridge. The other will not move."
+          },
+          "stage": {
+            "music": "quiet",
+            "cut": "doors",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเธอเรียกผมด้วยชื่อพ่อล่ะ",
+            "en": "What if she calls me by my father’s name?"
+          },
+          "who": "chairman-thong",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนส่งอยู่ปลายงวง ไม่มีไมค์) ...เดินทางปลอดภัยค่ะ คุณทองดี",
+            "en": "(at the end of the bridge, without a microphone) ...Safe journey, Thongdee."
+          },
+          "who": "leader-jeab",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "leader-jeab",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นมือให้ อีกมือกำกุญแจ) ผมก็ก้าวไม่ออกครับ... ก้าวพร้อมกันไหม",
+            "en": "(holds out a hand; the key is in the other) I can’t do it either... Shall we go together?"
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "pakin",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนยี่สิบแปดคนข้างหลังไม่มีใครเร่ง",
+          "en": "Behind them twenty-eight people wait. Nobody is in a hurry."
+        },
+        "options": [
+          {
+            "id": "answer-anyway",
+            "label": {
+              "th": "งั้นก็ขานรับ เธอเรียกใครก็ได้ที่เธอรัก",
+              "en": "Then answer. She’s calling somebody she loves"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "(หลับตา หายใจ แล้วก้าว)",
+                "en": "(shuts his eyes, breathes, and steps across)"
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "count-three",
+            "label": {
+              "th": "หนึ่ง สอง...",
+              "en": "One, two..."
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "สามต้องก้าวก่อนนับ หรือนับก่อนก้าว",
+                "en": "Do we go on three, or after three?"
+              },
+              "who": "pakin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "awake": 1,
+              "cabin": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sarong-first",
+            "label": {
+              "th": "(ปูผ้าถุงสิบเอ็ดผืนเป็นทางเดินเข้าเครื่อง)",
+              "en": "(lays the eleven sarongs down as a carpet)"
+            },
+            "next": "landing",
+            "reply": {
+              "say": {
+                "th": "พรมแดงงงง!",
+                "en": "The red carpeeeet!"
+              },
+              "who": "pink",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cabin": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "landing",
+      "name": {
+        "th": "แถวเก้า ก่อนล้อแตะพื้น",
+        "en": "Row nine, before the wheels touch"
+      },
+      "backdrop": "backdrop.rice-field-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "นอกหน้าต่างเป็นทุ่งนาสีทอง ท่านประธานเอาหน้าผากแนบกระจกตั้งแต่เครื่องขึ้น",
+            "en": "Outside the window the rice fields are gold. The Chairman has had his forehead against the glass since take-off."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "cut": "white",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "อีก 8 นาทีถึงเลย",
+              "en": "Eight minutes to Loei"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังคาสังกะสีนั่น... บ้านผม ยังไม่เปลี่ยนเลย ผมส่งเงินไปให้เปลี่ยนตั้งหกรอบ",
+            "en": "That tin roof... That’s ours. She never changed it. I sent her the money six times."
+          },
+          "who": "chairman-thong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้นมะขามหน้าบ้าน ผมเคยตกลงมาแขนหัก เธอแบกผมไปอนามัย สี่กิโล",
+            "en": "The tamarind in front. I fell out of it once and broke my arm. She carried me to the clinic. Four kilometres."
+          },
+          "who": "chairman-thong",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอคงกลัวท่านจำบ้านไม่ได้",
+            "en": "She must have been afraid that you wouldn’t know the house."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาช้าๆ) ...ช่วยผมคิดหน่อย ประโยคแรก ผมควรพูดว่าอะไร",
+            "en": "(turns slowly) ...Help me. The first sentence. What should I say?"
+          },
+          "who": "chairman-thong",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สิบเอ็ดปี เหลือแปดนาที",
+          "en": "Eleven years, and eight minutes left."
+        },
+        "options": [
+          {
+            "id": "im-hungry",
+            "label": {
+              "th": "\"หิวข้าว\"",
+              "en": "“I’m hungry”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ แล้วเสียงหาย) ...ตอนเด็กๆ ผมพูดคำนี้คำแรก ทุกวันที่กลับจากโรงเรียน",
+                "en": "(laughs, and then his voice goes) ...That’s what I said every day when I came home from school."
+              },
+              "who": "chairman-thong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "awake": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sorry-late",
+            "label": {
+              "th": "\"ขอโทษที่มาช้า\"",
+              "en": "“Sorry I’m late”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สิบเอ็ดปี... เรียกว่าช้าได้ใช่ไหม",
+                "en": "Eleven years... One may call that late?"
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "say-fan",
+            "label": {
+              "th": "\"พัดลมรุ่นใหม่มาส่งแล้ว\"",
+              "en": "“Fan delivery”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โผล่จากแถวสิบ) ผมเตรียมใบเสร็จไว้แล้วครับ!",
+                "en": "(pops up from row ten) I’ve got the receipt ready!"
+              },
+              "who": "ally-bank",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cabin": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "chairman-thong",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ท่องตามเบาๆ สามรอบ) ...ครับ ประโยคนี้แหละ",
+                "en": "(repeats it under his breath, three times) ...Yes. That’s the one."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "awake": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "นั่นมันประโยคของท่านประธานครับ... ผมอยากได้ประโยคของทองดี",
+                "en": "That’s what a chairman would say... I need what Thongdee would say."
+              },
+              "who": "chairman-thong",
+              "pose": "neutral"
+            },
+            "change": {
+              "cabin": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "window",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปในกระเป๋าสตางค์เขา",
+            "en": "The photo in his wallet"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เด็กชายใส่ชุดนักเรียน ถือกระดาษลังเขียนว่า \"ทองดี\" ตัว ด หันกลับข้าง ผู้หญิงข้างๆ หัวเราะจนตาปิด",
+            "en": "A schoolboy with a piece of cardboard: “THONGDEE”, with one letter the wrong way round. The woman beside him is laughing with her eyes shut"
+          },
+          "act": "look"
+        }
+      ]
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "cover": {
+    "who": "chairman-thong",
+    "backdrop": "backdrop.airport-gate"
+  },
+  "follows": {
+    "story": "s02-airport-forgotten-birthday",
+    "title": {
+      "th": "วันนี้วันอะไร",
+      "en": "What Day Is It Today?"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "no-idea",
+        "title": {
+          "th": "ไม่รู้สิ",
+          "en": "No Idea"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังกลับจากญี่ปุ่น ภาคินถามคุณว่า \"วันนี้วันอะไร\" คุณตอบว่าไม่รู้สิ เขาหัวเราะ แล้ววางกุญแจบ้านเก่าไว้บนโต๊ะ \"วันที่เราจะกลับไปเปิดบ้านแม่\"",
+              "en": "Home from Japan, Pakin asks, “What day is it today?” No idea, you say. He laughs, and lays an old house key on the table. “The day we go and open Mum’s house.”"
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "romantic",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "window-seat",
+        "title": {
+          "th": "บรรทัดที่สองร้อยสิบสอง",
+          "en": "Line Two Hundred and Twelve"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ญี่ปุ่นสวยเหมือนในตารางทุกอย่าง ตั้งแต่กลับมา ภาคินไม่ทำตารางอีกเลย วันนี้เขามีแค่ตั๋วหนึ่งใบ กับประโยคเดียว \"มาด้วยกันก็ได้ ถ้าอยาก\"",
+              "en": "Japan was exactly as the spreadsheet said. Pakin has not made one since. Today he has a ticket and one sentence: “You can come too. If you want.”"
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "quiet",
+              "shots": ["hand"],
+              "voice": {
+                "gap": "long"
+              }
+            }
+          },
+          {
+            "say": {
+              "th": "อยาก",
+              "en": "I want to."
+            },
+            "who": "you",
+            "stage": {
+              "voice": {
+                "tone": "soft",
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "her-list",
+        "title": {
+          "th": "ลายมือเดียวกัน",
+          "en": "The Same Hand"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ในสมุดกราฟของแม่ มีบรรทัดหนึ่งที่ภาคินเพิ่งเห็น \"เสาร์ไหนว่าง กลับมาเปิดหน้าต่างให้บ้านหายใจหน่อย\" วันนี้วันเสาร์",
+              "en": "In Mum’s squared notebook there was one line that Pakin had missed: “Some free Saturday, come home and open the windows. Let the house breathe.” Today is Saturday."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "romantic",
+              "shots": ["hand"],
+              "sounds": [
+                {
+                  "id": "paper",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "line-six",
+        "title": {
+          "th": "หกโมงเช้า เวลาญี่ปุ่น",
+          "en": "Six in the Morning, Japan Time"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หกโมงเช้า ภาคินเป็นฝ่ายโทรหาคุณบ้าง จากในครัว \"วันนี้วันอะไร... วันที่เราจะไปบ้านแม่\" เขาเก็บกระเป๋าเสร็จตั้งแต่ตีสี่",
+              "en": "Six in the morning. This time it is Pakin who rings you, from the kitchen. “What day is it?... The day we go to Mum’s.” He has been packed since four."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "romantic",
+              "shots": ["closer"],
+              "sounds": [
+                {
+                  "id": "ring",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "final-call",
+        "title": {
+          "th": "ประกาศครั้งสุดท้าย",
+          "en": "Final Call"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณ ภาคิน และพิงค์ กลับมาที่ประตู C9 อีกครั้ง คราวนี้มาก่อนเวลาสามชั่วโมง ลุงเข้มโบกมือให้จากไกลๆ เขาเก็บหมอนกุ้งไว้ให้อยู่",
+              "en": "You, Pakin and Pink are back at gate C9. This time you are three hours early. Uncle Khem waves from far away. He has kept the prawn pillow for you."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "หลังทริปญี่ปุ่น ภาคินซื้อตั๋วสามใบไปบ้านเกิดแม่ บ้านที่ไม่มีใครเปิดมาตั้งแต่งานศพ ประตูขึ้นเครื่องคือ C9 อีกแล้ว",
+              "en": "After Japan, Pakin bought three tickets to his mother’s home town, to a house that nobody has opened since the funeral. The gate is C9. Again."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "closed-gate",
+      "title": {
+        "th": "อีกสิบบาท",
+        "en": "Another Ten Baht"
+      },
+      "text": {
+        "th": "เที่ยวบินไปเลย ไปแล้ว ที่เลย คุณยายพับป้ายเก็บ บอกพนักงานว่า \"เสาร์หน้านะ\" ที่ประตู C9 ไฟดับไปทีละแถว เหลือเก้าอี้นวดตัวเดียวที่ยังสั่น คุณได้ยินเสียงเหรียญ กริ๊ง แล้วก็อีกเหรียญ",
+        "en": "The flight to Loei has gone. In Loei an old woman folds up her sign and tells the staff: “Next Saturday, then.” At gate C9 the lights go out, row by row. One massage chair is still humming. You hear a coin. Clink. And then another."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เรากลับกันเถอะ... บ้านแม่รอมาห้าปีแล้ว รออีกหน่อยก็ได้มั้ง",
+            "en": "Let’s go home... The house has waited five years. It can wait a bit longer."
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...",
+            "en": "..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ลืมตา) ...ทุกคนไปกันหมดหรือยัง",
+            "en": "(without opening his eyes) ...Have they all gone?"
+          },
+          "who": "chairman-thong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณล้วงกระเป๋า เหลือเหรียญสิบหนึ่งเหรียญ กับบัตรขึ้นเครื่องของเสาร์หน้า ที่พี่แอร์แอบสอดไว้ให้",
+            "en": "You reach into your pocket. There is one last coin, and a boarding pass for next Saturday. Sister Air must have slipped it in."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["close-gate"]
+      },
+      "backdrop": "backdrop.airport-gate"
+    },
+    {
+      "id": "warm-rice",
+      "title": {
+        "th": "ข้าวยังอุ่น",
+        "en": "The Rice Is Still Warm"
+      },
+      "text": {
+        "th": "คุณยายบุญมามองเขาอยู่นาน แล้วเรียกชื่อพ่อ ท่านประธานขานว่า \"ครับ\" เธอยื่นห่อข้าวให้ \"กินก่อน เดี๋ยวไอ้ทองดีมันก็มา มันบอกว่ามันเป็นใครสักคนแล้วจะมา\" เขากินข้าวเหนียวอุ่นๆ คำแรกในสิบเอ็ดปี แล้วบอกว่า \"มันมาแล้วครับ\"",
+        "en": "Grandma Boonma looks at him for a long time, and calls him by his father’s name. “Yes,” says the Chairman. She hands him a parcel of rice. “Eat something. Our Thongdee will be here soon. He’s coming when he’s somebody.” He takes his first bite of warm sticky rice in eleven years. “He’s here,” he says."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณยายหยุดมือ มองหน้าเขาใหม่ เอานิ้วโป้งเช็ดรอยเก้าอี้บนแก้ม",
+            "en": "The old woman’s hand stops. She looks at him again, and rubs with her thumb at the mark of the chair on his cheek."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "cut": "white",
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แม่ครับ",
+            "en": "...Mum."
+          },
+          "who": "chairman-thong",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ผอมลงนะ ทองดี\" เธอว่า",
+            "en": "“You’ve got thin, Thongdee,” she says."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทางโทรศัพท์ เสียงประกาศเต็มที่ ปนสะอื้น) ผู้โดยสารทองดี... ถึงแล้วค่ะ ถึงบ้านแล้วค่ะ",
+            "en": "(on the phone, in her fullest announcing voice, sobbing) Passenger Thongdee... has arrived. Has arrived home."
+          },
+          "who": "leader-jeab",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกุญแจในมือ) ...ไปเปิดบ้านกัน",
+            "en": "(looks at the key in his hand) ...Let’s go and open that house."
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["air-says"]
+      },
+      "backdrop": "backdrop.rice-field-sunset"
+    },
+    {
+      "id": "open-windows",
+      "title": {
+        "th": "เปิดหน้าต่างให้บ้านหายใจ",
+        "en": "Let the House Breathe"
+      },
+      "text": {
+        "th": "บ้านแม่ภาคินไม่มีกลิ่นแม่แล้ว มีแต่กลิ่นฝุ่น คุณสามคนเปิดหน้าต่างทุกบาน แล้วต้มใบเตยหนึ่งหม้อ ตอนเย็นท่านประธานเดินมาเคาะรั้ว บ้านเขาอยู่ถัดไปสี่หลัง เขาถือพัดลมมาหนึ่งตัว รุ่นแม่บุญมา",
+        "en": "Pakin’s mother’s house no longer smells of her, only of dust. The three of you open all the windows and boil a pot of pandan. In the evening the Chairman knocks at the fence. His house is four doors away. He has brought a fan: the Mother Boonma."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(สูดหายใจ หยุด) ...เฮีย ได้กลิ่นไหม",
+            "en": "(breathes in, and stops) ...Pakin. Can you smell that?"
+          },
+          "who": "pink",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pink",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้า พูดไม่ออก)",
+            "en": "(nods; he cannot speak)"
+          },
+          "who": "pakin",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ผมเรียกผมด้วยชื่อพ่อทั้งวันเลยครับ... ผมขานทุกครั้ง",
+            "en": "She’s called me by my father’s name all day... I answered every time."
+          },
+          "who": "chairman-thong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พัดลมหมุน ลมพัดกระดาษแผ่นหนึ่งหล่นจากหลังตู้ ลายมือแม่ภาคิน จ่าหน้าถึงคุณ ทั้งที่เธอไม่เคยรู้จักคุณ \"ถึงคนที่พาเขากลับมา\"",
+            "en": "The fan turns. It blows a sheet of paper from behind the cupboard, in Pakin’s mother’s hand. It is addressed to you, though she never knew you: “To whoever brings him home.”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "awake",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.thai-wooden-house"
+    },
+    {
+      "id": "whole-plane",
+      "title": {
+        "th": "เที่ยวบินเหมาลำ",
+        "en": "The Whole Plane Gets Off Together"
+      },
+      "text": {
+        "th": "ผู้โดยสารยี่สิบแปดคนไม่ยอมแยกย้าย ทั้งลำตามไปกินข้าวบ้านคุณยายบุญมา เธอไม่ตกใจเลย เธอหุงข้าวเผื่อเที่ยวบินวันเสาร์มาสิบเอ็ดปีแล้ว เด็กห้าขวบคนนั้นได้พัดลมไปหนึ่งตัว",
+        "en": "The twenty-eight passengers refuse to part. The entire plane goes to Grandma Boonma’s for dinner. She is not surprised at all. For eleven years she has cooked for the whole Saturday flight. The five-year-old goes home with a fan."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ ตอนนี้เราอยู่บ้านคุณยายค่ะ! ...เดี๋ยวนะคะ ขอโทรหาแม่แป๊บ",
+            "en": "Everyone, we’re live from Grandma’s!... Hang on. I’m just going to ring my mum."
+          },
+          "who": "gossip-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านครับ ตกลงผมโดนไล่ออกไหมครับ",
+            "en": "Sir, am I sacked or not?"
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากเต็มไปด้วยข้าวเหนียว) ไล่ออก... จันทร์หน้าค่อยรับกลับ",
+            "en": "(with his mouth full of sticky rice) Sacked... I’ll take you back on Monday."
+          },
+          "who": "chairman-thong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chairman-thong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขากลับทั้งลำหลับกันหมด กัปตันประกาศเบาๆ ว่าจะบินอ้อมให้อีกนิด",
+            "en": "On the flight back everybody is asleep. In a low voice the captain announces that he will take the long way round."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "lullaby",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "cabin",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.thai-wooden-house"
+    },
+    {
+      "id": "four-rows",
+      "title": {
+        "th": "แถวที่เก้า",
+        "en": "Row Nine"
+      },
+      "text": {
+        "th": "ท่านประธานนั่งแถวเก้า ลืมตาตลอดหนึ่งชั่วโมงสิบนาที หลังถามคุณคำถามเดียว เขาไม่พูดอีกเลย แค่ถือผ้าถุงผืนปีนี้ไว้บนตัก ตอนล้อแตะพื้น เขาหันมาหาคุณ แล้วยื่นเหรียญสิบให้หนึ่งเหรียญ \"ค่าเก้าอี้ ผมยืมมา\"",
+        "en": "The Chairman sits in row nine with his eyes open, for an hour and ten minutes. After that one question he does not speak again. He just holds this year’s sarong on his lap. When the wheels touch the ground he turns and gives you a coin. “For the chair,” he says. “I owed you.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูผู้โดยสารขาเข้าเลื่อนเปิด คุณเห็นแค่แผ่นหลังเขา กับกระดาษลังแผ่นใหญ่ที่ค่อยๆ ลดลงมา",
+            "en": "The arrivals door slides open. All you can see is his back, and a large piece of cardboard, slowly coming down."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "cut": "doors",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับมือคุณ มองไปอีกทาง) ...ตาเราแล้ว",
+            "en": "(takes your hand and looks the other way) ...Our turn."
+          },
+          "who": "pakin",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pakin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กุญแจอยู่ไหน",
+            "en": "Have you got the key?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยู่ในมือแก... ตั้งแต่บนเครื่องแล้ว",
+            "en": "It’s in your hand... Since the plane."
+          },
+          "who": "pakin",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "romantic",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.airport-gate"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กลับบ้าน",
+        "en": "go home"
+      },
+      {
+        "th": "แม่",
+        "en": "mother"
+      },
+      {
+        "th": "เก้าอี้นวด",
+        "en": "massage chair"
+      },
+      {
+        "th": "ข้าวเหนียว",
+        "en": "sticky rice"
+      },
+      {
+        "th": "เสาร์",
+        "en": "Saturday"
+      },
+      {
+        "th": "ลืมตา",
+        "en": "open your eyes"
+      }
+    ],
+    "banned": [
+      {
+        "th": "รถติด",
+        "en": "traffic"
+      },
+      {
+        "th": "ป่วย",
+        "en": "ill"
+      },
+      {
+        "th": "จำไม่ได้",
+        "en": "do not remember"
+      },
+      {
+        "th": "ขี้เกียจ",
+        "en": "lazy"
+      },
+      {
+        "th": "ตกเครื่อง",
+        "en": "missed the plane"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "closed-gate": {
+      "th": "บอกให้ปิดประตู",
+      "en": "Tell them to close the gate"
+    },
+    "warm-rice": {
+      "th": "ให้คนที่ประกาศแต่เรื่องร้าย ได้ประกาศเรื่องดีสักครั้ง",
+      "en": "Let the one who only announces trouble announce something good for once"
+    },
+    "open-windows": {
+      "th": "คนที่ไม่กล้าลงจอดสองคน ก้าวพร้อมกันได้",
+      "en": "Two people afraid of landing can take the step together"
+    },
+    "whole-plane": {
+      "th": "เปลี่ยนการปลุกคนหนึ่งคน ให้เป็นงานวัดทั้งลำ",
+      "en": "Turn the waking of one man into a fair for the whole plane"
+    },
+    "four-rows": {
+      "th": "พาเขาขึ้นเครื่อง ที่เหลือเป็นเรื่องของเขา",
+      "en": "Get him on the plane. The rest is his to do"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-ceo-massage-chair-nap",
+    "line": {
+      "th": "วันจันทร์ เก้าอี้นวดหมายเลขสามมาตั้งอยู่หน้าห้องท่านประธาน พร้อมป้าย \"ห้ามนั่ง\" และมีคนนั่งหลับอยู่แล้วหนึ่งคน",
+      "en": "On Monday, massage chair number three stands outside the Chairman’s office with a sign: “Do not sit.” Somebody is already asleep in it"
+    }
+  }
+}
