@@ -1,0 +1,3003 @@
+{
+  "title": {
+    "th": "ลาป่วยไส้ติ่ง กับกรรมการคนเดิม",
+    "en": "Off Sick, and the Referee Knows You"
+  },
+  "tagline": {
+    "th": "คุณลาป่วยไปเตะบอล แล้วกรรมการคือหัวหน้า",
+    "en": "You call in sick to play football, and the referee is your boss"
+  },
+  "synopsis": {
+    "th": "เสาร์นี้คุณลาป่วยว่าไส้ติ่งอักเสบ แล้วมายืนกลางสนามโรงเรียนเก่าในชุดบอล กรรมการเป่านกหวีด หันมา เขาคือหัวหน้าคุณ และเขาเพิ่งกดอนุมัติใบลาเมื่อเช้า",
+    "en": "This Saturday you are off with appendicitis. You are also on your old school’s pitch, in full kit. The referee turns round. It is your boss, who approved your sick note this morning."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "boss-anan",
+      "name": {
+        "th": "หัวหน้าอนันต์",
+        "en": "Anan, the boss"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "ผู้จัดการฝ่ายปฏิบัติการ สุภาพจนน่ากลัว เสาร์นี้ใส่ชุดดำถือนกหวีด",
+        "en": "Your manager. So polite that it is frightening. On Saturdays he wears black, and has a whistle"
+      },
+      "secret": {
+        "th": "เป็นกรรมการคนเดียวที่จดใบเหลืองยาวกว่ารายงานประชุม",
+        "en": "The only referee whose yellow cards are longer than the minutes of a meeting"
+      }
+    },
+    {
+      "id": "ally-bank",
+      "name": {
+        "th": "แบงก์ กัปตันทีม",
+        "en": "Bank, the captain"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "กัปตันทีมศิษย์เก่า ตะโกนอย่างเดียวว่า \"ส่ง!\" อยู่ฝ่ายบัญชีบริษัทเดียวกับคุณ",
+        "en": "Captain of the old boys and girls. Only ever shouts “Pass!” Works in accounts, at the same firm as you"
+      },
+      "secret": {
+        "th": "ลาป่วยเป็นไมเกรนมาแล้วสามสิบสี่เสาร์",
+        "en": "Has had a migraine on thirty-four Saturdays"
+      }
+    },
+    {
+      "id": "gossip-jeab",
+      "name": {
+        "th": "เจี๊ยบ ฝ่ายธุรการ",
+        "en": "Jeab from the office"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "ถ่ายวิดีโอทุกงานกีฬา ลงกลุ่มบริษัททันที แล้วค่อยถามว่าลงได้ไหม",
+        "en": "Films every sports event, posts it to the company chat, and then asks if she may"
+      },
+      "secret": {
+        "th": "เป็นคนรับใบลาป่วยทุกใบ ก่อนส่งให้หัวหน้า",
+        "en": "Every sick note goes through her hands before it goes to the boss"
+      }
+    },
+    {
+      "id": "sister-khing",
+      "name": {
+        "th": "พี่ขิง",
+        "en": "Sister Khing"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "พี่สาวคุณ วินิจฉัยทุกคนตั้งแต่เดินเข้ามา ตอนนี้เย็บหมวกช้างขาย",
+        "en": "Your sister. Diagnoses people as they walk in. Sews elephant hats for a living"
+      },
+      "secret": {
+        "th": "ยังพกเข็มกับด้ายติดตัวเสมอ",
+        "en": "Still never goes anywhere without a needle and thread"
+      }
+    },
+    {
+      "id": "ally-ton",
+      "name": {
+        "th": "ต้น",
+        "en": "Ton"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "เพื่อนคุณ มั่นใจร้อยเปอร์เซ็นต์ ถูกสามเปอร์เซ็นต์ เอาโรตีมาขายข้างสนาม",
+        "en": "Your friend. A hundred per cent sure, three per cent right. Is selling roti on the touchline"
+      },
+      "secret": {
+        "th": "เป็นคนเขียนใบลาป่วยให้คุณ และค้นอาการไส้ติ่งจากละคร",
+        "en": "Wrote your sick note. Looked appendicitis up in a soap opera"
+      }
+    },
+    {
+      "id": "dad-prasit",
+      "name": {
+        "th": "พ่อ",
+        "en": "Dad"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "พ่อของคุณ พกนกหวีดยามติดคอ เป่าเสียงดังกว่ากรรมการ",
+        "en": "Your dad. Wears his night guard’s whistle round his neck. It is louder than the referee’s"
+      },
+      "secret": {
+        "th": "ไม่รู้กติกาฟุตบอลเลย แต่รู้ว่าใครเจ็บ",
+        "en": "Knows none of the rules of football, but he knows when somebody is hurt"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "sick",
+      "label": {
+        "th": "อาการป่วยลาม",
+        "en": "The illness spreads"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อโรคของคุณพิสดารขึ้น",
+        "en": "Rises as your illness gets stranger"
+      }
+    },
+    {
+      "id": "nine",
+      "label": {
+        "th": "เสื้อเบอร์เก้า",
+        "en": "Shirt number nine"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อมองกรรมการเป็นคนคนหนึ่ง",
+        "en": "Rises when you see the referee as a person"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "whistle",
+      "name": {
+        "th": "นกหวีดคุ้นหู",
+        "en": "A whistle you know"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ปรี๊ด เสียงนกหวีดสั้นๆ สุภาพ เหมือนคนเคาะประตูก่อนเข้าห้องประชุม",
+            "en": "Peep. It is a short, polite whistle, like somebody knocking before a meeting."
+          },
+          "stage": {
+            "cut": "curtain",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "เสาร์ 8:57 น.",
+              "en": "Saturday, 8:57 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมา หยุด มองคุณ มองโทรศัพท์ มองคุณ) ...ผ่าตัดเสร็จเร็วนะครับ",
+            "en": "(turns round, stops, looks at you, at his phone, and at you) ...That was a quick operation."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "tense",
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือเขา ข้อความของคุณยังเปิดอยู่ \"ไส้ติ่งอักเสบเฉียบพลัน กำลังเข้าห้องผ่าตัด\" ส่งเมื่อหกโมงเช้า อนุมัติเมื่อหกโมงหนึ่งนาที",
+            "en": "Your message is still open in his hand. “Acute appendicitis. On my way to the theatre.” Sent at 6:00. Approved at 6:01."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยี่สิบเอ็ดคนในสนามแกล้งผูกเชือกรองเท้าพร้อมกัน",
+          "en": "Twenty-one players all bend down at once to tie their laces."
+        },
+        "options": [
+          {
+            "id": "theatre",
+            "label": {
+              "th": "เขาบอกว่าให้ออกกำลังกายเบาๆ หลังผ่า",
+              "en": "They told me to take some light exercise"
+            },
+            "next": "huddle",
+            "reply": {
+              "say": {
+                "th": "สี่สิบห้านาที สองครึ่งนะครับ",
+                "en": "Two halves of forty-five minutes."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "twin",
+            "label": {
+              "th": "คุณจำคนผิดแล้ว ฉันเป็นฝาแฝด",
+              "en": "You’ve got the wrong person. I’m the twin"
+            },
+            "next": "huddle",
+            "reply": {
+              "say": {
+                "th": "(จดในใบเหลือง) \"มีฝาแฝด\" ...ฝาแฝดเข้างานวันจันทร์ด้วยไหมครับ",
+                "en": "(writes on a yellow card) “Has a twin.” ...Will the twin be in on Monday?"
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "you-too",
+            "label": {
+              "th": "หัวหน้า... มาทำอะไรที่นี่",
+              "en": "Boss... What are you doing here?"
+            },
+            "next": "huddle",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนิด เหมือนไม่มีใครเคยถาม) ...ทีมคุณไม่มีกรรมการครับ",
+                "en": "(a pause, as if nobody had ever asked) ...Your team had no referee."
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sheet",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ใบรายชื่อนักเตะ",
+            "en": "The team sheet"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ชื่อยี่สิบสองคน ลายมือหัวหน้า ข้างชื่อคนเจ็ดคนมีเครื่องหมายเล็กๆ รูปเทอร์โมมิเตอร์",
+            "en": "Twenty-two names in your boss’s handwriting. Next to seven of them he has drawn a tiny thermometer"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "huddle",
+      "name": {
+        "th": "เจ็ดโรคในหนึ่งทีม",
+        "en": "Seven illnesses, one team"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "(กอดคอล้อมวง กระซิบดังมาก) ใครลาป่วยมาบ้าง ยกมือ",
+            "en": "(in a huddle, in a very loud whisper) Hands up, everybody who’s off sick."
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่ใช่ถามว่าใครอยากเป็นกองหน้านะ ถามว่าใครป่วย",
+            "en": "...I’m not asking who wants to be striker. I’m asking who’s ill."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["cuts"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็ดมือ ไมเกรน ท้องเสีย ตาแดง ปวดหลัง ข้อเท้าแพลง ฟันคุด และไส้ติ่งของคุณ ทั้งหมดอยู่บริษัทเดียวกัน",
+            "en": "Seven hands go up. A migraine, a bad stomach, a red eye, a sore back, a sprained ankle, a wisdom tooth, and your appendix. They all work for the same firm."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเป็นกรรมการให้เรามาสามปี! ฉันนึกว่าเขาหน้าเหมือน!",
+            "en": "He’s refereed us for three years! I thought he only LOOKED like him!"
+          },
+          "who": "ally-bank",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "voice": {
+              "tone": "scared",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามปี ร้อยกว่าเสาร์ เจ็ดคนป่วยพร้อมกันทุกครั้ง และใบลาไม่เคยถูกปฏิเสธสักใบ",
+            "en": "Three years. More than a hundred Saturdays. Each time seven people fell ill at once, and he never turned down a single note."
+          },
+          "stage": {
+            "music": "mystery",
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นกหวีดเป่าเรียก ทุกคนต้องรีบมีแผน",
+          "en": "The whistle calls. You need a plan, and quickly."
+        },
+        "options": [
+          {
+            "id": "act-ill",
+            "label": {
+              "th": "ทุกคนเล่นให้ดูป่วยหน่อย",
+              "en": "Everybody: play as if you were ill"
+            },
+            "next": "yellow",
+            "reply": {
+              "say": {
+                "th": "(กุมหัว วิ่งซิกแซก) แบบนี้เหรอ",
+                "en": "(holds his head, and runs in zigzags) Like this?"
+              },
+              "who": "ally-bank",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sick": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "he-knew",
+            "label": {
+              "th": "เขารู้มาตลอดสามปี แล้วทำไมไม่พูด",
+              "en": "He’s known all along. Why didn’t he say?"
+            },
+            "next": "yellow",
+            "reply": {
+              "say": {
+                "th": "...นั่นแหละที่น่ากลัว",
+                "en": "...That’s what frightens me."
+              },
+              "who": "ally-bank",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "win-first",
+            "label": {
+              "th": "ชนะก่อน แล้วค่อยตกงาน",
+              "en": "Let’s win first, and be fired later"
+            },
+            "next": "yellow",
+            "reply": {
+              "say": {
+                "th": "ส่ง!!",
+                "en": "PASS!"
+              },
+              "who": "ally-bank",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sick": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yellow",
+      "name": {
+        "th": "ใบเหลืองใบแรก",
+        "en": "The first yellow card"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "นาทีที่สี่ บอลลอยมา คุณโหม่ง สวยมาก สวยเกินไปสำหรับคนเพิ่งผ่าท้อง",
+            "en": "In the fourth minute the ball comes over, and you head it. It is beautiful. It is too beautiful for somebody who has just been cut open."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "punch"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สุดยอด!! ...เอ่อ แปลว่า น่าสงสารมาก!!",
+            "en": "BRILLIANT! ...Er, I mean: you poor thing!"
+          },
+          "who": "ally-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปรี๊ด (ชูใบเหลือง) ข้อหา ลงเล่นโดยไส้ติ่งยังอักเสบครับ",
+            "en": "Peep. (holds up a yellow card) For playing with an inflamed appendix."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาจดยาวมาก ยาวกว่าชื่อคุณ เขาพลิกไปจดต่อด้านหลัง แล้วเก็บใส่กระเป๋าอก เหมือนเก็บรูปถ่าย",
+            "en": "He writes for a long time, far longer than your name. He turns it over and goes on. Then he puts it in his breast pocket, like a photograph."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใครเขียนอะไรยาวขนาดนั้นในใบเหลือง",
+          "en": "Who writes that much on a yellow card?"
+        },
+        "options": [
+          {
+            "id": "what-wrote",
+            "label": {
+              "th": "จดอะไรยาวจัง",
+              "en": "What are you writing?"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "รายละเอียดครับ (ปิดกระเป๋า) เล่นต่อ",
+                "en": "Details. (buttons his pocket) Play on."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "symptom",
+            "label": {
+              "th": "โหม่งเป็นอาการข้างเคียง",
+              "en": "Heading is a side effect"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(จดเพิ่ม) \"ผลข้างเคียง: โหม่งแม่น\"",
+                "en": "(adds a line) “Side effects: a good header.”"
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "good-ref",
+            "label": {
+              "th": "เป็นกรรมการที่ดีนะ ยุติธรรม",
+              "en": "You’re a good referee, you know. Fair"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(ลืมเป่านกหวีดไปสามวินาที) ...ขอบคุณครับ ไม่ค่อยมีคนพูดกับกรรมการ",
+                "en": "(for three seconds he forgets to blow) ...Thank you. People don’t talk to referees much."
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "boss-anan",
+          "believed": {
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "...ครับ (ดูนาฬิกา ทั้งที่ไม่ต้องดู) เล่นต่อเถอะครับ คุณวิ่งได้ดีนะ",
+                "en": "...I see. (looks at his watch, for no reason) Play on. You run well."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 3
+            }
+          },
+          "doubted": {
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "คำชี้แจงนี้ผมให้ใบเหลืองอีกใบครับ",
+                "en": "For that explanation you get another one."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "live",
+      "name": {
+        "th": "ถ่ายสดเข้ากลุ่มบริษัท",
+        "en": "Live in the company chat"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีค่าาา เจี๊ยบอยู่ข้างสนามศิษย์เก่า ถ่ายสดเข้ากลุ่มบริษัทนะคะ มีคนดูแปดสิบสองคนแล้ว!",
+            "en": "Hellooo! It’s Jeab, at the old pupils’ match, live in the company chat! Eighty-two people are watching!"
+          },
+          "who": "gossip-jeab",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-jeab",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "gossip-jeab",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 108,
+                    "y": 6,
+                    "size": 84
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 80,
+                    "y": 6,
+                    "size": 92
+                  },
+                  {
+                    "at": 1,
+                    "x": 76,
+                    "y": 6,
+                    "size": 94
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อความไหลขึ้น \"นั่นแบงก์ไม่ใช่เหรอ ไหนว่าไมเกรน\" \"ข้างหลังนั่นใครปวดหลัง ตีลังกาอยู่\" \"กรรมการหน้าคุ้นๆ\"",
+            "en": "Messages race up the screen. “Isn’t that Bank? I thought he had a migraine.” “Whose sore back is doing that somersault?” “The referee looks familiar.”"
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "comments",
+                "power": "strong"
+              }
+            ],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วก็มีข้อความหนึ่งจากรองประธาน \"ใครจัดกิจกรรมนี้ ดีมาก\"",
+            "en": "Then there is one from the vice-president: “Who organised this? Very good.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กล้องหันมา) เอ๊ะ คุณที่เบอร์เจ็ด... หน้าเหมือนใบลาที่เจี๊ยบรับเมื่อเช้าเลย",
+            "en": "(the camera swings round) Hey, number seven... You look just like a sick note I had this morning."
+          },
+          "who": "gossip-jeab",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["drop"],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงบนมือถือเธอกะพริบ แปดสิบสองคนกลั้นหายใจ",
+          "en": "The red light on her phone is blinking. Eighty-two people hold their breath."
+        },
+        "options": [
+          {
+            "id": "doctor-angle",
+            "label": {
+              "th": "(กุมท้อง) เจี๊ยบ เรียกหมอ! ฉันเดินละเมอมาจากโรงพยาบาล!",
+              "en": "(clutches stomach) Jeab, get a doctor! I’ve sleepwalked out of hospital!"
+            },
+            "next": "stands",
+            "reply": {
+              "say": {
+                "th": "ละเมอใส่สตั๊ดด้วยเหรอคะ",
+                "en": "In football boots?"
+              },
+              "who": "gossip-jeab",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "sick": 4
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "why-post",
+            "label": {
+              "th": "เธอเห็นใบลาทุกใบ เธอก็รู้มาตลอดสิ",
+              "en": "You see every note. So you’ve known, too"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "(ลดมือถือลง) ...หัวหน้าบอกว่า \"ป่วยวันเสาร์ อย่าไปถามเขา\" ทุกอาทิตย์เลยค่ะ",
+                "en": "(lowers the phone) ...The boss says: “When they’re ill on a Saturday, don’t ask.” He says it every week."
+              },
+              "who": "gossip-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "duck",
+            "label": {
+              "th": "(โหม่งบอลใส่กล้อง)",
+              "en": "(heads the ball at the camera)"
+            },
+            "next": "stands",
+            "reply": {
+              "say": {
+                "th": "กล้องไม่เป็นไรค่ะ! ศักดิ์ศรีเจี๊ยบเป็น!",
+                "en": "The phone’s fine! My dignity isn’t!"
+              },
+              "who": "gossip-jeab",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sick": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stands",
+      "name": {
+        "th": "อัฒจันทร์บ้านคุณ",
+        "en": "Your family, on the terraces"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ปรี๊ดดดด!! ลูกพ่ออออ!! เตะลูกกลมๆ!!",
+            "en": "PEEEEP! THAT’S MY CHILD! KICK THE ROUND THING!"
+          },
+          "who": "dad-prasit",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "dad-prasit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สนามหยุดเล่น เพราะไม่มีใครรู้ว่านกหวีดไหนจริง หัวหน้าอนันต์มองนกหวีดในมือตัวเอง มันเล็กกว่าของพ่อเยอะ",
+            "en": "The game stops. Nobody knows which whistle counts. Anan looks at the one in his hand. It is a good deal smaller than Dad’s."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกรรมการ ไม่กะพริบ) เข่าขวาเคยผ่า นานแล้ว เขาลงน้ำหนักข้างซ้าย ...คนนี้เคยเตะบอล เก่งด้วย",
+            "en": "(watches the referee without blinking) Right knee, operated on, a long time ago. He favours the left. ...He used to play. He was good."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นยื่นโรตีให้คุณข้ามรั้ว",
+          "en": "Ton passes you a roti over the fence."
+        },
+        "options": [
+          {
+            "id": "ask-khing",
+            "label": {
+              "th": "พี่รู้ได้ยังไงว่าเขาเก่ง",
+              "en": "How do you know he was good?"
+            },
+            "next": "water",
+            "reply": {
+              "say": {
+                "th": "ทุกครั้งที่มีคนยิงพลาด เท้าเขาขยับก่อน",
+                "en": "Each time somebody misses, his foot moves first."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "ton-plan",
+            "label": {
+              "th": "ต้น มีแผนหนีไหม",
+              "en": "Ton, have you got an escape plan?"
+            },
+            "next": "water",
+            "reply": {
+              "say": {
+                "th": "ล้ม! ในละครไส้ติ่งแตกแล้วล้มสวยมาก เชื่อฉัน!",
+                "en": "Collapse! In the soap opera it burst, and they fell beautifully! Trust me!"
+              },
+              "who": "ally-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sick": 3
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "dad-stop",
+            "label": {
+              "th": "พ่อ หยุดเป่าก่อน!",
+              "en": "Dad, stop blowing!"
+            },
+            "next": "water",
+            "reply": {
+              "say": {
+                "th": "(เป่าเบาๆ) ปี๊ด",
+                "en": "(blows it softly) Pip."
+              },
+              "who": "dad-prasit",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "roti",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "โรตีของต้น",
+            "en": "Ton’s roti"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "หอมเนยจนกองหลังฝั่งโน้นวิ่งมาผิดข้าง",
+            "en": "It smells so much of butter that the other side’s defenders keep running the wrong way"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "bag",
+      "name": {
+        "th": "กระเป๋ากรรมการ",
+        "en": "The referee’s bag"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "เจี๊ยบลากคุณไปหลังม้านั่ง กระเป๋าของหัวหน้าเปิดอยู่ ข้างในมีน้ำหนึ่งขวด ข้าวกล่องหนึ่งกล่อง และใบเหลืองที่เขียนแล้ว มัดยางไว้เป็นปึกๆ",
+            "en": "Jeab pulls you behind the bench. The boss’s bag is open. In it are one bottle of water, one lunch box, and bundles of yellow cards with rubber bands round them, all written on."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "mystery",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "gossip-jeab",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่าน) \"แบงก์ เข่าซ้ายเจ็บ อย่าให้ยกของวันจันทร์\" ...วันจันทร์หัวหน้าให้แบงก์ย้ายไปโต๊ะใกล้ลิฟต์จริงๆ ด้วย",
+            "en": "(reads) “Bank: left knee hurts. No lifting on Monday.” ...And that Monday he really did move Bank to the desk by the lift."
+          },
+          "who": "gossip-jeab",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"น้องฝน ยิ้มครั้งแรกในรอบเดือน\" ...\"พี่ชัย ไม่กินน้ำแข็ง\" ...นี่มันไม่ใช่ใบเหลืองนี่คะ",
+            "en": "“Fon: smiled, for the first time this month.” ...“Chai: no ice in his water.” ...These aren’t yellow cards at all."
+          },
+          "who": "gossip-jeab",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในสนาม เขากำลังวิ่งอยู่คนเดียว ห่างจากทุกคนสิบเมตรพอดี อย่างที่กรรมการต้องทำ",
+          "en": "Out on the pitch he is running alone, exactly ten metres from everybody else, as a referee should."
+        },
+        "options": [
+          {
+            "id": "count-cards",
+            "label": {
+              "th": "มีกี่ใบ",
+              "en": "How many are there?"
+            },
+            "next": "water",
+            "reply": {
+              "say": {
+                "th": "สองร้อยสิบเอ็ดค่ะ ...สิบสอง รวมของคุณวันนี้",
+                "en": "Two hundred and eleven. ...Twelve, with yours."
+              },
+              "who": "gossip-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "lunch-one",
+            "label": {
+              "th": "ข้าวกล่องเดียว ทั้งที่มียี่สิบสองคน",
+              "en": "One lunch box, and there are twenty-two of us"
+            },
+            "next": "water",
+            "reply": {
+              "say": {
+                "th": "เราไปกินหมูกระทะกันต่อทุกเสาร์เลยค่ะ ...ไม่เคยมีใครชวนกรรมการ",
+                "en": "We all go for a barbecue afterwards. Every Saturday. ...Nobody ever asks the referee."
+              },
+              "who": "gossip-jeab",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "steal-mine",
+            "label": {
+              "th": "(หยิบใบของตัวเองคืน) ทำลายหลักฐาน!",
+              "en": "(looks for your own) Destroy the evidence!"
+            },
+            "next": "water",
+            "reply": {
+              "say": {
+                "th": "ของคุณอยู่ในกระเป๋าอกเขาค่ะ",
+                "en": "Yours is in his breast pocket."
+              },
+              "who": "gossip-jeab",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 2
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cards",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ใบเหลืองปึกแรก",
+            "en": "The oldest bundle"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ใบแรกสุด สามปีก่อน \"เจ็ดคนที่ลาป่วยวันนี้ อยู่ตรงนี้หมด หัวเราะกันเสียงดังมาก ที่ออฟฟิศไม่เคยได้ยินเลย พรุ่งนี้ซื้อนกหวีด\"",
+            "en": "The very first, three years ago: “All seven who are off sick today are here. They laugh so loudly. I’ve never heard that at the office. Tomorrow: buy a whistle”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "lunch",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "ข้าวกล่องหัวหน้า",
+            "en": "The boss’s lunch"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ข้าวไข่ดาวหนึ่งฟอง ช้อนสองคัน คันหนึ่งยังอยู่ในพลาสติก เขาเผื่อไว้ทุกเสาร์",
+            "en": "Rice and one fried egg. There are two spoons. One is still in its wrapper. He brings a spare every Saturday"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": {
+        "th": "พักดื่มน้ำ",
+        "en": "A water break"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ปรี๊ด พักดื่มน้ำครับ (วางขวดเรียงเป็นแถว ยี่สิบสองขวด)",
+            "en": "Peep. Water break. (sets out a row of bottles, twenty-two of them)"
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนขวดมีชื่อติดไว้ทุกขวด ขวดของพี่ชัยไม่มีน้ำแข็ง ของน้องฝนใส่เกลือแร่ ของคุณแปะกระดาษเพิ่มว่า \"จิบทีละนิด แผลผ่าตัด\"",
+            "en": "Every bottle has a name on it. Chai’s has no ice. Fon’s has salts in it. On yours there is an extra note: “Small sips. Mind the stitches.”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดูดน้ำ ไม่ได้อ่านป้าย) เออ ใครเอาน้ำมาให้ทุกอาทิตย์วะ ดีจัง",
+            "en": "(drinks, without reading the label) Say, who brings us water every week? It’s really nice of them."
+          },
+          "who": "ally-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้านับขวดเปล่าใส่ถุง ยี่สิบสองขวด เขาไม่ได้เอาขวดของตัวเองมา",
+            "en": "Your boss counts the empty bottles into a bag. Twenty-two. He has not brought one for himself."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แดดแรงขึ้น เสื้อดำของเขาเปียกทั้งหลัง",
+          "en": "The sun is getting stronger. The back of his black shirt is soaked."
+        },
+        "options": [
+          {
+            "id": "share-water",
+            "label": {
+              "th": "(ยื่นขวดของตัวเองให้) แบ่งกัน",
+              "en": "(holds out your bottle) Have some of mine"
+            },
+            "next": "dive",
+            "reply": {
+              "say": {
+                "th": "(มองขวดนานมาก) ...กรรมการห้ามรับของจากผู้เล่นครับ (จิบหนึ่งอึก)",
+                "en": "(looks at it for a long time) ...A referee may not accept gifts from a player. (takes one sip)"
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-bank",
+            "label": {
+              "th": "แบงก์ อ่านป้ายบนขวดสิ",
+              "en": "Bank, read the label"
+            },
+            "next": "dive",
+            "reply": {
+              "say": {
+                "th": "\"แบงก์ เข่าซ้าย อย่าลืมยืด\" ...ลายมือคุ้นๆ เหมือนในใบประเมินเลย",
+                "en": "“Bank: left knee. Don’t forget to stretch.” ...I know that writing. It’s the one on my appraisal."
+              },
+              "who": "ally-bank",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nine": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "sip-act",
+            "label": {
+              "th": "(จิบทีละนิด กุมท้อง) โอ๊ย แผล",
+              "en": "(takes small sips, clutching your side) Ow, my stitches"
+            },
+            "next": "dive",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าเห็นใจ) ข้างซ้ายเหรอครับ ...ไส้ติ่งอยู่ข้างขวาครับ",
+                "en": "(nods with sympathy) On the left? ...The appendix is on the right."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 3
+            },
+            "tone": "bluff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dive",
+      "name": {
+        "th": "การล้มที่สวยที่สุด",
+        "en": "The finest fall of your life"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "นาทีที่สี่สิบสี่ คุณตัดสินใจ ไม่มีใครแตะตัวคุณเลย คุณลอยขึ้น หมุนหนึ่งรอบ กุมท้องกลางอากาศ แล้วร้องว่า \"ไส้ติ่ง!\"",
+            "en": "In the forty-fourth minute you make up your mind. Nobody has touched you. You take off, turn once in the air, clutch your stomach and cry: “My appendix!”"
+          },
+          "stage": {
+            "cut": "none",
+            "music": "epic",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "gasp"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทิ้งใบ ทิ้งนกหวีด วิ่งมาสุดแรง) อย่าขยับ! อย่าขยับครับ!",
+            "en": "(drops his cards and his whistle, and runs as fast as he can) Don’t move! Don’t move!"
+          },
+          "who": "boss-anan",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กร๊อบ เขาเหยียบสตั๊ดคุณ เสียงนั้นไม่ได้มาจากคุณ",
+            "en": "Crack. He has stepped on your boot. That sound did not come from you."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "shots": ["drop"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลงข้างๆ หน้าซีด ยังกุมมือคุณ) ...คุณเจ็บตรงไหนครับ",
+            "en": "(sits down next to you, white in the face, and still holds your hand) ...Where does it hurt?"
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้อเท้าเขาบวมขึ้นต่อหน้าต่อตา เขายังมองแต่ท้องคุณ",
+          "en": "His ankle is swelling as you watch. He has eyes only for your stomach."
+        },
+        "options": [
+          {
+            "id": "fine-you",
+            "label": {
+              "th": "ฉันไม่เจ็บเลย คุณต่างหาก!",
+              "en": "I’m not hurt at all! YOU are!"
+            },
+            "next": "treat",
+            "reply": {
+              "say": {
+                "th": "(มองข้อเท้าตัวเอง) ...อ้อ ครับ (ยิ้มโล่งใจ) งั้นก็ดีแล้ว",
+                "en": "(looks at his ankle) ...Oh. So I am. (smiles with relief) That’s all right, then."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 5
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "keep-acting",
+            "label": {
+              "th": "โอ๊ย... มองเห็นแสงสว่าง",
+              "en": "Ohh... I can see a light"
+            },
+            "next": "treat",
+            "reply": {
+              "say": {
+                "th": "(ส่องไฟฉายใส่ตาคุณ) นั่นไฟฉายฉัน ลุกขึ้น คนเจ็บจริงอยู่ข้างๆ",
+                "en": "(is shining a torch in your eye) That’s my torch. Get up. The one who’s hurt is next to you."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "carry",
+            "label": {
+              "th": "(แบกเขาขึ้นหลัง)",
+              "en": "(lifts him on to your back)"
+            },
+            "next": "treat",
+            "reply": {
+              "say": {
+                "th": "คุณเพิ่งผ่าตัดมานะครับ!!",
+                "en": "You’ve just had an OPERATION!"
+              },
+              "who": "boss-anan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "treat",
+      "name": {
+        "th": "พักครึ่ง",
+        "en": "Half-time"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่หัก เอ็นยืด (ฉีกหมวกช้างครึ่งใบ พันข้อเท้าเขา) งวงอยู่ข้างนอกนะ จะได้รู้ว่าข้างไหนเจ็บ",
+            "en": "It’s not broken. A sprain. (tears an elephant hat in two and wraps it round his ankle) I’ve left the trunk outside, so you can see which one it is."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "chill",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "card": {
+              "th": "0-0 พักครึ่ง",
+              "en": "0-0, half-time"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหมอมือเบามากครับ",
+            "en": "You have a very light hand, Doctor."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ใช่หมอค่ะ (หยุด) เย็บหมวก ...พูดคำนี้ได้โดยไม่ต้องหลบตาแล้วนะ",
+            "en": "I’m not a doctor. (a pause) I sew hats. ...I can say that now without looking away."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้านานมาก) ...ใช้เวลานานไหมครับ กว่าจะพูดได้",
+            "en": "(nods for a long time) ...Did it take you long? To be able to say it?"
+          },
+          "who": "boss-anan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขากำลังจะพูดอะไรสักอย่าง แล้วก็ดูนาฬิกาแทน",
+          "en": "He is about to say something. He looks at his watch instead."
+        },
+        "options": [
+          {
+            "id": "your-turn",
+            "label": {
+              "th": "แล้วคุณล่ะ มีเรื่องที่ยังพูดไม่ได้ไหม",
+              "en": "And you? Is there something you can’t say yet?"
+            },
+            "next": "locker",
+            "reply": {
+              "say": {
+                "th": "ผมเป็นกรรมการครับ กรรมการไม่มีเรื่อง",
+                "en": "I’m the referee. Referees haven’t got a story."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "who-refs",
+            "label": {
+              "th": "แล้วครึ่งหลังใครจะเป่า",
+              "en": "Who’s going to referee the second half?"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(เสียงจากหน้าต่าง) ปรี๊ดดดด!!",
+                "en": "(from the window) PEEEEP!"
+              },
+              "who": "dad-prasit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sick": 1,
+              "nine": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "insurance",
+            "label": {
+              "th": "เบิกประกันได้ไหม",
+              "en": "Can you claim for this?"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "ผมต้องเขียนว่าลาป่วยครับ ...ผมไม่เคยลาป่วยเลย",
+                "en": "I’d have to put in a sick note. ...I’ve never had a day off sick."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 1
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "sister-khing",
+          "believed": {
+            "next": "locker",
+            "reply": {
+              "say": {
+                "th": "(กระซิบกับคุณ) เข่าขวา เบอร์เก้า ฉันว่าเธอควรไปดูรูปเก่าๆ ในห้องแต่งตัว",
+                "en": "(whispers to you) The right knee. A number nine. Go and look at the old photos in the changing room."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 3
+            }
+          },
+          "doubted": {
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "พูดเพ้อเจ้อ ไปล้างหน้าไป",
+                "en": "You’re talking nonsense. Go and wash your face."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "locker",
+      "name": {
+        "th": "รูปเก่าในห้องแต่งตัว",
+        "en": "The old photo"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "บนผนังห้องแต่งตัวมีรูปทีมทุกรุ่น รูปเมื่อยี่สิบสองปีก่อนใส่กรอบเล็กไปหน่อย คนขอบขวาสุดเลยถูกตัดหาย เหลือแค่แขนเสื้อ กับเลขเก้าครึ่งตัว",
+            "en": "On the changing room wall hangs every team there ever was. The one from twenty-two years ago is in a frame that is too small. Whoever stood on the far right has been cut off. There is only a sleeve, and half a number nine."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "quiet",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตำนานเลยคนนี้ เบอร์เก้า ยิงมาทั้งปี แล้วนัดชิง นาทีสุดท้าย ยิงจุดโทษข้ามคาน",
+            "en": "That one’s a legend. Number nine. Scored all year. Then in the final, in the last minute, he put a penalty over the bar."
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาหายไปไหน",
+            "en": "What became of him?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครโกรธเขาหรอก ทุกคนแค่... นึกว่าคนอื่นโทรชวนแล้ว",
+            "en": "Nobody was angry. It’s only... they each thought somebody else had rung him."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แบงก์มองแขนเสื้อในรูป แล้วมองออกไปนอกหน้าต่าง ที่ชายชุดดำพันงวงช้าง",
+          "en": "Bank looks at the sleeve in the picture. Then he looks out of the window, at a man in black with an elephant’s trunk round his ankle."
+        },
+        "options": [
+          {
+            "id": "its-him",
+            "label": {
+              "th": "...แบงก์",
+              "en": "...Bank"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "...ฉันเห็นแล้ว (นั่งลงบนพื้น) สามปี ฉันตะโกนใส่เขาว่า \"กรรมการตาบอด\"",
+                "en": "...I see it. (sits down on the floor) For three years I’ve been shouting “Are you blind, ref?” at him."
+              },
+              "who": "ally-bank",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 5
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "take-photo",
+            "label": {
+              "th": "(แกะรูปออกจากกรอบ)",
+              "en": "(takes the photo out of its frame)"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "ด้านในกรอบ รูปเต็มๆ พับซ่อนอยู่ เขายืนยิ้มกว้างที่สุดในทีม",
+                "en": "The rest of it is folded away behind the frame. He is there, with the biggest smile in the team."
+              }
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "not-now",
+            "label": {
+              "th": "ครึ่งหลังจะเริ่มแล้ว ไปเถอะ",
+              "en": "Second half. Come on"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(ยังไม่ขยับ) ...เดี๋ยว",
+                "en": "(does not move yet) ...Just a minute."
+              },
+              "who": "ally-bank",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "photo",
+          "asset": "prop.photo-torn",
+          "name": {
+            "th": "ครึ่งที่ถูกพับ",
+            "en": "The folded half"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "หลังรูปเขียนรายชื่อสิบเอ็ดคน ชื่อสุดท้าย \"อนันต์ (9) โทรบอกเรื่องเลี้ยงรุ่นด้วย\" ไม่มีใครขีดออก",
+            "en": "On the back are eleven names. The last says: “Anan (9). Somebody ring him about the reunion.” Nobody has ticked it off"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "ม้านั่งสำรอง",
+        "en": "The substitutes’ bench"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "หัวหน้าอนันต์นั่งอยู่บนม้านั่งคนเดียว ข้าวกล่องบนตัก งวงช้างยื่นออกจากข้อเท้า พ่อคุณกำลังให้ใบแดงเสาธง",
+            "en": "Anan sits alone on the bench, with his lunch on his knees and a trunk sticking out from his ankle. Your dad is showing the flagpole a red card."
+          },
+          "stage": {
+            "cut": "page",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อคุณให้ใบแดงไปหกใบแล้วครับ สองใบให้นก (หัวเราะ แล้วเก็บเสียงกลับไป)",
+            "en": "Your father’s given six red cards so far. Two of them to birds. (laughs, and quickly puts the laugh away)"
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ไหมครับ ที่ออฟฟิศ พอผมเดินเข้าไป เสียงคุยจะหยุด ที่นี่ไม่หยุด เพราะผมเป็นแค่กรรมการ",
+            "en": "You know, at the office, when I walk in, people stop talking. Here they don’t. Here I’m only the referee."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในสนามมีคนตะโกนชื่อเล่นกัน แปดชื่อ เก้าชื่อ เขาขยับปากตามทุกชื่อ เขาจำได้หมด",
+            "en": "Out on the pitch they are shouting to each other by nickname, eight of them, nine. His lips move with every one. He knows them all."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหยิบช้อนคันที่สองออกมา มองมัน แล้วเก็บกลับ",
+            "en": "He takes a second spoon out of the box, looks at it, and puts it back."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในสนาม ทีมคุณเหลือสิบคน ตะโกนเรียกคุณอยู่",
+          "en": "On the pitch your team is down to ten, and shouting for you."
+        },
+        "options": [
+          {
+            "id": "take-spoon",
+            "label": {
+              "th": "(หยิบช้อนคันนั้นมา ตักไข่)",
+              "en": "(takes the spoon, and helps yourself to some egg)"
+            },
+            "next": "second",
+            "reply": {
+              "say": {
+                "th": "...เอาไข่แดงไปเลยครับ ผมอิ่มแล้ว (โกหก)",
+                "en": "...Have the yolk. I’m full. (that is a lie)"
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 5
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sorry-lies",
+            "label": {
+              "th": "ฉันโกหกเรื่องไส้ติ่ง ...ขอโทษ",
+              "en": "I lied about my appendix. ...I’m sorry"
+            },
+            "next": "second",
+            "reply": {
+              "say": {
+                "th": "ผมก็อนุมัติทั้งที่รู้ครับ เท่ากับโกหกกันสองคน (มองสนาม) ...ถ้าไม่อนุมัติ พวกคุณก็มีไม่ครบสิบเอ็ด",
+                "en": "And I approved it, knowing that. So there were two of us. (looks at the pitch) ...If I hadn’t, there wouldn’t have been eleven of you."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "monday-ok",
+            "label": {
+              "th": "แล้ววันจันทร์ ฉันยังมีงานอยู่ไหม",
+              "en": "So... have I still got a job on Monday?"
+            },
+            "next": "second",
+            "reply": {
+              "say": {
+                "th": "มีครับ กองใหญ่เลย",
+                "en": "You have. A big pile of it."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 1,
+              "nine": 1
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "boss-anan",
+          "believed": {
+            "next": "second",
+            "reply": {
+              "say": {
+                "th": "(ยื่นช้อนคันที่สองให้ โดยไม่มองหน้า) ...ผมเผื่อมาครับ",
+                "en": "(holds out the second spoon, without looking at you) ...I always bring a spare."
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nine": 4
+            }
+          },
+          "doubted": {
+            "next": "second",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ ไปเถอะ เขาเรียกคุณแล้ว ...เขาไม่ได้เรียกผม",
+                "en": "Thank you. Go on, they’re calling you. ...It’s not me they’re calling."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "second",
+      "name": {
+        "th": "ครึ่งหลัง กติกาของพ่อ",
+        "en": "The second half, by Dad’s rules"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ปรี๊ด! คนนี้หน้าซีด ไปกินน้ำ! คนนั้นวิ่งไม่ใส่หมวก แดดแรง ใบเหลือง!",
+            "en": "PEEP! You’re pale: go and drink something! You there, no hat in this sun: yellow card!"
+          },
+          "who": "dad-prasit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "dad-prasit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในสิบนาที ทั้งสองทีมใส่หมวกช้าง กินน้ำครบ และไม่มีใครแน่ใจว่าประตูไหนของใคร สกอร์ 3-3 ตามที่พ่อจำได้",
+            "en": "Within ten minutes both teams are wearing elephant hats, have had enough to drink, and no longer know whose goal is whose. It is 3-3, as far as Dad remembers."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขายโรตีให้กองหลังระหว่างเกม) อีกสามนาที! ใครล้มในเขตนี้ได้จุดโทษนะ ฉันอ่านมา!",
+            "en": "(is selling roti to the defenders) Three minutes left! If anybody falls down in this box, it’s a penalty! I’ve read about it!"
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บอลมาหาคุณในเขตโทษ กองหลังวิ่งเข้ามา ในมือเขามีโรตี",
+          "en": "The ball comes to you in the box. A defender is running at you with a roti in his hand."
+        },
+        "options": [
+          {
+            "id": "stay-up",
+            "label": {
+              "th": "(ไม่ล้ม วิ่งต่อ)",
+              "en": "(stays up, and runs on)"
+            },
+            "next": "spot",
+            "reply": {
+              "say": {
+                "th": "กองหลังลื่นโรตีเอง แล้วกวาดคุณล้มไปด้วย คราวนี้ของจริง",
+                "en": "He slips on his own roti, and takes you with him. This time it is real."
+              }
+            },
+            "change": {
+              "nine": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "fall-again",
+            "label": {
+              "th": "(ล้มอย่างสวยงาม ครั้งที่สอง)",
+              "en": "(falls beautifully, once more)"
+            },
+            "next": "spot",
+            "reply": {
+              "say": {
+                "th": "ปรี๊ด! ...ลูกพ่อเจ็บจริงหรือเปล่าเนี่ย",
+                "en": "PEEP! ...Are you really hurt, this time?"
+              },
+              "who": "dad-prasit",
+              "pose": "neutral"
+            },
+            "change": {
+              "sick": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "eat-roti",
+            "label": {
+              "th": "(กัดโรตี)",
+              "en": "(takes a bite of the roti)"
+            },
+            "next": "spot",
+            "reply": {
+              "say": {
+                "th": "กองหลังโกรธมาก ดึงเสื้อคุณ พ่อเป่านกหวีดจนหน้าแดง",
+                "en": "He is furious, and pulls your shirt. Dad blows until he is red in the face."
+              }
+            },
+            "change": {
+              "sick": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spot",
+      "name": {
+        "th": "จุดโทษ",
+        "en": "The penalty"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "นาทีสุดท้าย จุดโทษ ทั้งสนามเงียบ ไม่มีใครในทีมเดินไปที่ลูกบอล ทุกคนมองเท้าตัวเอง",
+            "en": "The last minute. A penalty. The whole ground is silent. Nobody in your team goes to the ball. They are all looking at their feet."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "epic",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบา ถ่ายอยู่) สองร้อยสิบคนดูอยู่ค่ะ ทั้งบริษัทเลย ...ไม่มีใครพิมพ์อะไรเลย",
+            "en": "(softly, still filming) Two hundred and ten are watching. That’s the entire firm. ...Nobody’s typing anything."
+          },
+          "who": "gossip-jeab",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-jeab",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ฉันไม่ยิงนะ ...จุดโทษนาทีสุดท้ายที่สนามนี้ มันมีอาถรรพ์",
+            "en": "(whispers) I’m not taking it. ...A last-minute penalty on this ground. It’s cursed."
+          },
+          "who": "ally-bank",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ม้านั่งสำรอง หัวหน้าอนันต์ลุกขึ้นยืนโดยไม่รู้ตัว เท้าขวาของเขาขยับไปข้างหน้าหนึ่งนิ้ว แล้วก็ถอยกลับ",
+            "en": "On the bench Anan has got up without knowing it. His right foot moves forward by an inch. Then it goes back."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลูกบอลอยู่บนจุด รอใครสักคน",
+          "en": "The ball is on the spot, waiting for somebody."
+        },
+        "options": [
+          {
+            "id": "call-nine",
+            "label": {
+              "th": "(ตะโกน) เบอร์เก้า! มายิง!",
+              "en": "(shouts) Number nine! This one’s yours!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองซ้าย มองขวา ชี้ตัวเอง) ...ผมเหรอครับ",
+                "en": "(looks left, looks right, points at himself) ...Me?"
+              },
+              "who": "boss-anan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nine": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["photo"]
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "invite-bbq",
+            "label": {
+              "th": "(ยิงเอง แล้วตะโกนไปที่ม้านั่ง) เสร็จแล้วไปหมูกระทะกัน! หัวหน้าด้วย!",
+              "en": "(takes it yourself, and shouts to the bench) Barbecue afterwards! You, too, boss!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คุณยิงไปทางไหนไม่มีใครจำได้ ทุกคนหันไปมองม้านั่งพร้อมกัน",
+                "en": "Nobody remembers where the ball went. They have all turned to look at the bench."
+              }
+            },
+            "change": {
+              "nine": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "seven-ill",
+            "label": {
+              "th": "(หันหาแขนเจี๊ยบ ออกกล้อง) พวกเราทั้งเจ็ดคนป่วยจริง! ดู!",
+              "en": "(to Jeab’s camera) All seven of us really are ill! Look!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เจ็ดคนล้มพร้อมกันกลางสนาม คนละอาการ",
+                "en": "Seven people fall down in the middle of the pitch, each with different symptoms."
+              }
+            },
+            "change": {
+              "sick": 5
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "kick-quiet",
+            "label": {
+              "th": "(ยิงเข้า ไม่มองม้านั่ง)",
+              "en": "(scores, and does not look at the bench)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ปรบมือคนเดียว เบาๆ แล้วนั่งลง)",
+                "en": "(claps, softly, alone, and sits down)"
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "nine": -2
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s04-office-startup",
+  "cover": {
+    "who": "boss-anan",
+    "backdrop": "backdrop.school-football-field"
+  },
+  "follows": {
+    "story": "s08-khaosan-sister-sighting",
+    "title": {
+      "th": "หมวกช้างของคนบ้านเดียวกัน",
+      "en": "One Street, One Family, One Elephant Hat"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "red-shoes-again",
+        "title": {
+          "th": "รองเท้าแดง คู่เดิม",
+          "en": "The Same Red Shoes"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังแม่ได้ที่สี่ ทั้งบ้านก็ติดนิสัยไปเชียร์กัน พ่อเป่านกหวีด พี่ขิงถือไฟฉาย เสาร์นี้ถึงตาคุณลงสนาม คุณบอกที่บ้านหมด บอกทุกคน ยกเว้นหัวหน้า",
+              "en": "Since Mum came fourth your family has got into the habit of cheering. Dad has the whistle, and Khing the torch. This Saturday it is your turn to play. You have told everybody. Except your boss."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "white-elephant-hat",
+        "title": {
+          "th": "ช้างเผือก",
+          "en": "The White Elephant"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หมวกช้างเผือกของพี่ขิงถูกยืมไปสิบเก้าครั้งแล้ว เช้านี้คุณยืมบ้าง ไม่ใช่เพราะเปิดประตูรถไม่ออก แต่เพราะต้องกดส่งข้อความว่า \"ไส้ติ่งอักเสบ\" ให้หัวหน้า",
+              "en": "Khing’s white elephant hat has been borrowed nineteen times. This morning you borrowed it. You could open the car door. What you couldn’t do was press “Send” on a message to your boss that said “appendicitis”."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "empty-house",
+        "title": {
+          "th": "บ้านที่ไม่มีใครอยู่",
+          "en": "Nobody Home"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "บ้านคุณเลิกโกหกกันแล้ว เหลือแค่โกหกที่ทำงาน เช้านี้ทั้งบ้านช่วยกันแต่งใบลาป่วยให้ พ่อเลือกโรค แม่แก้คำผิด หมาเป็นคนกดส่ง",
+              "en": "Your family has stopped lying to each other. Now it only lies to offices. This morning they all helped with your sick note: Dad chose the illness, Mum corrected the spelling, and the dog pressed “Send”."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "on-the-list",
+        "title": {
+          "th": "คนที่ต้องห่วง",
+          "en": "On the Worry List"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ในกลุ่มบ้าน ทุกคนถามพี่ขิงว่ากินข้าวหรือยัง เช้านี้เธอพิมพ์กลับมาถามคุณบ้าง \"ไส้ติ่งข้างไหนอักเสบ\" คุณตอบว่าซ้าย เธอส่งรูปช้างเอามือปิดหน้า",
+              "en": "In the family chat they all ask Khing if she has eaten. This morning she asked you something back: “Which side is your appendix on?” You wrote: “The left.” She sent an elephant with its trunk over its eyes."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "sounds": [
+                {
+                  "id": "message"
+                }
+              ],
+              "shots": ["closer"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "monday-coat",
+        "title": {
+          "th": "เช้าวันจันทร์",
+          "en": "Monday Morning"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "พี่ขิงเอาป้ายหมวกใบนั้นมาแปะบนตู้เย็น แล้วแขวนเสื้อกาวน์เก็บเข้าตู้ ไม่มีใครพูดอะไร แต่เสาร์นี้เธอขอมาดูคุณเตะบอล เป็นครั้งแรกที่เธอขออะไรสักอย่าง",
+              "en": "Khing stuck that hat label on the fridge, and hung the white coat away. Nobody said a word. But this Saturday she asked if she could come and watch you play. It is the first time that she has ever asked for anything."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "เสาร์นี้มีบอลศิษย์เก่า เช้ามืดคุณส่งข้อความถึงหัวหน้าว่า \"ไส้ติ่งอักเสบ ขอลาป่วย\" เขาอนุมัติภายในหนึ่งนาที",
+              "en": "There is a match for old pupils this Saturday. At dawn you wrote to your boss: “Appendicitis. I need the day off.” He approved it within a minute."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["hand"],
+              "sounds": [
+                {
+                  "id": "message"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "over-the-bar",
+      "title": {
+        "th": "ข้ามคาน",
+        "en": "Over the Bar"
+      },
+      "text": {
+        "th": "เขาเดินกะเผลกไปที่จุดโทษ งวงช้างแกว่ง ยี่สิบสองปี เขาสูดหายใจ แล้วยิง ข้ามคาน สูงกว่าเดิมอีก เงียบไปหนึ่งวินาที แล้วทั้งทีมก็วิ่งเข้ามากอดเขา กองทับกันสิบคน ไม่มีใครกลับบ้าน ไม่มีใครนึกว่าคนอื่นชวนแล้ว ทุกคนชวนเอง พร้อมกันหมด",
+        "en": "He limps to the spot, with the trunk swinging. Twenty-two years. He takes a breath, and shoots. Over the bar, and higher than last time. One second of silence. Then the whole team is on top of him, ten deep. Nobody goes home. Nobody thinks that somebody else will ask him. They all ask, all at once."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(อยู่ล่างสุดของกอง) ...พลาดอีกแล้วครับ",
+            "en": "(from the bottom of the pile) ...I’ve missed again."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "triumph",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสาร์หน้าซ้อมจุดโทษ เก้าโมง! ห้ามป่วย!",
+            "en": "Penalty practice next Saturday, nine o’clock! And nobody’s allowed to be ill!"
+          },
+          "who": "ally-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้น ใบเหลืองใบที่สองร้อยสิบสามเขียนว่า \"อนันต์ เบอร์ 9 ข้อเท้าซ้น หัวเราะเสียงดังมาก\"",
+            "en": "That night, yellow card number two hundred and thirteen says: “Anan, no. 9. Sprained ankle. Laughs very loudly.”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-nine"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "extra-spoon",
+      "title": {
+        "th": "ช้อนคันที่สอง",
+        "en": "The Second Spoon"
+      },
+      "text": {
+        "th": "หมูกระทะโต๊ะยาว ยี่สิบสามที่ หัวหน้านั่งหัวโต๊ะเพราะไม่มีใครยอมให้นั่งริม ตอนแรกไม่มีใครพูดอะไร แล้วแบงก์ก็ถามว่า \"หัวหน้ากินน้ำแข็งไหม\" เขานิ่งไปนาน \"ไม่มีใครเคยถามเลยครับ\" ห้าทุ่มเขาถูกดึงเข้ากลุ่มแชตทีม เขาอ่านย้อนหลังสามปีจนเช้า แล้วพิมพ์คำแรกว่า \"มา\"",
+        "en": "A long table at the barbecue, laid for twenty-three. They will not let him sit at the end of it. At first nobody speaks. Then Bank says: “Do you take ice, boss?” “Nobody’s ever asked,” he says. At eleven they add him to the team chat. He reads three years of it until dawn. His first message is: “I’m in.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมย่างให้ครับ ...ชิ้นนี้ของคุณ ไส้ติ่งต้องกินสุกๆ",
+            "en": "I’ll do the grilling. ...This one’s yours. Well done, for your appendix."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้าคะ วันจันทร์เจี๊ยบต้องทำยังไงกับใบลาเจ็ดใบ",
+            "en": "Boss? What shall I do with those seven sick notes on Monday?"
+          },
+          "who": "gossip-jeab",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jeab",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คิดจริงจัง) ...เขียนว่าหายแล้วครับ ทุกคน",
+            "en": "(thinks it over seriously) ...Write “recovered”. All of them."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["invite-bbq"]
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "seven-operations",
+      "title": {
+        "th": "เจ็ดคนเจ็ดเตียง",
+        "en": "Seven Patients, Seven Beds"
+      },
+      "text": {
+        "th": "เจี๊ยบถ่ายสดจนคนดูโทรเรียกรถพยาบาลมาเจ็ดคัน ตอนนี้คุณนอนอยู่ในห้องผู้ป่วยรวม ทั้งทีมใส่ชุดเดียวกัน หัวหน้าอนันต์นอนเตียงที่แปด เขาเป็นคนเดียวที่เจ็บจริง และเป็นคนเดียวที่หมอบอกให้กลับบ้านได้ ส่วนไส้ติ่งของคุณ หมอบอกว่า \"ไหนๆ ก็มาแล้ว\"",
+        "en": "Jeab’s viewers were so moved that they sent for seven ambulances. Now you are all in one ward, in matching gowns. Anan has bed number eight. He is the only one who is really hurt, and the only one they are letting go home. As for your appendix, the doctor says: “Well, as you’re here...”"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่ยอมกลับ) ผมขออยู่ดูแลลูกน้องครับ",
+            "en": "(refuses to leave) I’d rather stay and look after my staff."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาที่ประตู) ในละคร ตอนนี้แหละที่มีคนสารภาพรัก!",
+            "en": "(looks round the door) In the soap opera this is where somebody says “I love you”!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดเตียงเงียบ แล้วแบงก์ก็พูดว่า \"...เสาร์หน้าเตะกันอีกไหม\" แปดเสียงตอบพร้อมกัน",
+            "en": "Eight beds are silent. Then Bank says: “...Same again next Saturday?” Eight voices answer at once."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "music": "festival",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "sick",
+            "min": 10
+          }
+        ],
+        "picked": ["seven-ill"]
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "your-card",
+      "title": {
+        "th": "ใบเหลืองของคุณ",
+        "en": "Your Yellow Card"
+      },
+      "text": {
+        "th": "ไม่มีใครเชื่อสักคน และไม่มีใครว่าอะไร ขณะทุกคนยังนอนหัวเราะกันอยู่กลางสนาม หัวหน้าเดินกะเผลกมาวางใบเหลืองไว้บนอกคุณ ด้านหน้าเขียนว่า \"ไส้ติ่งอักเสบ\" ด้านหลังเขียนว่า \"วิ่งได้ แปลว่าหายแล้ว ดีใจด้วย\" คุณเพิ่งรู้ว่าเขาจดทั้งหมดนี้ เพราะไม่รู้จะพูดกับใคร",
+        "en": "Nobody believes a word of it, and nobody minds. While you all lie there laughing, he limps up and puts a yellow card on your chest. The front says “Appendicitis”. The back says: “Can run, so must be better. I’m glad.” Now you see why he wrote it all down. He had nobody to say it to."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลุกขึ้นนั่ง ยื่นปากกาคืน) ...ใบต่อไป อ่านให้ฟังเลยได้ไหม",
+            "en": "(sits up, and hands him back his pen) ...Could you read the next one out loud?"
+          },
+          "who": "you",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระแอม) \"วันนี้... สนุกมากครับ\"",
+            "en": "(clears his throat) “Today was... a lot of fun.”"
+          },
+          "who": "boss-anan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "throat",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปรี๊ดดด!! ได้ประตู!!",
+            "en": "PEEEEP! GOAL!"
+          },
+          "who": "dad-prasit",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "dad-prasit",
+                "spot": "left"
+              }
+            ],
+            "music": "festival",
+            "voice": {
+              "tone": "shout",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["seven-ill"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "approved-6-01",
+      "title": {
+        "th": "อนุมัติ 6:01 น.",
+        "en": "Approved, 6:01 AM"
+      },
+      "text": {
+        "th": "ชนะ 4-3 ทุกคนไปหมูกระทะ มีคนพูดว่า \"เฮ้ย กรรมการล่ะ\" อีกคนตอบว่า \"มีคนชวนแล้วมั้ง\" เสาร์ถัดมา ใบลาป่วยเจ็ดใบได้รับอนุมัติเวลา 6:01 น. เหมือนเดิม แต่ที่สนามไม่มีกรรมการ มีแค่นกหวีดเล็กๆ แขวนไว้ที่เสาประตู กับหมวกช้างครึ่งใบ ซักแล้ว พับเรียบร้อย",
+        "en": "You win 4-3, and go for a barbecue. “Hey, what about the referee?” says somebody. “I expect someone’s asked him,” says somebody else. Next Saturday seven sick notes are approved at 6:01, as always. But there is no referee. A little whistle hangs on the goalpost, with half an elephant hat, washed and neatly folded."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือนกหวีด) ...ฉันนึกว่าเธอชวน",
+            "en": "(holds the whistle) ...I thought YOU’D asked him."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "ally-bank",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกหมวกครึ่งใบ เจอกระดาษแผ่นเล็ก) \"ข้อเท้าหายแล้วครับ ขอบคุณที่มือเบา\"",
+            "en": "(turns the half hat over, and finds a slip of paper) “The ankle’s better. Thank you for your light hand.”"
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดโทรศัพท์) ...หัวหน้า ไม่ได้ลาป่วยนะ ฉันโทรมาชวน",
+            "en": "(dials) ...Boss? No, I’m not off sick. I’m ringing to ask you along."
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.school-football-field"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไส้ติ่ง",
+        "en": "appendix"
+      },
+      {
+        "th": "ลาป่วย",
+        "en": "sick"
+      },
+      {
+        "th": "ใบเหลือง",
+        "en": "yellow card"
+      },
+      {
+        "th": "นกหวีด",
+        "en": "whistle"
+      },
+      {
+        "th": "หัวหน้า",
+        "en": "boss"
+      },
+      {
+        "th": "จุดโทษ",
+        "en": "penalty"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โบนัส",
+        "en": "bonus"
+      },
+      {
+        "th": "ไล่ออก",
+        "en": "sacked"
+      },
+      {
+        "th": "ประชุมด่วน",
+        "en": "urgent meeting"
+      },
+      {
+        "th": "ฟุตบอลโลก",
+        "en": "World Cup"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "over-the-bar": {
+      "th": "ดูรูปเก่าในห้องแต่งตัวให้เต็มใบ แล้วเรียกเขาด้วยเบอร์",
+      "en": "Look at the whole of the old photo, and call him by his number"
+    },
+    "extra-spoon": {
+      "th": "ชวนคนที่ไม่เคยมีใครชวน",
+      "en": "Ask the one nobody ever asks"
+    },
+    "seven-operations": {
+      "th": "ป่วยให้สุดทาง ต่อหน้าทั้งบริษัท",
+      "en": "Be as ill as you can, in front of the entire firm"
+    },
+    "your-card": {
+      "th": "แกล้งป่วยหมู่ แต่ยังไม่ทันจะเนียน",
+      "en": "Fake it together, but not too well"
+    },
+    "approved-6-01": {
+      "th": "คนที่ไม่มีใครชวน มักเป็นคนที่ทุกคนนึกว่ามีคนชวนแล้ว",
+      "en": "The ones nobody asks are the ones we all think somebody else has asked"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-fake-sick-leave-ward",
+    "line": {
+      "th": "คืนนั้นท้องคุณปวดขึ้นมาจริงๆ ข้างขวา คุณโทรลาป่วย คราวนี้ไม่มีใครเชื่อสักคน",
+      "en": "That night your stomach really begins to hurt. On the right. You call in sick. This time nobody believes you"
+    }
+  }
+}

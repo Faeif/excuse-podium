@@ -101,6 +101,9 @@ function availableWriters(env: ApiEnv, prompt: AiPrompt, http: typeof fetch) {
   ]
 }
 
+/** The names of our own fields and the marks around a player's words are never for a player to read. */
+const OUR_OWN_WORDS = /<\/?PLAYER_\w+>|\s*\bplayerName\b/g
+
 /** Asks each configured AI in turn. Nothing when none is configured or none gave a usable reply. */
 export async function askAi<T>(input: {
   env: ApiEnv
@@ -112,7 +115,7 @@ export async function askAi<T>(input: {
 }): Promise<T | null> {
   for (const write of availableWriters(input.env, input.prompt, input.fetchFn ?? fetch)) {
     try {
-      const raw = await write(input.messages)
+      const raw = (await write(input.messages)).replace(OUR_OWN_WORDS, '')
       return input.read(JSON.parse(raw.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')))
     } catch (error) {
       input.onFailure(error instanceof Error ? error.name : 'unknown')

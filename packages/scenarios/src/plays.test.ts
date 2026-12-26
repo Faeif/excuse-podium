@@ -30,5 +30,13 @@ describe('a story written as a play', () => {
       play?.th.story.endings.map((ending) => `e-${ending.id}`),
     )
     expect(page.endings.filter(({ secret }) => secret)).toHaveLength(1)
+    expect(page.chapters[0]?.leadLineTh).not.toBe('')
+    const firstScene = play?.th.story.scenes[0]
+    const lastLine = firstScene?.lines.at(-1)?.say ?? ''
+    const prompt = firstScene?.after.kind === 'ask' ? firstScene.after.prompt : ''
+    expect(
+      lastLine.includes(page.chapters[0]?.leadLineTh ?? '___') ||
+        page.chapters[0]?.leadLineTh === prompt,
+    ).toBe(true)
   })
 })

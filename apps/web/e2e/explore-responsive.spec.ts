@@ -4,7 +4,7 @@ import { CATALOG_SEASON_METADATA } from '../../../packages/scenarios/src/catalog
 import { getSoloStory, loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
 import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
 import { items, serveCatalog } from './catalog-fixture.ts'
-import { readUntilAnswer, setPace } from './solo-fixture.ts'
+import { answers, next, readUntilAnswer, setPace } from './solo-fixture.ts'
 
 const shot = (page: Page, name: string) =>
   process.env.SHOT_DIR &&
@@ -68,6 +68,22 @@ test('an answer typed on the episodes page waits at the first question of the st
   await expect(page.getByText(asked.replaceAll('\u2060', '').slice(0, 12)).first()).toBeVisible()
   await expect(page.getByRole('textbox')).toHaveValue('แมวกินไปแล้วครับ')
   await page.getByRole('button', { name: 'แถเลย' }).click()
-  await readUntilAnswer(page)
+  const skip = page.getByRole('button', { name: 'ข้ามบทพูด' })
+  const advance = async () => {
+    const decision = answers(page).first()
+    await next(page).or(decision).first().waitFor()
+    while (await next(page).isVisible()) {
+      await ((await skip.isVisible()) ? skip : next(page)).click()
+      await next(page).or(decision).first().waitFor()
+    }
+  }
+  await advance()
+  // Rewritten stories only ask for free speech on some scenes; walk to the next one and ensure the first answer was spent.
+  for (let step = 0; step < 8 && !(await page.getByRole('textbox').isVisible()); step++) {
+    const answer = await answers(page).first().elementHandle()
+    await answer?.click()
+    await answer?.waitForElementState('hidden')
+    await advance()
+  }
   await expect(page.getByRole('textbox')).toHaveValue('')
 })

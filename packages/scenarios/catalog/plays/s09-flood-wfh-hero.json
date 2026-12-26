@@ -1,0 +1,3142 @@
+{
+  "title": {
+    "th": "ฮีโร่น้ำท่วม ไข้สามสิบเก้า",
+    "en": "The Flood Hero With a Temperature"
+  },
+  "tagline": {
+    "th": "คุณลาป่วยไปซื้อก๋วยเตี๋ยว แล้วออกข่าวเป็นฮีโร่",
+    "en": "You call in sick, go out for noodles, and end up on the news as a hero"
+  },
+  "synopsis": {
+    "th": "น้ำท่วมทั้งเมือง คุณลาป่วยไข้สามสิบเก้า แต่ตัวจริงลุยน้ำถึงเอวไปซื้อก๋วยเตี๋ยว แล้วกล้องข่าวก็หันมา ส่วนชั้นสามของบริษัท ไฟเปิดค้างมาสองคืนแล้ว",
+    "en": "The city is flooded. You called in sick, but you’re waist-deep in the street, out for noodles, when a news camera finds you. And on your office’s third floor a light has been on for two nights."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "boss-sompong",
+      "name": {
+        "th": "คุณสมร ประธานบริษัท",
+        "en": "Samorn, the President"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "ประธานบริษัทลิฟต์ ประชุมจากห้องนั่งเล่นที่เรียบร้อยเกินไปนิด",
+        "en": "President of a lift company. Holds her meetings from a living room that is a little too tidy"
+      },
+      "secret": {
+        "th": "บอกทุกคนว่าสบายดี วันละสิบเก้ารอบ",
+        "en": "Tells everybody that she is fine, nineteen times a day"
+      }
+    },
+    {
+      "id": "ally-som",
+      "name": {
+        "th": "เจ้าส้ม",
+        "en": "Som the Cat"
+      },
+      "portrait": "avatar.x1-cat",
+      "about": {
+        "th": "แมวส้มหูกระต่าย ลอยน้ำมาบนห่วงยางรูปจระเข้",
+        "en": "An orange cat with a bow tie. Came floating along on an inflatable crocodile"
+      },
+      "secret": {
+        "th": "ขึ้นไปนอนบนหัวใคร คนนั้นจะกลายเป็นข่าว",
+        "en": "Whoever’s head it sleeps on ends up on the news"
+      }
+    },
+    {
+      "id": "gossip-keng",
+      "name": {
+        "th": "เก่ง ลุยข่าว",
+        "en": "Keng, On the Spot"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "นักข่าวภาคสนาม พูดเร็วกว่าน้ำขึ้น ทุกอย่างคือ \"นาทีชีวิต\"",
+        "en": "A reporter in the field. Talks faster than the water rises. To him every minute is a matter of life and death"
+      },
+      "secret": {
+        "th": "แม่เขาดูข่าวทุกคืน เพื่อเช็กว่าลูกใส่เสื้อกันฝน",
+        "en": "His mother watches every night, to see if he is wearing his raincoat"
+      }
+    },
+    {
+      "id": "hr-jinda",
+      "name": {
+        "th": "พี่กนก ก๋วยเตี๋ยวเรือ",
+        "en": "Kanok’s Boat Noodles"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "อดีตฝ่ายบุคคล ตอนนี้ขายก๋วยเตี๋ยวบนเรือจริงๆ ร้านเดียวในเมืองที่น้ำท่วมไม่ได้",
+        "en": "Used to run HR. Now she sells noodles from a real boat, the only shop in town that cannot be flooded"
+      },
+      "secret": {
+        "th": "ยังนับรองเท้าหน้าตึกเก่าทุกเช้า ด้วยความเคยชิน",
+        "en": "Still counts the shoes outside her old office every morning, out of habit"
+      }
+    },
+    {
+      "id": "ally-mint",
+      "name": {
+        "th": "มิ้นท์",
+        "en": "Mint"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "เพื่อนร่วมงาน ซื่อจนน่าเป็นห่วง เชื่อว่าคุณป่วยจริง",
+        "en": "A colleague. Alarmingly honest. Believes that you are really ill"
+      },
+      "secret": {
+        "th": "ว่ายน้ำไม่เป็น แต่ไม่ได้บอกใคร",
+        "en": "Cannot swim, and has not mentioned it"
+      }
+    },
+    {
+      "id": "mechanic-toh",
+      "name": {
+        "th": "ช่างโต",
+        "en": "Toh the Mechanic"
+      },
+      "portrait": "character.moto-rider",
+      "about": {
+        "th": "ช่างลิฟต์ น้ำท่วมแบบนี้ติดอยู่ที่โรงพยาบาล เฝ้าลิฟต์ให้คนไข้ คุยผ่านวิทยุ",
+        "en": "The lift mechanic. He is minding the lifts at the hospital until the water goes down, and talks by radio"
+      },
+      "secret": {
+        "th": "ฟังออกว่าลิฟต์ตัวไหนเหงา",
+        "en": "Can hear when a lift is lonely"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "legend",
+      "label": {
+        "th": "ตำนานฮีโร่",
+        "en": "The legend grows"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อเรื่องของคุณใหญ่ขึ้นทุกครั้งที่เล่า",
+        "en": "Rises each time your story gets bigger"
+      }
+    },
+    {
+      "id": "window",
+      "label": {
+        "th": "ใกล้ไฟชั้นสาม",
+        "en": "Closer to the light"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อสนใจคนจริงมากกว่ากล้อง",
+        "en": "Rises when you care about somebody real, not the camera"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "water",
+      "name": {
+        "th": "ประชุมเช้า น้ำถึงเอว",
+        "en": "The morning meeting, waist-deep"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีทุกคน ฉันอยู่บ้าน สบายดีมาก ...ใครยังไม่เปิดกล้อง",
+            "en": "Good morning. I’m at home, and perfectly fine. ...Whose camera is off?"
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "loud",
+              "gap": "long"
+            },
+            "card": {
+              "th": "วันที่สามของน้ำท่วม 9:00 น.",
+              "en": "Day three of the flood, 9 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในจอมีสิบเก้าช่อง ช่องของคุณเป็นรูปหมอน เมื่อเช้าคุณพิมพ์บอกทุกคนว่าไข้ขึ้นสามสิบเก้า ลุกไม่ไหว ตอนนี้คุณยืนอยู่กลางถนน น้ำถึงเอว",
+            "en": "There are nineteen squares on the screen. Yours shows a pillow. This morning you wrote that you had a temperature of thirty-nine and could not get up. You are standing in the middle of the road, up to your waist in water."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พักเยอะๆ นะ! ...เอ๊ะ ทำไมหมอนมีเสียงน้ำ",
+            "en": "Get lots of rest! ...Hang on. Why does your pillow splash?"
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นิ้วเปียกของคุณลื่นไปโดนปุ่มเปิดกล้อง ข้างหลังคุณ จระเข้ตัวหนึ่งลอยผ่านไปช้าๆ มีแมวส้มใส่หูกระต่ายนั่งอยู่บนหลัง",
+            "en": "Your wet thumb slips and switches the camera on. Slowly a crocodile floats past behind you. An orange cat in a bow tie is sitting on its back."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "tense",
+            "stand": [
+              {
+                "who": "ally-som",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สิบแปดหน้าเอียงคอพร้อมกัน",
+          "en": "Eighteen heads tilt to one side."
+        },
+        "options": [
+          {
+            "id": "virtual",
+            "label": {
+              "th": "ฉากหลังเสมือน ...ชุดใหม่ ชื่อ \"ธรรมชาติ\"",
+              "en": "It’s a virtual background. ...The new “Nature” one"
+            },
+            "next": "noodle",
+            "reply": {
+              "say": {
+                "th": "สมจริงดี ...ของฉันก็ชุดใหม่เหมือนกัน",
+                "en": "Very lifelike. ...Mine’s new, too."
+              },
+              "who": "boss-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "fever-dream",
+            "label": {
+              "th": "เห็นจระเข้เหมือนกันเหรอ นึกว่าไข้ขึ้น",
+              "en": "You can see it, too? I thought it was the fever"
+            },
+            "next": "noodle",
+            "reply": {
+              "say": {
+                "th": "ไข้สูงจนคนอื่นเห็นด้วยเลยเหรอ!!",
+                "en": "It’s so high that other people can see it?!"
+              },
+              "who": "ally-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hang-up",
+            "label": {
+              "th": "(ปิดกล้อง) ...สัญญาณไม่ดี",
+              "en": "(camera off) ...Bad signal"
+            },
+            "next": "noodle",
+            "reply": {
+              "say": {
+                "th": "ก่อนจอดับ คุณทันเห็นนาฬิกาข้างหลังคุณสมร สิบโมงสิบนาที แต่ตอนนี้เพิ่งเก้าโมง",
+                "en": "Just before the screen goes dark you notice the clock behind Samorn. It says ten past ten. It is only nine."
+              }
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "croc",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "จระเข้เป่าลม",
+            "en": "The inflatable crocodile"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ห่วงยางเด็ก ที่คอมีป้าย \"ของโรงแรมบันไดเลื่อนรุ่งเรือง ห้ามนำออกจากสระ\"",
+            "en": "A child’s float. There is a tag round its neck: “Property of the Rising Escalator Hotel. Do not remove from pool”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "noodle",
+      "name": {
+        "th": "ร้านเดียวที่ยังเปิด",
+        "en": "The only shop still open"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เส้นเล็กน้ำใส ไม่งอก ...รองเท้าไปไหนข้างนึงคะ",
+            "en": "Thin noodles, clear soup, no bean sprouts. ...Where’s your other shoe?"
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่กนก! ...ลอยไปตั้งแต่ปากซอย",
+            "en": "Kanok! ...It floated off at the end of the lane."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มัดหนังยางสามรอบ สองถุง) ถุงนี้ของคุณ อีกถุง ฝากไปที่ตึกเราหน่อยได้ไหม ชั้นสาม",
+            "en": "(three rubber bands round each of two bags) This one’s yours. Could you take the other to our old building? The third floor."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟเปิดมาสองคืนแล้วค่ะ พี่นับดู ไม่มีรองเท้าคู่ไหนเดินออกมาเลย",
+            "en": "There’s been a light on for two nights. I’ve been counting. No shoes have come out."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery",
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ทุกคนกลับบ้านหมดแล้วนะ อยู่ในจอครบสิบเก้าคน",
+            "en": "But everybody went home. There were nineteen of us on the screen."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนในจออยู่ที่ไหนก็ได้ค่ะ",
+            "en": "People on a screen could be anywhere."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถุงก๋วยเตี๋ยวสองถุงอุ่นอยู่ในมือ น้ำสูงขึ้นอีกหนึ่งนิ้ว",
+          "en": "You are holding two warm bags. The water has come up another inch."
+        },
+        "options": [
+          {
+            "id": "go-now",
+            "label": {
+              "th": "(ชูสองถุงขึ้นเหนือหัว) ไปเลย",
+              "en": "(lifts both bags over your head) I’m off"
+            },
+            "next": "camera",
+            "reply": {
+              "say": {
+                "th": "น้ำใสนะคะ อย่าให้กลายเป็นน้ำขุ่น",
+                "en": "It’s clear soup. Keep it that way."
+              },
+              "who": "hr-jinda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "who-is-it",
+            "label": {
+              "th": "พี่คิดว่าเป็นใคร",
+              "en": "Who do you think it is?"
+            },
+            "next": "camera",
+            "reply": {
+              "say": {
+                "th": "คนที่ไม่ยอมบอกใครค่ะ ...ตึกนั้นมีเยอะ",
+                "en": "Somebody who won’t say so. ...There are plenty of those in that building."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "eat-mine",
+            "label": {
+              "th": "ขอกินถุงตัวเองก่อนได้ไหม",
+              "en": "May I eat mine first?"
+            },
+            "next": "camera",
+            "reply": {
+              "say": {
+                "th": "ได้ค่ะ กินไปลอยไป ร้านเราไม่มีโต๊ะ",
+                "en": "Go ahead. Eat while you float. We haven’t got tables."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "till",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปข้างหม้อ",
+            "en": "A photo next to the pot"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "คุณวีระนั่งแช่เท้าในน้ำ ยิ้มกว้าง ข้างหลังเขียนว่า \"วันแรกที่พื้นเดินเองอีกครั้ง\"",
+            "en": "Weera, dangling his feet in the flood, with a huge smile. On the back: “The floor is moving again!”"
+          },
+          "act": "look"
+        }
+      ],
+      "deals": [
+        {
+          "id": "take-bag",
+          "who": "hr-jinda",
+          "reply": {
+            "say": {
+              "th": "ฝากด้วยนะคะ ...อย่าเพิ่งถามชื่อเขา ถามว่าหิวไหมก่อน",
+              "en": "Thank you. ...Don’t start by asking who they are. Ask if they’re hungry."
+            },
+            "who": "hr-jinda",
+            "pose": "neutral"
+          },
+          "gives": "second-bag",
+          "change": {
+            "window": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "name": {
+        "th": "นาทีชีวิต",
+        "en": "A matter of life and death"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "แมวส้มกระโดดจากหลังจระเข้ ขึ้นมาบนหัวคุณ คุณยืนชูถุงสองข้าง มีแมวเป็นหมวก แสงไฟสว่างวาบเข้าหน้า",
+            "en": "The orange cat jumps off the crocodile and on to your head. There you stand, a bag in each hand and a cat for a hat. A bright light hits your face."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-som",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาทีชีวิตครับคุณผู้ชม! พลเมืองดีลุยน้ำเชี่ยว ช่วยแมวหนึ่งตัว พร้อมเสบียงผู้ประสบภัย!",
+            "en": "A matter of life and death, ladies and gentlemen! A brave citizen is wading through the torrent, with a rescued cat, and food for the victims!"
+          },
+          "who": "gossip-keng",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้ำนิ่งสนิท มีใบไม้ใบหนึ่งลอยอยู่กับที่",
+            "en": "The water is perfectly still. A single leaf floats on it, going nowhere."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "music": "playful",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นไมค์) คุณทำแบบนี้มากี่ชีวิตแล้วครับ!",
+            "en": "(holds out the microphone) How many lives does that make?"
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์จ่ออยู่ตรงคาง แมวหาวใส่กล้อง หัวหน้าคุณมีทีวี",
+          "en": "The microphone is right under your chin. The cat yawns at the camera. Your boss has a television."
+        },
+        "options": [
+          {
+            "id": "just-noodles",
+            "label": {
+              "th": "ฉันแค่ออกมาซื้อก๋วยเตี๋ยว",
+              "en": "I only came out for noodles"
+            },
+            "next": "share",
+            "reply": {
+              "say": {
+                "th": "ถ่อมตัวครับคุณผู้ชม! ฮีโร่ตัวจริงมักจะถ่อมตัว!",
+                "en": "How modest! Ladies and gentlemen, true heroes always are!"
+              },
+              "who": "gossip-keng",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 1,
+              "window": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "lost-count",
+            "label": {
+              "th": "เลิกนับไปแล้ว ตั้งแต่เมื่อคืน",
+              "en": "I stopped counting last night"
+            },
+            "next": "share",
+            "reply": {
+              "say": {
+                "th": "เลิกนับ! (เสียงสั่น) ทีมงานครับ ขอทิชชู่",
+                "en": "Stopped counting! (his voice breaks) Somebody give me a tissue."
+              },
+              "who": "gossip-keng",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "legend": 4
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "not-my-face",
+            "label": {
+              "th": "(เอาแมวบังหน้า) ห้ามถ่ายหน้า ลาป่วยอยู่",
+              "en": "(hides behind the cat) Not my face. I’m off sick"
+            },
+            "next": "share",
+            "reply": {
+              "say": {
+                "th": "ป่วยด้วย! ป่วยแล้วยังออกมาช่วย!",
+                "en": "And ill, too! Ill, and still out here helping!"
+              },
+              "who": "gossip-keng",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "share",
+      "name": {
+        "th": "เรื่องโตเร็วกว่าน้ำ",
+        "en": "The story rises faster than the water"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเดินไปได้สองร้อยเมตร โทรศัพท์สั่น \"ฮีโร่ช่วยแมว\" สามร้อยเมตร \"ฮีโร่ช่วยแมวสามตัว\" ห้าร้อยเมตร \"ฮีโร่ช่วยเด็กจากปากจระเข้\"",
+            "en": "You walk two hundred metres, and your phone buzzes. “Hero saves cat.” Three hundred metres: “Hero saves three cats.” Five hundred: “Hero snatches child from jaws of crocodile”."
+          },
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จระเข้มันเป่าลม...",
+            "en": "The crocodile was inflatable..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากบนเรือ) ขึ้นมาครับ! สตูดิโอรออยู่! ออกสดบ่ายโมง!",
+            "en": "(from his boat) Get in! They’re waiting for you in the studio! You’re live at one!"
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกฝั่งหนึ่งของถนน ไกลออกไปสามช่วงตึก มีหน้าต่างชั้นสามบานหนึ่งสว่างอยู่กลางวันแสกๆ",
+            "en": "On the other side of the road, three blocks away, a window on the third floor is lit up in broad daylight."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เรือข่าวไปทางซ้าย ไฟชั้นสามอยู่ทางขวา ก๋วยเตี๋ยวกำลังเย็น",
+          "en": "The news boat is going left. The light is on the right. The noodles are getting cold."
+        },
+        "options": [
+          {
+            "id": "to-studio",
+            "label": {
+              "th": "(ขึ้นเรือ) แป๊บเดียวนะ",
+              "en": "(climbs aboard) Only for a minute"
+            },
+            "next": "studio",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว",
+                "en": "Meow."
+              },
+              "who": "ally-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 3
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "keep-wading",
+            "label": {
+              "th": "ไม่ว่าง มีของต้องไปส่ง",
+              "en": "Can’t. I’ve got a delivery"
+            },
+            "next": "tub",
+            "reply": {
+              "say": {
+                "th": "ภารกิจลับครับคุณผู้ชม!!",
+                "en": "A secret mission, ladies and gentlemen!"
+              },
+              "who": "gossip-keng",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "lend-croc",
+            "label": {
+              "th": "เอาจระเข้ไปออกแทนได้ไหม",
+              "en": "Could the crocodile go instead?"
+            },
+            "next": "tub",
+            "reply": {
+              "say": {
+                "th": "(คิดจริงจัง) ...มันพูดได้ไหมครับ",
+                "en": "(thinks it over) ...Can it talk?"
+              },
+              "who": "gossip-keng",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 1,
+              "window": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "studio",
+      "name": {
+        "th": "ออกสด บ่ายโมง",
+        "en": "Live at one"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่างแต่งหน้าทาโคลนเพิ่มให้คุณ เพราะโคลนจริงดูไม่จริงพอ บนจอข้างหลังมีภาพวาดคุณอุ้มช้าง",
+            "en": "Make-up puts more mud on you; the real mud did not look real enough. On the screen behind you there is a drawing of you, carrying an elephant."
+          },
+          "stage": {
+            "cut": "static",
+            "music": "epic",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "beams",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "และในสายตอนนี้ หัวหน้าของฮีโร่ครับ! คุณสมร!",
+            "en": "And now, on the line: our hero’s boss! Samorn!"
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "bang",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ภูมิใจมาก ไข้สามสิบเก้ายังออกไปช่วยคน ...ฉันดูอยู่ที่บ้าน กินแซลมอนอยู่",
+            "en": "I’m so proud. A temperature of thirty-nine, and still out saving lives. ...I’m watching from home. I’m having salmon."
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในสายมีเสียง ครืด... ครืด... ปี๊บ คุณรู้จักเสียงนี้ เครื่องพิมพ์ชั้นสามตอนเพิ่งตื่น",
+            "en": "There is a noise on the line. Grrr... Grrr... Beep. You know that noise. It is the printer on the third floor, waking up."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "music": "mystery",
+            "effects": [
+              {
+                "id": "idea"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งประเทศฟังอยู่ คุณสมรยังอยู่ในสาย",
+          "en": "The whole country is listening. Samorn is still on the line."
+        },
+        "options": [
+          {
+            "id": "salmon",
+            "label": {
+              "th": "แซลมอนอร่อยไหม",
+              "en": "How’s the salmon?"
+            },
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "...นุ่มมาก (เสียงท้องร้อง) นั่น... นั่นหมาข้างบ้าน",
+                "en": "...Very tender. (a stomach growls) That... That was next door’s dog."
+              },
+              "who": "boss-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "elephant",
+            "label": {
+              "th": "ช้างหนักกว่าที่คิดนะ",
+              "en": "The elephant was heavier than it looks"
+            },
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "ช้าง! ยืนยันแล้วครับว่ามีช้าง!!",
+                "en": "An elephant! We can confirm the elephant!"
+              },
+              "who": "gossip-keng",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 4
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "not-ill",
+            "label": {
+              "th": "คุณสมร... ฉันไม่ได้ป่วย",
+              "en": "Samorn... I’m not ill"
+            },
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปสองวินาที) ...ฉันก็ไม่ได้กินแซลมอน (สายตัด)",
+                "en": "(two seconds of silence) ...I’m not having salmon. (the line goes dead)"
+              },
+              "who": "boss-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 4
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "boss-sompong",
+          "believed": {
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "...เธอพูดเหมือนคนที่เห็นไฟ (รีบวางสาย)",
+                "en": "...You sound like somebody who has seen a light. (hangs up quickly)"
+              },
+              "who": "boss-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 3
+            }
+          },
+          "doubted": {
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "พูดเพ้อแล้ว ไข้ขึ้นแน่ๆ ไปนอน!",
+                "en": "You’re raving. It’s the fever. Go to bed!"
+              },
+              "who": "boss-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tub",
+      "name": {
+        "th": "ทางขวา",
+        "en": "To the right"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "น้ำถึงอก แมวย้ายจากหัวขึ้นไปนั่งบนถุงก๋วยเตี๋ยว เพราะอุ่นกว่า",
+            "en": "The water is up to your chest. The cat has moved from your head to the bag of noodles, which is warmer."
+          },
+          "stage": {
+            "music": "chill",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-som",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ซ่า) ฮัลโหล มีใครอยู่แถวตึกเราไหมครับ ผมอยู่โรงพยาบาล ไปไหนไม่ได้",
+            "en": "(crackling) Hello? Is anybody near our building? I’m at the hospital, and I can’t get away."
+          },
+          "who": "mechanic-toh",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "mystery",
+            "voice": {
+              "through": "radio",
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์ดับหมดแล้ว แต่ทุกสองชั่วโมง มีคนกดปุ่มเรียกลิฟต์ที่ชั้นสาม กดครั้งเดียว เบาๆ เหมือนไม่อยากรบกวน",
+            "en": "The lifts are off. But every two hours somebody presses the button on the third floor. Only once, very gently, as if they didn’t want to be a bother."
+          },
+          "who": "mechanic-toh",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "radio",
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "วิทยุของช่างโตอยู่ในกระเป๋าเสื้อกันฝนคุณ ตั้งแต่เมื่อไรก็ไม่รู้",
+          "en": "Toh’s radio is in the pocket of your raincoat. You have no idea since when."
+        },
+        "options": [
+          {
+            "id": "on-my-way",
+            "label": {
+              "th": "กำลังไป เหลืออีกสองช่วงตึก",
+              "en": "I’m on my way. Two more blocks"
+            },
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณครับ ถ้าลิฟต์เปิดได้ ผมจะเปิดรอให้",
+                "en": "...Thank you. If I could, I’d hold the doors for you."
+              },
+              "who": "mechanic-toh",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "ghost",
+            "label": {
+              "th": "ผีหรือเปล่า",
+              "en": "Could it be a ghost?"
+            },
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "ผีไม่กดปุ่มครับ ผีทะลุประตู คนเท่านั้นที่รอ",
+                "en": "Ghosts don’t press buttons. They walk through the doors. Only people wait."
+              },
+              "who": "mechanic-toh",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 1,
+              "legend": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-who-presses",
+            "label": {
+              "th": "กดแบบเบาๆ... ช่างโตรู้ใช่ไหมว่าใคร",
+              "en": "Very gently... You know who it is, don’t you?"
+            },
+            "next": "mint",
+            "reply": {
+              "say": {
+                "th": "ผมรู้แค่ว่า มีคนเดียวในตึกที่กดปุ่มแรงมาตลอดสามสิบปี ...แล้วสองวันนี้ไม่มีใครกดแรงเลย",
+                "en": "All I know is that for thirty years one person in that building has hit the button hard. ...These two days nobody has."
+              },
+              "who": "mechanic-toh",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mint",
+      "name": {
+        "th": "กะละมังซักผ้า",
+        "en": "The washtub"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "เจอแล้ว! (อยู่ในกะละมังซักผ้า พายด้วยทัพพี) เอายามาให้!",
+            "en": "Found you! (in a washtub, paddling with a ladle) I’ve brought your medicine!"
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-mint",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 4,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 75,
+                    "y": 10,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.7,
+                    "x": 70,
+                    "y": 6,
+                    "size": 100
+                  },
+                  {
+                    "at": 1,
+                    "x": 72,
+                    "y": 9,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไปที่ห้องเธอมา เคาะอยู่ชั่วโมงนึง นึกว่าสลบไปแล้ว... (ตาแดง)",
+            "en": "I went to your place. I knocked for an hour. I thought you’d passed out... (her eyes are red)"
+          },
+          "who": "ally-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในกะละมังมีโจ๊กหนึ่งกระติก ยาลดไข้สามแบบ กับชูชีพเด็กหนึ่งตัวที่เธอใส่อยู่ เธอว่ายน้ำไม่เป็น",
+            "en": "In the tub there is a flask of porridge, three kinds of fever medicine, and a child’s life jacket, which she has on. She cannot swim."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอเอามืออังหน้าผากคุณ หน้าผากคุณเย็นเฉียบ",
+          "en": "She puts her hand on your forehead. It is as cold as a fish."
+        },
+        "options": [
+          {
+            "id": "sorry-mint",
+            "label": {
+              "th": "ฉันไม่ได้ป่วย ฉันแค่อยากอยู่คนเดียวสักวัน ...ขอโทษนะ",
+              "en": "I’m not ill. I only wanted a day to myself. ...I’m sorry"
+            },
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "(ตีคุณด้วยทัพพี เบามาก) ...งั้นคราวหน้าบอกว่าอยากอยู่คนเดียว ฉันจะได้ไม่ต้องลอยมา",
+                "en": "(hits you with the ladle, very gently) ...Then say that next time. And I shan’t have to float all this way."
+              },
+              "who": "ally-mint",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "cured",
+            "label": {
+              "th": "หายแล้ว! น้ำท่วมช่วยลดไข้",
+              "en": "I’m cured! The flood brought it down"
+            },
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "จริงเหรอ!! ต้องบอกหมอ!",
+                "en": "Really?! We must tell a doctor!"
+              },
+              "who": "ally-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "come-along",
+            "label": {
+              "th": "ขึ้นหลังจระเข้มา ไปส่งก๋วยเตี๋ยวด้วยกัน",
+              "en": "Get on the crocodile. We’re delivering noodles"
+            },
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "(กอดคอจระเข้แน่น) ...มันดุไหม",
+                "en": "(clings to its neck) ...Does it bite?"
+              },
+              "who": "ally-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "ally-mint",
+          "believed": {
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "(เช็ดตา) ...เชื่อก็ได้ โจ๊กเก็บไว้ให้ใครก็ได้ที่หิวกว่านะ",
+                "en": "(wipes her eyes) ...All right, I believe you. We’ll keep the porridge for whoever needs it more."
+              },
+              "who": "ally-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 3
+            }
+          },
+          "doubted": {
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "อาการเพ้อขั้นที่สอง ในอินเทอร์เน็ตบอกแบบนี้เลย",
+                "en": "Stage two: confusion. It’s just what they say on the internet."
+              },
+              "who": "ally-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shelter",
+      "name": {
+        "th": "ศูนย์พักพิงโรงยิม",
+        "en": "The shelter in the gym"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "สองร้อยคนลุกขึ้นปรบมือ มีป้ายผ้าเขียนว่า \"ต้อนรับวีรชนผู้แบกช้าง\" ใครสักคนขอให้คุณเซ็นชื่อบนเรือ",
+            "en": "Two hundred people get up and clap. A banner says: “Welcome to the Hero Who Carried the Elephant”. Somebody asks you to autograph a boat."
+          },
+          "stage": {
+            "cut": "curtain",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "ห้าโมงเย็น",
+              "en": "5 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คำถามจากทางบ้านครับ ฮีโร่กลัวอะไรบ้าง!",
+            "en": "A question from a viewer! What is a hero afraid of?"
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กผู้หญิงคนหนึ่งดึงแขนเสื้อคุณ เธอไม่ได้ถามเรื่องช้าง \"ไฟตรงโน้นน่ะ เขาทำแบบนี้ทุกคืนเลย\" เธอเปิดปิดไฟฉาย สั้น สั้น สั้น ยาว",
+            "en": "A little girl pulls at your sleeve. It is not about the elephant. “That light over there,” she says. “It does this every night.” She switches her torch on and off: short, short, short, long."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery",
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เวทีพร้อม ไมค์พร้อม ข้างนอกเริ่มมืด",
+          "en": "The stage is ready, and so is the microphone. Outside it is getting dark."
+        },
+        "options": [
+          {
+            "id": "take-stage",
+            "label": {
+              "th": "(ขึ้นเวที) เรื่องมันเริ่มจากช้างตัวหนึ่ง...",
+              "en": "(goes on stage) It all began with an elephant..."
+            },
+            "next": "dusk",
+            "reply": {
+              "say": {
+                "th": "พอคุณเล่าจบ มีช้างสามตัว เครื่องบินหนึ่งลำ และทุกคนร้องไห้",
+                "en": "By the time you finish there are three elephants and an aeroplane, and everybody is in tears."
+              }
+            },
+            "change": {
+              "legend": 5
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "borrow-torch",
+            "label": {
+              "th": "ขอยืมไฟฉายหน่อยได้ไหม",
+              "en": "May I borrow your torch?"
+            },
+            "next": "dusk",
+            "reply": {
+              "say": {
+                "th": "เธอยื่นให้ทันที \"เอาไปเลย หนูไม่กลัวมืด ...กลัวนิดเดียว\"",
+                "en": "She gives it to you at once. “Take it. I’m not afraid of the dark. ...Only a bit.”"
+              }
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "real-list",
+            "label": {
+              "th": "ใครในนี้ยังหาคนที่บ้านไม่เจอ ยกมือ",
+              "en": "Who here is still looking for somebody? Hands up"
+            },
+            "next": "dusk",
+            "reply": {
+              "say": {
+                "th": "(ลดไมค์ลง) ...เอาจริงเหรอครับ",
+                "en": "(lowers the microphone) ...You mean it?"
+              },
+              "who": "gossip-keng",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 2,
+              "legend": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "board",
+          "asset": "prop.pinboard",
+          "name": {
+            "th": "กระดานตามหาคน",
+            "en": "The board of missing people"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "พนักงานบริษัทลิฟต์ติดชื่อตัวเองครบสิบแปดคน \"ปลอดภัยดี\" มีช่องหนึ่งว่างอยู่ ไม่มีใครสังเกต เพราะทุกคนคิดว่าคนอื่นถามแล้ว",
+            "en": "Eighteen people from the lift company have put up their names: “Safe”. One space is empty. Nobody noticed, because everybody thought that somebody else had asked"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "name": {
+        "th": "ใต้หน้าต่าง",
+        "en": "Under the window"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "ตึกบริษัทเหมือนเรือที่จอดผิดที่ น้ำท่วมถึงครึ่งประตูล็อบบี้ ทุกบานมืด ยกเว้นชั้นสาม",
+            "en": "Your office looks like a ship moored in the wrong place. The water is halfway up the lobby doors. Every window is dark, except one on the third floor."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สั้น สั้น สั้น ยาว ...เงาคนยืนอยู่หลังม่าน แล้วก็นั่งลง เหมือนเหนื่อย",
+            "en": "Short, short, short, long. ...Behind the curtain somebody is standing. Then the shadow sits down, as if it were tired."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พายเรือตามมาคนเดียว ไม่มีไฟ ไม่มีทีมงาน) ...ผมปิดกล้องอยู่ครับ แค่อยากรู้ว่าคุณจะไปไหน",
+            "en": "(has rowed after you, alone, without lights or a crew) ...The camera’s off. I only wanted to see where you were going."
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทางขึ้นมีสองทาง ล็อบบี้ที่น้ำครึ่งประตู หรือบันไดหนีไฟด้านหลัง",
+          "en": "There are two ways up: the flooded lobby, and the fire stairs at the back."
+        },
+        "options": [
+          {
+            "id": "via-lobby",
+            "label": {
+              "th": "(มุดเข้าล็อบบี้) ชูถุงไว้!",
+              "en": "(dives into the lobby) Keep the bag up!"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว!!",
+                "en": "MEOW!"
+              },
+              "who": "ally-som",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 1,
+              "window": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "via-stairs",
+            "label": {
+              "th": "(อ้อมไปบันไดหนีไฟ) ขั้นที่เจ็ดมันสึก ระวัง",
+              "en": "(goes round to the fire stairs) Mind the seventh step. It’s worn"
+            },
+            "next": "steps",
+            "reply": {
+              "say": {
+                "th": "คุณรู้จักตึกนี้ดีนะครับ",
+                "en": "You know this building well."
+              },
+              "who": "gossip-keng",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "camera-on",
+            "label": {
+              "th": "เปิดกล้องเลย เก่ง ตอนจบของฮีโร่ต้องมีคนเห็น",
+              "en": "Turn it on, Keng. A hero needs an audience for the finale"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "(ไฟแดงติด) นาทีชีวิตครับ...",
+                "en": "(the red light goes on) A matter of life and death..."
+              },
+              "who": "gossip-keng",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 4
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้ใต้น้ำ",
+        "en": "The drowned lobby"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าอี้ประชาสัมพันธ์ลอยวนช้าๆ กลางล็อบบี้ ป้ายชื่อเก่าๆ ลอยเป็นฝูง \"ต้น\" \"ต้น\" \"ต้น\"",
+            "en": "The receptionist’s chair is drifting round the lobby in slow circles. A shoal of old name badges floats by: “Ton”, “Ton”, “Ton”."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ซ่า) ผมต่อไฟสำรองให้ได้เที่ยวเดียวครับ ขึ้นอย่างเดียว กดเลย",
+            "en": "(crackling) I can give you emergency power for one ride. Up only. Press it."
+          },
+          "who": "mechanic-toh",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์ตัวที่เก้าลงมารับ ประตูเปิด สี่วินาที มันไม่บ่นเรื่องรองเท้าข้างเดียวของคุณสักคำ",
+            "en": "Lift number nine comes down for you. The doors open for four seconds. It does not say a word about your missing shoe."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "chime"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชั้นสาม ปุ่มเดียวที่ยังมีไฟ",
+          "en": "The third floor. It is the only button still lit."
+        },
+        "options": [
+          {
+            "id": "press-soft",
+            "label": {
+              "th": "(กดเบาๆ หนึ่งครั้ง)",
+              "en": "(presses it once, gently)"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "...แบบนั้นแหละครับ",
+                "en": "...Just like that."
+              },
+              "who": "mechanic-toh",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "selfie",
+            "label": {
+              "th": "(ถ่ายรูปกับลิฟต์) ภารกิจสุดท้าย",
+              "en": "(takes a selfie with the lift) The final mission"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว",
+                "en": "Meow."
+              },
+              "who": "ally-som",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "desk-drawer",
+          "asset": "prop.ring-box",
+          "name": {
+            "th": "ลิ้นชักโต๊ะประชาสัมพันธ์",
+            "en": "The drawer at reception"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลูกอมรสมินต์ถุงใหญ่ เหลือแต่ถุงเปล่า ใครสักคนลงมาเอาไปทั้งหมดก่อนน้ำจะถึง",
+            "en": "A big bag that once held mint sweets. Somebody came down and took them all before the water got here"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "name": {
+        "th": "บันไดธรรมดา",
+        "en": "The ordinary stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ขั้นที่หนึ่งถึงหกจมน้ำ ขั้นที่เจ็ดโผล่พ้นน้ำพอดี แห้งสนิท มีรอยเท้าเปียกเดินลงมาถึงตรงนี้ แล้วเดินกลับขึ้นไป",
+            "en": "Steps one to six are under water. The seventh is just above it, and dry. Wet footprints come down as far as this, and go back up again."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาลงมาดูน้ำ แล้วก็กลับขึ้นไป... กี่รอบแล้วเนี่ย",
+            "en": "They came down to look at the water, and went back up... How many times?"
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นับรอย) ...สิบเก้า",
+            "en": "(counts the footprints) ...Nineteen."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รอยเท้าเป็นรอยส้นสูงข้างหนึ่ง รองเท้าแตะอีกข้างหนึ่ง คนละคู่",
+          "en": "One foot wore a high heel, and the other a slipper. They do not match."
+        },
+        "options": [
+          {
+            "id": "odd-shoes",
+            "label": {
+              "th": "รองเท้าคนละข้าง... ฉันรู้แล้วว่าใคร",
+              "en": "Odd shoes... I know who it is"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "ใครครับ! ...(เอามือปิดปากตัวเอง) ไม่ต้องบอกก็ได้ครับ",
+                "en": "Who?! ...(puts a hand over his own mouth) You needn’t tell me."
+              },
+              "who": "gossip-keng",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "film-steps",
+            "label": {
+              "th": "เก่ง ถ่ายรอยเท้าไว้",
+              "en": "Keng, film the footprints"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "ผม... ขอถ่ายแค่ในหัวได้ไหมครับ",
+                "en": "Could I... just remember them?"
+              },
+              "who": "gossip-keng",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "third",
+      "name": {
+        "th": "ชั้นสาม หลังเครื่องพิมพ์",
+        "en": "The third floor, behind the printer"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเครื่องพิมพ์มีที่นอนพับหนึ่งผืน แปรงสีฟันในแก้วกาแฟ และภาพถ่ายห้องนั่งเล่นขนาดเท่าผนัง นาฬิกาในภาพบอกเวลาสิบโมงสิบนาที",
+            "en": "Behind the printer there is a folding mattress, a toothbrush in a coffee mug, and a photo of a living room as big as the wall. The clock in it says ten past ten."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งหน้าภาพ จัดผม หันมาหาโน้ตบุ๊กที่แบตหมดไปแล้ว) สวัสดีทุกคน ฉันอยู่บ้าน สบายดีมาก...",
+            "en": "(sits in front of the photo, tidies her hair, and turns to a laptop whose battery is dead) Good evening. I’m at home, and perfectly fine..."
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "centre"
+              }
+            ],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอซ้อมประชุมของพรุ่งนี้ บนโต๊ะมีกระดาษห่อลูกอมสิบเอ็ดแผ่น พับเป็นรูปลิฟต์เล็กๆ เรียงแถว",
+            "en": "She is rehearsing tomorrow’s meeting. On the desk are eleven sweet papers, folded into a row of tiny lifts."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เห็นคุณ) ... เธอมาทำอะไรที่บ้านฉัน",
+            "en": "(sees you) ... What are you doing in my house?"
+          },
+          "who": "boss-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยังไม่ยอมลุก ท้องเธอร้องดังมาก",
+          "en": "She will not get up. Her stomach is growling very loudly."
+        },
+        "options": [
+          {
+            "id": "hungry",
+            "label": {
+              "th": "หิวไหม",
+              "en": "Are you hungry?"
+            },
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "... (มองถุงก๋วยเตี๋ยว) ...ใส่ถั่วงอกหรือเปล่า",
+                "en": "... (looks at the bag) ...Are there bean sprouts in it?"
+              },
+              "who": "boss-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "nice-house",
+            "label": {
+              "th": "(ถอดรองเท้าข้างเดียวที่เหลือ) บ้านสวยนะ",
+              "en": "(takes off your one shoe) You have a lovely home"
+            },
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "(เสียงสั่น) ...เคยสวย",
+                "en": "(her voice shakes) ...It was."
+              },
+              "who": "boss-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hero-here",
+            "label": {
+              "th": "ฮีโร่มาช่วยแล้ว!",
+              "en": "The hero is here to save you!"
+            },
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "ฉันไม่ต้องการให้ใครช่วย! (หน้ามืด จับโต๊ะ)",
+                "en": "I don’t need saving! (goes dizzy, and holds on to the desk)"
+              },
+              "who": "boss-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "bluff"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sale",
+          "asset": "prop.contract",
+          "name": {
+            "th": "สัญญาใต้หมอน",
+            "en": "A contract under the pillow"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "สัญญาขายบ้าน ลงวันที่สามปีก่อน ข้างหลังเธอเขียนรายชื่อพนักงานทุกคน กับเงินเดือนที่ต้องจ่าย บรรทัดสุดท้าย \"ฉัน: ไม่เป็นไร\"",
+            "en": "The sale of a house, three years ago. On the back she has written the name of everybody who works here, and what they had to be paid. The last line says: “Me: never mind”"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hers",
+      "name": {
+        "th": "ห้องนั่งเล่น",
+        "en": "The living room"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "สามปีก่อนมีเดือนนึง เงินไม่พอจ่ายทุกคน ฉันเลยขายบ้าน ก็แค่บ้าน",
+            "en": "One month three years ago there wasn’t enough to pay everybody. So I sold my house. It was only a house."
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันน้ำมา ฉันยืนโบกมือให้ทุกคนกลับบ้าน ...ไม่มีใครถามเลย ว่าบ้านฉันอยู่ไหน",
+            "en": "When the water came I stood there and waved you all off home. ...Nobody asked me where mine was."
+          },
+          "who": "boss-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็บอกว่ากำลังจะกลับ",
+            "en": "You said you were just leaving."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเธอล่ะ ก็บอกว่าไข้สามสิบเก้า",
+            "en": "And you said you had a temperature."
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนป่วยที่ไม่ป่วย กับคนสบายดีที่ไม่สบายดี นั่งอยู่หน้าห้องนั่งเล่นกระดาษ",
+          "en": "An invalid who is well, and a woman who is “perfectly fine”, sit in front of a paper living room."
+        },
+        "options": [
+          {
+            "id": "both-liars",
+            "label": {
+              "th": "เราโกหกเรื่องเดียวกันเลย แค่คนละทาง",
+              "en": "We’ve told the same lie, only from opposite ends"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะครั้งแรกในรอบสองวัน) ...เธอยังตกงานอยู่ดี (หยุด) พูดเล่น",
+                "en": "(laughs for the first time in two days) ...You’re still fired. (a pause) I’m joking."
+              },
+              "who": "boss-sompong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "window": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "scold",
+            "label": {
+              "th": "แล้วทำไมไม่บอกใคร!",
+              "en": "Why didn’t you tell anybody?"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "ประธานเป็นคนส่งลิฟต์ไปรับคนอื่น ไม่ใช่คนกดปุ่มเรียก",
+                "en": "A president sends the lift for other people. She isn’t the one who presses the button."
+              },
+              "who": "boss-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "good-story",
+            "label": {
+              "th": "เรื่องนี้ออกข่าวได้เลยนะ",
+              "en": "This would make the news, you know"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "ห้ามเด็ดขาด",
+                "en": "Don’t you dare."
+              },
+              "who": "boss-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "legend": 3
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "boss-sompong",
+          "believed": {
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(รับตะเกียบ) ...คราวหน้าฉันจะกดปุ่มแรงๆ",
+                "en": "(takes the chopsticks) ...Next time I’ll press it hard."
+              },
+              "who": "boss-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 3
+            }
+          },
+          "doubted": {
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนการ์ดวันเกิด ...แต่ก็พูดต่อเถอะ",
+                "en": "You sound like a birthday card. ...But go on."
+              },
+              "who": "boss-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 1
+            }
+          }
+        }
+      },
+      "deals": [
+        {
+          "id": "give-bag",
+          "who": "boss-sompong",
+          "reply": {
+            "say": {
+              "th": "(แกะหนังยางสามรอบ มือสั่น) ...ไม่ใส่ถั่วงอก กนกจำได้",
+              "en": "(undoes the three rubber bands with shaking hands) ...No bean sprouts. Kanok remembered."
+            },
+            "who": "boss-sompong",
+            "pose": "facepalm-done"
+          },
+          "wants": "second-bag",
+          "change": {
+            "window": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "name": {
+        "th": "ไฟแดง",
+        "en": "The red light"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนอยู่ตรงประตู กล้องอยู่บนบ่า) ผม... ได้ยินหมดเลยครับ",
+            "en": "(is standing in the doorway with the camera on his shoulder) I... heard everything."
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              },
+              {
+                "who": "boss-sompong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สถานีรอตอนจบอยู่ สองล้านคน เขาอยากเห็นฮีโร่ช่วยใครสักคนจริงๆ",
+            "en": "The station is waiting for the finale. Two million people. They want to see the hero really save somebody."
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จัดปกเสื้อ มองพื้น) ...ทำไปเถอะ ถ้ามันเป็นงาน",
+            "en": "(straightens her collar, and looks at the floor) ...Go ahead. If it’s your job."
+          },
+          "who": "boss-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟแดงบนกล้องกะพริบ สั้น สั้น สั้น ยาว",
+            "en": "The red light on the camera blinks. Short, short, short, long."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เก่งรอคำตอบคุณ ไม่ใช่คำตอบจากสถานี",
+          "en": "Keng is waiting for your word, not the station’s."
+        },
+        "options": [
+          {
+            "id": "film-her",
+            "label": {
+              "th": "ถ่ายเลย คนดูต้องรู้ว่าเธอลำบากแค่ไหน",
+              "en": "Film it. They should see how hard it was for her"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มให้กล้อง ยิ้มแบบในประชุม) สวัสดีทุกคน ฉันสบายดีมาก",
+                "en": "(smiles at the camera, the smile from the meetings) Hello, everybody. I’m perfectly fine."
+              },
+              "who": "boss-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "legend": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "film-me",
+            "label": {
+              "th": "(หันกล้องมาหาตัวเอง) ฉันไม่ใช่ฮีโร่ ฉันลาป่วยปลอมไปซื้อก๋วยเตี๋ยว",
+              "en": "(turns the camera on yourself) I’m no hero. I faked a sick day and went out for noodles"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...สองล้านคนเงียบครับ แล้วคนนึงพิมพ์ว่า \"เราก็เหมือนกัน\"",
+                "en": "...Two million people have gone quiet. Now somebody has typed: “Same here.”"
+              },
+              "who": "gossip-keng",
+              "pose": "neutral"
+            },
+            "change": {
+              "window": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "more-elephant",
+            "label": {
+              "th": "(กระซิบ) บอกเขาว่าช้างตัวที่สี่อยู่บนดาดฟ้า",
+              "en": "(whispers) Tell them the fourth elephant is on the roof"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกาย) ...ไปถ่ายดาดฟ้ากันครับทุกคน!",
+                "en": "(his eyes light up) ...To the roof, everybody!"
+              },
+              "who": "gossip-keng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "legend": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-others",
+            "label": {
+              "th": "ปิดกล้อง แล้วโทรหาอีกสิบแปดคน บอกว่า \"กดปุ่มแล้ว\"",
+              "en": "Turn it off, and ring the other eighteen. Tell them: “She’s pressed the button”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ห้ามโทร! ...โทรหามิ้นท์คนแรกนะ",
+                "en": "Don’t you dare! ...Start with Mint."
+              },
+              "who": "boss-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "window": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["sale"]
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "items": [
+    {
+      "id": "second-bag",
+      "asset": "prop.noodle-cup",
+      "name": {
+        "th": "ก๋วยเตี๋ยวอีกถุง",
+        "en": "The other bag of noodles"
+      },
+      "note": {
+        "th": "เส้นเล็กน้ำใส ไม่ใส่ถั่วงอก ผูกหนังยางสามรอบ เขียนด้วยปากกาว่า \"ชั้น 3\"",
+        "en": "Thin noodles in clear soup, no bean sprouts, three rubber bands. On the bag it says “3rd floor”"
+      }
+    }
+  ],
+  "cover": {
+    "who": "ally-som",
+    "backdrop": "backdrop.flooded-street"
+  },
+  "follows": {
+    "story": "s04-exit-interview-fake-offer",
+    "title": {
+      "th": "สัมภาษณ์ลาออก กับข้อเสนอที่ไม่มีอยู่จริง",
+      "en": "The Exit Interview and the Job That Wasn’t"
+    },
+    "part": 3,
+    "openings": [
+      {
+        "ending": "her-interview",
+        "title": {
+          "th": "ฝั่งที่เก้าอี้เตี้ยกว่า",
+          "en": "The Side With the Lower Chair"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณได้ถุงมือสีเหลืองกับพวงกุญแจทั้งตึก หนึ่งเดือนแล้วที่คุณดูรองเท้าคนก่อนดูหน้า พี่กนกเปิดร้านก๋วยเตี๋ยวเรือ แล้วน้ำก็มา",
+              "en": "You have the yellow gloves, and the keys to the whole building. For a month you have looked at people’s shoes before their faces. Kanok has opened a noodle boat. Then the water came."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "chill",
+              "shots": ["pan"],
+              "sounds": [
+                {
+                  "id": "splash",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "stay",
+        "title": {
+          "th": "อย่าไปนะ",
+          "en": "Don’t Go"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณอยู่ต่อ มิ้นท์ยังพูดว่า \"อย่าไปนะ\" ทุกครั้งที่คุณลุกไปเข้าห้องน้ำ พี่กนกสอนคุณดูรองเท้าครบเดือนแล้วไปเปิดร้านก๋วยเตี๋ยวเรือ แล้วน้ำก็มา",
+              "en": "You stayed. Mint still says “Don’t go” whenever you get up for the bathroom. Kanok taught you about shoes for a month, and then opened a noodle boat. Then the water came."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "chill",
+              "shots": ["pan"],
+              "sounds": [
+                {
+                  "id": "splash",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "only-up",
+        "title": {
+          "th": "ขึ้นอย่างเดียว",
+          "en": "Only Going Up"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณเดินสวนบันไดเลื่อนลงมาสี่สิบนาที แล้วกลับไปทำงานกับลิฟต์ คุณสมรไม่ถามสักคำ แค่เลื่อนแก้วชามาให้ หนึ่งเดือนต่อมา น้ำก็มา บันไดเลื่อนทุกตัวในเมืองกลายเป็นน้ำตก",
+              "en": "It took you forty minutes to walk down that escalator. Then you went back to the lifts. Samorn did not ask. She only pushed a cup of tea across to you. A month later the water came, and every escalator in town was a waterfall."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "playful",
+              "shots": ["rise"],
+              "sounds": [
+                {
+                  "id": "splash",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "auction",
+        "title": {
+          "th": "ประมูลทั้งบริษัท",
+          "en": "The Whole Company, Going Once"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งเดือนผ่านไป กรอบที่ห้าสิบสี่ในล็อบบี้ยังแขวนอยู่ แต่เจ้าของมันไปขายก๋วยเตี๋ยวเรือแล้ว คุณเป็นคนแรกที่อ่านมันจนจบ ช้าไปหนึ่งวัน แล้วน้ำก็มา",
+              "en": "A month has passed. Frame number fifty-four still hangs in the lobby, but she who wrote it is selling noodles from a boat. You were the first to read it to the end. You were a day late. Then the water came."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "quiet",
+              "shots": ["closer"],
+              "sounds": [
+                {
+                  "id": "splash",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "two-boxes",
+        "title": {
+          "th": "กล่องสองใบ",
+          "en": "Two Boxes"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ลิฟต์ตัวที่เก้าไม่ยอมปิดประตูอยู่สามวัน จนคุณยอมเดินกลับเข้าไป คุณสมรพูดแค่ว่า \"สาย\" พี่กนกไม่ได้กลับ เธอเปิดร้านก๋วยเตี๋ยวเรือ หนึ่งเดือนต่อมา น้ำก็มา",
+              "en": "For three days lift number nine refused to close its doors, until you came back. All Samorn said was: “You’re late.” Kanok did not come back. She opened a noodle boat. A month later the water came."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "chill",
+              "shots": ["pan"],
+              "sounds": [
+                {
+                  "id": "splash",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "คุณทำงานที่บริษัทลิฟต์ เมื่อสามวันก่อนน้ำท่วมทั้งเมือง คุณสมรส่งทุกคนกลับบ้าน ยืนโบกมืออยู่หน้าประตู \"ไปเถอะ ฉันก็กำลังจะกลับ\"",
+              "en": "You work for a company that makes lifts. Three days ago the city was flooded. Samorn sent everybody home, and stood at the door and waved. “Off you go. I’m just leaving, too.”"
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "chill",
+              "shots": ["pan"],
+              "sounds": [
+                {
+                  "id": "splash",
+                  "power": "soft"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "eighteen-tubs",
+      "title": {
+        "th": "กะละมังสิบแปดใบ",
+        "en": "Eighteen Washtubs"
+      },
+      "text": {
+        "th": "สี่ทุ่ม กะละมัง ห่วงยาง ประตูตู้เย็น และจระเข้หนึ่งตัว ลอยมาจอดหน้าตึก สิบแปดคน กับข้าวสิบแปดอย่าง ไม่มีใครพูดเรื่องบ้าน แค่ทุกคนวางกุญแจบ้านตัวเองไว้บนโต๊ะเธอคนละดอก \"เผื่อวันไหนอยากกลับบ้านค่ะ เลือกเอาเลย\"",
+        "en": "At ten that night washtubs, rubber rings, a fridge door and a crocodile moor outside the building: eighteen people with eighteen dishes. Nobody mentions a house. They only put their own keys down on her desk, one each. “In case you feel like going home some day. Take your pick.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ซ่า) ลิฟต์ทุกตัวแจ้งมาว่า ชั้นสามน้ำหนักเกินครับ ...ดีแล้ว",
+            "en": "(crackling) Every lift reports that the third floor is overweight. ...Good."
+          },
+          "who": "mechanic-toh",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นับกุญแจ ปากสั่น) สิบแปด ...อีกคนล่ะ",
+            "en": "(counts the keys. Her lip trembles) Eighteen. ...What about the other one?"
+          },
+          "who": "boss-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกุญแจตัวเองลง) ห้องรกหน่อยนะ เพิ่งหายป่วย",
+            "en": "(puts your own key down) It’s a bit untidy. I’ve been ill."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-others"]
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "same-here",
+      "title": {
+        "th": "เราก็เหมือนกัน",
+        "en": "Same Here"
+      },
+      "text": {
+        "th": "ข้อความ \"เราก็เหมือนกัน\" เข้ามาสี่หมื่นข้อความในคืนเดียว คนลาป่วยปลอม คนสบายดีปลอม คนที่บอกแม่ว่ากินข้าวแล้ว วันรุ่งขึ้นบริษัทมีวันลาแบบใหม่หนึ่งแบบ ชื่อ \"ลาอยากอยู่เฉยๆ\" คนแรกที่ใช้คือท่านประธาน",
+        "en": "“Same here.” Forty thousand messages came in that one night: from people who had faked being ill, people who had faked being well, and people who tell their mothers that they have eaten. The next day the company had a new kind of leave: for not feeling like it. The first to take it was the president."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้ไม่มีนาทีชีวิตครับ มีแค่คนสองคนกินก๋วยเตี๋ยว ...ผมว่าก็ดูได้นะ",
+            "en": "There’s no matter of life and death tonight. Only two people eating noodles. ...I’d watch it."
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคี้ยว) ใครกดปุ่มเรียกลิฟต์ ฉันจะได้ยินไหม จากห้องพักร้อน",
+            "en": "(with her mouth full) If somebody presses the button, shall I hear it on my day off?"
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในกล่องข้อความของเก่ง มีข้อความหนึ่งจากแม่เขา \"ลูกไม่ได้ใส่เสื้อกันฝนนะวันนี้ แม่เห็น\"",
+            "en": "There is a message on Keng’s phone, from his mother: “You weren’t wearing your raincoat today. I saw that.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "window",
+            "min": 10
+          }
+        ],
+        "picked": ["film-me"]
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "really-ill",
+      "title": {
+        "th": "สามสิบเก้าจุดสอง",
+        "en": "Thirty-Nine Point Two"
+      },
+      "text": {
+        "th": "เช้าวันต่อมา ไข้คุณขึ้นสามสิบเก้าจุดสอง ของจริง คุณพิมพ์ลาป่วย ไม่มีใครเชื่อ คุณเปิดกล้องให้ดูหมอน คราวนี้หมอนไม่มีเสียงน้ำ บ่ายสอง มีคนเคาะประตู คุณสมรยืนอยู่ในกะละมังซักผ้า ถือก๋วยเตี๋ยวหนึ่งถุง ไม่ใส่ถั่วงอก",
+        "en": "Next morning you have a temperature of thirty-nine point two. It is real. You call in sick, and nobody believes you. You show them your pillow. This time it does not splash. At two there is a knock on the door. Samorn is standing there in a washtub with a bag of noodles, no bean sprouts."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(อังหน้าผากคุณ) ...จริงด้วย เธอนี่โกหกไม่เก่งเลย",
+            "en": "(feels your forehead) ...So it’s true. You really are a hopeless liar."
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณสมร... มาคนเดียวเหรอ",
+            "en": "You came all on your own?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "sound": "cough",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลงบนพื้นห้องคุณ มองไปรอบๆ) ที่นี่รกดีนะ ...ขอนั่งต่ออีกหน่อยได้ไหม",
+            "en": "(sits down on your floor and looks round) What a mess. ...May I stay a little longer?"
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["film-me"]
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "statue",
+      "title": {
+        "th": "อนุสาวรีย์ผู้แบกช้าง",
+        "en": "The Hero Who Carried the Elephant"
+      },
+      "text": {
+        "th": "น้ำลด เมืองสร้างอนุสาวรีย์ให้คุณ สูงหกเมตร แบกช้างหนึ่งตัว แมวหนึ่งตัวอยู่บนหัว ถุงก๋วยเตี๋ยวในมือปั้นเป็นเส้นใหญ่ ซึ่งผิด คุณสมรมาเปิดผ้าคลุม เธอย้ายไปอยู่เรือก๋วยเตี๋ยวของพี่กนกแล้ว และไม่มีใครในเมืองรู้เรื่องคืนนั้น นอกจากช้าง",
+        "en": "The water went down, and the city put up a statue: you, six metres tall, carrying an elephant, with a cat on your head. The noodles in your hand are the wide kind, which is wrong. Samorn unveiled it. She lives on Kanok’s boat now. Nobody in town knows about that night, except the elephant."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คำถามสุดท้ายครับ ช้างตัวที่สี่อยู่ไหน!",
+            "en": "One last question! Where is the fourth elephant?"
+          },
+          "who": "gossip-keng",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-keng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองคุณสมร) ...ปลอดภัยดี",
+            "en": "(looks at Samorn) ...Safe and sound."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบาๆ ให้คุณได้ยินคนเดียว) ช้างฝากขอบใจ ...พรุ่งนี้เข้างานเก้าโมงนะ",
+            "en": "(softly, for you alone) The elephant says thank you. ...Nine o’clock tomorrow. Don’t be late."
+          },
+          "who": "boss-sompong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-sompong",
+                "spot": "left"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["more-elephant"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "perfectly-fine",
+      "title": {
+        "th": "สบายดีมาก",
+        "en": "Perfectly Fine"
+      },
+      "text": {
+        "th": "คลิปมีคนดูเก้าล้าน พาดหัวว่า \"ฮีโร่บุกช่วยประธานไร้บ้าน\" คนทั้งประเทศสงสารเธอ เธอเกลียดคำนั้นที่สุด เช้าวันต่อมา ในประชุมมีสิบแปดช่อง ช่องของคุณสมรเป็นรูปห้องนั่งเล่น ไม่มีคนนั่ง นาฬิกาบอกเวลาสิบโมงสิบนาที",
+        "en": "Nine million people watched it: “Hero Saves Homeless President”. The whole country was sorry for her. There is nothing she hates more. Next morning there were eighteen faces at the meeting. Samorn’s square showed a living room with nobody in it. The clock said ten past ten."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...คุณสมรคะ เปิดไมค์อยู่หรือเปล่า",
+            "en": "...Samorn? Is your microphone on?"
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีเสียงตอบ มีแค่เสียงปุ่มลิฟต์ ถูกกดหนึ่งครั้ง เบามาก",
+            "en": "There is no answer. There is only the sound of a lift button, pressed once, very gently."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้น หยิบไฟฉาย) ...คราวนี้ไม่เอากล้องไป",
+            "en": "(gets up and takes the torch) ...No camera this time."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.flooded-street"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "น้ำท่วม",
+        "en": "flood"
+      },
+      {
+        "th": "ก๋วยเตี๋ยว",
+        "en": "noodles"
+      },
+      {
+        "th": "ชั้นสาม",
+        "en": "third floor"
+      },
+      {
+        "th": "ลาป่วย",
+        "en": "sick day"
+      },
+      {
+        "th": "ฮีโร่",
+        "en": "hero"
+      },
+      {
+        "th": "จระเข้",
+        "en": "crocodile"
+      }
+    ],
+    "banned": [
+      {
+        "th": "กระสอบทราย",
+        "en": "sandbag"
+      },
+      {
+        "th": "เขื่อน",
+        "en": "dam"
+      },
+      {
+        "th": "รัฐบาล",
+        "en": "government"
+      },
+      {
+        "th": "ประกันรถ",
+        "en": "car insurance"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "eighteen-tubs": {
+      "th": "อ่านสิ่งที่ซ่อนอยู่ใต้หมอน แล้วชวนคนที่ควรรู้มาให้ครบ",
+      "en": "Read what is under the pillow, and call those who ought to know"
+    },
+    "same-here": {
+      "th": "บอกความจริงของตัวเองก่อน ต่อหน้าทุกคน",
+      "en": "Tell the truth about yourself first, in front of everybody"
+    },
+    "really-ill": {
+      "th": "ตากน้ำทั้งวันเพื่อกล้อง แล้วค่อยสารภาพ",
+      "en": "Spend the day in the water for the cameras, and own up at the end"
+    },
+    "statue": {
+      "th": "ทำให้ตำนานใหญ่พอจะบังใครสักคนไว้ได้",
+      "en": "Make the legend big enough to hide somebody behind it"
+    },
+    "perfectly-fine": {
+      "th": "บางเรื่องไม่ใช่ของเราที่จะเล่า",
+      "en": "Some stories are not ours to tell"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-island-ration-sabotage",
+    "line": {
+      "th": "รายการเอาตัวรอดบนเกาะโทรมา \"เราต้องการคนที่แบกช้างไหว\" คุณบอกว่าเบอร์ผิด แต่เจ้าส้มกดรับไปแล้ว",
+      "en": "A survival show rings up. “We need somebody who can carry an elephant.” You say they have the wrong number. But the cat has already pressed Accept"
+    }
+  }
+}

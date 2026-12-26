@@ -215,6 +215,8 @@ export const CatalogSummaryItem = z
     endingCount: z.number().int().min(1).max(8),
     chapterCount: z.number().int().min(1).max(6),
     part: CatalogPart.optional(),
+    /** True when the player can type or speak an excuse at the very first question. */
+    speaksFirst: z.boolean().optional(),
   })
   .strict()
 export type CatalogSummaryItem = z.infer<typeof CatalogSummaryItem>

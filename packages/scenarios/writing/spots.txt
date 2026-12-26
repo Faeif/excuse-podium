@@ -1,0 +1,100 @@
+backdrop.abandoned-funfair: 
+backdrop.abandoned-hospital: 
+backdrop.airport-gate: calendar-page x80 y93 s12 flat; suitcase x77 y93 s20; clipboard x78 y93 s11
+backdrop.antique-shop: id-card x36 y93 s7 flat; tape-recorder x58 y92 s7; crystal-ball x47 y91 s9
+backdrop.attic: suitcase x30 y92 s14; music-box x64 y90 s9
+backdrop.ayutthaya-palace: 
+backdrop.banana-grove: 
+backdrop.bank-vault: 
+backdrop.basement-parking: 
+backdrop.beach-sunset: ring-box x81 y93 s6; laptop-open x22 y93 s14; cardboard-boxes x79 y90 s28; map-folded x77 y93 s12 flat
+backdrop.board-game-cafe: id-card x22 y93 s9 flat; role-culprit x17 y93 s16 flat
+backdrop.campsite: photo-strip x19 y93 s9 flat; noodle-cup x77 y93 s8; bonfire x22 y93 s22; cloth-torn x81 y93 s9 flat; trash-bag x83 y93 s20
+backdrop.canteen: boba x20 y93 s10; cardboard-boxes x23 y90 s28
+backdrop.cctv-room: safe x20 y88 s15; noodle-cup x72 y90 s8
+backdrop.ceo-office: receipt x81 y93 s8 flat; id-card x21 y93 s9 flat; shredded-paper x81 y93 s10
+backdrop.cinema: ticket-stub x43 y92 s9 flat; envelope-sealed x43 y92 s8; ticket-stub x43 y92 s9 flat
+backdrop.classroom-r301: clipboard x79 y93 s11; usb-drive x22 y93 s4; exam-paper x18 y93 s8 flat; usb-drive x81 y93 s4
+backdrop.company-meeting-room: laptop-open x19 y93 s14; calendar-page x79 y93 s12 flat; usb-drive x77 y93 s4; scratches x80 y93 s14 flat
+backdrop.concert-stage: contract x77 y93 s10; spotlight x79 y93 s18; ticket-stub x20 y93 s9 flat; cardboard-boxes x19 y90 s28; money-bag x81 y93 s11; photo-frame x22 y93 s11
+backdrop.condo-elevator-lobby: receipt x78 y93 s8 flat; newspaper x80 y93 s10 flat; contract x23 y93 s10
+backdrop.convenience-store-2am: receipt x80 y93 s8 flat; cake-eaten x19 y93 s12; cctv-monitor x22 y93 s16; cctv-monitor x80 y93 s16; receipt x17 y93 s8 flat
+backdrop.courtroom: durian x80 y93 s10; instant-camera x77 y93 s10; exam-paper x23 y93 s8 flat
+backdrop.courtroom-lab: magnifier x23 y93 s11; flask x19 y93 s12
+backdrop.crime-scene-room: 
+backdrop.cruise-deck: 
+backdrop.cyber-bangkok: 
+backdrop.dental-clinic: stethoscope x81 y93 s11; calendar-page x80 y93 s12 flat
+backdrop.dorm-kitchen: sticky-notes x21 y93 s6 flat; fried-chicken x80 y93 s10
+backdrop.dorm-laundry: trash-bag x62 y86 s20; footprints x46 y90 s9 flat; cash-box x17 y72 s8
+backdrop.dorm-lobby: clock-stopped x34.5 y36 s11 flat; flip-flop x57 y92 s8 flat; case-file x12 y51 s9; mug-lipstick x24 y51 s6; suitcase x84 y90 s13
+backdrop.dorm-night: mookata x18 y93 s12; candle-red x78 y93 s12; mug-lipstick x19 y93 s8; thermometer-frost x93 y79 s17; backpack x30 y93 s16
+backdrop.dorm-rooftop-tanks: 
+backdrop.elevator-inside: 
+backdrop.evidence-room: 
+backdrop.exam-hall: exam-paper x78 y93 s8 flat; receipt x83 y93 s8 flat
+backdrop.fantasy-tavern: receipt x21 y93 s8 flat; sword x18 y90 s28
+backdrop.fantasy-throne: scroll x83 y93 s15; crown x80 y93 s15; crown x80 y93 s15; contract x19 y93 s10
+backdrop.floating-market: cloth-torn x18 y93 s9 flat; photo-frame x23 y93 s11; photo-frame x21 y93 s11
+backdrop.flooded-street: letter-crumpled x23 y93 s8 flat; thermometer-frost x18 y93 s18
+backdrop.game-show-stage: clipboard x27 y77 s11; potion x73 y77 s15; buzzer x27 y77 s14; clipboard x27 y77 s11; notebook x27 y77 s10; phone-cracked x73 y77 s7
+backdrop.graduation-hall: trophy x20 y93 s12
+backdrop.gym: wristwatch-broken x83 y93 s12; alarm-clock x81 y93 s12; boba x77 y93 s10
+backdrop.haunted-school: scratches x80 y93 s14 flat; diary x78 y93 s8
+backdrop.hidden-study: safe x15 y93 s19; diamond-pink x58 y51 s5; contract x42 y51 s7; phone-ringing x80 y90 s7
+backdrop.hospital-ward: xray x20 y93 s14 flat; noodle-cup x22 y93 s8; ticket-stub x19 y93 s9 flat
+backdrop.hotel-lobby: umbrella x18 y90 s26; comb-hair x23 y93 s8; ballot-box x18 y93 s20; cake-eaten x78 y93 s12; suitcase x81 y93 s20; ring-box x77 y93 s6; sticky-notes x18 y93 s6 flat; cctv-monitor x82 y93 s16
+backdrop.internet-cafe: 
+backdrop.interrogation-room: case-file x17 y93 s10; cctv-monitor x18 y93 s16; sticky-notes x80 y93 s6 flat
+backdrop.island-villa: 
+backdrop.jewellery-shop: 
+backdrop.job-interview: sticky-notes x79 y93 s6 flat; case-file x21 y93 s10
+backdrop.karaoke: microphone x23 y93 s14; calculator x20 y93 s10; microphone x79 y93 s14; sticky-notes x78 y93 s6 flat; microphone x83 y93 s14; instant-camera x83 y93 s10; trophy x18 y93 s12; newspaper x77 y93 s10 flat
+backdrop.khaosan-night: boba x19 y93 s10; notebook x21 y93 s10
+backdrop.laundromat: 
+backdrop.library: scroll x21 y93 s15; exam-paper x17 y93 s8 flat; calendar-page x20 y93 s12 flat
+backdrop.loy-krathong-river: photo-frame x79 y93 s11; trash-bag x78 y93 s20; scroll x17 y93 s15; receipt x83 y93 s8 flat
+backdrop.mall-food-court: receipt x23 y93 s8 flat; lunch-tray x81 y93 s6; thief-mask x77 y93 s11; spotlight x22 y93 s18; sticky-notes x23 y93 s6 flat
+backdrop.mansion-hall: boba x38 y90 s9; gloves-black x71 y86 s7 flat; photo-frame x50 y51 s8
+backdrop.misty-mountain-cafe: mug-lipstick x20 y93 s8; contract x82 y93 s10; ticket-stub x78 y93 s9 flat
+backdrop.misty-pier: 
+backdrop.moto-taxi-alley: red-drink-offering x19 y93 s15; helmet x78 y93 s11; motorbike x18 y90 s32
+backdrop.mountain-cabin: 
+backdrop.muay-thai-ring: cloth-torn x20 y93 s9 flat; microphone x18 y93 s14; calendar-page x79 y93 s12 flat; clipboard x17 y93 s11
+backdrop.museum-gallery: 
+backdrop.news-studio: sticky-notes x80 y93 s6 flat; newspaper x22 y93 s10 flat; mirror-cracked x82 y93 s14; tv-static x19 y93 s22; red-button x20 y93 s10; bookshelf x83 y90 s60; scroll x83 y93 s15; mortar x18 y93 s10; megaphone x78 y93 s14
+backdrop.night-market: newspaper x80 y93 s10 flat; durian x21 y93 s10; envelope-sealed x81 y93 s8; map-folded x18 y93 s12 flat; wheelchair x78 y90 s36; walkie-talkie x81 y93 s10; receipt x82 y93 s8 flat; lunch-tray x18 y93 s6
+backdrop.night-train: 
+backdrop.noir-detective-office: tape-recorder x21 y93 s12; magnifier x30 y84 s8; cake-eaten x52 y84 s11; glasses-broken x74 y92 s9; coffee-spill x14 y92 s10 flat
+backdrop.nurse-room: 
+backdrop.office-meeting: mirror-cracked x17 y93 s14; shredded-paper x80 y93 s10; bouquet x82 y93 s16; calendar-page x22 y93 s12 flat
+backdrop.old-cinema-hall: 
+backdrop.parents-living-room: photo-frame x77 y93 s11; tweezers x18 y93 s10; holy-water x78 y93 s10; photo-frame x81 y93 s11; phone-ringing x44 y64 s6; ring-box x66 y56 s5; receipt x31 y93 s7 flat; backpack x89 y89 s14
+backdrop.pharmacy: first-aid x80 y93 s12
+backdrop.police-station: 
+backdrop.principal-office: notebook x82 y93 s10; clipboard x79 y93 s11; comb-hair x77 y93 s8; padlock-broken x18 y93 s10; notebook x21 y93 s10
+backdrop.radio-studio: 
+backdrop.rainy-bus-stop: diary x22 y93 s8; umbrella x77 y90 s26; phone-cracked x77 y83 s8; helmet x88 y90 s11
+backdrop.rainy-cafe: sticky-notes x80 y93 s6 flat; cctv-monitor x21 y93 s16
+backdrop.rainy-dorm-corridor: photo-frame x77 y93 s11; case-file x20 y93 s10; ghost-bell x15 y74 s7; sticky-notes x84 y48 s7 flat
+backdrop.rice-field-sunset: 
+backdrop.rooftop-bar: receipt x82 y93 s8 flat; receipt x77 y93 s8 flat; contract x20 y93 s10; ring-box x19 y93 s6; id-card x17 y93 s9 flat
+backdrop.rooftop-building-5: tape-recorder x79 y93 s12; phone-cracked x78 y93 s7; spirit-house x18 y90 s42
+backdrop.rooftop-mookata: receipt x20 y93 s8 flat; notebook x23 y93 s10; photo-torn x83 y93 s9 flat; phone-cracked x80 y93 s7; love-letter x21 y93 s11; bouquet x13 y72 s9
+backdrop.school-football-field: megaphone x81 y93 s14; fried-chicken x19 y93 s10; contract x81 y93 s10; footprints x17 y93 s8 flat; first-aid x80 y93 s12
+backdrop.science-lab: 
+backdrop.skytrain-platform: pill-bottle x83 y93 s11; love-letter x81 y93 s11
+backdrop.sleeper-train: lunch-tray x17 y93 s6; notebook x18 y93 s10; calculator x21 y93 s10; ticket-stub x78 y93 s9 flat
+backdrop.songkran: phone-cracked x19 y93 s7
+backdrop.space-station-garden: 
+backdrop.spaceship-bridge: clipboard x23 y93 s11; hologram x22 y93 s14
+backdrop.stairwell-night: 
+backdrop.startup-stage: coffee-spill x67 y73 s10
+backdrop.swimming-pool-night: 
+backdrop.talk-show-set: 
+backdrop.temple-courtyard: incense x83 y93 s14; sword x22 y90 s28; holy-water x81 y93 s10; garland x83 y93 s9
+backdrop.temple-fair: receipt x22 y93 s8 flat; flashlight x18 y93 s11; photo-strip x83 y93 s9 flat; letter-crumpled x77 y93 s8 flat; teddy x83 y93 s16
+backdrop.temple-night: 
+backdrop.thai-wooden-house: 
+backdrop.underwater-hall: 
+backdrop.wedding: love-letter x19 y93 s11; lunch-tray x81 y93 s6; photo-torn x82 y93 s9 flat; photo-frame x17 y93 s11; photo-strip x80 y93 s9 flat; photo-strip x18 y93 s9 flat

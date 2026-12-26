@@ -29,7 +29,13 @@ export function shelvesOf(
   const { unfinished, fresh } = stockShelf(items, saveOf, seed)
   const known = new Set([...unfinished, ...fresh])
   const finished = items.filter((item) => !known.has(item))
-  const [pick, ...rest] = fresh
+  const isOpen = (item: CatalogSummaryItem) =>
+    !item.part || saveOf(item.part.after).endings.length > 0
+  const pick =
+    fresh.find((item) => isOpen(item) && item.speaksFirst !== false) ??
+    fresh.find(isOpen) ??
+    fresh[0]
+  const rest = pick ? fresh.filter((item) => item !== pick) : fresh
   const forYou = rest.slice(0, ON_SHELF)
   const playedOf = (id: string) =>
     [...finished, ...unfinished].filter(({ seasonId }) => seasonId === id)

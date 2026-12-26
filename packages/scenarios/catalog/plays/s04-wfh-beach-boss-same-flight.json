@@ -1,0 +1,3141 @@
+{
+  "title": {
+    "th": "ทำงานจากหาด",
+    "en": "Working from the Beach"
+  },
+  "tagline": {
+    "th": "คุณบอกว่าทำงานจากบ้าน เธอก็เหมือนกัน แล้วเจอกันที่ทะเล",
+    "en": "You said you were working from home. So did she. You meet at the sea"
+  },
+  "synopsis": {
+    "th": "คุณลงระบบว่าพักฟื้นทำงานจากบ้าน แล้วขึ้นเครื่องไปทะเล คนที่นั่งข้างๆ ใส่หมวกใบใหญ่เท่าร่ม เธอคือผู้อำนวยการที่มีวันลาสะสมสามร้อยวัน และไม่รู้ว่าวันหยุดเขาทำอะไรกัน",
+    "en": "You are down as working from home, and on a plane to the sea. The woman next to you, under a hat like an umbrella, is your director. She has three hundred days off, and no idea what to do with them."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "boss-wanna",
+      "name": {
+        "th": "คุณวันวิสา",
+        "en": "Wanwisa, the director"
+      },
+      "portrait": "character.shark-legal",
+      "about": {
+        "th": "ผู้อำนวยการ มีวันลาสามร้อยวัน พกตารางพักร้อนที่แบ่งช่องละสิบห้านาที",
+        "en": "The director. Has three hundred days off, and a timetable for them in blocks of fifteen minutes"
+      },
+      "secret": {
+        "th": "ในกระเป๋าเดินทางมีของชิ้นหนึ่งที่เธอไม่ให้ใครช่วยยก",
+        "en": "There is something in her suitcase, and she lets nobody carry it"
+      }
+    },
+    {
+      "id": "ally-ice",
+      "name": {
+        "th": "ไอซ์ ฝ่ายระบบ",
+        "en": "Ice from systems"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "คุมระบบประชุม รู้ว่าฉากหลังของใครปลอม แต่ไม่เคยพูด",
+        "en": "Runs the online meetings. Knows whose background is fake, and never says"
+      },
+      "secret": {
+        "th": "ฉากหลังของเขาเองก็ปลอม",
+        "en": "So is his own"
+      }
+    },
+    {
+      "id": "gossip-golf",
+      "name": {
+        "th": "กอล์ฟ ฝ่ายขาย",
+        "en": "Golf from sales"
+      },
+      "portrait": "character.shark-founder",
+      "about": {
+        "th": "แคปหน้าจอทุกอย่าง มีโฟลเดอร์ชื่อ \"เผื่อได้ใช้\"",
+        "en": "Screenshots everything. Keeps a folder called “Might Come in Useful”"
+      },
+      "secret": {
+        "th": "ลืมถอดแว่นดำน้ำเข้าประชุมมาแล้วสองครั้ง",
+        "en": "Has twice forgotten to take off his snorkel for a meeting"
+      }
+    },
+    {
+      "id": "grandma-buaphan",
+      "name": {
+        "th": "ยายบัวผัน",
+        "en": "Grandma Buaphan"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "แม่ของวันวิสา ลิ้นหัวใจใหม่ เสียงเก่า โทรมาตรวจการบ้านทุกเย็น",
+        "en": "Wanwisa’s mother. A new heart valve, and the same old voice. Rings every evening to check the homework"
+      },
+      "secret": {
+        "th": "เย็บข้อสุดท้ายปิดไว้ด้วยลวดเย็บสี่ตัว",
+        "en": "Has stapled the last item shut, with four staples"
+      }
+    },
+    {
+      "id": "boss-anan",
+      "name": {
+        "th": "หัวหน้าอนันต์",
+        "en": "Anan, the boss"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "คนเดียวที่อยู่ออฟฟิศจริงๆ รดน้ำต้นไม้ให้ทุกโต๊ะ รวมทั้งต้นพลาสติก",
+        "en": "The only one who really is at the office. Waters the plants on every desk, including the plastic one"
+      },
+      "secret": {
+        "th": "ได้ยินเสียงคลื่นในไมค์ของทุกคน",
+        "en": "Can hear waves in everybody’s microphone"
+      }
+    },
+    {
+      "id": "auntie-taeng",
+      "name": {
+        "th": "ป้าแตง แตงโมปั่น",
+        "en": "Auntie Melon"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ขายแตงโมปั่นริมหาด ให้ยืมปลั๊ก ยืมไวไฟ และยืมผนังสีขาวไว้ประชุม",
+        "en": "Sells watermelon shakes on the beach. Lends out sockets, wifi, and a white wall for meetings"
+      },
+      "secret": {
+        "th": "มีลูกค้ายี่สิบกว่าคนที่บอกเธอว่า \"อย่าบอกใครนะ\"",
+        "en": "Has some twenty customers who all said: “Don’t tell anybody”"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "holiday",
+      "label": {
+        "th": "โหมดพักร้อน",
+        "en": "Holiday mode"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "calm",
+      "about": {
+        "th": "ขึ้นเมื่อปล่อยวางตาราง",
+        "en": "Rises when you let go of the timetable"
+      }
+    },
+    {
+      "id": "slip",
+      "label": {
+        "th": "ฉากหลังหลุด",
+        "en": "Background slipping"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อความลับโผล่ในกล้อง",
+        "en": "Rises when a secret gets into the picture"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "gate",
+      "name": {
+        "th": "หมวกใบใหญ่",
+        "en": "A very large hat"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "ที่นั่งตรงข้ามมีคนกางหนังสือพิมพ์บังหน้า ข้างบนมีหมวกใบเท่าร่ม ข้างล่างมีส้นสูงที่คุณจำเสียงได้",
+            "en": "On the seat across from you somebody is hiding behind a newspaper. Above it is a hat like an umbrella. Below it are high heels that you know by their sound."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "ประตูขึ้นเครื่อง 8:40 น.",
+              "en": "The gate, 8:40 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยกนิตยสารขึ้นบัง หนังสือพิมพ์เลื่อนลงหนึ่งนิ้ว นิตยสารเลื่อนลงหนึ่งนิ้ว ตาสี่ดวงเจอกัน",
+            "en": "You put up a magazine. The newspaper comes down by an inch. So does the magazine. Four eyes meet."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "gasp"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คุณอยู่บ้านนี่คะ",
+            "en": "...But you’re at home."
+          },
+          "who": "boss-wanna",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประกาศเรียกขึ้นเครื่อง ไม่มีใครขยับ",
+          "en": "They are calling the flight. Neither of you moves."
+        },
+        "options": [
+          {
+            "id": "big-home",
+            "label": {
+              "th": "บ้านฉันกว้าง นี่ห้องรับแขก",
+              "en": "It’s a big house. This is the sitting room"
+            },
+            "next": "plane",
+            "reply": {
+              "say": {
+                "th": "...ห้องรับแขกคุณมีรันเวย์ค่ะ",
+                "en": "...Your sitting room has a runway."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "you-too",
+            "label": {
+              "th": "คุณวันวิสา... ก็อยู่บ้านเหมือนกันใช่ไหม",
+              "en": "And you’re... at home as well, aren’t you?"
+            },
+            "next": "plane",
+            "reply": {
+              "say": {
+                "th": "(ดึงหมวกลง) ฉันไม่ใช่วันวิสาค่ะ ฉันเป็นฝาแฝด ...คำนี้ฉันได้มาจากคุณ",
+                "en": "(pulls down her hat) I’m not Wanwisa. I’m the twin. ...I got that one from you."
+              },
+              "who": "boss-wanna",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "slip": 1,
+              "holiday": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "truce",
+            "label": {
+              "th": "เราไม่เคยเจอกันที่นี่ ตกลงไหม",
+              "en": "We never met here. Agreed?"
+            },
+            "next": "plane",
+            "reply": {
+              "say": {
+                "th": "(จับมือ เหมือนปิดดีล) ตกลงค่ะ ...แล้ววันหยุดเขาเริ่มตรงไหนคะ",
+                "en": "(shakes on it, as if it were a deal) Agreed. ...And where does one start, on a holiday?"
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "paper",
+          "asset": "prop.newspaper",
+          "name": {
+            "th": "หนังสือพิมพ์ของเธอ",
+            "en": "Her newspaper"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เธอถือกลับหัว ข้างในซ่อนหนังสือ \"พักผ่อนอย่างมีประสิทธิภาพ\" คั่นไว้ที่หน้าสาม",
+            "en": "She is holding it upside down. Inside it is a book: “Resting Efficiently”. She has got as far as page three"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "plane",
+      "name": {
+        "th": "ตารางพักร้อน",
+        "en": "The holiday timetable"
+      },
+      "backdrop": "backdrop.airport-gate",
+      "lines": [
+        {
+          "say": {
+            "th": "(กางกระดาษ) 10:00 ถึงหาด 10:15 ผ่อนคลาย 10:30 ผ่อนคลายเสร็จ",
+            "en": "(unfolds a sheet) 10:00, arrive at beach. 10:15, relax. 10:30, relaxing completed."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            },
+            "card": {
+              "th": "ที่นั่ง 14A และ 14B",
+              "en": "Seats 14A and 14B"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ว 10:31 ล่ะ",
+            "en": "And at 10:31?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นแหละค่ะที่ฉันนอนไม่หลับ",
+            "en": "That’s what kept me awake."
+          },
+          "who": "boss-wanna",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แอร์โฮสเตสถามว่ารับอะไรดี คุณวันวิสาตอบว่า \"ขอเป็นลายลักษณ์อักษรค่ะ\" แล้วก็หน้าแดง",
+            "en": "The stewardess asks what she would like. “May I have that in writing?” says Wanwisa, and blushes."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกด้านของกระดาษเป็นปฏิทิน ลายมือยายบัวผัน \"สิบเอ็ดอย่างที่คนเขาทำกันตอนพักร้อน\" ข้อสิบเอ็ดพับปิดไว้ เย็บลวดสี่ตัว",
+            "en": "The back of the sheet is a page from a calendar, in Grandma Buaphan’s writing: “Eleven things one does on a holiday.” The eleventh is folded over, with four staples in it."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "music": "mystery",
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยื่นปากกาให้คุณ อย่างเป็นทางการ",
+          "en": "She hands you a pen, in a very official manner."
+        },
+        "options": [
+          {
+            "id": "tear",
+            "label": {
+              "th": "(ฉีกตารางทิ้ง) ข้อแรก ไม่มีตาราง",
+              "en": "(tears up the timetable) Rule one: no timetable"
+            },
+            "next": "hut",
+            "reply": {
+              "say": {
+                "th": "(หายใจเข้า ไม่หายใจออก) ...ฉันมีสำเนาค่ะ",
+                "en": "(breathes in, and does not breathe out) ...I’ve got a copy."
+              },
+              "who": "boss-wanna",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-eleven",
+            "label": {
+              "th": "ข้อสิบเอ็ดเขียนว่าอะไร",
+              "en": "What does number eleven say?"
+            },
+            "next": "hut",
+            "reply": {
+              "say": {
+                "th": "แม่ห้ามเปิดก่อนทำครบสิบข้อค่ะ ฉันทำตามขั้นตอนเสมอ",
+                "en": "Mum says I mustn’t open it until I’ve done the ten. I always follow procedure."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "add-row",
+            "label": {
+              "th": "(เพิ่มช่อง) 10:31 แตงโมปั่น",
+              "en": "(adds a line) 10:31, watermelon shake"
+            },
+            "next": "hut",
+            "reply": {
+              "say": {
+                "th": "(จดทันที) ดีมากค่ะ ขนาดแก้วเท่าไร",
+                "en": "(writes it down at once) Excellent. What size of glass?"
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "list",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "รายการของแม่",
+            "en": "Her mother’s list"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "\"1 ถอดรองเท้า 2 กินของหวานก่อนข้าว 3 งีบโดยไม่ตั้งปลุก...\" ทุกข้อมีช่องให้ติ๊ก ไม่มีช่องให้ใส่เวลา",
+            "en": "“1. Take off your shoes. 2. Pudding before dinner. 3. A nap, with no alarm...” There is a box to tick for each. There is none for the time"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hut",
+      "name": {
+        "th": "ร้านแตงโมปั่น",
+        "en": "The melon stall"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "มาแล้วเหรอลูก! ปลั๊กอยู่หลังตู้ ผนังขาวอยู่ข้างห้องน้ำ อย่าบอกใครว่าป้ามี",
+            "en": "There you are! Sockets are behind the fridge, and the white wall’s by the toilet. Don’t tell anybody I’ve got one!"
+          },
+          "who": "auntie-taeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-taeng",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผนังขาว?",
+            "en": "...A white wall?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ไว้ประชุมไง คนกรุงเทพฯ ชอบกันจัง เช้านี้ต่อคิวกันแปดคน",
+            "en": "For meetings! Bangkok people love it. There was a queue of eight this morning."
+          },
+          "who": "auntie-taeng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เท้าเปล่า ถือส้นสูง ยืนแข็ง) ...ทรายมันขยับค่ะ",
+            "en": "(barefoot, with her heels in her hand, standing very stiff) ...The sand moves."
+          },
+          "who": "boss-wanna",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้อหนึ่ง ถอดรองเท้า เธอติ๊กแล้ว ข้อสอง ของหวานก่อนข้าว",
+          "en": "Item one, take off your shoes. She has ticked it. Item two: pudding before dinner."
+        },
+        "options": [
+          {
+            "id": "who-queue",
+            "label": {
+              "th": "ป้า แปดคนนั้นหน้าตาเป็นยังไง",
+              "en": "Auntie, what did those eight look like?"
+            },
+            "next": "tab",
+            "reply": {
+              "say": {
+                "th": "เสื้อเชิ้ต กางเกงว่ายน้ำ (ยักไหล่) เหมือนกันหมด",
+                "en": "A shirt on top, and swimming trunks. (shrugs) All the same."
+              },
+              "who": "auntie-taeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "teach-toes",
+            "label": {
+              "th": "ขยับนิ้วเท้าสิ แบบนี้",
+              "en": "Wiggle your toes. Like this"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "(ขยับ หยุด ขยับอีก) ...มีใครทราบเรื่องนี้บ้างคะ",
+                "en": "(wiggles, stops, wiggles again) ...Who else knows about this?"
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "two-shakes",
+            "label": {
+              "th": "ป้า แตงโมปั่นสอง ลงบัญชีบริษัท",
+              "en": "Two shakes, Auntie. Put them on the firm’s account"
+            },
+            "next": "tab",
+            "reply": {
+              "say": {
+                "th": "บริษัทไหนล่ะ สมุดป้ามีบริษัทเดียว ยี่สิบสามคน",
+                "en": "Which firm? There’s only one in my book. Twenty-three people."
+              },
+              "who": "auntie-taeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 3,
+              "holiday": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "shake",
+          "asset": "prop.boba",
+          "name": {
+            "th": "แตงโมปั่น",
+            "en": "The watermelon shake"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หอมเย็นจนลืมไปว่ากำลังหลบใคร ข้างแก้วเขียนชื่อคุณ สะกดผิด แต่สะกดด้วยความรัก",
+            "en": "It smells so cool that you forget who you are hiding from. Your name is on the glass. It is spelt wrong, but with love"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "tab",
+      "name": {
+        "th": "สมุดเชื่อของป้า",
+        "en": "Auntie’s tab"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "สมุดเชื่อเล่มหนา หน้าแรกเขียนหัวว่า \"ออฟฟิศ\" ใต้หัวเป็นชื่อย่อยี่สิบสองชื่อ คุณรู้จักทุกคน คุณยืมที่เย็บกระดาษเขาอยู่คนหนึ่ง",
+            "en": "It is a thick book. The first page is headed “The Office”. Under that are twenty-two nicknames. You know them all. You have still got a stapler that belongs to one of them."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "bang",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนนี้แว่นดำน้ำ คนนี้ถือโน้ตบุ๊กลงทะเลไปถึงเข่า คนนี้ร้องไห้ตอนเห็นพระอาทิตย์ตก บอกว่าลืมไปว่ามันมี",
+            "en": "This one wears a snorkel. This one takes his laptop into the sea, up to his knees. This one cried at the sunset. She’d forgotten there were any, she said."
+          },
+          "who": "auntie-taeng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auntie-taeng",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนสั่งเหมือนกันหมด \"ป้า อย่าบอกใครนะ โดยเฉพาะผู้อำนวยการ\" (มองข้ามไหล่คุณ) ...คนนั้นใครน่ะ",
+            "en": "And they all say the same thing: “Don’t tell anybody, Auntie. Least of all the director.” (looks over your shoulder) ...Who’s that?"
+          },
+          "who": "auntie-taeng",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "music": "tense",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างหลังคุณ คุณวันวิสากำลังตั้งใจเรียนรู้วิธีดูดหลอด",
+          "en": "Behind you Wanwisa is concentrating on how to use a straw."
+        },
+        "options": [
+          {
+            "id": "cover-all",
+            "label": {
+              "th": "(ปิดสมุด) คนนั้นเป็นฝาแฝดของเขา",
+              "en": "(shuts the book) That’s her twin"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "อ๋อ (ไม่เชื่อ) งั้นลงชื่อฝาแฝดไว้ คนที่ยี่สิบสาม",
+                "en": "Oh. (does not believe it) Then I’ll put down “twin”. Number twenty-three."
+              },
+              "who": "auntie-taeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "why-hide",
+            "label": {
+              "th": "ทำไมไม่มีใครกล้าบอกกันเองเลยนะ",
+              "en": "Why did none of us dare to tell each other?"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "ป้าก็ถามทุกคน ทุกคนตอบว่า \"กลัวเป็นคนเดียวที่เหนื่อย\"",
+                "en": "I asked them all that. They all said: “I was afraid that I’m the only one who’s tired.”"
+              },
+              "who": "auntie-taeng",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "holiday": 3,
+              "slip": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "photo-book",
+            "label": {
+              "th": "(ถ่ายรูปหน้านั้นไว้)",
+              "en": "(takes a photo of the page)"
+            },
+            "next": "meeting",
+            "reply": {
+              "say": {
+                "th": "ป้าคิดค่าถ่ายห้าบาท ...อ้าว จ่ายจริงเหรอ",
+                "en": "That’s five baht. ...Oh, you’re really paying?"
+              },
+              "who": "auntie-taeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 3
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเชื่อ",
+            "en": "The tab"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ท้ายเล่มมีหน้าหนึ่งเขียนว่า \"อนันต์ ออฟฟิศ โทรมาจ่ายให้ทุกคนแล้ว บอกอย่าบอกใคร\"",
+            "en": "On the last page: “Anan, from the office, rang and paid for everybody. Says I’m not to tell anyone”"
+          },
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "name": {
+        "th": "ประชุมบ่ายสอง",
+        "en": "The two o’clock meeting"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "บ่ายสอง ทั้งทีมเข้าประชุม ทุกคนอยู่ \"บ้าน\" ฉากหลังเป็นชั้นหนังสือ ชั้นเดียวกัน ยี่สิบสองชั้น หนังสือเล่มสีแดงอยู่ที่เดิมทุกชั้น",
+            "en": "At two the whole team is online. Everybody is “at home”, in front of a bookshelf. It is the same shelf, twenty-two times, with the same red book in the same place."
+          },
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "typing"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "14:00 น. ออนไลน์ 23 คน",
+              "en": "2 PM, 23 people online"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ภาพผมกระตุกนิดนึงนะครับ... เน็ตบ้าน (มีเสียงซ่าาา) ...ฝักบัวครับ",
+            "en": "My picture’s a bit jumpy... It’s the wifi at home. (a long “whoosh”) ...That was the shower."
+          },
+          "who": "ally-ice",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของผมก็ฝักบัวครับ! (ซ่าาา) พร้อมกันเลย บังเอิญจัง",
+            "en": "Mine, too! (“whoosh”) At the very same moment! What a coincidence!"
+          },
+          "who": "gossip-golf",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "through": "phone",
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น่าเป็นห่วงนะคะ ฝักบัวของทั้งแผนกมีกลิ่นครีมกันแดดผ่านจอมาเลย",
+            "en": "I’m concerned. I can smell the sun cream on the whole department’s showers from here."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมาสีน้ำตาลตัวหนึ่งเดินผ่านหลังไอซ์ สามวินาทีต่อมา มันเดินผ่านหลังกอล์ฟ",
+            "en": "A brown dog walks past behind Ice. Three seconds later it walks past behind Golf."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณวันวิสานั่งห่างจากคุณสามเมตร หลังร่มคนละคัน กำลังเป็นประธานการประชุม",
+          "en": "Wanwisa is three metres away, behind another umbrella, and in the chair."
+        },
+        "options": [
+          {
+            "id": "no-dog",
+            "label": {
+              "th": "หมาใครน่ะ",
+              "en": "Whose dog is that?"
+            },
+            "next": "slip",
+            "reply": {
+              "say": {
+                "th": "หมา... ในฝักบัวครับ",
+                "en": "It’s... in the shower."
+              },
+              "who": "ally-ice",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "slip": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cover-ice",
+            "label": {
+              "th": "ฉันก็ฝักบัวเหมือนกัน วันนี้น้ำแรงทั้งกรุงเทพฯ",
+              "en": "Mine’s on as well. The water’s very strong all over Bangkok today"
+            },
+            "next": "slip",
+            "reply": {
+              "say": {
+                "th": "ในแชตมีคนพิมพ์ \"จริง\" ยี่สิบเอ็ดคน ภายในสองวินาที",
+                "en": "Within two seconds twenty-one people have written “True” in the chat."
+              }
+            },
+            "change": {
+              "slip": 1,
+              "holiday": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "mute-self",
+            "label": {
+              "th": "(ปิดไมค์ หัวเราะจนแผลตึง)",
+              "en": "(mutes, and laughs until the scar hurts)"
+            },
+            "next": "slip",
+            "reply": {
+              "say": {
+                "th": "(หลังร่ม เงียบๆ) ...ฉันก็ได้ยินฝักบัวค่ะ (หลุดหัวเราะเป็นครั้งแรก)",
+                "en": "(from behind her umbrella, quietly) ...I can hear the shower, too. (she laughs. It is the first time)"
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "silent"
+          }
+        ],
+        "say": {
+          "to": "ally-ice",
+          "believed": {
+            "next": "slip",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณครับ (ข้อความลับเด้งขึ้น) \"พี่อยู่หาดไหน ผมเห็นร่มพี่\"",
+                "en": "...Thank you. (a private message pops up) “Which beach are you on? I can see your umbrella”"
+              },
+              "who": "ally-ice",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "slip": 3
+            }
+          },
+          "doubted": {
+            "next": "slip",
+            "reply": {
+              "say": {
+                "th": "ครับ... บันทึกการประชุมแล้วนะครับ ทุกเสียง",
+                "en": "Right... This is all being recorded, by the way. Every sound."
+              },
+              "who": "ally-ice",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "slip",
+      "name": {
+        "th": "ฉากหลังหลุด",
+        "en": "The background slips"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมทะเลพัดร่มล้ม ฉากหลังชั้นหนังสือของคุณกะพริบหนึ่งครั้ง สองครั้ง แล้วหายไป เหลือทะเลทั้งผืน",
+            "en": "The wind blows over your umbrella. The bookshelf behind you flickers once, twice, and is gone. There is nothing left but the entire sea."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "wind"
+              }
+            ],
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โอ้โห!! แคปแล้ว!! แคปแล้วครับ!!",
+            "en": "WOW! Got it! I’ve got a screenshot!"
+          },
+          "who": "gossip-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบสองช่องเงียบกริบ แล้วคุณก็เห็น ข้างหลังไหล่คุณในจอ หมวกใบใหญ่เท่าร่ม กำลังประชุมอยู่",
+            "en": "Twenty-two windows are silent. Then you see it, on the screen, over your shoulder: a hat like an umbrella, chairing a meeting."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "freeze",
+                "power": "strong"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในหู และข้างหลัง พร้อมกัน) ...คุณคะ อย่าขยับค่ะ",
+            "en": "(in your ear and behind you, at once) ...Please don’t move."
+          },
+          "who": "boss-wanna",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กอล์ฟกำลังซูมรูป",
+          "en": "Golf is zooming in."
+        },
+        "options": [
+          {
+            "id": "take-blame",
+            "label": {
+              "th": "ใช่ ฉันอยู่ทะเล คนเดียว ข้างหลังนั่นหุ่นไล่กา",
+              "en": "Yes, I’m at the sea. Alone. That thing behind me is a scarecrow"
+            },
+            "next": "swim",
+            "reply": {
+              "say": {
+                "th": "(กางแขนออก เงียบๆ)",
+                "en": "(quietly holds out her arms)"
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 1,
+              "holiday": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "golf-snorkel",
+            "label": {
+              "th": "กอล์ฟ... บนหัวนั่นแว่นดำน้ำใช่ไหม",
+              "en": "Golf... Is that a snorkel on your head?"
+            },
+            "next": "swim",
+            "reply": {
+              "say": {
+                "th": "(จับหัว) ...แว่นกันฝักบัวครับ",
+                "en": "(feels his head) ...It’s for the shower."
+              },
+              "who": "gossip-golf",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "slip": 4
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "fake-fake",
+            "label": {
+              "th": "นี่ก็ฉากหลังปลอม สวยใช่ไหม",
+              "en": "This is a fake background as well. Pretty, isn’t it?"
+            },
+            "next": "swim",
+            "reply": {
+              "say": {
+                "th": "ปูตัวหนึ่งเดินข้ามหัวคุณ ในภาพ และในชีวิตจริง",
+                "en": "A crab walks across your head, in the picture and in real life."
+              }
+            },
+            "change": {
+              "slip": 3
+            },
+            "tone": "bluff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swim",
+      "name": {
+        "th": "ข้อห้า ลงน้ำถึงเข่า",
+        "en": "Item five: knee-deep"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "(เดินลงน้ำทีละเซนติเมตร กระโปรงพับเรียบร้อย) ข้อเท้าค่ะ ...น่องค่ะ ...ขออนุมัติเข่า",
+            "en": "(walks into the sea a centimetre at a time, with her skirt neatly folded) Ankles. ...Calves. ...Requesting approval for knees."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงหน้าเธอ ท่อหายใจสีส้มโผล่ขึ้นจากน้ำ เลี้ยวซ้าย เห็นรองเท้าคุณ หยุด แล้วค่อยๆ จมลง",
+            "en": "Right in front of her an orange snorkel comes up out of the water. It turns left, sees your feet, stops, and slowly sinks."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงจากใต้น้ำ) บุ๋งๆ บุ๋ง บุ๋ง",
+            "en": "(from under water) Blub. Blub-blub."
+          },
+          "who": "gossip-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-golf",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "gossip-golf",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 96,
+                    "y": -20,
+                    "size": 80
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 82,
+                    "y": -12,
+                    "size": 84
+                  },
+                  {
+                    "at": 1,
+                    "x": 78,
+                    "y": -16,
+                    "size": 84
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "น่ารักจังค่ะ ปลาชนิดนี้ใส่นาฬิกาบริษัท",
+            "en": "How sweet. This kind of fish wears one of the firm’s watches."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["cuts"],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่อหายใจสั่นนิดๆ เขากลั้นหายใจได้อีกไม่นาน",
+          "en": "The snorkel is trembling. He can’t hold his breath for much longer."
+        },
+        "options": [
+          {
+            "id": "save-golf",
+            "label": {
+              "th": "ปลานี่ต้องการความเป็นส่วนตัว ไปทางโน้นกันเถอะ",
+              "en": "That fish needs some privacy. Let’s go over there"
+            },
+            "next": "castle",
+            "reply": {
+              "say": {
+                "th": "ข้างหลังคุณมีเสียงหายใจเฮือกใหญ่มาก แล้วก็เสียงว่ายน้ำหนีอย่างเร็ว",
+                "en": "Behind you somebody takes an enormous breath, and swims away very fast."
+              }
+            },
+            "change": {
+              "holiday": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "pull-pipe",
+            "label": {
+              "th": "(เอานิ้วอุดท่อ)",
+              "en": "(puts a finger on the pipe)"
+            },
+            "next": "castle",
+            "reply": {
+              "say": {
+                "th": "(พุ่งขึ้นมา) ผมเป็นปลาครับ!!",
+                "en": "(shoots up) I’M A FISH!"
+              },
+              "who": "gossip-golf",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "slip": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "approve-knee",
+            "label": {
+              "th": "อนุมัติเข่า",
+              "en": "Knees approved"
+            },
+            "next": "castle",
+            "reply": {
+              "say": {
+                "th": "(ลงไปถึงเข่า คลื่นมา ถึงเอว) ...เกินงบประมาณค่ะ!! (หัวเราะ)",
+                "en": "(up to her knees. A wave comes, and it is up to her waist) ...That’s OVER BUDGET! (she is laughing)"
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "castle",
+      "name": {
+        "th": "ข้อแปด ทำของไร้ประโยชน์",
+        "en": "Item eight: make something useless"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "(นั่งบนทราย จริงจังมาก) เสร็จแล้วค่ะ ปราสาททราย ชั้นบนประธาน ชั้นสองฉัน แล้วก็ยี่สิบสามหอคอย ห่างเท่ากันทุกหอ",
+            "en": "(sitting in the sand, very much in earnest) There. A sandcastle. The chairman’s on top, I’m on the second floor, and there are twenty-three towers, all the same distance apart."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "music": "chill",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...นี่มันผังองค์กร",
+            "en": "...That’s the organisation chart."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินผ่าน ถือถาด ชี้หอริมสุด) หอนี้ทำไมอยู่ไกลเขาเพื่อนล่ะ",
+            "en": "(passes with a tray, and points at the last tower) Why’s this one so far away from the rest?"
+          },
+          "who": "auntie-taeng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auntie-taeng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อนันต์ค่ะ เขาไม่เคยขออะไร ฉันเลยไม่รู้จะวางเขาตรงไหน (มองอยู่นาน)",
+            "en": "That’s Anan. He never asks for anything, so I never knew where to put him. (looks at it for a long time)"
+          },
+          "who": "boss-wanna",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คลื่นกำลังมา น้ำขึ้นแล้ว",
+          "en": "A wave is coming. The tide has turned."
+        },
+        "options": [
+          {
+            "id": "move-anan",
+            "label": {
+              "th": "(ย้ายหอของอนันต์มาไว้ตรงกลาง)",
+              "en": "(moves Anan’s tower into the middle)"
+            },
+            "next": "lesson",
+            "reply": {
+              "say": {
+                "th": "(ย้ายหอตัวเองลงมาข้างๆ) ...สูงไปก็หนาวค่ะ",
+                "en": "(puts her own tower down next to it) ...It’s cold at the top."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "let-sea",
+            "label": {
+              "th": "ปล่อยให้ทะเลจัดผังใหม่",
+              "en": "Let the sea reorganise it"
+            },
+            "next": "lesson",
+            "reply": {
+              "say": {
+                "th": "(คลื่นกวาดประธานหายไปเป็นคนแรก) ...โปร่งใสดีค่ะ",
+                "en": "(the wave takes the chairman first) ...Very fair."
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "flag",
+            "label": {
+              "th": "(ปักหลอดแตงโมปั่นเป็นธง) บริษัทนี้มีธงแล้ว",
+              "en": "(plants a straw on top) Now the firm has a flag"
+            },
+            "next": "lesson",
+            "reply": {
+              "say": {
+                "th": "ป้าขอเป็นผู้ถือหุ้น",
+                "en": "Then I want shares."
+              },
+              "who": "auntie-taeng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 2,
+              "slip": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson",
+      "name": {
+        "th": "บทเรียนที่สาม งีบ",
+        "en": "Lesson three: a nap"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "(นอนตัวตรงบนเสื่อ มือแนบลำตัว ลืมตา) งีบมาหกนาทีแล้วค่ะ ฉันทำถูกไหม",
+            "en": "(flat on a mat, arms at her sides, eyes open) I’ve been napping for six minutes. Am I doing it right?"
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้องหลับตาด้วย",
+            "en": "You have to close your eyes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ถ้าหลับตา แล้วโทรศัพท์ดังล่ะคะ",
+            "en": "...What if I close them, and the phone rings?"
+          },
+          "who": "boss-wanna",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างตัวเธอมีกระเป๋าเดินทางใบเล็ก เธอวางมือไว้บนนั้นตลอด แม้แต่ตอนงีบ",
+            "en": "Next to her is a small suitcase. Her hand is on it all the time, even when she naps."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คลื่นซัดเข้ามา แล้วก็ถอยออกไป มันไม่ได้รีบ",
+          "en": "The waves come in, and go out again. They are in no hurry."
+        },
+        "options": [
+          {
+            "id": "what-bag",
+            "label": {
+              "th": "กระเป๋านั่นมีอะไร",
+              "en": "What’s in the bag?"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "เอกสารค่ะ (ตอบเร็วเกินไป) ...เอกสารเก่ามาก",
+                "en": "Papers. (a little too quickly) ...Very old ones."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "hold-phone",
+            "label": {
+              "th": "เอามา ฉันถือให้ ถ้าดัง ฉันจะบอกว่าคุณอาบน้ำอยู่",
+              "en": "Give it to me. If it rings, I’ll say you’re in the shower"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "(ยื่นให้ช้ามาก) ...สิบห้านาทีนะคะ (หลับไปสองชั่วโมง)",
+                "en": "(hands it over very slowly) ...Fifteen minutes. (she sleeps for two hours)"
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wave-count",
+            "label": {
+              "th": "นับคลื่นแทนนับนาทีสิ",
+              "en": "Count waves, not minutes"
+            },
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "หนึ่ง... สอง... (เสียงเบาลง) ...พ่อเคยบอกว่าคลื่นลูกที่เจ็ดใหญ่สุด",
+                "en": "One... two... (more softly) ...My father used to say that the seventh is the biggest."
+              },
+              "who": "boss-wanna",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "boss-wanna",
+          "believed": {
+            "next": "suitcase",
+            "reply": {
+              "say": {
+                "th": "(หลับตาลงข้างหนึ่งก่อน แล้วอีกข้าง) ...ฝากดูกระเป๋าด้วยนะคะ",
+                "en": "(closes one eye, and then the other) ...Would you keep an eye on my bag?"
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 4
+            }
+          },
+          "doubted": {
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "ฉันบันทึกข้อเสนอแนะไว้แล้วค่ะ ขอเริ่มงีบใหม่ ครั้งที่สอง",
+                "en": "Your feedback has been noted. I’ll start again. Nap, second attempt."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "suitcase",
+      "name": {
+        "th": "กระเป๋าใบเล็ก",
+        "en": "The small suitcase"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "น้ำขึ้นมาอีกนิด ปราสาททรายเหลือแค่ฐาน ป้าแตงปิดร้านครึ่งหนึ่ง หาดเงียบลงจนได้ยินเสียงคนพิมพ์งานจากใต้ร่ม",
+            "en": "The tide has come up a little. Only the foundations are left of the castle. Auntie Melon has half closed her stall, and it is so quiet that you can hear people typing under umbrellas."
+          },
+          "stage": {
+            "mood": "evening",
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอหลับจริงๆ แล้ว ปากเปิดนิดหน่อย ลมพัดฝากระเป๋าที่ปิดไม่สนิทให้แง้มออก คุณไม่ได้ตั้งใจดู คุณแค่ตั้งใจจะปิดให้",
+            "en": "She is really asleep now, with her mouth a little open. The wind lifts the lid of the bag, which was not quite shut. You don’t mean to look. You only mean to close it."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างในไม่มีเอกสารเลย มีแค่รองเท้าแตะเด็กสีเหลืองหนึ่งคู่ ห่อกระดาษหนังสือพิมพ์เก่าสามสิบห้าปี",
+            "en": "There are no papers in it. There is only a pair of yellow child’s sandals, wrapped in a newspaper that is thirty-five years old."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "sad",
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดทั้งที่หลับตา) พ่อซื้อให้ตอนเก้าขวบค่ะ จะพาไปทะเล ฉันนั่งรอที่บันไดกับกระเป๋าใบนี้ แล้วที่ทำงานก็โทรมา",
+            "en": "(with her eyes still shut) My father bought them when I was nine. He was going to take me to the sea. I sat on the step with this bag. Then his office rang."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาบอกว่า \"อาทิตย์หน้านะลูก\" ...เขาพูดจริงทุกครั้งเลยนะคะ แค่อาทิตย์หน้ามันไม่มาสักที",
+            "en": "“Next week, darling,” he said. ...And he meant it, every time. It’s only that next week never came."
+          },
+          "who": "boss-wanna",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รองเท้าเล็กมาก ป้ายราคายังติดอยู่",
+          "en": "They are very small. The price is still on them."
+        },
+        "options": [
+          {
+            "id": "sorry-look",
+            "label": {
+              "th": "ขอโทษ ฉันไม่ได้ตั้งใจดู",
+              "en": "I’m sorry. I didn’t mean to look"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไรค่ะ ...ฉันแบกมาตั้งไกล ก็อยากให้มีคนเห็นสักคนมั้ง",
+                "en": "It’s all right. ...I carried them such a long way. Perhaps I wanted somebody to see them."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "size",
+            "label": {
+              "th": "เบอร์อะไรเนี่ย น่ารักจัง",
+              "en": "What size are they? They’re so sweet"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มทั้งที่ตาแดง) ยี่สิบแปดค่ะ ฉันจำได้ ฉันจำตัวเลขเก่ง",
+                "en": "(smiles, with red eyes) Twenty-eight. I remember. I’m good with figures."
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wrap-back",
+            "label": {
+              "th": "(ห่อกลับ เบาๆ ไม่พูดอะไร)",
+              "en": "(wraps them up again, gently, without a word)"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "เธอขยับมือมาวางบนกระเป๋า แล้วขยับออก เหลือที่ไว้ให้มือคุณด้วย",
+                "en": "She puts her hand on the bag. Then she moves it a little, to leave room for yours."
+              }
+            },
+            "change": {
+              "holiday": 4
+            },
+            "tone": "silent"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sandals",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าแตะคู่เล็ก",
+            "en": "The small sandals"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "พื้นรองเท้ายังใหม่ ไม่มีทรายสักเม็ด ใต้ส้นมีลายมือผู้ใหญ่ \"วันวิ ทะเล\"",
+            "en": "The soles are like new, without a grain of sand. A grown-up has written under one heel: “Wan. The sea”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "name": {
+        "th": "ตรวจการบ้าน",
+        "en": "Checking the homework"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "(จอใกล้หน้ามาก เห็นแค่จมูก) ฮัลโหล วันวิ ทำถึงข้อไหนแล้วลูก",
+            "en": "(much too close, so that you can see only her nose) Hello? Wan? How far have you got, dear?"
+          },
+          "who": "grandma-buaphan",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "happy",
+              "gap": "long"
+            },
+            "card": {
+              "th": "17:40 น.",
+              "en": "5:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสิบค่ะแม่ \"ให้คนอื่นหัวเราะเรา\" ทำแล้วเมื่อบ่ายสอง",
+            "en": "Number ten, Mum. “Let somebody laugh at you.” I did that at two."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วข้อเจ็ด \"อย่าบอกใครว่าทำงานอะไร\" ล่ะลูก",
+            "en": "And number seven? “Tell nobody what you do for a living.”"
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนูบอกปูตัวหนึ่งไปแล้วค่ะแม่",
+            "en": "...I’ve told a crab, Mum."
+          },
+          "who": "boss-wanna",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วหนูไส้ติ่งอยู่ไหม ...ดี ดูเขาด้วยนะ ตอนเด็กๆ เขาเก็บเปลือกหอยใส่ซองเอกสาร แยกตามขนาด",
+            "en": "Is the appendix there? ...Good. Keep an eye on her. When she was small she filed her shells in envelopes, by size."
+          },
+          "who": "grandma-buaphan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "through": "phone",
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันวิ... ข้อสิบเอ็ด เปิดได้แล้วลูก (เสียงเปลี่ยน) แม่เขียนไว้ตั้งแต่คืนก่อนผ่าตัด เผื่อไม่ได้บอกเอง",
+            "en": "Wan... You may open number eleven now. (in another voice) I wrote it the night before the operation. In case I couldn’t tell you myself."
+          },
+          "who": "grandma-buaphan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถือกระดาษแผ่นนั้น มือที่เซ็นสัญญามาสองพันฉบับแกะลวดเย็บไม่ออก",
+          "en": "She holds the sheet. The hands that have signed two thousand contracts cannot get four staples out."
+        },
+        "options": [
+          {
+            "id": "help-staple",
+            "label": {
+              "th": "(ช่วยแกะ ทีละตัว)",
+              "en": "(helps her, one staple at a time)"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "(อ่านในใจ ไม่บอกว่าเขียนอะไร มองกระเป๋าใบเล็ก) ...แม่รู้ได้ยังไงว่าฉันเอามา",
+                "en": "(reads it to herself, and does not say what it says. She looks at the small bag) ...How did Mum know that I’d brought them?"
+              },
+              "who": "boss-wanna",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "holiday": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "later-read",
+            "label": {
+              "th": "ยังไม่ต้องอ่านก็ได้ ไม่มีกำหนดส่ง",
+              "en": "You needn’t read it yet. There’s no deadline"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "(พับเก็บไว้ในหมวก) ...ไม่มีกำหนดส่ง (พูดช้าๆ เหมือนชิมคำ)",
+                "en": "(tucks it into her hat) ...No deadline. (slowly, as if she were tasting it)"
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "gran-joke",
+            "label": {
+              "th": "ยาย เยลลี่หมดหรือยัง",
+              "en": "Have you run out of jelly yet?"
+            },
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "หนูเอ๊ย พยาบาลซ่อนไว้ ยายเจอแล้วสองที่",
+                "en": "Oh, dear, the nurse hides them. I’ve found two of the places."
+              },
+              "who": "grandma-buaphan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "holiday": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "grandma-buaphan",
+          "believed": {
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "พูดดี (จมูกพยักหน้า) วันวิ คนนี้เก็บไว้นะลูก อย่าไล่ออก",
+                "en": "That was well said. (the nose nods) Keep this one, Wan. Don’t sack them."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 3
+            }
+          },
+          "doubted": {
+            "next": "anan",
+            "reply": {
+              "say": {
+                "th": "อืม เสียงเหมือนคนยังไม่ได้ถอดรองเท้า",
+                "en": "Mm. You sound like somebody who’s still got their shoes on."
+              },
+              "who": "grandma-buaphan",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "anan",
+      "name": {
+        "th": "คนเดียวในออฟฟิศ",
+        "en": "Alone at the office"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "หกโมงเย็น ห้องประชุมใหญ่ เก้าอี้ยี่สิบสี่ตัว มีคนนั่งอยู่หนึ่งคน เขารดน้ำต้นไม้ครบทุกโต๊ะแล้ว รวมต้นพลาสติกด้วย",
+            "en": "Six in the evening, in the big meeting room. There are twenty-four chairs, and one person. He has watered the plants on every desk, including the plastic one."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "ออฟฟิศ 18:00 น.",
+              "en": "The office, 6 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับ ผมเปิดกล้องไว้เฉยๆ ไม่ได้มีวาระอะไร ...ผมชอบเสียงฝักบัวของทุกคนครับ",
+            "en": "Hello. I only left the camera on. There’s nothing on the agenda. ...I like the sound of everybody’s showers."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝักบัวของไอซ์กับของคุณ ซ่าพร้อมกันพอดีเลยนะครับ ทุกเจ็ดวินาที (ยิ้ม)",
+            "en": "Ice’s and yours go “whoosh” at exactly the same time, you know. Every seven seconds. (smiles)"
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขารู้ เขารู้มาตลอดอีกแล้ว บนโต๊ะเขามีตั๋วเครื่องบินหนึ่งใบ ยังไม่ได้เช็กอิน",
+            "en": "He knows. He has known all along, once again. On his desk is a plane ticket. He has not checked in."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาไม่ถามว่าอยู่ไหน เขาถามว่าลมแรงไหม",
+          "en": "He does not ask where you are. He asks if it is windy."
+        },
+        "options": [
+          {
+            "id": "come",
+            "label": {
+              "th": "มาสิ ตั๋วนั่นของวันนี้ใช่ไหม",
+              "en": "Come. That ticket’s for today, isn’t it?"
+            },
+            "next": "sunset",
+            "reply": {
+              "say": {
+                "th": "ผมซื้อไว้... แล้วก็คิดว่าถ้าไม่มีใครชวน จะดูแปลกครับ",
+                "en": "I bought it... and then I thought that it might look odd, as nobody had asked me."
+              },
+              "who": "boss-anan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "holiday": 2,
+              "slip": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "sorry-anan",
+            "label": {
+              "th": "ขอโทษนะ ที่ทิ้งให้อยู่คนเดียว",
+              "en": "I’m sorry we left you there alone"
+            },
+            "next": "sunset",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไรครับ ต้นไม้คุยเก่ง โดยเฉพาะต้นพลาสติก มันไม่เถียง",
+                "en": "That’s all right. The plants are good company. The plastic one never argues."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 1,
+              "holiday": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "still-shower",
+            "label": {
+              "th": "ลม? ไม่มี นี่ฝักบัว",
+              "en": "Wind? No. It’s the shower"
+            },
+            "next": "sunset",
+            "reply": {
+              "say": {
+                "th": "ครับ (จด) \"ฝักบัวแรง ดีใจด้วย\"",
+                "en": "I see. (writes) “A strong shower. I’m glad.”"
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "slip": 1
+            },
+            "tone": "bluff"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ticket",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วของหัวหน้า",
+            "en": "Anan’s ticket"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เที่ยวสุดท้ายของวันนี้ ที่นั่ง 14C ข้างๆ ที่ของคุณเมื่อเช้า เขารู้แม้แต่เลขที่นั่ง",
+            "en": "The last flight today, seat 14C. It is next to yours of this morning. He even knew the number"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "sunset",
+      "name": {
+        "th": "คลื่นลูกที่เจ็ด",
+        "en": "The seventh wave"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "พระอาทิตย์แตะน้ำ ริมหาดมีร่มยี่สิบสองคัน ตั้งห่างกันอย่างระวัง ใต้ร่มทุกคันมีแสงจอสีฟ้า ทุกคนทำงานล่วงเวลา จากบ้าน",
+            "en": "The sun touches the water. Along the beach stand twenty-two umbrellas, carefully far apart. Under each of them glows a blue screen. Everybody is working late, from home."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "18:20 น.",
+              "en": "6:20 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เท้าเปล่า กระเป๋าใบเล็กในมือ มองร่ม นับ) ...ยี่สิบสอง (เงียบ) ...ทั้งแผนกเลยเหรอคะ",
+            "en": "(barefoot, with the small bag in her hand, counting umbrellas) ...Twenty-two. (a silence) ...The entire department?"
+          },
+          "who": "boss-wanna",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกจากร่มข้างๆ แว่นดำน้ำบนหัว เห็นเธอ แข็งเป็นหิน) ...สวัสดีครับ ผม... ฝักบัว",
+            "en": "(gets up under the next umbrella, with his snorkel on; sees her, and turns to stone) ...Good evening. I’m... the shower."
+          },
+          "who": "gossip-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-golf",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่จากอีกร่ม ถือหมาบังหน้า) ผมไม่อยู่ครับ",
+            "en": "(looks out from another umbrella, holding the dog in front of his face) I’m not here."
+          },
+          "who": "ally-ice",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "ally-ice",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร่มยี่สิบสองคันหยุดหายใจ โทรศัพท์ในมือเธอดังขึ้น ท่านประธาน",
+            "en": "Twenty-two umbrellas hold their breath. The phone rings in her hand. It is the chairman."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "shots": ["hand"],
+            "music": "tense",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ริงแรก ริงสอง เธอมองทะเล มองกระเป๋า มองคุณ",
+          "en": "It rings once, and twice. She looks at the sea, at the bag, and at you."
+        },
+        "options": [
+          {
+            "id": "sandals-on",
+            "label": {
+              "th": "ข้อสิบเอ็ด... ให้รองเท้าได้เหยียบทะเลก่อน แล้วค่อยรับ",
+              "en": "Number eleven... Let the sandals have the sea first. Then answer it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ปิดเสียงโทรศัพท์ เป็นครั้งแรกในชีวิต) ...อาทิตย์หน้ามาถึงแล้วค่ะพ่อ",
+                "en": "(switches off the ringer, for the first time in her life) ...It’s next week, Dad."
+              },
+              "who": "boss-wanna",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "holiday": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["sandals"]
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "all-out",
+            "label": {
+              "th": "(ตะโกน) ทุกคน! ปิดฉากหลัง!",
+              "en": "(shouts) Everybody! Backgrounds off!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ชั้นหนังสือยี่สิบสองชั้นดับลงพร้อมกัน เหลือพระอาทิตย์ตกดวงเดียวกัน ยี่สิบสองมุม",
+                "en": "Twenty-two bookshelves go out at once. What is left is one sunset, from twenty-two sides."
+              }
+            },
+            "change": {
+              "slip": 5
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-call",
+            "label": {
+              "th": "(รับสายแทน) ฮัลโหล เธออาบน้ำอยู่ ทุกคนอาบน้ำอยู่",
+              "en": "(answers it for her) Hello? She’s in the shower. We’re all in the shower"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ปลายสายเงียบไป แล้วมีเสียงซ่าาา \"ผมก็เหมือนกัน\" ท่านประธานกล่าว",
+                "en": "There is a silence at the other end, and then a “whoosh”. “So am I,” says the chairman."
+              }
+            },
+            "change": {
+              "slip": 3,
+              "holiday": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "let-answer",
+            "label": {
+              "th": "(ยื่นปากกาให้เธอ) งานสำคัญกว่า",
+              "en": "(hands her a pen) Work comes first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ใส่ส้นสูงกลับ) ...ค่ะ ขอบคุณที่สอนนะคะ",
+                "en": "(puts her heels on again) ...Yes. Thank you for the lessons."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "holiday": -3
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s04-office-startup",
+  "cover": {
+    "who": "boss-wanna",
+    "backdrop": "backdrop.beach-sunset"
+  },
+  "follows": {
+    "story": "s10-fake-sick-leave-ward",
+    "title": {
+      "th": "ป่วยจริง ครั้งแรกในชีวิต",
+      "en": "Really Ill, for Once"
+    },
+    "part": 4,
+    "openings": [
+      {
+        "ending": "day-thirty-one",
+        "title": {
+          "th": "วันที่สามสิบเอ็ด",
+          "en": "Day Thirty-One"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ใบลาใบแรกในรอบสิบปีของคุณวันวิสา ถูกใส่กรอบแขวนที่ฝ่ายบุคคล ใบที่สองเธอเขียนว่า \"ลาพักร้อน\" แล้วโทรหาคุณตอนตีห้า \"เขาทำอะไรกันบ้างคะ ในวันพักร้อน\"",
+              "en": "Wanwisa’s first leave form in ten years hangs in a frame in HR. On the second she wrote “Holiday”. Then she rang you, at five in the morning. “What does one DO on a holiday?”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "sounds": [
+                {
+                  "id": "ring",
+                  "power": "soft"
+                }
+              ],
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "stand-in",
+        "title": {
+          "th": "ผู้ป่วยนำเสนอ",
+          "en": "Presented by the Patient"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังคุณนำเสนอตัวเลขจากบนเปล ประธานสั่งให้คุณพัก \"ทำงานจากบ้าน ห้ามเข้าออฟฟิศ\" แผลเหลือรอยนิดเดียวแล้ว บ้านก็ร้อน ทะเลก็เย็น คุณคิดอยู่สี่วินาที",
+              "en": "After you had presented the figures from a hospital bed, the chairman gave an order: “Work from home. Stay away from the office.” The scar is tiny now. Home was hot. The sea was cool. You thought it over for four seconds."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "whole-company",
+        "title": {
+          "th": "ประชุมที่สั้นที่สุดในโลก",
+          "en": "The Shortest Meeting in the World"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ตั้งแต่วันที่ทั้งบริษัทวางสายไปโทรหาแม่ ประธานก็ให้ทุกคนทำงานจากบ้านได้ หนึ่งเดือนเต็ม คุณลงชื่อเป็นคนแรก แล้วกดจองตั๋วไปทะเล",
+              "en": "Ever since the day when the whole firm hung up to ring its mothers, the chairman has let everybody work from home, for a month. You were the first to sign up. Then you booked a flight to the sea."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "good-heart",
+        "title": {
+          "th": "หัวใจดีมาก",
+          "en": "A Very Good Heart"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ใบรับรองแพทย์ของคุณเขียนว่า \"ไส้ติ่ง: ออกแล้ว หัวใจ: ดีที่สุดที่เคยฟัง ควรพักในที่อากาศดี\" หมอหัวใจเซ็นเอง คุณตีความคำว่าอากาศดีว่าทะเล",
+              "en": "Your medical certificate says: “Appendix: gone. Heart: the best I have ever heard. Should rest somewhere with good air.” The heart surgeon signed it himself. You took “good air” to mean the sea."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "fourteen-minutes",
+        "title": {
+          "th": "สิบสี่นาที",
+          "en": "Fourteen Minutes"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คืนนั้นคุณวันวิสานั่งเฝ้าแม่จนเช้า ไม่ได้เปิดคอมพิวเตอร์ ตอนเช้ายายบัวผันลบเลขศูนย์ในปฏิทิน แล้วไล่ลูกไปเที่ยว \"ไปเรียนมาให้เป็น แล้วค่อยกลับมานั่งเฉยๆ กับแม่\"",
+              "en": "Wanwisa sat with her mother until morning, and never opened her laptop. At dawn the old lady rubbed out the nought, and sent her off on a holiday. “Go and learn how it’s done. Then come back, and do nothing with me.”"
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "quiet",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "คุณลงระบบว่า \"ทำงานจากบ้าน\" ตอนหกโมงเช้า ตอนแปดโมงคุณอยู่สนามบิน บ้านกว้างดี มีเครื่องบินด้วย",
+              "en": "At six this morning you wrote “working from home”. At eight you are at the airport. It is a roomy sort of home. It has planes."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "next-week",
+      "title": {
+        "th": "อาทิตย์หน้า",
+        "en": "Next Week"
+      },
+      "text": {
+        "th": "รองเท้าแตะเบอร์ยี่สิบแปดวางคู่กันบนทรายเปียก คุณวันวิสานั่งยองข้างๆ นับ หนึ่ง... สอง... คลื่นลูกที่เจ็ดมาถึง ใหญ่ที่สุดจริงๆ มันท่วมรองเท้า ท่วมชายกระโปรง ท่วมตารางพักร้อน เธอหัวเราะเสียงเหมือนเด็กเก้าขวบ โทรศัพท์ดังสิบสี่ครั้ง ไม่มีใครนับ",
+        "en": "The sandals, size twenty-eight, stand side by side on the wet sand. Wanwisa crouches next to them, and counts. One... two... The seventh wave really is the biggest. It goes over the sandals, over her skirt, and over the timetable. She laughs like somebody of nine. The phone rings fourteen times. Nobody counts."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(เทน้ำทะเลออกจากรองเท้าคู่เล็ก) มีทรายแล้วค่ะ (ชูให้ดู) มีทรายแล้ว",
+            "en": "(tips the sea out of the small sandals) They’ve got sand in them. (holds them up) They’ve got sand in them!"
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสิบเอ็ดเขียนว่า \"ใส่รองเท้า\" ใต้นั้นมีลายมืออีกคน เก่ากว่า จางกว่า \"อาทิตย์หน้านะลูก พ่อสัญญา\" แม่ตัดมาแปะไว้",
+            "en": "Number eleven says: “Put on the sandals.” Under it, in an older and paler hand, is a scrap that her mother has pasted in: “Next week, darling. I promise.”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้... ทำอะไรดีคะ ฉันไม่มีตารางแล้ว มันเปียก",
+            "en": "What shall we do tomorrow? I haven’t got a timetable any more. It’s wet."
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sandals-on"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "same-sunset",
+      "title": {
+        "th": "ออฟฟิศริมหาด",
+        "en": "The Office on the Beach"
+      },
+      "text": {
+        "th": "ยี่สิบสองคนลากร่มมารวมกันเป็นวง ไม่มีใครพูดว่า \"จับได้แล้ว\" มีแต่คนพูดว่า \"เธอก็เหนื่อยเหรอ\" เที่ยวบินสุดท้ายลงจอด หัวหน้าอนันต์เดินมาตามทราย ใส่สูท ถือต้นไม้พลาสติกมาด้วย \"มันไม่เคยเห็นทะเลครับ\" คุณวันวิสาประกาศนโยบายใหม่ข้อเดียว ใครเหนื่อย ให้พูดว่าเหนื่อย",
+        "en": "Twenty-two people drag their umbrellas into a circle. Nobody says “Caught you”. They say: “You were tired as well?” The last flight lands. Anan comes along the sand in his suit, with the plastic plant. “It’s never seen the sea,” he says. Wanwisa announces one new rule: whoever is tired may say that they are tired."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ครับ... หมาตัวนั้นของใครกันแน่",
+            "en": "So... whose dog is it really?"
+          },
+          "who": "ally-ice",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "festival",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-ice",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หมานอนบนตักเขาแล้ว) ผมจดชื่อมันไว้แล้วครับ \"ฝักบัว\"",
+            "en": "(it is already asleep on his lap) I’ve written down its name. “Shower”."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกถาดมา ยี่สิบสี่แก้ว) ลงบัญชีออฟฟิศนะ คราวนี้ป้าบอกทุกคนได้แล้วใช่ไหม",
+            "en": "(with a tray of twenty-four glasses) On the office’s tab! And now I can tell everybody, can’t I?"
+          },
+          "who": "auntie-taeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-taeng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["all-out"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "chairman-shower",
+      "title": {
+        "th": "ท่านประธานก็อาบน้ำ",
+        "en": "The Chairman’s in the Shower"
+      },
+      "text": {
+        "th": "ร่มคันที่ยี่สิบสามอยู่สุดหาด ใหญ่ที่สุด ท่านประธานเดินออกมาในกางเกงว่ายน้ำลายสับปะรด มือถือแนบหู ยังคุยกับคุณอยู่ คุณคุยกับเขาต่ออีกห้านาทีทั้งที่ยืนห่างกันสองเมตร ไม่มีใครกล้าวางก่อน สุดท้ายเขาพูดว่า \"งั้นเจอกันพรุ่งนี้ที่ออฟฟิศ\" แล้วทั้งคู่ก็เดินไปซื้อแตงโมปั่น",
+        "en": "From under the biggest umbrella comes the chairman, in trunks with pineapples on, with a phone at his ear. You go on talking for five minutes, two metres apart. Neither dares to hang up first. “See you at the office tomorrow, then,” he says at last. You both go to buy a watermelon shake."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านประธานเหรอ คนนี้มาตั้งแต่วันจันทร์ ติดเงินป้าหกแก้ว",
+            "en": "The chairman? He’s been here since Monday. He owes me for six shakes."
+          },
+          "who": "auntie-taeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auntie-taeng",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกางเกงสับปะรด) ...ฉันขอลางีบค่ะ",
+            "en": "(looks at the pineapples) ...I’m going to have a nap."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือมือถือ ลังเล แล้วลบโฟลเดอร์ \"เผื่อได้ใช้\") ...ไม่ได้ใช้แล้วล่ะ",
+            "en": "(holds his phone, hesitates, and deletes the folder “Might Come in Useful”) ...I shan’t be needing that."
+          },
+          "who": "gossip-golf",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "zip"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-golf",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "relieved",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["take-call"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "hat-overboard",
+      "title": {
+        "th": "หุ่นไล่กาดีเด่น",
+        "en": "Scarecrow of the Year"
+      },
+      "text": {
+        "th": "รูปที่กอล์ฟแคปไว้หลุดเข้ากลุ่มบริษัท คำบรรยายว่า \"หุ่นไล่กาหน้าคุ้นๆ\" มียอดกดหัวใจสองร้อยสิบ ภายในคืนเดียว ร้านป้าแตงมีหุ่นไล่กาใส่หมวกใบใหญ่จริงๆ สามตัว นักท่องเที่ยวต่อคิวถ่ายรูป ตัวที่สองจากซ้ายนั่งตัวตรงมาก ดูดแตงโมปั่น และไม่ยอมขยับ เธอบอกว่านี่คือการพักผ่อนที่ดีที่สุดในชีวิต",
+        "en": "Golf’s screenshot got into the company chat: “A scarecrow with a familiar face.” Two hundred and ten hearts. Now three scarecrows in big hats stand at Auntie Melon’s, and tourists queue for photos. The second from the left drinks a watermelon shake. She says it is the best holiday of her life."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่ขยับปาก) มีคนให้เงินฉันยี่สิบบาทค่ะ",
+            "en": "(without moving her lips) Somebody has given me twenty baht."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก่งมากลูก พรุ่งนี้มาอีกนะ มีค่าแรงให้",
+            "en": "You’re very good at it, dear. Come again tomorrow. I’ll pay you."
+          },
+          "who": "auntie-taeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-taeng",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันได้งานพักร้อนแล้วค่ะ (ภูมิใจมาก)",
+            "en": "...I’ve got a holiday job. (she is very proud)"
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "slip",
+            "min": 10
+          }
+        ],
+        "picked": ["let-answer"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "efficient-rest",
+      "title": {
+        "th": "พักผ่อนเสร็จสิ้น",
+        "en": "Holiday Completed"
+      },
+      "text": {
+        "th": "เธอรับสายแม่นยำทุกตัวเลข ริมทะเล ในส้นสูงที่จมทรายทีละนิด พอวางสาย พระอาทิตย์ก็ไปแล้ว เธอติ๊กข้อสิบเอ็ดโดยไม่ได้เปิดอ่าน \"เสร็จสิ้น ใช้วันลาไปหนึ่งวัน เหลือสองร้อยเก้าสิบเก้า\" บนเครื่องขากลับ กระเป๋าใบเล็กอยู่บนตักเธอ ยังปิดอยู่",
+        "en": "She took the call by the sea, with every figure right, in heels that sank a little deeper at each sentence. Then the sun was gone. She ticked number eleven without opening it. “Completed. One day of leave used. Two hundred and ninety-nine remaining.” On the flight home the small bag was on her lap. It was still shut."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(บนเครื่อง มองกระเป๋า) ...พรุ่งนี้ยังมีเที่ยวบินอีกนะ",
+            "en": "(on the plane, with a look at the bag) ...There’s another flight tomorrow, you know."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["hand"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาทิตย์หน้าค่ะ (ได้ยินตัวเองพูด หยุด) ...อาทิตย์หน้า",
+            "en": "Next week. (hears herself say it, and stops) ...Next week."
+          },
+          "who": "boss-wanna",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดปุ่มเรียกพนักงาน) ขอโทษนะคะ ...เครื่องนี้กลับรถได้ไหม",
+            "en": "(presses the button for the crew) Excuse me. ...Can this plane turn round?"
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.airport-gate"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ทะเล",
+        "en": "sea"
+      },
+      {
+        "th": "ทำงานจากบ้าน",
+        "en": "working from home"
+      },
+      {
+        "th": "ฝักบัว",
+        "en": "shower"
+      },
+      {
+        "th": "ร่ม",
+        "en": "umbrella"
+      },
+      {
+        "th": "แตงโมปั่น",
+        "en": "watermelon"
+      },
+      {
+        "th": "พักร้อน",
+        "en": "holiday"
+      }
+    ],
+    "banned": [
+      {
+        "th": "เงินเดือน",
+        "en": "salary"
+      },
+      {
+        "th": "โบนัส",
+        "en": "bonus"
+      },
+      {
+        "th": "ลาออก",
+        "en": "resign"
+      },
+      {
+        "th": "วีซ่า",
+        "en": "visa"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "next-week": {
+      "th": "ดูว่าในกระเป๋าใบเล็กมีอะไร",
+      "en": "Find out what is in the small suitcase"
+    },
+    "same-sunset": {
+      "th": "ให้ทุกคนปิดฉากหลังพร้อมกัน",
+      "en": "Get everybody to switch off their backgrounds"
+    },
+    "chairman-shower": {
+      "th": "รับสายแทน แล้วโกหกเรื่องฝักบัวให้สุดทาง",
+      "en": "Answer the phone, and stick to the shower"
+    },
+    "hat-overboard": {
+      "th": "ปล่อยให้ความลับหลุด แต่อย่าให้ใครวางสาย",
+      "en": "Let the secret slip, and put work first"
+    },
+    "efficient-rest": {
+      "th": "บางคนต้องการให้ใครสักคนบอกว่า วางสายได้",
+      "en": "Now and then somebody needs to be told that they may hang up"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-year-end-raffle-rigged",
+    "line": {
+      "th": "บริษัทกลับมาครบทุกคน ยกเว้นเงินจัดงานปีใหม่ มันกลายเป็นแตงโมปั่นไปแล้ว ฝ่ายขายเสนอให้จับฉลากแบบ \"ประหยัด\"",
+      "en": "They are all back at the office. The money for the New Year party is not: it has turned into watermelon shakes. Sales suggests a “thrifty” raffle"
+    }
+  }
+}

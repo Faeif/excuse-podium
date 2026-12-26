@@ -2582,7 +2582,7 @@
         "meters": [
           {
             "id": "trust",
-            "min": 2
+            "min": 4
           }
         ],
         "picked": []

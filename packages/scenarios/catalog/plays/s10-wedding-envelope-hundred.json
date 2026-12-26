@@ -1,0 +1,3044 @@
+{
+  "title": {
+    "th": "ซองร้อยบาท ในงานร้อยวัน",
+    "en": "A Hundred Baht, a Hundred Days Later"
+  },
+  "tagline": {
+    "th": "ซองแต่งงานทุกซองจะถูกเปิดบนเวที และของคุณบางที่สุด",
+    "en": "Every wedding envelope will be opened on stage, and yours is the thinnest"
+  },
+  "synopsis": {
+    "th": "ร้อยวันหลังแต่งงาน เจ้าสาวจะเปิดซองทุกซองบนเวทีและตะโกนชื่อคนให้ ซองคุณมีร้อยบาทใบเดียว ไม่ได้เขียนชื่อ แถมซองหมื่นของป้าจิ๋วหายไป และทุกคนหันมามองคุณ",
+    "en": "A hundred days on, the bride will open every envelope on stage and shout who gave what. Yours holds one hundred baht and no name. Then Auntie Jiw’s ten thousand vanishes, and all eyes turn to you."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "bride-ploy",
+      "name": {
+        "th": "นับดาว เจ้าสาว",
+        "en": "Nubdao, the bride"
+      },
+      "portrait": "character.bride",
+      "about": {
+        "th": "พูดทุกเรื่องด้วยเสียงตะโกน รวมทั้งเรื่องที่หวานที่สุด",
+        "en": "Shouts everything she says, the sweetest things included"
+      },
+      "secret": {
+        "th": "ให้คนยืมเงินมาตลอด ไม่เคยทวง แต่จำได้ทุกคน",
+        "en": "Has been lending people money all her life. Never asks for it back, and remembers every one of them"
+      }
+    },
+    {
+      "id": "ally-palm",
+      "name": {
+        "th": "เจ้าบ่าว",
+        "en": "The groom"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "สุภาพ ยิ้มตลอด กำลังหัดจำชื่อคน วันละหนึ่งชื่อ",
+        "en": "Polite, always smiling. He is learning people’s names, one a day"
+      },
+      "secret": {
+        "th": "มีของอย่างหนึ่งในกระเป๋าสตางค์ ที่ไม่กล้าบอกภรรยา",
+        "en": "Has something in his wallet that he is too shy to mention to his wife"
+      }
+    },
+    {
+      "id": "gossip-nok",
+      "name": {
+        "th": "ป้าจิ๋ว",
+        "en": "Auntie Jiw"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ป้าเจ้าสาว เฝ้ากล่องซองมาร้อยวัน ไม่ยอมให้ใครเปิด",
+        "en": "The bride’s aunt. Has guarded the box of envelopes for a hundred days, and lets nobody open it"
+      },
+      "secret": {
+        "th": "ไม่กินอะไรในงานเลย บอกว่า \"กลัวจานไม่พอ\"",
+        "en": "Eats nothing at the party. “There may not be enough plates,” she says"
+      }
+    },
+    {
+      "id": "fern-maid-of-honor",
+      "name": {
+        "th": "เฟิร์น",
+        "en": "Fern"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "เพื่อนเจ้าสาว คุมงานด้วยกระดานแผ่นเดียว พูดเป็นข้อๆ",
+        "en": "Maid of honour. Runs everything from one clipboard, and talks in numbered points"
+      },
+      "secret": {
+        "th": "ข้อสุดท้ายในกระดานของเธอเขียนว่า \"กินข้าว\" ทุกงาน ไม่เคยได้ติ๊ก",
+        "en": "The last point on her list is always “eat”. She has never ticked it off"
+      }
+    },
+    {
+      "id": "rider-best-man",
+      "name": {
+        "th": "คนที่มาสาย",
+        "en": "The late arrival"
+      },
+      "portrait": "cast.case.rider.neutral",
+      "about": {
+        "th": "ไรเดอร์ จดทุกอย่างไว้บนฝ่ามือ ล้างมือทีไรลืมทุกที",
+        "en": "A delivery rider. Writes everything on the palm of his hand, and forgets it whenever he washes"
+      },
+      "secret": {
+        "th": "วันนี้มาตรงเวลาเป็นครั้งแรก เพราะจำวันผิด",
+        "en": "Is on time today, for once. He had the wrong date"
+      }
+    },
+    {
+      "id": "guard-uncle-chuay",
+      "name": {
+        "th": "ลุงยาม",
+        "en": "The hotel guard"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "กินข้าวเที่ยงตรงเวลากว่านาฬิกาโรงแรม เห็นทุกคนที่เข้าออกประตูหมุน",
+        "en": "Takes his lunch more punctually than the hotel clock. Sees everybody who goes through the revolving door"
+      },
+      "secret": {
+        "th": "รู้ว่าคืนก่อนใครมานั่งนับเงินอยู่ที่ป้ายรถเมล์",
+        "en": "Knows who sat counting her money at the bus stop the other night"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "star",
+      "label": {
+        "th": "ตามรอยดาว",
+        "en": "On the trail of the star"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสนใจว่าใครให้ ไม่ใช่ให้เท่าไหร่",
+        "en": "Rises when you care who gave it, not how much"
+      }
+    },
+    {
+      "id": "suspect",
+      "label": {
+        "th": "ทั้งงานสงสัยคุณ",
+        "en": "Everybody suspects you"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อแถจนพิรุธ หรือทำตัวเหมือนโจร",
+        "en": "Rises when you squirm, or behave like a thief"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "box",
+      "name": {
+        "th": "กล่องซองสีชมพู",
+        "en": "The pink box"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง สองทุ่มตรง เจ้าสาวเปิดซองทุกซองบนเวที ข้อสอง อ่านชื่อ ข้อสาม อ่านจำนวนเงิน ออกไมค์",
+            "en": "Point one: at eight sharp the bride opens every envelope on stage. Point two: she reads out the name. Point three: she reads out the amount. Into the microphone."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "music": "playful",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            },
+            "card": {
+              "th": "ห้าโมงครึ่ง งานฉลองร้อยวัน",
+              "en": "5:30 PM, the hundred-day party"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดกล่องแน่น) ไม่เห็นต้องรีบ รอมาร้อยวันแล้ว รออีกร้อยวันก็ได้",
+            "en": "(clutching the box) What’s the hurry? We’ve waited a hundred days. We can wait another hundred."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกซองหนึ่งขึ้นส่องไฟ) ...หนึ่งร้อย ใบเดียว ไม่มีชื่อ! ใครมันกล้า!",
+            "en": "(holds an envelope up to the light) ...One hundred. A single note, and no name! Who would dare?"
+          },
+          "who": "gossip-nok",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "shots": ["whip"],
+            "music": "tense",
+            "voice": {
+              "tone": "shout",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณ คุณกล้า วันนั้นในกระเป๋าคุณมีอยู่ใบเดียว",
+            "en": "You would. It was the only one you had that day."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจิ๋วดึงแบงก์ออกมาถือไว้สองนิ้ว เหมือนถือหางหนู",
+          "en": "Auntie Jiw pulls the note out and holds it between two fingers, like a mouse by its tail."
+        },
+        "options": [
+          {
+            "id": "outrage",
+            "label": {
+              "th": "(ตบโต๊ะ) น่าเกลียดที่สุด! คนสมัยนี้!",
+              "en": "(thumps the table) Shocking! People these days!"
+            },
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "ใช่ไหมล่ะ! (มองคุณนานกว่าปกติ) ...เธอให้เท่าไหร่ลูก",
+                "en": "I know! (looks at you a little too long) ...And how much did you give, dear?"
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "maybe-all",
+            "label": {
+              "th": "บางทีเขาอาจมีอยู่แค่นั้น",
+              "en": "Perhaps it was all they had"
+            },
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปแวบหนึ่ง) ...ก็เขียนชื่อสิ คนมีน้อยไม่ใช่คนผิด",
+                "en": "(stops for a moment) ...Then they should say who they are. It’s no crime to have little."
+              },
+              "who": "gossip-nok",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "give-me",
+            "label": {
+              "th": "เดี๋ยวฉันเอาไปแลกเป็นแบงก์ใหม่ให้",
+              "en": "Let me change it for a fresh one"
+            },
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้อง! เดี๋ยวป้าจัดการเอง (กำแน่น)",
+                "en": "No! I’ll see to it myself. (her fist closes)"
+              },
+              "who": "gossip-nok",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "suspect": 1
+            },
+            "tone": "sneaky"
+          }
+        ],
+        "say": {
+          "to": "gossip-nok",
+          "believed": {
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "(มองแบงก์ใหม่ เบาเสียงลง) ...เออ บางคนมันก็ไม่กล้าบอกจริงๆ แหละ",
+                "en": "(looks at the note again, and lowers her voice) ...Well. Some people really can’t bring themselves to say."
+              },
+              "who": "gossip-nok",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 2
+            }
+          },
+          "doubted": {
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนรู้จักคนให้เลยนะ ...หรือว่ารู้จัก",
+                "en": "You talk as if you knew them. ...Do you?"
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "table-card",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "กระดานของเฟิร์น",
+            "en": "Fern’s clipboard"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ข้อเก้า: นับซองใหม่ ขาดหนึ่ง เกินหนึ่ง ข้อสิบ: อย่าเพิ่งบอกใคร ข้อสิบเอ็ด: กินข้าว",
+            "en": "Point nine: count again. One missing, one too many. Point ten: tell nobody yet. Point eleven: eat"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "name": {
+        "th": "สี่ปีก่อน สิบเอ็ดบาท",
+        "en": "Four years ago, eleven baht"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "แบงก์ใบนั้นมีดาวดวงเล็กวาดด้วยปากกาอยู่ที่มุม คุณจำมันได้ เพราะคุณพกมันมาสี่ปี",
+            "en": "There is a tiny star in the corner of that note, drawn in ink. You would know it anywhere. You carried it for four years."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นฝนตก คุณมีเงินสิบเอ็ดบาท ยืนอ่านเมนูร้านข้าวต้มเป็นรอบที่สาม ใครสักคนที่คุณไม่รู้จักเดินมาหยุดตรงหน้า",
+            "en": "It was a wet night, and you had eleven baht. You were reading the menu of a porridge stall for the third time. Somebody you had never seen stopped in front of you."
+          },
+          "stage": {
+            "mood": "rain",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"กินข้าวซะ!!\" เธอตะโกน ยัดแบงก์ใส่มือคุณ แล้ววิ่งไปขึ้นรถเมล์ คุณไม่ทันเห็นหน้า เห็นแต่ร่มสีชมพู",
+            "en": "“EAT SOMETHING!” she shouted, pushed the note into your hand and ran for her bus. You never saw her face. All you saw was a pink umbrella."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "music": "romantic",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...วันนั้นไม่ได้ใช้ เก็บไว้ กะว่าจะคืน",
+            "en": "...I never spent it. I kept it, to give it back."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณใส่ของที่มีค่าที่สุดในกระเป๋าลงในซองวันนั้น แล้วไม่กล้าเขียนชื่อ เพราะมันดูเหมือนร้อยบาท",
+          "en": "That day you put the most precious thing you owned into the envelope. You did not dare to sign it, because it looks like a hundred baht."
+        },
+        "options": [
+          {
+            "id": "get-it-back",
+            "label": {
+              "th": "ต้องเอาคืนมาก่อนสองทุ่ม",
+              "en": "I have to get it back before eight"
+            },
+            "next": "ice",
+            "reply": {
+              "say": {
+                "th": "พอคุณลืมตา ป้าจิ๋วยื่นแบงก์ใบนั้นให้ใครบางคนไปแล้ว \"ไปซื้อน้ำแข็งมา\"",
+                "en": "When you open your eyes Auntie Jiw has already handed it to somebody. “Go and get some ice.”"
+              }
+            },
+            "change": {
+              "star": 1,
+              "suspect": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "who-was-she",
+            "label": {
+              "th": "ใครกันนะ ร่มสีชมพูคันนั้น",
+              "en": "Who was she, with that pink umbrella?"
+            },
+            "next": "ice",
+            "reply": {
+              "say": {
+                "th": "ห้องจัดเลี้ยงทั้งห้องเป็นสีชมพู ไม่ช่วยอะไรเลย พอคุณลืมตา แบงก์ไปอยู่ในมือไรเดอร์แล้ว",
+                "en": "The entire ballroom is pink, which is no help at all. When you open your eyes, the note is in the hand of a delivery rider."
+              }
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "let-go",
+            "label": {
+              "th": "ร้อยเดียวเอง ช่างมัน",
+              "en": "It’s only a hundred. Forget it"
+            },
+            "next": "ice",
+            "reply": {
+              "say": {
+                "th": "คุณนับถึงสาม แล้วก็วิ่งตามไปอยู่ดี",
+                "en": "You count to three. Then you run after it, all the same."
+              }
+            },
+            "change": {
+              "star": -1
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ice",
+      "name": {
+        "th": "ค่าน้ำแข็ง",
+        "en": "Money for ice"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองฝ่ามือ) \"น้ำแข็ง สองถุง ไม่ใช่กุ้ง\"... ได้แล้วครับ",
+            "en": "(reads his palm) “Ice, two bags, not prawns”... Got it."
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "rider-best-man",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบงก์ร้อยเมื่อกี้! อยู่ไหน!",
+            "en": "That hundred! Where is it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ ให้ลุงยามไปแล้วครับ ค่าที่จอด... จริงๆ ลุงไม่คิดเงิน แต่เห็นลุงนั่งนับเหรียญอยู่ เลยบอกว่าโรงแรมขึ้นราคา",
+            "en": "Oh, I gave it to the guard. For the parking... He doesn’t charge, really. But I saw him counting his coins, so I told him that the price had gone up."
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาซื้อน้ำแข็งด้วยเงินตัวเอง บนฝ่ามือเขามีบรรทัดหนึ่งขีดฆ่าไว้ \"ค่าน้ำมันกลับบ้าน\"",
+            "en": "He has paid for the ice himself. On his palm one line is crossed out: “petrol, to get home”."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำแข็งเริ่มละลายใส่รองเท้าเขา ลุงยามไม่อยู่ที่ประตูแล้ว",
+          "en": "The ice is beginning to drip on his shoes. The guard is no longer at the door."
+        },
+        "options": [
+          {
+            "id": "ride-along",
+            "label": {
+              "th": "ไปหาลุงด้วยกัน ขึ้นรถ!",
+              "en": "Let’s find him. Get on the bike!"
+            },
+            "next": "alley",
+            "reply": {
+              "say": {
+                "th": "ในโรงแรมเหรอครับ ...(สตาร์ต) ได้ครับ",
+                "en": "Inside the hotel? ...(starts the engine) All right."
+              },
+              "who": "rider-best-man",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "suspect": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "canteen-know",
+            "label": {
+              "th": "บ่ายสี่โมงห้าสิบ... ลุงกินข้าว ฉันรู้ว่าที่ไหน",
+              "en": "I know when he eats, and I know where"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "(จดบนฝ่ามือ) \"ลุง... ข้าว... คนนี้... จำเก่ง\"",
+                "en": "(writes on his palm) “Guard... food... this one... good memory”."
+              },
+              "who": "rider-best-man",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "pay-petrol",
+            "label": {
+              "th": "(ยัดเงินค่าน้ำมันใส่กระเป๋าเขา) ค่าน้ำแข็ง ขึ้นราคาแล้วเหมือนกัน",
+              "en": "(tucks petrol money into his pocket) The price of ice has gone up, too"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "... (มองฝ่ามือ ไม่รู้จะจดว่าอะไร)",
+                "en": "... (looks at his palm. He does not know what to write)"
+              },
+              "who": "rider-best-man",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alley",
+      "name": {
+        "th": "หลังโรงแรม",
+        "en": "Behind the hotel"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "มอเตอร์ไซค์ผ่านห้องครัว ผ่านเค้กสามชั้น ผ่านคุณยายสองคนที่ปรบมือให้ แล้วทะลุออกประตูหลัง",
+            "en": "The motorbike goes through the kitchen, past a cake with three tiers and two grandmothers, who clap, and out by the back door."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "horn"
+              }
+            ],
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จอดตรงนี้ไม่ได้ครับ ...อ้าว เพื่อนเจ้าบ่าว",
+            "en": "You can’t park here. ...Oh, it’s the best man."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "right"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบงก์ร้อยเหรอ ให้ไปแล้วครับ คุณเฟิร์นเดินกะเผลกมา ถามหาพลาสเตอร์ ไม่ใช่ให้ตัวเอง ให้เจ้าสาว รองเท้ากัด",
+            "en": "The hundred? I passed it on. Miss Fern came limping by and asked for plasters. Not for herself. For the bride. Her shoes hurt."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงยามนับเหรียญในกระเป๋าใหม่อีกรอบ มีครบค่ารถเมล์พอดี เขาก็ยังให้ร้อยนั้นไป",
+          "en": "The guard counts the coins in his pocket once more. There is just enough for his bus. And still he gave that note away."
+        },
+        "options": [
+          {
+            "id": "ask-saw",
+            "label": {
+              "th": "ลุงเห็นใครอยู่แถวกล่องซองบ้างไหม",
+              "en": "Did you see anybody near the box of envelopes?"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "เห็นครับ ...แต่ลุงเห็นคนนั้นนั่งที่ป้ายรถเมล์คืนก่อนด้วย เลยไม่อยากพูด",
+                "en": "I did. ...But the other night I saw that same person at the bus stop. So I’d rather not say."
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "lift-home",
+            "label": {
+              "th": "เดี๋ยวคืนนี้ไรเดอร์ไปส่งลุง ฟรี",
+              "en": "The rider will take you home tonight. For free"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "ผมเหรอครับ ...ได้ครับ (จด)",
+                "en": "Shall I? ...I shall. (writes it down)"
+              },
+              "who": "rider-best-man",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "run-off",
+            "label": {
+              "th": "(วิ่งไปหาเฟิร์น)",
+              "en": "(runs off to find Fern)"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "คุณวิ่งผ่านกล้องวงจรปิดสามตัว หน้าเหมือนคนเพิ่งขโมยของ",
+                "en": "You run past three security cameras, with the face of somebody who has just stolen something."
+              }
+            },
+            "change": {
+              "suspect": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canteen",
+      "name": {
+        "th": "โรงอาหารพนักงาน",
+        "en": "The staff canteen"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "มาพอดี แกงเขียวหวาน สามสิบห้าบาท ...วันนี้ลุงเลี้ยงไม่ได้นะ",
+            "en": "Just in time. Green curry, thirty-five baht. ...I can’t treat you today, though."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบงก์ร้อยที่ไรเดอร์ให้ลุง...",
+            "en": "The hundred the rider gave you..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ให้คุณเฟิร์นไปแล้วครับ เธอเดินมาถามหาพลาสเตอร์ เท้าเจ้าสาวถลอก ลุงเลยบอกว่ามีคนฝากเงินไว้เป็นกองกลาง",
+            "en": "I gave it to Miss Fern. She was asking for plasters, for the bride’s feet. So I told her that somebody had left some money, for emergencies."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครฝากเงินไว้ คุณมองจานเขา วันนี้ลุงกินข้าวเปล่า",
+            "en": "Nobody had left any money. You look at his plate. Today he is having plain rice."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้อยเดียวใบนั้นเดินผ่านมือสามคนในสิบนาที ทุกคนขาดเงิน ไม่มีใครเก็บไว้เอง และทุกคนโกหกตอนส่งต่อ",
+            "en": "In ten minutes that one note has passed through three pairs of hands. All three were short of money. Nobody kept it. And everybody lied when they gave it away."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ครัวมองคุณ คุณมองลุง ลุงมองนาฬิกา",
+          "en": "The cook looks at you. You look at the guard. The guard looks at the clock."
+        },
+        "options": [
+          {
+            "id": "two-curries",
+            "label": {
+              "th": "แกงสองที่ ฉันกินคนเดียวไม่หมด",
+              "en": "Two curries. I can’t finish them on my own"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "...งั้นลุงช่วยครับ ช่วยเฉยๆ นะ",
+                "en": "...I’ll help you, then. Only to help."
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-lie",
+            "label": {
+              "th": "ลุงโกหกเฟิร์นทำไม",
+              "en": "Why did you lie to Fern?"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "บอกว่าเงินลุง เขาก็ไม่รับสิครับ",
+                "en": "If I’d said it was mine, she wouldn’t have taken it."
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "note-only",
+            "label": {
+              "th": "โธ่ ลุง! ฉันต้องใช้ใบนั้น!",
+              "en": "Oh no! I need that very note!"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "ใบไหนก็ร้อยเท่ากันครับ ...ไม่เหรอ",
+                "en": "A hundred’s a hundred, whichever note it is. ...Isn’t it?"
+              },
+              "who": "guard-uncle-chuay",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 1
+            },
+            "tone": "blame"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "jar",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "โหลสามสิบห้าบาท",
+            "en": "The thirty-five-baht jar"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ป้ายใหม่บนโหล \"กองทุนคนกินข้าวคนเดียว\" ข้างในมีเหรียญอยู่สองเหรียญ เมื่อวานคงมีคนมาเยอะ",
+            "en": "There is a new label on it: “Fund for People Who Eat Alone”. It holds two coins. There must have been a good many yesterday"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "cctv",
+      "name": {
+        "th": "ห้องกล้อง",
+        "en": "The camera room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง ซองหายหนึ่งซอง ข้อสอง หน้าซองเขียนว่า \"ป้าจิ๋ว หนึ่งหมื่น\" ข้อสาม... (หันจอมาให้คุณดู)",
+            "en": "Point one: an envelope is missing. Point two: on the front it said “Auntie Jiw, ten thousand”. Point three... (turns the screen towards you)"
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในจอ คุณเดินวนรอบกล่องซองสี่รอบ ก้มมอง เกาหัว แล้ววิ่งหนี",
+            "en": "On the screen you walk round the box four times, bend over it, scratch your head, and run away."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อยู่ข้างหลังเฟิร์น เบามาก) ...อย่าไปว่าเขาเลย หายก็หายไปสิ",
+            "en": "(behind Fern, very quietly) ...Leave them be. If it’s gone, it’s gone."
+          },
+          "who": "gossip-nok",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "gossip-nok",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 78,
+                    "y": 6,
+                    "size": 76
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 80,
+                    "y": 6,
+                    "size": 76
+                  },
+                  {
+                    "at": 1,
+                    "x": 90,
+                    "y": 6,
+                    "size": 74
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หมื่นหนึ่งของตัวเองหาย แต่ป้าจิ๋วเป็นคนเดียวในห้องที่ไม่โกรธ",
+            "en": "It is her own ten thousand that has gone. And Auntie Jiw is the only one in the room who isn’t angry."
+          },
+          "stage": {
+            "music": "mystery",
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เฟิร์นถือปากการออยู่ ข้อสี่ยังว่าง",
+          "en": "Fern holds her pen ready. Point four is still empty."
+        },
+        "options": [
+          {
+            "id": "was-me-hundred",
+            "label": {
+              "th": "ฉันไม่ได้ขโมย ฉันตามหาซองตัวเอง... ใบร้อยนั่นน่ะ ของฉัน",
+              "en": "I didn’t steal it. I was after my own... The hundred. That was me"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุด) ...ข้อสี่ ฉันขอโทษ",
+                "en": "(her pen stops) ...Point four: I’m sorry."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "exercise",
+            "label": {
+              "th": "นั่นท่าออกกำลังกาย ยอดเดินก่อนกินข้าว",
+              "en": "Those were exercises. I always do my steps before dinner"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ข้อสี่ ไม่เชื่อ",
+                "en": "Point four: I don’t believe you."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "look-at-jiw",
+            "label": {
+              "th": "(มองป้าจิ๋ว ไม่พูดอะไร)",
+              "en": "(looks at Auntie Jiw and says nothing)"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "(รูดซิปกระเป๋าถือ) ...ป้าไปดูน้ำแข็งก่อนนะ",
+                "en": "(zips up her handbag) ...I’ll go and see about the ice."
+              },
+              "who": "gossip-nok",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "silent"
+          }
+        ],
+        "say": {
+          "to": "fern-maid-of-honor",
+          "believed": {
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ข้อสี่ ...ฉันเชื่อ ข้อห้า ฉันไม่รู้ว่าทำไม",
+                "en": "Point four: ...I believe you. Point five: I don’t know why."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 3
+            }
+          },
+          "doubted": {
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ข้อสี่ ฉันจะจับตาดูเธอ ข้อห้า ขอโทษล่วงหน้าถ้าผิดตัว",
+                "en": "Point four: I’m keeping an eye on you. Point five: my apologies in advance, if it wasn’t you."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "screen",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอกล้องตัวที่หก",
+            "en": "Screen number six"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 15,
+          "note": {
+            "th": "ย้อนไปสิบนาทีก่อนคุณมา มีมือถือพัดลายดอกไม้ เปิดกล่อง หยิบซองสีชมพูออกหนึ่งซอง กอดไว้กับอกครู่หนึ่ง",
+            "en": "Ten minutes before you came, a hand with a flowery fan opens the box, takes out a pink envelope, and holds it to somebody’s heart for a moment"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "name": {
+        "th": "ข่าวลือเดินเร็วกว่าคุณ",
+        "en": "The rumour walks faster than you"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ข่าวว่ามีโจรขโมยซองไปถึงทุกโต๊ะแล้ว พอคุณเดินออกมา มีคนต่อแถวรออยู่สิบสองคน",
+            "en": "The news that there is an envelope thief has reached every table. When you come out twelve people are standing in a queue."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "comments",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) คุณโจรครับ... ช่วยขโมยของผมด้วยได้ไหม ผมใส่ไว้แค่คูปองส่งฟรี",
+            "en": "(whispers) Excuse me, thief... Could you steal mine as well? All I put in was a voucher for free delivery."
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "rider-best-man",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลุงโต๊ะสามใส่แบงก์เก่าที่เลิกใช้แล้ว คุณน้าโต๊ะห้าเขียนว่า \"เดือนหน้าโอนให้\" เด็กชายโต๊ะเก้าใส่ฟันน้ำนมหนึ่งซี่",
+            "en": "The old man from table three put in a note that is no longer valid. The lady from table five wrote: “Will transfer next month.” A boy from table nine put in a milk tooth."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่บ้านคนหนึ่งใส่คำขอโทษหนึ่งหน้ากระดาษ เพราะใส่เงินไม่ได้ ลายมือเรียบร้อยมาก เธอลบคำว่า \"จน\" แล้วเขียนใหม่ว่า \"ช่วงนี้\"",
+            "en": "One of the maids put in a page of apology, because she could not put in money. Her writing is very neat. She has rubbed out “poor”, and written “just now” instead."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ทุกคนกลัวสองทุ่มกันหมดเลยเหรอ",
+            "en": "...Is everybody afraid of eight o’clock?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สิบสองคนพยักหน้าพร้อมกัน อีกหนึ่งชั่วโมงสี่สิบนาที",
+          "en": "Twelve heads nod together. There is an hour and forty minutes to go."
+        },
+        "options": [
+          {
+            "id": "open-shop",
+            "label": {
+              "th": "(กางโต๊ะ) รับขโมยซอง คิวละสองนาที",
+              "en": "(sets up a table) Envelopes stolen here. Two minutes each"
+            },
+            "next": "shoes",
+            "reply": {
+              "say": {
+                "th": "มีส่วนลดกลุ่มไหมครับ",
+                "en": "Is there a discount for groups?"
+              },
+              "who": "rider-best-man",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "suspect": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tooth-is-best",
+            "label": {
+              "th": "(บอกเด็กชาย) ฟันน้ำนมมีค่ากว่าแบงก์พันอีก",
+              "en": "(to the boy) A milk tooth is worth more than a thousand baht"
+            },
+            "next": "shoes",
+            "reply": {
+              "say": {
+                "th": "เด็กชายคิดอยู่นาน \"งั้นผมใส่อีกซี่ได้นะ มันโยกอยู่\"",
+                "en": "The boy thinks it over. “I could put another one in. It’s wobbling.”"
+              }
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "tell-bride",
+            "label": {
+              "th": "ต้องไปบอกเจ้าสาวให้ยกเลิก",
+              "en": "Somebody has to tell the bride to call it off"
+            },
+            "next": "shoes",
+            "reply": {
+              "say": {
+                "th": "ใครจะกล้าครับ เธอเสียงดัง",
+                "en": "Who’d dare? She’s loud."
+              },
+              "who": "rider-best-man",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shoes",
+      "name": {
+        "th": "ห้องแต่งตัวเจ้าสาว",
+        "en": "The bride’s dressing room"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "เข้ามา!! ไม่ได้โกรธ!! เสียงมันเป็นแบบนี้!!",
+            "en": "COME IN! I’M NOT ANGRY! THIS IS JUST HOW I SOUND!"
+          },
+          "who": "bride-ploy",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "bride-ploy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอนั่งบนพื้น ถอดรองเท้าออก มีพลาสเตอร์ห้าแผ่น ข้างตัวมีร่มสีชมพูเก่าๆ คันหนึ่ง ซี่หักไปสองซี่",
+            "en": "She is sitting on the floor with her shoes off. There are five plasters on her feet. Next to her lies an old pink umbrella, with two broken ribs."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ไหมทำไมอยากเปิดซอง!! ...ฉันอยากขอบคุณทีละคน ให้ถูกคน",
+            "en": "DO YOU KNOW WHY I WANT TO OPEN THEM? ...I’d like to thank people one by one. The right people."
+          },
+          "who": "bride-ploy",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนเรียนไม่มีเงินเลย มีคนแอบจ่ายค่าเทอมให้หกปี!! ไม่รู้ว่าใคร!! เลยหัดให้คนอื่นต่อ ทีละร้อย",
+            "en": "I had no money when I was at school. SOMEBODY PAID MY FEES FOR SIX YEARS! I NEVER FOUND OUT WHO! So I began to pass it on. A hundred at a time."
+          },
+          "who": "bride-ploy",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ร่มสีชมพูคันนั้นอยู่ห่างจากมือคุณหนึ่งคืบ",
+          "en": "The pink umbrella is a hand’s breadth away from you."
+        },
+        "options": [
+          {
+            "id": "umbrella",
+            "label": {
+              "th": "ร่มคันนี้... ใช้มานานหรือยัง",
+              "en": "This umbrella... Have you had it long?"
+            },
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "ตั้งแต่ปีหนึ่ง!! พังแล้ว แต่มันเคยช่วยคนไว้เยอะ!!",
+                "en": "SINCE MY FIRST YEAR! It’s broken, but IT HAS SEEN A LOT OF PEOPLE FED!"
+              },
+              "who": "bride-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "star": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "cancel-it",
+            "label": {
+              "th": "ยกเลิกเปิดซองได้ไหม คนเขาอาย",
+              "en": "Could you call it off? People are ashamed"
+            },
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "อายทำไม!! ...(เบาลง) อายทำไม",
+                "en": "WHY? ...(quieter) Why should they be?"
+              },
+              "who": "bride-ploy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "where-hundred",
+            "label": {
+              "th": "ค่าพลาสเตอร์... ร้อยนั้นทอนมาหรือเปล่า",
+              "en": "The plasters... Was there any change from that hundred?"
+            },
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "สามีฉันไปซื้อ!! เขาอยู่ดาดฟ้า!! ไปซ้อมจำชื่อคน!!",
+                "en": "MY HUSBAND BOUGHT THEM! HE’S ON THE ROOF! PRACTISING NAMES!"
+              },
+              "who": "bride-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 1
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "bride-ploy",
+          "believed": {
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "...(เบามาก) เธอพูดเหมือนคนที่เคยหิว (ลุกขึ้น) ไปหาสามีฉันหน่อย! เขาอยู่ดาดฟ้า!!",
+                "en": "...(very quietly) You sound like somebody who has been hungry. (gets up) GO AND SEE MY HUSBAND! HE’S ON THE ROOF!"
+              },
+              "who": "bride-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 3
+            }
+          },
+          "doubted": {
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "ฟังไม่ทัน!! เสียงฉันดังกลบ!! ไปบอกสามีฉันแทน!! เขาอยู่ดาดฟ้า!!",
+                "en": "I DIDN’T CATCH THAT! I’M TOO LOUD! TELL MY HUSBAND! HE’S ON THE ROOF!"
+              },
+              "who": "bride-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "star": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "fees",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จค่าเทอม",
+            "en": "A receipt for school fees"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ใบสุดท้าย ปีที่เธอเรียนจบ ช่องผู้ชำระเงินเขียนว่า \"ญาติ\" ลายมือกลมๆ หมึกสีชมพู",
+            "en": "The last one, from the year she finished. Under “paid by” somebody has written “a relative”, in round letters and pink ink"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "groom",
+      "name": {
+        "th": "ซ้อมจำชื่อ",
+        "en": "Practising names"
+      },
+      "backdrop": "backdrop.rooftop-building-5",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณสมชาย... คุณสมศรี... คุณ... (เห็นคุณ) เพื่อนรัก! ไม่สิ ผมรู้ชื่อคุณ",
+            "en": "Somchai... Somsri... And... (sees you) My dear friend! No, wait. I know your name."
+          },
+          "who": "ally-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-palm",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบร้อยที่ไปซื้อพลาสเตอร์ ยังอยู่ไหม มีดาวตรงมุม",
+            "en": "The hundred you took for the plasters. Have you still got it? It has a star in the corner."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบ แล้วเปิดกระเป๋าสตางค์) ...ผมจ่ายด้วยเงินตัวเองครับ ใบนี้ผมจ่ายไม่ลง",
+            "en": "(is silent, and opens his wallet) ...I paid with my own money. I couldn’t bring myself to spend this one."
+          },
+          "who": "ally-palm",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "romantic",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในกระเป๋าเขามีแบงก์ร้อยสองใบ ใบหนึ่งของคุณ อีกใบเก่าจนนิ่มเหมือนผ้า ทั้งสองใบมีดาวอยู่ที่มุม",
+            "en": "There are two hundred-baht notes in his wallet. One is yours. The other is so old that it feels like cloth. Both have a star in the corner."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายื่นใบของคุณคืนให้ แล้วรีบปิดกระเป๋าทับอีกใบ",
+          "en": "He gives yours back to you, and quickly closes the wallet over the other."
+        },
+        "options": [
+          {
+            "id": "you-too",
+            "label": {
+              "th": "คุณก็ได้มาจากเธอเหมือนกัน",
+              "en": "You got yours from her, too"
+            },
+            "next": "cloak",
+            "reply": {
+              "say": {
+                "th": "วันนั้นผมทำกระเป๋าหายครับ ยืนอยู่หน้าร้านข้าวแกง เธอตะโกนว่า \"กินข้าวซะ\" ...ผมไม่เคยบอกเธอว่ายังเก็บไว้",
+                "en": "I’d lost my wallet. I was standing outside a curry shop. She shouted, “Eat something!” ...I’ve never told her that I kept it."
+              },
+              "who": "ally-palm",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "sell-it",
+            "label": {
+              "th": "แบงก์มีดาว ขายได้กี่บาทนะ",
+              "en": "What would a note with a star fetch?"
+            },
+            "next": "cloak",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ แล้วหยุดหัวเราะ) ...ของผมไม่ขายครับ",
+                "en": "(laughs, and stops laughing) ...Mine’s not for sale."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "take-run",
+            "label": {
+              "th": "(คว้าแบงก์) ขอบคุณ! ไปละ!",
+              "en": "(snatches the note) Thanks! Must dash!"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "อีกอย่างครับ ป้าจิ๋วอยู่ที่ระเบียง เธอไม่กินอะไรเลยทั้งวัน",
+                "en": "One more thing. Auntie Jiw is out on the terrace. She hasn’t eaten anything all day."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 1,
+              "suspect": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "jiw-sad",
+            "label": {
+              "th": "ป้าจิ๋วอยู่ไหน",
+              "en": "Where’s Auntie Jiw?"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "ที่ระเบียงครับ ผมจำชื่อเธอได้ตั้งแต่วันแรก เธอเป็นคนเดียวที่ถามว่าผมกินข้าวหรือยัง",
+                "en": "On the terrace. I’ve known her name since the first day. She was the only one who asked if I had eaten."
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wallet",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "ช่องลับในกระเป๋าเขา",
+            "en": "The back of his wallet"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หลังแบงก์เก่ามีกระดาษแผ่นเล็ก จดไว้สิบเอ็ดชื่อ \"คนที่เธอเคยให้ร้อยนึง และผมตามหาเจอแล้ว\" ทุกชื่ออยู่ในงานคืนนี้",
+            "en": "Behind the old note is a slip of paper with eleven names: “People she once gave a hundred, whom I have found.” All of them are here tonight"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "cloak",
+      "name": {
+        "th": "ห้องฝากของ",
+        "en": "The cloakroom"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "บนชั้นมีกระเป๋าถือสี่สิบใบ ใบหนึ่งปักรูปนกยูง มีมุมซองสีชมพูโผล่ออกมา",
+            "en": "There are forty handbags on the shelves. One has a peacock on it, and the corner of a pink envelope is peeping out."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบจากหลังราวเสื้อ) ข้อหนึ่ง ฉันก็เห็น ข้อสอง ฉันไม่กล้าเปิด ข้อสาม นั่นกระเป๋าป้าจิ๋ว",
+            "en": "(whispers from behind the coats) Point one: I’ve seen it, too. Point two: I daren’t open it. Point three: that’s Auntie Jiw’s bag."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซองเบามาก เบากว่าของคุณอีก",
+            "en": "The envelope is very light. It is lighter than yours was."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เฟิร์นไม่ได้จดอะไรเลย เป็นครั้งแรก",
+          "en": "For the first time, Fern is not writing anything down."
+        },
+        "options": [
+          {
+            "id": "dont-open",
+            "label": {
+              "th": "(ดันซองกลับเข้าไป) ไม่ใช่ของเรา ไปถามเจ้าของดีกว่า",
+              "en": "(pushes it back in) It isn’t ours. Let’s ask her"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "ข้อสี่ เห็นด้วย (รูดซิปให้เบาๆ)",
+                "en": "Point four: agreed. (closes the zip, softly)"
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "peek",
+            "label": {
+              "th": "(ส่องไฟ) ...ว่างเปล่า",
+              "en": "(holds it up to the light) ...It’s empty"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "...หน้าซองเขียนหนึ่งหมื่น (นั่งลงช้าๆ) โธ่ ป้า",
+                "en": "...It says ten thousand on the front. (sits down slowly) Oh, Auntie."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 1,
+              "suspect": 1
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "got-her",
+            "label": {
+              "th": "จับได้แล้ว!",
+              "en": "Got her!"
+            },
+            "next": "terrace",
+            "reply": {
+              "say": {
+                "th": "เบาๆ! ...ข้อสี่ อย่าดีใจ",
+                "en": "Hush! ...Point four: don’t look so pleased."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "star": -2,
+              "suspect": 1
+            },
+            "tone": "blame"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terrace",
+      "name": {
+        "th": "ระเบียง สองทุ่มลบสิบห้า",
+        "en": "The terrace, a quarter to eight"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าจิ๋วยืนอยู่คนเดียว ห่อข้าวเหนียวมาเองจากบ้าน กินหันหลังให้งาน",
+            "en": "Auntie Jiw is standing by herself. She has brought sticky rice from home, and eats it with her back to the party."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ซ่อนห่อข้าว) เปล่า ป้าอิ่มแล้ว อาหารโรงแรมมัน... เยอะไป",
+            "en": "(hides the rice) No, no, I’m full. The food here is... There’s too much of it."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้อยวันมานี้ ป้าบอกว่าลืมกุญแจกล่อง บอกว่าฤกษ์ไม่ดี บอกว่าปลวกขึ้น ...ปลวกมันจะไปขึ้นกล่องเหล็กได้ไง",
+            "en": "For a hundred days I’ve said that I’d lost the key. That it was an unlucky date. That there were termites. ...In a tin box."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ไหม พอเขียนตัวเลขลงบนหน้าซองแล้ว มันลบไม่ออกนะ ลูก",
+            "en": "You know, dear, once you’ve written a figure on an envelope, you can’t rub it out."
+          },
+          "who": "gossip-nok",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมึกสีชมพูเปื้อนอยู่ที่นิ้วโป้งเธอ เก่ามาก เหมือนล้างไม่ออกมาหลายปี",
+            "en": "There is pink ink on her thumb. It is very old, as if it had not come off for years."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างในมีเสียงซ้อมไมค์ \"ฮัลโหล ฮัลโหล หนึ่งหมื่น!\" ป้าจิ๋วสะดุ้ง",
+          "en": "Indoors somebody is testing the microphone. “Hello, hello, ten thousand!” Auntie Jiw jumps."
+        },
+        "options": [
+          {
+            "id": "mine-hundred",
+            "label": {
+              "th": "ซองร้อยบาทนั่นของฉันเอง ไม่กล้าเขียนชื่อ",
+              "en": "That hundred was mine. I didn’t dare to sign it"
+            },
+            "next": "wings",
+            "reply": {
+              "say": {
+                "th": "...เธอมีร้อย แต่ไม่มีชื่อ ป้ามีชื่อ แต่ไม่มี... (หัวเราะ น้ำตาไหล)",
+                "en": "...You had a hundred and no name. I’ve got a name, and no... (laughs, with tears running down)"
+              },
+              "who": "gossip-nok",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "pink-ink",
+            "label": {
+              "th": "หมึกสีชมพู... ป้าเป็นคนจ่ายค่าเทอมหกปีนั้น",
+              "en": "Pink ink... It was you. Those six years of fees"
+            },
+            "next": "wings",
+            "reply": {
+              "say": {
+                "th": "(รีบเอามือซ่อน) ห้ามบอกมันนะ! มันจะตะโกน!",
+                "en": "(hides her hand) Don’t you tell her! She’ll shout!"
+              },
+              "who": "gossip-nok",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "star": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["fees"]
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "where-ten",
+            "label": {
+              "th": "หมื่นนึงอยู่ที่ป้าใช่ไหม",
+              "en": "You’ve got the ten thousand, haven’t you?"
+            },
+            "next": "wings",
+            "reply": {
+              "say": {
+                "th": "(กอดกระเป๋า) ...ถ้ามีก็ดีสิลูก",
+                "en": "(hugs her bag) ...If only I had, dear."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 1
+            },
+            "tone": "blame"
+          }
+        ],
+        "say": {
+          "to": "gossip-nok",
+          "believed": {
+            "next": "wings",
+            "reply": {
+              "say": {
+                "th": "(แบ่งข้าวเหนียวให้คุณครึ่งหนึ่ง) ...กินซะ เดี๋ยวเป็นลม ป้ายังไม่รู้จะทำยังไงเลย",
+                "en": "(gives you half of her sticky rice) ...Eat, or you’ll faint. I still don’t know what to do."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 4
+            }
+          },
+          "doubted": {
+            "next": "wings",
+            "reply": {
+              "say": {
+                "th": "พูดดีนะเรา ...แต่อีกสิบห้านาทีป้าก็ต้องขึ้นเวทีอยู่ดี",
+                "en": "You talk nicely. ...But in a quarter of an hour I’ll be up on that stage, all the same."
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wings",
+      "name": {
+        "th": "ข้างเวที สองนาทีสุดท้าย",
+        "en": "In the wings, two minutes to go"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง สองนาที ข้อสอง ทุกคนถามว่าโจรอยู่ไหน ข้อสาม... ฉันไม่อยากมีข้อสามแล้ว",
+            "en": "Point one: two minutes. Point two: they’re all asking where the thief is. Point three... I don’t want any more point threes."
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนกำกระเป๋า หน้าซีด) เดี๋ยวป้า... เดี๋ยวป้าบอกมันเองก็ได้",
+            "en": "(pale, clutching her bag) I’ll... I’ll tell her myself."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบงก์มีดาวของคุณอยู่ในมือ ซองบางๆ ไม่มีชื่อวางอยู่บนสุดของกล่อง",
+            "en": "The note with the star is in your hand. The thin envelope with no name lies on the very top of the box."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ม่านกำลังจะเปิด",
+          "en": "The curtain is about to rise."
+        },
+        "options": [
+          {
+            "id": "thief-me",
+            "label": {
+              "th": "(ก้าวออกไปหน้าเวที) ฉันเป็นโจรเอง ขโมยไปหมดแล้ว!",
+              "en": "(steps out on to the stage) I’m the thief! I took the lot!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไอ้หนู... ไม่ใช่...",
+                "en": "My dear child... No..."
+              },
+              "who": "gossip-nok",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "suspect": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "put-back",
+            "label": {
+              "th": "(ใส่แบงก์กลับเข้าซองบาง) ให้มันไปหาเจ้าของ",
+              "en": "(puts the note back in the thin envelope) Let it go to its owner"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "(มองดาวที่มุมแบงก์) ...ข้อสี่ เดี๋ยวนะ ฉันก็มีแบบนี้ใบนึง",
+                "en": "(sees the star in the corner) ...Point four: hang on. I’ve got one of those."
+              },
+              "who": "fern-maid-of-honor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "hold-hand",
+            "label": {
+              "th": "(จับมือป้าจิ๋ว) ขึ้นไปด้วยกัน",
+              "en": "(takes Auntie Jiw’s hand) We’ll go up together"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "(บีบมือคุณแน่นมาก) ...มือเย็นเชียว กินข้าวหรือยัง",
+                "en": "(squeezes it very hard) ...Your hand’s cold. Have you eaten?"
+              },
+              "who": "gossip-nok",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage",
+      "name": {
+        "th": "ซองบางที่สุด",
+        "en": "The thinnest envelope"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะสาม!! แบงก์เลิกใช้แล้ว!! สวยมาก!! โต๊ะเก้า!! ฟัน!! ...ฟัน!? ขอบคุณนะ!!!",
+            "en": "TABLE THREE! A NOTE NOBODY TAKES ANY MORE! IT’S BEAUTIFUL! TABLE NINE! A TOOTH! ...A TOOTH?! THANK YOU!"
+          },
+          "who": "bride-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "bride-ploy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครหัวเราะเยาะใคร เธอขอบคุณฟันน้ำนมดังกว่าแบงก์พันเสียอีก แถวข้างเวทีเริ่มยืนตัวตรงขึ้น",
+            "en": "Nobody is laughing at anybody. She thanks the milk tooth even louder than the thousand-baht notes. In the queue by the stage people begin to stand up straight."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซองสุดท้าย!! ไม่มีชื่อ!! (เปิด) ...",
+            "en": "THE LAST ONE! NO NAME! (opens it) ..."
+          },
+          "who": "bride-ploy",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ดาว",
+            "en": "...A star."
+          },
+          "who": "bride-ploy",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "stars"
+              },
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "romantic",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นครั้งแรกที่ทั้งห้องได้ยินเธอพูดเบา ป้าจิ๋วหลับตา รอคำถามต่อไปเรื่องซองที่หาย",
+            "en": "It is the first time that anybody has heard her speak softly. Auntie Jiw closes her eyes and waits for the next question, about the envelope that is missing."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "\"ใครคะ\" เจ้าสาวถาม ไม่ตะโกน",
+          "en": "“Who was it?” asks the bride. She is not shouting."
+        },
+        "options": [
+          {
+            "id": "it-was-me",
+            "label": {
+              "th": "(ลุกขึ้น) ฉันเอง ค่าข้าวเย็นคืนนั้น เอามาคืน",
+              "en": "(stands up) Me. For my supper, that night. I’ve come to pay you back"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...กินหรือยัง",
+                "en": "...Did you eat?"
+              },
+              "who": "bride-ploy",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "from-jiw",
+            "label": {
+              "th": "ซองนั้นของป้าจิ๋ว เธอลืมเขียนชื่อ",
+              "en": "That one’s from Auntie Jiw. She forgot to sign it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ลืมตา มองคุณ) ...",
+                "en": "(opens her eyes, and looks at you) ..."
+              },
+              "who": "gossip-nok",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "star": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "all-stars",
+            "label": {
+              "th": "ใครในห้องนี้ เคยได้ดาวจากเธอ ชูขึ้นมา",
+              "en": "Whoever in this room ever got a star from her: hold it up"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(คนแรก มือสั่น ชูแบงก์ที่เก่าจนนิ่ม)",
+                "en": "(is the first. His hand shakes as he holds up a note as soft as cloth)"
+              },
+              "who": "ally-palm",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["wallet"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "jiws-bag",
+            "label": {
+              "th": "ซองที่หายอยู่ในกระเป๋าป้าจิ๋ว",
+              "en": "The missing one is in Auntie Jiw’s handbag"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไฟสปอตไลต์หมุนช้าๆ ไปหยุดที่กระเป๋ารูปนกยูง",
+                "en": "Slowly the spotlight swings round, and stops at a handbag with a peacock on it."
+              }
+            },
+            "change": {
+              "suspect": 2,
+              "star": -3
+            },
+            "tone": "blame"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "bride-ploy",
+    "backdrop": "backdrop.wedding"
+  },
+  "follows": {
+    "story": "s02-wedding-crash-emergency-best-man",
+    "title": {
+      "th": "เพื่อนเจ้าบ่าวฉุกเฉิน",
+      "en": "Emergency Best Man"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "table-full",
+        "title": {
+          "th": "โต๊ะแปด เต็มแล้ว",
+          "en": "Table Eight Is Full"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ร้อยวันผ่านไป โต๊ะแปดมากันครบ ครัวทั้งครัวเรียกเจ้าบ่าวด้วยชื่อจริงดังลั่นโรงแรม เขาหันทุกครั้ง คุณมีเก้าอี้ประจำแล้ว ข้างลุงยาม",
+              "en": "A hundred days have passed. Table eight is complete. The whole kitchen calls the groom by his real name, all over the hotel, and he turns round every time. You have a chair of your own now, next to the guard."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "second",
+        "title": {
+          "th": "ชื่อที่สอง",
+          "en": "The Second Name"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ร้อยวันผ่านไป เจ้าบ่าวจำชื่อคนได้หลายสิบชื่อแล้ว แต่ในโทรศัพท์เขา ชื่อคุณยังอยู่อันดับสอง เขาโทรมาเมื่อวาน ตะโกนชื่อคุณเต็มเสียง แล้วลืมว่าโทรมาทำไม",
+              "en": "A hundred days have passed. The groom knows dozens of names by now. On his phone yours still comes second. He rang yesterday, shouted it at the top of his voice, and then forgot why he had called."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "no-point-three",
+        "title": {
+          "th": "ไม่มีข้อสาม",
+          "en": "No Point Three"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ร้อยวันผ่านไป เฟิร์นส่งบัตรเชิญมาให้ ข้อหนึ่ง มา ข้อสอง กินก่อนมา ข้อสาม ...เธอขีดออก แล้ววาดรูปกุ้งมังกรไว้แทน",
+              "en": "A hundred days have passed. Fern has sent you an invitation. Point one: come. Point two: eat before you do. Point three: ...she has crossed it out, and drawn a lobster."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["closer"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "agency",
+        "title": {
+          "th": "บริษัท เพื่อนเฉพาะกิจ จำกัด",
+          "en": "Friends at Short Notice, Ltd."
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ร้อยวันผ่านไป บริษัทเพื่อนเฉพาะกิจได้งานใหญ่ที่สุด งานฉลองของลูกค้ารายแรก แพ็กเกจพื้นฐาน น้ำตาหนึ่งครั้ง คราวนี้คุณตั้งใจไม่คิดเงิน",
+              "en": "A hundred days have passed. Friends at Short Notice have their biggest booking yet, a party for their very first customer. Basic package, one tear included. This time you don’t mean to send a bill."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["rise"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "whoever",
+        "title": {
+          "th": "ถึงใครก็ตามที่มา",
+          "en": "To Whoever Comes"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ร้อยวันผ่านไป ริบบิ้นเส้นนั้นยังอยู่ในลิ้นชักคุณ เมื่อวานมีบัตรเชิญสอดใต้ประตู จ่าหน้าว่า \"ถึงใครก็ตามที่มา\" ข้างล่างเขียนต่อว่า \"มาอีกได้ไหมครับ\"",
+              "en": "A hundred days have passed. The ribbon is still in your drawer. Yesterday somebody pushed an invitation under your door: “To whoever came.” Below that it says: “Would you come again?”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "เมื่อร้อยวันก่อน คุณแวะเข้าโรงแรมนี้เพื่อเข้าห้องน้ำ แล้วกลายเป็นเพื่อนเจ้าบ่าวของคนที่ไม่รู้จัก วันนี้เขาเชิญคุณกลับมาที่ห้องเดิม",
+              "en": "A hundred days ago you came into this hotel for the toilet, and ended up as best man to somebody you had never met. Today he has asked you back, to the same ballroom."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "counting-stars",
+      "title": {
+        "th": "นับดาว",
+        "en": "Counting Stars"
+      },
+      "text": {
+        "th": "หนึ่งดวง สามดวง เจ็ดดวง เจ้าบ่าว เฟิร์น ลุงยาม แม่ครัว คนที่โต๊ะสิบสอง แบงก์ร้อยเก่าๆ ชูขึ้นทั่วห้อง ทุกใบมีดาวที่มุม ใครสักคนปิดไฟ แล้วเปิดไฟฉายมือถือส่องผ่านมัน เพดานโรงแรมเต็มไปด้วยดาวดวงเล็กๆ เธอนับอยู่นานมาก ไม่ตะโกนเลย",
+        "en": "One. Three. Seven. The groom, Fern, the guard, the cook, somebody at table twelve: all over the room old hundred-baht notes go up, each with a star in the corner. Somebody turns off the lights and shines a phone through one. The ceiling is full of tiny stars. She counts them for a long time, without shouting once."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...สิบเอ็ด สิบสอง ป้าจิ๋ว ป้าไม่มีเหรอ",
+            "en": "...Eleven. Twelve. Auntie Jiw, haven’t you got one?"
+          },
+          "who": "bride-ploy",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "stars",
+                "power": "strong"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "bride-ploy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นซองเปล่า มือเปื้อนหมึกชมพู) ป้ามีแต่ใบเสร็จลูก ...หกปี",
+            "en": "(holds out the empty envelope, with pink ink on her hand) All I’ve got is receipts, dear. ...Six years of them."
+          },
+          "who": "gossip-nok",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นับดาวเงียบไปสามวินาที แล้วก็ตะโกน ดังที่สุดในชีวิต จนลุงยามที่ประตูหมุนยังได้ยิน ไม่ใช่คำพูด แค่เสียง",
+            "en": "Nubdao is silent for three seconds. Then she shouts, louder than ever in her life; out at the revolving door they can hear it. It isn’t a word. It is only a sound."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "fireworks"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["all-stars"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "supper",
+      "title": {
+        "th": "ข้าวเย็นคืนนั้น",
+        "en": "Supper, That Night"
+      },
+      "text": {
+        "th": "เธอไม่รับแบงก์คืน เธอลากคุณลงจากเวทีไปที่โต๊ะแปด ยัดช้อนใส่มือ แล้วนั่งจ้องจนคุณกินหมดจาน แขกสองร้อยคนนั่งรอ ไม่มีใครบ่น ข้างหลังเธอ ป้าจิ๋ววางซองเปล่าลงบนโต๊ะเงียบๆ เจ้าสาวไม่ได้เปิดมัน เธอแค่ตักกุ้งใส่จานป้า สามตัว",
+        "en": "She would not take it back. She dragged you to table eight, put a spoon in your hand and watched until your plate was empty. Two hundred guests waited without complaint. Behind her Auntie Jiw quietly laid down an empty envelope. The bride did not open it. She put prawns on her aunt’s plate. Three of them."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อร่อยไหม!!",
+            "en": "IS IT GOOD?"
+          },
+          "who": "bride-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "bride-ploy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากเต็ม) ...รอมาสี่ปี คุ้มมาก",
+            "en": "(with your mouth full) ...It was worth waiting four years for."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอหยิบปากกา วาดดาวเพิ่มอีกดวงบนแบงก์ใบเดิม แล้วยัดคืนใส่มือคุณ \"เจอใครหิว ให้ต่อไปเลยนะ\"",
+            "en": "She takes a pen, draws a second star on the same note, and pushes it back into your hand. “When you meet somebody hungry, pass it on.”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "music": "romantic",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["it-was-me"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "forgot-to-sign",
+      "title": {
+        "th": "ลืมเขียนชื่อ",
+        "en": "Forgot to Sign It"
+      },
+      "text": {
+        "th": "เจ้าสาวมองดาว มองป้าจิ๋ว แล้วมองคุณ เธอรู้ว่าไม่ใช่ แต่เธอประกาศออกไมค์ \"ป้าจิ๋ว!! หนึ่งร้อย!! เยอะที่สุดในงาน!!\" ทั้งห้องปรบมือ ป้าจิ๋วเดินขึ้นเวทีขาสั่น คืนนั้นไม่มีใครพูดถึงซองหมื่นอีกเลย",
+        "en": "The bride looked at the star, at Auntie Jiw, and at you. She knew it wasn’t true. Then she told the microphone: “AUNTIE JIW! ONE HUNDRED! THE MOST ANYBODY GAVE!” The whole room clapped, and Auntie Jiw went up on trembling legs. Nobody mentioned the ten thousand again that night."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ข้างเวที ดึงแขนเสื้อคุณ) ป้าติดหนี้เธอร้อยนึงแล้วนะ",
+            "en": "(in the wings, pulling at your sleeve) So now I owe you a hundred."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่อยคืนตอนเจอคนหิว",
+            "en": "Pay it back when you see somebody hungry."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนกลับบ้าน คุณเจอแบงก์ร้อยในกระเป๋าเสื้อ ไม่รู้ใครใส่ไว้ ที่มุมมีดาวสองดวง ดวงหนึ่งหมึกดำ อีกดวงหมึกสีชมพู",
+            "en": "On the way home you find a hundred-baht note in your pocket. You have no idea who put it there. It has two stars in the corner. One is black, and one is pink."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "music": "romantic",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["from-jiw"]
+      },
+      "backdrop": "backdrop.rooftop-bar"
+    },
+    {
+      "id": "kind-thief",
+      "title": {
+        "th": "โจรซองแห่งปี",
+        "en": "Envelope Thief of the Year"
+      },
+      "text": {
+        "th": "ทั้งห้องลุกขึ้นปรบมือ แขกสี่สิบเจ็ดคนเดินมาจับมือขอบคุณที่ขโมยซองเขา ลุงยามจับคุณตามหน้าที่ ขังไว้ในโรงอาหาร พร้อมแกงเขียวหวานหนึ่งจาน ตั้งแต่วันนั้น งานแต่งทุกงานในจังหวัดต้องมีโจรหนึ่งคน คิวคุณเต็มถึงเดือนมีนาฯ",
+        "en": "The whole room rises and claps. Forty-seven guests shake your hand, and thank you for stealing their envelopes. The guard arrests you, as he must, and locks you up in the canteen with a plate of green curry. Since then no wedding in the province is complete without a thief. You are booked up until March."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้ต้องหารับข้าวเพิ่มไหมครับ",
+            "en": "Would the prisoner like some more rice?"
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านฝ่ามือ) \"มาเยี่ยม... เอากุ้ง... ไม่ใช่น้ำแข็ง\"",
+            "en": "(reads his palm) “Visit prisoner... bring prawns... not ice”."
+          },
+          "who": "rider-best-man",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-best-man",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางห่อข้าวเหนียวลงข้างจาน ไม่มองหน้า) ...ขโมยเก่งนะเรา ขโมยเรื่องที่ป้าอายที่สุดไปทั้งเรื่องเลย",
+            "en": "(puts a parcel of sticky rice next to your plate, and does not look at you) ...You’re a good thief. You’ve gone and stolen the thing I was most ashamed of."
+          },
+          "who": "gossip-nok",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "gossip-nok",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["thief-me"]
+      },
+      "backdrop": "backdrop.canteen"
+    },
+    {
+      "id": "to-the-light",
+      "title": {
+        "th": "ยกขึ้นส่องไฟ",
+        "en": "Held Up to the Light"
+      },
+      "text": {
+        "th": "ซองถูกเปิดบนเวที หน้าซองเขียนว่าหนึ่งหมื่น ข้างในว่างเปล่า ไม่มีใครพูดอะไร ป้าจิ๋วยิ้ม บอกว่า \"สงสัยหล่น\" แล้วเดินออกทางประตูหมุน มันหมุนอยู่นานหลังจากเธอไปแล้ว เจ้าสาวยืนถือไมค์ ไม่มีเสียงออกมาเลย",
+        "en": "The envelope was opened on stage. On the front it said ten thousand. Inside there was nothing. Nobody spoke. Auntie Jiw smiled, said, “It must have dropped out,” and left by the revolving door. It went on turning for a long time after she had gone. The bride stood there with the microphone, and no sound came out."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ขีดทุกข้อในกระดานทิ้ง) ...ข้อเดียว ใครรู้ว่าบ้านป้าอยู่ไหน",
+            "en": "(crosses out everything on her clipboard) ...Just one point. Does anybody know where she lives?"
+          },
+          "who": "fern-maid-of-honor",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "fern-maid-of-honor",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายรถเมล์ครับ เธอจะนั่งนับเงินอยู่ตรงนั้นก่อน",
+            "en": "The bus stop. She’ll sit there first, and count her money."
+          },
+          "who": "guard-uncle-chuay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-uncle-chuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าสาวถอดรองเท้า คว้าร่มสีชมพูที่หักสองซี่ แล้ววิ่งออกไปกลางฝน",
+            "en": "The bride kicks off her shoes, snatches up the pink umbrella with its two broken ribs, and runs out into the rain."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "music": "romantic",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.hotel-lobby"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ซอง",
+        "en": "envelope"
+      },
+      {
+        "th": "แบงก์ร้อย",
+        "en": "hundred"
+      },
+      {
+        "th": "ดาว",
+        "en": "star"
+      },
+      {
+        "th": "เจ้าสาว",
+        "en": "bride"
+      },
+      {
+        "th": "ข้าว",
+        "en": "eat"
+      },
+      {
+        "th": "ร่มสีชมพู",
+        "en": "pink umbrella"
+      }
+    ],
+    "banned": [
+      {
+        "th": "สินสอด",
+        "en": "dowry"
+      },
+      {
+        "th": "ชุดแต่งงาน",
+        "en": "wedding dress"
+      },
+      {
+        "th": "หย่า",
+        "en": "divorce"
+      },
+      {
+        "th": "ลอตเตอรี่",
+        "en": "lottery"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "counting-stars": {
+      "th": "ดูในกระเป๋าสตางค์เจ้าบ่าวให้ดี แล้วชวนทุกคนชูขึ้นมา",
+      "en": "Look closely at the groom’s wallet, and ask everybody to hold theirs up"
+    },
+    "supper": {
+      "th": "ลุกขึ้นบอกว่าร้อยบาทนั้นของใคร",
+      "en": "Stand up and say whose hundred it was"
+    },
+    "forgot-to-sign": {
+      "th": "ยกของที่มีค่าที่สุดให้เป็นชื่อคนอื่น",
+      "en": "Give the best thing you have in somebody else’s name"
+    },
+    "kind-thief": {
+      "th": "รับผิดแทนทั้งงาน ก่อนม่านเปิด",
+      "en": "Take the blame for everybody, before the curtain rises"
+    },
+    "to-the-light": {
+      "th": "ความจริงบางเรื่อง ไม่ต้องใช้ไมค์",
+      "en": "Some truths don’t need a microphone"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-supreme-excuse-tribunal",
+    "line": {
+      "th": "เช้าวันจันทร์มีหมายเรียกมาถึง \"ข้อหา: ใจดีโดยไม่เปิดเผยชื่อ\" ศาลสูงสุดแห่งข้ออ้างนัดเก้าโมง",
+      "en": "On Monday morning a summons arrives. “The charge: kindness under a false name.” The Supreme Court of Excuses expects you at nine"
+    }
+  }
+}

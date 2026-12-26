@@ -1,0 +1,3451 @@
+{
+  "title": {
+    "th": "สัมภาษณ์ลาออก กับข้อเสนอที่ไม่มีอยู่จริง",
+    "en": "The Exit Interview and the Job That Wasn’t"
+  },
+  "tagline": {
+    "th": "คุณบลัฟฝ่ายบุคคล แล้วฝ่ายบุคคลก็ขอดูไพ่",
+    "en": "You bluff HR. HR asks to see your cards"
+  },
+  "synopsis": {
+    "th": "หกเดือนผ่านไป คุณยื่นใบลาออกพร้อมข้อเสนองานใหม่เงินเดือนสองเท่า ซึ่งคุณพิมพ์เองเมื่อคืน พี่กนกฝ่ายบุคคลขอเบอร์คนเซ็น แล้วปลายสายดันรับ และบอกว่า \"จริงครับ\"",
+    "en": "Six months on, you resign with an offer of double pay, which you typed yourself last night. Kanok from HR asks for the number of the man who signed it. Somebody answers. He says: “That’s right.”"
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "hr-jinda",
+      "name": {
+        "th": "พี่กนก ฝ่ายบุคคล",
+        "en": "Kanok from HR"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "หัวหน้าฝ่ายบุคคลที่ยังถูพื้นเองทุกเช้า จำรองเท้าคนได้ทุกคู่",
+        "en": "Head of HR, and still mops the floor herself every morning. Remembers every pair of shoes"
+      },
+      "secret": {
+        "th": "สัมภาษณ์คนลาออกมาสามสิบปี ไม่เคยมีใครถามเธอกลับสักข้อ",
+        "en": "Has held exit interviews for thirty years. Nobody has ever asked her a question back"
+      }
+    },
+    {
+      "id": "ally-tor",
+      "name": {
+        "th": "ช่างโต",
+        "en": "Toh the Mechanic"
+      },
+      "portrait": "character.moto-rider",
+      "about": {
+        "th": "ช่างลิฟต์ เสียงของลิฟต์ตัวที่เก้า และคนเดียวที่เถียงประธานได้",
+        "en": "The lift mechanic, the voice of lift number nine, and the one man who argues with the president"
+      },
+      "secret": {
+        "th": "เคยลาออกจากห้องประชุม แต่ไม่เคยลาออกจากตึก",
+        "en": "Once walked out of a meeting, but never out of the building"
+      }
+    },
+    {
+      "id": "gossip-aom",
+      "name": {
+        "th": "กฤต ผู้ช่วยผู้บริหาร",
+        "en": "Krit, Executive Assistant"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "ขออนุญาตเสริมนิดนึงทุกประโยค ปีนี้เริ่มเสริมของตัวเองบ้างแล้ว",
+        "en": "“If I may add something.” This year, now and then, it is something of his own"
+      },
+      "secret": {
+        "th": "มีซองสีขาวอยู่ในกระเป๋าเสื้อมาสองเดือน",
+        "en": "Has had a white envelope in his jacket for two months"
+      }
+    },
+    {
+      "id": "front-desk",
+      "name": {
+        "th": "คุณสมร ประธานบริษัท",
+        "en": "Samorn, the President"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "ประธานที่ยังนั่งโต๊ะประชาสัมพันธ์วันจันทร์กับพฤหัส",
+        "en": "The president. On Mondays and Thursdays she still sits at reception"
+      },
+      "secret": {
+        "th": "รู้เงินเดือนทุกคน แต่ไม่รู้ว่าใครกินข้าวคนเดียว",
+        "en": "Knows what everybody earns, and not who eats alone"
+      }
+    },
+    {
+      "id": "ally-mint",
+      "name": {
+        "th": "มิ้นท์",
+        "en": "Mint"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "เพื่อนร่วมโต๊ะ ซื่อจนน่าเป็นห่วง เชื่อทุกอย่างที่คุณพูด",
+        "en": "Shares your desk. Alarmingly honest, and believes every word you say"
+      },
+      "secret": {
+        "th": "หัดพูดคำว่า \"อย่าไปนะ\" หน้ากระจกมาตั้งแต่เที่ยง",
+        "en": "Has been practising the words “don’t go” in the mirror since noon"
+      }
+    },
+    {
+      "id": "rival-weera",
+      "name": {
+        "th": "คุณวีระ บันไดเลื่อนรุ่งเรือง",
+        "en": "Weera of Rising Escalators"
+      },
+      "portrait": "character.charm-uncle",
+      "about": {
+        "th": "เจ้าของบริษัทบันไดเลื่อน ยืนเฉยๆ บนพื้นไม่เป็น ต้องย่ำอยู่กับที่",
+        "en": "Owns an escalator firm. Cannot stand still on an ordinary floor, so he walks on the spot"
+      },
+      "secret": {
+        "th": "ปิ่นโตของเขาห่อผ้าลายเดียวกับของใครบางคนในตึกนี้",
+        "en": "His lunch tin is wrapped in the same cloth as somebody else’s in this building"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "truth",
+      "label": {
+        "th": "กล้าหงายไพ่",
+        "en": "Cards on the table"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อพูดความรู้สึกจริงออกมา",
+        "en": "Rises when you say what you really feel"
+      }
+    },
+    {
+      "id": "bid",
+      "label": {
+        "th": "ค่าตัวบวม",
+        "en": "Your price goes up"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "money",
+      "about": {
+        "th": "ขึ้นเมื่อบลัฟต่อ หรือทำให้คนอื่นเกทับ",
+        "en": "Rises when you raise the bluff, or make others raise it"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "table",
+      "name": {
+        "th": "รอบที่หนึ่ง: เปิดไพ่",
+        "en": "Round one: the deal"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่กนกวางไม้ถูพื้นพิงผนัง ถอดถุงมือยางสีเหลืองทีละข้าง ช้ามาก เหมือนนักเลงไพ่ที่ไม่ได้รีบไปไหน",
+            "en": "Kanok leans her mop against the wall and takes off her yellow gloves, one at a time, very slowly, like a card player with nowhere else to be."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "เก้าโมงเช้า วันศุกร์",
+              "en": "Friday, 9 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลาออก ...ได้ที่ใหม่แล้วเหรอคะ",
+            "en": "You’re resigning. ...So you’ve found another job?"
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลื่อนกระดาษไปกลางโต๊ะ) บันไดเลื่อนรุ่งเรือง เงินเดือนสองเท่า",
+            "en": "(slides a sheet to the middle of the table) Rising Escalators. Double the pay."
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณพิมพ์กระดาษแผ่นนี้เองเมื่อคืนตอนห้าทุ่ม หมึกยังเปื้อนนิ้วโป้งคุณอยู่",
+            "en": "You typed that sheet yourself, at eleven last night. The ink is still on your thumb."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านจนจบ แล้วหยุดที่ลายเซ็น) ...คุณวีระเซ็นเองเลยเหรอ",
+            "en": "(reads to the end, and stops at the signature) ...Mr Weera signed it himself?"
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชื่อวีระ คุณคิดขึ้นมาเองตอนกำลังกินมาม่า",
+          "en": "You thought of the name Weera over a bowl of noodles."
+        },
+        "options": [
+          {
+            "id": "signed-himself",
+            "label": {
+              "th": "เซ็นต่อหน้าเลย ปากกาหมึกซึม",
+              "en": "Right in front of me. With a fountain pen"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "ปากกาหมึกซึม... (ยิ้มมุมปาก) ค่ะ",
+                "en": "A fountain pen... (the corner of her mouth moves) I see."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "begged-me",
+            "label": {
+              "th": "เขาขอร้องให้ไป แถมที่จอดรถให้ด้วย",
+              "en": "He begged me. There’s a parking space, too"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "คุณไม่มีรถนี่คะ",
+                "en": "You haven’t got a car."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "want-to-know",
+            "label": {
+              "th": "พี่ไม่ถามหน่อยเหรอ ว่าทำไมถึงอยากไป",
+              "en": "Aren’t you going to ask why I want to go?"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "(วางกระดาษลง) ...ปกติคนไม่อยากให้ถามข้อนั้นค่ะ",
+                "en": "(puts the paper down) ...People don’t usually want that question."
+              },
+              "who": "hr-jinda",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "gloves",
+          "asset": "prop.gloves-black",
+          "name": {
+            "th": "ถุงมืออีกแพ็ก",
+            "en": "Another pack of gloves"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ถุงมือยางแพ็กใหม่ ยังไม่แกะ คนละไซซ์กับของพี่กนก ใครสักคนเพิ่งซื้อมา",
+            "en": "A new pack, unopened. It isn’t Kanok’s size. Somebody has only just bought it"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "name": {
+        "th": "รอบที่สอง: ขอดู",
+        "en": "Round two: she calls"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "งั้นพี่ขอโทรไปแสดงความยินดีกับเขาหน่อย เบอร์อะไรคะ",
+            "en": "Then I’d like to ring and congratulate him. What’s the number?"
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนโต๊ะมีโทรศัพท์หนึ่งเครื่อง ปฏิทินหนึ่งอัน และถังดับเพลิงที่มีสติกเกอร์เบอร์โทร คุณมองถังดับเพลิง",
+            "en": "On the table there is a telephone and a calendar. On the wall there is a fire extinguisher with a phone number on it. You look at the fire extinguisher."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ศูนย์สอง... (อ่านจากถังดับเพลิง) สาม สี่ สี่... ศูนย์... เก้า...",
+            "en": "Oh-two... (reading from the extinguisher) three, four, four... oh... nine..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอกดโทรโดยไม่ได้มองปุ่มเลย และกดครบก่อนคุณพูดจบ",
+            "en": "She dials without looking at the keys. She has finished before you have."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "shots": ["hand"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ บันไดเลื่อนรุ่งเรือง วีระพูดครับ",
+            "en": "Rising Escalators. Weera speaking."
+          },
+          "who": "rival-weera",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ คนนั้น ...จริงครับ สองเท่า เริ่มวันจันทร์",
+            "en": "Ah, that one. ...That’s right. Double. Starting on Monday."
+          },
+          "who": "rival-weera",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "through": "phone",
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผู้ชายที่คุณแต่งขึ้นมาเพิ่งยืนยันว่าเขามีตัวตน พี่กนกปิดหูโทรศัพท์ไว้ รอคุณ",
+          "en": "The man you made up has just confirmed that he exists. Kanok covers the receiver and waits for you."
+        },
+        "options": [
+          {
+            "id": "hello-boss",
+            "label": {
+              "th": "สวัสดี เจอกันวันจันทร์นะ... หัวหน้า",
+              "en": "Hello. See you on Monday... boss"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "เอารองเท้าพื้นเรียบมานะครับ ที่นี่พื้นมันเดินเอง",
+                "en": "Bring flat shoes. Here the floor does the walking."
+              },
+              "who": "rival-weera",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "three-times",
+            "label": {
+              "th": "เดี๋ยว เมื่อวานคุยกันไว้ที่สามเท่า",
+              "en": "Hold on. Yesterday we said three times"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "...ภรรยาผมบอกว่าคนนี้ใช้ได้ สามเท่าครับ",
+                "en": "...My wife said this one had something. Three times it is."
+              },
+              "who": "rival-weera",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 4
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "who-is-this",
+            "label": {
+              "th": "...คุณเป็นใคร",
+              "en": "...Who are you?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(เงียบ แล้วหัวเราะเบาๆ) คำถามดีครับ ไม่ค่อยมีใครถาม",
+                "en": "(a silence, and a low laugh) That’s a good question. One doesn’t hear it often."
+              },
+              "who": "rival-weera",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "calendar",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินตั้งโต๊ะ",
+            "en": "The desk calendar"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "วันนี้วงด้วยหมึกแดง ข้างๆ เขียนตัวเล็กมากว่า \"บอกใคร\" ไม่มีเครื่องหมายคำถาม",
+            "en": "Today has a red ring round it. Next to it, in tiny letters: “tell whom”. There is no question mark"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ลิฟต์ตัวที่เก้า",
+        "en": "Lift number nine"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "จะไปจริงเหรอ (กอดแฟ้ม) เงินเดือนสองเท่า ดีจัง... ดีใจด้วยนะ",
+            "en": "You’re really going? (hugs a folder) Double the pay. That’s great... I’m happy for you."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มิ้นท์โกหกไม่เป็น เธอพูดคำว่าดีใจด้วยหน้าของคนที่กำลังกลั้นจาม",
+            "en": "Mint cannot lie. She says “happy” with the face of somebody trying not to sneeze."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในลิฟต์มีคนพูดไม่จริงสองคนครับ น้ำหนักบรรทุกจึงเกิน",
+            "en": "There are two people in this lift who are not telling the truth. That is why it is overweight."
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "chime"
+              }
+            ],
+            "music": "playful",
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์ชั่งได้ด้วยเหรอ",
+            "en": "It can weigh that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำงานมาสามสิบปีครับ ชั่งได้ทุกอย่าง ยกเว้นคนที่ใช้บันได",
+            "en": "After thirty years it can weigh anything. Except those who take the stairs."
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "hall",
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูเปิดค้างอยู่สี่วินาที ให้เวลาคนตัดสินใจ มิ้นท์ยังมองคุณ",
+          "en": "The doors stay open for four seconds, to give people time. Mint is still looking at you."
+        },
+        "options": [
+          {
+            "id": "search-hr",
+            "label": {
+              "th": "ลืมของไว้ที่ห้องพี่กนก (ไปเอากระดาษนั่นคืน)",
+              "en": "I left something in Kanok’s room (get that paper back)"
+            },
+            "next": "closet",
+            "reply": {
+              "say": {
+                "th": "ห้องฝ่ายบุคคลเหรอ... นั่นมันห้องเก็บไม้ถูพื้นนะ",
+                "en": "HR’s room? ...That’s the mop cupboard, you know."
+              },
+              "who": "ally-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 1
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "ask-lift",
+            "label": {
+              "th": "(พูดกับเพดาน) ขึ้นไปหาหน่อยได้ไหม",
+              "en": "(to the ceiling) Can I come up and see you?"
+            },
+            "next": "machine",
+            "reply": {
+              "say": {
+                "th": "ชั้นดาดฟ้าครับ ระวังนกพิราบ มันไม่เห็นด้วยกับทุกคน",
+                "en": "The roof, then. Mind the pigeon. It disagrees with everybody."
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "tell-mint",
+            "label": {
+              "th": "มิ้นท์ ...ถ้าไม่มีที่ใหม่ล่ะ",
+              "en": "Mint... What if there is no new job?"
+            },
+            "next": "machine",
+            "reply": {
+              "say": {
+                "th": "(ตาโต) งั้นก็ไม่ต้องไปสิ! ...เอ๊ะ แล้วลาออกทำไม",
+                "en": "(wide-eyed) Then you needn’t go! ...Wait. So why are you resigning?"
+              },
+              "who": "ally-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "closet",
+      "name": {
+        "th": "ห้องฝ่ายบุคคล (ห้องเก็บไม้ถูพื้น)",
+        "en": "Human Resources (the mop cupboard)"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม้ถูพื้นเก้าอัน แฟ้มสามสิบปี และกลิ่นน้ำยามะนาว ทุกอย่างติดป้ายชื่อ แม้แต่ถัง ถังชื่อ \"สมหมาย\"",
+            "en": "Nine mops, thirty years of files, and a smell of lemon. Everything has a label, even the bucket. The bucket is called Sommai."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวงกุญแจบนผนังมีป้ายเขียนใหม่ทุกดอก \"ดอกนี้ฝืด ให้ยกขึ้นนิดนึง\" \"ดอกนี้อย่าให้กฤต\" เหมือนเขียนให้คนที่ยังไม่เคยใช้",
+            "en": "Every key on the wall has a new label. “This one sticks. Lift it a little.” “Not for Krit.” As if they were written for somebody who has never used them."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ใบลาออก... ใบลาออก... อยู่ลิ้นชักไหน",
+            "en": "(whispers) Resignations... Resignations... Which drawer?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงจากช่องลม) ลิ้นชักล่างครับ รหัสคือปีที่เธอเริ่มงาน ผมไม่ได้พูดอะไรนะ",
+            "en": "(from the air vent) The bottom one. The code is the year she started. I never said a word."
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "whisper"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีเสียงฝีเท้าพื้นยาง เดินช้าๆ มาตามทางเดิน",
+          "en": "Rubber soles are coming slowly down the corridor."
+        },
+        "options": [
+          {
+            "id": "hide-mops",
+            "label": {
+              "th": "(ยืนตรงระหว่างไม้ถูพื้น)",
+              "en": "(stands up straight among the mops)"
+            },
+            "next": "boss",
+            "reply": {
+              "say": {
+                "th": "(หยิบไม้อันข้างๆ คุณ) ...อันนี้มาใหม่ ท่าทางตั้งใจดี",
+                "en": "(takes the mop next to you) ...This one’s new. It looks keen."
+              },
+              "who": "hr-jinda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "caught-honest",
+            "label": {
+              "th": "พี่กนก... ฉันมาเอากระดาษนั่นคืน",
+              "en": "Kanok... I came to take that paper back"
+            },
+            "next": "boss",
+            "reply": {
+              "say": {
+                "th": "ยังคืนไม่ได้ค่ะ เกมยังไม่จบ",
+                "en": "Not yet. We haven’t finished the game."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "ask-labels",
+            "label": {
+              "th": "พี่เขียนป้ายกุญแจให้ใคร",
+              "en": "Who did you write these labels for?"
+            },
+            "next": "boss",
+            "reply": {
+              "say": {
+                "th": "...กันลืมค่ะ",
+                "en": "...So that I don’t forget."
+              },
+              "who": "hr-jinda",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mop-one",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ป้ายบนไม้ถูพื้นอันแรก",
+            "en": "The label on the oldest mop"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"อันแรกของฉัน พ.ศ. 2539 ประธานยังถูเองอยู่เลย\"",
+            "en": "“My first one. 2539. The president still did her own floors”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "drawer",
+          "asset": "prop.safe",
+          "name": {
+            "th": "ลิ้นชักล่าง",
+            "en": "The bottom drawer"
+          },
+          "x": 77,
+          "y": 93,
+          "size": 17,
+          "note": {
+            "th": "ล็อกรหัสสี่ตัว มีสติกเกอร์รูปดาวแปะอยู่",
+            "en": "Locked with four digits. There is a star-shaped sticker on it"
+          },
+          "hidden": {
+            "gives": "forty-one",
+            "hint": {
+              "th": "ปีที่พี่กนกได้ไม้ถูพื้นอันแรก",
+              "en": "The year Kanok got her first mop"
+            },
+            "code": "2539"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "name": {
+        "th": "ดาดฟ้า ห้องเครื่องลิฟต์",
+        "en": "The roof, by the winding gear"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "รู้ไหมว่าผมลาออกยังไง",
+            "en": "Do you know how I resigned?"
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-tor",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เอาดินสอออกจากหู) ผมเดินออกจากห้องประชุม แล้วยืนรอลิฟต์อยู่สิบนาที ให้ใครสักคนเดินตามมา",
+            "en": "(takes the pencil from behind his ear) I walked out of a meeting. Then I waited at the lift for ten minutes, in case somebody came after me."
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มีไหม",
+            "en": "...Did they?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่บ้านครับ มาถามว่ารองเท้าผมเปียกไหม แล้วก็ยืนรอเป็นเพื่อนจนลิฟต์มา",
+            "en": "The cleaner. She asked if my shoes were wet. And she stood there with me until the lift came."
+          },
+          "who": "ally-tor",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาไม่ได้มองคุณ เขามองนกพิราบ",
+          "en": "He isn’t looking at you. He is looking at the pigeon."
+        },
+        "options": [
+          {
+            "id": "waiting-too",
+            "label": {
+              "th": "...ฉันก็คงกำลังยืนรอลิฟต์อยู่",
+              "en": "...I suppose I’m waiting at the lift, too"
+            },
+            "next": "boss",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า) ลิฟต์ผมเปิดสี่วินาที ใครจะตามมาก็ทัน",
+                "en": "(nods) My doors wait four seconds. That’s enough for anybody to catch up."
+              },
+              "who": "ally-tor",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "fix-price",
+            "label": {
+              "th": "ถ้าเงินเดือนสองเท่า คุณจะกลับไปนั่งห้องประชุมไหม",
+              "en": "For double the pay, would you sit in meetings again?"
+            },
+            "next": "boss",
+            "reply": {
+              "say": {
+                "th": "สองเท่าของศูนย์ก็ศูนย์ครับ ผมลืมขอเงินเดือนมาสามปีแล้ว",
+                "en": "Twice nothing is nothing. I’ve forgotten to ask for my pay for three years."
+              },
+              "who": "ally-tor",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "and-her",
+            "label": {
+              "th": "แล้วมีใครเคยยืนรอเป็นเพื่อนพี่กนกไหม",
+              "en": "And has anybody ever stood and waited with Kanok?"
+            },
+            "next": "boss",
+            "reply": {
+              "say": {
+                "th": "... (ดินสอหลุดมือ)",
+                "en": "... (drops his pencil)"
+              },
+              "who": "ally-tor",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lunch",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "ปิ่นโตบนขอบปูน",
+            "en": "A lunch tin on the ledge"
+          },
+          "x": 24,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "พี่กนกฝากไว้ให้ช่างโต ห่อผ้าลายตารางสีเขียว ปักมุมด้วยตัว ว",
+            "en": "Kanok left it here for Toh. It is wrapped in green checked cloth, with a W stitched in one corner"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "name": {
+        "th": "โต๊ะท่านประธาน",
+        "en": "The president’s desk"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "บันไดเลื่อน! (วางแก้วชาเสียงดัง) เธอจะไปอยู่กับของที่ไม่มีประตู!",
+            "en": "Escalators! (bangs down her tea) You’re leaving me for something without a door!"
+          },
+          "who": "front-desk",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "front-desk",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คู่แค้นเราเลยนะ ปี 45 เขาติดป้ายหน้าตึกเราว่า \"เบื่อรอไหม\"",
+            "en": "Our sworn enemy. In 2002 they put up a sign outside our door: “Tired of waiting?”"
+          },
+          "who": "front-desk",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอกดเครื่องคิดเลข ลบ กดใหม่ แล้วหมุนมาให้คุณดู ตัวเลขยาวจนล้นจอ",
+            "en": "She types into a calculator, clears it, types again, and turns it round to you. The number runs off the display."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "coins",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สู้เท่ากัน บอกมาว่าอีกอย่างที่เขาให้ แล้วเราไม่ได้ให้ คืออะไร",
+            "en": "I’ll match it. Now tell me the other thing: what does he give you that we don’t?"
+          },
+          "who": "front-desk",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ได้เงินสองเท่าแล้ว แปลกที่ใจคุณไม่กระโดด",
+          "en": "There it is, double the pay. Strangely, your heart does not jump."
+        },
+        "options": [
+          {
+            "id": "company-car",
+            "label": {
+              "th": "รถประจำตำแหน่ง แบบมีหลังคาเปิดได้",
+              "en": "A company car. The roof opens"
+            },
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "เราให้ลิฟต์ประจำตำแหน่ง! หลังคาเปิดได้เหมือนกัน!",
+                "en": "You can have a company lift! That roof opens, too!"
+              },
+              "who": "front-desk",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bid": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "name-right",
+            "label": {
+              "th": "เขาถามว่าวันนี้เป็นยังไงบ้าง",
+              "en": "He asked me how my day was"
+            },
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไป) ...แล้ววันนี้ เธอเป็นยังไงบ้าง",
+                "en": "(goes still) ...And how was your day?"
+              },
+              "who": "front-desk",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "ask-toh",
+            "label": {
+              "th": "ถามช่างโตสิ เขารู้ว่าคนออกไปเพราะอะไร",
+              "en": "Ask Toh. He knows why people walk out"
+            },
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "...นั่นมันไม้ตายนะ เธอใช้ตั้งแต่ตาแรกเลยเหรอ",
+                "en": "...That’s below the belt. And so early in the game?"
+              },
+              "who": "front-desk",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 1,
+              "bid": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "front-desk",
+          "believed": {
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "(ปิดเครื่องคิดเลข) ...เรื่องนั้น ฉันไม่มีปุ่มกด",
+                "en": "(switches off the calculator) ...There’s no key for that on here."
+              },
+              "who": "front-desk",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 3
+            }
+          },
+          "doubted": {
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "ฟังดูเหมือนกฤตเขียนให้เลย เอาไปคิดใหม่",
+                "en": "That sounds as if Krit wrote it. Think again."
+              },
+              "who": "front-desk",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sign",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปถ่ายปี 2545",
+            "en": "A photo from 2002"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "คุณสมรยืนชี้หน้าป้าย \"เบื่อรอไหม\" ข้างหลังไกลๆ แม่บ้านกับผู้ชายฝั่งนั้นยืนคุยกัน หัวเราะอยู่",
+            "en": "Samorn, pointing furiously at the sign. Far behind her the cleaner is talking to a man from the other side. They are laughing"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "name": {
+        "th": "โต๊ะของคุณ",
+        "en": "Your desk"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณหยิบกล่องกระดาษมาหนึ่งใบ หกเดือน ใส่ได้ไม่ถึงครึ่งกล่อง แก้วหนึ่งใบ ที่ชาร์จหนึ่งเส้น กระบองเพชรที่ไม่เคยบอกชื่อใคร",
+            "en": "You fetch a cardboard box. Six months do not even fill half of it: a mug, a charger, and a cactus whose name you have never told anybody."
+          },
+          "stage": {
+            "cut": "page",
+            "music": "sad",
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "บ่ายสองโมง",
+              "en": "2 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นการ์ด) ทุกคนเขียนให้แล้ว... เขียนสั้นไปหน่อย เพราะไม่มีใครรู้ว่าเธอชอบอะไร",
+            "en": "(holds out a card) Everybody has signed it... It’s a bit short, because nobody knew what you like."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"โชคดีนะ\" สิบเก้าคน ...เขียนเหมือนกันหมดเลย",
+            "en": "“Good luck.” Nineteen times. ...They all wrote the same thing."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็เธอไม่เคยบอกใครนี่นา ว่าไม่โอเค",
+            "en": "Well, you never told anybody that you weren’t OK."
+          },
+          "who": "ally-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มิ้นท์จับกล่องไว้อีกฝั่งหนึ่ง ไม่ยอมปล่อย",
+          "en": "Mint is holding the other side of the box, and won’t let go."
+        },
+        "options": [
+          {
+            "id": "cactus-name",
+            "label": {
+              "th": "มันชื่อ \"เดี๋ยวดี\" ...กระบองเพชรน่ะ",
+              "en": "It’s called “Soon Better”. ...The cactus"
+            },
+            "next": "mutiny",
+            "reply": {
+              "say": {
+                "th": "(กอดกระบองเพชร) เดี๋ยวดี... โอ๊ย!",
+                "en": "(hugs the cactus) Soon Better... Ouch!"
+              },
+              "who": "ally-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "own-fault",
+            "label": {
+              "th": "ไม่มีใครถามเหมือนกัน",
+              "en": "Nobody ever asked, either"
+            },
+            "next": "mutiny",
+            "reply": {
+              "say": {
+                "th": "...อันนั้นก็จริง",
+                "en": "...That’s true, too."
+              },
+              "who": "ally-mint",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "blame"
+          },
+          {
+            "id": "more-stuff",
+            "label": {
+              "th": "(หยิบที่เย็บกระดาษใส่กล่อง) ที่ใหม่เขาไม่มี",
+              "en": "(drops the stapler in) They haven’t got one at the new place"
+            },
+            "next": "mutiny",
+            "reply": {
+              "say": {
+                "th": "เขาให้เงินเดือนสองเท่า แต่ไม่มีที่เย็บกระดาษเหรอ",
+                "en": "They pay double, but they can’t afford a stapler?"
+              },
+              "who": "ally-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 2
+            },
+            "tone": "bluff"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sticky",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โพสต์อิทใต้คีย์บอร์ด",
+            "en": "A note under the keyboard"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายมือพี่กนก \"รองเท้าซ้ายคุณสึกกว่าขวา ยืนรอใครนานๆ บ่อยใช่ไหมคะ\" ลงวันที่ไว้เมื่อห้าเดือนก่อน",
+            "en": "In Kanok’s hand: “Your left shoe is more worn than the right. Do you often stand and wait for somebody?” It is five months old"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "mutiny",
+      "name": {
+        "th": "ประชุมบ่าย: ทุกคนเกทับ",
+        "en": "The afternoon meeting: everybody raises"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออนุญาตเสริมนิดนึงครับ (ลุกขึ้น ดึงซองสีขาวออกมา) ...ผมก็ลาออกครับ สองเท่าครึ่ง",
+            "en": "If I may add something. (stands up and pulls out a white envelope) ...I resign, too. Two and a half times."
+          },
+          "who": "gossip-aom",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "gasp"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-aom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝ่ายบัญชีลุกขึ้น สามเท่า ฝ่ายขายลุกขึ้น สามเท่ากับห้องที่มีหน้าต่าง คนส่งน้ำลุกขึ้น ทั้งที่ไม่ได้ทำงานที่นี่",
+            "en": "Accounts stand up: three times. Sales stand up: three times, and an office with a window. The man who brings the water stands up. He doesn’t even work here."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "combo"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "cash"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกเธอเป็นอะไรกันไปหมด!",
+            "en": "What is the matter with you all?"
+          },
+          "who": "front-desk",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "front-desk",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเอ็ดซองวางเรียงกันบนโต๊ะ ฟอนต์เดียวกันทุกแผ่น หมึกจางมุมซ้ายเหมือนกันทุกแผ่น",
+            "en": "Eleven envelopes lie on the table. Every letter is in the same typeface. Every one has the same pale spot in the left corner."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กฤตมองกระดาษของคุณ แล้วมองของตัวเอง หน้าซีดลงช้าๆ",
+          "en": "Krit looks at your sheet, then at his own, and slowly turns pale."
+        },
+        "options": [
+          {
+            "id": "raise-all",
+            "label": {
+              "th": "บันไดเลื่อนรุ่งเรืองรับทุกคน! เขากำลังขยาย!",
+              "en": "Rising Escalators will take everybody! They’re expanding!"
+            },
+            "next": "party",
+            "reply": {
+              "say": {
+                "th": "ขออนุญาตเสริม... ผมไม่เคยสมัครไปเลยครับ",
+                "en": "If I may add... I’ve never even applied there."
+              },
+              "who": "gossip-aom",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bid": 4
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "same-printer",
+            "label": {
+              "th": "เครื่องพิมพ์ชั้นสาม ...ของฉันด้วย",
+              "en": "The printer on the third floor. ...Mine as well"
+            },
+            "next": "party",
+            "reply": {
+              "say": {
+                "th": "(นั่งลงช้าๆ) ...ผมนึกว่ามีผมคนเดียว",
+                "en": "(sits down slowly) ...I thought it was only me."
+              },
+              "who": "gossip-aom",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "ask-krit",
+            "label": {
+              "th": "กฤต ถ้าไม่ต้องเสริมใคร คุณอยากพูดว่าอะไร",
+              "en": "Krit, if you didn’t have to add to anybody, what would you say?"
+            },
+            "next": "party",
+            "reply": {
+              "say": {
+                "th": "ผม... อยากให้มีคนรอฟังประโยคแรกของผมครับ ไม่ใช่ประโยคเสริม",
+                "en": "I... I’d like somebody to wait for my first sentence, for once. Not the one I add."
+              },
+              "who": "gossip-aom",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2,
+              "bid": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "left-corner",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "รอยหมึกจาง",
+            "en": "The pale spot"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "มุมซ้ายล่างของทุกแผ่นจางเป็นรูปหัวใจเบี้ยวๆ เครื่องพิมพ์ชั้นสามเป็นแบบนี้มาตั้งแต่ปีที่คุณยังเรียนอยู่",
+            "en": "On every sheet the lower left corner is pale, in the shape of a crooked heart. The printer on the third floor has done that since you were at school"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ],
+      "deals": [
+        {
+          "id": "show-forty",
+          "who": "gossip-aom",
+          "reply": {
+            "say": {
+              "th": "(พลิกดู) สี่สิบเอ็ดฉบับ สามสิบปี... ฉบับนี้ลายมือพี่กนกจดไว้ว่า \"เขาแค่อยากให้รั้ง\" ทุกฉบับเลยครับ",
+              "en": "(leafs through) Forty-one, in thirty years... Kanok has written on this one: “He only wanted to be asked to stay.” She’s written it on all of them."
+            },
+            "who": "gossip-aom",
+            "pose": "facepalm-done"
+          },
+          "wants": "forty-one",
+          "change": {
+            "truth": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "name": {
+        "th": "รอบที่สาม: งานเลี้ยงส่ง",
+        "en": "Round three: the farewell party"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "บนเค้กเขียนว่า \"โชคดีนะ\" มีชื่อคุณต่อท้าย สะกดถูกเป็นครั้งแรก",
+            "en": "The cake says “Good luck”, and then your name. It is spelt right, for the first time."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "festival",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "หนึ่งทุ่ม รูฟท็อปบาร์",
+              "en": "7 PM, the rooftop bar"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่เชิญแขกพิเศษมาด้วยค่ะ คนที่คุณอยากเจอที่สุด",
+            "en": "I’ve asked a special guest. The person you want to see most."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ชายผมขาวเดินออกจากลิฟต์ เดินมาหยุดตรงหน้าคุณ แต่ขาเขาไม่หยุด เขาย่ำอยู่กับที่",
+            "en": "A white-haired man comes out of the lift and stops in front of you. His legs do not stop. He goes on walking on the spot."
+          },
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "rival-weera",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "rival-weera",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 95,
+                    "y": 8,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 70,
+                    "y": 8,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.75,
+                    "x": 70,
+                    "y": 10,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.9,
+                    "x": 70,
+                    "y": 8,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คนเก่งของผม! (จับมือคุณเขย่า) ขอโทษนะครับ พื้นที่นี่มันไม่เดิน ผมไม่ชิน",
+            "en": "My new star! (shakes your hand) Forgive me. The floor here doesn’t move. I’m not used to it."
+          },
+          "who": "rival-weera",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผู้ชายที่คุณแต่งขึ้นมามีกลิ่นน้ำยามะนาวจางๆ",
+          "en": "The man you made up smells faintly of lemon."
+        },
+        "options": [
+          {
+            "id": "old-friends",
+            "label": {
+              "th": "หัวหน้า! ไม่เจอกันนานเลย ตั้งแต่... เมื่อวาน",
+              "en": "Boss! It’s been ages. Since... yesterday"
+            },
+            "next": "contract",
+            "reply": {
+              "say": {
+                "th": "ปากกาหมึกซึมผมยังไม่แห้งเลยครับ",
+                "en": "The ink of my fountain pen is still wet."
+              },
+              "who": "rival-weera",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "why-help",
+            "label": {
+              "th": "(กระซิบ) คุณช่วยฉันโกหกทำไม",
+              "en": "(whispers) Why are you helping me lie?"
+            },
+            "next": "contract",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) มีคนขอไว้ครับ คนที่ผมไม่เคยเถียงชนะ",
+                "en": "(whispers) Somebody asked me to. I’ve never won an argument with her."
+              },
+              "who": "rival-weera",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "walk-along",
+            "label": {
+              "th": "(ย่ำอยู่กับที่ไปด้วยกัน)",
+              "en": "(walks on the spot with him)"
+            },
+            "next": "contract",
+            "reply": {
+              "say": {
+                "th": "เข้าจังหวะดีมากครับ! รับจริงดีไหมเนี่ย",
+                "en": "You’ve got the rhythm! Perhaps I should really hire you."
+              },
+              "who": "rival-weera",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 1,
+              "truth": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "weera-tin",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "ปิ่นโตของคุณวีระ",
+            "en": "Weera’s lunch tin"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ห่อผ้าลายตารางสีเขียว มุมผ้าปักตัว ก",
+            "en": "It is wrapped in green checked cloth, with a K stitched in one corner"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "name": {
+        "th": "ไพ่ใบสุดท้าย",
+        "en": "The last card"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "(วางสัญญาจริงลงบนโต๊ะเค้ก) สองเท่า วันจันทร์ มีตราประทับ คราวนี้ของจริงครับ",
+            "en": "(puts a real contract down next to the cake) Double. Monday. With a stamp on it. This time it’s real."
+          },
+          "who": "rival-weera",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "stamp"
+              }
+            ],
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "rival-weera",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันให้สี่เท่า! พร้อมลิฟต์!",
+            "en": "Four times! And a lift!"
+          },
+          "who": "front-desk",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "front-desk",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนหันมามองคุณ ยกเว้นคนเดียว พี่กนกกำลังเก็บจานเค้กอยู่ที่มุมห้อง ใส่ถุงมือครบสองข้างแล้ว",
+            "en": "Everybody turns to look at you, except one. Kanok is in the corner, collecting the cake plates. She has both her gloves on again."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดย่ำเป็นครั้งแรก) ...เขาทำแบบนี้ทุกงานเลี้ยงส่ง สามสิบปีแล้วครับ",
+            "en": "(stands still for the first time) ...She does that at every farewell party. She has for thirty years."
+          },
+          "who": "rival-weera",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาหมึกซึมอยู่ตรงหน้าคุณ",
+          "en": "The fountain pen is lying in front of you."
+        },
+        "options": [
+          {
+            "id": "sign-it",
+            "label": {
+              "th": "(เซ็น) เจอกันวันจันทร์",
+              "en": "(signs) See you on Monday"
+            },
+            "next": "toast",
+            "reply": {
+              "say": {
+                "th": "(มองลายเซ็น แล้วมองคุณ) ...ครับ ยินดีต้อนรับ",
+                "en": "(looks at the signature, then at you) ...Well. Welcome."
+              },
+              "who": "rival-weera",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 2,
+              "truth": -4
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "five-times",
+            "label": {
+              "th": "ห้าเท่า! มีใครให้ห้าไหม!",
+              "en": "Five times! Do I hear five?"
+            },
+            "next": "toast",
+            "reply": {
+              "say": {
+                "th": "ห้า! ...เดี๋ยว นี่ฉันกำลังแข่งกับใคร",
+                "en": "Five! ...Hold on. Whom am I bidding against?"
+              },
+              "who": "front-desk",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bid": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fold",
+            "label": {
+              "th": "(คว่ำกระดาษ) ฉันหมอบ ไม่มีข้อเสนอ ไม่เคยมี",
+              "en": "(turns the paper face down) I fold. There’s no offer. There never was"
+            },
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "เงียบทั้งดาดฟ้า แล้วกฤตก็พูดขึ้นมา โดยไม่ได้เสริมใคร \"ของผมก็ไม่มีครับ\"",
+                "en": "The whole roof is silent. Then Krit speaks up, and he isn’t adding to anybody. “I haven’t got one, either.”"
+              }
+            },
+            "change": {
+              "truth": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "help-plates",
+            "label": {
+              "th": "(เดินไปช่วยเก็บจาน)",
+              "en": "(goes over to help with the plates)"
+            },
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "คุณเป็นเจ้าของงานนะคะ ...ไปนั่งเถอะ",
+                "en": "It’s your party. ...Go and sit down."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "rival-weera",
+          "believed": {
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "(ปิดฝาปากกา) ...ครับ ถ้าผมมีคนพูดแบบนี้ในตึก ผมก็ไม่ปล่อยไป",
+                "en": "(puts the cap back on his pen) ...Well. If I had somebody in my building who talked like that, I wouldn’t let them go, either."
+              },
+              "who": "rival-weera",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            }
+          },
+          "doubted": {
+            "next": "toast",
+            "reply": {
+              "say": {
+                "th": "พูดเก่งครับ ผมเกือบเชื่อว่าคุณอยากมา",
+                "en": "You talk well. I almost believe that you want to come."
+              },
+              "who": "rival-weera",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "toast",
+      "name": {
+        "th": "ชนแก้ว",
+        "en": "A toast"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออนุญาต... ไม่เสริมครับ (ชูแก้ว) แด่คนที่กล้าไป",
+            "en": "If I may... not add anything. (raises his glass) To the one who dares to go."
+          },
+          "who": "gossip-aom",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-aom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูแก้วนม) อย่า... อย่า... อย่าลืมกินข้าวนะ",
+            "en": "(raises a glass of milk) Don’t... Don’t... Don’t forget to eat."
+          },
+          "who": "ally-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอซ้อมประโยคหนึ่งหน้ากระจกห้องน้ำมาตั้งแต่เที่ยง แต่ไม่ใช่ประโยคนี้",
+            "en": "Since noon she has been practising a sentence in front of the bathroom mirror. It is not this one."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้วของคุณยังเต็ม ประตูบันไดหนีไฟแง้มอยู่ มีรอยน้ำถูพื้นลากเข้าไป",
+          "en": "Your glass is still full. The door to the fire stairs is ajar. A wet trail from a mop leads through it."
+        },
+        "options": [
+          {
+            "id": "say-it-mint",
+            "label": {
+              "th": "มิ้นท์ ประโยคที่ซ้อมหน้ากระจกน่ะ พูดมาเลย",
+              "en": "Mint. The one you practised in the mirror. Say it"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "อย่าไปนะ!! ...(เอามือปิดปาก)",
+                "en": "Don’t go!! ...(claps her hand over her mouth)"
+              },
+              "who": "ally-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "speech",
+            "label": {
+              "th": "(ขึ้นเก้าอี้) ใครอยากได้ข้อเสนอปลอม ฉันรับพิมพ์!",
+              "en": "(gets up on a chair) Fake offers! I print them while you wait!"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ขอสามเท่าครับ! ฟอนต์เดิม!",
+                "en": "Three times for me, please! Same typeface!"
+              },
+              "who": "gossip-aom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "follow-mop",
+            "label": {
+              "th": "(วางแก้ว เดินตามรอยน้ำไป)",
+              "en": "(puts the glass down and follows the wet trail)"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครสังเกตว่าคุณออกไป แล้วคุณก็นึกได้ว่า ไม่มีใครสังเกตว่าเธอออกไปเหมือนกัน",
+                "en": "Nobody notices you leave. Then it strikes you that nobody noticed her leave, either."
+              }
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "corner",
+      "name": {
+        "th": "มุมที่ไม่มีใครมอง",
+        "en": "The corner nobody looks at"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณซ้อนจานใบที่เจ็ด คุณวีระซ้อนใบที่แปด เขากับพี่กนกส่งจานให้กันโดยไม่ต้องมอง เหมือนทำมาแล้วหมื่นครั้ง",
+            "en": "You stack plate number seven. Weera stacks number eight. He and Kanok pass each other plates without looking, as if they had done it ten thousand times."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              },
+              {
+                "who": "rival-weera",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยว... ผ้าปิ่นโตลายเดียวกัน กลิ่นมะนาวเดียวกัน...",
+            "en": "Wait... The same cloth round your lunch. The same smell of lemon..."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "idea"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่เงยหน้า) ยี่สิบหกปีค่ะ อย่าบอกคุณสมรนะ เธอจะหัวใจวาย",
+            "en": "(without looking up) Twenty-six years. Don’t tell Samorn. It would kill her."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์กับบันไดเลื่อน แต่งกันไม่ได้ครับ เราเลยเจอกันตรงบันไดธรรมดา",
+            "en": "A lift can’t marry an escalator. So we meet on the ordinary stairs."
+          },
+          "who": "rival-weera",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่กนกหยิบถังชื่อสมหมาย แล้วเดินไปทางบันไดหนีไฟ",
+          "en": "Kanok picks up the bucket called Sommai and walks towards the fire stairs."
+        },
+        "options": [
+          {
+            "id": "is-she-ok",
+            "label": {
+              "th": "พี่กนกเป็นอะไรหรือเปล่า",
+              "en": "Is she all right?"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ถามเธอสิครับ ...ผมถามได้ แต่ผมไม่ใช่คนที่เธอรอให้ถาม",
+                "en": "Ask her. ...I can ask, too. But I’m not the one she’s waiting for."
+              },
+              "who": "rival-weera",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "blackmail",
+            "label": {
+              "th": "ปิดปากเรื่องนี้ ค่าตัวสี่เท่านะ",
+              "en": "My silence costs four times the pay"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะลั่น) เธอบอกแล้วว่าคนนี้ใช้ได้!",
+                "en": "(roars with laughter) She told me you had something!"
+              },
+              "who": "rival-weera",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-quiet",
+            "label": {
+              "th": "(เดินตามไปเงียบๆ)",
+              "en": "(follows her without a word)"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ข้างหลังคุณ มีคนเริ่มร้องเพลงผิดคีย์ ไม่มีใครเห็นว่าขาดไปสองคน",
+                "en": "Behind you somebody begins to sing, out of tune. Nobody sees that two people are missing."
+              }
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดธรรมดา",
+        "en": "The ordinary stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เธอนั่งอยู่ขั้นที่เจ็ด ไม้ถูพื้นพาดตัก ถอดถุงมือออกข้างเดียว",
+            "en": "She is sitting on the seventh step with the mop across her knees. She has taken off only one glove."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "quiet",
+            "mood": "night",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ไหมคะ คนลาออกทุกคนพูดเรื่องเงิน แล้วรองเท้าเขาก็หันปลายเข้าหาห้อง ไม่ใช่หันไปทางประตู",
+            "en": "Everybody who resigns talks about money, you know. And all the while their shoes point into the room. Not at the door."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วพี่ทำยังไง",
+            "en": "And what do you do?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถามว่ารองเท้าเปียกไหม ...พอมีคนถามสักข้อ ส่วนใหญ่ก็กลับไปทำงาน",
+            "en": "I ask them if their shoes are wet. ...When somebody has asked them something, most go back to work."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณก้มมองรองเท้าของเธอ รองเท้าผ้าใบคู่ใหม่ ไม่ใช่รองเท้าทำงาน ปลายหันไปทางประตู",
+            "en": "You look down at her shoes. They are new, and they are not for work. They point at the door."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "music": "sad",
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สามสิบปี เธอถามคนอื่นมาทุกคน คืนนี้มีคุณกับเธอ และบันไดสิบเจ็ดขั้น",
+          "en": "For thirty years she has asked everybody else. Tonight there are only you, her, and seventeen steps."
+        },
+        "options": [
+          {
+            "id": "shoes-wet",
+            "label": {
+              "th": "รองเท้าพี่เปียกไหม",
+              "en": "Are your shoes wet?"
+            },
+            "next": "letters",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ แล้วเอามือปิดตา) ...ขี้โกง นั่นมันคำถามพี่",
+                "en": "(laughs, and covers her eyes) ...That’s cheating. That’s my question."
+              },
+              "who": "hr-jinda",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "sit-down",
+            "label": {
+              "th": "(นั่งลงขั้นข้างๆ ไม่พูดอะไร)",
+              "en": "(sits down next to her and says nothing)"
+            },
+            "next": "letters",
+            "reply": {
+              "say": {
+                "th": "...ขั้นนั้นเปียกค่ะ",
+                "en": "...That step is wet."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "my-raise",
+            "label": {
+              "th": "แล้วสรุปเงินเดือนฉันได้กี่เท่า",
+              "en": "So how many times my pay do I get, in the end?"
+            },
+            "next": "letters",
+            "reply": {
+              "say": {
+                "th": "(ใส่ถุงมือกลับ) เรื่องเงิน เดินขึ้นไปข้างบนค่ะ",
+                "en": "(puts her glove back on) For money, you go back upstairs."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "bid": 2,
+              "truth": -2
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "hr-jinda",
+          "believed": {
+            "next": "letters",
+            "reply": {
+              "say": {
+                "th": "...สามสิบปี เพิ่งมีคนถามค่ะ (ถอดถุงมืออีกข้าง) มา จะให้ดูอะไร",
+                "en": "...Thirty years, and you’re the first. (takes off the other glove) Come. I’ll show you something."
+              },
+              "who": "hr-jinda",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 4
+            }
+          },
+          "doubted": {
+            "next": "letters",
+            "reply": {
+              "say": {
+                "th": "คำพูดสวยค่ะ แต่รองเท้าคุณยังไม่เชื่อ ...มาเถอะ",
+                "en": "Prettily said. But your shoes don’t believe it yet. ...Come along."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "step-mark",
+          "asset": "prop.footprints",
+          "name": {
+            "th": "ขั้นที่เจ็ด",
+            "en": "The seventh step"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ปูนสึกเป็นแอ่งสองแอ่งข้างกัน เหมือนมีคนสองคนนั่งตรงนี้มานานมาก",
+            "en": "There are two hollows worn into the concrete, side by side, as if two people had been sitting here for a very long time"
+          },
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "name": {
+        "th": "หงายไพ่",
+        "en": "Showing the cards"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องประชุมเดิม ไฟดวงเดียว เธอวางใบลาออกของคุณลงบนโต๊ะ แล้ววางอีกใบลงข้างๆ",
+            "en": "The same room, and one light on. She puts your resignation down on the table. Then she puts another one next to it."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "ห้าทุ่ม",
+              "en": "11 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของพี่ค่ะ พกมาเดือนนึงแล้ว ไม่รู้จะยื่นให้ใคร ...ก็พี่เป็นคนรับ",
+            "en": "That one’s mine. I’ve carried it about for a month. I didn’t know whom to give it to. ...I’m the one who takes them."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เข่าคุณวีระไม่ไหวแล้ว เราอยากกลับไปอยู่บ้านริมน้ำ เลี้ยงปลา เดินบนพื้นที่ไม่เดิน",
+            "en": "Weera’s knees are giving out. We want to go and live by the river, keep fish, and walk on a floor that stays where it is."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่เล่นไพ่กับคุณทั้งวัน เพราะอยากรู้ว่าใครจะพูดความจริงก่อนกัน (ยิ้ม) ...แพ้ทั้งคู่",
+            "en": "I played your game all day because I wanted to see which of us would tell the truth first. (smiles) ...We both lost."
+          },
+          "who": "hr-jinda",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "sound": "sigh",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใบลาออกสองใบ ถุงมือสองคู่ คู่หนึ่งยังไม่แกะ พอดีมือคุณ",
+          "en": "Two resignations, and two pairs of gloves. One is still in its packet. It is your size."
+        },
+        "options": [
+          {
+            "id": "exit-question",
+            "label": {
+              "th": "(เลื่อนเก้าอี้ให้เธอ) เชิญนั่ง... นี่คือสัมภาษณ์ลาออก ของพี่",
+              "en": "(pulls out a chair for her) Please sit down. This is an exit interview. Yours"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(นั่งลงฝั่งที่ไม่เคยนั่ง) ...ฝั่งนี้เก้าอี้เตี้ยกว่าแฮะ",
+                "en": "(sits down on the side where she has never sat) ...The chair’s lower on this side."
+              },
+              "who": "hr-jinda",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "truth": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["same-date"]
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "tear-mine",
+            "label": {
+              "th": "(ฉีกของตัวเอง) ฉันไม่ได้อยากไป ฉันแค่อยากให้มีคนรั้ง",
+              "en": "(tears up your own) I don’t want to go. I only wanted somebody to stop me"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...พี่รู้ค่ะ ตั้งแต่เก้าโมงเช้า",
+                "en": "...I know. I’ve known since nine this morning."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 1
+                }
+              ],
+              "picked": []
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "last-raise",
+            "label": {
+              "th": "พี่อย่าเพิ่งไป ฉันให้สองเท่า",
+              "en": "Don’t go yet. I’ll give you double"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนน้ำตาไหล) คุณไม่มีเงินนี่คะ!",
+                "en": "(laughs until she cries) You haven’t got any money!"
+              },
+              "who": "hr-jinda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bid": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "keep-letter",
+            "label": {
+              "th": "(หยิบกล่องขึ้นมา) งั้นเราก็ไปพร้อมกัน",
+              "en": "(picks up your box) Then we’ll leave together"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ คืนนี้ลิฟต์ว่าง",
+                "en": "...Very well. The lift’s free tonight."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": -1
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "same-date",
+          "asset": "prop.contract",
+          "name": {
+            "th": "ใบลาออกสองใบ",
+            "en": "Two resignations"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "วันที่เดียวกัน ของคุณเขียนเหตุผลไว้ครึ่งหน้า เรื่องเงินล้วนๆ ของเธอช่องเหตุผลว่างเปล่า มีรอยดินสอลบซ้ำจนกระดาษบาง",
+            "en": "They have the same date. Yours gives half a page of reasons, all about money. Hers gives none. In the empty box something has been pencilled in and rubbed out, until the paper wore thin"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    }
+  ],
+  "genre": "s04-office-startup",
+  "items": [
+    {
+      "id": "forty-one",
+      "asset": "prop.contract",
+      "name": {
+        "th": "ข้อเสนอสี่สิบเอ็ดฉบับ",
+        "en": "Forty-one offers"
+      },
+      "note": {
+        "th": "ข้อเสนองานจากบริษัทในฝัน สี่สิบเอ็ดฉบับในสามสิบปี ทุกฉบับพิมพ์จากเครื่องชั้นสาม หมึกจางมุมซ้ายเหมือนกันหมด",
+        "en": "Offers from forty-one dream companies in thirty years. All came out of the printer on the third floor, with the same pale spot in the left corner"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "hr-jinda",
+    "backdrop": "backdrop.office-meeting"
+  },
+  "follows": {
+    "story": "s04-interview-receptionist-ceo",
+    "title": {
+      "th": "สัมภาษณ์สามรอบ กับป้ายชื่อคนอื่น",
+      "en": "Three Interviews and Somebody Else’s Badge"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "pencil",
+        "title": {
+          "th": "ดินสอเหน็บหู",
+          "en": "The Pencil Behind His Ear"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หกเดือนผ่านไป คุณสมรกับช่างโตเถียงกันทุกเช้า ทั้งตึกแอบฟังอย่างมีความสุข ทุกคนกลับมามีคนของตัวเอง คุณกินข้าวกลางวันคนเดียว",
+              "en": "Six months have passed. Samorn and Toh argue every morning, and the whole building listens happily. Everybody has their person back. You eat your lunch alone."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "if-i-may",
+        "title": {
+          "th": "ขออนุญาตเสริมนิดนึง",
+          "en": "If I May Add Something"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หกเดือนผ่านไป ป้ายบนอกยังเขียนว่า \"ต้น\" คุณกับกฤตพยักหน้าพร้อมกันจนได้ฉายาว่าแผนกสปริง เมื่อคืนคุณตัดสินใจว่าจะพูดอะไรสักอย่าง",
+              "en": "Six months have passed. Your badge still says “Ton”. You and Krit nod in such perfect time that they call you the Spring Department. Last night you decided to say something at last."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "midnight-barbecue",
+        "title": {
+          "th": "หมูกระทะเที่ยงคืน",
+          "en": "Midnight Barbecue"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หกเดือนผ่านไป กิลด์ของคุณพังลิฟต์ได้ร้อยสี่วิธี ทุกวันศุกร์มีคนเขียนขอบคุณคนที่โดนประตูหนีบ แต่ไม่มีใครเขียนถึงคนที่ชวนพวกเขามา",
+              "en": "Six months have passed. Your guild has found a hundred and four ways to break a lift. Every Friday somebody writes to thank the one who got caught in the doors. Nobody writes to the one who brought them here."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["whip"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "half-each",
+        "title": {
+          "th": "คนละครึ่งโต๊ะ",
+          "en": "Half a Desk Each"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หกเดือนผ่านไป คุณกับมิ้นท์ยังใช้เก้าอี้ตัวเดียวกันคนละวัน เงินเดือนก็คนละครึ่ง เมื่อวานเธอได้คำชมจากโอซาก้า คุณได้เก้าอี้ที่ยังอุ่นอยู่",
+              "en": "Six months have passed. You and Mint still share a chair on alternate days, and a salary, too. Yesterday Osaka sent her a compliment. You got a chair that was still warm."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "objection",
+        "title": {
+          "th": "ฝ่ายไม่เห็นด้วย",
+          "en": "The Department of No"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หกเดือนผ่านไป ฝ่ายไม่เห็นด้วยยังมีคุณคนเดียว คุณคัดค้านไปสองร้อยเรื่อง ถูกเสียส่วนใหญ่ ไม่มีใครชวนคุณไปกินข้าวกลางวันแล้ว",
+              "en": "Six months have passed. The Department of No is still only you. You have objected two hundred times, and were mostly right. Nobody asks you to lunch any more."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "take-stairs",
+        "title": {
+          "th": "บันไดอยู่ทางซ้าย",
+          "en": "The Stairs Are on Your Left"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "วันนั้นคุณนึกประโยคออกที่ชั้นหนึ่ง เลยเดินกลับขึ้นไปเก้าชั้นเพื่อพูดมัน แล้วก็ได้งาน หกเดือนผ่านไป ไม่มีใครจำได้ว่าประโยคนั้นคืออะไร",
+              "en": "That day the right sentence came to you on the ground floor. You climbed nine floors to say it, and got the job. Six months have passed. Nobody remembers what the sentence was."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["rise"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "คุณทำงานที่บริษัทลิฟต์มาหกเดือน งานดี เพื่อนร่วมงานดี ลิฟต์ก็ปากดี ไม่มีอะไรผิดสักอย่าง แค่ไม่มีใครเคยบอกว่าดีใจที่คุณอยู่",
+              "en": "For six months you have worked at a company that makes lifts. The work is good, the people are nice, and the lift is rude. Nothing is wrong. It is only that nobody has ever said they are glad you are here."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "her-interview",
+      "title": {
+        "th": "ฝั่งที่เก้าอี้เตี้ยกว่า",
+        "en": "The Side With the Lower Chair"
+      },
+      "text": {
+        "th": "คุณถามเธอสามชั่วโมง ชอบอะไรที่นี่ เกลียดอะไร ใครทำให้ร้องไห้ เธอตอบทุกข้อ เช้าวันจันทร์ทั้งตึกยืนเรียงกันเก้าชั้น เพื่อส่งแม่บ้านคนหนึ่งออกทางประตูหน้า เธอไม่ใช้ลิฟต์ เธออยากเดินผ่านทุกคน",
+        "en": "You asked her questions for three hours. What had she liked here? What had she hated? Who had made her cry? She answered them all. On Monday the whole building lined the stairs, nine floors of it, to see a cleaner out by the front door. She did not take the lift. She wanted to walk past everybody."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(เห็นคุณวีระยืนรออยู่หน้าประตู) บันไดเลื่อน!? ...ยี่สิบหกปี!?",
+            "en": "(sees Weera waiting at the door) Escalators!? ...Twenty-six years!?"
+          },
+          "who": "front-desk",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "front-desk",
+                "spot": "left"
+              },
+              {
+                "who": "rival-weera",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางถุงมือสีเหลืองลงในมือคุณ) ป้ายกุญแจพี่เขียนไว้ให้แล้ว ...ดอกที่ฝืด ยกขึ้นนิดนึงนะคะ",
+            "en": "(puts the yellow gloves into your hand) I’ve labelled the keys for you. ...The one that sticks: lift it a little."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ่ายวันนั้น มีคนเคาะประตูห้องเก็บไม้ถูพื้น ถือซองสีขาวมาหนึ่งซอง คุณมองรองเท้าเขาก่อน",
+            "en": "That afternoon somebody knocks on the door of the mop cupboard, with a white envelope. The first thing you look at is their shoes."
+          },
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["exit-question"]
+      },
+      "backdrop": "backdrop.condo-elevator-lobby"
+    },
+    {
+      "id": "stay",
+      "title": {
+        "th": "อย่าไปนะ",
+        "en": "Don’t Go"
+      },
+      "text": {
+        "th": "คุณไม่ได้เงินเดือนสองเท่า คุณได้เก้าอี้ข้างมิ้นท์ในโรงอาหาร กับการ์ดใบใหม่ ข้างในมีสิบเก้าข้อความ ไม่ซ้ำกันเลย ช่างโตเขียนว่า \"ผมชั่งแล้ว ตึกเบาไปถ้าไม่มีคุณ\" พี่กนกอยู่ต่ออีกหนึ่งเดือน เพื่อสอนคุณดูรองเท้า",
+        "en": "You did not get double the pay. You got the chair next to Mint’s at lunch, and a new card with nineteen messages, no two of them alike. Toh’s says: “I’ve weighed it. Without you the building is too light.” Kanok is staying for one more month, to teach you about shoes."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าไปนะ (สูดหายใจ) พูดได้แล้ว! อย่าไปนะ อย่าไปนะ อย่าไปนะ!",
+            "en": "Don’t go. (takes a breath) I can say it! Don’t go, don’t go, don’t go!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ไปแล้ว ...บอกไปตั้งแต่วันศุกร์แล้วไง",
+            "en": "I’m not going. ...I told you on Friday."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ แต่ซ้อมมาเยอะ เสียดาย",
+            "en": "I know. But I practised so much. It would be a waste."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["tear-mine"]
+      },
+      "backdrop": "backdrop.canteen"
+    },
+    {
+      "id": "only-up",
+      "title": {
+        "th": "ขึ้นอย่างเดียว",
+        "en": "Only Going Up"
+      },
+      "text": {
+        "th": "คุณได้งานที่คุณแต่งขึ้นมาเอง เงินเดือนสองเท่าจริง ที่จอดรถจริง ในออฟฟิศไม่มีใครหยุดเดิน ประชุมกันบนบันไดเลื่อน ใครพูดไม่จบก่อนถึงชั้นบน ถือว่าตกไป ข้างล่างมีป้าย \"เบื่อรอไหม\" คุณยืนอ่านมันทุกเช้า",
+        "en": "You got the job you made up. The double pay is real, and so is the parking space. Nobody in the office ever stands still. Meetings are held on the escalator; whatever you have not said by the top is dropped. At the bottom there is a sign: “Tired of waiting?” You stop and read it every morning."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ย่ำอยู่กับที่) มีคนมารอพบข้างล่างครับ ไม่ยอมขึ้นบันไดเลื่อน บอกว่ากลัวไม่มีประตู",
+            "en": "(walking on the spot) There’s somebody downstairs for you. She won’t get on the escalator. She says it hasn’t got a door."
+          },
+          "who": "rival-weera",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "rival-weera",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือกระบองเพชร) เธอลืมมันไว้ ...แล้วก็ อย่า... อย่าทำงานหนักนะ",
+            "en": "(holding the cactus) You left this behind. ...And don’t... don’t work too hard."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอยังพูดประโยคนั้นไม่จบ บันไดเลื่อนพาคุณขึ้นไปเรื่อยๆ คราวนี้คุณเดินสวนลงมา",
+            "en": "She still can’t finish that sentence. The escalator goes on carrying you up. This time you turn round, and walk down against it."
+          },
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sign-it"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "auction",
+      "title": {
+        "th": "ประมูลทั้งบริษัท",
+        "en": "The Whole Company, Going Once"
+      },
+      "text": {
+        "th": "ข้อเสนอปลอมทั้งห้าสิบสามใบถูกใส่กรอบแขวนในล็อบบี้ คุณสมรอ่านครบทุกใบ แล้วขึ้นเงินเดือนให้ทุกคน ไม่ถึงสองเท่า แต่ใกล้กว่าที่ใครกล้าขอตรงๆ เครื่องพิมพ์ชั้นสามได้ตำแหน่ง \"ที่ปรึกษาอาวุโส\"",
+        "en": "All fifty-three fake offers hang framed in the lobby. Samorn read every one. Then she gave everybody a rise: not double, but closer to it than anyone had ever dared to ask. The printer on the third floor was made Senior Adviser."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ระเบียบใหม่! ใครอยากได้อะไร ให้มาบอกฉันตรงๆ ห้ามแต่งบริษัทขึ้นมาเอง!",
+            "en": "A new rule! Whoever wants something comes and tells me. No more inventing companies!"
+          },
+          "who": "front-desk",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "front-desk",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตเสริม... ไม่สิ ขออนุญาตเริ่มครับ ผมอยากได้หน้าต่าง",
+            "en": "If I may add... No. If I may begin. I would like a window."
+          },
+          "who": "gossip-aom",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-aom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แขวนกรอบที่ห้าสิบสี่ตรงมุมสุด) ...ใบนี้พี่ขอแขวนเองนะคะ",
+            "en": "(puts up frame number fifty-four, in the last corner) ...I’ll hang this one myself."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "bid",
+            "min": 5
+          }
+        ],
+        "picked": ["last-raise"]
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "two-boxes",
+      "title": {
+        "th": "กล่องสองใบ",
+        "en": "Two Boxes"
+      },
+      "text": {
+        "th": "ใบลาออกผ่านทั้งสองใบ ไม่มีใครคัดค้าน เพราะไม่มีใครรู้ คุณกับพี่กนกยืนรอรถเมล์อยู่ป้ายเดียวกัน ถือกล่องคนละใบ ของเธอสามสิบปี ก็ใส่ได้ไม่ถึงครึ่งกล่องเหมือนกัน",
+        "en": "Both resignations went through. Nobody objected, because nobody knew. You and Kanok are standing at the same bus stop, each with a box. Hers holds thirty years, and it isn’t even half full, either."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "รถคุณสายอะไรคะ",
+            "en": "Which bus is yours?"
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังไม่ได้คิดเลย",
+            "en": "...I haven’t thought about it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้ามถนนไป ลิฟต์ตัวที่เก้าเปิดประตูค้างไว้ สี่วินาที แปดวินาที สิบสองวินาที มันไม่ยอมปิด",
+            "en": "Across the road lift number nine is holding its doors open. Four seconds. Eight. Twelve. It will not close them."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rainy-bus-stop"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ลาออก",
+        "en": "resign"
+      },
+      {
+        "th": "ข้อเสนอ",
+        "en": "offer"
+      },
+      {
+        "th": "ถุงมือ",
+        "en": "gloves"
+      },
+      {
+        "th": "ลิฟต์",
+        "en": "lift"
+      },
+      {
+        "th": "สองเท่า",
+        "en": "double"
+      },
+      {
+        "th": "บันไดเลื่อน",
+        "en": "escalator"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โบนัส",
+        "en": "bonus"
+      },
+      {
+        "th": "ลาพักร้อน",
+        "en": "holiday"
+      },
+      {
+        "th": "ประกันสังคม",
+        "en": "insurance"
+      },
+      {
+        "th": "หัวหน้าแย่",
+        "en": "bad boss"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "her-interview": {
+      "th": "อ่านใบลาออกทั้งสองใบให้ดี แล้วถามคำถามที่ไม่เคยมีใครถามเธอ",
+      "en": "Read both letters closely. Then ask her what nobody ever has"
+    },
+    "stay": {
+      "th": "หงายไพ่ให้หมด บอกว่าอยากให้รั้ง",
+      "en": "Lay all your cards down, and say you wanted to be asked"
+    },
+    "only-up": {
+      "th": "เซ็นสัญญากับคนที่คุณแต่งขึ้นมา",
+      "en": "Sign with the man you made up"
+    },
+    "auction": {
+      "th": "บลัฟให้สุดทุกรอบ แล้วเกทับแม้แต่ใบสุดท้าย",
+      "en": "Raise in every round, even over the very last letter"
+    },
+    "two-boxes": {
+      "th": "บางเรื่องถ้าไม่พูดออกมา ก็ไม่มีใครรั้งทัน",
+      "en": "If you don’t say it, nobody can stop you in time"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-flood-wfh-hero",
+    "line": {
+      "th": "เดือนต่อมาน้ำท่วมทั้งเมือง บริษัทให้ทำงานที่บ้าน ในจอประชุมมีสิบเก้าช่อง ข้างหลังคุณมีจระเข้ว่ายผ่านไป",
+      "en": "A month later the whole city is under water, and everybody works from home. There are nineteen faces on the screen. Behind yours a crocodile swims past"
+    }
+  }
+}
