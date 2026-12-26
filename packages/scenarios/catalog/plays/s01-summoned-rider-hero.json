@@ -2452,6 +2452,13 @@
         },
         {
           "say": {
+            "th": "ในบัญชีผมลงไว้ว่า \"{lie}\" ครับ... คลังวังนี้อยู่ได้ด้วยข้ออ้างมาสิบสามปีแล้ว",
+            "en": "I entered it in the books as \"{lie}\". These stores have run on excuses for thirteen years."
+          },
+          "who": "squire-pon"
+        },
+        {
+          "say": {
             "th": "แต่เสียงนี้ ลุงรอมาสิบสามปีเท่ากับพ่อครัวเลยนะครับ",
             "en": "No. But I’ve waited thirteen years for that sound. The same as you."
           },
@@ -2998,5 +3005,30 @@
       "th": "ออเดอร์ถัดไปเด้งขึ้นมา: ฟู้ดคอร์ต โต๊ะสำหรับสองคน หมายเหตุ \"ช่วยบอกทีว่าควรพูดอะไรกับเขา\"",
       "en": "The next order pops up: food court, table for two. Note: “Please tell me what to say to her”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "squire-pon",
+      "ask": {
+        "th": "ของในคลังหายไปหนึ่งอย่างหลังท่านเดินผ่าน เรียนถามว่าทราบเรื่องไหมครับ",
+        "en": "One item left the stores after you walked by. May I ask if you know of it?"
+      },
+      "ideas": [
+        {
+          "th": "มันเดินตามมาเอง",
+          "en": "it followed me"
+        },
+        {
+          "th": "เอาไปชั่งน้ำหนักให้",
+          "en": "I took it to be weighed"
+        },
+        {
+          "th": "นึกว่าเป็นของแถม",
+          "en": "I thought it came free"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
 }

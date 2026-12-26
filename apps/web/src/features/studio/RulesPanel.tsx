@@ -1,11 +1,14 @@
 import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS, partyStory } from '@ep/contracts'
-import type { Edit } from '@ep/contracts/story-edit'
+import { type Edit, setHelper } from '@ep/contracts/story-edit'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
+import { Picker } from '../../ui/Picker.tsx'
+import { Switch } from '../../ui/Switch.tsx'
 import { Labelled } from './Labelled.tsx'
+import { OldLiesEditor } from './OldLiesEditor.tsx'
 import { useStudioContext } from './studioContext.ts'
 
 const ROUNDS = ['1', '2', '3', '4', '5'] as const
@@ -50,7 +53,48 @@ export function RulesPanel() {
       )}
       <WordList kind="must" />
       <WordList kind="banned" />
+      <OldLiesEditor />
+      {rules.judge === 'ai' && <CastRules />}
       <WithFriends />
+    </>
+  )
+}
+
+/** What the cast does around a question, unless the story is better without it. */
+function CastRules() {
+  const { story, edit } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const { witness = true, bets = true, stake = '' } = story.rules
+  return (
+    <>
+      <Picker
+        label={t('rules.helper')}
+        value={story.helper ?? ''}
+        options={[
+          { value: '', label: t('rules.noHelper') },
+          ...story.cast.map(({ id, name }) => ({ value: id, label: name })),
+        ]}
+        onPick={(who) => edit(setHelper(who || undefined))}
+      />
+      <p className="text-small text-cream-dim">{t('rules.helperHint')}</p>
+      <Switch isOn={witness} onChange={(isOn) => edit(patchRules({ witness: isOn }))}>
+        <strong className="block font-display text-label">{t('rules.witness')}</strong>
+        <span className="text-small text-cream-dim">{t('rules.witnessHint')}</span>
+      </Switch>
+      <Switch isOn={bets} onChange={(isOn) => edit(patchRules({ bets: isOn }))}>
+        <strong className="block font-display text-label">{t('rules.bets')}</strong>
+        <span className="text-small text-cream-dim">{t('rules.betsHint')}</span>
+      </Switch>
+      {bets && (
+        <Labelled label={t('rules.stake')}>
+          <Input
+            value={stake}
+            maxLength={LIMITS.stake}
+            placeholder={t('rules.stakeExample')}
+            onChange={({ target }) => edit(patchRules({ stake: target.value }))}
+          />
+        </Labelled>
+      )}
     </>
   )
 }

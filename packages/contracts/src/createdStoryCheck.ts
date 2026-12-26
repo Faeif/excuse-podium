@@ -9,7 +9,8 @@ import {
   type StoryOutcome,
   thingsIn,
 } from './createdStory.ts'
-import { canExamine, canTake } from './thing.ts'
+import { LIE } from './oldLie.ts'
+import { canExamine, canTake, givesLight } from './thing.ts'
 
 export const STORY_PROBLEMS = [
   'empty-text',
@@ -24,6 +25,8 @@ export const STORY_PROBLEMS = [
   'nothing-to-find',
   'unknown-name',
   'same-name',
+  'lie-not-told',
+  'no-light',
 ] as const
 /** `at` is the scene, ending or character to fix, or `story` for the story itself. */
 export interface StoryProblem {
@@ -39,9 +42,11 @@ function waysOut(scene: CreatedScene): Way[] {
   return [...after.options, ...(after.say ? [after.say.believed, after.say.doubted] : [])]
 }
 const dealsIn = ({ deals = [] }: CreatedScene): readonly StoryDeal[] => deals
+const doorsIn = ({ things = [] }: CreatedScene) => things.flatMap(({ door }) => door ?? [])
 const targetsOf = (scene: CreatedScene) => [
   ...waysOut(scene).map(({ next }) => next),
   ...dealsIn(scene).flatMap(({ next }) => next ?? []),
+  ...doorsIn(scene).map(({ to }) => to),
 ]
 
 /** Every line heard in a scene, the immediate replies included. */
@@ -79,7 +84,9 @@ function sceneProblems(story: CreatedStory): StoryProblem[] {
     ...conditions.flatMap((when) => when?.found ?? []),
     ...story.scenes.flatMap(dealsIn).flatMap(({ wants }) => wants ?? []),
     ...thingsIn(story).flatMap(({ hidden }) => hidden?.with ?? []),
+    ...story.scenes.flatMap(doorsIn).flatMap((door) => door.with ?? []),
   ])
+  const hasLight = [...thingsIn(story), ...(story.items ?? [])].some(givesLight)
   return story.scenes.flatMap((scene) => {
     const { id, after } = scene
     const targets = targetsOf(scene)
@@ -88,10 +95,13 @@ function sceneProblems(story: CreatedStory): StoryProblem[] {
     if (scene.things?.some((thing) => canExamine(thing) && !thing.name)) found.push('empty-text')
     if (scene.things?.some((thing) => wanted.has(thing.id) && !canTake(thing)))
       found.push('nothing-to-find')
+    if (scene.dark && !hasLight) found.push('no-light')
+    // Nobody can look around in a scene that runs on by itself.
+    if (after.kind === 'go' && doorsIn(scene).length > 0) found.push('needs-answers')
     if (after.kind === 'ask') {
       const { options, say, prompt } = after
       if (!prompt || options.some(({ label }) => !label)) found.push('empty-text')
-      const canWalkOn = onMap.length > 1 && onMap.includes(id)
+      const canWalkOn = (onMap.length > 1 && onMap.includes(id)) || doorsIn(scene).length > 0
       if (canWalkOn) {
         // Walking on is an answer too.
       } else if (options.length === 1 || (options.length === 0 && !say)) found.push('needs-answers')
@@ -134,7 +144,7 @@ function unknownNames(story: CreatedStory): StoryProblem[] {
         knows(needs),
     ) &&
     (scene.things ?? []).every(
-      ({ hidden }) => !hidden || (isKnown(hidden.with) && isKnown(hidden.gives)),
+      ({ hidden, door }) => isKnown(hidden?.with) && isKnown(hidden?.gives) && isKnown(door?.with),
     ) &&
     waysOut(scene).every(
       ({ change = {}, needs }) => Object.keys(change).every((id) => meters.has(id)) && knows(needs),
@@ -143,6 +153,10 @@ function unknownNames(story: CreatedStory): StoryProblem[] {
       !scene.after.say ||
       (scene.after.say.to !== 'you' && cast.has(scene.after.say.to)))
   return [
+    ...(story.helper === 'you' || (story.helper && !cast.has(story.helper))
+      ? [{ id: 'story' }]
+      : []),
+    ...(story.oldLies ?? []).filter(({ who }) => who === 'you' || !cast.has(who)),
     ...story.scenes.filter((scene) => !isFine(scene)),
     ...story.endings.filter((ending) => !speaks(ending.lines) || !knows(ending.when)),
     ...(story.map ?? [])
@@ -192,6 +206,33 @@ function itemProblems(story: CreatedStory): StoryProblem[] {
   ])
 }
 
+/** A line can only quote what the player was asked, and they answer before the first question, not before the curtain. */
+function earlyLies(story: CreatedStory): StoryProblem[] {
+  const isAsked = story.oldLies?.some(({ ask, ideas }) => ask && ideas.some(Boolean))
+  const opening = new Set<string>()
+  for (let at = story.scenes[0]; at && !opening.has(at.id); ) {
+    opening.add(at.id)
+    const { after } = at
+    if (after.kind !== 'go') break
+    at = story.scenes.find(({ id }) => id === after.next)
+  }
+  const quotes = (texts: readonly (string | undefined)[]) =>
+    texts.some((text) => text?.includes(LIE))
+  const wordsOf = (scene: CreatedScene) =>
+    scene.after.kind === 'ask'
+      ? [scene.after.prompt, ...scene.after.options.map(({ label }) => label)]
+      : []
+  return [
+    ...story.scenes.filter((scene) => {
+      const first = quotes([...scene.lines.map(({ say }) => say), ...wordsOf(scene)])
+      return isAsked ? opening.has(scene.id) && first : quotes(heardIn(scene).map(({ say }) => say))
+    }),
+    ...(isAsked
+      ? []
+      : story.endings.filter(({ text, lines }) => quotes([text, ...lines.map(({ say }) => say)]))),
+  ].map(({ id }) => ({ code: 'lie-not-told' as const, at: id }))
+}
+
 /** What has to be fixed before anyone else can play the story. Fast enough to run on every edit. */
 export function findStoryProblems(story: CreatedStory): StoryProblem[] {
   const { cast, meters, words, rules, scenes } = story
@@ -211,6 +252,7 @@ export function findStoryProblems(story: CreatedStory): StoryProblem[] {
       : []),
     ...repeatedNames(story),
     ...unknownNames(story),
+    ...earlyLies(story),
     ...sceneProblems(story),
     ...itemProblems(story),
     ...endingProblems(story),

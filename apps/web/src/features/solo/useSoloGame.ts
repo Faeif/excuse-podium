@@ -5,6 +5,7 @@ import {
   SOLO_MEMORY_LIMITS,
   type SoloBeat,
   type SoloMemory,
+  type SoloPact,
   type SoloState,
   type SoloTurnResponse,
 } from '@ep/contracts'
@@ -12,9 +13,12 @@ import { normalizeLocale } from '@ep/i18n'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { readSavedPlayerName } from '../../lib/storyFormat.ts'
+import { posed } from '../../stage/posed.ts'
 import { entersWith, type OnStage, standing } from '../../stage/standing.ts'
-import { forgetChats } from './phone/chatStore.ts'
+import { addMessages, forgetChats } from './phone/chatStore.ts'
+import { plain } from './SearchPlace.tsx'
 import { rememberSaid, saidElsewhere } from './saidBefore.ts'
+import { sharedLine } from './shareCard.ts'
 import { type SoloMove, sendSoloMove } from './soloApi.ts'
 import { dropSoloTurn, readSoloSave, saveSoloTurn } from './soloSave.ts'
 
@@ -29,6 +33,7 @@ export interface PastLine {
   /** Who says it, and what it does to who is on stage. */
   who?: SoloBeat['who']
   stage?: SoloBeat['stage']
+  pose?: SoloBeat['pose']
 }
 
 export type SoloGame =
@@ -47,20 +52,25 @@ export type SoloGame =
 
 type Decision =
   | { kind: 'choice'; option: number }
-  | { kind: 'say'; text: string; show?: string | undefined }
+  | { kind: 'say'; text: string; show?: string | undefined; near: string[] }
   | { kind: 'deal'; deal: string }
   | { kind: 'walk'; to: string }
+  | { kind: 'door'; thing: string }
 
 /** The player knows what they just said, so the story picks up at the reaction to it. */
 const firstBeat = ({ beats }: SoloTurnResponse) => (beats[0]?.who === 'you' ? 1 : 0)
 
-const toPast = ({ who, say, place, stage }: SoloBeat, { cast }: SoloTurnResponse): PastLine => ({
+const toPast = (
+  { who, say, place, stage, pose }: SoloBeat,
+  { cast }: SoloTurnResponse,
+): PastLine => ({
   isYou: who === 'you',
   name: cast.find(({ id }) => id === who)?.name,
   say,
   place: `${place.backdrop} ${place.name}`,
   ...(who && { who }),
   ...(stage && { stage }),
+  ...(pose && { pose }),
 })
 
 /** Who has come on since the story reached the place it is in. Nobody stands around before their entrance. */
@@ -70,6 +80,32 @@ export function onStage(lines: readonly PastLine[]): OnStage[] {
   return standing(lines.slice(cameFrom + 1))
 }
 
+/** One line of what was said, ready to be made into a picture. */
+export const shareable = ({ title, cast }: SoloTurnResponse, lines: PastLine[], index: number) =>
+  sharedLine(
+    lines.map(({ who, pose = 'neutral', place, ...line }) => {
+      const portrait = cast.find(({ id }) => id === who)?.portrait
+      return {
+        ...line,
+        backdrop: place.split(' ')[0] ?? '',
+        portrait: portrait && posed(portrait, pose),
+      }
+    }),
+    index,
+    title,
+  )
+
+/** The last time the player spoke and somebody answered: what they will want to show around. */
+export function bestExchange({ turn, past }: Extract<SoloGame, { status: 'playing' }>) {
+  const lines = linesSoFar(turn, turn.beats.length - 1, past)
+  const at = lines.findLastIndex(({ name }, index) => name && lines[index - 1]?.isYou)
+  return at < 0 ? null : shareable(turn, lines, at)
+}
+
+/** Who can hear the player when they answer. */
+export const nearNow = ({ turn, past }: Extract<SoloGame, { status: 'playing' }>) =>
+  onStage(linesSoFar(turn, turn.beats.length - 1, past)).map(({ id }) => id)
+
 /** Everybody the player has met so far: the only people they could text. */
 export const metSoFar = ({ turn, beat, past, met }: Extract<SoloGame, { status: 'playing' }>) =>
   new Set([...met, ...linesSoFar(turn, beat, past).flatMap(entersWith)])
@@ -77,9 +113,7 @@ export const metSoFar = ({ turn, beat, past, met }: Extract<SoloGame, { status: 
 /** Everything the player found or was given and still has, in the order they got it. */
 export function bagOf({ found = [], items = [], beats, state }: SoloTurnResponse): HeldItem[] {
   const here = beats.flatMap(({ place }) => place.things ?? [])
-  const lying = [...found, ...here].map(({ x, y, size, turn, flip, flat, act, hidden, ...item }) =>
-    held(item),
-  )
+  const lying = [...found, ...here].map((thing) => held(plain(thing)))
   const byId = new Map([...lying, ...items].map((item) => [item.id, item]))
   return state.clues.flatMap((id) => (isInBag(state, id) ? (byId.get(id) ?? []) : []))
 }
@@ -174,6 +208,18 @@ export function useSoloGame(id: string, isDraft = false) {
     play({ ...move, state: game.turn.state }).catch(() => setGame({ ...game, sending: 'failed' }))
   }
 
+  /** The story begins once the player has answered for yesterday. */
+  const answerBefore = (said: string) => {
+    if (game.status !== 'playing' || !game.turn.asked) return
+    const { asked, ...turn } = game.turn
+    const { who, ask } = asked
+    if (asked.by === 'phone')
+      addMessages(id, who, [{ text: ask }, { mine: true, text: said }], 'before')
+    const begun = { ...turn, state: { ...turn.state, before: { who, ask, said } } }
+    if (!isDraft) saveSoloTurn(id, begun)
+    setGame({ ...game, turn: begun })
+  }
+
   const readTo = useCallback((beat: number) => {
     setGame((now) => (now.status === 'playing' ? { ...now, beat } : now))
   }, [])
@@ -196,10 +242,22 @@ export function useSoloGame(id: string, isDraft = false) {
       state.clues.includes(thing) ? state : { ...state, clues: [...state.clues, thing] },
     )
   const note = (claim: SoloMemory) =>
-    change(({ memory = [], ...state }) => ({
+    change((state) => {
+      const { memory = [] } = state
+      if (memory.some(({ to, fact }) => to === claim.to && fact === claim.fact)) return state
+      return { ...state, memory: [...memory, claim].slice(-SOLO_MEMORY_LIMITS.entries) }
+    })
+
+  const arrange = (pact: SoloPact) => change((state) => ({ ...state, pact }))
+  /** While they bet the group talks, so now everybody knows what was said out loud. */
+  const placeBets = (bets: NonNullable<SoloState['bets']>, members: string[]) =>
+    change(({ memory, ...state }) => ({
       ...state,
-      memory: [...memory, claim].slice(-SOLO_MEMORY_LIMITS.entries),
+      bets,
+      ...(memory && {
+        memory: memory.map((claim) => (claim.quiet ? claim : { ...claim, heard: members })),
+      }),
     }))
 
-  return { game, restart, decide, readTo, find, note }
+  return { game, restart, answerBefore, decide, readTo, find, note, arrange, placeBets }
 }

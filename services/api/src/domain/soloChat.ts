@@ -48,7 +48,7 @@ function buildMessages(prompt: AiPrompt, texted: Texted): AiMessages {
       },
       others: story.cast.filter(({ id }) => id !== to).map((other) => other.name),
       scene: sceneBefore({ story, nodeId: state.nodeId }),
-      ...whatIsKnown({ story, to, memory: state.memory, name }, mark),
+      ...whatIsKnown({ ...state, story, to, name }, mark),
       // The device sends the thread back, so the replies in it count as player text too.
       thread: thread.length > 0 ? mark(JSON.stringify(thread)) : undefined,
       photo: shownThing(story, texted),
@@ -84,5 +84,5 @@ export async function answerText(
   const { bubbles, remember } = answer
   const isNew = remember && !checkSafeText(remember)
   const isKnown = state.memory?.some(({ fact }) => fact === remember)
-  return { bubbles, ...(isNew && !isKnown && { noted: { to, fact: remember } }) }
+  return { bubbles, ...(isNew && !isKnown && { noted: { to, fact: remember, quiet: true } }) }
 }

@@ -133,7 +133,10 @@ return 0
 
 
 class RedisTickerClient(Protocol):
-    def zcard(self, name: str) -> int: ...
+    def zrange(
+        self, name: str, start: int, end: int, *, withscores: bool = False
+    ) -> list[tuple[str, float]]: ...
+    def blpop(self, keys: list[str], timeout: int = 0) -> object: ...
 
     def zrangebyscore(self, name: str, min: float | str, max: float | str) -> list[str]: ...
     def zrem(self, name: str, *values: str) -> int: ...
@@ -143,6 +146,8 @@ class RedisTickerClient(Protocol):
 
 
 DEFAULT_TURNS_QUEUE_KEY = "ep:turns:queue"
+# The API puts something here whenever it changes a deadline.
+DEADLINES_WAKE_KEY = f"{DEADLINES_ZSET_KEY}:wake"
 
 
 def room_state_key(code: str) -> str:
@@ -390,8 +395,12 @@ class FsmDeadlineTicker:
         clock_ms: Callable[[], int] | None = None,
         lock_ttl_ms: int = LOCK_TTL_MS,
         scenarios: ScenarioLoader | None = None,
+        waiting_client: RedisTickerClient | None = None,
+        stop_key: str | None = None,
     ) -> None:
         self._redis = redis_client
+        self._waiting = waiting_client or redis_client
+        self._sleep_keys = [DEADLINES_WAKE_KEY, *([stop_key] if stop_key else [])]
         self._clock_ms = clock_ms or (lambda: int(time.time() * 1000))
         self._lock_ttl_ms = lock_ttl_ms
         self._scenarios = scenarios or ScenarioLoader()
@@ -409,8 +418,12 @@ class FsmDeadlineTicker:
             str(target_ms),
         )
 
-    def has_running_rooms(self) -> bool:
-        return self._redis.zcard(DEADLINES_ZSET_KEY) > 0
+    def seconds_to_next_deadline(self) -> float | None:
+        first = self._redis.zrange(DEADLINES_ZSET_KEY, 0, 0, withscores=True)
+        return (first[0][1] - self._clock_ms()) / 1000 if first else None
+
+    def sleep_until_woken(self, seconds: int) -> None:
+        self._waiting.blpop(self._sleep_keys, timeout=seconds)
 
     def tick_once(self) -> list[PhaseChangedEvent]:
         now_ms = self._clock_ms()
@@ -595,24 +608,34 @@ class FsmDeadlineTicker:
         return None
 
 
+# Shorter than the time after which networks drop a silent connection.
+LONGEST_SLEEP_S = 240
+
+
 def run_ticker_loop(
     ticker: FsmDeadlineTicker,
     stop_event: threading.Event,
     *,
     poll_interval_seconds: float = 0.25,
-    idle_interval_seconds: float = 5.0,
+    longest_sleep_seconds: int = LONGEST_SLEEP_S,
     max_backoff_seconds: float = 5.0,
 ) -> None:
-    # Redis is billed per command, so an empty lobby is checked less often. A round's first
-    # deadline must stay further away than the idle wait.
+    # Redis is billed per command, so the clock sleeps until the next deadline instead of asking
+    # again and again. Whoever changes a deadline wakes it.
     backoff = poll_interval_seconds
     while not stop_event.is_set():
         try:
             ticker.tick_once()
             backoff = poll_interval_seconds
-            running = ticker.has_running_rooms()
-            stop_event.wait(poll_interval_seconds if running else idle_interval_seconds)
+            left = ticker.seconds_to_next_deadline()
+            if left is None or left >= 1:
+                whole = longest_sleep_seconds if left is None else int(left)
+                ticker.sleep_until_woken(min(whole, longest_sleep_seconds))
+            else:
+                stop_event.wait(left if left > 0 else poll_interval_seconds)
         except Exception:
+            if stop_event.is_set():
+                break
             logger.exception("fsm ticker loop iteration failed; backing off")
             stop_event.wait(backoff)
             backoff = min(max_backoff_seconds, max(0.5, backoff * 2.0))

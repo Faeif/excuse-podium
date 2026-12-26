@@ -30,7 +30,12 @@ function TakeOut({
       onClick={onClick}
       className="relative size-11 shrink-0 cursor-pointer rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-cream active:scale-95"
     >
-      {picture}
+      <span
+        key={`picture-${count}`}
+        className={`block size-full ${count > 0 ? 'motion-safe:animate-peek' : ''}`}
+      >
+        {picture}
+      </span>
       {count > 0 && (
         <motion.span
           key={count}
@@ -59,7 +64,7 @@ export function SoloHud({
   turn: SoloTurnResponse
   soundOn: boolean
   onToggleSound: () => void
-  carries?: { bag: number; hasMap: boolean }
+  carries?: { bag: number; hasMap: boolean; news: number }
   onTakeOut?: (what: Carried) => void
 }) {
   const { t } = useTranslation('solo')
@@ -89,6 +94,7 @@ export function SoloHud({
             )}
             <TakeOut
               label={t('phone.mine')}
+              count={carries?.news}
               picture={<AppIcon id="chats" />}
               onClick={() => onTakeOut('phone')}
             />

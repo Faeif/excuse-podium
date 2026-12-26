@@ -1927,6 +1927,20 @@
         },
         {
           "say": {
+            "th": "ข่าวแทรก! เมื่อคืนมีคนในกลุ่มอ้างว่า \"{lie}\" ดิฉันบันทึกไว้แล้วค่ะ",
+            "en": "Breaking! Last night somebody in this group claimed \"{lie}\". It is on tape."
+          },
+          "who": "gossip-queen",
+          "stage": {
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
             "th": "ผมลงข้างโกหกครับ ชนะมาห้าปีแล้ว... กาแฟไม่อร่อยเลยสักปี",
             "en": "Mine is on a lie. I have won five years running... The coffee was never any good."
           },
@@ -3008,5 +3022,30 @@
       "th": "พิมส่องแป้นพิมพ์ห้อง 301 แล้วเงียบไป มีกากเพชรติดอยู่ทุกปุ่ม... เมื่อคืนมีคนเข้ามาอีกคน",
       "en": "Pim looks closely at the keyboard in Room 301 and goes quiet. There is glitter on every key... Somebody else was in here last night"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "captain-joke",
+      "ask": {
+        "th": "พรุ่งนี้พรีเซนต์แล้วนะ เมื่อคืนทำไมไม่ตอบแชตกลุ่มเลยอะ",
+        "en": "We present tomorrow. Why did you never answer the group last night?"
+      },
+      "ideas": [
+        {
+          "th": "เน็ตหอโดนแมวกัด",
+          "en": "the cat bit through the dorm wifi"
+        },
+        {
+          "th": "ซ้อมพูดกับกระจกจนหลับ",
+          "en": "I rehearsed at the mirror and fell asleep"
+        },
+        {
+          "th": "นั่งดูเธอพิมพ์แล้วไม่กล้าขัด",
+          "en": "I watched you typing and did not dare interrupt"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

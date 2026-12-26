@@ -75,8 +75,18 @@ const Aside = {
   deals: z.array(Deal).max(ITEM_LIMITS.deals).optional(),
   /** Other places they may walk to. */
   ways: z
-    .array(z.object({ place: Slug, needs: Condition.optional(), next: Slug }).strict())
-    .max(ITEM_LIMITS.map)
+    .array(
+      z
+        .object({
+          place: Slug,
+          /** The thing one goes through; without it, a place on the map. */
+          door: Slug.optional(),
+          needs: Condition.optional(),
+          next: Slug,
+        })
+        .strict(),
+    )
+    .max(ITEM_LIMITS.map + THING_LIMITS.inScene)
     .optional(),
   /** Hidden things, only for playing a story without a player. */
   finds: z
@@ -232,6 +242,7 @@ export const StoryGraph = z
             name: Label,
             backdrop: AssetId,
             things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
+            dark: z.literal(true).optional(),
           })
           .strict(),
       )

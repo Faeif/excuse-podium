@@ -505,5 +505,71 @@
   ],
   "4a165e1c1d03b8ec900807c4d167928829de9ecf": "cast.case.heir.speaking",
   "8abf74694738ee4348c1beb15ec07649f6d00b4e": "cast.case.heir.shocked-rage",
-  "cbbb1c29545ef2c61f741f149163b19c2e69e8d8": "cast.case.heir.roast-laugh"
+  "cbbb1c29545ef2c61f741f149163b19c2e69e8d8": "cast.case.heir.roast-laugh",
+  "72b3faab3d567420d727807f2676ace9f0d626da": [
+    "prop.desk-lamp",
+    "prop.light-switch",
+    "prop.electric-fan",
+    "prop.old-tv",
+    "prop.record-player",
+    "prop.microwave",
+    "prop.doorbell",
+    "prop.aircon-remote",
+    "prop.rice-cooker"
+  ],
+  "09f4337a161ae400de42b75a18455c093ced823d": [
+    "prop.door-wood",
+    "prop.door-metal",
+    "prop.gate-locked",
+    "prop.keypad",
+    "prop.fuse-box",
+    "prop.trapdoor",
+    "prop.curtain-red",
+    "prop.ladder",
+    "prop.elevator-buttons"
+  ],
+  "9a8522a17db5d44ffc342539a35c3667690ded45": [
+    "prop.screwdriver",
+    "prop.bolt-cutter",
+    "prop.rope-hook",
+    "prop.binoculars",
+    "prop.metal-detector",
+    "prop.compass",
+    "prop.magnet-string",
+    "prop.ear-trumpet",
+    "prop.scissors"
+  ],
+  "84f152b5b7a3baa30d9e9442ad490e2f0a5263e9": [
+    "prop.treasure-map",
+    "prop.train-ticket",
+    "prop.postcard",
+    "prop.wedding-invite",
+    "prop.menu-board",
+    "prop.parcel",
+    "prop.money-envelope",
+    "prop.lottery-ticket",
+    "prop.report-card"
+  ],
+  "a475f21decd0fa43c35732e6c38a5390ea3a04dd": [
+    "prop.plastic-stool",
+    "prop.water-jar",
+    "prop.donation-box",
+    "prop.mosquito-coil",
+    "prop.bike-helmet",
+    "prop.food-cart",
+    "prop.tiffin",
+    "prop.lost-found-box",
+    "prop.locker"
+  ],
+  "f4454d3da970250af9aeca6560ebe7d9cc3ba7bb": [
+    "prop.printer",
+    "prop.water-cooler",
+    "prop.hand-bell",
+    "prop.wedding-cake",
+    "prop.gift-box",
+    "prop.fire-extinguisher",
+    "prop.karaoke-machine",
+    "prop.dumbbell",
+    "prop.fish-tank"
+  ]
 }

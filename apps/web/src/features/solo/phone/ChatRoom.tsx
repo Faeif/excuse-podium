@@ -1,5 +1,6 @@
 import {
   type HeldItem,
+  type Locale,
   SOLO_CHAT_LIMITS,
   type SoloMemory,
   type SoloTurnResponse,
@@ -11,10 +12,11 @@ import { readSavedPlayerName } from '../../../lib/storyFormat.ts'
 import { play } from '../../../sfx/sfx.ts'
 import { Input } from '../../../ui/Field.tsx'
 import { EvidenceRow } from '../EvidenceRow.tsx'
-import { sendSoloChat } from '../soloApi.ts'
+import { sendSoloChat, sendSoloGroup } from '../soloApi.ts'
+import type { Bets } from '../useBets.ts'
 import { bagOf } from '../useSoloGame.ts'
-import { addMessages, messagesLeft, readChats } from './chatStore.ts'
-import { ChatView, PersonRow, TypingDots } from './PhoneApps.tsx'
+import { addMessages, GROUP, messagesLeft, readChats } from './chatStore.ts'
+import { ChatView, Face, PersonRow, TypingDots } from './PhoneApps.tsx'
 
 type Person = SoloTurnResponse['cast'][number]
 /** People need a moment to type, and longer for more. */
@@ -24,16 +26,25 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 export function Contacts({
   storyId,
   turn: { cast, state },
+  hasGroup,
   onOpen,
 }: {
   storyId: string
   turn: SoloTurnResponse
+  hasGroup: boolean
   onOpen: (id: string) => void
 }) {
   const { t } = useTranslation('solo')
   const [{ threads }] = useState(() => readChats(storyId))
   return (
     <ul>
+      {hasGroup && (
+        <PersonRow
+          name={t('phone.group')}
+          text={threads[GROUP]?.at(-1)?.text ?? t('phone.groupQuiet')}
+          onOpen={() => onOpen(GROUP)}
+        />
+      )}
       {cast.map(({ id, name, portrait }) => {
         const count = (state.memory ?? []).filter(({ to }) => to === id).length
         return (
@@ -51,12 +62,19 @@ export function Contacts({
   )
 }
 
-/** Sends one message and lets the answer come in bubble by bubble. */
+type Message = Parameters<typeof addMessages>[2][number]
+type Bubble = Pick<Message, 'who' | 'text'>
+
+/** Sends one message and lets the answers come in bubble by bubble. */
 function useTexting(
   storyId: string,
   { state }: SoloTurnResponse,
-  person: Person,
-  onNoted: (claim: SoloMemory) => void,
+  to: string,
+  ask: (
+    text: string,
+    known: { locale: Locale; thread: Message[]; name?: string },
+    photo?: HeldItem,
+  ) => Promise<Bubble[]>,
 ) {
   const { i18n } = useTranslation()
   const [chats, setChats] = useState(() => readChats(storyId))
@@ -69,31 +87,27 @@ function useTexting(
     }
   }, [])
   const add = (messages: Parameters<typeof addMessages>[2]) => {
-    const next = addMessages(storyId, person.id, messages, state.nodeId)
+    const next = addMessages(storyId, to, messages, state.nodeId)
     if (isHere.current) setChats(next)
   }
-  const thread = chats.threads[person.id] ?? []
+  const thread = chats.threads[to] ?? []
   const send = async (text: string, photo?: HeldItem) => {
     const name = readSavedPlayerName().slice(0, 20)
     setStatus('typing')
     try {
-      const { bubbles, noted } = await sendSoloChat(storyId, {
+      const known = {
         locale: normalizeLocale(i18n.language),
-        state,
-        to: person.id,
-        text,
         thread: thread.slice(-SOLO_CHAT_LIMITS.thread),
         ...(name && { name }),
-        ...(photo && { show: photo.id }),
-      })
+      }
+      const bubbles = await ask(text, known, photo)
       // Only what arrived costs battery.
       add([{ mine: true, text, ...(photo && { photo: photo.name }) }])
       for (const bubble of bubbles) {
-        if (isHere.current) await wait(typingMs(bubble))
-        add([{ text: bubble }])
+        if (isHere.current) await wait(typingMs(bubble.text))
+        add([bubble])
         if (isHere.current) play('tap')
       }
-      if (noted) onNoted(noted)
       setStatus(bubbles.length > 0 ? 'idle' : 'read')
       return true
     } catch {
@@ -115,14 +129,96 @@ export function ChatRoom({
   person: Person
   onNoted: (claim: SoloMemory) => void
 }) {
+  const { state } = turn
+  const texting = useTexting(storyId, turn, person.id, async (text, known, photo) => {
+    const { bubbles, noted } = await sendSoloChat(storyId, {
+      ...known,
+      state,
+      to: person.id,
+      text,
+      ...(photo && { show: photo.id }),
+    })
+    if (noted) onNoted(noted)
+    return bubbles.map((bubble) => ({ text: bubble }))
+  })
+  return <Conversation turn={turn} name={person.name} texting={texting} evidence={bagOf(turn)} />
+}
+
+/** Everybody the player has met writes here, mostly about the player. */
+export function GroupRoom({
+  storyId,
+  turn,
+  onBets,
+}: {
+  storyId: string
+  turn: SoloTurnResponse
+  onBets: (bets: Bets, members: string[]) => void
+}) {
   const { t } = useTranslation('solo')
-  const { thread, status, send, left } = useTexting(storyId, turn, person, onNoted)
+  const texting = useTexting(storyId, turn, GROUP, async (text, known) => {
+    const members = turn.cast.map(({ id }) => id)
+    const { messages, bets } = await sendSoloGroup(storyId, {
+      ...known,
+      state: turn.state,
+      members,
+      text,
+    })
+    if (bets) onBets(bets, members)
+    return messages
+  })
+  return (
+    <>
+      <Odds turn={turn} />
+      <Conversation turn={turn} name={t('phone.group')} texting={texting} evidence={[]} />
+    </>
+  )
+}
+
+/** Who has their bet on the player, and who against. */
+function Odds({ turn: { cast, state } }: { turn: SoloTurnResponse }) {
+  const { t } = useTranslation('solo')
+  const { bets = {} } = state
+  const side = (isFor: boolean) => cast.filter(({ id }) => bets[id] === isFor)
+  if (side(true).length + side(false).length === 0) return null
+  return (
+    <dl className="grid shrink-0 grid-cols-2 border-b border-cream/10 text-center">
+      {[true, false].map((isFor) => (
+        <div key={String(isFor)} className={`p-2 ${isFor ? 'bg-saved/15' : 'bg-onair/15'}`}>
+          <dt
+            className={`font-display text-caption font-bold ${isFor ? 'text-saved' : 'text-onair'}`}
+          >
+            {t(isFor ? 'bets.survives' : 'bets.falls')}
+          </dt>
+          <dd className="mt-1 flex min-h-8 justify-center -space-x-1.5">
+            {side(isFor).map(({ id, name, portrait }) => (
+              <span key={id} title={name}>
+                <Face name={name} portrait={portrait} size="size-8" />
+                <span className="sr-only">{name}</span>
+              </span>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Conversation({
+  turn: { cast },
+  name,
+  texting: { thread, status, send, left },
+  evidence,
+}: {
+  turn: SoloTurnResponse
+  name: string
+  texting: ReturnType<typeof useTexting>
+  evidence: readonly HeldItem[]
+}) {
+  const { t } = useTranslation('solo')
   const [text, setText] = useState('')
   const [photo, setPhoto] = useState<string>()
   const [pending, setPending] = useState('')
   const end = useRef<HTMLDivElement>(null)
-  const evidence = bagOf(turn)
-  const { name, portrait } = person
   const isBusy = status === 'typing'
   // biome-ignore lint/correctness/useExhaustiveDependencies: follows whatever comes in
   useEffect(() => {
@@ -152,9 +248,9 @@ export function ChatRoom({
         <ChatView
           chat={{
             with: name,
-            portrait,
             messages: shown.map((message) => ({
               ...message,
+              from: cast.find(({ id }) => id === message.who),
               asset: evidence.find((item) => item.name === message.photo)?.asset,
             })),
           }}

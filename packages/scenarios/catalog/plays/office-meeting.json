@@ -1954,6 +1954,19 @@
         },
         {
           "say": {
+            "th": "ของหนูก็มีนะ... \"สุขสันต์วันเกิดค่ะ ปีนี้ไม่ต้องอ้างว่า {lie} แล้วนะ อยากพักก็บอก\"",
+            "en": "There is one for you too... \"Happy birthday. No need for {lie} this year. If you want a rest, just say so.\""
+          },
+          "who": "auntie-sa",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "ป้าเพิ่งถู",
             "en": "I’ve just mopped."
           },
@@ -3088,5 +3101,30 @@
       "th": "เย็นนั้นมีข้อความจากเบอร์แปลก \"ได้ยินว่าคุณล้มบริษัทด้วยไข่เจียว สนใจขึ้นมาคุยเรื่องงานบนดาดฟ้าไหม\"",
       "en": "That evening a strange number texts you: “I hear you brought down a company with an omelette. Care to come up to the roof and talk about a job?”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "hr-head",
+      "ask": {
+        "th": "เมื่อวานบ่ายสามที่โต๊ะว่างนะคะ ไปไหนมาเอ่ย",
+        "en": "Your desk was empty at three yesterday. Where were you?"
+      },
+      "ideas": [
+        {
+          "th": "ประชุมกับเครื่องถ่ายเอกสาร",
+          "en": "in a meeting with the photocopier"
+        },
+        {
+          "th": "ช่วยป้าสาย้ายต้นไม้",
+          "en": "helping Auntie Sa move a plant"
+        },
+        {
+          "th": "หลงทางในบันไดหนีไฟ",
+          "en": "lost in the fire stairs"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

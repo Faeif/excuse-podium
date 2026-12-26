@@ -2214,6 +2214,20 @@
         },
         {
           "say": {
+            "th": "เออ เมื่อวานถามว่าพูดกับใคร แกบอกว่า \"{lie}\" ...กลั้นขำแทบตาย ห้องติดกันนะแก",
+            "en": "So when I asked who you were talking to and you said \"{lie}\"... I nearly died. We share a wall."
+          },
+          "who": "palm",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
             "th": "รอบนี้ไม่ได้ทำนะ มันหล่นเอง",
             "en": "It isn’t me this time. They’re doing it by themselves."
           },
@@ -3188,5 +3202,30 @@
       "th": "กลางดึก เพื่อนอีกคนส่งข้อความมาจากสนามบิน \"มีเทียนวันเกิดเหลือไหม ลืมวันเกิดแฟน มีเวลาห้าชั่วโมง\"",
       "en": "In the middle of the night a friend texts you from the airport: “Any birthday candles left over? I forgot the big day. I’ve got five hours”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "palm",
+      "ask": {
+        "th": "เมื่อคืนได้ยินเสียงแกพูดคนเดียวในห้องอะ คุยกับใคร",
+        "en": "I heard you talking in your room last night. To whom?"
+      },
+      "ideas": [
+        {
+          "th": "ซ้อมสั่งหมูกระทะ",
+          "en": "rehearsing my barbecue order"
+        },
+        {
+          "th": "ให้กำลังใจต้นกระบองเพชร",
+          "en": "cheering up the cactus"
+        },
+        {
+          "th": "เถียงกับพยากรณ์อากาศ",
+          "en": "arguing with the weather forecast"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -1986,6 +1986,13 @@
         },
         {
           "say": {
+            "th": "เรื่องช้อนที่หาย ท่านผู้นี้ให้การไว้ว่า \"{lie}\" ...ทั้งวังไม่มีใครพูดความจริงเลยครับ",
+            "en": "On the missing spoon, this one testified \"{lie}\"... Nobody in this palace tells the truth, sire."
+          },
+          "who": "cook"
+        },
+        {
+          "say": {
             "th": "ฝ่าบาทเป็นพระราชานะเพคะ! ธงก็ชักอยู่! ไฟก็เปิด!",
             "en": "You’re the king! The flag’s up! The lights are on!"
           },
@@ -2738,5 +2745,30 @@
       "th": "บนชั้นสามของโรงรับจำนำ มีผ้าเช็ดหน้าเปื้อนชาหนึ่งผืน ป้ายเหตุผลเขียนว่า \"งานเลี้ยงน้ำชาที่ไม่ยอมจบ\"",
       "en": "On the pawnshop’s third shelf lies a handkerchief with a tea stain. The reason on the tag: “A tea party that will not end”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "king",
+      "ask": {
+        "th": "เรานับช้อนในวังแล้วขาดไปหนึ่งคัน ท่านพอจะทราบหรือไม่",
+        "en": "We have counted the palace spoons. One is missing. Might you know of it?"
+      },
+      "ideas": [
+        {
+          "th": "เป็ดยืมไปพายเรือ",
+          "en": "a duck borrowed it to row with"
+        },
+        {
+          "th": "มันขอลาไปเที่ยวทะเล",
+          "en": "it asked for leave to see the sea"
+        },
+        {
+          "th": "เอาไปทำกระจกให้หนู",
+          "en": "it became a mirror for a mouse"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
 }

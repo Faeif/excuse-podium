@@ -42,12 +42,16 @@ def cap_daily_spend(
     """Returns a hook that counts a paid call before it is made and refuses it past the limit."""
 
     def count(request: httpx.Request) -> None:
-        usd = limits.usdPerCall.get(request.url.host)
+        host = request.url.host
+        prices = limits.usdPerCall
+        usd = prices.get(host) or prices.get(host + request.url.path)
         if usd is None:
             return
         key = f"ep:spend:{day()}"
-        spent = int(redis_client.incrby(key, round(usd * MICRO)))  # type: ignore[arg-type]
-        redis_client.expire(key, KEPT_SECONDS)
+        price = round(usd * MICRO)
+        spent = int(redis_client.incrby(key, price))  # type: ignore[arg-type]
+        if spent == price:
+            redis_client.expire(key, KEPT_SECONDS)
         if spent > limits.dailyUsd * MICRO:
             raise DailySpendReached("today's budget for paid calls is used up")
 

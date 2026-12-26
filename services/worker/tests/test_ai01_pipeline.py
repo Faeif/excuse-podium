@@ -235,7 +235,6 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
         room_b = "Z987"
     queue_key = f"ep:test:{run_id}:queue"
     dlq_key = f"ep:test:{run_id}:dlq"
-    hb_key = f"ep:test:{run_id}:hb"
     turn_id = f"turn_{run_id}"
 
     class CountingMockLLM(MockLLMClient):
@@ -258,7 +257,6 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
                 pipeline=pipeline,
                 queue_key=queue_key,
                 dlq_key=dlq_key,
-                heartbeat_key=hb_key,
             )
 
             # 1. Enqueue valid turn for room A and consume
@@ -268,7 +266,6 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
             assert first is not None
             assert first.turnId == turn_id
             assert llm.calls == 3
-            assert client.get(hb_key) is not None
             # Lock must be released after completion
             assert client.get(f"ep:turn:lock:{room_a}:{turn_id}") is None
 
@@ -303,7 +300,6 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
         client.delete(
             queue_key,
             dlq_key,
-            hb_key,
             f"ep:turn:result:{room_a}:{turn_id}",
             f"ep:turn:lock:{room_a}:{turn_id}",
             f"ep:turn:result:{room_b}:{turn_id}",

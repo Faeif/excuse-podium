@@ -9,6 +9,7 @@ import {
   CatalogRelationshipSpec,
 } from './catalog.ts'
 import { HeldItem, ITEM_LIMITS } from './item.ts'
+import { OldLieShape, ToldBefore } from './oldLie.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { PAST_LIMITS } from './pastExcuse.ts'
 import { StoryPhone } from './phone.ts'
@@ -197,12 +198,43 @@ const SoloTalk = z
 export type SoloTalk = z.infer<typeof SoloTalk>
 
 export const SOLO_MEMORY_LIMITS = { entries: 12, fact: 120, name: 20 } as const
+const Fact = cleanSingleLineText(1, SOLO_MEMORY_LIMITS.fact)
+const MAX_CAST = 6
+
+/** Who stands close enough to hear what the player says. */
+const Near = z.array(Slug).max(MAX_CAST).optional()
 
 /** One thing the player claimed, and who heard it. */
 export const SoloMemory = z
-  .object({ to: Slug, fact: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.fact) })
+  .object({
+    to: Slug,
+    fact: Fact,
+    /** Who else knows by now. Without it, everybody. */
+    heard: Near,
+    /** Said in private, so it does not get around. */
+    quiet: z.literal(true).optional(),
+  })
   .strict()
 export type SoloMemory = z.infer<typeof SoloMemory>
+
+/** What the player arranged with somebody behind the listener's back, for their next words there. */
+export const SoloPact = z
+  .object({
+    who: Slug,
+    /** The question it was made at; it is worth nothing anywhere else. */
+    at: Slug,
+    asked: Fact,
+    keeps: z.boolean(),
+    /** What they will say in front of everybody. */
+    line: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+    done: z.literal(true).optional(),
+  })
+  .strict()
+export type SoloPact = z.infer<typeof SoloPact>
+
+/** What somebody asks the player before the story begins. */
+export const AskedBefore = z.object({ who: Slug, ...OldLieShape }).strict()
+export type AskedBefore = z.infer<typeof AskedBefore>
 
 /** Excuses the player made in other stories, the latest first. */
 const PastExcuses = z
@@ -222,6 +254,10 @@ export const SoloState = z
     talk: SoloTalk.optional(),
     /** What characters remember, oldest first. It comes from the player's device, like all of this. */
     memory: z.array(SoloMemory).max(SOLO_MEMORY_LIMITS.entries).optional(),
+    pact: SoloPact.optional(),
+    before: ToldBefore.optional(),
+    /** Who bets that the player gets away with the next excuse, and who does not. */
+    bets: z.record(Slug, z.boolean()).optional(),
     past: PastExcuses,
     version: StoryVersion.optional(),
     /** This one time of playing it, so that a creator can see where people stop. */
@@ -252,6 +288,8 @@ export const SoloTurnRequest = z
       z.object({ kind: z.literal('deal'), state: SoloState, deal: Slug }).strict(),
       /** Walks to another place on the map. */
       z.object({ kind: z.literal('walk'), state: SoloState, to: Slug }).strict(),
+      /** Goes through a door they have opened. */
+      z.object({ kind: z.literal('door'), state: SoloState, thing: Slug }).strict(),
       z
         .object({
           kind: z.literal('say'),
@@ -261,6 +299,7 @@ export const SoloTurnRequest = z
           show: Slug.optional(),
           /** What the characters may call them. */
           name: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.name).optional(),
+          near: Near,
         })
         .strict(),
     ]),
@@ -268,7 +307,7 @@ export const SoloTurnRequest = z
   .strict()
 export type SoloTurnRequest = z.infer<typeof SoloTurnRequest>
 
-export const SOLO_CHAT_LIMITS = { text: 200, thread: 12, bubbles: 3, perStop: 5 } as const
+export const SOLO_CHAT_LIMITS = { text: 200, thread: 12, bubbles: 3, perStop: 5, group: 4 } as const
 
 /** One bubble between the player and a character, on the player's phone. */
 export const SoloChatMessage = z
@@ -277,6 +316,8 @@ export const SoloChatMessage = z
     text: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text),
     /** The name of something they sent a picture of. */
     photo: cleanSingleLineText(1, 40).optional(),
+    /** Who wrote it, in a group. */
+    who: Slug.optional(),
   })
   .strict()
 export type SoloChatMessage = z.infer<typeof SoloChatMessage>
@@ -304,6 +345,58 @@ export const SoloChatReply = z
   .strict()
 export type SoloChatReply = z.infer<typeof SoloChatReply>
 
+/** Pulling somebody aside, away from the one who waits for an answer. */
+export const SoloAsideRequest = z
+  .object({
+    locale: Locale,
+    state: SoloState,
+    to: Slug,
+    text: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text),
+    name: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.name).optional(),
+  })
+  .strict()
+export type SoloAsideRequest = z.infer<typeof SoloAsideRequest>
+
+/** Without a pact they did not even listen. */
+export const SoloAsideReply = z
+  .object({
+    say: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS).optional(),
+    voice: z.string().max(6000).optional(),
+    pact: SoloPact.optional(),
+  })
+  .strict()
+export type SoloAsideReply = z.infer<typeof SoloAsideReply>
+
+/** What the cast writes in their group chat, by themselves or when the player joins in. */
+export const SoloGroupRequest = z
+  .object({
+    locale: Locale,
+    state: SoloState,
+    /** Everybody in the group: whom the player has met. */
+    members: z.array(Slug).min(2).max(MAX_CAST),
+    /** The excuse they had their bets on, and whether it worked. */
+    settled: z
+      .object({ excuse: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text), worked: z.boolean() })
+      .strict()
+      .optional(),
+    /** What the player writes in the group. */
+    text: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text).optional(),
+    name: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.name).optional(),
+    thread: z.array(SoloChatMessage).max(SOLO_CHAT_LIMITS.thread),
+  })
+  .strict()
+export type SoloGroupRequest = z.infer<typeof SoloGroupRequest>
+
+export const SoloGroupReply = z
+  .object({
+    messages: z
+      .array(z.object({ who: Slug, text: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text) }).strict())
+      .max(SOLO_CHAT_LIMITS.group),
+    bets: z.record(Slug, z.boolean()).optional(),
+  })
+  .strict()
+export type SoloGroupReply = z.infer<typeof SoloGroupReply>
+
 const SoloBeat = z
   .object({
     /** A cast id, "you", or nothing for the narrator. */
@@ -318,6 +411,7 @@ const SoloBeat = z
         name: z.string(),
         backdrop: AssetId,
         things: z.array(PlacedThing).max(THING_LIMITS.inScene).optional(),
+        dark: z.literal(true).optional(),
       })
       .strict(),
   })
@@ -344,7 +438,9 @@ export const SoloTurnResponse = z
     title: z.string(),
     state: SoloState,
     act: z.object({ now: z.number().int().min(1), total: z.number().int().min(1) }).strict(),
-    cast: z.array(z.object({ id: Slug, name: z.string(), portrait: AssetId }).strict()).max(6),
+    cast: z
+      .array(z.object({ id: Slug, name: z.string(), portrait: AssetId }).strict())
+      .max(MAX_CAST),
     meters: z.array(
       z
         .object({
@@ -375,6 +471,11 @@ export const SoloTurnResponse = z
     phones: z.record(Slug, StoryPhone).optional(),
     /** What somebody just made a note of, to hold against the player later. */
     noted: SoloMemory.optional(),
+    asked: AskedBefore.optional(),
+    /** Whom the player can call when they are stuck. */
+    helper: Slug.optional(),
+    /** What this story leaves out. */
+    without: z.array(z.enum(['witness', 'bets'])).optional(),
     /** The story's own effects that these beats play. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
     next: z.discriminatedUnion('kind', [
@@ -440,6 +541,8 @@ export const SoloTurnResponse = z
           say: z
             .object({
               to: z.string(),
+              /** Their id among the cast. */
+              id: Slug.optional(),
               must: z.array(z.object({ word: z.string(), used: z.boolean() }).strict()),
               banned: z.array(z.string()),
               maxChars: z.number().int().positive(),

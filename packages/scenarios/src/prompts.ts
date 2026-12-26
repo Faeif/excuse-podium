@@ -19,6 +19,8 @@ function loadPrompt(name: string): AiPrompt {
 
 export const loadSoloJudgePrompt = (): AiPrompt => loadPrompt('solo-judge')
 export const loadSoloChatPrompt = (): AiPrompt => loadPrompt('solo-chat')
+export const loadSoloAsidePrompt = (): AiPrompt => loadPrompt('solo-aside')
+export const loadSoloGroupPrompt = (): AiPrompt => loadPrompt('solo-group')
 export const loadStoryCheckPrompt = (): AiPrompt => loadPrompt('story-check')
 export const loadPosterCheckPrompt = (): AiPrompt => loadPrompt('poster-check')
 export const loadPictureCheckPrompt = (): AiPrompt => loadPrompt('picture-check')

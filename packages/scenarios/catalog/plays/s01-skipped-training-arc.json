@@ -2158,6 +2158,18 @@
         },
         {
           "say": {
+            "th": "บันทึกสุดท้ายก่อนศึกเขียนว่า \"{lie}\" ...ฉันรู้ตั้งแต่ปีแรกแล้วล่ะ กลิ่นกาแฟมันติดเสื้อ",
+            "en": "The last entry before battle says \"{lie}\"... I have known since the first year. You smell of coffee."
+          },
+          "who": "mage-rin",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "...หนึ่ง ...พันหนึ่ง",
             "en": "...One. ...One thousand and one."
           },
@@ -2942,5 +2954,30 @@
       "th": "รินเปิดสมุดหน้าใหม่ \"มีคาเฟ่อีกแห่งในเมือง ฝนตกทุกวัน มีคนทิ้งโน้ตไว้ใต้แก้ว ไม่ลงชื่อ\"",
       "en": "Rin turns to a new page. “There’s another café, down in the city. It rains there every day. Somebody leaves notes under the cups, and never signs them.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "mage-rin",
+      "ask": {
+        "th": "ลงสมุดเวทประจำวัน: วันนี้ฝึกอะไรไปบ้าง ขอรายละเอียดด้วย",
+        "en": "For today's entry in the book: what did you train? Details, please."
+      },
+      "ideas": [
+        {
+          "th": "นั่งสมาธิใต้น้ำตกอุ่นๆ",
+          "en": "meditation under a warm waterfall"
+        },
+        {
+          "th": "ฟันอากาศจนอากาศขอโทษ",
+          "en": "cut the air until it apologised"
+        },
+        {
+          "th": "วิ่งแข่งกับหมอก เสมอกัน",
+          "en": "raced the fog, a draw"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
 }

@@ -2720,6 +2720,19 @@
         },
         {
           "say": {
+            "th": "ก็ในใบย้ายเขียนมาว่า \"{lie}\" ...เราอ่านออกเสียงหน้าห้องไปแล้ว ไม่มีใครขำเลยนะ ทุกคนแค่ช่วยกันจำ",
+            "en": "Your form said \"{lie}\". I read it out to the class. Nobody laughed. We all just learned it by heart."
+          },
+          "who": "class-rep-joke",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "(ลืมตาทั้งสองข้าง เป็นครั้งแรกของวัน) ห้องเราไม่ถามกันน่ะ ...รอให้อยากบอกเอง",
             "en": "(opens both his eyes, for the first time today) We don’t ask, in this room. ...We wait till you feel like telling."
           },
@@ -3621,5 +3634,30 @@
       "th": "ใต้โต๊ะเลขที่ 32 มีซองแปะไว้ \"ถึงน้องรหัส คืนนี้หกโมง ใบ้ให้คำเดียว: อย่าเชื่อคนที่บอกว่าเป็นพี่\"",
       "en": "Taped under desk 32 is an envelope: “To my code junior. Tonight at six. One hint: don’t believe whoever says it’s them.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "class-rep-joke",
+      "ask": {
+        "th": "ย้ายมาพรุ่งนี้ใช่ไหม กรอกช่องนี้ด้วย: เหตุผลที่ย้ายโรงเรียน",
+        "en": "You join us tomorrow, right? One box is empty: reason for changing schools"
+      },
+      "ideas": [
+        {
+          "th": "โรงเรียนเก่าโดนวัวกิน",
+          "en": "cows ate my old school"
+        },
+        {
+          "th": "ตามหาข้าวไข่เจียวที่อร่อยกว่านี้",
+          "en": "looking for a better omelette"
+        },
+        {
+          "th": "พ่อแม่ทำงานที่สูง",
+          "en": "my parents work high up"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -2111,6 +2111,19 @@
         },
         {
           "say": {
+            "th": "ข้อล่าสุดเมื่อวานเองค่ะ \"{lie}\" ...ศาลไม่ได้โกรธเรื่องสายนะ แค่ทำกับข้าวเผื่อไว้",
+            "en": "The latest is from yesterday. \"{lie}\"... The court does not mind about the call. It had cooked for two."
+          },
+          "who": "judge-mother",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "โกหก! คนนี้กินไข่วันละสองฟอง!",
             "en": "That’s a LIE! She eats two a DAY!"
           },
@@ -3270,5 +3283,30 @@
       "th": "ในถุงแกงที่ได้กลับมามีข้าวเกินมาสองกล่อง แปะที่อยู่ไว้ว่า \"ฝากส่งด้วย คนนี้ก็ยังไม่ได้กินข้าว\" ปลายทางเป็นปราสาท",
       "en": "In the bag of curry you find two boxes too many, with an address: “Drop these off, please. He hasn’t eaten either.” It is a castle"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "sibling-pun",
+      "ask": {
+        "th": "แม่ถามว่าเมื่อวานทำไมไม่รับสาย ให้ตอบว่าไงดี คิดค่าจ้างชานมแก้วนึง",
+        "en": "Mum asks why you missed her call yesterday. What do I tell her? My fee is one milk tea."
+      },
+      "ideas": [
+        {
+          "th": "โทรศัพท์จมกองผ้า",
+          "en": "the phone drowned in laundry"
+        },
+        {
+          "th": "เข้าใจว่าเป็นเสียงนกหวีด",
+          "en": "I took it for a whistle"
+        },
+        {
+          "th": "กำลังรับสายอยู่แต่ไม่ได้พูด",
+          "en": "I did answer, I just said nothing"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

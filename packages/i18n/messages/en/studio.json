@@ -95,7 +95,9 @@
       "spooky": "Charms and haunted things",
       "everyday": "Everyday things",
       "big": "Large things",
-      "adventure": "Adventure and shows"
+      "adventure": "Adventure and shows",
+      "doors": "Doors and ways on",
+      "switches": "Can be turned on"
     }
   },
   "line": {
@@ -133,7 +135,9 @@
     "defaultPrompt": "What do you say?",
     "add": "+ Next scene",
     "remove": "Remove scene",
-    "copy": "Copy scene"
+    "copy": "Copy scene",
+    "dark": "Pitch dark",
+    "darkHint": "Nothing can be seen without a torch or a lamp in the room"
   },
   "ask": {
     "prompt": "Question for the player",
@@ -261,7 +265,16 @@
     "must": "Must-say words, they help",
     "banned": "Banned words, they hurt",
     "addWord": "Add",
-    "removeWord": "Remove {{word}}"
+    "removeWord": "Remove {{word}}",
+    "witness": "Characters can be witnesses",
+    "witnessHint": "Before answering, the player taps somebody on stage to ask for backup",
+    "bets": "The cast bets in a group chat",
+    "betsHint": "It shows the player who is on their side",
+    "stake": "What they bet",
+    "stakeExample": "A pack of noodles",
+    "helper": "Who helps when they are stuck",
+    "noHelper": "Nobody, just the usual hints",
+    "helperHint": "Players can call this character while they look around"
   },
   "try": {
     "label": "Try an excuse",
@@ -314,7 +327,9 @@
     "needs-words": "needs at least one must-say word",
     "unknown-name": "uses something that was removed",
     "same-name": "has a duplicate",
-    "nothing-to-find": "Nobody can get this yet. Write something on it, or let somebody hand it over"
+    "nothing-to-find": "Nobody can get this yet. Write something on it, or let somebody hand it over",
+    "lie-not-told": "Quotes the old lie {lie} before the player was asked",
+    "no-light": "Pitch dark, and there is no torch or lamp to be found"
   },
   "start": {
     "heading": "Make your own story",
@@ -446,7 +461,8 @@
       "put_item": "Making an item",
       "remove_item": "Taking an item out",
       "set_deals": "Deciding who trades what",
-      "set_map": "Drawing the map"
+      "set_map": "Drawing the map",
+      "set_old_lies": "Thinking of an old lie"
     },
     "effort": {
       "heading": "How long to think",
@@ -523,6 +539,14 @@
       "items": {
         "name": "Items and tools",
         "about": "Searching, trading, buying and walking around"
+      },
+      "first-story": {
+        "name": "First story",
+        "about": "The quick way from one line to a story you can play"
+      },
+      "comebacks": {
+        "name": "Comebacks",
+        "about": "Old lies, witnesses and bets"
       }
     },
     "left": "{{count}} coins left for the AI",
@@ -713,7 +737,18 @@
     "sparks": "Sparks",
     "smoke": "Smoke",
     "crack": "Cracked screen",
-    "glitch": "Glitch"
+    "glitch": "Glitch",
+    "pulse": "Heartbeat",
+    "freeze": "Freeze",
+    "rewind": "Rewind",
+    "fireworks": "Fireworks",
+    "beams": "Stage lights",
+    "coins": "Coins",
+    "notes": "Music notes",
+    "dizzy": "Dizzy",
+    "sleepy": "Sleepy",
+    "idea": "Idea",
+    "embers": "Embers"
   },
   "shot": {
     "pan": "Pan across",
@@ -1158,7 +1193,9 @@
     "remove": "Take away",
     "move": "Move {{name}}",
     "act": "What a player does with it",
-    "anyAct": "Search"
+    "anyAct": "Search",
+    "tip": "What the friend on the phone says about it",
+    "tipExample": "Such as: I once saw mum hide something behind the fridge"
   },
   "show": {
     "label": "Hold something up while speaking",
@@ -1301,7 +1338,15 @@
     "scratch": "Record scratch",
     "trombone": "Sad trombone",
     "fanfare": "Fanfare",
-    "applause": "Applause"
+    "applause": "Applause",
+    "paper": "Paper",
+    "stamp": "Stamp",
+    "plop": "Plop",
+    "chime": "Chime",
+    "gasp": "Gasp",
+    "rewind": "Tape rewind",
+    "fireworks": "Fireworks",
+    "zip": "Zip"
   },
   "soundGroup": {
     "phone": "Phone and desk",
@@ -1332,5 +1377,39 @@
     "open": "Open",
     "watch": "Watch",
     "dig": "Dig"
+  },
+  "lies": {
+    "heading": "Old lies",
+    "hint": "Before it begins, a character asks the player one question. The answer turns up wherever you write {lie} in a later scene.",
+    "add": "Add a question",
+    "remove": "Remove this question",
+    "who": "Who asks",
+    "ask": "The question",
+    "askExample": "Where were you all day yesterday?",
+    "idea": "Idea {{n}} for an answer",
+    "by": "How it arrives",
+    "ways": {
+      "phone": "Message",
+      "letter": "Letter"
+    }
+  },
+  "door": {
+    "is": "Leads to another scene",
+    "hint": "A door, stairs, a lift, or anything a player can go through",
+    "lock": "How to get through",
+    "by": {
+      "open": "It is open",
+      "key": "It takes a key",
+      "code": "A 4-digit code"
+    },
+    "key": "Which key",
+    "hintExample": "Such as: a stiff knob with scratches around the keyhole"
+  },
+  "switch": {
+    "is": "Can be turned on",
+    "hint": "A radio, a fan, a lamp. Turning it on shows the text you wrote",
+    "lights": "Lights up the room",
+    "sound": "Sound while it is on",
+    "silent": "No sound"
   }
 }

@@ -5,9 +5,11 @@ import { keepThaiWords } from '../../../lib/thaiWrap.ts'
 import { ItemPicture } from '../../../stage/ThingPicture.tsx'
 import { PlaceMap } from '../PlaceMap.tsx'
 import { PlayerName } from '../PlayerName.tsx'
+import type { Bets } from '../useBets.ts'
 import { bagOf } from '../useSoloGame.ts'
 import type { AppId } from './AppIcon.tsx'
-import { ChatRoom, Contacts } from './ChatRoom.tsx'
+import { ChatRoom, Contacts, GroupRoom } from './ChatRoom.tsx'
+import { GROUP } from './chatStore.ts'
 import { Face } from './PhoneApps.tsx'
 import { PhoneDialog, PhoneFrame, PhoneHome, Widget } from './PhoneFrame.tsx'
 
@@ -20,24 +22,31 @@ const clock = () =>
 export function MyPhone({
   storyId,
   turn,
+  isGroupFirst = false,
   onNoted,
+  onBets,
   onWalk,
   onClose,
 }: {
   storyId: string
   turn: SoloTurnResponse
+  /** Opened from a message in the group. */
+  isGroupFirst?: boolean
   /** Somebody will remember what the player just texted. */
   onNoted: (claim: SoloMemory) => void
+  onBets: (bets: Bets, members: string[]) => void
   onWalk: (to: string) => void
   onClose: () => void
 }) {
   const { t } = useTranslation('solo')
-  const [app, setApp] = useState<App | null>(null)
-  const [person, setPerson] = useState<string | null>(null)
+  const [app, setApp] = useState<App | null>(isGroupFirst ? 'chats' : null)
+  const [person, setPerson] = useState<string | null>(isGroupFirst ? GROUP : null)
   const [time] = useState(clock)
   const claims = turn.state.memory ?? []
   const map = turn.next.kind === 'answer' ? turn.next.map : undefined
   const contact = app === 'chats' ? turn.cast.find(({ id }) => id === person) : undefined
+  const hasGroup = turn.cast.length > 1 && !turn.without?.includes('bets')
+  const isInGroup = app === 'chats' && person === GROUP
   const apps = [
     { id: 'chats', count: 0 },
     ...(map
@@ -51,14 +60,15 @@ export function MyPhone({
       {app ? (
         <PhoneFrame
           time={time}
-          title={contact?.name ?? t(`phone.my.${app}`)}
+          title={isInGroup ? t('phone.group') : (contact?.name ?? t(`phone.my.${app}`))}
           face={contact && <Face name={contact.name} portrait={contact.portrait} size="size-9" />}
-          onBack={() => (contact ? setPerson(null) : setApp(null))}
+          onBack={() => (contact || isInGroup ? setPerson(null) : setApp(null))}
         >
           {app === 'claims' && <Claims turn={turn} />}
-          {app === 'chats' && !contact && (
-            <Contacts storyId={storyId} turn={turn} onOpen={setPerson} />
+          {app === 'chats' && !contact && !isInGroup && (
+            <Contacts storyId={storyId} turn={turn} hasGroup={hasGroup} onOpen={setPerson} />
           )}
+          {isInGroup && <GroupRoom storyId={storyId} turn={turn} onBets={onBets} />}
           {contact && <ChatRoom storyId={storyId} turn={turn} person={contact} onNoted={onNoted} />}
           {app === 'map' && map && (
             <PlaceMap

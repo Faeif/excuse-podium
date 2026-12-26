@@ -1,5 +1,13 @@
-import { clipName, type OwnPicture, ownAsset, type PictureKind } from '@ep/contracts'
+import {
+  clipName,
+  jobOf,
+  type OwnPicture,
+  ownAsset,
+  type PictureKind,
+  readThingDefaults,
+} from '@ep/contracts'
 import manifest from '../../../../packages/assets/manifest.json' with { type: 'json' }
+import thingGroups from '../../../../packages/assets/things.json' with { type: 'json' }
 import library from '../../../../packages/i18n/messages/en/library.json' with { type: 'json' }
 import type { OwnThings } from './making.ts'
 
@@ -10,15 +18,31 @@ const nameOf = (id: string) => {
   return names[kind === 'backdrop' ? rest.join('-') : [kind, ...rest].join('-')]
 }
 
-const list = (pattern: RegExp) =>
+const thingDefaults = readThingDefaults(thingGroups)
+/** What a new thing is given when nobody says otherwise. */
+export const thingJob = (asset: string) => jobOf(thingDefaults(asset))
+
+/** What a thing does without being told, so that nobody has to set it up. */
+function describeJob(id: string) {
+  const { tool, turnsOn, leads, act, size } = thingDefaults(id)
+  const jobs = [
+    tool && `tool ${tool.kind}`,
+    turnsOn && (turnsOn.lights ? 'lamp' : 'turns on'),
+    leads && 'door: say where to',
+    act,
+  ].filter(Boolean)
+  return ` (size ${size}${jobs.length > 0 ? `; ${jobs.join(', ')}` : ''})`
+}
+
+const list = (pattern: RegExp, more = (_: string) => '') =>
   Object.keys(manifest)
     .filter((id) => pattern.test(id) && nameOf(id))
-    .map((id) => `${id} = ${nameOf(id)}`)
+    .map((id) => `${id} = ${nameOf(id)}${more(id)}`)
     .join('\n')
 
 const CHARACTERS = list(/^(cast\..+\.neutral|character\..+|avatar\..+)$/)
 const PLACES = list(/^backdrop\./)
-const THINGS = list(/^prop\./)
+const THINGS = list(/^prop\./, describeJob)
 
 /** Every picture there is for somebody's stories: the game's, and those they brought. */
 export interface PictureShelf {

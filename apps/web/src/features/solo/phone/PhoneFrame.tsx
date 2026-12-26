@@ -152,8 +152,13 @@ export function PhoneHome({
   const docked = apps.slice(0, 4)
   const others = apps.slice(4)
   const row = (list: readonly App[], hasNames: boolean) =>
-    list.map(({ id, label, count }) => (
-      <li key={id}>
+    list.map(({ id, label, count }, index) => (
+      <motion.li
+        key={id}
+        initial={{ scale: 0.4, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 20, delay: 0.12 + index * 0.04 }}
+      >
         <button
           type="button"
           aria-label={count > 0 ? `${label} ${count}` : label}
@@ -166,14 +171,14 @@ export function PhoneHome({
           <span className="relative block aspect-square w-full max-w-15 transition-transform duration-fast group-hover:brightness-110 group-active:scale-90 group-active:brightness-75">
             <AppIcon id={id} />
             {count > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 flex h-5.5 min-w-5.5 items-center justify-center rounded-pill bg-onair px-1 font-display text-caption text-cream tabular-nums [text-shadow:none]">
+              <span className="absolute -top-1.5 -right-1.5 flex h-5.5 min-w-5.5 items-center justify-center rounded-pill bg-onair px-1 font-display text-caption text-cream tabular-nums [text-shadow:none] motion-safe:animate-peek">
                 {count}
               </span>
             )}
           </span>
           {hasNames && <span className="max-w-full truncate leading-tight">{label}</span>}
         </button>
-      </li>
+      </motion.li>
     ))
   return (
     <div className="flex flex-1 flex-col gap-4 px-4 pt-3">

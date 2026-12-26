@@ -18,6 +18,12 @@ import type { Logger } from '../lib/logger.ts'
 import { RecordingUploadStorage } from './recordingUpload.ts'
 
 export const DEADLINES_ZSET_KEY = 'room:deadlines'
+/** The game clock sleeps until the next deadline; whatever changes one leaves a note here. */
+export const DEADLINES_WAKE_KEY = `${DEADLINES_ZSET_KEY}:wake`
+/** One note is enough, however many deadlines changed while the clock was busy. */
+const wakeClock = (key: string) => `if redis.call('LLEN', ${key}) == 0 then
+    redis.call('RPUSH', ${key}, '1')
+  end`
 const BASE_ROOM_TTL_SECONDS = 3 * 60 * 60
 // Written once while the room's own expiry keeps sliding, so it has to outlast a long party
 const DIRECTOR_NOTES_TTL_SECONDS = 12 * 60 * 60
@@ -212,6 +218,7 @@ local stateJson = setField(stampRoom(raw, seq, nowMs), 'sabotageCards', '%b[]', 
 if not canThrowMore then
   stateJson = setField(stateJson, 'phaseEndsAt', '%d+', string.format('%.0f', nowMs))
   redis.call('ZADD', zsetKey, nowMs, snapshot.code)
+  ${wakeClock('KEYS[7]')}
 end
 redis.call('SET', stateKey, stateJson, 'EX', ttlSec)
 redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
@@ -419,6 +426,7 @@ end
 if uploadId ~= '' then redis.call('EXPIRE', uploadObjectKey, ttlSec) end
 if deadlineMs ~= '' then
   redis.call('ZADD', zsetKey, tonumber(deadlineMs), roomCode)
+  ${wakeClock('KEYS[10]')}
 else
   redis.call('ZREM', zsetKey, roomCode)
 end
@@ -1042,7 +1050,7 @@ export class RedisRoomStore {
     )
     const rawRes = await this.redis.eval(
       COMMIT_TRANSITION_LUA,
-      9,
+      10,
       roomStateKey(validNext.code),
       DEADLINES_ZSET_KEY,
       roomEventsChannel(validNext.code),
@@ -1058,6 +1066,7 @@ export class RedisRoomStore {
       privateRecording?.objectKey
         ? `ep:room:${validNext.code}:recording-upload:${privateRecording.provider === 'gcs' ? 'proof' : 'object'}:${privateRecording.objectKey}`
         : '__unused__',
+      DEADLINES_WAKE_KEY,
       String(expectedSeq),
       nextWithSentinel,
       eventWithSentinel,
@@ -1172,6 +1181,7 @@ export class RedisRoomStore {
       `ep:room:${input.roomCode}:sab:idem`,
       roomKickedKey(input.roomCode),
       DEADLINES_ZSET_KEY,
+      DEADLINES_WAKE_KEY,
     ]
     const args = [
       input.playerId,

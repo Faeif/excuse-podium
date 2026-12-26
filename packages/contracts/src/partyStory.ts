@@ -1,6 +1,7 @@
 import type { CreatedScene, CreatedStory } from './createdStory.ts'
 import { CREATE_TEXT_LIMITS } from './episode.ts'
 import { SharedEpisode } from './episodeV2.ts'
+import { quoteLie } from './oldLie.ts'
 
 const ROOM_CAST = 3
 const ROOM_ROUNDS = 8
@@ -33,8 +34,15 @@ function roomCastOf({ cast, scenes, endings }: CreatedStory) {
   return cast.toSorted((a, b) => linesOf(b.id) - linesOf(a.id)).slice(0, ROOM_CAST)
 }
 
+/** Nobody in a room was asked anything before, so the writer's own idea stands in. */
+function withoutLies(story: CreatedStory): CreatedStory {
+  const idea = JSON.stringify(story.oldLies?.[0]?.ideas[0] ?? '').slice(1, -1)
+  return JSON.parse(quoteLie(JSON.stringify(story), idea))
+}
+
 /** The same story for a group: each scene that asks something is a round. Nothing if none does. */
-export function partyStory(slug: string, story: CreatedStory): PartyStory | null {
+export function partyStory(slug: string, written: CreatedStory): PartyStory | null {
+  const story = withoutLies(written)
   // Players join a room without an account, so nobody there can say how old they are.
   if (story.adult) return null
   const cast = roomCastOf(story)

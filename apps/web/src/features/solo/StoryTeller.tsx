@@ -34,13 +34,19 @@ interface StoryTellerProps {
   home?: string
   /** What decided this turn, shown over its first lines. */
   verdict: ReactNode
+  /** The player's own words, while nobody has answered them. */
+  flying?: ReactNode
   ending: ReactNode
   /** What comes after the last line. */
   children: (voice: ReturnType<typeof useSoloVoice>, search: Search) => ReactNode
   /** Lets the player look around. Without it the things in a place are only there to be seen. */
   onFind?: (id: string) => void
+  /** Leaves through a door in the place. */
+  onOpenDoor?: (thing: string) => void
   /** The player's phone, bag and map, while one of them is out. */
   carried?: (what: Carried, onClose: () => void, search: Search | undefined) => ReactNode
+  /** What just came in on the player's phone, and a way to read it. */
+  news?: { count: number; show: (open: () => void) => ReactNode } | undefined
 }
 
 /** Plays the lines of one turn on stage, with everything that goes with them. */
@@ -51,10 +57,13 @@ export function StoryTeller({
   onReadTo,
   home,
   verdict,
+  flying,
   ending,
   children,
   onFind,
+  onOpenDoor,
   carried,
+  news,
 }: StoryTellerProps) {
   const { next, beats, state } = turn
   const line = beats[beat]
@@ -100,7 +109,11 @@ export function StoryTeller({
           soundOn={voice.soundOn}
           onToggleSound={voice.toggleSound}
           {...(carried && {
-            carries: { bag: bag.length, hasMap: next.kind === 'answer' && next.map !== undefined },
+            carries: {
+              bag: bag.length,
+              hasMap: next.kind === 'answer' && next.map !== undefined,
+              news: news?.count ?? 0,
+            },
             onTakeOut: setOut,
           })}
         />
@@ -116,6 +129,7 @@ export function StoryTeller({
           <div className="pointer-events-none relative z-10 h-0 w-full">
             <div className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2">
               {past.length === 0 && isLeadIn(turn, beat) && <MeterGoals meters={turn.meters} />}
+              {flying}
               {beat <= 1 && verdict}
               {beat <= 1 && (
                 <MeterMoment meters={turn.meters} onCue={(cue) => voice.mixer.playSfx(cue)} />
@@ -147,6 +161,7 @@ export function StoryTeller({
           </SoloReader>
         </div>
       )}
+      {!out && news?.show(() => setOut('phone'))}
       {out && carried?.(out, () => setOut(null), canSearch ? search : undefined)}
       {searching && here && onFind && (
         <SearchPlace
@@ -155,7 +170,13 @@ export function StoryTeller({
           found={state.clues}
           phones={turn.phones}
           items={turn.items}
-          tools={bag.filter(({ tool }) => tool)}
+          bag={bag}
+          helper={turn.cast.find(({ id }) => id === turn.helper)}
+          onOpenDoor={
+            here.name === beats.at(-1)?.place.name && next.kind === 'answer'
+              ? onOpenDoor
+              : undefined
+          }
           startWith={searching.tool}
           onFind={onFind}
           onClose={() => setSearching(null)}

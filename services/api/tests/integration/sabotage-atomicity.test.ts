@@ -6,6 +6,7 @@ import { GameRules, RoomSnapshot, TurnRequest } from '@ep/contracts'
 import { Hono } from 'hono'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import {
+  DEADLINES_WAKE_KEY,
   DEADLINES_ZSET_KEY,
   RedisRoomStore,
   RoomPubSubHub,
@@ -241,13 +242,16 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     room.rules.limits.sabotagePerDefendant = 3
     await pub.set(roomStateKey(roomCode), JSON.stringify(room), 'EX', 300)
     await pub.zrem(DEADLINES_ZSET_KEY, roomCode)
+    await pub.del(DEADLINES_WAKE_KEY)
 
     expect(await throwCard('one', false)).toBe(room.phaseEndsAt)
     expect(await pub.zscore(DEADLINES_ZSET_KEY, roomCode)).toBeNull()
+    expect(await pub.llen(DEADLINES_WAKE_KEY)).toBe(0)
 
     const endedAt = await throwCard('two', false)
     expect(endedAt).toBeLessThanOrEqual(Date.now())
     expect(Number(await pub.zscore(DEADLINES_ZSET_KEY, roomCode))).toBe(endedAt)
+    expect(await pub.llen(DEADLINES_WAKE_KEY)).toBe(1)
 
     room.sabotageRound += 1
     await pub.set(roomStateKey(roomCode), JSON.stringify(room), 'EX', 300)

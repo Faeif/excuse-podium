@@ -10,7 +10,8 @@ export class DailySpendReachedError extends Error {
 
 const utcDay = () => new Date().toISOString().slice(0, 10)
 
-/** Counts every paid call before it is made, on one tally shared with the game worker. */
+/** Counts every paid call before it is made, on one tally shared with the game worker. A price is
+ * for a whole host, or for one path of a host that also answers free questions. */
 export function capDailySpend(
   redis: Redis,
   { dailyUsd, usdPerCall }: SpendLimits,
@@ -18,12 +19,13 @@ export function capDailySpend(
   day: () => string = utcDay,
 ): typeof fetch {
   return async (input, init) => {
-    const { hostname } = new URL(input instanceof Request ? input.url : input)
-    const usd = usdPerCall[hostname]
+    const { hostname, pathname } = new URL(input instanceof Request ? input.url : input)
+    const usd = usdPerCall[hostname] ?? usdPerCall[hostname + pathname]
     if (usd) {
       const key = `ep:spend:${day()}`
-      const spent = await redis.incrby(key, Math.round(usd * MICRO))
-      await redis.expire(key, KEPT_SECONDS)
+      const price = Math.round(usd * MICRO)
+      const spent = await redis.incrby(key, price)
+      if (spent === price) await redis.expire(key, KEPT_SECONDS)
       if (spent > dailyUsd * MICRO) throw new DailySpendReachedError()
     }
     return fetchFn(input, init)

@@ -373,6 +373,36 @@ test('the rules show what friends get from the same story', async ({ page }) => 
   }
 })
 
+test('a door, a lamp and a dark room are set up by hand', async ({ page }) => {
+  const stored = await account(page)
+  const room = () => stored()?.scenes[0]
+  await page.goto('/create/new?lang=th')
+  const put = async (name: string) => {
+    await page.getByRole('button', { name: '+ วางของ' }).click()
+    const shelf = page.getByRole('dialog', { name: 'เลือกของ' })
+    await shelf.getByRole('searchbox').fill(name)
+    await shelf.getByRole('button', { name, exact: true }).click()
+  }
+  await put('โคมไฟตั้งโต๊ะ')
+  await expect(page.getByRole('switch', { name: /เปิดปิดได้/ })).toBeChecked()
+  await put('ประตูเหล็ก')
+  await expect(page.getByRole('switch', { name: /เป็นทางไปฉากอื่น/ })).toBeChecked()
+  await page.getByRole('button', { name: 'ใส่รหัส 4 ตัว' }).click()
+  await page.getByRole('switch', { name: /ห้องมืดสนิท/ }).click()
+  await expect
+    .poll(() => ({
+      dark: room()?.dark,
+      jobs: room()?.things?.map(({ turnsOn, door }) => turnsOn ?? door),
+    }))
+    .toEqual({ dark: true, jobs: [{ lights: true }, { to: 'finish', code: '1234' }] })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  const dir = process.env.SHOT_DIR
+  if (dir) {
+    await page.getByRole('switch', { name: /เป็นทางไปฉากอื่น/ }).scrollIntoViewIfNeeded()
+    await page.screenshot({ path: `${dir}/door-${page.viewportSize()?.width}.png` })
+  }
+})
+
 test('a character is moved frame by frame, by hand and in one drag', async ({ page }) => {
   const stored = await account(page)
   const moves = () => stored()?.scenes[0]?.lines[0]?.stage?.moves

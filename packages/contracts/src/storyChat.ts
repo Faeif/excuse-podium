@@ -33,6 +33,8 @@ export type ChatMode = z.infer<typeof ChatMode>
 
 /** What experienced writers know about one craft. The AI reads one when it needs it. */
 export const SKILL_IDS = [
+  'first-story',
+  'comebacks',
   'comedy',
   'thai-talk',
   'branches',

@@ -1,9 +1,10 @@
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
+import { useMoment } from '../../stage/effects/moments.ts'
 import { ItemPicture } from '../../stage/ThingPicture.tsx'
 
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
@@ -96,6 +97,9 @@ export function PassedToast({
   passed: NonNullable<SoloTurnResponse['passed']>
 }) {
   const { t } = useTranslation('solo')
+  const perform = useMoment()
+  const outcome = got ? 'got' : 'paid'
+  useEffect(() => perform(outcome), [outcome, perform])
   const rows = [
     ...(gave ? [{ item: gave, text: t('deal.gave', { name: gave.name }), from: 0 }] : []),
     ...(got ? [{ item: got, text: t('deal.got', { name: got.name }), from: 1 }] : []),
@@ -110,7 +114,14 @@ export function PassedToast({
           transition={{ type: 'spring', stiffness: 260, damping: 18, delay: from * 0.35 }}
           className={`flex items-center gap-2 rounded-card border-3 border-ink py-1.5 pr-4 pl-2 font-display text-lead font-black ${from ? 'bg-saved text-ink' : 'bg-cream-dim text-ink'}`}
         >
-          <ItemPicture asset={item.asset} className="h-12 w-14 shrink-0" />
+          <motion.span
+            initial={{ rotateY: from ? 540 : 0 }}
+            animate={{ rotateY: 0 }}
+            transition={{ duration: 0.9, delay: from * 0.35 }}
+            className="shrink-0"
+          >
+            <ItemPicture asset={item.asset} className="h-12 w-14" />
+          </motion.span>
           {keepThaiWords(text)}
         </motion.p>
       ))}

@@ -45,7 +45,8 @@ export function registerStillHereRoute<E extends { Variables: { requestId: strin
     if (isHost) await openRooms.keepListed(code)
     for (const id of ids) {
       await openRooms.sayHere(code, id)
-      await comeBack(store, code, id)
+      const isBack = snapshot.players.some((other) => other.id === id && !other.connected)
+      if (isBack) await comeBack(store, code, id)
     }
     const connected = snapshot.players.filter((other) => other.connected).map(({ id }) => id)
     for (const id of await openRooms.whoIsMissing(code, connected)) {

@@ -41,6 +41,7 @@ class FakeRedis:
         self.zsets: dict[str, dict[str, float]] = {}
         self.published: list[tuple[str, str]] = []
         self.eval_calls = 0
+        self.blocks: list[int] = []
         self.now_ms = 1_767_580_000_000
 
     def seed_room(self, snapshot: RoomSnapshotContract, seq_counter: int | None = None) -> None:
@@ -54,8 +55,13 @@ class FakeRedis:
         else:
             zset.pop(snapshot.code, None)
 
-    def zcard(self, name: str) -> int:
-        return len(self.zsets.get(name, {}))
+    def zrange(
+        self, name: str, start: int, end: int, *, withscores: bool = False
+    ) -> list[tuple[str, float]]:
+        return sorted(self.zsets.get(name, {}).items(), key=lambda kv: kv[1])[start : end + 1]
+
+    def blpop(self, keys: list[str], timeout: int = 0) -> None:
+        self.blocks.append(timeout)
 
     def zrangebyscore(self, name: str, min: float | str, max: float | str) -> list[str]:
         upper = float("inf") if max == "+inf" else float(max)
@@ -396,7 +402,25 @@ def test_showtime_multi_seat_solo_and_no_twist_paths():
     assert "S4L2" not in redis.zsets[DEADLINES_ZSET_KEY]
 
 
-def test_the_clock_rests_while_no_room_is_playing() -> None:
+@pytest.mark.parametrize(
+    ("deadline", "asleep_for"),
+    [(None, 240), (60_000, 60), (900_000, 240)],
+)
+def test_the_clock_sleeps_until_the_next_deadline(deadline: int | None, asleep_for: int) -> None:
+    stop_event = threading.Event()
+
+    class _StopsWhenAsleep(FakeRedis):
+        def blpop(self, keys: list[str], timeout: int = 0) -> None:
+            super().blpop(keys, timeout)
+            stop_event.set()
+
+    redis = _StopsWhenAsleep()
+    redis.seed_room(_load_room(phase="SABOTAGE", seq=3, phaseEndsAt=deadline))
+    run_ticker_loop(FsmDeadlineTicker(redis, clock_ms=lambda: 0), stop_event)
+    assert redis.blocks == [asleep_for]
+
+
+def test_a_room_that_cannot_be_moved_on_is_not_tried_without_pause() -> None:
     waits: list[float] = []
 
     class _StopAfterOneWait(threading.Event):
@@ -406,11 +430,12 @@ def test_the_clock_rests_while_no_room_is_playing() -> None:
             return True
 
     redis = FakeRedis()
-    ticker = FsmDeadlineTicker(redis, clock_ms=lambda: 0)
-    run_ticker_loop(ticker, _StopAfterOneWait())
-    redis.seed_room(_load_room(phase="SABOTAGE", seq=3, phaseEndsAt=60_000))
-    run_ticker_loop(ticker, _StopAfterOneWait())
-    assert waits == [5.0, 0.25]
+    redis.zsets[DEADLINES_ZSET_KEY] = {"S4L2": 1.0}
+    redis.get = lambda name: "not json"  # type: ignore[method-assign]
+    redis.zrem = lambda name, *values: 0  # type: ignore[method-assign]
+    redis.eval = lambda *_: 0  # type: ignore[method-assign]
+    run_ticker_loop(FsmDeadlineTicker(redis, clock_ms=lambda: 5_000), _StopAfterOneWait())
+    assert waits == [0.25]
 
 
 def test_run_ticker_loop_survives_transient_error_and_recovers():

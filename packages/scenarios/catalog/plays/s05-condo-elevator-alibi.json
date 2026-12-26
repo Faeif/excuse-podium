@@ -1976,6 +1976,19 @@
         },
         {
           "say": {
+            "th": "ป้าแคปแชตคุณส่งมาเป็นหลักฐานครับ \"{lie}\" ...ท้ายข้อความ เธอพิมพ์ว่า \"ดีจัง ยังมีคนตอบ\" แล้วลบออก",
+            "en": "She sent me your chat as evidence. \"{lie}\"... Below it she had typed \"how nice, somebody answers\", and deleted it."
+          },
+          "who": "inspector-khem",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "...มีกล้องอีกตัวครับ ชั้นสิบเจ็ด ผมยังไม่ได้เปิดดู เพราะไม่มีใครแจ้งว่าอะไรหาย",
             "en": "...There is one more camera. Seventeen. I did not look at it, because nobody up there reported anything missing."
           },
@@ -3089,5 +3102,30 @@
       "th": "น้องส่งของเล่าว่ามีอีกคนที่ซื้อของเดิมทุกคืนตอนตีสอง ที่ร้านสะดวกซื้อหัวมุม แต่กล้องร้านไม่เคยถ่ายติดเลย",
       "en": "The rider knows somebody else who buys the same thing every night at two, in the shop on the corner. The camera there has never once caught her"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "auntie-praew",
+      "ask": {
+        "th": "ป้าไม่ได้ว่านะ แต่เมื่อคืนไฟห้องหนูเปิดทั้งคืนเลย ทำอะไรอยู่จ๊ะ",
+        "en": "Not that I mind, but your light was on all night. Doing what, dear?"
+      },
+      "ideas": [
+        {
+          "th": "เฝ้าหม้อหุงข้าวคิดบัญชี",
+          "en": "watching the rice cooker do its accounts"
+        },
+        {
+          "th": "กลัวความมืดแทนต้นไม้",
+          "en": "the plant is afraid of the dark"
+        },
+        {
+          "th": "รอดูว่าไฟจะดับเองไหม",
+          "en": "waiting to see if it goes out by itself"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

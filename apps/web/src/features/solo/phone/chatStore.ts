@@ -2,6 +2,8 @@ import { Slug, SOLO_CHAT_LIMITS, SoloChatMessage } from '@ep/contracts'
 import { z } from 'zod'
 
 const KEPT_BUBBLES = 60
+/** Where the whole cast writes. */
+export const GROUP = 'the-group'
 
 const Chats = z.object({
   threads: z.record(Slug, z.array(SoloChatMessage)),

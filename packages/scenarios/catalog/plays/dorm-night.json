@@ -2225,6 +2225,18 @@
         },
         {
           "say": {
+            "th": "เมื่อคืนก่อนมีคนบอกป้าว่า \"{lie}\" ป้าเชื่อที่ไหนล่ะ ...แต่ป้าหัวเราะไปสองวัน",
+            "en": "The other night somebody told me \"{lie}\". Believed it? No. Laughed for two days? Yes."
+          },
+          "who": "auntie-nee",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "ไม่ต้องร้องเหมียวกับป้าหรอก สามปีแล้ว ป้าได้ยินแกบ่นเรื่องนมทุกคืน",
             "en": "You needn’t meow at me. Three years I’ve listened to you complain about the milk."
           },
@@ -2998,5 +3010,30 @@
       "th": "ต้นออกไปซื้อไก่กล่องใหม่ แล้วส่งรูปมาหนึ่งรูป โต๊ะว่างหนึ่งตัว ทิชชูหนึ่งห่อ กับป้าแปดคนที่กำลังเดินเข้ามา",
       "en": "Ton goes out for a new box of chicken and sends you one photo: an empty table, a packet of tissues, and eight aunties closing in"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "auntie-nee",
+      "ask": {
+        "th": "ห้องหนูเสียงดังตอนตีหนึ่ง ทำอะไรกันลูก",
+        "en": "Your room was loud at one in the morning. What was that, dear?"
+      },
+      "ideas": [
+        {
+          "th": "ซ้อมย้ายตู้เย็น",
+          "en": "practising how to move a fridge"
+        },
+        {
+          "th": "ตุ๊กแกจัดปาร์ตี้",
+          "en": "the gecko had a party"
+        },
+        {
+          "th": "ออกกำลังกายตามคลิป",
+          "en": "a workout video"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

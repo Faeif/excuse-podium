@@ -1,12 +1,17 @@
 import { type CreatedStory, findStoryProblems, Locale, playTest, SkillId } from '@ep/contracts'
 import { type BlankCopy, blankStory } from '@ep/contracts/story-edit'
-import { runStoryTool, STORY_TOOLS } from '@ep/contracts/story-tools'
+import {
+  runStoryTool,
+  STORY_TOOLS,
+  type StoryChange,
+  type StoryToolLimits,
+} from '@ep/contracts/story-tools'
 import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { codeError } from './effectCode.ts'
 import { MAKING_TOOLS, type MakingToolName, type Workshop } from './making.ts'
-import type { PictureShelf } from './pictureLibrary.ts'
+import { type PictureShelf, thingJob } from './pictureLibrary.ts'
 
 type Changed = ReturnType<typeof runStoryTool>
 /** The stories of the person an app is connected to, and nobody else's. */
@@ -160,7 +165,7 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
         spendingAnEdit(async () => {
           const { has: hasPicture } = await desk.shelf()
           const result = await desk.change(story_id, (story) =>
-            runStoryTool(story, name, change, { hasPicture, codeError }),
+            runStoryTool(story, name, change, { hasPicture, codeError, jobOf: thingJob }),
           )
           if (!result) return refuse(NOT_FOUND)
           if (!result.ok) return refuse(`not done: ${result.why}`)
@@ -168,6 +173,64 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
         }),
     )
   }
+}
+
+/** More would be hard to put right when one of them goes wrong. */
+const STEPS_AT_ONCE = 20
+
+const Steps = z
+  .array(z.object({ tool: z.string(), input: z.record(z.string(), z.unknown()) }).strict())
+  .min(1)
+  .max(STEPS_AT_ONCE)
+
+/** Runs one tool after the other. What cannot be done is left out and explained; the rest stands. */
+function runSteps(story: CreatedStory, steps: z.infer<typeof Steps>, limits: StoryToolLimits) {
+  const done: StoryChange[] = []
+  const refused: { step: number; tool: string; why: string }[] = []
+  let now = story
+  for (const [index, { tool, input }] of steps.entries()) {
+    const result = runStoryTool(now, tool, input, limits)
+    if (!result.ok) {
+      refused.push({ step: index, tool, why: result.why })
+      continue
+    }
+    now = result.story
+    done.push(result.change)
+  }
+  return { story: now, done, refused }
+}
+
+function addManyChanges(server: McpServer, { desk }: ConnectorOptions) {
+  server.registerTool(
+    'change_many',
+    {
+      description: `Do up to ${STEPS_AT_ONCE} changes to one story in one go, in this order, and count them as one: the quick way to put in a whole cast, all scenes or all endings. tool is the name of any tool that changes a story, input is what that tool takes without story_id. A step that cannot be done is left out and explained, and the others still happen.`,
+      inputSchema: z.object({ story_id: storyId, steps: Steps }).strict(),
+      annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
+    },
+    ({ story_id, steps }) =>
+      spendingAnEdit(async () => {
+        const { has: hasPicture } = await desk.shelf()
+        let refused: ReturnType<typeof runSteps>['refused'] = []
+        let done: StoryChange[] = []
+        const result = await desk.change(story_id, (story) => {
+          const ran = runSteps(story, steps, { hasPicture, codeError, jobOf: thingJob })
+          done = ran.done
+          refused = ran.refused
+          const [change] = done.slice(-1)
+          return change
+            ? { ok: true, story: ran.story, change }
+            : { ok: false, why: refused.map(({ step, why }) => `step ${step}: ${why}`).join('; ') }
+        })
+        if (!result) return refuse(NOT_FOUND)
+        if (!result.ok) return refuse(`not done: ${result.why}`)
+        return say({
+          done,
+          ...(refused.length > 0 && { refused }),
+          left_to_do: whatIsLeft(result.story),
+        })
+      }),
+  )
 }
 
 const answered = ({ text, isError }: { text: string; isError: boolean }) =>
@@ -219,7 +282,10 @@ export function connectorServer(options: ConnectorOptions): McpServer {
     { instructions: options.instructions },
   )
   addReadingTools(server, options)
-  if (options.canEdit) addWritingTools(server, options)
+  if (options.canEdit) {
+    addWritingTools(server, options)
+    addManyChanges(server, options)
+  }
   if (options.canEdit && options.workshop) addMakingTools(server, options.workshop)
   return server
 }

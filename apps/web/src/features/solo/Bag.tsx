@@ -1,8 +1,9 @@
 import type { HeldItem, SoloTurnResponse } from '@ep/contracts'
-import { useState } from 'react'
+import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { play } from '../../sfx/sfx.ts'
+import { play, playSound } from '../../sfx/sfx.ts'
 import { ItemPicture } from '../../stage/ThingPicture.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Modal } from '../../ui/Modal.tsx'
@@ -30,6 +31,7 @@ export function Bag({
   onClose: () => void
 }) {
   const { t } = useTranslation('solo')
+  useEffect(() => playSound({ id: 'zip', power: 'soft' }), [])
   const [open, setOpen] = useState<HeldItem | null>(null)
   const items = bagOf(turn)
   const phone = open && turn.phones?.[open.id]
@@ -45,8 +47,13 @@ export function Bag({
         {t(items.length > 0 ? 'bag.hint' : 'bag.empty')}
       </p>
       <ul className="grid grid-cols-4 gap-2.5">
-        {items.map((item) => (
-          <li key={item.id}>
+        {items.map((item, index) => (
+          <motion.li
+            key={item.id}
+            initial={{ y: -30, rotate: index % 2 ? 14 : -14, opacity: 0 }}
+            animate={{ y: 0, rotate: 0, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 15, delay: index * 0.05 }}
+          >
             <button
               type="button"
               onClick={() => {
@@ -70,7 +77,7 @@ export function Bag({
               </span>
               <span className="line-clamp-2">{keepThaiWords(item.name)}</span>
             </button>
-          </li>
+          </motion.li>
         ))}
         {Array.from({ length: spare }, (_, i) => (
           <li

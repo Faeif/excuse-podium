@@ -314,6 +314,52 @@ export const FOLEY: Record<StageSoundId, Recipe> = {
       ),
     ],
   },
+  paper: {
+    level: 1.6,
+    layers: [
+      hiss('highpass', 2600, 4200, 0.16, 0.22, { attack: 0.03 }),
+      hiss('highpass', 4200, 2400, 0.2, 0.2, { at: 0.2, attack: 0.04 }),
+    ],
+  },
+  stamp: {
+    layers: [thud(150, 0, 0.8, 0.14), hiss('lowpass', 1400, 300, 0.09, 0.5, { attack: 0.002 })],
+  },
+  plop: {
+    level: 1.4,
+    layers: [{ tone: 'sine', from: 260, to: 900, for: 0.09, peak: 0.35, attack: 0.004 }],
+  },
+  chime: {
+    level: 1.3,
+    layers: [1568, 1976, 2349, 3136].map((note, i) => ding(note, i * 0.09, 0.7, 0.1)),
+  },
+  gasp: {
+    level: 1.8,
+    layers: [
+      hiss('bandpass', 700, 2300, 0.34, 0.3, { attack: 0.16, q: 1.4 }),
+      hiss('bandpass', 1100, 3000, 0.3, 0.2, { at: 0.06, attack: 0.14, q: 2 }),
+    ],
+  },
+  rewind: {
+    level: 1.4,
+    layers: [
+      { tone: 'sawtooth', from: 320, to: 1900, for: 0.55, peak: 0.05, attack: 0.03 },
+      { tone: 'square', from: 1700, to: 420, at: 0.5, for: 0.3, peak: 0.03 },
+      hiss('bandpass', 1500, 4200, 0.7, 0.12, { attack: 0.05, q: 3 }),
+    ],
+  },
+  fireworks: {
+    layers: [
+      { tone: 'sine', from: 380, to: 1500, for: 0.5, peak: 0.06, attack: 0.1 },
+      thud(110, 0.6, 0.7, 0.4),
+      hiss('highpass', 5200, 2600, 0.9, 0.16, { at: 0.64, attack: 0.01 }),
+    ],
+    times: 2,
+    every: 0.75,
+  },
+  zip: {
+    level: 1.6,
+    layers: [hiss('bandpass', 900, 3800, 0.28, 0.3, { attack: 0.02, q: 5 })],
+  },
 }
 
 const POWER = { soft: 0.45, normal: 1, strong: 1.7 } as const

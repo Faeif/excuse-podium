@@ -125,6 +125,35 @@ describe('playing a story a creator made', () => {
   })
 })
 
+describe('an old lie', () => {
+  const quoting = CreatedStory.parse({
+    ...base,
+    oldLies: [{ id: 'late', who: 'mom', ask: 'เมื่อวานไปไหน', ideas: ['ช่วยแมว'] }],
+    endings: base.endings.map((ending) => ({ ...ending, text: 'ที่แท้ก็ {lie}' })),
+  })
+  const run = async (said?: string) => {
+    const story = createdSoloStory(quoting)
+    const move = (request: Parameters<typeof playSoloTurn>[1]) =>
+      playSoloTurn(story, request, loadSoloRules(), nobody)
+    const start = await move({ kind: 'start' })
+    const before = said && { who: 'mom', ask: 'เมื่อวานไปไหน', said }
+    const state = { ...start.state, ...(before && { before }) }
+    const yard = await move({ kind: 'choice', state, option: 0 })
+    const { next, state: last } = await move({ kind: 'say', state: yard.state, text: EXCUSE })
+    return { text: next.kind === 'ending' && next.text, last }
+  }
+
+  test('is quoted in the player’s own words until the end', async () => {
+    const { text, last } = await run('ติดอยู่บนต้นมะม่วง')
+    expect(text).toBe('ที่แท้ก็ ติดอยู่บนต้นมะม่วง')
+    expect(last.before?.said).toBe('ติดอยู่บนต้นมะม่วง')
+  })
+
+  test('falls back to the writer’s idea when nobody was asked', async () => {
+    expect((await run()).text).toBe('ที่แท้ก็ ช่วยแมว')
+  })
+})
+
 describe('the rules a creator sets', () => {
   test('decide how many times the player may argue', async () => {
     const { toYard, say } = player({ rounds: 1 }, swaying(1))

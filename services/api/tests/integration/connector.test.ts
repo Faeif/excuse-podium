@@ -177,6 +177,25 @@ describe.skipIf(!isLocal)('an AI app somebody connects', { timeout: 20_000 }, ()
     })
   })
 
+  test('makes many changes in one go, and hears which of them could not be done', async () => {
+    const { token, cookie } = await connect()
+    const { story_id } = JSON.parse(
+      (await use(token, 'new_story', { locale: 'en', title: 'x' })).text,
+    )
+    const steps = [
+      { tool: 'set_story', input: { title: 'Cake' } },
+      { tool: 'remove_ending', input: { id: 'nowhere' } },
+      { tool: 'publish', input: {} },
+      { tool: 'set_story', input: { tagline: 'Who ate it' } },
+    ]
+    const { text, isError } = await use(token, 'change_many', { story_id, steps })
+    expect(isError).toBe(false)
+    expect(JSON.parse(text).refused.at(-1)).toMatchObject({ step: 2, tool: 'publish' })
+    const saved = await call(`/api/my-stories/${story_id}`, { headers: { cookie } })
+    expect(await saved.json()).toMatchObject({ draft: { title: 'Cake', tagline: 'Who ate it' } })
+    expect((await connections(cookie)).edits.used).toBe(2)
+  })
+
   test('hears why a change was refused, and that does not count', async () => {
     const { token, cookie } = await connect()
     const { story_id } = JSON.parse(

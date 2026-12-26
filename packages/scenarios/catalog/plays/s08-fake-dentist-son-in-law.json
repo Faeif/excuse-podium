@@ -2537,6 +2537,13 @@
         },
         {
           "say": {
+            "th": "เรื่องรูปถ่ายวันทำงาน แพรวรายงานผมว่า \"{lie}\" ...ผมจดไว้ในสมุดเวร",
+            "en": "About that weekday photo, Praew reported \"{lie}\"... I wrote it in the duty log."
+          },
+          "who": "dad-somsak"
+        },
+        {
+          "say": {
             "th": "ขอบันทึกไว้นะครับ ว่าผมไม่ได้พูดอะไรเลย",
             "en": "For the record: I said nothing."
           },
@@ -3339,5 +3346,30 @@
       "th": "หมอตัวจริงขอซื้อไหมขัดฟันคุณสามสิบกล่อง แล้วกระซิบว่า \"อย่าบอกคนไข้ฉันนะ\"",
       "en": "The real dentist orders thirty boxes of your floss and whispers: “Not a word to my patients”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-praew",
+      "ask": {
+        "th": "พ่อถามว่าทำไมหมอฟันโพสต์รูปตอนบ่ายวันทำงาน ตอบว่าอะไรดีคะที่รัก",
+        "en": "Dad asks why a dentist posts photos on a weekday afternoon. What do we say, darling?"
+      },
+      "ideas": [
+        {
+          "th": "คนไข้ยิ้มสวยเลยปิดเร็ว",
+          "en": "they all smiled, so I closed early"
+        },
+        {
+          "th": "ลาพักให้ฟันได้พัก",
+          "en": "teeth need holidays too"
+        },
+        {
+          "th": "รูปเก่า ฟันก็เก่า",
+          "en": "old photo, old teeth"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

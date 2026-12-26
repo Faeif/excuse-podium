@@ -2858,6 +2858,18 @@
         },
         {
           "say": {
+            "th": "ในแบบสอบถาม เถ้าแก่เขียนอาชีพเก่าไว้ว่า \"{lie}\" ดิฉันลงว่า \"ตรวจแล้ว\" มาสามปีติดกันค่ะ",
+            "en": "On the form you gave your old job as \"{lie}\". For three years I have stamped it \"verified\"."
+          },
+          "who": "auditor-ratri",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "(พลิกแฟ้มทีละหน้า) สามปีที่ผ่านมา มีคนตายเพราะมารกี่คนคะ",
             "en": "(turning the pages one by one) In the past three years, how many have been killed by demons?"
           },
@@ -3464,5 +3476,30 @@
       "th": "ใต้แก้วใบที่สองมีใบปลิวพับไว้ \"ขาดแชมป์ด่วน คืนนี้ ถนนข้าวสาร ไม่ต้องชกเป็น\" ข้างหลังมีลายมืออาทิตย์: ไปแทนข้าที",
       "en": "Under the second mug lies a folded flyer: “Champion wanted, tonight, Khaosan Road. No boxing needed.” On the back, in Arthit’s hand: “Go in my place?”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "auditor-ratri",
+      "ask": {
+        "th": "แบบสอบถามผู้ประกอบการ ข้อหก: ก่อนเปิดร้าน ท่านประกอบอาชีพใด",
+        "en": "Tavern keeper's form, item six: your occupation before this tavern?"
+      },
+      "ideas": [
+        {
+          "th": "ดูแลปราสาทให้คนรู้จัก",
+          "en": "I kept a castle for an acquaintance"
+        },
+        {
+          "th": "เลี้ยงมังกรแต่แพ้ขน",
+          "en": "bred dragons, but I was allergic"
+        },
+        {
+          "th": "เป็นที่ปรึกษาด้านความมืด",
+          "en": "consultant for darkness"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
 }
