@@ -38,6 +38,7 @@ Part two opens only after part one, with an opening for each of its endings. The
 | `s02-rainy-cafe-anonymous-notes` | `s09-rainy-bus-stop-no-show` | |
 | `s02-airport-forgotten-birthday` | `s09-last-call-gate-c9` | |
 | `s06-river-spirit-foam-krathong` | `s09-loy-krathong-wish-paper` | |
+| `s04-interview-receptionist-ceo` | `s04-exit-interview-fake-offer` | `s09-flood-wfh-hero` |
 
 | Story | Shape | Heart | Object | Leads to |
 |---|---|---|---|---|
