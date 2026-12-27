@@ -523,7 +523,7 @@ export function DefendantRecorder({
           <button
             type="button"
             onClick={() => setMode('typing')}
-            className="w-full cursor-pointer rounded-pill border-2 border-cream/25 bg-ink/80 px-4 py-2 font-body text-small font-semibold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
+            className="min-h-11 w-full cursor-pointer rounded-pill border-2 border-cream/25 bg-ink/80 px-4 py-2 font-body text-small font-semibold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
           >
             {t('voice.recorder.switchToTypeHint')}
           </button>
@@ -622,7 +622,7 @@ export function DefendantRecorder({
               cleanupCapture()
               setMode('typing')
             }}
-            className="mx-auto cursor-pointer rounded-pill border-2 border-cream/20 bg-ink/60 px-4 py-1.5 font-body text-caption font-semibold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
+            className="mx-auto min-h-11 cursor-pointer rounded-pill border-2 border-cream/20 bg-ink/60 px-4 py-1.5 font-body text-caption font-semibold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
           >
             {t('voice.recorder.micFailedSwitchType')}
           </button>
@@ -639,14 +639,14 @@ export function DefendantRecorder({
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="flex-1 cursor-pointer rounded-pill border-2 border-ink bg-marquee px-3 py-2.5 font-display text-label font-extrabold text-ink"
+              className="min-h-11 flex-1 cursor-pointer rounded-pill border-2 border-ink bg-marquee px-3 py-2.5 font-display text-label font-extrabold text-ink"
             >
               {t('voice.recorder.retryMic')}
             </button>
             <button
               type="button"
               onClick={() => setMode('typing')}
-              className="flex-1 cursor-pointer rounded-pill border-2 border-ink bg-saved px-3 py-2.5 font-display text-label font-extrabold text-ink"
+              className="min-h-11 flex-1 cursor-pointer rounded-pill border-2 border-ink bg-saved px-3 py-2.5 font-display text-label font-extrabold text-ink"
             >
               {t('voice.recorder.typeInstead')}
             </button>
@@ -670,7 +670,7 @@ export function DefendantRecorder({
             <button
               type="button"
               onClick={() => setMode('prep')}
-              className="cursor-pointer rounded-pill border border-cream/25 px-3 py-1 font-semibold hover:border-marquee hover:text-cream"
+              className="min-h-11 cursor-pointer rounded-pill border border-cream/25 px-3 py-1 font-semibold hover:border-marquee hover:text-cream"
             >
               {t('voice.recorder.backToMic')}
             </button>

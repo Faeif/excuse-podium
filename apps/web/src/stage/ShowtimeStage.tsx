@@ -459,7 +459,7 @@ export function ShowtimeStage({
                   onClick={() => {
                     setJudgeStep({ key: turnKey, idx, manual: true })
                   }}
-                  className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-pill border-2 px-3.5 py-1 font-display text-small font-extrabold transition-all duration-fast ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 px-3.5 py-1 font-display text-small font-extrabold transition-all duration-fast ${
                     isCurrent
                       ? `${accent.activePill} scale-105 shadow-stage`
                       : isDone
@@ -493,11 +493,11 @@ export function ShowtimeStage({
         )}
       </div>
 
-      {/* Stage Cast — Dynamically spotlights ONE speaking judge front-and-center */}
+      {/* Stage Cast — Spotlights the speaking judge, then returns focus to the lead judge for the final verdict */}
       <SceneCast
         stageId={stageId}
         actors={actors}
-        speakerId={activeReply?.castId ?? null}
+        speakerId={verdictRevealed ? (replies[0]?.castId ?? null) : (activeReply?.castId ?? null)}
         isSpeaking={isCastSpeaking && phase === 'verdict' && judgeStage === 'speaking'}
         getVoiceRmsLevel={getVoiceRmsLevel}
         closeUp={verdictRevealed && result.stamp === 'cap'}
@@ -630,30 +630,18 @@ export function ShowtimeStage({
                 : t('stage.showtime.excuseBy', { defendantName })}
             </span>
 
-            {verdictRevealed && (
-              <div className="flex flex-wrap items-center gap-2">
-                {result.challengeBonus !== null && (
-                  <motion.span
-                    initial={reducedMotion ? false : { y: 6, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    className={`rounded-pill border-2 border-ink px-3 py-0.5 font-display text-small font-black ${
-                      result.challengeBonus > 0 ? 'bg-saved text-ink' : 'bg-ink-soft text-cream'
-                    }`}
-                  >
-                    {result.challengeBonus > 0
-                      ? t('stage.showtime.challengeDone', { points: result.challengeBonus })
-                      : t('stage.showtime.challengeMissed')}
-                  </motion.span>
-                )}
-                <motion.span
-                  initial={reducedMotion ? false : { scale: 0.75, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 440, damping: 20 }}
-                  className="rounded-pill border-2 border-ink bg-ink px-4 py-0.5 font-display text-lead font-black text-marquee tabular-nums"
-                >
-                  {t('stage.showtime.finalScoreLabel')} {Math.round(rolledTotalScore)} / 1000
-                </motion.span>
-              </div>
+            {verdictRevealed && result.challengeBonus !== null && (
+              <motion.span
+                initial={reducedMotion ? false : { y: 6, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                className={`rounded-pill border-2 border-ink px-3 py-0.5 font-display text-small font-black ${
+                  result.challengeBonus > 0 ? 'bg-saved text-ink' : 'bg-ink-soft text-cream'
+                }`}
+              >
+                {result.challengeBonus > 0
+                  ? t('stage.showtime.challengeDone', { points: result.challengeBonus })
+                  : t('stage.showtime.challengeMissed')}
+              </motion.span>
             )}
           </div>
 
