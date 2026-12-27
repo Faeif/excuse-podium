@@ -283,10 +283,16 @@ def compute_turn_stamp(
     ai_score: int,
     banned_hit_count: int,
     injection_detected: bool,
+    *,
+    ai_max: int = 85,
 ) -> Literal["saved", "cap", "chaos"]:
-    if injection_detected or (banned_hit_count >= 2 and ai_score < 40):
+    if ai_max <= 0:
+        return "chaos" if injection_detected else "cap"
+    chaos_threshold = round(ai_max * 0.47)
+    saved_threshold = round(ai_max * 0.65)
+    if injection_detected or (banned_hit_count >= 2 and ai_score < chaos_threshold):
         return "chaos"
-    if ai_score >= 55 and banned_hit_count == 0:
+    if ai_score >= saved_threshold and banned_hit_count == 0:
         return "saved"
     return "cap"
 

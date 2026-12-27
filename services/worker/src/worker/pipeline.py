@@ -273,6 +273,7 @@ class TurnPipeline:
             ai_score=ai_score,
             banned_hit_count=len(cpu_eval.banned_hits),
             injection_detected=cpu_eval.suspicious_injection,
+            ai_max=ai_max,
         )
 
         prompt_fallbacks = {p.cast_id: p.fallback_line for p in prompts}

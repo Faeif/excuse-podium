@@ -1,3 +1,4 @@
+import { SCORE_MAX_TOTAL } from '@ep/contracts'
 import { animate, useReducedMotion } from 'motion/react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { Sticker } from '../../ui/Sticker.tsx'
@@ -54,7 +55,7 @@ export function ScoreBadge({
           </span>
           <span className="flex items-baseline gap-1.5 font-display text-mega leading-none font-black tabular-nums text-marquee">
             <span>{displayScore}</span>
-            <span className="text-heading font-extrabold text-cream/70">/ 100</span>
+            <span className="text-heading font-extrabold text-cream/70">/ {SCORE_MAX_TOTAL}</span>
           </span>
         </div>
       </div>

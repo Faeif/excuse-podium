@@ -26,7 +26,12 @@ from worker.llm.schema import (
     parse_raw_cast_reply,
     sanitize_cast_line,
 )
-from worker.scoring.deterministic import WordRule, normalize_transcript, score_deterministic
+from worker.scoring.deterministic import (
+    WordRule,
+    compute_turn_stamp,
+    normalize_transcript,
+    score_deterministic,
+)
 
 
 def test_endless_laughter_is_cut_short() -> None:
@@ -284,6 +289,13 @@ def test_deterministic_scoring_handles_cf_bypass_aliases_compounds_and_duration_
     assert score_deterministic("ok", [], [], float("nan")).m_det_score == 0.0
     assert score_deterministic("ok", [], [], 25.0).m_det_score == 0.0
     assert normalize_transcript("น\u0e4d\u0e32") == "นำ"
+
+    # Stamp thresholds scale with ai_max so 50% crowd-vote rooms can still award saved
+    assert compute_turn_stamp(55, 0, False, ai_max=85) == "saved"
+    assert compute_turn_stamp(54, 0, False, ai_max=85) == "cap"
+    assert compute_turn_stamp(36, 0, False, ai_max=50) == "saved"
+    assert compute_turn_stamp(20, 2, False, ai_max=50) == "chaos"
+    assert compute_turn_stamp(0, 0, False, ai_max=0) == "cap"
 
 
 def test_livekit_config_pins_stt_rt_v6_validates_ws_url_and_redacts_secrets() -> None:
