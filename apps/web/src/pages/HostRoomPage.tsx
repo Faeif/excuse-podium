@@ -47,21 +47,28 @@ export function HostRoomPage() {
     onEvent: direction.onEvent,
   })
 
+  const uiLocale = normalizeLocale(i18n.language)
+
   const fakeSnapshot = useMemo(() => {
-    const snapshot = buildFakeRoomSnapshot(
+    const base = buildFakeRoomSnapshot(
       roomCode,
       stageId,
       fakePhase === 'RECORD' ? 'SHOWTIME' : fakePhase === 'LIVE' ? 'PREP' : fakePhase,
     )
-    return fakePhase === 'SHOWTIME' ? { ...snapshot, recordingWindow: null } : snapshot
-  }, [roomCode, stageId, fakePhase])
+    const localized = { ...base, locale: uiLocale }
+    return fakePhase === 'SHOWTIME' ? { ...localized, recordingWindow: null } : localized
+  }, [roomCode, stageId, fakePhase, uiLocale])
 
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
+  const displaySnapshot = useMemo(
+    () => (snapshot ? { ...snapshot, locale: uiLocale } : null),
+    [snapshot, uiLocale],
+  )
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
-  const tale = useRoomStory(snapshot)
+  const tale = useRoomStory(displaySnapshot)
   const recording = Boolean(snapshot?.recordingWindow)
   const isTelling = tale.telling !== undefined
-  const stageView = stageViewFor(snapshot ?? { stageId, locale: normalizeLocale(i18n.language) })
+  const stageView = stageViewFor(displaySnapshot ?? { stageId, locale: uiLocale })
   usePreloadExpressions(stageView?.spec)
   const activeSeat = snapshot?.activeDefendantSeat ?? null
   const turnResult = useMemo(() => {
@@ -164,7 +171,7 @@ export function HostRoomPage() {
         <RoomStage
           stageId={stageId}
           stageView={stageView}
-          snapshot={snapshot}
+          snapshot={displaySnapshot}
           activePhase={activePhase}
           liveStream={liveStream}
           turnResult={turnResult}

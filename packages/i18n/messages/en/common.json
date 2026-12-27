@@ -101,6 +101,12 @@
       "stampChaosSub": "Verdict · Total chaos",
       "verdictBy": "{{castName}}'s verdict",
       "excuseBy": "{{defendantName}}'s excuse",
+      "judgingTarget": "Now judging · Defendant {{seat}}",
+      "listeningTarget": "Hearing excuse · Defendant {{seat}}",
+      "judgeStep": "Judge {{current}}/{{total}} · {{castName}}",
+      "nextJudgeCta": "Next judge →",
+      "judgeScoreLabel": "Score",
+      "finalScoreLabel": "Total score",
       "unheard": "The mic didn't catch a word",
       "footerMeta": "{{defendantName}} · Seat {{seat}} · {{seconds}}s",
       "nextCta": "Next / Vote →"

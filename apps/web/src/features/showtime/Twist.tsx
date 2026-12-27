@@ -2,6 +2,7 @@ import type { RoomSnapshot } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { twistText } from '../../content.ts'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -30,22 +31,25 @@ export function TwistCard({
     >
       <span
         aria-hidden="true"
-        className={`absolute z-10 -rotate-6 rounded-md border-4 border-ink bg-onair font-display font-black text-cream ${compact ? '-top-4 left-3 px-3 py-0.5 text-lead' : '-top-7 -left-6 px-5 py-2 text-display'}`}
+        className={`absolute z-10 -rotate-6 rounded-md border-4 border-ink bg-onair font-display font-black text-cream ${compact ? '-top-5 left-3 px-4 py-1 text-title' : '-top-7 -left-6 px-5 py-2 text-display'}`}
       >
         {t('twist.tag')}
       </span>
       <Card
         variant="paper"
-        className={`flex flex-col items-center gap-3 border-4 border-ink bg-cream! text-center text-ink shadow-offset-onair! ${compact ? 'p-5 pt-7' : 'px-12 py-10'}`}
+        className={`flex flex-col items-center border-4 border-ink bg-cream! text-center text-ink shadow-offset-onair! ${compact ? 'gap-4 px-6 pt-9 pb-8' : 'gap-4 px-12 py-10'}`}
       >
-        <Sticker id="sticker.tornado" size={compact ? 'md' : 'lg'} />
-        <p className="font-display text-label font-bold text-muted-on-cream">{t('twist.title')}</p>
-        <p
-          className={`text-balance break-words font-display font-black ${compact ? 'text-title' : 'text-hero'}`}
+        <Sticker id="sticker.tornado" size="lg" />
+        <h2
+          className={`inline-flex items-center rounded-pill border-2 border-ink bg-marquee font-display font-extrabold text-ink ${compact ? 'px-5 py-1.5 text-lead sm:text-title' : 'px-6 py-1.5 text-heading'}`}
         >
-          {text}
+          {t('twist.hint')}
+        </h2>
+        <p
+          className={`text-balance break-words font-display leading-snug font-black ${compact ? 'text-heading sm:text-display' : 'text-hero'}`}
+        >
+          {keepThaiWords(text)}
         </p>
-        <p className={compact ? 'text-small' : 'text-lead'}>{t('twist.hint')}</p>
         {secondsLeft != null && secondsTotal && (
           <div className="flex w-full items-center gap-4">
             <div className="h-3 flex-1 overflow-hidden rounded-pill bg-ink/15">

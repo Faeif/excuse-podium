@@ -1,3 +1,4 @@
+export { AudioLevelMeter, type AudioLevelMeterProps } from './AudioLevelMeter.tsx'
 export {
   Button,
   type ButtonProps,
@@ -11,6 +12,16 @@ export { Meter, type MeterProps, type MeterTone } from './Meter.tsx'
 export { Modal, type ModalProps } from './Modal.tsx'
 export { PhoneShell, type PhoneShellProps } from './PhoneShell.tsx'
 export { Pill, type PillProps, type PillTone } from './Pill.tsx'
+export {
+  ScorePaddle,
+  type ScorePaddleProps,
+  type ScorePaddleTilt,
+  SparkleBurst,
+  type SparkleBurstProps,
+  useCountUp,
+} from './ScorePaddle.tsx'
 export { StageFrame, type StageFrameProps } from './StageFrame.tsx'
 export { Sticker, type StickerProps } from './Sticker.tsx'
 export { Toast, type ToastProps, type ToastTone } from './Toast.tsx'
+export { VerdictStamp, type VerdictStampProps, type VerdictStampTone } from './VerdictStamp.tsx'
+export { WordCueCard, type WordCueCardProps, type WordCueCardTone } from './WordCueCard.tsx'

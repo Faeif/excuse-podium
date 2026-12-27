@@ -101,6 +101,12 @@
       "stampChaosSub": "คำตัดสิน · ปั่นจัด",
       "verdictBy": "{{castName}} ตัดสินแล้ว",
       "excuseBy": "{{defendantName}} แก้ตัวว่า",
+      "judgingTarget": "กำลังตัดสิน · จำเลยที่ {{seat}}",
+      "listeningTarget": "กำลังฟังข้ออ้าง · จำเลยที่ {{seat}}",
+      "judgeStep": "กรรมการ {{current}}/{{total}} · {{castName}}",
+      "nextJudgeCta": "กรรมการคนถัดไป →",
+      "judgeScoreLabel": "ให้คะแนน",
+      "finalScoreLabel": "คะแนนรวม",
       "unheard": "ไมค์ไม่ได้ยินเสียงเลย",
       "footerMeta": "{{defendantName}} · จำเลย {{seat}} · {{seconds}} วิ",
       "nextCta": "คนต่อไป / โหวต →"

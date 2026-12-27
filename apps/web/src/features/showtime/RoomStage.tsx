@@ -145,6 +145,10 @@ export function RoomStage({
                 snapshot?.players[1]?.displayName ??
                 t('pages.hostRoom.defaultDefendant')
               }
+              defendantAvatarId={
+                snapshot?.players.find((p) => p.seat === turnResult.seat)?.avatarId ??
+                snapshot?.players[1]?.avatarId
+              }
               defendantSeat={turnResult.seat}
               durationSeconds={snapshot?.rules.seconds.record ?? 15}
               believabilityPole={snapshot?.believabilityPole ?? 24}
@@ -165,7 +169,7 @@ export function RoomStage({
                 }
               })}
               reactions={liveStream.reactions}
-              onNext={fakeMode ? () => onFakePhase?.('RESULTS') : undefined}
+              onNext={fakeMode ? () => onFakePhase?.('RESULTS') : host?.skip}
             />
           )}
           {!snapshot?.recordingWindow && !fakeMode && !turnResult && (

@@ -1,10 +1,21 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import type { SharedEpisode, TurnResponse, TurnStamp } from '@ep/contracts'
-import { motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
 import { stageSpecs, stagesIn } from '../content.ts'
-import { Sticker } from '../ui/Sticker.tsx'
+import { DefendantAvatar } from '../features/showtime/BroadcastChrome.tsx'
+import { play } from '../sfx/sfx.ts'
+import {
+  LanguageSwitcher,
+  ScorePaddle,
+  type ScorePaddleTilt,
+  Sticker,
+  useCountUp,
+  VerdictStamp,
+  type VerdictStampTone,
+} from '../ui/index.ts'
 import { SceneCast } from './SceneCast.tsx'
 
 export interface ShowtimeScoreChip {
@@ -24,6 +35,7 @@ export interface ShowtimeStageProps {
   stageId?: string
   stageTitle: string
   defendantName: string
+  defendantAvatarId?: string
   defendantSeat: number
   durationSeconds: number
   believabilityPole: number
@@ -106,8 +118,50 @@ export function resolveStageBackground(
   return backdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 }
 
-/** The stamp lands after the lead has spoken and both side characters have reacted. */
-const STAMP_DELAY_S = 1.4
+/** Time the judge speaks before slamming up their score paddle. */
+const JUDGE_SPEAK_MS = 2_200
+/** How long the giant center-screen judge score pop-up holds before shrinking into its dock. */
+const PADDLE_POPUP_MS = 1_200
+/** Beat after the score paddle docks before auto-advancing to the next judge. */
+const JUDGE_AFTER_DOCK_MS = 1_500
+/** How long the grand full-screen verdict stamp holds on screen before advancing to the next defendant or results. */
+const VERDICT_HOLD_MS = 2_400
+
+const JUDGE_SPOTS = ['left', 'centre', 'right'] as const
+
+const DOCKED_PADDLE_POSITIONS: Record<
+  1 | 2 | 3,
+  readonly { posClass: string; tilt: ScorePaddleTilt }[]
+> = {
+  1: [{ posClass: 'top-1/4 right-5', tilt: 'right' }],
+  2: [
+    { posClass: 'top-1/4 left-5', tilt: 'left' },
+    { posClass: 'top-1/4 right-5', tilt: 'right' },
+  ],
+  3: [
+    { posClass: 'top-1/4 left-5', tilt: 'left' },
+    { posClass: 'top-24 left-1/2 -translate-x-1/2', tilt: 'center' },
+    { posClass: 'top-1/4 right-5', tilt: 'right' },
+  ],
+}
+
+const JUDGE_ACCENTS = [
+  {
+    border: 'border-logic',
+    pill: 'bg-logic text-cream',
+    activePill: 'border-cream bg-logic text-cream',
+  },
+  {
+    border: 'border-chaos',
+    pill: 'bg-chaos text-ink',
+    activePill: 'border-cream bg-chaos text-ink',
+  },
+  {
+    border: 'border-drama',
+    pill: 'bg-drama text-cream',
+    activePill: 'border-cream bg-drama text-cream',
+  },
+] as const
 
 const STAMP_CONFIG: Record<
   TurnStamp,
@@ -120,23 +174,23 @@ const STAMP_CONFIG: Record<
       | 'stage.showtime.stampSavedSub'
       | 'stage.showtime.stampCapSub'
       | 'stage.showtime.stampChaosSub'
-    badgeClass: string
+    tone: VerdictStampTone
   }
 > = {
   saved: {
     headlineKey: 'stage.showtime.stampSavedHeadline',
     subKey: 'stage.showtime.stampSavedSub',
-    badgeClass: 'border-ink bg-saved text-ink',
+    tone: 'saved',
   },
   cap: {
     headlineKey: 'stage.showtime.stampCapHeadline',
     subKey: 'stage.showtime.stampCapSub',
-    badgeClass: 'border-ink bg-onair text-cream',
+    tone: 'onair',
   },
   chaos: {
     headlineKey: 'stage.showtime.stampChaosHeadline',
     subKey: 'stage.showtime.stampChaosSub',
-    badgeClass: 'border-ink bg-chaos text-ink',
+    tone: 'chaos',
   },
 }
 
@@ -144,6 +198,7 @@ export function ShowtimeStage({
   stageId,
   stageTitle,
   defendantName,
+  defendantAvatarId,
   defendantSeat,
   durationSeconds,
   believabilityPole,
@@ -159,33 +214,150 @@ export function ShowtimeStage({
 }: ShowtimeStageProps) {
   const { t } = useTranslation()
   const reducedMotion = useReducedMotion()
+  const replies = result.replies
+  const turnKey = `${result.turnId}:${phase}`
+  const [judgeStep, setJudgeStep] = useState({ key: turnKey, idx: 0, manual: false })
+  const judgeIdx = judgeStep.key === turnKey ? judgeStep.idx : 0
+  const manualStepped = judgeStep.key === turnKey ? judgeStep.manual : false
+
+  const safeJudgeIdx = Math.min(judgeIdx, Math.max(0, replies.length - 1))
+  const activeReply = phase === 'verdict' ? replies[safeJudgeIdx] : replies[0]
+  const hasMoreJudges = phase === 'verdict' && safeJudgeIdx < replies.length - 1
+  const activeAccent = JUDGE_ACCENTS[safeJudgeIdx % JUDGE_ACCENTS.length] ?? JUDGE_ACCENTS[0]
+
+  // 3-beat choreography per judge: speak first -> giant score pop-up -> shrink & dock.
+  const judgePopupKey = phase === 'verdict' && activeReply ? `${turnKey}:${safeJudgeIdx}` : ''
+  const [beatState, setBeatState] = useState<{
+    key: string
+    stage: 'speaking' | 'popup' | 'docked'
+  }>({
+    key: '',
+    stage: 'speaking',
+  })
+  const judgeStage: 'speaking' | 'popup' | 'docked' = !judgePopupKey
+    ? 'speaking'
+    : reducedMotion
+      ? 'docked'
+      : beatState.key === judgePopupKey
+        ? beatState.stage
+        : 'speaking'
+
+  useEffect(() => {
+    if (!judgePopupKey || reducedMotion) return
+    if (judgeStage === 'speaking') {
+      const timer = window.setTimeout(
+        () => setBeatState({ key: judgePopupKey, stage: 'popup' }),
+        JUDGE_SPEAK_MS,
+      )
+      return () => window.clearTimeout(timer)
+    }
+    if (judgeStage === 'popup') {
+      const timer = window.setTimeout(
+        () => setBeatState({ key: judgePopupKey, stage: 'docked' }),
+        PADDLE_POPUP_MS,
+      )
+      return () => window.clearTimeout(timer)
+    }
+    if (!manualStepped && hasMoreJudges) {
+      const timer = window.setTimeout(() => {
+        setJudgeStep((prev) => ({
+          key: turnKey,
+          idx: Math.min(replies.length - 1, (prev.key === turnKey ? prev.idx : 0) + 1),
+          manual: false,
+        }))
+      }, JUDGE_AFTER_DOCK_MS)
+      return () => window.clearTimeout(timer)
+    }
+    return undefined
+  }, [
+    judgePopupKey,
+    judgeStage,
+    reducedMotion,
+    manualStepped,
+    hasMoreJudges,
+    turnKey,
+    replies.length,
+  ])
+
+  const paddleExpanded = judgeStage === 'popup'
+  const paddleDocked = judgeStage === 'docked'
+  const verdictRevealed = phase === 'verdict' && !hasMoreJudges && paddleDocked
+
+  // Grand verdict finale: slam full-screen stamp with SFX & recoil shake, hold on screen, then auto-advance.
+  const stampRevealKey = verdictRevealed ? `${turnKey}:stamp` : ''
+  const onNextRef = useRef(onNext)
+  onNextRef.current = onNext
+  const advancedTurnRef = useRef('')
+
+  useEffect(() => {
+    if (!stampRevealKey) return
+    if (!reducedMotion) {
+      play('boom')
+      play(result.stamp === 'saved' ? 'sparkle' : result.stamp === 'cap' ? 'sting' : 'boing')
+    }
+    if (!onNextRef.current || advancedTurnRef.current === stampRevealKey) return
+    const timer = window.setTimeout(() => {
+      if (advancedTurnRef.current === stampRevealKey) return
+      advancedTurnRef.current = stampRevealKey
+      onNextRef.current?.()
+    }, VERDICT_HOLD_MS)
+    return () => window.clearTimeout(timer)
+  }, [stampRevealKey, reducedMotion, result.stamp])
+
+  const rolledTotalScore = useCountUp(
+    result.aiScore,
+    540,
+    `${result.turnId}:${verdictRevealed ? 'reveal' : 'wait'}`,
+    Boolean(reducedMotion) || !verdictRevealed,
+  )
+
   const savedPct = poleToSavedPercent(believabilityPole)
   const capPct = 100 - savedPct
   const spoken = markSpokenWords(result.transcript, result.matchedMustWords, result.hitBannedWords)
   const primarySnipe = result.snipedHits[0]
-  const snipeRevealed = Boolean(primarySnipe) && phase === 'verdict'
+  const snipeRevealed = Boolean(primarySnipe) && verdictRevealed
 
   const castNamesById =
     createdEpisode &&
     Object.fromEntries(Object.entries(createdEpisode.text.cast).map(([id, c]) => [id, c.name]))
-  const leadReply = result.replies[0]
-  const sideReplies = result.replies.slice(1)
-  const actors = (phase === 'verdict' ? result.replies : result.replies.slice(0, 1)).map(
-    ({ castId, pose }) => ({
-      id: castId,
-      name: resolveCastName(castId, castNamesById),
-      pose: phase === 'verdict' ? pose : ('neutral' as const),
-      asset: createdEpisode?.cast.find(({ id }) => id === castId)?.asset,
-    }),
-  )
+  const visibleReplies = phase === 'verdict' ? replies : replies.slice(0, 1)
+  const actors = visibleReplies.map(({ castId, pose }, idx) => ({
+    id: castId,
+    name: resolveCastName(castId, castNamesById),
+    // Only the speaking judge and judges who already spoke react; waiting judges stay neutral.
+    pose: phase === 'verdict' && idx <= safeJudgeIdx ? pose : ('neutral' as const),
+    asset: createdEpisode?.cast.find(({ id }) => id === castId)?.asset,
+    spot:
+      visibleReplies.length === 1
+        ? ('centre' as const)
+        : visibleReplies.length === 2
+          ? idx === 0
+            ? ('left' as const)
+            : ('right' as const)
+          : JUDGE_SPOTS[idx],
+  }))
   const stampMeta = STAMP_CONFIG[result.stamp]
   const stageBgUrl = resolveStageBackground(stageId, createdEpisode?.backdrop)
+
+  const handleAdvanceJudge = () => {
+    setJudgeStep({
+      key: turnKey,
+      idx: Math.min(replies.length - 1, judgeIdx + 1),
+      manual: true,
+    })
+  }
 
   return (
     <motion.section
       aria-label={t('stage.showtime.stageAria')}
-      animate={snipeRevealed && !reducedMotion ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
-      transition={{ duration: 0.35 }}
+      animate={
+        !reducedMotion && verdictRevealed
+          ? { x: [0, -10, 10, -7, 7, -3, 3, 0], y: [0, 6, -5, 4, -3, 0] }
+          : snipeRevealed && !reducedMotion
+            ? { x: [0, -6, 6, -4, 4, 0], y: 0 }
+            : { x: 0, y: 0 }
+      }
+      transition={{ duration: 0.38 }}
       className="relative flex min-h-full w-full flex-col justify-between overflow-hidden bg-ink p-5 text-cream motion-reduce:transform-none"
     >
       {stageBgUrl && (
@@ -195,10 +367,10 @@ export function ShowtimeStage({
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
         />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/25 to-ink/90" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/25 to-ink/90" />
 
-      {/* Top Bar: Episode + Live Believability Pole */}
-      <header className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+      {/* Top Bar: Episode + Live Believability Pole + Language + ON AIR */}
+      <header className="relative z-20 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="font-display text-title font-black italic tracking-tight text-marquee">
             {t('app.wordmark')}
@@ -214,7 +386,7 @@ export function ShowtimeStage({
           </span>
           <div
             title={t('stage.showtime.poleTitle')}
-            className="flex h-3 w-40 overflow-hidden rounded-pill border-2 border-ink bg-ink"
+            className="flex h-3 w-36 overflow-hidden rounded-pill border-2 border-ink bg-ink sm:w-40"
           >
             <div
               className="h-full bg-onair transition-all duration-normal motion-reduce:transition-none"
@@ -233,161 +405,314 @@ export function ShowtimeStage({
           </span>
         </div>
 
-        <span className="rounded-pill bg-onair px-3 py-1 font-display text-caption font-extrabold text-cream">
-          {t('stage.showtime.onAir')}
-        </span>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher compact />
+          <span className="rounded-pill bg-onair px-3 py-1 font-display text-caption font-extrabold text-cream">
+            {t('stage.showtime.onAir')}
+          </span>
+        </div>
       </header>
 
+      {/* Defendant-on-Trial Spotlight + Final Verdict Stamp + Sequential Judge Stepper */}
+      <div className="relative z-20 mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-3 rounded-card border-2 border-marquee bg-ink/90 px-3.5 py-2 shadow-stage">
+            <DefendantAvatar
+              name={defendantName}
+              avatarId={defendantAvatarId}
+              seat={defendantSeat}
+              size="sm"
+            />
+            <div className="min-w-0">
+              <p className="font-display text-caption font-bold text-marquee">
+                {t(
+                  phase === 'verdict'
+                    ? 'stage.showtime.judgingTarget'
+                    : 'stage.showtime.listeningTarget',
+                  { seat: defendantSeat },
+                )}
+              </p>
+              <p className="truncate font-display text-title leading-tight font-black text-cream">
+                {defendantName}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {phase === 'verdict' && replies.length > 0 && (
+          <div
+            role="tablist"
+            aria-label={t('stage.showtime.stageAria')}
+            className="flex flex-wrap items-center gap-2"
+          >
+            {replies.map((reply, idx) => {
+              const name = resolveCastName(reply.castId, castNamesById)
+              const isCurrent = idx === safeJudgeIdx
+              const isDone = idx < safeJudgeIdx
+              const accent = JUDGE_ACCENTS[idx % JUDGE_ACCENTS.length] ?? JUDGE_ACCENTS[0]
+              return (
+                <button
+                  key={reply.castId}
+                  type="button"
+                  role="tab"
+                  aria-selected={isCurrent}
+                  onClick={() => {
+                    setJudgeStep({ key: turnKey, idx, manual: true })
+                  }}
+                  className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-pill border-2 px-3.5 py-1 font-display text-small font-extrabold transition-all duration-fast ${
+                    isCurrent
+                      ? `${accent.activePill} scale-105 shadow-stage`
+                      : isDone
+                        ? 'border-saved/70 bg-ink/85 text-saved hover:border-saved'
+                        : 'border-cream/25 bg-ink/70 text-cream-dim hover:border-cream/60 hover:text-cream'
+                  }`}
+                >
+                  {isCurrent && (
+                    <span className="relative flex size-2" aria-hidden="true">
+                      <span className="absolute inline-flex size-full animate-ping rounded-pill bg-current opacity-75 motion-reduce:animate-none" />
+                      <span className="relative inline-flex size-2 rounded-pill bg-current" />
+                    </span>
+                  )}
+                  <span>
+                    {idx + 1}. {name}
+                  </span>
+                  {(isDone || (isCurrent && judgeStage !== 'speaking')) && (
+                    <span
+                      className={`rounded-pill px-2 py-0.5 font-display text-caption leading-none font-black tabular-nums ${
+                        isCurrent ? 'bg-ink/90 text-marquee' : 'bg-saved/20 text-saved'
+                      }`}
+                    >
+                      {reply.score.toFixed(1)}
+                    </span>
+                  )}
+                  {isDone && <span aria-hidden="true">✓</span>}
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Stage Cast — Dynamically spotlights ONE speaking judge front-and-center */}
       <SceneCast
         stageId={stageId}
         actors={actors}
-        speakerId={leadReply?.castId ?? null}
-        isSpeaking={isCastSpeaking && phase === 'verdict'}
+        speakerId={activeReply?.castId ?? null}
+        isSpeaking={isCastSpeaking && phase === 'verdict' && judgeStage === 'speaking'}
         getVoiceRmsLevel={getVoiceRmsLevel}
-        closeUp={phase === 'verdict' && result.stamp === 'cap'}
+        closeUp={verdictRevealed && result.stamp === 'cap'}
         className="absolute inset-x-0 top-20 bottom-0"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 bg-gradient-to-t from-ink to-transparent" />
 
-      <div className="relative z-10 my-4 grid flex-1 grid-cols-1 content-start justify-between gap-4 md:grid-cols-[minmax(0,17rem)_minmax(0,17rem)] xl:grid-cols-[minmax(0,24rem)_minmax(0,24rem)] 2xl:grid-cols-[minmax(0,30rem)_minmax(0,30rem)]">
-        {phase === 'verdict' &&
-          sideReplies.slice(0, 2).map((reply, index) => (
-            <motion.div
-              key={reply.castId}
-              initial={reducedMotion ? false : { scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 22, delay: 0.4 + index * 0.5 }}
-              className="rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-stage"
-            >
-              <span
-                className={`inline-block rounded-pill px-3 py-0.5 font-display text-label font-extrabold text-ink ${
-                  index === 0 ? 'bg-chaos' : 'bg-drama'
+      {/* Docked Score Paddles framing each judge beside/above their silhouette */}
+      {phase === 'verdict' && replies.length > 0 && (
+        <div className="pointer-events-none absolute inset-0 z-20">
+          {replies.map((reply, idx) => {
+            const isDockedHere = idx < safeJudgeIdx || (idx === safeJudgeIdx && paddleDocked)
+            if (!isDockedHere) return null
+            const isCurrent = idx === safeJudgeIdx
+            const accent = JUDGE_ACCENTS[idx % JUDGE_ACCENTS.length] ?? JUDGE_ACCENTS[0]
+            const slots =
+              DOCKED_PADDLE_POSITIONS[Math.min(3, Math.max(1, replies.length)) as 1 | 2 | 3]
+            const slot = slots[idx] ?? slots[slots.length - 1]
+            if (!slot) return null
+
+            return (
+              <div
+                key={reply.castId}
+                className={`absolute transition-opacity duration-fast ${slot.posClass} ${
+                  isCurrent || verdictRevealed ? 'opacity-100' : 'opacity-85'
                 }`}
               >
-                {resolveCastName(reply.castId, castNamesById)}
-              </span>
-              <p className="mt-1 break-words font-display text-body font-bold 2xl:text-heading">
-                “{reply.line}”
-              </p>
-            </motion.div>
-          ))}
-      </div>
+                <ScorePaddle
+                  paddleId={reply.castId}
+                  label={resolveCastName(reply.castId, castNamesById)}
+                  badge={resolveCastName(reply.castId, castNamesById)}
+                  badgeClass={accent.pill}
+                  score={reply.score}
+                  scoreDelta={reply.scoreDelta}
+                  expanded={false}
+                  tilt={slot.tilt}
+                  reducedMotion={Boolean(reducedMotion)}
+                />
+              </div>
+            )
+          })}
+        </div>
+      )}
 
-      {/* Center Verdict Dialogue + Excuse + SNIPED + Stamp */}
+      {/* Giant Center-Screen Score Pop-Up that shrinks into the judge's side dock */}
+      <AnimatePresence>
+        {phase === 'verdict' && activeReply && paddleExpanded && (
+          <motion.div
+            key={`popup-backdrop-${judgePopupKey}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-ink/35 pb-24"
+          >
+            <ScorePaddle
+              key={activeReply.castId}
+              paddleId={activeReply.castId}
+              label={t('stage.showtime.judgeScoreLabel')}
+              badge={resolveCastName(activeReply.castId, castNamesById)}
+              badgeClass={activeAccent.pill}
+              score={activeReply.score}
+              scoreDelta={activeReply.scoreDelta}
+              expanded
+              reducedMotion={Boolean(reducedMotion)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Grand Full-Screen Verdict Stamp Finale — holds on screen then auto-advances */}
+      <AnimatePresence>
+        {verdictRevealed && (
+          <VerdictStamp
+            key={`grand-stamp-${stampRevealKey}`}
+            tone={stampMeta.tone}
+            headline={t(stampMeta.headlineKey)}
+            subline={t(stampMeta.subKey)}
+            meta={`${t('stage.showtime.finalScoreLabel')} ${Math.round(rolledTotalScore)} / 1000`}
+            expanded
+            autoAdvanceMs={onNext ? VERDICT_HOLD_MS : undefined}
+            reducedMotion={Boolean(reducedMotion)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Center-Bottom: Reactions + Dialogue Card */}
       <div
         aria-live="polite"
-        className="relative z-10 mx-auto flex w-full max-w-3xl flex-col 2xl:max-w-5xl gap-3"
+        className="relative z-10 mx-auto mt-auto flex w-full max-w-4xl flex-col gap-2 pt-4 2xl:max-w-5xl"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {reactions.slice(0, 6).map((r) => (
-            <span
-              key={r.id}
-              className="inline-flex items-center gap-1 rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
-            >
-              <Sticker id={r.id} size="sm" /> x{r.count}
-            </span>
-          ))}
-          {snipeRevealed && primarySnipe ? (
-            <div className="rounded-pill border-3 border-ink bg-marquee px-4 py-1 font-display text-label font-black text-ink shadow-offset-onair">
-              {t('stage.showtime.snipedBanner', {
-                bonus: primarySnipe.bonusPoints,
-                juror: jurorNamesById[primarySnipe.thrownByPlayerId] ?? t('roles.jury'),
-              })}
-            </div>
-          ) : (
-            <span />
-          )}
+        {(reactions.length > 0 || (snipeRevealed && primarySnipe)) && (
+          <div className="flex flex-wrap items-end gap-2">
+            {reactions.slice(0, 6).map((r) => (
+              <span
+                key={r.id}
+                className="inline-flex items-center gap-1 rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
+              >
+                <Sticker id={r.id} size="sm" /> x{r.count}
+              </span>
+            ))}
+            {snipeRevealed && primarySnipe && (
+              <div className="rounded-pill border-3 border-ink bg-marquee px-4 py-1 font-display text-label font-black text-ink shadow-offset-onair">
+                {t('stage.showtime.snipedBanner', {
+                  bonus: primarySnipe.bonusPoints,
+                  juror: jurorNamesById[primarySnipe.thrownByPlayerId] ?? t('roles.jury'),
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
-          {phase === 'verdict' && result.challengeBonus !== null && (
-            <motion.p
-              initial={reducedMotion ? false : { y: 16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              className={`rounded-pill border-3 border-ink px-4 py-1 font-display text-label font-black ${
-                result.challengeBonus > 0 ? 'bg-saved text-ink' : 'bg-ink-soft text-cream'
+        <div
+          className={`rounded-card border-3 bg-paper p-4 text-ink shadow-stage transition-colors duration-fast ${
+            phase === 'verdict' ? activeAccent.border : 'border-marquee'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              className={`rounded-pill px-3.5 py-0.5 font-display text-small font-extrabold ${
+                phase === 'verdict' ? activeAccent.pill : 'bg-marquee text-ink'
               }`}
             >
-              {result.challengeBonus > 0
-                ? t('stage.showtime.challengeDone', { points: result.challengeBonus })
-                : t('stage.showtime.challengeMissed')}
-            </motion.p>
-          )}
-
-          {phase === 'verdict' && (
-            <motion.div
-              initial={reducedMotion ? false : { scale: 2, rotate: -14, opacity: 0 }}
-              animate={{ scale: 1, rotate: 4, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 20, delay: STAMP_DELAY_S }}
-              className={`rounded-card border-3 px-4 py-1 text-center shadow-stage ${stampMeta.badgeClass}`}
-            >
-              <p className="font-display text-heading font-black leading-none">
-                {t(stampMeta.headlineKey)}
-              </p>
-              <p className="font-display text-micro font-bold">{t(stampMeta.subKey)}</p>
-            </motion.div>
-          )}
-        </div>
-
-        <div className="rounded-card border-3 border-logic bg-paper p-4 text-ink shadow-stage">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-pill bg-logic px-3 py-0.5 font-display text-caption font-bold text-cream">
-              {phase === 'verdict' && leadReply
-                ? t('stage.showtime.verdictBy', {
-                    castName: resolveCastName(leadReply.castId, castNamesById),
+              {phase === 'verdict' && activeReply
+                ? t('stage.showtime.judgeStep', {
+                    current: safeJudgeIdx + 1,
+                    total: replies.length,
+                    castName: resolveCastName(activeReply.castId, castNamesById),
                   })
                 : t('stage.showtime.excuseBy', { defendantName })}
             </span>
-            {phase === 'verdict' && (
-              <motion.span
-                initial={reducedMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: STAMP_DELAY_S }}
-                className="rounded-pill bg-ink px-3 py-0.5 font-display text-caption font-extrabold text-marquee"
-              >
-                {result.aiScore} / 1000
-              </motion.span>
+
+            {verdictRevealed && (
+              <div className="flex flex-wrap items-center gap-2">
+                {result.challengeBonus !== null && (
+                  <motion.span
+                    initial={reducedMotion ? false : { y: 6, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className={`rounded-pill border-2 border-ink px-3 py-0.5 font-display text-small font-black ${
+                      result.challengeBonus > 0 ? 'bg-saved text-ink' : 'bg-ink-soft text-cream'
+                    }`}
+                  >
+                    {result.challengeBonus > 0
+                      ? t('stage.showtime.challengeDone', { points: result.challengeBonus })
+                      : t('stage.showtime.challengeMissed')}
+                  </motion.span>
+                )}
+                <motion.span
+                  initial={reducedMotion ? false : { scale: 0.75, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 440, damping: 20 }}
+                  className="rounded-pill border-2 border-ink bg-ink px-4 py-0.5 font-display text-lead font-black text-marquee tabular-nums"
+                >
+                  {t('stage.showtime.finalScoreLabel')} {Math.round(rolledTotalScore)} / 1000
+                </motion.span>
+              </div>
             )}
           </div>
 
-          {phase === 'verdict' && leadReply && (
-            <p className="mt-2 break-words font-display text-heading font-black text-ink max-sm:text-body 2xl:text-display">
-              “{leadReply.line}”
-            </p>
+          {phase === 'verdict' && activeReply && (
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={activeReply.castId}
+                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.14 }}
+                className="mt-2.5 break-words font-display text-heading font-black text-ink max-sm:text-body 2xl:text-display"
+              >
+                “{activeReply.line}”
+              </motion.p>
+            </AnimatePresence>
           )}
 
-          <p
-            className={`mt-3 max-h-40 overflow-y-auto break-words rounded-md bg-ink p-3 text-cream ${
-              phase === 'excuse'
-                ? 'font-display text-heading font-bold max-sm:text-body 2xl:text-display'
-                : 'text-body 2xl:text-heading'
-            }`}
-          >
-            {spoken.length === 0 ? (
-              t('stage.showtime.unheard')
-            ) : (
-              <>
-                “
-                {spoken.map(({ start, text, mark }) =>
-                  mark === 'none' ? (
-                    <span key={start}>{text}</span>
-                  ) : (
-                    <mark
-                      key={start}
-                      className={`rounded-sm px-1 font-bold ${
-                        mark === 'banned' ? 'bg-onair text-cream' : 'bg-saved text-ink'
-                      }`}
-                    >
-                      {text}
-                    </mark>
-                  ),
-                )}
-                ”
-              </>
+          <div className="mt-3 max-h-32 overflow-y-auto rounded-md bg-ink px-3.5 py-2.5 text-cream">
+            {phase === 'verdict' && (
+              <p className="font-display text-caption font-bold text-marquee">
+                {t('stage.showtime.excuseBy', { defendantName })}
+              </p>
             )}
-          </p>
+            <p
+              className={`mt-0.5 break-words ${
+                phase === 'excuse'
+                  ? 'font-display text-heading font-bold max-sm:text-body 2xl:text-display'
+                  : 'text-body 2xl:text-lead'
+              }`}
+            >
+              {spoken.length === 0 ? (
+                t('stage.showtime.unheard')
+              ) : (
+                <>
+                  “
+                  {spoken.map(({ start, text, mark }) =>
+                    mark === 'none' ? (
+                      <span key={start}>{text}</span>
+                    ) : (
+                      <mark
+                        key={start}
+                        className={`rounded-sm px-1 font-bold ${
+                          mark === 'banned' ? 'bg-onair text-cream' : 'bg-saved text-ink'
+                        }`}
+                      >
+                        {text}
+                      </mark>
+                    ),
+                  )}
+                  ”
+                </>
+              )}
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Score Chips (with ??? Mystery Reveal) + Next CTA */}
+      {/* Bottom Score Chips (with ??? Mystery Reveal) + Next Judge / Next Defendant CTA */}
       <footer className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {scoreChips.map((chip) => (
@@ -414,14 +739,24 @@ export function ShowtimeStage({
               seconds: durationSeconds.toFixed(1),
             })}
           </span>
-          {onNext && (
+          {hasMoreJudges ? (
             <button
               type="button"
-              onClick={onNext}
+              onClick={handleAdvanceJudge}
               className="min-h-11 cursor-pointer rounded-pill border-3 border-ink bg-marquee px-5 py-2 font-display text-label font-extrabold text-ink shadow-offset-onair transition-transform duration-fast ease-pop motion-reduce:transition-none hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:shadow-none"
             >
-              {t('stage.showtime.nextCta')}
+              {t('stage.showtime.nextJudgeCta')}
             </button>
+          ) : (
+            onNext && (
+              <button
+                type="button"
+                onClick={onNext}
+                className="min-h-11 cursor-pointer rounded-pill border-3 border-ink bg-saved px-5 py-2 font-display text-label font-extrabold text-ink shadow-offset-marquee transition-transform duration-fast ease-pop motion-reduce:transition-none hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:shadow-none"
+              >
+                {t('stage.showtime.nextCta')}
+              </button>
+            )
           )}
         </div>
       </footer>
