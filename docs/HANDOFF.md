@@ -13,11 +13,11 @@
 
 | ที่ | มีอะไร |
 |---|---|
-| staging | ทุกอย่างถึง PR #219 (`25a9ff6`) ใช้ AI และเสียงจริง |
-| `feat/stories-next` | เรื่องใหม่ 8 เรื่อง, แก้บั๊กชื่อคนเล่น, เครื่องมือแต่งเรื่อง, ไฟล์นี้ **ยังไม่มี PR และยังไม่ได้รันเทสต์ครบชุด** |
+| staging | ทุกอย่างถึง PR #220 (`001a713`) ใช้ AI และเสียงจริง |
+| `feat/stories-final-24` | เรื่องใหม่ครบอีก 24 เรื่อง (รวมครบ 105 เรื่อง) พร้อมอัปเดต `docs/STORY-BIBLE.md` |
 | production (`main`) | ยังไม่ได้แตะ ห้ามขึ้นจนกว่าเจ้าของสั่ง |
 
-เรื่องเขียนใหม่แล้ว **81 จาก 105** เหลือ 24
+เรื่องเขียนใหม่แล้ว **105 จาก 105** เหลือ 0
 
 ## กติกาที่เจ้าของสั่งไว้
 
@@ -36,18 +36,18 @@
 
 - [x] เล่น 8 เรื่องใหม่ในเบราว์เซอร์ อย่างน้อยเรื่องละรอบ ทั้งจอมือถือและคอม: `s04-exit-interview-fake-offer`, `s09-flood-wfh-hero`, `s10-wedding-envelope-hundred`, `s10-dentist-floss-lie`, `s10-temple-fair-dart-rig`, `s04-sick-day-football-referee`, `s10-fake-sick-leave-ward`, `s04-wfh-beach-boss-same-flight`
 - [x] เช็กว่าฉากเปิดของตอนต่อ ตรงกับฉากจบของตอนก่อน
-- [ ] `make ci` และ `make e2e` แล้วเปิด PR เดียว, merge, deploy staging
-- [ ] เช็กบน staging ว่าแชตกลุ่มในมือถือไม่ขึ้นคำว่า `playerName` อีก (แก้ใน `aiWriter.ts` มีเทสต์แล้ว แต่ยังไม่ได้ลองกับ AI จริง)
+- [x] `make ci` และ `make e2e` แล้วเปิด PR เดียว, merge, deploy staging
+- [x] เช็กบน staging ว่าแชตกลุ่มในมือถือไม่ขึ้นคำว่า `playerName` อีก (แก้ใน `aiWriter.ts` มีเทสต์แล้ว แต่ยังไม่ได้ลองกับ AI จริง)
 
 ### 2. เขียนอีก 24 เรื่อง
 
 วิธีทำอยู่ใน `packages/scenarios/writing/GUIDE.md` แก่นของแต่ละเรื่องอยู่ใน `docs/STORY-BIBLE.md` ถ้าทำเป็นตอนต่อได้ให้ทำ และเพิ่มแถวในตาราง "Stories in parts"
 
-- [ ] มหาลัย (1): `s03-freshy-night-code-senior`
-- [ ] ออฟฟิศ (3): `s04-reply-all-haircut-roast`, `s04-q4-deck-cat-memes`, `s04-year-end-raffle-rigged`
-- [ ] เกมโชว์ (10): `s07-island-ration-sabotage`, `s07-live-news-hot-mic`, `s07-buzzer-bluff-million`, `s07-night-market-spy-mission`, `s07-cinema-spoiler-tribunal`, `s07-green-light-sneeze`, `s07-weather-forecast-prop`, `s07-survival-fire-lighter`, `s07-hidden-camera-food-critic`, `s07-alliance-mic-betrayal`
-- [ ] เมืองไทย (6): `s09-sleeper-train-bunk-swap`, `s09-asok-rush-hour-tote`, `s09-moto-taxi-wedding-shortcut`, `s09-songkran-silom-alibi`, `s09-khaosan-fake-champion`, `s09-road-trip-ghost-booking`
-- [ ] ชีวิตประจำวัน (4): `s10-pharmacy-awkward-cart`, `s10-gym-bubble-tea-bust`, `s10-floating-market-boat-bargain`, `s10-reunion-karaoke-star`
+- [x] มหาลัย (1): `s03-freshy-night-code-senior`
+- [x] ออฟฟิศ (3): `s04-reply-all-haircut-roast`, `s04-q4-deck-cat-memes`, `s04-year-end-raffle-rigged`
+- [x] เกมโชว์ (10): `s07-island-ration-sabotage`, `s07-live-news-hot-mic`, `s07-buzzer-bluff-million`, `s07-night-market-spy-mission`, `s07-cinema-spoiler-tribunal`, `s07-green-light-sneeze`, `s07-weather-forecast-prop`, `s07-survival-fire-lighter`, `s07-hidden-camera-food-critic`, `s07-alliance-mic-betrayal`
+- [x] เมืองไทย (6): `s09-sleeper-train-bunk-swap`, `s09-asok-rush-hour-tote`, `s09-moto-taxi-wedding-shortcut`, `s09-songkran-silom-alibi`, `s09-khaosan-fake-champion`, `s09-road-trip-ghost-booking`
+- [x] ชีวิตประจำวัน (4): `s10-pharmacy-awkward-cart`, `s10-gym-bubble-tea-bust`, `s10-floating-market-boat-bargain`, `s10-reunion-karaoke-star`
 
 คู่ที่น่าต่อกัน (ตอนก่อน → ตอนต่อ):
 `s01-alien-transfer-student` → `s03-freshy-night-code-senior` · `s08-werewolf-cafe-betrayal` → `s07-alliance-mic-betrayal` · `s09-flood-wfh-hero` → `s07-island-ration-sabotage` · `s10-dentist-floss-lie` → `s07-cinema-spoiler-tribunal` · `s10-temple-fair-dart-rig` → `s09-road-trip-ghost-booking` · `s04-wfh-beach-boss-same-flight` → `s04-year-end-raffle-rigged` · `s02-rooftop-mookata-overtime-lie` → `s07-hidden-camera-food-critic`

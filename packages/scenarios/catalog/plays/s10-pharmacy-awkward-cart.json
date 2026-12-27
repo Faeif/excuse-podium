@@ -1,0 +1,2294 @@
+{
+  "title": {
+    "th": "ครีมหลอดนั้นกับคนจ่ายยา",
+    "en": "The Cream Tube and the Pharmacist"
+  },
+  "tagline": {
+    "th": "แวะซื้อครีมทาเชื้อราหน้าปากซอย แต่คนหลังเคาน์เตอร์คือคนที่แอบชอบมาสามปี",
+    "en": "Buying foot cream at the corner pharmacy—and the pharmacist is your three-year crush"
+  },
+  "synopsis": {
+    "th": "สามทุ่มในร้านยาปากซอย คุณแวะซื้อครีมทาเชื้อรา แต่เภสัชกรหลังเคาน์เตอร์คือแพรวาคนที่แอบชอบมาสามปี ทุกคำเรื่องยากลายเป็นความในใจ—และเธอจำใบเสร็จคุณได้ครบ",
+    "en": "9 PM at the corner pharmacy: you slip in for foot cream and face Praewa, your three-year crush. Every word about medicine means more—and she remembers every receipt."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "pharm-praewa",
+      "name": {
+        "th": "เภสัชแพรวา",
+        "en": "Pharmacist Praewa"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "เภสัชกรสาวหน้าเนี้ยบหลังเคาน์เตอร์ร้านยาปากซอย พูดเรื่องอาการป่วยด้วยน้ำเสียงนุ่มลึกที่ฟังเหมือนกำลังพูดเรื่องหัวใจ",
+        "en": "Poised corner pharmacist whose clinical advice sounds startlingly like unspoken affection"
+      },
+      "secret": {
+        "th": "จำยาทุกตัวที่คุณซื้อตลอดสามปีได้แม่น รู้แม้กระทั่งคืนที่คุณอดนอนอ่านหนังสือหรือปวดหัว",
+        "en": "Has quietly remembered every medicine you bought for three years—she knows every night you were ill"
+      }
+    },
+    {
+      "id": "ally-mek",
+      "name": {
+        "th": "เมฆ ง่วงตลอด",
+        "en": "Sleepy Mek"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "เพื่อนร่วมหอตาปรือที่เดินตามมาซื้อยาดมแต่ช่วยปัดตะกร้าให้คุณช้าไปสามวินาที",
+        "en": "Half-asleep dorm buddy who followed you for an inhaler and fails to shield your basket in time"
+      },
+      "secret": {
+        "th": "แอบรู้มาสองปีแล้วว่าแพรวาชอบแถมวิตามินซีใส่ถุงยาคุณทุกหน้าฝน",
+        "en": "Noticed two years ago that Praewa always slips extra vitamin C into your bag every rainy season"
+      }
+    },
+    {
+      "id": "gossip-fai",
+      "name": {
+        "th": "ฝ้าย รีวิวทุกอย่าง",
+        "en": "Fai Reviews-All"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "อินฟลูเอนเซอร์แถวซอยที่ชอบหยิบของในตะกร้าคนอื่นขึ้นมาถามรีวิวกลางคิว",
+        "en": "Neighbourhood vlogger who loudly asks strangers to review whatever sits in their shopping basket"
+      },
+      "secret": {
+        "th": "จริงๆ แอบเชียร์ให้คุณกับแพรวาคุยกันดีๆ สักทีเพราะเห็นคุณเดินวนหน้าร้านมาสามปี",
+        "en": "Secretly shipping you and Praewa after watching you pace outside the pharmacy for three years"
+      }
+    },
+    {
+      "id": "aunt-nim",
+      "name": {
+        "th": "ป้านิ่ม คิวข้างหลัง",
+        "en": "Auntie Nim in Line"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ลูกค้าประจำร้านยาที่ยืนต่อคิวข้างหลังคุณ คอยให้คำปรึกษาเรื่องผิวหนังและเรื่องความรักไปพร้อมกัน",
+        "en": "Pharmacy regular behind you dispensing rash tips and romance advice in the same breath"
+      },
+      "secret": {
+        "th": "จำได้ว่าสามปีก่อนคุณมาซื้อพลาสเตอร์ให้แมวจรจัดจนแพรวายิ้มไม่หุบ",
+        "en": "Remembers you buying bandages for a stray kitten three years ago—making Praewa grin all shift"
+      }
+    },
+    {
+      "id": "rider-bank",
+      "name": {
+        "th": "แบงก์ ไรเดอร์ส่งยา",
+        "en": "Delivery Rider Bank"
+      },
+      "portrait": "cast.case.rider.neutral",
+      "about": {
+        "th": "ไรเดอร์หนุ่มอารมณ์ดีที่มารับออเดอร์หน้าร้านยาทุกคืน เห็นคุณซื้อวิตามินแก้เครียดจนจำหน้าได้",
+        "en": "Cheerful night rider picking up pharmacy orders who knows your whole stress-vitamin history"
+      },
+      "secret": {
+        "th": "เคยช่วยแพรวาส่งยาแก้ไอไปวางหน้าหอคุณตอนฝนตกหนักปีก่อน",
+        "en": "Delivered Praewa’s cough syrup to your dorm lobby during last year’s storm"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "save",
+      "label": {
+        "th": "เนียนเรื่องหลอดครีม",
+        "en": "Covering the tube"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่ออธิบายเรื่องครีมทาเชื้อราให้ดูมีระดับกลางคิวได้",
+        "en": "Rises when you smoothly talk your way around the foot-cream tube"
+      }
+    },
+    {
+      "id": "praewa",
+      "label": {
+        "th": "ภาษาใจเรื่องยา",
+        "en": "Saying what you mean"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อกล้าตอบรับความห่วงใยที่แพรวาซ่อนไว้ในคำแนะนำเรื่องยา",
+        "en": "Rises when you hear and answer the feelings inside Praewa’s medical advice"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cream-counter",
+      "name": {
+        "th": "เคาน์เตอร์ร้านยาสามทุ่ม",
+        "en": "Pharmacy Counter at 9 PM"
+      },
+      "backdrop": "backdrop.pharmacy",
+      "lines": [
+        {
+          "say": {
+            "th": "กระดิ่งหน้าร้านยาดังกรุ๊งกริ๊ง แสงไฟนีออนสีขาวสว่างจ้าเกินไปสำหรับคนที่ถือหลอด 'ครีมทาเชื้อราง่ามนิ้วเท้าสูตรเข้มข้น' อยู่ในมือ—และคนที่เงยหน้าขึ้นหลังเคาน์เตอร์คือแพรวา!",
+            "en": "The door bell chimes. Fluorescent bulbs glare far too brightly on the 'Extra-Strength Athlete’s Foot Cream' in your hand—as Praewa looks up behind the counter!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "21:05 น. · ร้านยาปากซอย",
+              "en": "9:05 PM · Corner Pharmacy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกหน้ามองหลอดสีเขียวในมือคุณตาโต) อุ๊ย!! หลอดนี้ใช้ดีไหมคะ รีวิวหน่อยสิ—ครีมทาเชื้อราสูตรเย็นใช่ไหมคะ!",
+            "en": "(peeks loudly at the green tube) Ooh!! Does that extra-cool athlete’s-foot cream work well? Quick review?!"
+          },
+          "who": "gossip-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "gossip-fai",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 62,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เพื่อนซี้ตาปรือพึมพำช้าไปสามวิ) ...เฮ้ย ซ่อนไว้ข้างหลังเร็ว พี่แพรวามองอยู่...",
+            "en": "(half-asleep three seconds late) ...Psst, hide it behind you, Praewa’s looking..."
+          },
+          "who": "ally-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-fai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมุมปากอ่อนโยนอย่างมืออาชีพขณะรับหลอดครีมไปเช็กบาร์โค้ด) ฝนตกเดินลุยน้ำอีกแล้วใช่ไหมคะ อาการคันแบบนี้ปล่อยไว้นานไม่ดีนะคะ ต้องรีบรักษา",
+            "en": "(warm professional half-smile scanning the tube) Caught in rain-soaked shoes again? Letting something linger under the surface never helps—best treat it early."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ป้านิ่มต่อคิวข้างหลังพยักหน้าขรึม) จริงลูก อาการคันกับอาการแอบชอบเหมือนกันตรงที่ยิ่งเก็บไว้ยิ่งทรมาน",
+            "en": "(Auntie Nim nods sagely in line) True, dear—rashes and crushes both get worse the longer you hide them."
+          },
+          "who": "aunt-nim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-nim",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลอดครีมสีเขียวนอนเด่นบนเคาน์เตอร์ ฝ้ายจ้องรอคำตอบ ส่วนแพรวาสบตาคุณนิ่งๆ",
+          "en": "The green tube sits front and centre. Fai grins while Praewa meets your eyes."
+        },
+        "options": [
+          {
+            "id": "buy-for-mek",
+            "label": {
+              "th": "ไม่ใช่ของฉัน! ซื้อให้เมฆ—เพื่อนคนนี้มันเดินลุยน้ำขังแล้วคันเท้าไม่กล้าซื้อเอง!",
+              "en": "Not mine! Buying it for Mek—he walked through puddles and felt too shy to ask!"
+            },
+            "next": "fork-mek-alibi",
+            "reply": {
+              "say": {
+                "th": "(ลืมตาโตเต็มที่ครั้งแรกในรอบวัน) เฮ้ย!! ฉันมาซื้อแค่ยาดมนะเว้ย!!",
+                "en": "(eyes snapping wide awake) HEY!! I only came for a menthol inhaler!!"
+              },
+              "who": "ally-mek",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "save": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "speak-coded-heart",
+            "label": {
+              "th": "ใช่ ลุยฝนมาจริงๆ... แต่บางอาการที่เป็นมาสามปี ครีมหลอดนี้ก็คงทาไม่หายหรอก",
+              "en": "Caught in the rain, yeah... though some three-year conditions no cream can cure"
+            },
+            "next": "fork-receipt-log",
+            "reply": {
+              "say": {
+                "th": "(นิ่งชะงักมือบนเครื่องสแกน ยิ้มบางๆ จนแก้มขึ้นสีนิดๆ) ...ถ้าเป็นมาสามปี ลองปรึกษาเภสัชกรหลังร้านปิดดูไหมคะ",
+                "en": "(hand pauses over the scanner, faint blush rising) ...If it’s lasted three years, maybe consult the pharmacist after closing."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "own-foot-cream",
+            "label": {
+              "th": "ใช่ ครีมทาเท้าฉันเอง! หน้าฝนกรุงเทพฯ ใครเดินไม่เปียกสิแปลก ฝ้ายอยากลองรีวิวด้วยไหม",
+              "en": "Yep, my foot cream! Find one dry sneaker in Bangkok monsoon—want to review it, Fai?"
+            },
+            "next": "fork-mek-alibi",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะชอบใจ) มั่นใจแบบนี้ค่อยสมเป็นตัวจริงหน่อยค่ะ! เดี๋ยวฝ้ายรีวิวให้ว่าซื้ออย่างมีมาด!",
+                "en": "(laughs impressed) Respect the confidence! Reviewing 'Buying Foot Cream With Dignity'!"
+              },
+              "who": "gossip-fai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 3,
+              "praewa": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "pharm-praewa",
+          "believed": {
+            "next": "fork-receipt-log",
+            "reply": {
+              "say": {
+                "th": "งั้นรอสักครู่นะคะ เดี๋ยวแพรวาจัดยาตัวอื่นให้เข้าชุดกัน—สูตรเฉพาะคนไข้ประจำสามปีค่ะ",
+                "en": "Wait one moment—putting together a set for a loyal three-year patient."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-mek-alibi",
+            "reply": {
+              "say": {
+                "th": "(อมยิ้มขำๆ) ซื้อให้เพื่อนก็ได้ค่ะ แต่ไซส์รองเท้าในประวัติคนไข้เป็นของคุณนะคะ",
+                "en": "(suppresses a smile) For your friend, sure—even if the blister-plaster size in our log is yours."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cream-tube",
+          "asset": "prop.pill-bottle",
+          "name": {
+            "th": "หลอดครีมทาเชื้อราสูตรเย็น",
+            "en": "Extra-cool foot cream tube"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กล่องสีเขียวสดตัวหนังสือโตเกินความจำเป็น แต่ข้างกล่องแพรวาเขียนวิธีใช้ด้วยลายมือประณีตว่า 'ทาบางๆ เช้า-เย็น อย่าลืมเช็ดเท้าให้แห้งนะ'",
+            "en": "Loud green box—on the side Praewa wrote neatly: 'Apply thin morning & night, dry feet well'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-mek-alibi",
+      "name": {
+        "th": "หน้าชั้นวิตามินซี",
+        "en": "By the vitamin aisle"
+      },
+      "backdrop": "backdrop.pharmacy",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรีบเดินหลบสายตาฝ้ายมาแกล้งเลือกดูวิตามินซีข้างชั้นวาง เมฆเดินตามมาขยี้ตาพร้อมถือหลอดยาดม",
+            "en": "Escaping Fai’s camera, you pretend to study vitamin C shelves as sleepy Mek shuffles over with his inhaler."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "แกโยนคดีเท้าเปียกมาให้ฉันได้ลงคอเลยนะ... แต่เมื่อกี้แกเห็นตอนพี่แพรวามองถุงยาแกไหม เขารู้ประวัติยาแกครบสามปีเลยนะเว้ย!",
+            "en": "Pinning soggy sneakers on me... Yet did you catch that? Praewa knows your entire three-year prescription history by heart!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แบงก์ไรเดอร์เดินถือถุงออเดอร์ผ่านมาแซวเบาๆ) จริงครับ ฝนตกปีก่อนพี่แพรวาฝากผมหิ้วชามะนาวกับยาแก้ไอไปวางหน้าหอคุณด้วยนะ",
+            "en": "(Rider Bank chimes in carrying an order bag) True—last rainy season Praewa paid me to drop honey-lemon and cough syrup at your dorm!"
+          },
+          "who": "rider-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-bank",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักอึ้งถือขวดวิตามินค้างไว้) ...ยาแก้ไอหน้าหอคืนนั้นไม่ได้มาจากแม่ แต่มาจากแพรวาเหรอ?!",
+            "en": "(freezes holding a vitamin jar) ...That cough syrup outside my dorm wasn’t from Mum—it was Praewa?!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "rain-window"
+      }
+    },
+    {
+      "id": "fork-receipt-log",
+      "name": {
+        "th": "ประวัติคนไข้สามปี",
+        "en": "Three years on file"
+      },
+      "backdrop": "backdrop.pharmacy",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกค้าคนอื่นเริ่มทยอยออกร้านจนเหลือคิวไม่มาก แพรวาหยิบซองวิตามินซีเม็ดฟู่ใส่ลงในถุงยาของคุณโดยไม่คิดเงินเพิ่มเหมือนทุกหน้าฝนตลอดสามปี",
+            "en": "The queue thins down. Praewa slips a complimentary tube of effervescent vitamin C into your bag—just like every rainy season for three years."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดเรียบๆ แต่น้ำเสียงอบอุ่นจนใจเต้น) มีนาคมปีแรกคุณมาซื้อพลาสเตอร์แปะแผลให้ลูกแมว ตุลาคมปีที่แล้วมาซื้อยาแก้ปวดหัวตอนตีหนึ่ง และปีนี้มาซื้อครีมทาเท้าตอนสามทุ่ม",
+            "en": "(calm voice that makes your pulse jump) March year one: plasters for a kitten. October last year: 1 AM headache pills. Tonight: 9 PM foot cream."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินจนแทบทำตะกร้าหลุดมือ) ...เภสัชกรจำลูกค้าทุกคนละเอียดขนาดนี้เลยเหรอ",
+            "en": "(nearly drops your basket blushing) ...Do pharmacists memorize every customer like that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สบตาคุณนิ่งหนึ่งวินาทีก่อนยิ้มบางๆ) เปล่าค่ะ... จำเฉพาะคนที่เดินวนหน้าร้านสามรอบก่อนกล้าเปิดประตูเข้ามา",
+            "en": "(holds your gaze one beat, smiling softly) No... only the one who paces past my window three times before pushing the door."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "rain-window"
+      }
+    },
+    {
+      "id": "rain-window",
+      "name": {
+        "th": "ฝนตกหนักหน้าร้านยา",
+        "en": "Sudden downpour outside"
+      },
+      "backdrop": "backdrop.pharmacy",
+      "lines": [
+        {
+          "say": {
+            "th": "ซ่า! ฝนห่าใหญ่เทลงมาหน้าร้านยาพอดีจนถนนปากซอยเจิ่งนอง ป้านิ่มรีบกางร่มเดินกลับก่อน ส่วนฝ้ายกับแบงก์ยืนติดฝนอยู่ใต้กันสาดหน้าร้าน",
+            "en": "Splash! A sudden monsoon downpour floods the curb. Auntie Nim hurries home under her umbrella while Fai and Rider Bank shelter beneath the awning."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาขยิบตาให้ก่อนเดินฝ่าฝน) ยาดีต้องกินให้ตรงเวลา ความรู้สึกดีก็ต้องพูดให้ตรงจังหวะนะลูก ป้ากลับก่อน!",
+            "en": "(winks stepping into the rain) Take medicine on time, speak your heart on time—goodnight, kids!"
+          },
+          "who": "aunt-nim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-nim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาวกว้างแล้วโบกมือให้คุณ) ฉันขอยืมร่มแบงก์กลับหอก่อนนะแก ปล่อยให้คนไข้กับเภสัชเขาปรึกษาอาการกันสองคน!",
+            "en": "(yawns waving goodbye) Borrowing Bank’s umbrella back to the dorm—leaving patient and pharmacist in peace!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              },
+              {
+                "who": "aunt-nim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองฝนที่สาดลงมาหน้าร้านแล้วหันกลับมาที่เคาน์เตอร์) ...เหลืออีกสิบห้านาทีร้านปิดแล้วสินะ",
+            "en": "(watches rain streak the glass, turning back to the counter) ...Fifteen minutes to closing, huh?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "quiet-aisle"
+      }
+    },
+    {
+      "id": "quiet-aisle",
+      "name": {
+        "th": "ร้านยาเงียบลงหลังสามทุ่ม",
+        "en": "Quiet aisle past nine"
+      },
+      "backdrop": "backdrop.pharmacy",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนยังตกพรำบนหลังคากันสาด เภสัชแพรวาหยิบผ้าขนหนูผืนเล็กสะอาดส่งให้คุณซับละอองฝนที่แขนเสื้อเงียบๆ",
+            "en": "Gentle rain patters on the awning as Praewa passes you a clean small towel to dab raindrops from your sleeve."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มอ่อนโยน) เดี๋ยวเป็นหวัดอีกรอบนะคะ ปีก่อนไอตั้งสองอาทิตย์จนแพรวาต้องฝากแบงก์เอาชามะนาวไปวางให้",
+            "en": "(gentle smile) Careful not to catch another cold—last year you coughed two weeks straight until I sent Bank with honey-lemon."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับผ้าขนหนูมาถือไว้ด้วยหัวใจเต้นแรง) ...ขอบคุณนะแพรวา ยาแก้ไอคืนนั้นหายไวกว่าทุกครั้งเลย",
+            "en": "(takes the towel, pulse racing) ...Thank you, Praewa—never healed faster in my life."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แบงก์โบกมือผ่านกระจกหน้าร้านพร้อมยิ้มแซว) ผมไปส่งออเดอร์ซอยหน้าก่อนนะครับ คุยกันให้เต็มที่เลย!",
+            "en": "(Bank waves past the glass grinning) Heading to the next alley—take your time!"
+          },
+          "who": "rider-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-bank",
+                "spot": "right"
+              },
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "prescription-chat"
+      }
+    },
+    {
+      "id": "prescription-chat",
+      "name": {
+        "th": "คำแนะนำการใช้ยา · สองต่อสอง",
+        "en": "Dosing Advice · Just Two"
+      },
+      "backdrop": "backdrop.pharmacy",
+      "lines": [
+        {
+          "say": {
+            "th": "ในร้านยาเงียบลงจนได้ยินเพียงเสียงฝนกระทบกันสาดและเสียงเครื่องปรับอากาศ แพรวาเขียนวิธีใช้ยาลงบนซองซิปทีละบรรทัดอย่างตั้งใจ",
+            "en": "Inside the pharmacy hushes to rain on the awning and the soft AC hum. Praewa writes careful instructions across the zip-pouch line by line."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "typing"
+              }
+            ],
+            "card": {
+              "th": "21:20 น. · ร้านยาใกล้ปิด",
+              "en": "9:20 PM · Near Closing"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นซองยาให้พร้อมถามด้วยภาษาเภสัชกรที่แฝงความหมายชัดเจน) อาการใจสั่นเวลามาหน้าร้านทุกเย็นนี่... เป็นมานานหรือยังคะ มีอาการข้างเคียงอื่นร่วมด้วยไหม",
+            "en": "(slides the pouch over, clinical phrasing hiding a warm smirk) This racing pulse whenever you walk past at dusk... how long has it lasted? Any other symptoms?"
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อวานยังบอกเพื่อนว่าแวะหน้าร้านเพราะ \"{lie}\" เองเหรอคะ แพรวาเห็นเดินผ่านตั้งสามรอบแน่ะ",
+            "en": "Told your friend yesterday you paced outside because \"{lie}\"? I saw all three laps from here."
+          },
+          "who": "pharm-praewa",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แอบชะโงกหน้าผ่านกระจกหน้าร้านยกนิ้วโป้งเชียร์เงียบๆ)",
+            "en": "(peeks through the rain-streaked glass giving a silent thumbs-up)"
+          },
+          "who": "gossip-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fai",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองซองยาในมือที่แพรวาแอบวาดรูปยิ้มเล็กๆ ตรงมุมซอง) ...อาการนี้หนักขึ้นทุกครั้งที่เห็นคนจ่ายยายิ้มเลย",
+            "en": "(spots a tiny hand-drawn smile in the corner of the pouch) ...Gets noticeably worse every time the pharmacist smiles."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวาวางปากกาลงรอฟัง 'อาการ' ของคุณด้วยแววตาอบอุ่น",
+          "en": "Praewa sets her pen down, listening closely to your 'symptoms.'"
+        },
+        "options": [
+          {
+            "id": "ask-coffee-prescription",
+            "label": {
+              "th": "ถ้าอาการนี้ต้องรักษาด้วยการชวนเภสัชกรไปกินโกโก้ร้อนหลังร้านปิด... จ่ายใบสั่งยานี้ให้ได้ไหม",
+              "en": "If the cure is hot cocoa with the pharmacist after closing... can you fill that script?"
+            },
+            "next": "fork-cocoa-walk",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างจนตาสวยโค้งเป็นพระจันทร์เสี้ยว) จ่ายให้ได้ค่ะ—แต่ต้องทานต่อเนื่องสัปดาห์ละหลายครั้งนะคะ!",
+                "en": "(smiles bright as a crescent moon) Approved—recommended dosage: multiple times a week!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-cough-syrup-truth",
+            "label": {
+              "th": "ยาแก้ไอที่วางหน้าหอเมื่อหน้าฝนปีก่อน... แพรวาฝากแบงก์เอาไปให้ใช่ไหม",
+              "en": "That cough syrup left at my dorm last monsoon... you sent Bank with it, didn’t you?"
+            },
+            "next": "fork-cocoa-walk",
+            "reply": {
+              "say": {
+                "th": "(แก้มแดงขึ้นมาทันที รีบหันไปเก็บปากกา) ...เห็นไอหนักตอนเดินผ่านร้านทุกวันค่ะ เภสัชกรที่ดีต้องดูแลคนแถวซอยสิคะ!",
+                "en": "(blushes instantly, tidying pens) ...Heard you coughing past my window all week! Professional duty!"
+              },
+              "who": "pharm-praewa",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "keep-medical-banter",
+            "label": {
+              "th": "ขอใบรับรองแพทย์ด้วยได้ไหม จะเอาไปยื่นให้ฝ้ายดูว่าฉันซื้อครีมทาเท้าอย่างมีจรรยาบรรณ!",
+              "en": "Can I get a medical note proving to Fai I bought foot cream with full dignity?"
+            },
+            "next": "fork-fai-window",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะเสียงใส) เดี๋ยวออกใบรับรอง 'คนไข้เท้าแห้งแต่ใจสั่น' ให้เลยค่ะ!",
+                "en": "(laughs brightly) Writing a certificate for 'Dry Feet, Racing Heart' right now!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 4,
+              "praewa": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "pharm-praewa",
+          "believed": {
+            "next": "fork-cocoa-walk",
+            "reply": {
+              "say": {
+                "th": "รอแพรวาปิดบัญชีห้านาทีนะคะ ฝนเริ่มซาแล้วพอดีเลย",
+                "en": "Give me five minutes to close the register—rain’s easing right on cue."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-fai-window",
+            "reply": {
+              "say": {
+                "th": "รับยาแล้วอย่าลืมทาก่อนนอนนะคะ ฝ้ายยืนรอหน้าประตูจนหนาวแล้วมั้งคะ",
+                "en": "Don’t forget to apply before bed—Fai looks chilly out there!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "dosing-pouch",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองยาลายมือแพรวา",
+            "en": "Medicine pouch in Praewa’s hand"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มุมล่างซองยาเขียนคำว่า 'กินข้าวให้ตรงเวลาด้วยนะคะ อย่าดึกบ่อย' พร้อมรูปยิ้มตัวจิ๋ว",
+            "en": "Corner note reads: 'Eat on time, stop staying up late' beside a tiny drawn smile"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-cocoa-walk",
+      "name": {
+        "th": "ปิดประตูเหล็กหน้าร้าน",
+        "en": "Rolling down the shutter"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "สามทุ่มครึ่ง แพรวาถอดเสื้อกาวน์สีขาวพาดหลังเก้าอี้แล้วหยิบร่มคันสีฟ้าออกมา คุณช่วยเธอดึงประตูเหล็กหน้าร้านลงจนสนิท",
+            "en": "9:30 PM. Praewa hangs up her white coat and picks up a sky-blue umbrella as you help pull the shop shutter closed."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "romantic",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นร่มคันสีฟ้าให้คุณช่วยถือ) ขอบคุณที่ช่วยดึงประตูนะคะ ปกติดึงคนเดียวหนักมากเลย",
+            "en": "(passes you the sky-blue umbrella) Thanks for grabbing the shutter—usually heavy solo."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แบงก์บิดมอเตอร์ไซค์ผ่านหน้าร้านแล้วยกนิ้วโป้งให้) ร้านโกโก้ปากซอยยังไม่ปิดนะครับคุณเภสัช!",
+            "en": "(Rider Bank cruises past giving a thumbs-up) Corner cocoa stall’s still open, Pharmacist!"
+          },
+          "who": "rider-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-bank",
+                "spot": "right"
+              },
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กางร่มสีฟ้าคลุมไหล่ทั้งคู่ไว้) ฝนตกคืนนี้โชคดีจังเลยเนอะ—ถึงจะเริ่มจากครีมทาเชื้อราก็เถอะ",
+            "en": "(opens the blue umbrella over both shoulders) Luckiest rainstorm ever—even if it started with foot cream."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณกับแพรวายืนอยู่ใต้ร่มสีฟ้าคันเดียวกันหน้าร้านโกโก้ร้อน",
+          "en": "Standing under one blue umbrella outside the warm cocoa cart."
+        },
+        "options": [
+          {
+            "id": "confess-three-years",
+            "label": {
+              "th": "ตลอดสามปีที่เดินเข้าร้านยา บางวันฉันไม่ได้ปวดหัว แค่แวะมาซื้อวิตามินเพราะอยากเจอเธอ",
+              "en": "Half those trips over three years I had no headache—just wanted to see you"
+            },
+            "next": "umbrella-bench",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มแก้มแดงก้มหน้ามองแก้วโกโก้) ...รู้ค่ะ เพราะไม่มีใครซื้อพลาสเตอร์สัปดาห์ละสามกล่องหรอก!",
+                "en": "(blushes smiling into her cocoa) ...Figured! Nobody goes through three boxes of bandages a week!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toast-green-tube",
+            "label": {
+              "th": "ต้องขอบคุณครีมทาเชื้อราหลอดเขียวคืนนี้เลยนะ ที่ทำให้เรากล้าคุยกันเกินเรื่องวิธีใช้ยาสักที!",
+              "en": "Gotta thank tonight’s green foot-cream tube for finally pushing us past dosage talks!"
+            },
+            "next": "umbrella-bench",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเสียงใส) เดี๋ยวเก็บหลอดเปล่าไว้เป็นที่ระลึกเลยดีไหมคะ!",
+                "en": "(laughs brightly) Should we frame the empty tube as a souvenir?!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 3,
+              "save": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "order-warm-milk",
+            "label": {
+              "th": "สั่งโกโก้ร้อนหวานน้อยสองแก้ว—ฉันจำได้ว่าแพรวาไม่ชอบหวานจัดตอนกะดึก",
+              "en": "Two warm cocoas, low sugar—remembered you skip heavy sugar on night shifts"
+            },
+            "next": "umbrella-bench",
+            "reply": {
+              "say": {
+                "th": "(ตาโตอย่างประทับใจ) จำได้ด้วยเหรอคะ... แปลว่าไม่ได้มีแค่แพรวาคนเดียวที่แอบสังเกตนะเนี่ย",
+                "en": "(eyes shining impressed) You remembered... guess I wasn’t the only one paying attention."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "blue-umbrella",
+          "asset": "prop.umbrella",
+          "name": {
+            "th": "ร่มสีฟ้าหน้าร้านยา",
+            "en": "Sky-blue pharmacy umbrella"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ร่มพับคันใหญ่พอสำหรับสองคนเดินเคียงข้างกันโดยไม่เปียกไหล่",
+            "en": "Wide folding umbrella roomy enough for two shoulders staying dry together"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-fai-window",
+      "name": {
+        "th": "ใต้กันสาดกับฝ้ายและแบงก์",
+        "en": "Under the awning with Fai"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถือถุงยาเดินออกมายืนใต้กันสาดหน้าร้านกับฝ้ายและแบงก์ ฝนเริ่มซาเหลือเพียงละอองเย็น ฝ้ายเก็บไม้เซลฟี่ลงกระเป๋าแล้วยิ้มล้อๆ",
+            "en": "Stepping under the awning with Fai and Bank as rain softens to cool mist, Fai folds away her selfie stick with a teasing grin."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องห่วงค่ะ ฝ้ายไม่ได้กดอัดคลิปตอนคุณถือหลอดครีมหรอก แค่แกล้งแซวให้กล้าคุยกับพี่แพรวาสักที! เห็นเดินวนหน้าร้านมาตั้งแต่ปีที่แล้ว!",
+            "en": "Relax—I never hit record on your foot cream! Just nudging you to finally talk to Praewa after watching you pace outside for a year!"
+          },
+          "who": "gossip-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จริงครับ พี่แพรวาเขาแอบถามผมตลอดว่าช่วงนี้คุณยังนอนดึกอยู่ไหม ลองชวนพี่เขากินโกโก้ร้านปากซอยเลย!",
+            "en": "True—Praewa always asks me if you’re still pulling all-nighters. Ask her for cocoa right now!"
+          },
+          "who": "rider-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-bank",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-fai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินมองกลับเข้าไปในกระจกร้านยา เห็นแพรวากำลังถอดเสื้อกาวน์พาดเก้าอี้) ...ทั้งซอยรู้หมดเลยสินะว่าฉันแอบชอบแพรวา",
+            "en": "(glances shyly through the glass as Praewa hangs up her coat) ...So the entire alley knew my crush already."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวาเดินถือร่มสีฟ้าเปิดประตูร้านยาออกมาเจอคุณยืนอยู่ใต้กันสาดพอดี",
+          "en": "Praewa steps out holding her sky-blue umbrella right as you wait beneath the awning."
+        },
+        "options": [
+          {
+            "id": "walk-praewa-cocoa",
+            "label": {
+              "th": "ชวนแพรวาเดินไปกินโกโก้ร้อนปากซอยด้วยกันตอนนี้เลย ถือว่าขอบคุณที่จำใบเสร็จสามปีได้!",
+              "en": "Ask Praewa to grab hot cocoa at the corner right now—thank her for three years of care!"
+            },
+            "next": "umbrella-bench",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มหวานพยักหน้าทันที) กำลังอยากกินโกโก้ร้อนพอดีเลยค่ะ ไปกันเลยไหมคะ",
+                "en": "(nods with a bright smile) Was just craving hot cocoa. Shall we?"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "thank-fai-wingman",
+            "label": {
+              "th": "หันไปขอบคุณฝ้ายกับแบงก์ก่อน แล้วกางร่มขอเดินไปส่งแพรวาถึงหน้าปากซอย!",
+              "en": "Thank wingcrew Fai and Bank, then offer to walk Praewa under the umbrella!"
+            },
+            "next": "umbrella-bench",
+            "reply": {
+              "say": {
+                "th": "ภารกิจกามเทพปากซอยสำเร็จ! เดี๋ยวฝ้ายกับแบงก์ขอตัวหายตัวไปก่อนนะคะ!",
+                "en": "Alley Cupid mission complete—Bank and I are vanishing!"
+              },
+              "who": "gossip-fai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 3,
+              "praewa": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "show-dry-sneakers",
+            "label": {
+              "th": "โชว์ว่าเดินระวังไม่เหยียบแอ่งน้ำแล้ว จะได้ไม่ต้องมาซื้อครีมทาเชื้อราหลอดที่สอง!",
+              "en": "Carefully dodge every puddle so you never need a second tube of foot cream!"
+            },
+            "next": "umbrella-bench",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเบาๆ) ถึงไม่ได้ซื้อครีม แวะมาซื้อวิตามินหรือมาทักทายเฉยๆ ก็ได้นะคะ",
+                "en": "(laughs softly) Even without foot cream, you’re allowed to drop by just to say hi."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 3,
+              "save": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cocoa-cart",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "แก้วโกโก้ร้อนปากซอย",
+            "en": "Corner-stall hot cocoa"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "โกโก้ร้อนควันฉุยหอมหวานอ่อนๆ วางคู่ถุงยาหลอดครีมสีเขียวบนโต๊ะเล็กใต้กันสาด",
+            "en": "Steaming mild-sweet cocoa resting beside a green foot-cream pouch under the awning"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "umbrella-bench",
+      "name": {
+        "th": "หน้าร้านโกโก้สี่ทุ่ม",
+        "en": "Cocoa bench at 10 PM"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่ทุ่มตรง ฝนหยุดสนิทเหลือเพียงแสงไฟถนนสะท้อนผิวน้ำบนทางเท้า คุณกับแพรวานั่งจิบโกโก้ร้อนข้างกันโดยไม่มีคำศัพท์ทางการแพทย์มาคั่นกลางอีกต่อไป",
+            "en": "10:00 PM. Rain stops, leaving streetlights gleaming across wet pavement. You and Praewa sip hot cocoa side by side without a single medical metaphor left between you."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "romantic",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ประคองแก้วโกโก้ร้อนยิ้มสบายใจ) คืนนี้เป็นคืนที่เลิกงานแล้วอุ่นที่สุดในรอบสามปีเลยค่ะ",
+            "en": "(cupping warm cocoa happily) Warmest end of a shift in three whole years."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้ามือถือคุณจากหอพัก) เป็นไงบ้างเพื่อน ยาแก้ใจสั่นออกฤทธิ์ดีไหม ฉันเตรียมรองเท้าแตะแห้งไว้ให้แล้วนะ!",
+            "en": "(texts from the dorm) How’s the racing-pulse remedy working? Left dry flip-flops by the door!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มวางถุงยาลงข้างแก้วโกโก้) ขอบคุณที่จำใบเสร็จยาทุกใบของฉันตลอดสามปีนะแพรวา",
+            "en": "(smiles setting the pouch beside the cocoa) Thanks for remembering every receipt for three years, Praewa."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "puddle-sidewalk"
+      }
+    },
+    {
+      "id": "puddle-sidewalk",
+      "name": {
+        "th": "ทางเท้าเปียกฝนข้างร้านยา",
+        "en": "Wet pavement past the shop"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับแพรวาลุกเดินช้าๆ ไปตามทางเท้าที่ยังสะท้อนไฟสีส้มของป้ายร้านยา แบงก์จอดมอเตอร์ไซค์ส่งยิ้มให้จากปากซอยก่อนบิดออกไปส่งออเดอร์รอบดึก",
+            "en": "You and Praewa stroll slowly down pavement shimmering with orange pharmacy neon as Bank nods from his scooter before zipping off on a late order."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "romantic",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ มองรองเท้าผ้าใบของคุณ) คราวนี้เดินหลบแอ่งน้ำเก่งขึ้นตั้งเยอะนะคะ สมแล้วที่เภสัชกรกำชับทุกหน้าฝน",
+            "en": "(chuckles eyeing your sneakers) Dodging every single puddle tonight—guess my rainy-season lectures finally worked."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มชี้ไปที่ซองยาในมือ) ก็กลัวพรุ่งนี้ไม่มีข้ออ้างเดินเข้าร้านยาอีก—แต่ตอนนี้รู้แล้วว่าไม่ต้องรอให้เท้าเปียกก็แวะมาได้",
+            "en": "(grins lifting the medicine pouch) Used to worry I’d run out of excuses to walk in—turns out dry shoes work just fine."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาสบตาคุณใต้ไฟถนนด้วยรอยยิ้มอ่อนโยน) แวะมาได้ทุกวันเลยค่ะ ร้านยาเปิดถึงสามทุ่มครึ่ง ส่วนคนจ่ายยารอเจออยู่หลังเคาน์เตอร์เสมอ",
+            "en": "(meets your eyes beneath the warm streetlight) Drop by any day—shop closes at nine-thirty, and the pharmacist is always right behind the counter."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "alley-lamp"
+      }
+    },
+    {
+      "id": "alley-lamp",
+      "name": {
+        "th": "เสาไฟหน้าปากซอย",
+        "en": "Under the Corner Streetlamp"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้เสาไฟสีส้มหน้าปากซอย ละอองฝนที่เกาะใบหูกวางหยดลงแอ่งน้ำเป็นวงกลมเบาๆ คุณกับแพรวาหยุดยืนมองถนนที่เงียบสงบหลังฝนซาโดยไม่มีใครรีบเดินหนี",
+            "en": "Beneath the amber corner streetlamp, raindrops drip from overhanging leaves into calm puddles. Neither you nor Praewa rushes to step away."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ ยกนิ้วแตะถุงยาในมือคุณ) ป้านิ่มกับแบงก์คงแอบยิ้มกันทั้งซอยแล้วนะคะเนี่ย สามปีที่ผ่านมาแพรวารอลุ้นอยู่ทุกหน้าฝนเลยว่าเมื่อไหร่คุณจะยอมคุยเกินเรื่องวิธีใช้ยา",
+            "en": "(laughs softly tapping your pouch) Auntie Nim and Bank must be grinning up the whole lane. Every rainy season for three years I wondered when you’d talk past dosage directions."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินพลางก้มมองถุงยาหลอดสีเขียว) ถ้ารู้ว่าครีมทาเชื้อราหลอดเดียวได้ผลเร็วขนาดนี้ ฉันคงแกล้งเดินลุยน้ำขังตั้งแต่ปีแรกแล้ว",
+            "en": "(grins glancing down at the green-tube pouch) Had I known one tube of foot cream worked this fast, I’d have splashed through puddles year one."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาหยีส่ายหน้าอย่างเอ็นดู) ไม่ต้องเดินลุยน้ำให้เท้าเปียกแล้วค่ะ เดี๋ยวคนจ่ายยาเป็นห่วง แค่เดินมาช่วยดึงประตูเหล็กตอนสามทุ่มก็พอ",
+            "en": "(shakes her head warmly) No more soaked sneakers—makes your pharmacist worry. Just show up to roll the shutter at nine."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "night-street-close"
+      }
+    },
+    {
+      "id": "night-street-close",
+      "name": {
+        "th": "หน้าปากซอยก่อนแยกกัน",
+        "en": "Corner goodbye at 10:15"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "อากาศหลังฝนเย็นสดชื่น แพรวารับร่มสีฟ้าคืนพลางยิ้มตาเป็นประกายก่อนถามคำถามสุดท้ายของคืนนี้",
+            "en": "Cool post-rain air drifts down the lane. Praewa takes her blue umbrella back, eyes sparkling with one last question."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "22:15 น. · ปากซอยหลังฝนซา",
+              "en": "10:15 PM · After the Rain"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นในฐานะเภสัชกรประจำซอย... พรุ่งนี้เย็นคุณคนไข้จะนัดมาตรวจติดตามอาการตอนกี่โมงดีคะ",
+            "en": "As your neighbourhood pharmacist... what time shall I book tomorrow’s follow-up check?"
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ป้านิ่มเดินจูงหมาผ่านมาโบกมือแซวไกลๆ) อย่าลืมทายาแล้วรีบเข้านอนนะทั้งสองคน!",
+            "en": "(Auntie Nim walks her dog past waving) Apply your cream and sleep tight, you two!"
+          },
+          "who": "aunt-nim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-nim",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งสติกเกอร์รูปหัวใจรัวๆ เข้าแชต) ลุ้นจนมือสั่นแล้วค่ะพี่ ตอบให้ปังไปเลย!",
+            "en": "(floods chat with heart stickers) Waiting on the reply—stick the landing!"
+          },
+          "who": "gossip-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวายิ้มรอฟังคำตอบใต้ไฟถนนหลังฝนซา",
+          "en": "Praewa smiles beneath the streetlight waiting for your answer."
+        },
+        "options": [
+          {
+            "id": "book-every-evening",
+            "label": {
+              "th": "ขอนัดสามทุ่มตรงพรุ่งนี้—ไม่ซื้อครีมแล้ว แต่อยากมาช่วยดึงประตูเหล็กแล้วไปกินโกโก้ด้วยกัน!",
+              "en": "Book me at 9 PM tomorrow—no foot cream, just rolling your shutter and grabbing cocoa!"
+            },
+            "next": "after-rain-home",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มหวานจนแทบละลาย) ลงคิววีไอพีไว้ให้ตลอดปีเลยค่ะ เจอกันพรุ่งนี้สามทุ่มตรงนะ!",
+                "en": "(melts into a bright smile) VIP slot booked all year—see you at nine sharp!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "praewa",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "buy-vitamin-excuse",
+            "label": {
+              "th": "พรุ่งนี้จะแวะไปซื้อวิตามินซีเพิ่ม—ส่วนเรื่องหัวใจขอฝากให้เภสัชกรคนเดิมดูแลต่อนะ!",
+              "en": "Dropping by for vitamin C tomorrow—and leaving my heart in the same pharmacist’s care!"
+            },
+            "next": "after-rain-home",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเบาๆ พยักหน้า) วิตามินซีเต็มชั้นรออยู่แล้วค่ะ ฝันดีนะคะ!",
+                "en": "(chuckles nodding warmly) Vitamin C fully stocked—sweet dreams!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 3,
+              "save": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "jokingly-review-fai",
+            "label": {
+              "th": "เดี๋ยวพรุ่งนี้พาฝ้ายมารีวิว 'ร้านยาที่จ่ายยาแม่นและเภสัชใจดีที่สุดในซอย' ให้ร้านดังเลย!",
+              "en": "Bringing Fai tomorrow to review 'Best Alley Pharmacy & Kindest Pharmacist'!"
+            },
+            "next": "after-rain-home",
+            "reply": {
+              "say": {
+                "th": "ร้านดังไม่ว่าค่ะ แต่อย่าให้ฝ้ายเอาหลอดครีมสีเขียวขึ้นปกคลิปนะคะ!",
+                "en": "Love the promo—just keep the green foot-cream tube off the thumbnail!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-mek-again",
+            "label": {
+              "th": "เอ่อ พรุ่งนี้ถ้าเมฆคันเท้าอีกค่อยแวะมานะ ไปก่อนนะ บ๊ายบาย!",
+              "en": "Uh, if Mek’s feet itch again tomorrow I’ll swing by—gotta dash, bye!"
+            },
+            "next": "after-rain-home",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มส่ายหน้าเอ็นดู) ฝากดูแลเท้าคุณเมฆด้วยนะคะคนขี้อาย!",
+                "en": "(shakes her head fondly) Take good care of Mek’s feet then, shy one!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": -3,
+              "save": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "pharm-praewa",
+          "believed": {
+            "next": "after-rain-home",
+            "reply": {
+              "say": {
+                "th": "เดินกลับหอระวังแอ่งน้ำนะคะ เดี๋ยวถึงห้องแล้วทักมาบอกด้วยนะ",
+                "en": "Dodge the puddles on your way home—text me when you make it in."
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "praewa": 2,
+              "save": 2
+            }
+          },
+          "doubted": {
+            "next": "after-rain-home",
+            "reply": {
+              "say": {
+                "th": "ราตรีสวัสดิ์ค่ะ อย่าลืมเช็ดเท้าให้แห้งก่อนนอนนะคะ!",
+                "en": "Goodnight—don’t forget to dry your feet before bed!"
+              },
+              "who": "pharm-praewa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "receipt-three-yr",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จยาหลอดครีมสีเขียว",
+            "en": "Receipt for the green cream"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ใบเสร็จสั้นๆ ที่กลายเป็นจุดเริ่มต้นของการคุยกันแบบไม่ต้องแอบเดินวนหน้าร้านอีกต่อไป",
+            "en": "A short paper receipt that finally ended three years of pacing past the window"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "after-rain-home",
+      "name": {
+        "th": "ทางเดินกลับหอหลังฝน",
+        "en": "Walk home after rain"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเดินฮัมเพลงเบาๆ กลับหอพักพร้อมซองยาลายมือแพรวาในมือ ถนนหลังฝนสะท้อนไฟสีส้มอุ่นและคืนนี้รองเท้าผ้าใบก็ไม่เหยียบแอ่งน้ำสักหยด",
+            "en": "You walk home humming softly clutching Praewa’s handwritten pouch, streetlights glowing over wet tiles—not a single puddle stepped in."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนถือผ้าขนหนูรอหน้าหอแล้วยิ้มกวน) หน้าบานมาตั้งแต่ปากซอยเลยนะเพื่อน ครีมทาเชื้อรามันออกฤทธิ์ถึงหัวใจเลยเหรอ!",
+            "en": "(waiting by the dorm door grinning) Beaming from the corner! Did foot cream cure your heart too?!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มชูซองยาที่มุมซองมีรูปยิ้มตัวจิ๋ว) ขอบใจที่ยอมรับผิดแทนเรื่องเท้าเปียกนะเมฆ พรุ่งนี้เลี้ยงข้าวเช้าเลย!",
+            "en": "(lifts the pouch with the tiny drawn smile) Thanks for taking the soggy-feet blame, Mek—breakfast’s on me!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะง่วงๆ เดินนำเข้าประตูหอ) ขอข้าวต้มหมูใส่ไข่ลวกสองฟองนะเพื่อน ค่าเสียหายฐานโดนกล่าวหาว่าเท้าเหม็นกลางร้านยา!",
+            "en": "(chuckles sleepily pushing open the dorm door) Pork porridge with two soft eggs—fair compensation for getting framed at the counter!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "morning-receipt"
+      }
+    },
+    {
+      "id": "morning-receipt",
+      "name": {
+        "th": "ซองยาบนโต๊ะข้างเตียง",
+        "en": "Medicine pouch by the lamp"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนเข้านอน คุณวางซองยาลายมือแพรวาไว้ข้างโคมไฟหัวเตียง รูปยิ้มตัวจิ๋วตรงมุมซองทำให้คืนฝนตกอบอุ่นขึ้นทันตา",
+            "en": "Before sleep, you rest Praewa’s handwritten pouch beside your bedside lamp. That tiny corner smile warms the whole rainy night."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้าแชตพร้อมรูปหัวใจ) ยินดีด้วยนะคะคนไข้ประจำ! พรุ่งนี้สามทุ่มตรงห้ามเดินวนหน้าร้านอีกนะ!",
+            "en": "(texts with hearts) Congrats, regular patient! Tomorrow at nine sharp, walk straight through that door!"
+          },
+          "who": "gossip-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนมาจากอีกเตียงอย่างง่วงๆ) อย่าลืมทายาเท้าก่อนนอนด้วยนะแก เดี๋ยวพี่แพรวาดุ!",
+            "en": "(calls sleepily from the other bed) Don’t forget to put on that cream before bed or Praewa will scold you!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มปิดโคมไฟหัวเตียงอย่างสบายใจที่สุด) ฝันดีนะเมฆ พรุ่งนี้สามทุ่มตรงไม่สายแน่นอน",
+            "en": "(switches off the lamp smiling) Night, Mek—nine sharp tomorrow, guaranteed."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "pharm-praewa",
+    "backdrop": "backdrop.pharmacy"
+  },
+  "endings": [
+    {
+      "id": "nine-pm-shutter",
+      "title": {
+        "th": "นัดดึงประตูเหล็กสามทุ่มตรง",
+        "en": "Nine-Sharp Shutter Date"
+      },
+      "text": {
+        "th": "ตั้งแต่คืนฝนตกนั้น ทุกสามทุ่มตรงคุณไม่ต้องหาข้ออ้างซื้อพลาสเตอร์หรือวิตามินอีกต่อไป คุณแวะไปช่วยแพรวาดึงประตูเหล็กหน้าร้านยาแล้วเดินกางร่มสีฟ้าไปกินโกโก้ร้อนปากซอยด้วยกัน ป้านิ่มกับแบงก์แซวทุกเย็นว่า 'คู่นี้เริ่มต้นจากครีมทาเชื้อราสูตรเย็น' และแพรวาก็ยังเก็บใบเสร็จใบแรกเมื่อสามปีก่อนไว้ในกระเป๋าสตางค์เสมอ",
+        "en": "After that rainy evening, you never invent an excuse for bandages again. Every night at nine sharp you help Praewa roll down the shutter and share hot cocoa at the corner. Auntie Nim and Bank tease that romance started with extra-cool foot cream—and Praewa still keeps your very first receipt from three years ago."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นแก้วโกโก้ร้อนให้คุณใต้ร่มสีฟ้า) คนไข้วีไอพีมาตรงเวลาเป๊ะเลยนะคะวันนี้",
+            "en": "(hands you warm cocoa under the blue umbrella) My VIP patient arrives right on schedule."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นไหมครับ ผมบอกแล้วว่าโกโก้ปากซอยอร่อยกว่ายาแก้ไอตั้งเยอะ!",
+            "en": "Told you corner cocoa beats cough syrup every time!"
+          },
+          "who": "rider-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-bank",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["book-every-evening"]
+      },
+      "backdrop": "backdrop.pharmacy"
+    },
+    {
+      "id": "vitamin-daily-visit",
+      "title": {
+        "th": "ลูกค้าประจำวิตามินซี",
+        "en": "Daily Vitamin-C Regular"
+      },
+      "text": {
+        "th": "คุณเลิกเดินวนสามรอบหน้าร้านยาแล้วเดินเปิดประตูเข้าไปทักทายแพรวาตรงๆ ทุกสัปดาห์ แพรวาจัดชุดวิตามินและเขียนรูปยิ้มตัวจิ๋วลงบนซองให้ไม่เคยขาด เมฆสบายใจที่ไม่ต้องโดนโยนความผิดเรื่องเท้าเปียกอีก และความสัมพันธ์ของทั้งคู่ก็ค่อยๆ เติบโตอย่างอบอุ่นตลอดหน้าฝน",
+        "en": "No more pacing three laps outside—you walk straight through the pharmacy door every week. Praewa draws tiny smiles on every vitamin pouch, Mek’s feet stay cleared of false charges, and your evenings grow warmer all season."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้ไม่ได้มาซื้อครีมแล้วใช่ไหมคะ แพรวาชงชามะนาวอุ่นๆ เผื่อไว้ให้แล้วค่ะ",
+            "en": "No foot cream today? Brewed you warm honey-lemon just in case."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-mek",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของผมขอยาดมหนึ่งหลอดเหมือนเดิมครับพี่แพรวา!",
+            "en": "Still just one inhaler for me, Praewa!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["buy-vitamin-excuse"]
+      },
+      "backdrop": "backdrop.pharmacy"
+    },
+    {
+      "id": "alley-pharmacy-hit",
+      "title": {
+        "th": "รีวิวร้านยาใจดีประจำซอย",
+        "en": "Five-Star Alley Pharmacy"
+      },
+      "text": {
+        "th": "คลิปของฝ้ายเรื่อง 'ร้านยาปากซอยที่จ่ายยาแม่นและจำลูกค้าได้สามปี' ดังระเบิดจนลูกค้าแน่นร้านทุกเย็น คุณเลยต้องแวะไปช่วยแพรวาจัดคิวและหยิบวิตามินหลังเลิกเรียนเกือบทุกวัน แถมป้านิ่มได้ออกกล้องเป็นพรีเซนเตอร์กิตติมศักดิ์ประจำซอยด้วย",
+        "en": "Fai’s glowing video about the kind pharmacist who remembers three years of receipts packs the shop every evening—so you gladly drop by to help Praewa manage the queue while Auntie Nim stars as neighbourhood spokesperson."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ยอดวิวสองล้านแล้วค่ะพี่แพรวา! ป้านิ่มกลายเป็นดาวติ๊กต็อกประจำซอยไปแล้ว!",
+            "en": "Two million views, Praewa! Auntie Nim is officially our alley TikTok star!"
+          },
+          "who": "gossip-fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-fai",
+                "spot": "right"
+              },
+              {
+                "who": "pharm-praewa",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยาดีต้องกินตรงเวลา ความรักก็เหมือนกันจ้ะแฟนคลับทุกคน!",
+            "en": "Take your meds on time, speak your love on time, followers!"
+          },
+          "who": "aunt-nim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-nim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["jokingly-review-fai"]
+      },
+      "backdrop": "backdrop.pharmacy"
+    },
+    {
+      "id": "dignified-foot-cream",
+      "title": {
+        "th": "ซื้อครีมทาเท้าอย่างมีมาด",
+        "en": "Dignity in Aisle Three"
+      },
+      "text": {
+        "th": "ไหวพริบสุดนิ่งของคุณทำให้การซื้อครีมทาเชื้อราหน้าคนที่แอบชอบไม่กลายเป็นหายนะ แถมยังได้เดินกางร่มคุยเล่นกับแพรวาอย่างสบายใจ แบงก์กับเมฆยกให้คุณเป็นตำนานคนคูลแห่งปากซอยที่พลิกหลอดสีเขียวให้เป็นสะพานรักได้",
+        "en": "Your cool composure turns buying foot cream in front of your crush into effortless banter under a shared umbrella. Bank and Mek crown you alley legend for turning a loud green tube into a bridge to romance."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ซื้อครีมทาเชื้อรายังไงให้ได้ไปกินโกโก้กับเภสัชกร สอนผมบ้างสิครับพี่!",
+            "en": "Turning foot cream into a cocoa date—teach me your ways!"
+          },
+          "who": "rider-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "rider-bank",
+                "spot": "left"
+              },
+              {
+                "who": "ally-mek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สูตรลับคือต้องโยนความผิดให้เพื่อนก่อนหนึ่งทีใช่ไหมแก!",
+            "en": "Step one: blame your sleepy roommate first!"
+          },
+          "who": "ally-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "save",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.pharmacy"
+    },
+    {
+      "id": "shy-dash-home",
+      "title": {
+        "th": "วิ่งหนีพร้อมคดีเท้าเมฆ",
+        "en": "Shy Retreat for Mek’s Feet"
+      },
+      "text": {
+        "th": "ความเขินทำเอาคุณเผลอโบกมือวิ่งกลับหอทิ้งท้ายด้วยข้ออ้าง 'เท้าเมฆ' อีกรอบ แต่พอเดินถึงหอก็เห็นข้อความจากแพรวาเด้งเข้ามือถือว่า 'พรุ่งนี้ถ้าคุณเมฆไม่คันเท้า เจ้าตัวก็แวะมากินโกโก้เองได้นะคะ' ทำเอาคุณยิ้มเขินจนนอนไม่หลับทั้งคืน",
+        "en": "Shyness sends you bolting home citing 'Mek’s feet' one more time—until a text from Praewa chimes as you reach the dorm: 'Even if Mek’s feet heal, you’re welcome to grab cocoa yourself tomorrow.' You grin awake half the night."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้ามือถือพร้อมสติกเกอร์แก้วโกโก้) พรุ่งนี้สามทุ่มร้านปิดนะคะ ถ้ากล้าเดินเข้ามาไม่ต้องถือหลอดครีมก็ได้ค่ะ",
+            "en": "(texts with a cocoa sticker) Shop closes at nine tomorrow—feel free to walk in without foot cream."
+          },
+          "who": "pharm-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "voice": {
+              "tone": "warm",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นอนกอดหมอนยิ้มเขินอยู่บนเตียง) ...พรุ่งนี้สามทุ่มตรง จะไม่วิ่งหนีแล้วแน่นอน",
+            "en": "(hugs pillow grinning) ...Nine sharp tomorrow. Zero running away."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.pharmacy"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ร้านยา",
+        "en": "pharmacy"
+      },
+      {
+        "th": "ครีม",
+        "en": "cream"
+      },
+      {
+        "th": "เภสัช",
+        "en": "pharmacist"
+      },
+      {
+        "th": "ฝนตก",
+        "en": "rain"
+      },
+      {
+        "th": "โกโก้",
+        "en": "cocoa"
+      },
+      {
+        "th": "วิตามิน",
+        "en": "vitamin"
+      }
+    ],
+    "banned": [
+      {
+        "th": "สกปรก",
+        "en": "dirty"
+      },
+      {
+        "th": "น่าเกลียด",
+        "en": "gross"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "อาย",
+        "en": "ashamed"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "nine-pm-shutter": {
+      "th": "รับฟังภาษาใจในคำแนะนำของแพรวาและนัดช่วยปิดร้านกินโกโก้ด้วยกัน",
+      "en": "Hear the heart behind Praewa’s pharmacy advice and book your 9 PM shutter date"
+    },
+    "vitamin-daily-visit": {
+      "th": "เปิดใจคุยกับแพรวาอย่างสุภาพและสานต่อความสัมพันธ์หลังฝนซา",
+      "en": "Speak honestly with Praewa and keep visiting without hiding behind excuses"
+    },
+    "alley-pharmacy-hit": {
+      "th": "ชวนฝ้ายทำคลิปรีวิวร้านยาสุดน่ารักจนได้ไปช่วยงานแพรวาบ่อยๆ",
+      "en": "Turn Fai’s vlog into a warm shout-out that brings you back to help Praewa"
+    },
+    "dignified-foot-cream": {
+      "th": "เอาตัวรอดจากหลอดครีมสีเขียวด้วยความมั่นใจจนได้รอยยิ้มจากแพรวา",
+      "en": "Handle the awkward foot-cream purchase with charm and steady humour"
+    },
+    "shy-dash-home": {
+      "th": "เขินจนรีบชิ่งกลับหอด้วยข้ออ้างเดิม",
+      "en": "Bolt home shyly behind the same Mek excuse"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-scholarship-volunteer-hours",
+    "line": {
+      "th": "พ้นคืนฝนตกไม่กี่วัน ถึงคิวออกทริปตรวจชั่วโมงจิตอาสากับอาจารย์ผู้ประเมินทุน—ที่ทุกกิโลเมตรพาความจริงเรื่องวัดใกล้เข้ามาทุกที",
+      "en": "Days later comes a road trip with the scholarship examiner verifying your volunteer hours—the truth growing nearer every kilometre"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-mek",
+      "ask": {
+        "th": "เมื่อวานฝนตกทำไมเดินวนหน้าร้านยาปากซอยตั้งสามรอบแล้วไม่ยอมเข้าไปซื้อ",
+        "en": "Why did you pace past the corner pharmacy three times in the rain yesterday without going in?"
+      },
+      "ideas": [
+        {
+          "th": "รอฝนซาตรงกันสาดหน้าร้าน",
+          "en": "waiting under the awning for rain to ease"
+        },
+        {
+          "th": "ลืมว่าต้องซื้อวิตามินยี่ห้อไหน",
+          "en": "forgot which vitamin brand I wanted"
+        },
+        {
+          "th": "เช็กป้ายโปรโมชันหน้าร้านเพลิน",
+          "en": "distracted reading the window promos"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}
