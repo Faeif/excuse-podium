@@ -96,6 +96,20 @@
       "size": 9,
       "flat": true,
       "as": "paper"
+    },
+    "raffle-ticket": {
+      "size": 7,
+      "flat": true,
+      "as": "paper"
+    },
+    "yellow-card": {
+      "size": 7,
+      "flat": true,
+      "as": "paper"
+    },
+    "wristband": {
+      "size": 7,
+      "flat": true
     }
   },
   "tools": {
@@ -533,6 +547,42 @@
     "printer": {
       "size": 17,
       "act": "read"
+    },
+    "gold-star-mug": {
+      "size": 9
+    },
+    "green-cream-tube": {
+      "size": 8
+    },
+    "pink-lighter": {
+      "size": 6
+    },
+    "cassette-tape": {
+      "size": 8
+    },
+    "elephant-hat": {
+      "size": 11
+    },
+    "pomelo": {
+      "size": 10
+    },
+    "silver-bowl": {
+      "size": 11
+    },
+    "folding-fan": {
+      "size": 11
+    },
+    "cat-tote": {
+      "size": 14
+    },
+    "meatball-skewer": {
+      "size": 9
+    },
+    "floss-box": {
+      "size": 6
+    },
+    "bamboo-ladle": {
+      "size": 11
     }
   },
   "big": {
@@ -707,6 +757,15 @@
     "role-ghost": {
       "size": 16,
       "flat": true
+    },
+    "boxing-gloves": {
+      "size": 12
+    },
+    "dart-blunt": {
+      "size": 8
+    },
+    "golden-trophy": {
+      "size": 12
     }
   },
   "doors": {

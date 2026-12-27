@@ -115,7 +115,7 @@
         "th": "งานเละ",
         "en": "Banquet in chaos"
       },
-      "start": -3,
+      "start": -5,
       "goal": 6,
       "look": "laugh",
       "about": {
@@ -980,6 +980,18 @@
               }
             ],
             "ms": 4400
+          }
+        },
+        {
+          "who": "ally-boss-nat",
+          "say": {
+            "th": "หน้าบ้านยังแก้ตัวอยู่เลยว่า \"{lie}\" แต่ตอนนี้เขากำลังจะให้ยกน้ำชาแต่งงานแล้วนะเพื่อน!",
+            "en": "Outside you claimed \"{lie}\", and now they’re lining up the wedding tea cups!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
           }
         },
         {
@@ -3806,5 +3818,30 @@
       "th": "สัญญาสามข้อของณัฐยังว่างช่องชื่อ เพื่อนคุณโทรมา ต้องพาแฟนขึ้นดอยเสาร์นี้ และยังไม่มีแฟน",
       "en": "Nat’s contract with the three clauses still has no names on it. A friend calls: Saturday, the mountains, bring your partner. There is no partner"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-boss-nat",
+      "ask": {
+        "th": "ก่อนเข้าไปเจออากงเฮง ถามหน่อย ตอนก้มเก็บซองแดงกลางน้ำท่วมนึกว่าเป็นอะไร",
+        "en": "Before facing Grandpa Heng—what did you think that red envelope in the flood was?"
+      },
+      "ideas": [
+        {
+          "th": "นึกว่าคูปองส่วนลดร้านชานมไข่มุก",
+          "en": "thought it was a boba discount voucher"
+        },
+        {
+          "th": "นึกว่าซองการ์ดสะสมที่เด็กทำหล่น",
+          "en": "thought a kid dropped a trading-card sleeve"
+        },
+        {
+          "th": "แค่จะเก็บขึ้นจากน้ำไปทิ้งถังขยะ",
+          "en": "just picking litter out of the floodwater"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -47,6 +47,10 @@ interface StoryTellerProps {
   carried?: (what: Carried, onClose: () => void, search: Search | undefined) => ReactNode
   /** What just came in on the player's phone, and a way to read it. */
   news?: { count: number; show: (open: () => void) => ReactNode } | undefined
+  /** Extra controls placed in the top bar (live watch, guest preview badge). */
+  hudExtra?: ReactNode
+  /** Overlay elements rendered above the stage (such as live friend heckles). */
+  overlay?: ReactNode
 }
 
 /** Plays the lines of one turn on stage, with everything that goes with them. */
@@ -64,6 +68,8 @@ export function StoryTeller({
   onOpenDoor,
   carried,
   news,
+  hudExtra,
+  overlay,
 }: StoryTellerProps) {
   const { next, beats, state } = turn
   const line = beats[beat]
@@ -108,6 +114,7 @@ export function StoryTeller({
           turn={turn}
           soundOn={voice.soundOn}
           onToggleSound={voice.toggleSound}
+          extra={hudExtra}
           {...(carried && {
             carries: {
               bag: bag.length,
@@ -161,6 +168,7 @@ export function StoryTeller({
           </SoloReader>
         </div>
       )}
+      {overlay}
       {!out && news?.show(() => setOut('phone'))}
       {out && carried?.(out, () => setOut(null), canSearch ? search : undefined)}
       {searching && here && onFind && (

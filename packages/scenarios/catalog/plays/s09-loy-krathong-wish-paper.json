@@ -117,7 +117,7 @@
         "th": "ครูวางปากกาแดง",
         "en": "The red pen goes down"
       },
-      "start": -3,
+      "start": -5,
       "goal": 5,
       "look": "heart",
       "about": {
@@ -837,6 +837,18 @@
             "voice": {
               "tone": "soft",
               "gap": "long"
+            }
+          }
+        },
+        {
+          "who": "gossip-joe",
+          "say": {
+            "th": "ตอนแรกยังเดาว่าเขียนแค่ \"{lie}\" แต่พอเปียกน้ำครึ่งแผ่น ทุกคนดันอ่านเป็นคำขู่กันทั้งงาน!",
+            "en": "You thought it said \"{lie}\", yet half-washed ink turned it into a thriller for the whole fair!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -2977,5 +2989,30 @@
       "th": "ริมทางกลับบ้าน มีซองแดงวางอยู่ซองหนึ่ง เต้ก้มลงจะหยิบ แบบ... วินาทีสุดท้าย พรายนวลตะโกนว่า \"อย่า\"",
       "en": "On the way home there is a red envelope by the roadside. Tae bends down to pick it up. Like... at the last second Nuan shouts: “DON’T!”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-joe",
+      "ask": {
+        "th": "ก่อนเสียงประกาศงานวัดจะดัง กระดาษคำขอแผ่นนั้นคุณเขียนอะไรลงไปก่อนลอย",
+        "en": "Before the festival announcer grabs the mic—what did you write on that wish slip?"
+      },
+      "ideas": [
+        {
+          "th": "ขอให้ปีนี้สอบผ่านทุกวิชาแบบชิลๆ",
+          "en": "pass every exam effortlessly"
+        },
+        {
+          "th": "ขอให้ได้งานดีเงินเดือนขึ้นสองเท่า",
+          "en": "dream job with double salary"
+        },
+        {
+          "th": "ขอให้เจอเนื้อคู่หน้าชิงช้าสวรรค์",
+          "en": "meet my soulmate by the ferris wheel"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

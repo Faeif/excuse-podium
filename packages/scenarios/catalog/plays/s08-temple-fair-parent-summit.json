@@ -101,7 +101,7 @@
         "th": "แม่กับคุณ",
         "en": "Mum and you"
       },
-      "start": 0,
+      "start": -3,
       "goal": 8,
       "look": "heart",
       "about": {
@@ -975,6 +975,18 @@
             "voice": {
               "tone": "shout",
               "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "gossip-uncle-prakat",
+          "say": {
+            "th": "สามปีที่ผ่านมายังอ้างวนอยู่แต่คำว่า \"{lie}\" แต่คืนนี้พ่อแม่ทุกบ้านมายืนเทียบโพยกันต่อหน้าแล้ว!",
+            "en": "For three years you recycled \"{lie}\", and tonight every parent is comparing notes!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -2919,5 +2931,30 @@
       "th": "ที่ท่าน้ำหลังงานวัด มีกระทงลอยมาติดฝั่ง มีคนเขียนไว้ครบ ชื่อ นามสกุล เบอร์โทร",
       "en": "At the pier behind the fair a krathong has drifted in. Somebody has written it all down: name, surname, phone number"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-tae",
+      "ask": {
+        "th": "ก่อนผู้ปกครองทุกบ้านจะมาเจอกันหน้าชิงช้าสวรรค์ สามปีที่ผ่านมาคุณอ้างชื่อใครบ่อยสุด",
+        "en": "Before every parent meets by the ferris wheel—whose house did you blame most these three years?"
+      },
+      "ideas": [
+        {
+          "th": "อ้างว่าไปติวบ้านเต้ทุกคืนวันศุกร์",
+          "en": "studying at Tae’s every Friday night"
+        },
+        {
+          "th": "อ้างว่าช่วยชมรมจัดงานวัดตลอด",
+          "en": "volunteering at the club fair every month"
+        },
+        {
+          "th": "อ้างว่านั่งรถสองแถวผิดสายกลับช้า",
+          "en": "took the wrong songthaew home late"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

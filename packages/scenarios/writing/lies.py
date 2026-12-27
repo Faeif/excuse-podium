@@ -648,6 +648,51 @@ LIES = {
         'ปีที่แล้วยังตอบกรุ๊ปรุ่นอยู่เลยนะว่า "{lie}" แต่คืนนี้ครูเพ็ญเปิดเทปห้อง 6/2 ให้ฟังกันทั้งห้องแล้ว! | Last year you told class chat "{lie}", and tonight Teacher Pen brought out the real Class 6/2 tape!',
         "voice:playful gap:quick",
     ),
+    "s04-sick-day-football-referee": (
+        "gossip-jeab",
+        "เช้านี้ส่งใบลาป่วยเข้ากรุ๊ปแล้ว ตอนบ่ายหมอว่ายังไงบ้างคะ | Sent your sick leave this morning—what did the doctor say?",
+        [
+            "หมอสั่งนอนนิ่งห้ามลุก | doctor ordered strict bed rest",
+            "ไข้ขึ้นจนพิมพ์ไม่ไหว | too feverish to type",
+            "กินยาแล้วหลับยาวถึงเย็น | meds knocked me out till dusk",
+        ],
+        P,
+        "water",
+        2,
+        "gossip-jeab",
+        'ในแชตตอนเช้ายังพิมพ์มาเลยนะว่า "{lie}" แต่ตอนบ่ายยืนเป่านกหวีดเต็มสนามเลยค่ะ! | This morning you texted "{lie}", yet here you are sprinting down the pitch!',
+        "voice:playful gap:quick",
+    ),
+    "s04-wfh-beach-boss-same-flight": (
+        "gossip-golf",
+        "วันนี้ทำงานจากบ้านใช่ไหม ทำไมมีเสียงประกาศขึ้นเครื่องแทรกมา | Working from home today? Why was a boarding call behind your mic?",
+        [
+            "ทีวีเปิดสารคดีสนามบินไว้ | TV playing an airport documentary",
+            "ข้างบ้านซ้อมประกาศไฟลต์ | neighbour rehearsing flight announcements",
+            "ลำโพงบลูทูธเชื่อมผิดห้อง | Bluetooth speaker paired next door",
+        ],
+        P,
+        "meeting",
+        2,
+        "gossip-golf",
+        'ตอนเช้ายังแก้ตัวอยู่เลยว่า "{lie}" แต่ตอนนี้ทรายเกาะรองเท้าแตะเต็มพื้นแล้วนะ! | This morning you blamed "{lie}", and now beach sand is spilling off your sandals!',
+        "voice:playful gap:quick",
+    ),
+    "s10-fake-sick-leave-ward": (
+        "gossip-kong",
+        "เห็นเช็กอินโรงพยาบาลแต่เช้า ตกลงเมื่อคืนเป็นอะไรถึงต้องแอดมิต | Saw your hospital check-in—what happened last night to land you here?",
+        [
+            "แพ้ฝุ่นประชุมเช้าวันจันทร์ | allergic to Monday-morning dust",
+            "ลุกเร็วเกินจนบ้านหมุน | stood up too fast and got dizzy",
+            "ท้องเสียจากส้มตำมื้อดึก | upset stomach from midnight som tam",
+        ],
+        P,
+        "visitors",
+        2,
+        "gossip-kong",
+        'ตอนเช้ายังบอกพี่ก้องอยู่เลยว่า "{lie}" แต่ดูทรงแล้วแข็งแรงกว่าคนมาเยี่ยมอีกนะเรา! | Earlier you told me "{lie}", yet you look healthier than your visitors!',
+        "voice:playful gap:quick",
+    ),
 }
 # Plays that quote {lie} in their own lines: only the question is added.
 ASKED = {

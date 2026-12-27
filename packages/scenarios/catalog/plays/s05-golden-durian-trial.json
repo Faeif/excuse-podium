@@ -1192,6 +1192,18 @@
           }
         },
         {
+          "who": "lawyer-namwan",
+          "say": {
+            "th": "ก่อนเข้าห้องพิจารณายังยืนยันว่า \"{lie}\" แต่อัยการเสือเก็บหลักฐานครบจนถึงหนามทุเรียนแล้ว!",
+            "en": "Earlier you swore \"{lie}\", while Prosecutor Suea even tagged a single durian thorn!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "กินก่อน ค่อยผิด (ยื่นให้ด้วยมือซ้าย) โทษทีนะ ลุงถนัดซ้าย แม่ตีมือตั้งแต่เด็กก็ไม่หาย",
             "en": "Eat first, break the law after. (holds it out in his left hand) Pardon the left. My mother smacked it for years and it never learned."
@@ -3179,7 +3191,7 @@
         "meters": [
           {
             "id": "buzz",
-            "min": 3
+            "min": 5
           }
         ],
         "picked": []
@@ -3306,5 +3318,30 @@
       "th": "เปลือกทุเรียนที่เหลือถูกฝากขึ้นรถไฟไปกับกลุ่มเพื่อนที่เถียงกันเรื่องเงินกองกลาง ในบัญชีมีบรรทัดหนึ่งเขียนว่า \"ค่ากลิ่น\"",
       "en": "What is left of the husk goes by night train, with a group of friends quarrelling over their kitty. One line of the accounts says “for the smell”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "lawyer-namwan",
+      "ask": {
+        "th": "ก่อนขึ้นศาลคดีทุเรียนทองคำ ซ้อมคำให้การสั้นๆ ไว้หน่อย ตอนทุเรียนหายคุณอยู่ไหน",
+        "en": "Before court opens—what is your alibi for when the golden durian vanished?"
+      },
+      "ideas": [
+        {
+          "th": "นั่งหลับอยู่ใต้ต้นมังคุดหลังสวน",
+          "en": "napping under the mangosteen tree"
+        },
+        {
+          "th": "เดินตามกระรอกไปเช็กรั้วสวน",
+          "en": "chasing a squirrel along the orchard fence"
+        },
+        {
+          "th": "ช่วยหลวงพ่อนับตะกร้าผลไม้วัด",
+          "en": "counting fruit baskets at the temple"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

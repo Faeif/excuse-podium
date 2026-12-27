@@ -49,6 +49,14 @@ export function EpisodesPage() {
         <div className="flex min-w-0 flex-col gap-9 max-sm:gap-7">
           <div className="flex min-w-0 flex-col gap-4">
             <TopBar wanted={wanted} />
+            <div className="flex flex-wrap gap-2 md:hidden">
+              <Link href="/trophies" className={buttonClass('secondary', 'sm')}>
+                {t('keepsake.nav', { ns: 'solo' })}
+              </Link>
+              <Link href="/inbox" className={buttonClass('secondary', 'sm')}>
+                {t('inbox.nav', { ns: 'solo' })}
+              </Link>
+            </div>
             {isFront && <MoodPicker chosen={mood} />}
           </div>
           {status === 'loading' && <ExploreBones />}
@@ -98,6 +106,12 @@ function TopBar({ wanted }: { wanted: string }) {
       />
       <Link href="/swipe" className={`${buttonClass('secondary')} shrink-0 md:hidden`}>
         {t('pages.explore.swipe.open')}
+      </Link>
+      <Link href="/trophies" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
+        {t('keepsake.nav', { ns: 'solo' })}
+      </Link>
+      <Link href="/inbox" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
+        {t('inbox.nav', { ns: 'solo' })}
       </Link>
       <Link href="/episodes/mine" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
         {t('mine.heading', { ns: 'create' })}

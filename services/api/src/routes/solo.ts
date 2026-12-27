@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import {
   DRAFT_VERSION,
   findStoryProblems,
@@ -32,6 +32,7 @@ import {
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
+import { DAILY_CAP_LIMITS, type DailyCaps, localDailyCaps } from '../adapters/dailyCaps.ts'
 import { createFileStore } from '../adapters/fileStore.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
 import { whisperTo } from '../domain/soloAside.ts'
@@ -65,15 +66,51 @@ const MINUTE_MS = 60_000
 /** These cap what one player, and everyone together, can spend. */
 const AI_REPLIES_PER_VISITOR = 20
 const AI_REPLIES_IN_TOTAL = 200
-const DAY_MS = 24 * 60 * MINUTE_MS
 const MIC_STARTS_PER_VISITOR = 20
-const MIC_STARTS_PER_DAY = 2000
 const SPOKEN_LINES_PER_VISITOR = 60
-const SPOKEN_LINES_PER_DAY = 6000
 /** Opening a story over and over must not fill the count of plays. */
 const COUNTED_PLAYS_PER_VISITOR = 20
 /** Time to connect and to hear the last words, on top of the speaking time. */
 const MIC_SPARE_SECONDS = 5
+const PREVIEW_TOKEN_TTL_SECONDS = 60 * 60
+
+const PreviewTokenClaims = z
+  .object({
+    storyId: Slug,
+    firstNodeId: z.string().min(1).max(120),
+    exp: z.number().int().positive(),
+  })
+  .strict()
+
+function signPreviewToken(claims: z.infer<typeof PreviewTokenClaims>, secret: string): string {
+  const payload = Buffer.from(JSON.stringify(claims), 'utf8').toString('base64url')
+  const sig = createHmac('sha256', secret).update(`preview:${payload}`).digest('base64url')
+  return `${payload}.${sig}`
+}
+
+function verifyPreviewToken(
+  token: string,
+  secret: string,
+  nowSec = Math.floor(Date.now() / 1000),
+): z.infer<typeof PreviewTokenClaims> | null {
+  const parts = token.split('.')
+  if (parts.length !== 2) return null
+  const [payload, sig] = parts
+  if (!payload || !sig) return null
+  const expected = createHmac('sha256', secret).update(`preview:${payload}`).digest('base64url')
+  const a = Buffer.from(sig, 'utf8')
+  const b = Buffer.from(expected, 'utf8')
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null
+  try {
+    const parsed = PreviewTokenClaims.safeParse(
+      JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')),
+    )
+    if (!parsed.success || parsed.data.exp <= nowSec) return null
+    return parsed.data
+  } catch {
+    return null
+  }
+}
 
 type Next = SoloTurnResponse['next']
 type StartMove = Extract<SoloTurnRequest['move'], { kind: 'start' }>
@@ -115,20 +152,20 @@ interface SoloRouteDeps {
   created?: CreatedStorySource | undefined
   progress?: StoryProgressStore | undefined
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
+  dailyCaps?: DailyCaps | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
 export function registerSoloRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, logger, fetchFn, created, getUserId, progress }: SoloRouteDeps,
+  { env, logger, fetchFn, created, getUserId, progress, dailyCaps }: SoloRouteDeps,
 ): void {
   const visitorLimiter = new SlidingWindowLimiter(AI_REPLIES_PER_VISITOR, MINUTE_MS)
   const totalLimiter = new SlidingWindowLimiter(AI_REPLIES_IN_TOTAL, MINUTE_MS)
   const visitorMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_VISITOR, MINUTE_MS)
-  const totalMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_DAY, DAY_MS)
   const visitorVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_VISITOR, MINUTE_MS)
   const playLimiter = new SlidingWindowLimiter(COUNTED_PLAYS_PER_VISITOR, MINUTE_MS)
-  const totalVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_DAY, DAY_MS)
+  const caps = dailyCaps ?? localDailyCaps(DAILY_CAP_LIMITS)
   /** The host never tells us when a player hangs up, so their next line is what stops the last. */
   const speakingTo = new Map<string, AbortController>()
   const takeOver = (listener: string) => {
@@ -143,6 +180,8 @@ export function registerSoloRoutes(
   const voiceStore = env.STORY_VOICE_BUCKET
     ? createFileStore(env.STORY_VOICE_BUCKET, fetchFn)
     : undefined
+  /** Coalesces concurrent misses for the same scripted line so a classroom does not hammer TTS. */
+  const inFlightVoices = new Map<string, Promise<Uint8Array<ArrayBuffer> | null>>()
   const voiceKey = env.VOICE_MODE === 'soniox' ? env.SONIOX_API_KEY : undefined
   const limitTo = (maxSize: number) =>
     bodyLimit({
@@ -183,11 +222,23 @@ export function registerSoloRoutes(
   }
 
   /** Remembered with the account, so the next part opens on any device. */
-  async function rememberEnding(req: Request, story: string, { state, next }: SoloTurnResponse) {
+  async function rememberEnding(
+    req: Request,
+    story: string,
+    { title, state, next }: SoloTurnResponse,
+  ) {
     const user = next.kind === 'ending' && (await getUserId?.(req))
     if (next.kind !== 'ending' || !user || !progress) return
     const { memory, told = state.before } = state
-    await progress.finish(user, story, { ending: next.id, title: next.title, told, memory })
+    await progress.finish(user, story, {
+      ending: next.id,
+      title: next.title,
+      told,
+      memory,
+      keepsake: next.keepsake,
+      tone: next.tone,
+      storyTitle: title,
+    })
   }
 
   const speakersOf = (
@@ -260,19 +311,34 @@ export function registerSoloRoutes(
   })
 
   app.post('/api/solo/:id', limitBody, async (c) => {
-    const player = await playerOf(c.req.raw, c.req.param('id'))
+    const storyId = c.req.param('id')
+    const user = await getUserId?.(c.req.raw)
+    const isFullGuest = GUEST_STORIES.includes(storyId)
+    const isGuestPreview = !user && !isFullGuest
+    const player = user ?? extractClientIp(c.req.raw)
     const turn = SoloTurnRequest.safeParse(await c.req.json().catch(() => null))
     if (!turn.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, move } = turn.data
     const wanted =
       move.kind !== 'start' ? move.state.version : move.draft ? DRAFT_VERSION : undefined
+    if (isGuestPreview) {
+      if (wanted === DRAFT_VERSION) throw new AppError(401, 'UNAUTHORIZED')
+      if (move.kind !== 'start') {
+        const token = move.state.previewToken
+        const claims = token ? verifyPreviewToken(token, env.ROOM_TOKEN_SECRET) : null
+        if (!claims || claims.storyId !== storyId || claims.firstNodeId !== move.state.nodeId) {
+          throw new AppError(401, 'UNAUTHORIZED')
+        }
+      }
+    }
     const { req } = c
     const { story, locale, version, canRemix, voices } = await findStory(
       req.raw,
-      req.param('id'),
+      storyId,
       asked,
       wanted,
     )
+    if (isGuestPreview && story.follows) throw new AppError(401, 'UNAUTHORIZED')
     try {
       const past = pastFor(story, move)
       const ask = listenerFor(player, c.get('requestId'), story, locale, past)
@@ -280,9 +346,9 @@ export function registerSoloRoutes(
       const played = withPast(await playSoloTurn(story, move, loadSoloRules(), ask, came), past)
       const isDraft = version === DRAFT_VERSION
       if (isDraft && played.next.kind === 'ending') {
-        await created?.finishDraft(req.raw, req.param('id'))
+        await created?.finishDraft(req.raw, storyId)
       }
-      if (!isDraft) await rememberEnding(req.raw, req.param('id'), played)
+      if (!isDraft) await rememberEnding(req.raw, storyId, played)
       // A draft still changes, so its lines are not worth keeping.
       const kept = isDraft ? new Set<string>() : writtenLines(story)
       const speakers = speakersOf(story.cast, locale, voices)
@@ -292,24 +358,48 @@ export function registerSoloRoutes(
       const isCounted = !isDraft && created && (!isStart || playLimiter.allow(player))
       const play = isStart ? randomUUID() : move.state.play
       if (isCounted && play) {
-        const turn = { play, slug: req.param('id'), version, isStart, at: played.state.nodeId }
+        const turn = { play, slug: storyId, version, isStart, at: played.state.nodeId }
         await created.recordTurn({ ...turn, next: played.next }).catch((error: unknown) => {
           const reason = error instanceof Error ? error.message : 'unknown'
           logger?.warn({ requestId: c.get('requestId'), reason }, 'play_not_counted')
         })
       }
+      const previewToken =
+        isGuestPreview && isStart && played.next.kind === 'answer'
+          ? signPreviewToken(
+              {
+                storyId,
+                firstNodeId: played.state.nodeId,
+                exp: Math.floor(Date.now() / 1000) + PREVIEW_TOKEN_TTL_SECONDS,
+              },
+              env.ROOM_TOKEN_SECRET,
+            )
+          : undefined
+      const preview = isGuestPreview
+        ? isStart && played.next.kind === 'answer'
+          ? { remaining: 1 }
+          : { remaining: 0, requiresSignIn: true }
+        : undefined
       const state = {
         ...played.state,
         ...(past && { past }),
         ...(version !== undefined && { version }),
         ...(isCounted && play && { play }),
+        ...(previewToken && { previewToken }),
       }
       const isOver = played.next.kind === 'ending' && !isDraft && version !== undefined
-      const leadsTo = isOver ? await created?.nextPart(req.param('id')) : undefined
+      const leadsTo = isOver ? await created?.nextPart(storyId) : undefined
       const next = withExtras(played.next, { canRemix, thinking, leadsTo })
-      const asked = isStart && !came?.told && askBefore(story)
+      const askedBefore = isStart && !came?.told && askBefore(story)
       return c.json(
-        SoloTurnResponse.parse({ ...played, ...(asked && { asked }), state, beats, next }),
+        SoloTurnResponse.parse({
+          ...played,
+          ...(askedBefore && { asked: askedBefore }),
+          ...(preview && { preview }),
+          state,
+          beats,
+          next,
+        }),
       )
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
@@ -373,7 +463,7 @@ export function registerSoloRoutes(
     if (!request.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, version } = request.data
     const { story, locale } = await findStory(c.req.raw, c.req.param('id'), asked, version)
-    if (!visitorMicLimiter.allow(player) || !totalMicLimiter.allow('all')) {
+    if (!visitorMicLimiter.allow(player) || !(await caps.allow('mic'))) {
       throw new AppError(429, 'RATE_LIMITED')
     }
     const { speakSeconds, pauseMs } = loadSoloRules()
@@ -431,21 +521,101 @@ export function registerSoloRoutes(
       })
     const shelf = line.written ? voiceStore : undefined
     const file = spokenLineFile(line)
+    const joinFlight = async (pending: Promise<Uint8Array<ArrayBuffer> | null>) => {
+      const shared = await raceWithAbort(pending, hangUp)
+      if (hangUp.aborted) return c.body(null, 204)
+      return shared ? reply(streamOfBytes(shared)) : null
+    }
+
+    if (shelf) {
+      const early = inFlightVoices.get(file)
+      if (early) {
+        const joined = await joinFlight(early)
+        if (joined) return joined
+      }
+    }
+
     const kept = await shelf?.read(file).catch(warn('story_voice_read_failed'))
     if (kept) return reply(kept)
 
-    // Counted per account: a whole classroom shares one address.
-    const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw)
-    if (!visitorVoiceLimiter.allow(player) || !totalVoiceLimiter.allow('all')) {
-      throw new AppError(429, 'RATE_LIMITED')
+    let finishFlight: ((sound: Uint8Array<ArrayBuffer> | null) => void) | undefined
+    if (shelf) {
+      // Check and claim leader slot synchronously (zero awaits between get and set) to prevent races.
+      const pending = inFlightVoices.get(file)
+      if (pending) {
+        const joined = await joinFlight(pending)
+        if (joined) return joined
+      }
+      if (!inFlightVoices.has(file)) {
+        let resolveFlight!: (sound: Uint8Array<ArrayBuffer> | null) => void
+        const flight = new Promise<Uint8Array<ArrayBuffer> | null>((resolve) => {
+          resolveFlight = resolve
+        })
+        const safetyTimer = setTimeout(() => resolveFlight(null), SPEAK_TIMEOUT_MS + 1000)
+        safetyTimer.unref()
+        const onLeaderAbort = () => resolveFlight(null)
+        hangUp.addEventListener('abort', onLeaderAbort, { once: true })
+        inFlightVoices.set(file, flight)
+        void flight.finally(() => {
+          clearTimeout(safetyTimer)
+          hangUp.removeEventListener('abort', onLeaderAbort)
+          if (inFlightVoices.get(file) === flight) inFlightVoices.delete(file)
+        })
+        finishFlight = resolveFlight
+      }
     }
-    const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))
-    if (hangUp.aborted) return c.body(null, 204)
-    if (!sound) throw new AppError(502, 'INTERNAL_ERROR')
+
+    let sound: ReadableStream<Uint8Array> | null
+    try {
+      // Counted per account: a whole classroom shares one address.
+      const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw)
+      if (!visitorVoiceLimiter.allow(player) || !(await caps.allow('voice'))) {
+        throw new AppError(429, 'RATE_LIMITED')
+      }
+      sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))
+    } catch (error) {
+      finishFlight?.(null)
+      throw error
+    }
+    if (hangUp.aborted) {
+      finishFlight?.(null)
+      return c.body(null, 204)
+    }
+    if (!sound) {
+      finishFlight?.(null)
+      throw new AppError(502, 'INTERNAL_ERROR')
+    }
     if (!shelf) return reply(sound)
     const save = async (whole: Uint8Array<ArrayBuffer>) => {
       await shelf.save(file, whole).catch(warn('story_voice_save_failed'))
     }
-    return reply(sound.pipeThrough(keepWholeLine(line.text, save)))
+    return reply(sound.pipeThrough(keepWholeLine(line.text, save, finishFlight)))
+  })
+}
+
+function streamOfBytes(bytes: Uint8Array<ArrayBuffer>): ReadableStream<Uint8Array> {
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(bytes)
+      controller.close()
+    },
+  })
+}
+
+function raceWithAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T | null> {
+  if (signal.aborted) return Promise.resolve(null)
+  return new Promise<T | null>((resolve) => {
+    const onAbort = () => resolve(null)
+    signal.addEventListener('abort', onAbort, { once: true })
+    void promise.then(
+      (value) => {
+        signal.removeEventListener('abort', onAbort)
+        resolve(value)
+      },
+      () => {
+        signal.removeEventListener('abort', onAbort)
+        resolve(null)
+      },
+    )
   })
 }

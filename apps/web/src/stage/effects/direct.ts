@@ -115,6 +115,22 @@ const PLANS: Record<Theme, readonly (readonly StageShot[])[]> = {
     ['blur', 'sway'],
     ['sway', 'closer'],
   ],
+  jazz: [
+    ['pan', 'sway'],
+    ['blur', 'closer'],
+  ],
+  detective: [
+    ['closer', 'shade'],
+    ['pan', 'closer'],
+  ],
+  dreamy: [
+    ['blur', 'rise'],
+    ['sway', 'pull'],
+  ],
+  chase: [
+    ['whip', 'hand'],
+    ['cuts', 'whip'],
+  ],
 }
 
 const CUTS: Record<Theme, readonly StageCut[]> = {
@@ -130,6 +146,10 @@ const CUTS: Record<Theme, readonly StageCut[]> = {
   triumph: ['curtain', 'white'],
   festival: ['curtain', 'iris'],
   lullaby: ['black', 'page'],
+  jazz: ['curtain', 'black'],
+  detective: ['blinds', 'black'],
+  dreamy: ['iris', 'white'],
+  chase: ['wipe', 'white'],
 }
 
 const LETTERS_PER_SHOT = 60

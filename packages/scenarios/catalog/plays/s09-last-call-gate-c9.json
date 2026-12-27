@@ -118,7 +118,7 @@
         "th": "ท่านประธานใกล้ลืมตา",
         "en": "The Chairman is nearly awake"
       },
-      "start": -3,
+      "start": -5,
       "goal": 5,
       "look": "heart",
       "about": {
@@ -862,6 +862,18 @@
             "voice": {
               "tone": "sad",
               "gap": "long"
+            }
+          }
+        },
+        {
+          "who": "gossip-pim",
+          "say": {
+            "th": "หน้าเกตยังอ้างอยู่เลยว่า \"{lie}\" แต่จริงๆ ท่านประธานแค่ไม่อยากบินกลับไปลงจอดที่บ้านต่างหาก!",
+            "en": "At the gate you blamed \"{lie}\", yet the Chairman just dreads landing back home!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -2970,7 +2982,7 @@
         "meters": [
           {
             "id": "cabin",
-            "min": 5
+            "min": 8
           }
         ],
         "picked": []
@@ -3147,5 +3159,30 @@
       "th": "วันจันทร์ เก้าอี้นวดหมายเลขสามมาตั้งอยู่หน้าห้องท่านประธาน พร้อมป้าย \"ห้ามนั่ง\" และมีคนนั่งหลับอยู่แล้วหนึ่งคน",
       "en": "On Monday, massage chair number three stands outside the Chairman’s office with a sign: “Do not sit.” Somebody is already asleep in it"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-pim",
+      "ask": {
+        "th": "ก่อนประตู C9 จะเรียกขึ้นเครื่องรอบสุดท้าย บอกหน่อยทำไมยังนั่งนิ่งไม่ยอมเดินเข้าเกต",
+        "en": "Before final boarding at Gate C9—why is nobody moving toward the gate?"
+      },
+      "ideas": [
+        {
+          "th": "รอชาร์จแบตมือถือให้เต็มร้อยก่อน",
+          "en": "waiting for my phone to hit 100%"
+        },
+        {
+          "th": "เช็กอีเมลลูกค้าด่วนก่อนปิดสัญญาณ",
+          "en": "answering an urgent client email"
+        },
+        {
+          "th": "รองเท้ากัดเลยขอนั่งพักอีกสองนาที",
+          "en": "blistered heel, resting two minutes"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

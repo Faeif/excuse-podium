@@ -29,12 +29,20 @@ export function MyEpisodesPage() {
       <div className="flex flex-col gap-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <h1 className="font-display text-hero font-black italic">{t('mine.heading')}</h1>
-          {signedIn && (
-            <Link href="/create" className={buttonClass('primary')}>
-              <Sticker id="sticker.sparkles" size="sm" />
-              {t('mine.create')}
+          <div className="flex flex-wrap gap-2">
+            <Link href="/trophies" className={buttonClass('secondary')}>
+              {t('keepsake.nav', { ns: 'solo' })}
             </Link>
-          )}
+            <Link href="/inbox" className={buttonClass('secondary')}>
+              {t('inbox.nav', { ns: 'solo' })}
+            </Link>
+            {signedIn && (
+              <Link href="/create" className={buttonClass('primary')}>
+                <Sticker id="sticker.sparkles" size="sm" />
+                {t('mine.create')}
+              </Link>
+            )}
+          </div>
         </header>
         {isPending ? (
           <RowBones label={t('mine.loading')} count={4} className={STORY_ROWS} />

@@ -928,6 +928,18 @@
           }
         },
         {
+          "who": "captain-joke",
+          "say": {
+            "th": "เมื่อเช้ายังรับปากดิบดีว่า \"{lie}\" แล้วไฟล์ที่ 31 นี่โผล่มาจากไหนกันแน่!",
+            "en": "This morning you promised \"{lie}\"—then where on earth did file 31 come from?!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "เด็กพวกนี้ไม่เคยปิดอะไรเลย ไฟห้องก็ไม่ปิด... ปิดให้เขาหน่อยครับ แล้วอย่าบอกนะ",
             "en": "Those two never close anything. Not even the lights... Close it for them, would you? And don’t tell."
@@ -2969,7 +2981,7 @@
         "meters": [
           {
             "id": "trust",
-            "min": 8
+            "min": 9
           }
         ],
         "picked": ["pull-plug"]
@@ -3215,5 +3227,30 @@
       "th": "คุณเรวดีทิ้งนามบัตรไว้ใบหนึ่ง ของรายการทีวีที่กำลังหา \"AI ที่คุยเก่งที่สุดในประเทศ\" ด่วนคืนนี้",
       "en": "Khun Rewadee leaves you a card. A TV show needs “the most talkative AI in the country”, and it needs it tonight"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "captain-joke",
+      "ask": {
+        "th": "ก่อนอาจารย์เป้เข้าห้อง R301 เมื่อคืนได้เช็กไฟล์เสียงในหุ่นยนต์ครบไหม",
+        "en": "Before Ajarn Pae arrives in R301, did you check the robot’s audio files?"
+      },
+      "ideas": [
+        {
+          "th": "เทสต์ครบหมดแล้วเงียบกริบแน่นอน",
+          "en": "tested every file, spotless"
+        },
+        {
+          "th": "ลบไฟล์ซ้อมเล่นทิ้งไปตั้งแต่เมื่อวาน",
+          "en": "wiped all joke clips yesterday"
+        },
+        {
+          "th": "ตั้งโหมดออโต้ไว้ไม่มีทางพูดมั่ว",
+          "en": "locked on safe mode, zero chance of leaks"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

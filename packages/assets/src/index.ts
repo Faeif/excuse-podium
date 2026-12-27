@@ -26,7 +26,7 @@ export type AudioAssetEntry = {
 /** Steps are eighth notes: a digit plays that note of the chord, `k` a kick, `h` a hat, `.` rests. */
 export interface SceneTheme {
   bpm: number
-  wave: 'sine' | 'triangle'
+  wave: 'sine' | 'triangle' | 'sawtooth' | 'square'
   /** MIDI notes; each chord lasts one pattern. */
   chords: readonly (readonly number[])[]
   pluck: string

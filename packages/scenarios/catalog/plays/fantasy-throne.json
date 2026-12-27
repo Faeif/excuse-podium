@@ -2053,9 +2053,14 @@
               "trust": 10
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "glory",
+                  "min": 0
+                }
+              ],
               "picked": [],
-              "found": ["my-ticket", "ticket-one"]
+              "found": []
             },
             "tone": "bold"
           },

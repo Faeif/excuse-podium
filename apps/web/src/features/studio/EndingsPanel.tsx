@@ -1,12 +1,15 @@
 import { type CreatedEnding, CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
 import { addEnding, freeId, patchEnding, removeEnding, setEndings } from '@ep/contracts/story-edit'
 import { Reorder, useDragControls } from 'motion/react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { ThingPicture } from '../../stage/ThingPicture.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
 import { ConditionEditor } from './ConditionEditor.tsx'
 import { Labelled } from './Labelled.tsx'
+import { LibraryPicker } from './LibraryPicker.tsx'
 import { LinesEditor } from './LinesEditor.tsx'
 import { chosen, useStudioContext } from './studioContext.ts'
 
@@ -117,7 +120,8 @@ function EndingRow({ ending, isLast, isChosen, onChoose, onMove }: EndingRowProp
 function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boolean }) {
   const { story, edit, goTo, spot } = useStudioContext()
   const { t } = useTranslation('studio')
-  const { id, title, text, tone, lines, when } = ending
+  const [pickingKeepsake, setPickingKeepsake] = useState(false)
+  const { id, title, text, tone, lines, when, keepsake } = ending
   return (
     <section className="flex flex-col gap-4 border-t-2 border-cream/10 pt-4">
       <Labelled label={t('ending.title')}>
@@ -143,6 +147,59 @@ function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boole
         options={TONES.map((value) => ({ value, label: t(`endingTone.${value}`) }))}
         onPick={(next) => edit(patchEnding(id, { tone: next }))}
       />
+      <fieldset className="flex flex-col gap-2 rounded-md border-2 border-cream/15 bg-ink-soft p-3">
+        <legend className="px-1 font-display text-caption font-bold text-cream-dim">
+          {t('ending.keepsake.label')}
+        </legend>
+        <div className="flex flex-wrap items-center gap-2">
+          {keepsake?.asset && (
+            <span aria-hidden="true" className="flex h-12">
+              <ThingPicture thing={{ asset: keepsake.asset, flat: true }} />
+            </span>
+          )}
+          <Button size="sm" variant="secondary" onClick={() => setPickingKeepsake(true)}>
+            {t(keepsake ? 'ending.keepsake.change' : 'ending.keepsake.pick')}
+          </Button>
+          {keepsake && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => edit(patchEnding(id, { keepsake: undefined }))}
+            >
+              {t('ending.keepsake.none')}
+            </Button>
+          )}
+        </div>
+        {keepsake && (
+          <Labelled label={t('ending.keepsake.name')}>
+            <Input
+              value={keepsake.name}
+              maxLength={60}
+              placeholder={t('ending.keepsake.nameHint')}
+              onChange={(event) =>
+                edit(
+                  patchEnding(id, {
+                    keepsake: { asset: keepsake.asset, name: event.target.value },
+                  }),
+                  `${id}-keepsake-name`,
+                )
+              }
+            />
+          </Labelled>
+        )}
+        {pickingKeepsake && (
+          <LibraryPicker
+            kind="thing"
+            {...(keepsake?.asset && { value: keepsake.asset })}
+            onPick={(asset) => {
+              const name = (keepsake?.name || title || t('empty.title')).slice(0, 60)
+              edit(patchEnding(id, { keepsake: { asset, name } }))
+              setPickingKeepsake(false)
+            }}
+            onClose={() => setPickingKeepsake(false)}
+          />
+        )}
+      </fieldset>
       {isLast ? (
         <p className="rounded-md bg-ink-soft p-3 text-small text-cream">{t('ending.fallback')}</p>
       ) : (

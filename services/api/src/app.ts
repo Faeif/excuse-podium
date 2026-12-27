@@ -3,7 +3,9 @@ import { loadClipRules, loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
+import type { DailyCaps } from './adapters/dailyCaps.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { storyProgress } from './adapters/storyProgress.ts'
 import { createOrderBook } from './domain/appOrders.ts'
 import { forgetVoice } from './domain/clonedVoices.ts'
@@ -46,9 +48,11 @@ import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
 import { registerRoomDoorRoutes } from './routes/roomDoor.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
+import { registerSoloWatchRoutes } from './routes/soloWatch.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerStillHereRoute } from './routes/stillHere.ts'
 import { registerStoryChatRoutes } from './routes/storyChat.ts'
+import { registerStoryExtrasRoutes } from './routes/storyExtras.ts'
 import { registerStoryListingRoutes } from './routes/storyListings.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
@@ -63,6 +67,7 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   chatPurse?: ChatPurse
+  dailyCaps?: DailyCaps
   /** Where people's own pictures are kept. The bucket, unless a test brings its own. */
   files?: FileStore
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
@@ -71,6 +76,7 @@ export type AppDeps = {
   account?: AccountRouteDeps
   connector?: Pick<ConnectorRouteDeps, 'auth'>
   roomRealtime?: RoomRealtimeDeps
+  soloWatchHub?: SoloWatchHub
 }
 
 type AppVariables = {
@@ -241,13 +247,27 @@ export function createApp(deps: AppDeps) {
     deps.billing?.walletStore && { purse: deps.chatPurse, walletStore: deps.billing.walletStore }
   if (workshop && getUserId && till)
     registerDrawRoutes(app, { ...workshop, ...till, getAuthUserId: getUserId })
+  const progress = deps.pool ? storyProgress(deps.pool) : undefined
   registerSoloRoutes(app, {
     env: deps.env,
     logger: deps.logger,
     fetchFn: deps.fetchFn,
     getUserId,
     created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
-    progress: deps.pool && storyProgress(deps.pool),
+    progress,
+    dailyCaps: deps.dailyCaps,
+  })
+  registerStoryExtrasRoutes(app, {
+    env: deps.env,
+    pool: deps.pool,
+    progress,
+    getUserId,
+    fetchFn: deps.fetchFn,
+    logger: deps.logger,
+  })
+  registerSoloWatchRoutes(app, {
+    hub: deps.soloWatchHub ?? new SoloWatchHub({ logger: deps.logger }),
+    secret: deps.env.ROOM_TOKEN_SECRET,
   })
   registerStoryChatRoutes(app, {
     env: deps.env,

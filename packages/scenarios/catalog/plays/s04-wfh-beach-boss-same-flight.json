@@ -877,6 +877,19 @@
         },
         {
           "say": {
+            "th": "ตอนเช้ายังแก้ตัวอยู่เลยว่า \"{lie}\" แต่ตอนนี้ทรายเกาะรองเท้าแตะเต็มพื้นแล้วนะ!",
+            "en": "This morning you blamed \"{lie}\", and now beach sand is spilling off your sandals!"
+          },
+          "who": "gossip-golf",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "ของผมก็ฝักบัวครับ! (ซ่าาา) พร้อมกันเลย บังเอิญจัง",
             "en": "Mine, too! (“whoosh”) At the very same moment! What a coincidence!"
           },
@@ -2436,9 +2449,13 @@
               "holiday": 5
             },
             "needs": {
-              "meters": [],
-              "picked": [],
-              "found": ["sandals"]
+              "meters": [
+                {
+                  "id": "holiday",
+                  "min": 2
+                }
+              ],
+              "picked": []
             },
             "tone": "kind"
           },
@@ -3137,5 +3154,30 @@
       "th": "บริษัทกลับมาครบทุกคน ยกเว้นเงินจัดงานปีใหม่ มันกลายเป็นแตงโมปั่นไปแล้ว ฝ่ายขายเสนอให้จับฉลากแบบ \"ประหยัด\"",
       "en": "They are all back at the office. The money for the New Year party is not: it has turned into watermelon shakes. Sales suggests a “thrifty” raffle"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-golf",
+      "ask": {
+        "th": "วันนี้ทำงานจากบ้านใช่ไหม ทำไมมีเสียงประกาศขึ้นเครื่องแทรกมา",
+        "en": "Working from home today? Why was a boarding call behind your mic?"
+      },
+      "ideas": [
+        {
+          "th": "ทีวีเปิดสารคดีสนามบินไว้",
+          "en": "TV playing an airport documentary"
+        },
+        {
+          "th": "ข้างบ้านซ้อมประกาศไฟลต์",
+          "en": "neighbour rehearsing flight announcements"
+        },
+        {
+          "th": "ลำโพงบลูทูธเชื่อมผิดห้อง",
+          "en": "Bluetooth speaker paired next door"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

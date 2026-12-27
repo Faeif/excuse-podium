@@ -115,7 +115,7 @@
         "th": "สายฟ้าวางใจ",
         "en": "Saifah trusts you"
       },
-      "start": 0,
+      "start": -3,
       "goal": 6,
       "look": "calm",
       "about": {
@@ -3053,10 +3053,6 @@
             },
             "change": {
               "ease": 2
-            },
-            "needs": {
-              "meters": [],
-              "picked": ["call-mum"]
             },
             "tone": "sweet"
           },

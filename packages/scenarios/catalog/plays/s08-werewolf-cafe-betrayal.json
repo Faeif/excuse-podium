@@ -964,6 +964,18 @@
           }
         },
         {
+          "who": "gossip-somjeed",
+          "say": {
+            "th": "สามอาทิตย์ก่อนยังอ้างในกลุ่มว่า \"{lie}\" แต่ส้มจี๊ดรู้แล้วว่าทุกคนแอบไปเล่นโต๊ะอื่นกันหมด!",
+            "en": "For three weeks you blamed \"{lie}\", yet everyone has been secretly playing elsewhere!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ฉันเลยต้องจับให้ได้ก่อน ...ก่อนคนต่อไปจะหาย",
             "en": "So I have to catch them. ...Before the next one’s gone."
@@ -2446,10 +2458,6 @@
             "change": {
               "trust": 4
             },
-            "needs": {
-              "meters": [],
-              "picked": ["point-empty"]
-            },
             "tone": "sweet"
           }
         ],
@@ -3042,7 +3050,7 @@
         "meters": [
           {
             "id": "cunning",
-            "min": 7
+            "min": 10
           }
         ],
         "picked": []
@@ -3161,5 +3169,30 @@
       "th": "รายการทีวีหาหกคนที่โกหกกันได้ทั้งที่ทุกคนเห็นไพ่ มีคนส่งชื่อโต๊ะคุณไปแล้ว ลายมือเป็นข้อๆ",
       "en": "A TV show wants six people who can lie with all their cards on the table. Somebody has entered your group. The form is filled in with numbered points"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-somjeed",
+      "ask": {
+        "th": "ก่อนหลับตาเข้าคืนแรกหมาป่า ทำไมสามศุกร์ก่อนคุณถึงเบี้ยวนัดบอร์ดเกม",
+        "en": "Before night falls in Werewolf—why did you skip game night three Fridays straight?"
+      },
+      "ideas": [
+        {
+          "th": "ติดงานด่วนปั่นรายงานไม่ทัน",
+          "en": "buried under an urgent deadline"
+        },
+        {
+          "th": "รถไฟฟ้าเสียติดอยู่กลางทาง",
+          "en": "skytrain stalled halfway here"
+        },
+        {
+          "th": "ปวดหัวไมเกรนเลยต้องนอนพัก",
+          "en": "migraine forced me to stay in"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

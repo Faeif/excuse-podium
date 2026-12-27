@@ -79,3 +79,71 @@ test('an account that only uses Google is not asked for a password it never had'
   await expect(page.getByText('บัญชีนี้ยังไม่มีรหัสผ่าน')).toBeVisible()
   await expect(page.getByRole('button', { name: 'เปลี่ยนรหัสผ่าน' })).toHaveCount(0)
 })
+
+test('deleting a password account asks for the current password and rejects a wrong one', async ({
+  page,
+}) => {
+  await signedIn(page, ['credential'])
+  await page.route('**/api/account/summary', (route) =>
+    route.fulfill({
+      json: {
+        summary: {
+          clonedVoices: 1,
+          endingUnlocks: 2,
+          matchesHosted: 3,
+          walletBalance: 50,
+          hasPassword: true,
+        },
+      },
+    }),
+  )
+  await page.route('**/api/account/data', (route) => {
+    const body = route.request().postDataJSON() as { password?: string } | null
+    return body?.password === 'my-current-pass'
+      ? route.fulfill({ json: { deleted: true } })
+      : route.fulfill({ status: 403, json: { error: 'WRONG_PASSWORD' } })
+  })
+  await page.route('**/api/auth/sign-out', (route) => route.fulfill({ json: { success: true } }))
+
+  await page.goto('/settings?tab=data&lang=th')
+  const deleteBtn = page.getByRole('button', { name: 'ลบข้อมูลของฉันถาวร' })
+  await page.getByPlaceholder('DELETE').fill('DELETE')
+  await expect(deleteBtn).toBeDisabled()
+
+  const pwInput = page.getByPlaceholder('รหัสผ่านปัจจุบัน')
+  await pwInput.fill('wrong-guess')
+  await expect(deleteBtn).toBeEnabled()
+  await deleteBtn.click()
+  await expect(page.getByRole('alert')).toContainText('รหัสผ่านไม่ถูกต้อง')
+
+  await pwInput.fill('my-current-pass')
+  await deleteBtn.click()
+  await expect(page.getByRole('status')).toContainText('ลบข้อมูลบัญชีของคุณเรียบร้อยแล้ว')
+})
+
+test('deleting a Google-only account does not prompt for a password', async ({ page }) => {
+  await signedIn(page, ['google'])
+  await page.route('**/api/account/summary', (route) =>
+    route.fulfill({
+      json: {
+        summary: {
+          clonedVoices: 0,
+          endingUnlocks: 0,
+          matchesHosted: 0,
+          walletBalance: 0,
+          hasPassword: false,
+        },
+      },
+    }),
+  )
+  await page.route('**/api/account/data', (route) => route.fulfill({ json: { deleted: true } }))
+  await page.route('**/api/auth/sign-out', (route) => route.fulfill({ json: { success: true } }))
+
+  await page.goto('/settings?tab=data&lang=th')
+  await expect(page.getByPlaceholder('รหัสผ่านปัจจุบัน')).toHaveCount(0)
+  const deleteBtn = page.getByRole('button', { name: 'ลบข้อมูลของฉันถาวร' })
+  await page.getByPlaceholder('DELETE').fill('DELETE')
+  await expect(deleteBtn).toBeEnabled()
+  await deleteBtn.click()
+  await expect(page.getByRole('status')).toContainText('ลบข้อมูลบัญชีของคุณเรียบร้อยแล้ว')
+})

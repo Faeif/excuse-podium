@@ -1770,8 +1770,13 @@
               "cat": 4
             },
             "needs": {
-              "meters": [],
-              "picked": ["talk-window"]
+              "meters": [
+                {
+                  "id": "honest",
+                  "min": 2
+                }
+              ],
+              "picked": []
             },
             "tone": "playful"
           },

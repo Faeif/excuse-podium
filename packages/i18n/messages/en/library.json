@@ -99,7 +99,11 @@
     "cyber-bangkok": "Future Bangkok alley",
     "space-station-garden": "Space station garden",
     "underwater-hall": "Sunken palace",
-    "talk-show-set": "Talk show set"
+    "talk-show-set": "Talk show set",
+    "night-market-alley": "Night market alley",
+    "desert-island-camp": "Island camp at night",
+    "live-news-studio": "Live news studio",
+    "cinema-screening": "Cinema screening hall"
   },
   "character": {
     "avatar-f1-creator": "Fern the creator",
@@ -165,7 +169,11 @@
     "cast-case-rider": "The delivery rider",
     "cast-case-janitor": "The cleaner who knows",
     "cast-case-heir": "The spoiled heir",
-    "cast-case-butler": "The white-gloved butler"
+    "cast-case-butler": "The white-gloved butler",
+    "character-pharmacist": "The kind pharmacist",
+    "character-gym-coach": "The tough gym coach",
+    "character-news-anchor": "The sharp news anchor",
+    "character-tuk-tuk-driver": "The cheerful tuk-tuk driver"
   },
   "prop": {
     "letter-crumpled": "Crumpled letter",
@@ -371,6 +379,24 @@
     "fire-extinguisher": "Fire extinguisher",
     "karaoke-machine": "Karaoke machine",
     "dumbbell": "Dumbbell",
-    "fish-tank": "Fish tank"
+    "fish-tank": "Fish tank",
+    "gold-star-mug": "Gold-star coffee mug",
+    "green-cream-tube": "Green ointment tube",
+    "pink-lighter": "Pink lighter",
+    "cassette-tape": "Cassette tape",
+    "elephant-hat": "Elephant bucket hat",
+    "pomelo": "Tied pomelo",
+    "yellow-card": "Referee yellow card",
+    "silver-bowl": "Embossed silver bowl",
+    "folding-fan": "Red and gold fan",
+    "cat-tote": "Orange cat tote bag",
+    "meatball-skewer": "Grilled meatball skewer",
+    "raffle-ticket": "Raffle ticket stub",
+    "boxing-gloves": "Muay Thai boxing gloves",
+    "floss-box": "Dental floss box",
+    "wristband": "Patient wristband",
+    "bamboo-ladle": "Coconut shell ladle",
+    "dart-blunt": "Carnival balloon dart",
+    "golden-trophy": "Golden star trophy"
   }
 }

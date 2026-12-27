@@ -1041,6 +1041,18 @@
           }
         },
         {
+          "who": "vendor-jumpee",
+          "say": {
+            "th": "หน้าแผงหนังสือพิมพ์ยังบอกเจ๊ว่า \"{lie}\" แต่พอพลิกหน้าบีกลับมีเสียงความลับซ่อนอยู่เต็มๆ!",
+            "en": "At the newsstand you said \"{lie}\", yet Side B hides the real confession!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "คำโกหก... สามสิบเอ็ดคะแนนค่ะ รับเพลงเดิมไหมคะ",
             "en": "Lie... Thirty-one points. Would you like the usual song?"
@@ -2039,7 +2051,7 @@
         "say": {
           "to": "detective-damrong",
           "believed": {
-            "next": "say",
+            "next": "dawn",
             "reply": {
               "say": {
                 "th": "(ถอดแว่นดำออกจากหัว วางลงบนโต๊ะ)",
@@ -3375,5 +3387,30 @@
       "th": "ตู้เพลงห้องสามแจ้งว่า หลังร้านปิดเมื่อคืน มีคนร้องได้หนึ่งร้อยคะแนนเต็ม กล้องไม่เห็นใครเข้าไป",
       "en": "The machine in Room 3 reports a perfect hundred last night, after closing time. The camera saw nobody go in"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "vendor-jumpee",
+      "ask": {
+        "th": "ก่อนเข้าสำนักงานนักสืบ บอกเจ๊หน่อย ถือม้วนเทปคาสเซ็ตต์นั่นมาจากไหน",
+        "en": "Before stepping into the detective agency—where did you get that cassette?"
+      },
+      "ideas": [
+        {
+          "th": "เจอตกอยู่ในตู้เพลงร้านกาแฟ",
+          "en": "found it inside a coffee-shop jukebox"
+        },
+        {
+          "th": "ลูกค้าลืมวางไว้บนโต๊ะทำงาน",
+          "en": "a client left it on my desk"
+        },
+        {
+          "th": "เป็นเทปเพลงลูกทุ่งเก่าของที่บ้าน",
+          "en": "just an old family folk-song tape"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

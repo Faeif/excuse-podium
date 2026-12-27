@@ -1069,6 +1069,18 @@
           }
         },
         {
+          "who": "gossip-palm",
+          "say": {
+            "th": "ตอนแรกยังเตี๊ยมกันไว้ว่าจะอ้างว่า \"{lie}\" แต่ฝั่งพีชก็ใส่หูฟังคุยช่องสี่เหมือนกันเป๊ะ!",
+            "en": "We prepped \"{lie}\", and turns out Peach’s squad is whispering on channel four too!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "(มือแตะหู ตาโต) ...ใครคือรังนก",
             "en": "(hand on her ear, eyes wide) ...Who is “Nest”?"
@@ -3323,7 +3335,7 @@
         "meters": [
           {
             "id": "script",
-            "min": 6
+            "min": 8
           },
           {
             "id": "real",
@@ -3492,5 +3504,30 @@
       "th": "ในกระเป๋าเสื้อโค้ตที่ยืมมา มีลูกเต๋าที่ทอยกี่ทีก็ออกหก กับการ์ดเชิญ \"เดตแบบเกมกระดาน ผู้เล่นสองคน มีหนึ่งคนไม่ใช่ตัวจริง\"",
       "en": "In the borrowed coat: a die that always shows six, and an invitation. “A date as a board game. Two players. One is not who they say they are”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-guy",
+      "ask": {
+        "th": "ก่อนเดินไปโต๊ะพีช ถ้าพีชถามว่าทำไมใส่หูฟังข้างเดียวในเดตแรกจะตอบว่าไง",
+        "en": "Before sitting with Peach—why are you wearing an earpiece on a first date?"
+      },
+      "ideas": [
+        {
+          "th": "รอสายพัสดุสำคัญมาส่งหน้าหอ",
+          "en": "waiting for an urgent parcel delivery call"
+        },
+        {
+          "th": "เปิดเพลงเบาๆ ลดอาการตื่นเต้น",
+          "en": "soft music to calm first-date nerves"
+        },
+        {
+          "th": "ใส่กันเสียงประกาศศูนย์อาหารดัง",
+          "en": "blocking loud food-court announcements"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

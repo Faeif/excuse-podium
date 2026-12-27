@@ -904,6 +904,18 @@
           }
         },
         {
+          "who": "chin-fake-partner",
+          "say": {
+            "th": "ก่อนขึ้นดอยตกลงกันดิบดีว่า \"{lie}\" แต่ตอนนี้คำถามแม่อรลงลึกกว่าในสัญญาอีก!",
+            "en": "We agreed on \"{lie}\", yet Mum’s questions go way past the contract!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "อยากครับ อยากมาก แต่ไม่ได้อยากมาดูตัว ผมมาเป็นเพื่อนคนขับรถ",
             "en": "Oh, I did. Very much. Just not to be matched with anyone. I came to keep the driver company."
@@ -3701,5 +3713,30 @@
       "th": "ป้าวรรณีส่งการ์ดเชิญงานแต่งมา ในช่อง \"ผู้ติดตาม\" ป้าเขียนมาให้เสร็จแล้วว่า \"นักบิน\" คุณไม่เคยรู้จักนักบินสักคน",
       "en": "A wedding invitation comes from Auntie Wannee. Under “Guest of” she has already filled in “the pilot”. You have never met a pilot in your life"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "chin-fake-partner",
+      "ask": {
+        "th": "ก่อนขึ้นดอยไปเจอแม่ ถ้าแม่ถามว่าเจอกันได้ไงจะตอบว่าไง",
+        "en": "Before meeting Mum up north, how did we supposedly meet?"
+      },
+      "ideas": [
+        {
+          "th": "ชนกันหน้าตู้กดน้ำแล้วสมุดหล่น",
+          "en": "bumped by the water cooler and dropped books"
+        },
+        {
+          "th": "นั่งรถเมล์สายเดียวกันทุกเช้า",
+          "en": "same morning bus route every day"
+        },
+        {
+          "th": "แย่งซื้อข้าวเหนียวหมูปิ้งไม้สุดท้าย",
+          "en": "fought over the last grilled pork skewer"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

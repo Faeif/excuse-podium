@@ -2,7 +2,7 @@ import { CreatedStory, GUEST_STORIES, type SoloState, SoloTurnResponse } from '@
 import { getSoloStory, loadStoryVoices } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
-import { readSpokenLine, voiceBeats } from '../src/domain/soloVoice.ts'
+import { readSpokenLine, voiceBeats, writtenLines } from '../src/domain/soloVoice.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
@@ -698,6 +698,45 @@ describe('written lines are spoken once and kept', () => {
     expect(kept.size).toBe(1)
   })
 
+  test('concurrent listeners for the same uncached scripted line coalesce into a single TTS call', async () => {
+    const spoken = speech(30)
+    const kept = new Map<string, Uint8Array<ArrayBuffer>>()
+    const made: string[] = []
+    let releaseTts!: () => void
+    const ttsGate = new Promise<void>((resolve) => {
+      releaseTts = resolve
+    })
+    const app = buildApp(
+      { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k', STORY_VOICE_BUCKET: 'voices' },
+      async (input, init) => {
+        const url = new URL(String(input))
+        if (url.hostname === 'metadata.google.internal') {
+          return Response.json({ access_token: 't', expires_in: 3600 })
+        }
+        if (url.hostname !== 'storage.googleapis.com') {
+          made.push(JSON.parse(String(init?.body)).text)
+          await ttsGate
+          return new Response(spoken)
+        }
+        if (init?.method === 'POST') {
+          kept.set(url.searchParams.get('name') ?? '', init.body as Uint8Array<ArrayBuffer>)
+          return Response.json({})
+        }
+        const file = kept.get(decodeURIComponent(url.pathname.split('/o/')[1] ?? ''))
+        return file ? new Response(file) : new Response(null, { status: 404 })
+      },
+    )
+    const line = await firstLine(app)
+    const requests = [hear(app, line), hear(app, line), hear(app, line)]
+    // Let all three pass the GCS miss check so followers attach to the leader's in-flight synthesis
+    await new Promise((resolve) => setTimeout(resolve, 30))
+    releaseTts()
+    const results = await Promise.all(requests)
+    expect(results).toEqual([spoken, spoken, spoken])
+    expect(made).toHaveLength(1)
+    expect(kept.size).toBe(1)
+  })
+
   test('kept lines do not use up what one visitor may hear', async () => {
     const { app } = buildKeepingApp(speech(30))
     const line = await firstLine(app)
@@ -754,6 +793,44 @@ describe('written lines are spoken once and kept', () => {
     ).toEqual([true, false])
   })
 
+  test('writtenLines caches deal replies and default past fallbacks, never personal substitutions', () => {
+    const story = {
+      id: 'deal-past-story',
+      cast: [],
+      places: [],
+      words: { must: [], banned: [] },
+      nodes: [
+        {
+          id: 's1',
+          kind: 'scene',
+          place: 'p1',
+          lines: [{ say: 'You once said {past1|nothing at all}.' }],
+          next: 'q1',
+        },
+        {
+          id: 'q1',
+          kind: 'choice',
+          place: 'p1',
+          prompt: 'Pick one',
+          options: [],
+          deals: [
+            {
+              id: 'd1',
+              who: 'a',
+              reply: { say: 'Take this pass and run.' },
+            },
+          ],
+        },
+      ],
+    } as unknown as Parameters<typeof writtenLines>[0]
+    const kept = writtenLines(story)
+    expect(kept.has('Take this pass and run.')).toBe(true)
+    expect(kept.has('You once said nothing at all.')).toBe(true)
+    expect(kept.has('You once said my personal secret lie.')).toBe(false)
+    // WeakMap memoization returns the exact same Set instance on repeat turns
+    expect(writtenLines(story)).toBe(kept)
+  })
+
   test('the story still talks when the shelf is broken', async () => {
     const app = buildApp(
       { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k', STORY_VOICE_BUCKET: 'voices' },
@@ -769,9 +846,27 @@ describe('written lines are spoken once and kept', () => {
 describe('who may play', () => {
   const start = { kind: 'start' }
 
-  test('a story needs an account, and so does everything in it that costs money', async () => {
+  test('a guest can preview only the first scene, while continuing and paid extras need an account', async () => {
     const app = buildApp({}, undefined, GUEST)
-    expect((await post(start, EPISODE, 'th', app)).status).toBe(401)
+    const firstRes = await post(start, EPISODE, 'th', app)
+    expect(firstRes.status).toBe(200)
+    const first = SoloTurnResponse.parse(await firstRes.json())
+    expect(first.preview).toEqual({ remaining: 1 })
+    expect(first.state.previewToken).toBeTruthy()
+    const option = first.next.kind === 'answer' ? (first.next.options[0]?.index ?? 0) : 0
+    const secondRes = await post({ kind: 'choice', state: first.state, option }, EPISODE, 'th', app)
+    expect(secondRes.status).toBe(200)
+    const second = SoloTurnResponse.parse(await secondRes.json())
+    expect(second.preview).toEqual({ remaining: 0, requiresSignIn: true })
+    expect(second.state.previewToken).toBeUndefined()
+    // Continuing past the 1st-scene preview requires signing in
+    const thirdRes = await post(
+      { kind: 'choice', state: second.state, option: 0 },
+      EPISODE,
+      'th',
+      app,
+    )
+    expect(thirdRes.status).toBe(401)
     for (const [path, body] of [
       ['mic', { locale: 'th' }],
       ['chat', {}],

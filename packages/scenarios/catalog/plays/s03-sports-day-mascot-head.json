@@ -976,6 +976,18 @@
           }
         },
         {
+          "who": "fah-cheer",
+          "say": {
+            "th": "ตอนซ้อมแผนยังมั่นใจว่า \"{lie}\" แต่ตอนนี้ในหัวปลาหมึกมีคนร้องไห้อยู่จริง!",
+            "en": "In planning you swore \"{lie}\", yet someone is actually crying inside the squid head!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ก้มตรงคานด้วยครับ... แล้วถ้าคอแห้ง มีลูกอมอยู่ข้างซ้าย",
             "en": "Mind the beam... And if your mouth gets dry, there are mints on the left."
@@ -2730,7 +2742,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["steps", "mute"]
+              "found": ["steps"]
             },
             "tone": "bold"
           }
@@ -2904,7 +2916,7 @@
               "meters": [
                 {
                   "id": "crew",
-                  "min": 9
+                  "min": 7
                 }
               ],
               "picked": []
@@ -3222,5 +3234,30 @@
       "th": "ฟ้าประกาศของหายชิ้นใหม่ \"โรงเรียนข้างๆ โทรมาค่ะ วิกของ ผอ. หาย! พบขนนกสีดำหนึ่งเส้น! เย้!\"",
       "en": "Fah has another lost item to announce. “It’s the school next door! Their principal’s wig is gone! They’ve found one black feather! Yay!”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "fah-cheer",
+      "ask": {
+        "th": "ก่อนเริ่มแผนล็อกเกอร์ 14 ถ้ามีคนเจอเราแบกหัวปลาหมึกจะอ้างว่าอะไร",
+        "en": "Before starting the locker heist—if caught carrying a squid head, what’s our cover?"
+      },
+      "ideas": [
+        {
+          "th": "เอาไปส่งร้านซักแห้งด่วนก่อนพาเหรด",
+          "en": "rushing it to dry-cleaning before the parade"
+        },
+        {
+          "th": "อาจารย์ให้ยืมไปทำสื่อการสอนชีวะ",
+          "en": "borrowing it for a biology demonstration"
+        },
+        {
+          "th": "ข้างในมีพัดลมเสียกำลังยกไปซ่อม",
+          "en": "taking it to fix the broken fan inside"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

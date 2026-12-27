@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { MadeCard } from '../features/community/MadeCard.tsx'
 import { useListed } from '../features/community/useListed.ts'
+import { WeeklyPromptBanner } from '../features/community/WeeklyPromptBanner.tsx'
 import { POSTER_GRID } from '../features/explore/StoryGrid.tsx'
 import { BY_ITSELF, useNear } from '../features/explore/useGrowingList.ts'
 import { PosterBones } from '../ui/Bones.tsx'
@@ -33,6 +34,7 @@ export function CommunityPage() {
             {t('wall.create')}
           </Link>
         </header>
+        <WeeklyPromptBanner />
         <ul className={POSTER_GRID}>
           {stories.map((story) => (
             <li key={story.slug}>

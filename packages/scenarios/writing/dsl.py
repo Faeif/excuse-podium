@@ -48,6 +48,10 @@ MUSIC = {
     "triumph",
     "festival",
     "lullaby",
+    "jazz",
+    "detective",
+    "dreamy",
+    "chase",
 }
 MOODS = {
     "clear",
@@ -210,7 +214,24 @@ FX |= {
     "idea",
     "embers",
 }
-SFX |= {"paper", "stamp", "plop", "chime", "gasp", "rewind", "fireworks", "zip"}
+SFX |= {
+    "paper",
+    "stamp",
+    "plop",
+    "chime",
+    "gasp",
+    "rewind",
+    "fireworks",
+    "zip",
+    "heartbeat",
+    "camera",
+    "snore",
+    "cough",
+    "meow",
+    "dog",
+    "typewriter",
+    "cheer",
+}
 ANSWERS = {
     "sweet",
     "playful",

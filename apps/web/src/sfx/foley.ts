@@ -360,6 +360,70 @@ export const FOLEY: Record<StageSoundId, Recipe> = {
     level: 1.6,
     layers: [hiss('bandpass', 900, 3800, 0.28, 0.3, { attack: 0.02, q: 5 })],
   },
+  heartbeat: {
+    level: 1.5,
+    layers: [thud(82, 0, 0.75, 0.14), thud(70, 0.2, 0.55, 0.16)],
+    times: 3,
+    every: 0.85,
+  },
+  camera: {
+    level: 1.4,
+    layers: [
+      hiss('highpass', 3600, 5200, 0.035, 0.45, { attack: 0.001 }),
+      ding(2400, 0.06, 0.06, 0.12),
+      hiss('bandpass', 1700, 800, 0.07, 0.38, { at: 0.11, attack: 0.002 }),
+    ],
+  },
+  snore: {
+    level: 2.2,
+    layers: [
+      { tone: 'sawtooth', from: 115, to: 145, for: 0.55, peak: 0.055, attack: 0.18 },
+      hiss('bandpass', 320, 480, 0.55, 0.16, { attack: 0.18, q: 3 }),
+      hiss('lowpass', 380, 220, 0.45, 0.12, { at: 0.65, attack: 0.08 }),
+    ],
+  },
+  cough: {
+    level: 1.8,
+    layers: [
+      hiss('bandpass', 950, 420, 0.14, 0.55, { attack: 0.008, q: 1.6 }),
+      thud(160, 0.01, 0.45, 0.09),
+      hiss('bandpass', 880, 380, 0.16, 0.5, { at: 0.22, attack: 0.008, q: 1.6 }),
+    ],
+  },
+  meow: {
+    level: 1.6,
+    layers: [
+      { tone: 'triangle', from: 520, to: 880, for: 0.2, peak: 0.14, attack: 0.03 },
+      { tone: 'triangle', from: 880, to: 490, at: 0.2, for: 0.34, peak: 0.13, attack: 0.02 },
+    ],
+  },
+  dog: {
+    level: 1.6,
+    layers: [
+      { tone: 'sawtooth', from: 310, to: 185, for: 0.12, peak: 0.1, attack: 0.008 },
+      hiss('bandpass', 820, 420, 0.1, 0.35, { attack: 0.005, q: 2 }),
+    ],
+    times: 2,
+    every: 0.24,
+  },
+  typewriter: {
+    level: 2.2,
+    layers: [
+      ...[0, 0.08, 0.17, 0.25, 0.35, 0.43].map((at, i) =>
+        hiss('bandpass', 2400 + (i % 3) * 450, 1400, 0.028, 0.36, { at, attack: 0.001, q: 2.5 }),
+      ),
+      ding(2093, 0.56, 0.45, 0.14),
+    ],
+  },
+  cheer: {
+    level: 2.2,
+    layers: [
+      hiss('bandpass', 1100, 1900, 1.8, 0.32, { attack: 0.25, q: 0.9 }),
+      ding(523, 0.12, 0.45, 0.08),
+      ding(659, 0.2, 0.45, 0.08),
+      ding(784, 0.28, 0.6, 0.09),
+    ],
+  },
 }
 
 const POWER = { soft: 0.45, normal: 1, strong: 1.7 } as const

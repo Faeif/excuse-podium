@@ -916,6 +916,18 @@
           }
         },
         {
+          "who": "cream-live",
+          "say": {
+            "th": "ก่อนเข้าครัวไลฟ์ยังบอกอยู่เลยว่า \"{lie}\" แล้วไข่ต้มมันขึ้นไปติดเพดานได้ยังไง!",
+            "en": "Before going live you claimed \"{lie}\"—so how did an egg launch onto the ceiling?!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "หน้าจอกาขึ้นว่า \"1 ฟอง?\" คุณใส่ไปสาม กาคิดอยู่นาน แล้วขึ้นว่า \"...ครับ\"",
             "en": "The kettle’s display asks: “1 egg?” You put in three. It thinks about this for some time. Then it says: “...ok.”"
@@ -2585,10 +2597,6 @@
             "change": {
               "report": 3
             },
-            "needs": {
-              "meters": [],
-              "picked": ["for-phum"]
-            },
             "tone": "sweet"
           },
           {
@@ -2877,7 +2885,7 @@
         "meters": [
           {
             "id": "report",
-            "min": 5
+            "min": 6
           }
         ],
         "picked": []
@@ -2997,5 +3005,30 @@
       "th": "มือถือภูมิสั่น คนจากห้อง R301 พิมพ์มาว่า \"พรุ่งนี้เดโมหุ่นยนต์เสิร์ฟน้ำ มันเริ่มพูดเองแล้ว นายพอมีฟิวส์ไหม\"",
       "en": "Phum’s phone buzzes. It’s somebody from room R301: “We demo the waiter robot tomorrow. It’s started talking by itself. Have you got a spare fuse?”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "cream-live",
+      "ask": {
+        "th": "ไลฟ์ถามก่อนเข้าครัวหอ ตกลงคืนนั้นกะจะต้มอะไรในกาน้ำร้อน",
+        "en": "Quick question before the dorm audit—what were you cooking in that kettle?"
+      },
+      "ideas": [
+        {
+          "th": "ต้มน้ำร้อนชงชาเขียวธรรมดา",
+          "en": "just boiling water for green tea"
+        },
+        {
+          "th": "อุ่นน้ำล้างช้อนส้อมให้สะอาด",
+          "en": "heating water to rinse a spoon"
+        },
+        {
+          "th": "ลองเช็กอุณหภูมิน้ำให้เพื่อน",
+          "en": "testing water temperature for a friend"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

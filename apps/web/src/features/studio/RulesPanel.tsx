@@ -1,12 +1,19 @@
-import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS, partyStory } from '@ep/contracts'
+import {
+  type CreatedStory,
+  CREATED_STORY_LIMITS as LIMITS,
+  partyStory,
+  type WeeklyPromptView,
+} from '@ep/contracts'
 import { type Edit, setHelper } from '@ep/contracts/story-edit'
-import { useMemo, useState } from 'react'
+import { normalizeLocale } from '@ep/i18n'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Picker } from '../../ui/Picker.tsx'
 import { Switch } from '../../ui/Switch.tsx'
+import { fetchWeeklyPrompt } from '../solo/extrasApi.ts'
 import { Labelled } from './Labelled.tsx'
 import { OldLiesEditor } from './OldLiesEditor.tsx'
 import { PartEditor } from './PartEditor.tsx'
@@ -54,11 +61,59 @@ export function RulesPanel() {
       )}
       <WordList kind="must" />
       <WordList kind="banned" />
+      <WeeklyPromptRule />
       <PartEditor />
       <OldLiesEditor />
       {rules.judge === 'ai' && <CastRules />}
       <WithFriends />
     </>
+  )
+}
+
+/** Lets creators opt their story into the active weekly writing prompt (same field as Story Chat & MCP). */
+function WeeklyPromptRule() {
+  const { story, edit } = useStudioContext()
+  const { t, i18n } = useTranslation('studio')
+  const locale = normalizeLocale(i18n.language)
+  const [prompt, setPrompt] = useState<WeeklyPromptView | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetchWeeklyPrompt(locale)
+      .then((view) => active && setPrompt(view))
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [locale])
+
+  if (!prompt) return null
+  const isJoined = story.promptWeek === prompt.week
+  return (
+    <section className="flex flex-col gap-2 rounded-card border-2 border-marquee/60 bg-ink-soft p-3">
+      <p className="font-display text-caption font-bold text-marquee">{t('rules.weeklyHeading')}</p>
+      <p className="font-display text-label font-black text-cream">{prompt.title}</p>
+      <Switch
+        isOn={isJoined}
+        onChange={(isOn) =>
+          edit((current) => {
+            if (isOn) return { ...current, promptWeek: prompt.week }
+            const { promptWeek: _, ...rest } = current
+            return rest
+          })
+        }
+      >
+        <strong className="block font-display text-label">
+          {t('rules.weeklyToggle', { week: prompt.week })}
+        </strong>
+        <span className="text-small text-cream-dim">{t('rules.weeklyHint')}</span>
+      </Switch>
+      {story.promptWeek && story.promptWeek !== prompt.week && (
+        <p className="text-caption text-cream-dim">
+          {t('rules.weeklyTagged', { week: story.promptWeek })}
+        </p>
+      )}
+    </section>
   )
 }
 

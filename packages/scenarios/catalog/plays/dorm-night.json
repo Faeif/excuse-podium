@@ -2451,7 +2451,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["bone", "my-phone"]
+              "found": ["my-phone"]
             },
             "tone": "bold"
           },

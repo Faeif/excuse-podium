@@ -897,6 +897,18 @@
           }
         },
         {
+          "who": "jae-praewa",
+          "say": {
+            "th": "ในแบบฟอร์มยังเขียนสวยหรูว่า \"{lie}\" แต่เหลืออีกไม่กี่กิโลก็ถึงวัดท้ายทุ่งแล้วนะ!",
+            "en": "Your form claimed \"{lie}\", and we are only kilometres from the real temple now!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ประธานกรรมการทุนพับแขนเสื้อ เปลี่ยนยางเสร็จในหกนาที เหมือนคนที่เคยไม่มีเงินจ้างใคร",
             "en": "The chairman of the scholarship board rolls up his sleeves and changes the wheel in six minutes, like a man who once could not pay anybody to do it."
@@ -2907,5 +2919,30 @@
       "th": "ลุงหวังโทรมา \"งานวัดคืนนี้มากันให้ครบแก๊งนะลูก พ่อแม่พวกเธอจองโต๊ะไว้แล้ว... ทุกคนเลย โต๊ะเดียวกัน\"",
       "en": "Uncle Wang rings. “The temple fair’s tonight. Bring the whole gang! Your parents have booked a table already... All of them. The same table.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "bew",
+      "ask": {
+        "th": "ก่อนขึ้นรถอาจารย์กวินไปวัดท้ายทุ่ง บอกใบ้หน่อย สองร้อยชั่วโมงนั่นทำอะไรบ้าง",
+        "en": "Before riding out with Ajarn Kawin—what did you claim for 200 temple hours?"
+      },
+      "ideas": [
+        {
+          "th": "กวาดลานวัดทุกเช้าไม่เคยขาด",
+          "en": "swept the courtyard every single morning"
+        },
+        {
+          "th": "ช่วยจัดตู้หนังสือห้องสมุดวัด",
+          "en": "organized the temple library shelves"
+        },
+        {
+          "th": "ช่วยทาสีรั้วศาลาจนครบทุกซี่",
+          "en": "repainted every picket on the pavilion fence"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

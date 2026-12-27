@@ -16,7 +16,7 @@ import { readSoloSave } from '../features/solo/soloSave.ts'
 import { CastCard, StoryColumns, StoryCover } from '../features/story-page/StoryParts.tsx'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { HeroBones } from '../ui/Bones.tsx'
-import { buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
+import { Button, buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
 type StoryState =
   | { status: 'loading' }
@@ -173,6 +173,17 @@ function MoreLikeThis({ episode }: { episode: PublicCatalogEpisode }) {
 
 function SoloEntry({ storyId, after }: Parameters<typeof SoloPlayLinks>[0]) {
   const { t } = useTranslation('solo')
+  const [copied, setCopied] = useState(false)
+  const copyShare = () => {
+    const url = `${window.location.origin}/stories/${storyId}/play`
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2500)
+      })
+      .catch(() => undefined)
+  }
   return (
     <>
       <ol className="flex flex-col gap-1 text-body text-cream-dim">
@@ -188,6 +199,11 @@ function SoloEntry({ storyId, after }: Parameters<typeof SoloPlayLinks>[0]) {
         <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
           {t('withFriends')}
         </Link>
+        {!after && (
+          <Button variant="secondary" size="lg" onClick={copyShare}>
+            {t(copied ? 'preview.linkCopied' : 'preview.shareLink')}
+          </Button>
+        )}
         <Link href={`/create/new?from=${storyId}`} className={buttonClass('ghost', 'lg')}>
           {t('start.fromThis', { ns: 'studio' })}
         </Link>

@@ -99,7 +99,7 @@
         "th": "ราชการปั่นป่วน",
         "en": "Red tape in knots"
       },
-      "start": -3,
+      "start": -6,
       "goal": 6,
       "look": "rumour",
       "about": {
@@ -824,6 +824,18 @@
           "stage": {
             "shots": ["closer"],
             "ms": 4000
+          }
+        },
+        {
+          "who": "ally-nong-tae",
+          "say": {
+            "th": "บนท่าน้ำยังอ้างอยู่เลยว่า \"{lie}\" แต่ช่อง 1 เขามีใบเสร็จพร้อมคำขอจากตอนเด็กครบหมดแล้ว!",
+            "en": "On the pier you claimed \"{lie}\", yet Counter 1 has every sunken wish on file!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
           }
         },
         {
@@ -3297,5 +3309,30 @@
       "th": "ยังเหลือคำขออีกแผ่น ไม่อยู่ในรายการ หมึกหายไปครึ่งหนึ่ง อ่านได้แค่ \"คืนนี้ อย่าให้เขา...\"",
       "en": "One wish is left that was on no list. Half of it has washed away. All you can read is: “Tonight, don’t let them...”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-nong-tae",
+      "ask": {
+        "th": "ก่อนกดบัตรคิวใต้แม่น้ำ ถ้าพรายนวลถามว่ากระทงโฟมนี่ของใครจะตอบว่าไง",
+        "en": "Before taking a queue ticket underwater—whose foam krathong is this?"
+      },
+      "ideas": [
+        {
+          "th": "ลมแรงพัดกระทงคนอื่นมาติดมือ",
+          "en": "wind blew somebody else’s foam into my hand"
+        },
+        {
+          "th": "ซื้อมาผิดนึกว่าเป็นขนมปังอัดแท่ง",
+          "en": "bought it thinking it was compressed bread"
+        },
+        {
+          "th": "เพื่อนฝากลอยไม่ได้ดูข้างล่าง",
+          "en": "a friend handed it to me, never checked the base"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

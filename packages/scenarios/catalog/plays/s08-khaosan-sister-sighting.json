@@ -1012,6 +1012,18 @@
           }
         },
         {
+          "who": "sister-khing",
+          "say": {
+            "th": "ก่อนออกจากบ้านยังส่งข้อความบอกแม่ว่า \"{lie}\" แล้วมาจ๊ะเอ๋พี่ขิงกลางถนนข้าวสารได้ไง!",
+            "en": "You texted Mum \"{lie}\"—so what are we both doing on Khaosan Road?!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ไม่มีใครอยากเห็นตั้งแต่แรก",
             "en": "Nobody wanted to see you in the first place."
@@ -2926,10 +2938,6 @@
             "change": {
               "team": 1
             },
-            "needs": {
-              "meters": [],
-              "picked": ["red-shoes"]
-            },
             "tone": "bold"
           },
           {
@@ -3289,5 +3297,30 @@
       "th": "ในหมวกใบสุดท้ายมีใบเหลืองของกรรมการฟุตบอลเสียบอยู่ ข้างหลังเขียนว่า \"เสาร์นี้ ลาป่วยให้เนียนกว่านี้\"",
       "en": "Tucked into the last hat is a football referee’s yellow card. On the back: “This Saturday, call in sick more convincingly”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-ton",
+      "ask": {
+        "th": "ก่อนเดินเข้าซอยข้าวสาร ตีหนึ่งแล้วบอกแม่นิดไปว่าคืนนี้นอนอยู่ที่ไหน",
+        "en": "Before entering Khaosan Road at 1 AM—where did you tell Mum you’re sleeping?"
+      },
+      "ideas": [
+        {
+          "th": "อ่านหนังสือโต้รุ่งอยู่หอเพื่อน",
+          "en": "studying all night at a friend’s dorm"
+        },
+        {
+          "th": "หลับไปแล้วตั้งแต่สี่ทุ่มปิดเสียงไว้",
+          "en": "fast asleep since ten on silent mode"
+        },
+        {
+          "th": "อยู่กลุ่มติวโครงงานใกล้คณะ",
+          "en": "finishing a group project near campus"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

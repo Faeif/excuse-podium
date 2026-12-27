@@ -988,6 +988,18 @@
           }
         },
         {
+          "who": "ally-dome",
+          "say": {
+            "th": "ก่อนเข้ารายการยังซ้อมพูดว่า \"{lie}\" แต่ตอนนี้พี่อรดากำลังพูดข้างหูคุณออกสดทั้งประเทศแล้ว!",
+            "en": "Before airtime we rehearsed \"{lie}\", and now she’s speaking straight into your ear on live TV!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ประตูมันเปิดเองนะ",
             "en": "The door opened by itself."
@@ -2545,9 +2557,14 @@
               "credit": 5
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "rating",
+                  "min": -2
+                }
+              ],
               "picked": [],
-              "found": ["real-name"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -2952,5 +2969,30 @@
       "th": "ใบขอเพลงกลัดไว้ด้วยเข็มกลัดตัวเล็ก สตูดิโอข้างๆ มีคนตะโกนหาเข็มกลัด อีกเจ็ดนาทีจะอังกอร์",
       "en": "A small safety pin holds the request slip. In the studio next door somebody is screaming for one: seven minutes to the encore"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-dome",
+      "ask": {
+        "th": "ก่อนรายการสดจะออนแอร์ ถ้าโปรดิวเซอร์ถามว่าเสียงผู้หญิงในคลิปมาจากไหนจะว่าไง",
+        "en": "Before going live—how will you explain the mystery woman’s voice in our clip?"
+      },
+      "ideas": [
+        {
+          "th": "เสียงลำโพงห้องข้างๆ ทะลุกำแพง",
+          "en": "speaker bleeding through from the next room"
+        },
+        {
+          "th": "เอฟเฟกต์เสียงก้องของไมค์คาราโอเกะ",
+          "en": "echo effect on the karaoke mic"
+        },
+        {
+          "th": "คลิปเพลงเก่าเปิดค้างไว้ในมือถือ",
+          "en": "an old track left playing on my phone"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

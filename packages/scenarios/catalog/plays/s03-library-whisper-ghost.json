@@ -931,6 +931,18 @@
           }
         },
         {
+          "who": "nan-ghostclub",
+          "say": {
+            "th": "ก่อนเข้าประตูยังกระซิบบอกว่า \"{lie}\" แต่ตอนนี้เสียงที่สองกำลังเรียกชื่ออยู่ข้างหลังแล้ว!",
+            "en": "At the door you whispered \"{lie}\", and now a second voice is answering right behind us!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "รื้อทำไมล่ะคะ คนมาเยอะขึ้นตั้งเยอะ!",
             "en": "But why? There’s never been so many people!"
@@ -2951,9 +2963,14 @@
               "trust": 3
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": 2
+                }
+              ],
               "picked": [],
-              "found": ["tape"]
+              "found": []
             },
             "tone": "bold"
           },
@@ -3305,7 +3322,7 @@
         "meters": [
           {
             "id": "trust",
-            "min": 6
+            "min": 8
           }
         ],
         "picked": ["stamp-it"]
@@ -3495,5 +3512,30 @@
       "th": "แนนได้ข้อความจากโรงเรียนเก่าของเธอ \"ห้องดนตรีตึกเก่ามีเสียงแซกโซโฟนตอนเที่ยงคืน ...เพี้ยนมาก\"",
       "en": "Nan has a message from her old school: “There’s a saxophone in the music room at midnight. ...It’s horribly out of tune.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "nan-ghostclub",
+      "ask": {
+        "th": "ก่อนปิดไฟโซนเงียบ ถามเบาๆ เถอะ คืนนี้แอบเข้ามาห้องสมุดทำไม",
+        "en": "Whisper before lights out—why did you sneak into the quiet zone tonight?"
+      },
+      "ideas": [
+        {
+          "th": "ลืมปากกาด้ามโปรดไว้บนโต๊ะอ่าน",
+          "en": "left my favourite pen on a desk"
+        },
+        {
+          "th": "มาหาที่เงียบๆ นอนพักสายตา",
+          "en": "needed quiet to rest my eyes"
+        },
+        {
+          "th": "แวะมาคืนหนังสือที่ยืมตั้งแต่ปีหนึ่ง",
+          "en": "returning a book borrowed freshman year"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

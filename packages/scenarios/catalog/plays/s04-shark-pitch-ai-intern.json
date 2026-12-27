@@ -944,6 +944,18 @@
           }
         },
         {
+          "who": "ally-gap",
+          "say": {
+            "th": "หลังเวทียังโม้ไว้เต็มปากว่า \"{lie}\" แต่ตอนนี้น้องปัญญาในกล่องกำลังหิวกะเพราแล้วนะ!",
+            "en": "Backstage you boasted \"{lie}\", while our human AI inside the box is starving for basil pork!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "แล้วอีกข้อความก็ตามมา \"ก่อนนอน ต้องทำอะไรบ้าง\"",
             "en": "Then another follows: “What should I do before I go to bed?”"
@@ -2614,7 +2626,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["name-list", "her-phone"]
+              "found": ["her-phone"]
             },
             "tone": "bold"
           },
@@ -3066,5 +3078,30 @@
       "th": "ช่องข่าวเชิญคุณไปออกรายการเช้าพรุ่งนี้ พี่ตุ้มกระซิบว่า \"ระวังไมค์นะครับ ไมค์ช่องนั้นมันปิดไม่สนิท\"",
       "en": "A news channel wants you on tomorrow’s morning show. Tum whispers: “Mind the microphone. On that channel it never quite switches off”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-gap",
+      "ask": {
+        "th": "ก่อนขึ้นเวทีพิชชิ่ง ถ้ากรรมการถามว่า AI ใช้เซิร์ฟเวอร์กี่ตัวจะโม้ว่าไง",
+        "en": "Before going live—how many servers did you claim power our AI?"
+      },
+      "ideas": [
+        {
+          "th": "รันบนคลาวด์สิบสองศูนย์ทั่วโลก",
+          "en": "twelve global cloud clusters"
+        },
+        {
+          "th": "ชิปควอนตัมรุ่นทดลองในห้องแล็บ",
+          "en": "experimental lab quantum chips"
+        },
+        {
+          "th": "ระบบอัตโนมัติร้อยเปอร์เซ็นต์ไม่ใช้คนเลย",
+          "en": "100% automated, zero humans inside"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

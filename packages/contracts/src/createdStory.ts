@@ -8,6 +8,7 @@ import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging } from './staging.ts'
+import { EndingKeepsake, PromptWeek } from './storyExtras.ts'
 import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -151,6 +152,8 @@ export const CreatedEnding = z
     backdrop: AssetId.optional(),
     lines: Lines.default([]),
     when: StoryCondition.optional(),
+    /** Optional keepsake trophy granted when this ending is unlocked. */
+    keepsake: EndingKeepsake.optional(),
   })
   .strict()
 export type CreatedEnding = z.infer<typeof CreatedEnding>
@@ -255,6 +258,8 @@ export const CreatedStory = z
     genre: CatalogSeasonId.optional(),
     /** Only for players who said they are 18 or older. */
     adult: z.literal(true).optional(),
+    /** Optional ISO week tag when written for the weekly prompt. */
+    promptWeek: PromptWeek.optional(),
     /** The story this one was started from. */
     basedOn: z
       .object({ slug: Slug, title: z.string().max(LIMITS.title) })

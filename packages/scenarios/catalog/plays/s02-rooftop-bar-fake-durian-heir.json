@@ -873,6 +873,18 @@
           }
         },
         {
+          "who": "tom-waiter",
+          "say": {
+            "th": "ข้างบนยังแนะนำตัวซะหรูว่า \"{lie}\" แต่ข้างล่างแม่นวลสับทุเรียนมือระวิงอยู่เลย!",
+            "en": "Upstairs you boasted \"{lie}\", while downstairs Mum is chopping durian nonstop!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ใส่เชิ้ตขาวเชียว ไปสมัครงานเหรอลูก ดูดีจนแม่นึกคำไม่ออกเลย",
             "en": "A white shirt! Is it an interview? You look so... so... Oh, I can’t find the word!"
@@ -3019,7 +3031,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["white-envelope", "credit-book"]
+              "found": ["white-envelope"]
             },
             "tone": "bold"
           },
@@ -3381,5 +3393,30 @@
       "th": "เช้าวันรุ่งขึ้น ทุเรียนลูกละแสนห้าหายไปจากตู้กระจก บนมีดที่ตกอยู่มีลายนิ้วมือคุณ และชื่อคุณ ชั้น ป.1/3",
       "en": "The next morning a durian worth 150,000 baht is missing from its glass case. The knife on the floor has your fingerprints on it. And your name, Class 1/3"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "tom-waiter",
+      "ask": {
+        "th": "ก่อนขึ้นลิฟต์ไปชั้นสามสิบสอง บอกฝั่งโต๊ะนั้นไปว่าทำธุรกิจอะไร",
+        "en": "Before heading to floor 32, what family business did you claim?"
+      },
+      "ideas": [
+        {
+          "th": "ส่งออกผลไม้สีทองระดับพรีเมียม",
+          "en": "exporting premium golden fruit"
+        },
+        {
+          "th": "ดูแลอสังหาริมทรัพย์สวนทางใต้",
+          "en": "managing southern estate orchards"
+        },
+        {
+          "th": "ที่ปรึกษาความหอมสายการเกษตร",
+          "en": "agricultural aroma consultant"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -117,7 +117,7 @@
         "th": "อาจารย์ธนาเชื่อ",
         "en": "Thana believes you"
       },
-      "start": -2,
+      "start": -5,
       "goal": 7,
       "look": "trust",
       "about": {
@@ -867,6 +867,18 @@
             ],
             "voice": {
               "tone": "shout"
+            }
+          }
+        },
+        {
+          "who": "mind-topstudent",
+          "say": {
+            "th": "หน้าห้องสอบยังแอบบอกเบียร์ว่า \"{lie}\" แต่อาจารย์สมศรีกำลังเดินตรงมาดูมือแล้ว!",
+            "en": "Outside you whispered \"{lie}\", and now the chief proctor is eyeing your palm!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -2912,6 +2924,75 @@
       "backdrop": "backdrop.nurse-room"
     },
     {
+      "id": "walked",
+      "title": {
+        "th": "F ที่ไม่เสียดาย",
+        "en": "An F Worth Having"
+      },
+      "text": {
+        "th": "ข้อสิบสองไม่มีข้อยกเว้น คุณต้องลงเรียนใหม่เทอมหน้า ในรายงานคุมสอบช่องเหตุผล อาจารย์ธนาเขียนไว้คำเดียวว่า \"ถูกต้อง\" มายด์มาเรียนเป็นเพื่อนทั้งที่ได้ A แล้ว เธอบอกว่าอยากรู้เรื่องไข่",
+        "en": "Rule twelve has no exceptions, and next term you take calculus again. In the proctor’s report, under “reason for leaving”, there is one word: “Correct.” Mind comes to every class with you, though she already has her A. She says she wants to learn about eggs."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่คุณ... ฝากฉันซื้ออะไรบ้างไหมคะ อะไรก็ได้",
+            "en": "Does your mum... need me to buy her anything? Anything at all?"
+          },
+          "who": "mind-topstudent",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["walk-out"]
+      },
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
+      "id": "long-toilet",
+      "title": {
+        "th": "ห้องน้ำที่ไกลที่สุด",
+        "en": "The Farthest Toilet"
+      },
+      "text": {
+        "th": "รายงานคุมสอบ: \"15:33 ถึง 16:00 น. ผู้เข้าสอบไปห้องน้ำ มีผู้คุมไปด้วยตามข้อเก้า พบไข่ 60 ฟอง ไม่พบสิ่งผิดปกติ\" คุณได้ B ข้อสามได้เต็ม มีคราบไข่ติดที่มุมกระดาษ",
+        "en": "The proctor’s report: “15:33 to 16:00. Candidate visited the toilet, accompanied under rule nine. Found: 60 eggs. Found nothing irregular.” You get a B, and full marks for question three. There is a trace of egg on one corner."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อเก้า แก้ไขเพิ่มเติม... \"ห้องน้ำ ให้หมายความรวมถึงแม่\" ผมเสนอที่ประชุมแล้วครับ",
+            "en": "Rule nine, amended... “The word ‘toilet’ shall include mothers.” I have put it to the board."
+          },
+          "who": "proctor-thana",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toilet"]
+      },
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
       "id": "her-palm",
       "title": {
         "th": "มือของแม่",
@@ -2992,75 +3073,6 @@
         "picked": ["write-again"]
       },
       "backdrop": "backdrop.parents-living-room"
-    },
-    {
-      "id": "walked",
-      "title": {
-        "th": "F ที่ไม่เสียดาย",
-        "en": "An F Worth Having"
-      },
-      "text": {
-        "th": "ข้อสิบสองไม่มีข้อยกเว้น คุณต้องลงเรียนใหม่เทอมหน้า ในรายงานคุมสอบช่องเหตุผล อาจารย์ธนาเขียนไว้คำเดียวว่า \"ถูกต้อง\" มายด์มาเรียนเป็นเพื่อนทั้งที่ได้ A แล้ว เธอบอกว่าอยากรู้เรื่องไข่",
-        "en": "Rule twelve has no exceptions, and next term you take calculus again. In the proctor’s report, under “reason for leaving”, there is one word: “Correct.” Mind comes to every class with you, though she already has her A. She says she wants to learn about eggs."
-      },
-      "tone": "good",
-      "lines": [
-        {
-          "say": {
-            "th": "แม่คุณ... ฝากฉันซื้ออะไรบ้างไหมคะ อะไรก็ได้",
-            "en": "Does your mum... need me to buy her anything? Anything at all?"
-          },
-          "who": "mind-topstudent",
-          "pose": "neutral",
-          "stage": {
-            "mood": "clear",
-            "music": "quiet",
-            "voice": {
-              "tone": "soft",
-              "gap": "long"
-            }
-          }
-        }
-      ],
-      "when": {
-        "meters": [],
-        "picked": ["walk-out"]
-      },
-      "backdrop": "backdrop.exam-hall"
-    },
-    {
-      "id": "long-toilet",
-      "title": {
-        "th": "ห้องน้ำที่ไกลที่สุด",
-        "en": "The Farthest Toilet"
-      },
-      "text": {
-        "th": "รายงานคุมสอบ: \"15:33 ถึง 16:00 น. ผู้เข้าสอบไปห้องน้ำ มีผู้คุมไปด้วยตามข้อเก้า พบไข่ 60 ฟอง ไม่พบสิ่งผิดปกติ\" คุณได้ B ข้อสามได้เต็ม มีคราบไข่ติดที่มุมกระดาษ",
-        "en": "The proctor’s report: “15:33 to 16:00. Candidate visited the toilet, accompanied under rule nine. Found: 60 eggs. Found nothing irregular.” You get a B, and full marks for question three. There is a trace of egg on one corner."
-      },
-      "tone": "good",
-      "lines": [
-        {
-          "say": {
-            "th": "ข้อเก้า แก้ไขเพิ่มเติม... \"ห้องน้ำ ให้หมายความรวมถึงแม่\" ผมเสนอที่ประชุมแล้วครับ",
-            "en": "Rule nine, amended... “The word ‘toilet’ shall include mothers.” I have put it to the board."
-          },
-          "who": "proctor-thana",
-          "pose": "neutral",
-          "stage": {
-            "mood": "clear",
-            "music": "playful",
-            "voice": {
-              "tone": "serious"
-            }
-          }
-        }
-      ],
-      "when": {
-        "meters": [],
-        "picked": ["toilet"]
-      },
-      "backdrop": "backdrop.exam-hall"
     },
     {
       "id": "egg-theorem",
@@ -3232,5 +3244,30 @@
       "th": "ยายโทรเข้ามือแม่ เสียงฟังไม่ชัดเลยสักคำ เหมือนคนไม่มีฟัน แล้วมีเสียงน้ำดังจ๋อม",
       "en": "Granny rings, and you can’t make out a word of it. She sounds as if she had no teeth. Then there is a splash"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "beer-sleepy",
+      "ask": {
+        "th": "ก่อนเข้าห้องสอบ ถามจริง หมึกดำบนฝ่ามือนั่นเขียนอะไรไว้",
+        "en": "Before the bell rings—what is scribbled in black ink on your palm?"
+      },
+      "ideas": [
+        {
+          "th": "ลายแทงร้านข้าวเที่ยงหลังสอบ",
+          "en": "map to a lunch stall after the exam"
+        },
+        {
+          "th": "รหัสล็อกเกอร์หอพักกลัวลืม",
+          "en": "dorm locker code so I won’t forget"
+        },
+        {
+          "th": "รายการของที่ต้องซื้อเข้าห้อง",
+          "en": "grocery list for tonight"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

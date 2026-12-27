@@ -99,7 +99,11 @@
     "cyber-bangkok": "กรุงเทพโลกอนาคต",
     "space-station-garden": "สวนบนสถานีอวกาศ",
     "underwater-hall": "วังใต้ทะเล",
-    "talk-show-set": "เวทีทอล์กโชว์"
+    "talk-show-set": "เวทีทอล์กโชว์",
+    "night-market-alley": "ซอยตลาดนัดกลางคืน",
+    "desert-island-camp": "แคมป์เกาะร้างกลางคืน",
+    "live-news-studio": "ห้องส่งข่าวสด",
+    "cinema-screening": "โรงฉายหนังรอบพิเศษ"
   },
   "character": {
     "avatar-f1-creator": "เฟิร์น สายครีเอเตอร์",
@@ -165,7 +169,11 @@
     "cast-case-rider": "ไรเดอร์ส่งข้าว",
     "cast-case-janitor": "ป้าแม่บ้านผู้รู้ทุกอย่าง",
     "cast-case-heir": "คุณชายทายาท",
-    "cast-case-butler": "พ่อบ้านถุงมือขาว"
+    "cast-case-butler": "พ่อบ้านถุงมือขาว",
+    "character-pharmacist": "เภสัชกรสาวใจดี",
+    "character-gym-coach": "โค้ชฟิตเนสสายโหด",
+    "character-news-anchor": "ผู้ประกาศข่าวตัวแม่",
+    "character-tuk-tuk-driver": "ลุงขับตุ๊กตุ๊กสายซิ่ง"
   },
   "prop": {
     "letter-crumpled": "จดหมายยับ",
@@ -371,6 +379,24 @@
     "fire-extinguisher": "ถังดับเพลิง",
     "karaoke-machine": "ตู้คาราโอเกะ",
     "dumbbell": "ดัมเบล",
-    "fish-tank": "ตู้ปลา"
+    "fish-tank": "ตู้ปลา",
+    "gold-star-mug": "แก้วกาแฟดาวทอง",
+    "green-cream-tube": "หลอดยาหม่องเขียว",
+    "pink-lighter": "ไฟแช็กสีชมพู",
+    "cassette-tape": "ตลับเทปคาสเซต",
+    "elephant-hat": "หมวกลายช้าง",
+    "pomelo": "ส้มโอผูกเชือก",
+    "yellow-card": "ใบเหลืองกรรมการ",
+    "silver-bowl": "ขันเงินโบราณ",
+    "folding-fan": "พัดจีบแดงทอง",
+    "cat-tote": "ถุงผ้าลายแมวส้ม",
+    "meatball-skewer": "ลูกชิ้นปิ้งไม้เด็ด",
+    "raffle-ticket": "หางตั๋วชิงโชค",
+    "boxing-gloves": "นวมมวยไทย",
+    "floss-box": "กล่องไหมขัดฟัน",
+    "wristband": "สายรัดข้อมือคนไข้",
+    "bamboo-ladle": "กระบวยกะลา",
+    "dart-blunt": "ลูกดอกปาโป่ง",
+    "golden-trophy": "ถ้วยดาวทอง"
   }
 }

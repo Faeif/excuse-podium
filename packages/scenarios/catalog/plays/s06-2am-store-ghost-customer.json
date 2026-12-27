@@ -966,6 +966,18 @@
           }
         },
         {
+          "who": "gossip-nong-fern",
+          "say": {
+            "th": "ตอนส่งกะยังบอกเฟิร์นว่า \"{lie}\" แต่ในลิ้นชักมีใบตองเรียงอยู่สามสิบใบเป๊ะเลย!",
+            "en": "At shift change you claimed \"{lie}\", yet thirty banana leaves sit neatly in the till!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ปีสี่หนึ่ง",
             "en": "1998."
@@ -2378,9 +2390,14 @@
               "warm": 5
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "gossip",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["photo-back"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -3336,5 +3353,30 @@
       "th": "โทรศัพท์คุณกฤตดัง อีกสาขาแจ้งว่า ข้าวปั้นหายไปสี่สิบก้อนในคืนเดียว คราวนี้ไม่มีใบตอง มีแต่เม็ดข้าวบนแก้มใครบางคน",
       "en": "Krit’s phone rings. At another branch forty rice balls have gone in a single night. No leaves this time. Only a grain of rice on somebody’s cheek"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-nong-fern",
+      "ask": {
+        "th": "ก่อนคุณกฤตจะเปิดเทปกล้องวงจรปิด ตกลงไส้กรอก 30 ไม้หายไปไหนตอนกะดึก",
+        "en": "Before the district manager checks CCTV—where did thirty sausages go on night shift?"
+      },
+      "ideas": [
+        {
+          "th": "ระบบเครื่องคิดเลขรวนบวกเลขเบิ้ล",
+          "en": "register glitch double-counted stock"
+        },
+        {
+          "th": "ลูกค้าเหมาไปแจกหมาจรจัดหน้าซอย",
+          "en": "a customer bought them for alley strays"
+        },
+        {
+          "th": "วางลืมไว้ในตู้แช่หลังร้าน",
+          "en": "misplaced them in the back freezer"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

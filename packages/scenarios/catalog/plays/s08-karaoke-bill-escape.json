@@ -1178,6 +1178,18 @@
               "tone": "fast"
             }
           }
+        },
+        {
+          "who": "gossip-mind",
+          "say": {
+            "th": "ตอนสั่งกับแกล้มยังอ้างอยู่เลยว่า \"{lie}\" แต่ตอนนี้เหลือคุณเฝ้าไมค์อยู่คนเดียวแล้วนะ!",
+            "en": "Ordering snacks you claimed \"{lie}\", and now everyone vanished to the restroom!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
         }
       ],
       "after": {
@@ -3155,7 +3167,7 @@
         "meters": [
           {
             "id": "crowd",
-            "min": 9
+            "min": 10
           }
         ],
         "picked": []
@@ -3307,5 +3319,30 @@
       "th": "ใต้ประตูห้อง 7 ที่เจ๊ไม่เคยเปิดให้เช่า มีใบขอเพลงสอดออกมา หมายเลข 7 หมึกยังไม่แห้ง",
       "en": "A request slip slides out from under the door of room 7, the one Auntie never rents out. Song number 7. The ink is still wet"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-mind",
+      "ask": {
+        "th": "ก่อนเจ๊ตุ๊กตาจะยกบิลมาวาง ห้อง 9 หายไปห้องน้ำกันหมด ตกลงใครลืมกระเป๋าตังค์",
+        "en": "Before the bill hits room 9—who actually forgot their wallet tonight?"
+      },
+      "ideas": [
+        {
+          "th": "แอปธนาคารล่มพร้อมกันทั้งโต๊ะ",
+          "en": "every single banking app crashed at once"
+        },
+        {
+          "th": "กดเงินสดไว้ในรถเดี๋ยวเดินไปหยิบ",
+          "en": "left cash in the car, grabbing it now"
+        },
+        {
+          "th": "สลับกระเป๋าเป้กับเพื่อนก่อนมา",
+          "en": "grabbed the wrong backpack before leaving"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }
