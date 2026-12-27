@@ -904,6 +904,18 @@
           }
         },
         {
+          "who": "maid-jampa",
+          "say": {
+            "th": "เมื่อเช้ายังอ้างอยู่เลยว่า \"{lie}\" แต่ตอนนี้บ่ายสามวนมาอีกรอบแล้วนะ!",
+            "en": "This morning you claimed \"{lie}\", and now three o’clock is looping back again!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "แล้วใครเขียนบทนี้ให้",
             "en": "Who wrote it for you?"
@@ -2775,5 +2787,30 @@
       "th": "จำปาปิดสมุด \"มีเรื่องหนึ่งที่ดิฉันจดเวลาไว้ไม่ตรงเจ้าค่ะ ลิฟต์ตัวหนึ่ง ชั้นสิบเจ็ด\"",
       "en": "Jampa closes her book. “There’s one time in here that doesn’t add up, my lady. A lift. On the seventeenth floor.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "maid-jampa",
+      "ask": {
+        "th": "บ่ายสามแล้วนะเจ้าคะ เมื่อเช้าทำไมไม่ยอมลงห้องน้ำชา",
+        "en": "It is nearly three. Why did you skip morning tea?"
+      },
+      "ideas": [
+        {
+          "th": "รองเท้าแก้วคับจนเดินไม่ได้",
+          "en": "the glass slipper pinched too tight"
+        },
+        {
+          "th": "ซ้อมทำหน้าตกใจหน้ากระจก",
+          "en": "rehearsing my shocked face at the mirror"
+        },
+        {
+          "th": "นกพิราบขโมยเทียบเชิญไป",
+          "en": "a pigeon stole the invitation"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
 }

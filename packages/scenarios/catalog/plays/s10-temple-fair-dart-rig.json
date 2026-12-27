@@ -886,6 +886,18 @@
           }
         },
         {
+          "who": "gossip-mind",
+          "say": {
+            "th": "หน้าร้านยังอ้างเสียงใสว่า \"{lie}\" แต่ตอนนี้ปลัดยื่นแบบฟอร์ม 27 มาตรวจสอบถึงซุ้มแล้ว!",
+            "en": "At the booth you claimed \"{lie}\", and now the deputy pulled out inspection Form 27!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ผมไม่ได้โกรธครับ ผมแค่อยากรู้ว่า... (หยุด มองหมีตัวใหญ่) ผมต้องปาอีกกี่ปี",
             "en": "I’m not angry. I would only like to know... (stops, and looks at the big bear) How many more years I have to throw."
@@ -2442,9 +2454,14 @@
               "why": 5
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "why",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["tickets"]
+              "found": []
             },
             "tone": "kind"
           },
@@ -2483,9 +2500,14 @@
               "rig": 4
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "rig",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["skewer"]
+              "found": []
             },
             "tone": "sneaky"
           },
@@ -3162,5 +3184,30 @@
       "th": "ตอนเก็บซุ้ม น้าแจ๋วโทรมา \"พอดีฉันจองที่พักไว้ให้พวกเธอไปพักผ่อน\" ที่อยู่ที่ส่งมา ไม่มีอยู่บนแผนที่",
       "en": "As you pack up, Jaew rings. “I’ve booked you all a little holiday.” The address she sends is not on any map"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-mind",
+      "ask": {
+        "th": "ก่อนปลัดสมชายจะหยิบลูกดอก ซุ้มนี้เขาลือว่าปายังไงก็ไม่แตก ตกลงเป็นเพราะอะไร",
+        "en": "Before the deputy picks up a dart—why does nobody ever pop a balloon at this stall?"
+      },
+      "ideas": [
+        {
+          "th": "ลมงานวัดพัดแรงจนลูกดอกเบี้ยว",
+          "en": "festival breeze blows darts off course"
+        },
+        {
+          "th": "ลูกโป่งรุ่นใหม่ยางหนาเป็นพิเศษ",
+          "en": "extra-thick festival balloon rubber"
+        },
+        {
+          "th": "คนปายังไม่ชินระยะแสงไฟนีออน",
+          "en": "players aren’t used to neon glare"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

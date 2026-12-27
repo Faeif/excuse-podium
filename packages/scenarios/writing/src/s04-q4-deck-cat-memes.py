@@ -803,7 +803,7 @@ play(
                         "finish",
                         tone="playful",
                         cat=4,
-                        needs=when(picked=["talk-window"]),
+                        needs=when(honest=(2, None)),
                     ),
                     opt(
                         "sell-meme-agency",

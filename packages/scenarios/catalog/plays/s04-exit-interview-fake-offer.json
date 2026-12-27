@@ -951,6 +951,18 @@
           }
         },
         {
+          "who": "ally-mint",
+          "say": {
+            "th": "เมื่อเช้ายังบลัฟในแชตไว้ซะใหญ่ว่า \"{lie}\" แต่พี่กนกก็หยิบซองลาออกของตัวเองขึ้นมาเหมือนกัน!",
+            "en": "This morning you bluffed \"{lie}\", and now HR has her own resignation letter out too!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "...มีไหม",
             "en": "...Did they?"
@@ -3447,5 +3459,30 @@
       "th": "เดือนต่อมาน้ำท่วมทั้งเมือง บริษัทให้ทำงานที่บ้าน ในจอประชุมมีสิบเก้าช่อง ข้างหลังคุณมีจระเข้ว่ายผ่านไป",
       "en": "A month later the whole city is under water, and everybody works from home. There are nineteen faces on the screen. Behind yours a crocodile swims past"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-mint",
+      "ask": {
+        "th": "ก่อนเดินเข้าห้องสัมภาษณ์ลาออก ตกลงอ้างกับพี่กนกว่าได้ข้อเสนอจากที่ไหน",
+        "en": "Before your exit interview—what rival offer did you claim to HR?"
+      },
+      "ideas": [
+        {
+          "th": "บริษัทข้ามชาติให้เงินเดือนสองเท่า",
+          "en": "a global firm offering double pay"
+        },
+        {
+          "th": "สตาร์ตอัปชวนไปนั่งตำแหน่งหัวหน้าทีม",
+          "en": "a startup offering head of department"
+        },
+        {
+          "th": "คู่แข่งสายตรงโทรมาจีบตั้งแต่เดือนก่อน",
+          "en": "our direct rival courting me all month"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

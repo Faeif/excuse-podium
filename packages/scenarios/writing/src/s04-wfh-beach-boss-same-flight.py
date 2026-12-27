@@ -1195,7 +1195,7 @@ play(
                             "facepalm-done",
                         ),
                         "finish",
-                        needs=when(found=["sandals"]),
+                        needs=when(holiday=(2, None)),
                         tone="kind",
                         holiday=5,
                     ),

@@ -915,6 +915,18 @@
           }
         },
         {
+          "who": "intern-film",
+          "say": {
+            "th": "หน้าแล็บยังแก้ตัวอยู่เลยว่า \"{lie}\" แต่พอเปิดไฟม่วงปุ๊บ กากเพชรเรืองแสงเต็มห้องหลักฐานเลย!",
+            "en": "Outside you blamed \"{lie}\", and under UV the whole evidence room glows like a disco!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ใต้ไฟยูวี กล่องบริจาคห้องสมุดของโรงเรียนแห่งหนึ่งเรืองแสงขึ้นมา ข้างๆ กันมีผ้ากันเปื้อนของแม่ครัว เรืองแสงเหมือนกัน ดาว สีชมพู",
             "en": "Under the lamp a school’s library donation box begins to glow. Beside it lies a cook’s apron, glowing just the same. Stars. Pink ones."
@@ -3263,5 +3275,30 @@
       "th": "กากเพชรเม็ดสุดท้ายตกอยู่ในสตูดิโอข่าว พรุ่งนี้เช้ามันจะไปอยู่บนแผนที่อากาศ ตรงจังหวัดที่ไม่เคยมีหิมะ",
       "en": "The last grain of glitter is still in that studio. In the morning it will be on the weather map, over a province that has never seen snow"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "intern-film",
+      "ask": {
+        "th": "ก่อนดร.ปฐพีปิดไฟส่องลูมินอล บอกหน่อย ผงวิบวับบนแขนเสื้อมันมาจากไหน",
+        "en": "Before Dr. Pathawee turns on the UV light—where did that sleeve glitter come from?"
+      },
+      "ideas": [
+        {
+          "th": "เดินเฉียดป้ายงานวัดหน้าซอย",
+          "en": "brushed a temple-fair banner outside"
+        },
+        {
+          "th": "น้องสาวทำการ์ดวันเกิดแล้วปลิวมาติด",
+          "en": "drifted from my sister’s birthday card"
+        },
+        {
+          "th": "ฝุ่นกระดาษจากเครื่องถ่ายเอกสารใหม่",
+          "en": "sparkle dust from the new copier"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

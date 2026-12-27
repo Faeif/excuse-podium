@@ -978,6 +978,18 @@
           }
         },
         {
+          "who": "pink-sister",
+          "say": {
+            "th": "ก่อนขึ้นเครื่องยังตอบแชตมาว่า \"{lie}\" แคปหน้าจอเก็บไว้แล้วนะ!",
+            "en": "Before boarding you texted \"{lie}\"—I kept the screenshot!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "หมอนค่ะลุง!",
             "en": "It’s a pillow!"
@@ -2401,7 +2413,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["spreadsheet", "old-voice"]
+              "found": ["old-voice"]
             },
             "tone": "sweet"
           },
@@ -2770,5 +2782,30 @@
       "th": "ประตู C9 เรียกชื่อผู้โดยสารคนหนึ่งมาห้ารอบแล้ว เขาหลับอยู่บนเก้าอี้นวด เสียงพี่แอร์เริ่มสั่น",
       "en": "Gate C9 has called one name five times. He is asleep in a massage chair. Sister Air’s voice is beginning to shake"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "pink-sister",
+      "ask": {
+        "th": "วันนี้วันอะไร รู้ตัวไหม หรือลืมไปหมดแล้ว",
+        "en": "Do you even remember what day today is?"
+      },
+      "ideas": [
+        {
+          "th": "วันซ้อมจัดกระเป๋าแห่งชาติ",
+          "en": "National Suitcase Packing Day"
+        },
+        {
+          "th": "วันพักสายตาก่อนขึ้นเครื่อง",
+          "en": "Pre-Flight Rest Day"
+        },
+        {
+          "th": "วันลดราคาน้ำหอมดิวตี้ฟรี",
+          "en": "Duty-Free Perfume Sale Day"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

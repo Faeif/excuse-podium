@@ -1165,6 +1165,18 @@
           }
         },
         {
+          "who": "guy-bestfriend",
+          "say": {
+            "th": "เย็นนี้ยังพิมพ์บอกแพรวว่า \"{lie}\" แต่กลิ่นหมูสามชั้นติดเสื้อมาถึงครัวหลังร้านแล้ว!",
+            "en": "Earlier you texted Praew \"{lie}\", and now pork-belly smoke is soaked into your shirt!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "แกรู้ได้ไงว่าฟองน้ำอยู่ตรงไหน",
             "en": "How do you know where the sponges are?"
@@ -3161,7 +3173,7 @@
         "meters": [
           {
             "id": "live",
-            "min": 9
+            "min": 10
           }
         ],
         "picked": []
@@ -3316,5 +3328,30 @@
       "th": "โต๊ะหกมีคนชิมข้าวผัดจานละ 39 บาทช้ามาก แล้วพูดกับกระดุมเสื้อตัวเอง เขาทิ้งช้อนพลาสติกไว้ให้คุณหนึ่งคัน",
       "en": "At table six somebody is tasting a 39-baht fried rice very slowly, and talking to his own shirt button. He leaves you a plastic spoon"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "guy-bestfriend",
+      "ask": {
+        "th": "เย็นนี้จะหายตัวไปหมูกระทะ พิมพ์บอกแพรวไปว่าติดอะไรอยู่",
+        "en": "Disappearing for barbecue tonight—what work excuse did you text Praew?"
+      },
+      "ideas": [
+        {
+          "th": "เซิร์ฟเวอร์ล่มต้องเฝ้าหน้าจอ",
+          "en": "server crashed, watching the monitor"
+        },
+        {
+          "th": "หัวหน้าเรียกแก้สไลด์ด่วนรอบห้า",
+          "en": "boss ordered fifth emergency slide edit"
+        },
+        {
+          "th": "เครื่องพิมพ์ค้างต้องนั่งแกะกระดาษ",
+          "en": "stuck unjamming the office printer"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -894,6 +894,18 @@
           }
         },
         {
+          "who": "uncle-pong",
+          "say": {
+            "th": "หน้าศาลยังซ้อมคำให้การว่า \"{lie}\" แต่พอหยุดภาพที่เฟรม 212 เรื่องกลับพลิกทั้งคดี!",
+            "en": "Outside court we rehearsed \"{lie}\", yet pausing at frame 212 flips the entire trial!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "สามอาทิตย์ก่อน ผู้หญิงคนหนึ่งเข็นมาเอง ยังอุ่นอยู่เลย ลุงให้สองพัน เขาบอกว่า... ลดได้อีก",
             "en": "Three weeks ago a woman pushed that in here. It was still warm. I offered her two thousand. “Too much,” she said."
@@ -2577,10 +2589,6 @@
               "who": "influencer-mintra",
               "pose": "roast-laugh"
             },
-            "needs": {
-              "meters": [],
-              "picked": ["proud"]
-            },
             "tone": "playful"
           }
         ],
@@ -3214,5 +3222,30 @@
       "th": "ในไฟล์เต็มยังมีอีกคนที่หลบกล้องเก่งกว่าพี่จุก เขาถือไข่ปลาทอด และมองนาฬิกาทุกสิบวินาที",
       "en": "Somebody else in the full file hides from the camera, and better than Juk. He has a bag of fish balls, and checks his watch every ten seconds"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "uncle-pong",
+      "ask": {
+        "th": "ก่อนขึ้นศาลแพ่งคดีโฟโต้บอมบ์ ตกลงวินาทีนั้นคุณเดินผ่านกล้องมินตราทำไม",
+        "en": "Before small-claims court—why did you walk into Mintra’s viral video?"
+      },
+      "ideas": [
+        {
+          "th": "รีบวิ่งตามรถเมล์สายสุดท้าย",
+          "en": "sprinting for the last bus home"
+        },
+        {
+          "th": "หันไปมองป้ายลดราคาชานมไข่มุก",
+          "en": "distracted by a half-price boba sign"
+        },
+        {
+          "th": "ไม่เห็นกล้องนึกว่าคนยืนถ่ายวิว",
+          "en": "missed the camera, thought she filmed scenery"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

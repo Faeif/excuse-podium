@@ -1051,6 +1051,18 @@
           }
         },
         {
+          "who": "fern-maid-of-honor",
+          "say": {
+            "th": "เมื่อกี้หน้าประตูยังบอกอยู่เลยว่า \"{lie}\" แต่เจ้าบ่าวจำชื่อคุณยังไม่ได้เลยนะ!",
+            "en": "At the door you claimed \"{lie}\", yet the groom doesn’t even know your name!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "สามอาทิตย์แล้วครับ... ผมไม่รู้ว่าคนอื่นเขามองเห็นอะไร",
             "en": "I’ve been at it for three weeks... I don’t know what other people see."
@@ -2337,9 +2349,14 @@
               "pose": "neutral"
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "fern",
+                  "min": 0
+                }
+              ],
               "picked": [],
-              "found": ["jar"]
+              "found": []
             },
             "tone": "bold"
           },
@@ -3098,7 +3115,7 @@
         "meters": [
           {
             "id": "cover",
-            "min": 6
+            "min": 9
           }
         ],
         "picked": []
@@ -3214,5 +3231,30 @@
       "th": "ป้าจิ๋วนับซองเสร็จแล้ว ขาดไปซองหนึ่ง แต่เกินมาหนึ่งซอง บางมาก ไม่มีชื่อ เธอยกขึ้นส่องไฟ",
       "en": "Auntie Jiw has finished counting the envelopes. One is missing, and there is one too many. It is very thin, and has no name on it. She holds it up to the light"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "rider-best-man",
+      "ask": {
+        "th": "เดินหลงเข้ามาในงานแต่งเขาแล้ว ถ้าคนถามว่ารู้จักเจ้าบ่าวจากไหนจะว่าไง",
+        "en": "Walked straight into a stranger’s wedding—how do you know the groom?"
+      },
+      "ideas": [
+        {
+          "th": "เพื่อนร่วมคอร์สเรียนว่ายน้ำสมัยเด็ก",
+          "en": "childhood swim-class buddy"
+        },
+        {
+          "th": "เคยช่วยกันเข็นรถตอนฝนตกหนัก",
+          "en": "pushed a stalled car together in the rain"
+        },
+        {
+          "th": "อยู่ชมรมวิ่งสวนลุมกลุ่มเดียวกัน",
+          "en": "same Lumpini Park running club"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

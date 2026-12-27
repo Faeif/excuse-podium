@@ -1,7 +1,10 @@
 import type { SoloBeat } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
-import { loadScenarios } from '../../../../../packages/scenarios/src/index.ts'
-import { getSoloStory, loadSoloScripts } from '../../../../../packages/scenarios/src/soloStory.ts'
+import {
+  loadAllCatalogEpisodes,
+  loadScenarios,
+} from '../../../../../packages/scenarios/src/index.ts'
+import { getSoloStory } from '../../../../../packages/scenarios/src/soloStory.ts'
 import { isStrong, layerOf } from './catalogue.ts'
 import { direct, heldAt } from './direct.ts'
 import { STAGE_SETS } from './sets.ts'
@@ -82,6 +85,7 @@ test.each(Object.entries(STAGE_SETS))('the set %s shows all of its effects', (_,
   expect(new Set(slots).size).toBe(slots.length)
 })
 
+const catalogEpisodes = loadAllCatalogEpisodes()
 const shelves: [string, string[]][] = [
   ...[
     's01-anime-isekai',
@@ -94,7 +98,10 @@ const shelves: [string, string[]][] = [
     's08-family-squad',
     's09-thailand-chaos',
     's10-slice-of-absurd',
-  ].map((season): [string, string[]] => [season, Object.keys(loadSoloScripts(season))]),
+  ].map((season): [string, string[]] => [
+    season,
+    catalogEpisodes.filter((e) => e.seasonId === season).map((e) => e.id),
+  ]),
   ['main stages', loadScenarios().stages.map(({ spec }) => spec.id)],
 ]
 

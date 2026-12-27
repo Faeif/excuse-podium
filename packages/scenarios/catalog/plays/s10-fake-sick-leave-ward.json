@@ -897,6 +897,19 @@
         },
         {
           "say": {
+            "th": "ตอนเช้ายังบอกพี่ก้องอยู่เลยว่า \"{lie}\" แต่ดูทรงแล้วแข็งแรงกว่าคนมาเยี่ยมอีกนะเรา!",
+            "en": "Earlier you told me \"{lie}\", yet you look healthier than your visitors!"
+          },
+          "who": "gossip-kong",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "ยังไม่ได้ผ่าเลย!",
             "en": "They haven’t cut me open yet!"
           },
@@ -3194,5 +3207,30 @@
       "th": "คุณวันวิสาได้วันหยุดค้างสิบปี สามร้อยวัน เธอโทรหาคุณ เสียงกระซิบ \"สอนฉันหยุดงานหน่อย ฉันอยู่ที่สนามบิน\"",
       "en": "Wanwisa has ten years of leave to use up. That is three hundred days. She rings you, in a whisper: “Teach me how to have a holiday. I’m at the airport”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-kong",
+      "ask": {
+        "th": "เห็นเช็กอินโรงพยาบาลแต่เช้า ตกลงเมื่อคืนเป็นอะไรถึงต้องแอดมิต",
+        "en": "Saw your hospital check-in—what happened last night to land you here?"
+      },
+      "ideas": [
+        {
+          "th": "แพ้ฝุ่นประชุมเช้าวันจันทร์",
+          "en": "allergic to Monday-morning dust"
+        },
+        {
+          "th": "ลุกเร็วเกินจนบ้านหมุน",
+          "en": "stood up too fast and got dizzy"
+        },
+        {
+          "th": "ท้องเสียจากส้มตำมื้อดึก",
+          "en": "upset stomach from midnight som tam"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

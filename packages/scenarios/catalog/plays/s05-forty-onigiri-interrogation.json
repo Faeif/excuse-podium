@@ -1016,6 +1016,18 @@
           }
         },
         {
+          "who": "clerk-ning",
+          "say": {
+            "th": "หน้าร้านยังบอกหนิงอยู่เลยว่า \"{lie}\" แต่ไรเดอร์ต๋องดันถ่ายคลิปหลังร้านไว้หมดแล้ว!",
+            "en": "At the counter you claimed \"{lie}\", yet Rider Tong saw what happened behind the shop!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ไรเดอร์สี่ แมวสิบเอ็ด แล้วก็ลุงหลังร้านหนึ่ง เปลี่ยน!",
             "en": "Four riders, eleven cats, and one old fellow behind the shop. Over!"
@@ -2809,7 +2821,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["wrapper", "leave-slips"]
+              "found": ["leave-slips"]
             },
             "tone": "sweet"
           },
@@ -3205,5 +3217,30 @@
       "th": "หนิงยื่นใบเสร็จที่มีคนลืมไว้ ด้านหลังเป็นลายมือ ข้อสุดท้ายเป็นชื่อคน \"ของเด็กที่มีสอบเช้านี้ค่ะ ลอกลงฝ่ามือไปหมดแล้ว\"",
       "en": "Ning holds out a receipt with a handwritten list on it. The last item is a name. “It’s for this morning’s exam. They’ve copied it on to their palm.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "clerk-ning",
+      "ask": {
+        "th": "ก่อนดาบสมปองจะเปิดแฟ้มสอบสวน ตกลงคืนนั้นซื้อข้าวปั้นสี่สิบก้อนไปทำไม",
+        "en": "Before Officer Sompong starts questioning—why forty rice balls at 2 AM?"
+      },
+      "ideas": [
+        {
+          "th": "เตรียมเสบียงจัดปิกนิกชมพระอาทิตย์ขึ้น",
+          "en": "stocking a sunrise picnic for friends"
+        },
+        {
+          "th": "กดสั่งในแอปผิดศูนย์เกินมาหนึ่งตัว",
+          "en": "typed an extra zero in the delivery app"
+        },
+        {
+          "th": "ซ้อมแข่งกินจุระดับมหาวิทยาลัย",
+          "en": "training for a campus eating contest"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

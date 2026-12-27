@@ -932,6 +932,18 @@
           }
         },
         {
+          "who": "gossip-benz",
+          "say": {
+            "th": "ในแชตตระกูลยังเล่าเป็นตุเป็นตะว่า \"{lie}\" แต่ตอนนี้แขกสองร้อยคนยืนยันว่าเพิ่งเจอกัปตันกรกันหมด!",
+            "en": "In family chat you spun \"{lie}\", yet two hundred guests swear they just shook his hand!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "เที่ยวบินฮาโลวีนครับ ทุกคนต้องแต่ง ...บริษัทเข้มงวด",
             "en": "A Halloween flight. Everyone had to dress up. ...It’s a strict airline."
@@ -2676,10 +2688,6 @@
             "change": {
               "korn": 2
             },
-            "needs": {
-              "meters": [],
-              "picked": ["thee-plays"]
-            },
             "tone": "playful"
           },
           {
@@ -3175,5 +3183,30 @@
       "th": "กัปตันธีร์ลืมกระเป๋าไว้ ข้างในมีชุดนักบินอีกแบบ ตัวใหญ่กว่า มีป้ายว่า \"หุ่นหมายเลขศูนย์\"",
       "en": "Captain Thee has left his bag behind. In it is another kind of pilot’s suit, with a label: “Giant Robot No. 0”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-film",
+      "ask": {
+        "th": "ก่อนป้าวรรณีจะเดินมาขอดูหน้าแฟน ถามจริง กัปตันกรในเรื่องที่แต่งไว้ทำงานสายการบินไหน",
+        "en": "Before Auntie Wannee grills us—which airline does imaginary Captain Korn fly for?"
+      },
+      "ideas": [
+        {
+          "th": "บินเส้นทางลับยุโรปอาทิตย์ละสี่ไฟลต์",
+          "en": "secret European routes four times a week"
+        },
+        {
+          "th": "ขับเครื่องบินเจ็ตส่วนตัวให้ผู้บริหาร",
+          "en": "private executive jet captain"
+        },
+        {
+          "th": "เพิ่งย้ายไปประจำฐานบินที่ญี่ปุ่น",
+          "en": "just transferred to a Tokyo flight hub"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

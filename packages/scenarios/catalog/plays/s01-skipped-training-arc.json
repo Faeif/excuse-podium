@@ -2591,7 +2591,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["odd-cup", "seal"]
+              "found": ["odd-cup"]
             },
             "tone": "sweet"
           },
@@ -2759,7 +2759,7 @@
         "meters": [
           {
             "id": "craft",
-            "min": 6
+            "min": 8
           }
         ],
         "picked": ["open-doors"]

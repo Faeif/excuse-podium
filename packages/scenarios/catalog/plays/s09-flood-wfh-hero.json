@@ -131,7 +131,7 @@
         "th": "ใกล้ไฟชั้นสาม",
         "en": "Closer to the light"
       },
-      "start": -2,
+      "start": -5,
       "goal": 5,
       "look": "clue",
       "about": {
@@ -923,6 +923,18 @@
             "voice": {
               "tone": "dramatic",
               "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "gossip-keng",
+          "say": {
+            "th": "เมื่อเช้ายังส่งแชตลาป่วยว่า \"{lie}\" แต่ตอนบ่ายดันกลายเป็นฮีโร่ลุยน้ำท่วมออกข่าวสดซะงั้น!",
+            "en": "This morning you texted sick leave claiming \"{lie}\", and now you’re live on TV wading through floods!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -3138,5 +3150,30 @@
       "th": "รายการเอาตัวรอดบนเกาะโทรมา \"เราต้องการคนที่แบกช้างไหว\" คุณบอกว่าเบอร์ผิด แต่เจ้าส้มกดรับไปแล้ว",
       "en": "A survival show rings up. “We need somebody who can carry an elephant.” You say they have the wrong number. But the cat has already pressed Accept"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-keng",
+      "ask": {
+        "th": "ก่อนออกข่าวสดบ่ายโมง ตกลงเช้านี้ส่งใบลาป่วยเข้าบริษัทด้วยอาการอะไร",
+        "en": "Before going live at 1 PM—what illness did you write on your morning sick leave?"
+      },
+      "ideas": [
+        {
+          "th": "ไข้สูงสามสิบเก้าลุกจากเตียงไม่ไหว",
+          "en": "39-degree fever, stuck in bed"
+        },
+        {
+          "th": "ปวดท้องรุนแรงต้องนอนพักทั้งวัน",
+          "en": "severe stomach bug, resting all day"
+        },
+        {
+          "th": "เสียงแหบสนิทพูดไม่เป็นคำ",
+          "en": "lost my voice completely"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -2361,9 +2361,14 @@
               "heart": 5
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "mask",
+                  "min": 2
+                }
+              ],
               "picked": [],
-              "found": ["khaotu-phone"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -2916,7 +2921,7 @@
         "meters": [
           {
             "id": "mask",
-            "min": 5
+            "min": 7
           }
         ],
         "picked": []

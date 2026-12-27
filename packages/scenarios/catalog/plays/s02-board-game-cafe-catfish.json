@@ -957,6 +957,18 @@
           }
         },
         {
+          "who": "bew-bestfriend",
+          "say": {
+            "th": "ก่อนเข้าร้านยังเถียงอยู่เลยว่า \"{lie}\" ตอนนี้การ์ดเกมจ้องจับผิดทั้งโต๊ะแล้ว!",
+            "en": "Outside you insisted \"{lie}\", and now the board game catches every bluff!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "เธอตอบเร็วมาก คล่องมาก เหมือนพูดประโยคนี้มาหลายครั้งแล้ว",
             "en": "It comes very quickly, and very smoothly, as if she had said it many times."
@@ -2446,7 +2458,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["rule-sheet", "stamp-card"]
+              "found": ["rule-sheet"]
             },
             "tone": "sweet"
           },
@@ -2811,5 +2823,30 @@
       "th": "ฟิตเนสข้างร้านโทรมา คุณเซ็นสมัครรายปีไปตอนนอนอยู่บนพื้น เทรนเนอร์รออยู่ และเขาได้ยินเสียงดูดไข่มุก",
       "en": "The gym rings. You signed up for a year while lying on its floor. The trainer is waiting, and he can hear somebody sucking up tapioca pearls"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "bew-bestfriend",
+      "ask": {
+        "th": "รูปโปรไฟล์ในแอปนั่นแต่งไปกี่ชั้น ตอบเพื่อนมาตรงๆ",
+        "en": "Be honest—how many filters went into that profile photo?"
+      },
+      "ideas": [
+        {
+          "th": "แสงคาเฟ่มันสวยเองตามธรรมชาติ",
+          "en": "just natural café lighting"
+        },
+        {
+          "th": "กล้องหน้ามันเบลอเพราะไอน้ำกาแฟ",
+          "en": "coffee steam blurred the lens"
+        },
+        {
+          "th": "รูปนั้นถ่ายตั้งแต่ตอนผอมกว่านี้สองโล",
+          "en": "taken two kilos ago"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

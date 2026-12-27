@@ -871,6 +871,18 @@
           }
         },
         {
+          "who": "ally-poon",
+          "say": {
+            "th": "ก่อนขึ้นมาชั้นสามสิบสองยังบอกพี่นกว่า \"{lie}\" แล้วท่านประธานก็เดินมาเจอพอดี!",
+            "en": "Before coming up you told Nok \"{lie}\", right before the Chairman walked in!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ตู้ที่สามค่ะ ชั้นล่าง... แล้วเมื่อกี้หลับสบายไหมคะ",
             "en": "Third cupboard, bottom shelf... And did you sleep well?"
@@ -1780,9 +1792,14 @@
               "pose": "neutral"
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "ease",
+                  "min": -2
+                }
+              ],
               "picked": [],
-              "found": ["urgent-file"]
+              "found": []
             },
             "tone": "bold"
           },
@@ -1846,7 +1863,7 @@
               {
                 "id": "horn",
                 "power": "soft",
-                "at": 0.0
+                "at": 0
               }
             ],
             "stand": [
@@ -3143,5 +3160,30 @@
       "th": "เช้าวันจันทร์ ท่านส่งคุณไปโรงแรมห้าดาว \"ไปทดสอบเก้าอี้ในล็อบบี้ให้หน่อยครับ\" ไม่มีใครบอกว่าคืนนั้นจะมีเพชรหาย",
       "en": "On Monday he sends you to a five-star hotel: “Test the chairs in the lobby, would you?” Nobody mentions the diamond"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-nok",
+      "ask": {
+        "th": "ตีสองแล้วยังไม่ออกตึกอีก เผื่อยามถามว่าอยู่ทำไมจะตอบว่าไงดี",
+        "en": "Still in the tower at 2 AM—what are you telling security?"
+      },
+      "ideas": [
+        {
+          "th": "รอโหลดไฟล์พรีเซนต์เข้าคลาวด์",
+          "en": "waiting for a presentation upload"
+        },
+        {
+          "th": "ลืมร่มไว้เลยรอฝนหยุดตกก่อน",
+          "en": "waiting out the rain without an umbrella"
+        },
+        {
+          "th": "เช็กแอร์ชั้นบนกลัวลืมปิดก่อนกลับ",
+          "en": "double-checking the upstairs AC"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

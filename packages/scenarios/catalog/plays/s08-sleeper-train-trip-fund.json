@@ -909,6 +909,18 @@
           }
         },
         {
+          "who": "gossip-kaemboom",
+          "say": {
+            "th": "ตอนขึ้นรถไฟยังตอบเลี่ยงๆ ว่า \"{lie}\" แต่แก้มบุ๋มไล่ตรวจบิลทีละสถานีแล้วนะ!",
+            "en": "Boarding the train you claimed \"{lie}\", and now I am auditing every single receipt!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ใครหลับ",
             "en": "Who is?"
@@ -2730,7 +2742,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["parcel", "cash-book"]
+              "found": ["parcel"]
             },
             "tone": "bold"
           },
@@ -3035,5 +3047,30 @@
       "th": "ในสมุดบัญชีหน้าสุดท้าย มีตั๋วจับสลากงานปีใหม่บริษัทเสียบอยู่ เลขของคุณ ลายมือใครก็ไม่รู้",
       "en": "Tucked into the last page of the cash book is a raffle ticket for the office New Year party. Your number, in a hand you don’t know"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-kaemboom",
+      "ask": {
+        "th": "ก่อนเปิดสมุดบัญชีเงินกองกลางทริป เงินหายไปหมื่นห้าร้อย ตกลงเอาไปจ่ายค่าอะไร",
+        "en": "Before we audit the trip ledger—where did 10,500 baht vanish?"
+      },
+      "ideas": [
+        {
+          "th": "มัดจำเรือยอร์ชเซอร์ไพรส์เพื่อน",
+          "en": "deposit for a surprise sunset boat"
+        },
+        {
+          "th": "ฝากซื้อของฝากล่วงหน้าไว้แล้ว",
+          "en": "prepaid souvenirs for the whole gang"
+        },
+        {
+          "th": "แลกเป็นแบงก์ย่อยเก็บไว้ในกระเป๋าใหญ่",
+          "en": "changed to small bills in the big bag"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

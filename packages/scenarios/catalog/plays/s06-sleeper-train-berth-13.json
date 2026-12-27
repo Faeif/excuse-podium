@@ -2494,9 +2494,14 @@
               "trust": 6
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": -1
+                }
+              ],
               "picked": [],
-              "found": ["slip"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -2967,7 +2972,7 @@
         "meters": [
           {
             "id": "tale",
-            "min": 7
+            "min": 8
           }
         ],
         "picked": []

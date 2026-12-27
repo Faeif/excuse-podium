@@ -2731,9 +2731,14 @@
               "mug": 4
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "cover",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["hilt"]
+              "found": []
             },
             "tone": "bold"
           },

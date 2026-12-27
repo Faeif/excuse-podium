@@ -1074,6 +1074,18 @@
           }
         },
         {
+          "who": "jenny-vlogger",
+          "say": {
+            "th": "เมื่อเช้ายังบอกในแชตว่า \"{lie}\" แต่เต้นับสถิติครบสี่สิบสองรอบแล้วนะ!",
+            "en": "This morning you said \"{lie}\", while Tae counted all forty-two times!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "มันคือระยะห่างค่ะ เขากำลังห่างออกไป... ทีละนิด",
             "en": "It’s a distance. He is drifting away... little by little."
@@ -3097,9 +3109,14 @@
               "close": 2
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "close",
+                  "min": 3
+                }
+              ],
               "picked": [],
-              "found": ["laugh-column"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -3477,5 +3494,30 @@
       "th": "เจ๊อรยื่นกุญแจห้องพักให้ มีคนจองไว้ให้คุณสองคนแล้ว จ่ายครบด้วย วันที่ในสมุดจองคือสามสิบปีก่อน ป้ายชื่อเจ๊วันนี้... ว่างเปล่า",
       "en": "Madam Orn hands you a room key. Somebody has booked it for the two of you, and paid. The date in the book is thirty years ago. Her badge, today, is blank"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "jenny-vlogger",
+      "ask": {
+        "th": "ไปทะเลคราวนี้ เตรียมข้ออ้างเรื่องเรียนเซิร์ฟไว้หรือยัง",
+        "en": "Ready with an excuse for all those surf lessons at the beach?"
+      },
+      "ideas": [
+        {
+          "th": "ลงเรียนฝึกทรงตัวกันล้มบนรถเมล์",
+          "en": "learning balance for Bangkok buses"
+        },
+        {
+          "th": "เพื่อนชวนไปช่วยถือบอร์ดเฉยๆ",
+          "en": "just holding boards for a friend"
+        },
+        {
+          "th": "หมอสั่งให้ตากแดดรับวิตามินดี",
+          "en": "doctor prescribed beach sunlight"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

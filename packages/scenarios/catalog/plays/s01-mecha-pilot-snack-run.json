@@ -99,7 +99,7 @@
         "th": "มันไม่กลัวเรา",
         "en": "It isn’t scared of us"
       },
-      "start": 0,
+      "start": -3,
       "goal": 6,
       "look": "heart",
       "about": {
@@ -2214,9 +2214,14 @@
               "sync": 4
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["wet-receipt"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -2229,8 +2234,8 @@
             "next": "blackout",
             "reply": {
               "say": {
-                "th": "ดิฉันแปลคำว่า \"แบบเดิม\" ไม่ได้ค่ะ ภาษาเขาไม่มีคำนี้... ขอเวลาแป๊บหนึ่ง",
-                "en": "I can’t translate “the usual”. They have no word for it... Give me a moment."
+                "th": "ดิฉันแปลว่า \"แบ่งของตัวเองให้\" แล้วค่ะ เขามองใบเสร็จคุณอยู่นาน ก่อนพยักหน้าช้าๆ",
+                "en": "I translated that as “take mine for now.” It studies your receipt a long moment, then nods slowly."
               },
               "who": "ai-tonkla",
               "pose": "neutral"
@@ -2239,9 +2244,14 @@
               "sync": 4
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "sync",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["sea-receipt"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -2828,10 +2838,6 @@
             "change": {
               "trust": 2
             },
-            "needs": {
-              "meters": [],
-              "picked": ["for-yoko"]
-            },
             "tone": "sweet"
           },
           {
@@ -3071,7 +3077,7 @@
         "meters": [
           {
             "id": "trust",
-            "min": 8
+            "min": 10
           }
         ],
         "picked": []
@@ -3116,7 +3122,7 @@
         "meters": [
           {
             "id": "sync",
-            "min": 6
+            "min": 10
           }
         ],
         "picked": []

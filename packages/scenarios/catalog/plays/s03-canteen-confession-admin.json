@@ -1009,6 +1009,18 @@
           }
         },
         {
+          "who": "dj-mint",
+          "say": {
+            "th": "เมื่อเช้ายังยืนยันเสียงแข็งว่า \"{lie}\" แต่โพสต์ 413 ถูกพิมพ์จากเครื่องนี้เป๊ะเลย!",
+            "en": "This morning you swore \"{lie}\", yet draft 413 came straight from this device!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ใส่หูฟังแล้วคนเขาจะพูดกันปกติป่ะ... เรารู้เรื่องแกตั้งแต่คืนที่สามแล้ว แกพิมพ์แรง",
             "en": "If you’ve got headphones on, people just talk, innit... I’ve known about you since your third night. You type really loud."
@@ -2877,7 +2889,7 @@
         "meters": [
           {
             "id": "kept",
-            "max": 3
+            "max": 5
           }
         ],
         "picked": ["give-507"]
@@ -3177,5 +3189,30 @@
       "th": "ติ๊ง ข้อความใหม่เข้าเพจ: \"แอดช่วยด้วย เราเพิ่งวิจารณ์ทรงผมหัวหน้า แล้วกดตอบกลับทุกคน ทั้งบริษัท\"",
       "en": "Ping. A new message: “Admin, help. I just wrote what I think of my boss’s haircut and hit Reply All. The WHOLE company.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "dj-mint",
+      "ask": {
+        "th": "คนทั้งคณะสงสัยแอดมินเพจลับแล้ว เมื่อคืนตอนตีหนึ่งคุณหายไปไหนมา",
+        "en": "Everyone suspects the secret-page admin. Where were you at 1 AM?"
+      },
+      "ideas": [
+        {
+          "th": "หลับตั้งแต่สามทุ่มมือถือปิดเครื่อง",
+          "en": "asleep since nine, phone switched off"
+        },
+        {
+          "th": "นั่งต้มมาม่าดูคลิปแมวในหอ",
+          "en": "eating noodles watching cat clips in my dorm"
+        },
+        {
+          "th": "ซ้อมอ่านหนังสือสอบกลางภาค",
+          "en": "studying hard for midterms"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }
