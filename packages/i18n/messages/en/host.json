@@ -15,7 +15,7 @@
     "waitForHost": "Waiting for the host to start a new round",
     "wonRunoff": "Won the runoff with {{votes}} votes",
     "scorePoints": "{{score}} pts",
-    "aiSplit": "Judges {{ai}} × {{aiShare}}% + Votes {{crowd}} × {{crowdShare}}%",
+    "aiSplit": "Round {{ai}} + Crowd vote +{{crowd}} (of {{max}})",
     "emptyScores": "Round complete! Start another round or pick a new episode.",
     "playAgain": "Play Again",
     "changeStage": "Change Episode",

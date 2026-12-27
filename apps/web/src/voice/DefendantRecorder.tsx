@@ -40,6 +40,8 @@ export interface DefendantRecorderProps {
   maxSeconds?: number
   mustWords: readonly string[]
   bannedWords: readonly string[]
+  /** What one must-say word adds to the score in this room. */
+  mustPoints?: number
   /** What one banned word does to the score in this room. */
   bannedPoints?: number
   readyCount?: number
@@ -79,7 +81,8 @@ export function DefendantRecorder({
   maxSeconds = 15,
   mustWords,
   bannedWords,
-  bannedPoints = -3,
+  mustPoints = 5,
+  bannedPoints = -5,
   readyCount = 0,
   totalDefendants = 3,
   isRecordingPhase = false,
@@ -491,9 +494,12 @@ export function DefendantRecorder({
       <div className="grid grid-cols-2 gap-2.5">
         <WordCueCard
           tone="saved"
-          header={
-            matchedMust.length > 0 ? t('voice.recorder.mustDone') : t('voice.recorder.mustTodo')
-          }
+          header={t(
+            matchedMust.length > 0 ? 'voice.recorder.mustDone' : 'voice.recorder.mustTodo',
+            {
+              points: mustPoints,
+            },
+          )}
           content={mustWords.length > 0 ? mustWords.join(' · ') : t('voice.recorder.mustEmpty')}
           triggered={matchedMust.length > 0}
           showCheckmark

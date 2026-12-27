@@ -41,10 +41,11 @@ export function resetMetadataTokenCache(): void {
   cachedToken = null
 }
 
-/** Convert canonical 0..1000 integer match score to 0..10 display scale for ops-fn Discord summary. */
-export function scoreToTenScale(score1000: number): number {
-  const clamped = Math.max(0, Math.min(1000, score1000))
-  return Number((clamped / 100).toFixed(2))
+/** Convert canonical 0..100 integer match score (or legacy 0..1000) to 0..10 display scale for ops-fn Discord summary. */
+export function scoreToTenScale(score: number): number {
+  const clamped = Math.max(0, Math.min(1000, score))
+  const scaled = clamped <= 100 ? clamped / 10 : clamped / 100
+  return Number(scaled.toFixed(2))
 }
 
 export function encodeGameEndedData(input: GameEndedPayloadInput): {

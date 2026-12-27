@@ -99,6 +99,8 @@ export interface ScorePaddleProps {
   badgeClass?: string
   score: number
   maxScore?: number
+  /** Decimal digits to display; defaults to 0 for integer pools (>= 20) and 1 for 0..10 ratings. */
+  decimals?: number
   scoreDelta?: number
   expanded?: boolean
   tilt?: ScorePaddleTilt
@@ -123,6 +125,7 @@ export function ScorePaddle({
   badgeClass = 'bg-marquee text-ink',
   score,
   maxScore = 10,
+  decimals,
   scoreDelta = 0,
   expanded = false,
   tilt = 'left',
@@ -130,6 +133,8 @@ export function ScorePaddle({
   className = '',
 }: ScorePaddleProps) {
   const shown = useCountUp(score, 480, `${paddleId}:${score}`, reducedMotion || !expanded)
+  const precision = decimals ?? (maxScore >= 20 ? 0 : 1)
+  const formattedScore = precision === 0 ? String(Math.round(shown)) : shown.toFixed(precision)
   const ratio = maxScore > 0 ? score / maxScore : 0
   const isHigh = ratio >= 0.8
   const isLow = ratio < 0.5
@@ -183,7 +188,7 @@ export function ScorePaddle({
             expanded ? 'text-mega' : 'text-heading'
           }`}
         >
-          {shown.toFixed(1)}
+          {formattedScore}
         </span>
         <span
           className={`font-display font-extrabold ${

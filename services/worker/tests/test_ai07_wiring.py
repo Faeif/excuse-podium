@@ -176,7 +176,7 @@ def test_consumer_upserts_room_score_in_real_redis(has_jury: bool, votes: int) -
             assert len(updated["scores"]) == 1
             assert updated["scores"][0]["playerId"] == "p1"
             assert updated["scores"][0]["aiScore"] == res.aiScore
-            crowd, total = (600, round(res.aiScore * 0.85 + 90)) if votes else (0, res.aiScore)
+            crowd, total = (9, min(100, res.aiScore + 9)) if votes else (0, res.aiScore)
             assert updated["scores"][0]["crowdScore"] == crowd
             assert updated["scores"][0]["totalScore"] == total
     finally:

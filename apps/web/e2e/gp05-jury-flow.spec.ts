@@ -56,7 +56,7 @@ test.describe('GP-05 Jury Phone full flow', () => {
 
     // Snipe bonus toast simulation in preview mode
     await pageA.getByRole('button', { name: /ลองจำลองดักคำโดน/ }).click()
-    await expect(pageA.getByText(/ดักคำสำเร็จ! \+200/)).toBeVisible()
+    await expect(pageA.getByText(/ดักคำสำเร็จ! \+20/)).toBeVisible()
 
     // No horizontal overflow at 390px
     const overflowA = await pageA.evaluate(
@@ -73,7 +73,7 @@ test.describe('GP-05 Jury Phone full flow', () => {
     // 5. RESULTS -> My Result Jury
     await pageA.getByLabel(/ตัวสลับช่วงเวลา|Phase Switcher/).selectOption('RESULTS')
     await expect(pageA.getByRole('heading', { name: /จบเกมแล้ว/ })).toBeVisible()
-    await expect(pageA.getByText(/โบนัสรวม \+800/)).toBeVisible()
+    await expect(pageA.getByText(/โบนัสรวม \+80/)).toBeVisible()
     await expect(pageA.getByText(/โบนัสอันดับ 1/)).toBeVisible()
 
     // 6. CLOSED -> Room Closed

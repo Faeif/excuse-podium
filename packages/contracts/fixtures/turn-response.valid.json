@@ -47,5 +47,17 @@
       "bonusPoints": 200
     }
   ],
-  "challengeBonus": 100
+  "challengeBonus": 10,
+  "scoreBreakdown": {
+    "judgePoints": [13, 12, 11],
+    "judgeMax": 20,
+    "judgesTotal": 36,
+    "durationBonus": 5,
+    "mustBonus": 10,
+    "bannedPenalty": -5,
+    "challengeBonus": 10,
+    "aiMax": 85,
+    "crowdMax": 15,
+    "maxTotal": 100
+  }
 }

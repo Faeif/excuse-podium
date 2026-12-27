@@ -528,6 +528,19 @@ class CastReplyWireContract(_StrictContractModel):
     fallback: StrictBool
 
 
+class TurnScoreBreakdownContract(_StrictContractModel):
+    judgePoints: list[StrictInt] = Field(min_length=1, max_length=3)
+    judgeMax: StrictInt = Field(ge=1, le=60)
+    judgesTotal: StrictInt = Field(ge=0, le=60)
+    durationBonus: StrictInt = Field(ge=0, le=20)
+    mustBonus: StrictInt = Field(ge=0, le=50)
+    bannedPenalty: StrictInt = Field(ge=-50, le=0)
+    challengeBonus: StrictInt = Field(ge=0, le=50)
+    aiMax: StrictInt = Field(ge=0, le=100)
+    crowdMax: StrictInt = Field(ge=0, le=100)
+    maxTotal: StrictInt = Field(ge=1, le=1000)
+
+
 class TurnResponseContract(_StrictContractModel):
     turnId: str = Field(min_length=1, max_length=64)
     roomCode: str
@@ -544,6 +557,7 @@ class TurnResponseContract(_StrictContractModel):
     hitBannedWords: list[WordText] = Field(max_length=6)
     snipedHits: list[SnipedHitContract] = Field(max_length=6)
     challengeBonus: StrictInt | None = Field(default=None, ge=0, le=1000)
+    scoreBreakdown: TurnScoreBreakdownContract | None = None
     marks: JudgeMarksContract | None = None
 
     @field_validator("roomCode")

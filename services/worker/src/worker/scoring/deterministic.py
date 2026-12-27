@@ -33,6 +33,13 @@ class SnipedAttribution:
     bonus_points: int
 
 
+SCORE_MAX_TOTAL = 100
+JUDGES_MAX_TOTAL = 60
+DURATION_BONUS_POINTS = 5
+INJECTION_JUDGES_CAP = 10
+INJECTION_TOTAL_CAP = 25
+
+
 @dataclass(frozen=True)
 class DeterministicScoreResult:
     normalized_transcript: str
@@ -40,6 +47,9 @@ class DeterministicScoreResult:
     banned_hits: tuple[str, ...]
     suspicious_injection: bool
     m_det_score: float
+    duration_bonus: int = 0
+    must_bonus: int = 0
+    banned_penalty: int = 0
 
 
 @dataclass(frozen=True)
@@ -50,6 +60,9 @@ class TurnCpuEvaluation:
     sniped_hits: tuple[SnipedAttribution, ...]
     suspicious_injection: bool
     m_det_score: float
+    duration_bonus: int = 0
+    must_bonus: int = 0
+    banned_penalty: int = 0
 
 
 def normalize_transcript(raw: str, max_chars: int = 800) -> str:
@@ -109,18 +122,17 @@ def score_deterministic(
     banned_rules: list[WordRule],
     duration_seconds: float,
     *,
-    base_score: float = 5.0,
-    must_hit_points: float = 3.0,
-    banned_hit_points: float = -3.0,
-    injection_penalty: float = -3.0,
+    must_hit_points: float = 5.0,
+    banned_hit_points: float = -5.0,
+    duration_bonus_points: float = float(DURATION_BONUS_POINTS),
     apply_duration_band: bool = True,
 ) -> DeterministicScoreResult:
-    """Pure deterministic M_det computation (ProcessPool-safe, zero LLM involvement).
+    """Pure deterministic 100-pt rule points (ProcessPool-safe, zero LLM involvement).
 
-    Spoken duration bands (when apply_duration_band=True):
-      - invalid / NaN / < 2.0s / > 16.0s / empty transcript: -2.0 penalty
-      - [2.0, 3.0): neutral (+0.0)
-      - [3.0, 16.0]: +1.0 pacing bonus
+    Additive breakdown (no hidden base score):
+      - duration within [3.0, 16.0]s with non-empty speech: +5 pts (else 0)
+      - matched must-say words: +5 pts each (configurable)
+      - hit banned words: -5 pts each (configurable: -3 / -5 / -10)
     """
     normalized = normalize_transcript(raw_transcript, max_chars=800)
     lower = normalized.lower()
@@ -130,26 +142,24 @@ def score_deterministic(
     suspicious = detect_prompt_injection(normalized)
 
     valid_duration = math.isfinite(duration_seconds) and duration_seconds >= 0.0
-    score = base_score
-    score += len(must_hits) * must_hit_points
-    score += len(banned_hits) * banned_hit_points
-    if not normalized:
-        score -= 2.0
-    elif apply_duration_band:
-        if not valid_duration or duration_seconds < 2.0 or duration_seconds > 16.0:
-            score -= 2.0
-        elif 3.0 <= duration_seconds <= 16.0:
-            score += 1.0
-    if suspicious:
-        score += injection_penalty
+    duration_bonus = (
+        round(duration_bonus_points)
+        if normalized and apply_duration_band and valid_duration and 3.0 <= duration_seconds <= 16.0
+        else 0
+    )
+    must_bonus = round(len(must_hits) * must_hit_points)
+    banned_penalty = round(len(banned_hits) * banned_hit_points)
+    det_total = max(-50.0, min(50.0, float(duration_bonus + must_bonus + banned_penalty)))
 
-    clamped = round(min(10.0, max(0.0, score)), 2)
     return DeterministicScoreResult(
         normalized_transcript=normalized,
         must_hits=must_hits,
         banned_hits=banned_hits,
         suspicious_injection=suspicious,
-        m_det_score=clamped,
+        m_det_score=det_total,
+        duration_bonus=duration_bonus,
+        must_bonus=must_bonus,
+        banned_penalty=banned_penalty,
     )
 
 
@@ -157,7 +167,7 @@ def evaluate_sniped_hits(
     normalized_transcript: str,
     banned_cards: list[tuple[str, str]],
     *,
-    snipe_bonus: int = 200,
+    snipe_bonus: int = 20,
     input_method: Literal["voice", "text", "choice"] = "voice",
 ) -> tuple[SnipedAttribution, ...]:
     """Credit juror SNIPED bonus on banned-word hit. Choice inputs never trigger cards."""
@@ -223,7 +233,22 @@ def evaluate_turn_cpu_job(
         sniped_hits=sniped[:6],
         suspicious_injection=det.suspicious_injection,
         m_det_score=det.m_det_score,
+        duration_bonus=det.duration_bonus,
+        must_bonus=det.must_bonus,
+        banned_penalty=det.banned_penalty,
     )
+
+
+def compute_judge_points(cast_scores: list[float]) -> tuple[list[int], int]:
+    """Convert each judge's 0..10 score into integer points summing up to 60 (20 per judge)."""
+    if not cast_scores:
+        return ([], 20)
+    judge_max = round(JUDGES_MAX_TOTAL / len(cast_scores))
+    points = [
+        max(0, min(judge_max, round((max(0.0, min(10.0, score)) / 10.0) * judge_max)))
+        for score in cast_scores
+    ]
+    return (points, judge_max)
 
 
 def compute_ai_integer_score(
@@ -231,24 +256,43 @@ def compute_ai_integer_score(
     cast_scores: list[float],
     input_multiplier: float,
     injection_detected: bool,
+    *,
+    challenge_bonus: int = 0,
+    ai_weight: float = 0.85,
 ) -> int:
-    """Blend deterministic M_det (40%) + mean LLM cast score (60%), scaled to integer 0..1000."""
-    avg_cast = sum(cast_scores) / len(cast_scores) if cast_scores else 5.0
-    blended_10 = (0.4 * det_score) + (0.6 * avg_cast)
-    scaled = blended_10 * 100.0 * input_multiplier
+    """Hybrid Additive 0..100 turn score: Judges (0..60) + Rules + Challenge, capped at ai_max."""
+    judge_points, _ = compute_judge_points(cast_scores)
+    judges_total = sum(judge_points) if judge_points else 30
     if injection_detected:
-        scaled = min(scaled, 250.0)
-    return max(0, min(1000, round(scaled)))
+        judges_total = min(judges_total, INJECTION_JUDGES_CAP)
+    ai_max = round(max(0.0, min(1.0, ai_weight)) * SCORE_MAX_TOTAL)
+    if ai_max <= 0:
+        return 0
+    raw_base = max(0.0, judges_total + det_score)
+    scaled_base = round(raw_base * input_multiplier)
+    if ai_max < 85:
+        total = round(scaled_base * (ai_max / 85.0)) + challenge_bonus
+    else:
+        total = scaled_base + challenge_bonus
+    if injection_detected:
+        total = min(total, INJECTION_TOTAL_CAP)
+    return max(0, min(ai_max, total))
 
 
 def compute_turn_stamp(
     ai_score: int,
     banned_hit_count: int,
     injection_detected: bool,
+    *,
+    ai_max: int = 85,
 ) -> Literal["saved", "cap", "chaos"]:
-    if injection_detected or (banned_hit_count >= 2 and ai_score < 500):
+    if ai_max <= 0:
+        return "chaos" if injection_detected else "cap"
+    chaos_threshold = round(ai_max * 0.47)
+    saved_threshold = round(ai_max * 0.65)
+    if injection_detected or (banned_hit_count >= 2 and ai_score < chaos_threshold):
         return "chaos"
-    if ai_score >= 650 and banned_hit_count == 0:
+    if ai_score >= saved_threshold and banned_hit_count == 0:
         return "saved"
     return "cap"
 

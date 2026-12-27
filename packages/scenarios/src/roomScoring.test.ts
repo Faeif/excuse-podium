@@ -23,8 +23,8 @@ test('any vote share adds up to a whole', () => {
 })
 
 test('each choice changes only what it names', () => {
-  expect(scored({ banned: 'heavy' }).points).toEqual({ ...rules.points, banned: -5 })
-  expect(scored({ challenge: 'double' }).points).toEqual({ ...rules.points, challenge: 200 })
+  expect(scored({ banned: 'heavy' }).points).toEqual({ ...rules.points, banned: -10 })
+  expect(scored({ challenge: 'double' }).points).toEqual({ ...rules.points, challenge: 20 })
   expect(scored({ typing: 'equal' }).scoring.inputMultipliers).toEqual({
     ...rules.scoring.inputMultipliers,
     text: 1,

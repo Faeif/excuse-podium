@@ -1,4 +1,4 @@
-import type { RoomSnapshot, TurnResponse } from '@ep/contracts'
+import { type RoomSnapshot, SCORE_MAX_TOTAL, type TurnResponse } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
@@ -10,7 +10,7 @@ import {
   seatTheme,
 } from '../showtime/BroadcastChrome.tsx'
 
-const MAX_SCORE = 1000
+const MAX_SCORE = SCORE_MAX_TOTAL
 
 interface Finalist {
   player: RoomSnapshot['players'][number]

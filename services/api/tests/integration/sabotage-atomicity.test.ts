@@ -249,7 +249,9 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     expect(await pub.llen(DEADLINES_WAKE_KEY)).toBe(0)
 
     const endedAt = await throwCard('two', false)
-    expect(endedAt).toBeLessThanOrEqual(Date.now())
+    // Redis TIME in a local container can lead host Date.now() by a few ms; ensure deadline collapsed to now.
+    expect(endedAt).toBeLessThan(room.phaseEndsAt ?? Number.POSITIVE_INFINITY)
+    expect(Math.abs(endedAt - Date.now())).toBeLessThan(1000)
     expect(Number(await pub.zscore(DEADLINES_ZSET_KEY, roomCode))).toBe(endedAt)
     expect(await pub.llen(DEADLINES_WAKE_KEY)).toBe(1)
 
