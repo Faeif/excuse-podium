@@ -594,6 +594,64 @@
     "cost": "About {{coins}} coins and one or two minutes",
     "recipes": "Pick a kind of story",
     "self": "Or write it yourself",
+    "formatLabel": "How you want to play it",
+    "formats": {
+      "solo": {
+        "name": "Solo Story",
+        "hint": "Rich branching plot with multiple endings"
+      },
+      "duo-alibi": {
+        "name": "Duo Alibi Sync (2P)",
+        "hint": "Two accomplices grilled separately on the same story",
+        "prompt": "[For 2-player Alibi Sync: write a joint incident where two partners must keep their alibis matching under interrogation]"
+      },
+      "courtroom": {
+        "name": "Evidence Duel",
+        "hint": "Dramatic courtroom clashes with surprise proof",
+        "prompt": "[For Courtroom Evidence Duel: write a trial packed with wild surprise evidence the rival side can slam on the bench]"
+      },
+      "party": {
+        "name": "Group Party (3+)",
+        "hint": "Chaotic round-robin prompts for the whole room",
+        "prompt": "[For Group Party mode: write hilarious high-stakes situations where multiple friends take turns defending themselves]"
+      }
+    },
+    "slot": {
+      "heading": "Story Slot Machine",
+      "hint": "Lock any reel you like and spin for a fresh chaotic premise",
+      "spin": "Spin reels",
+      "use": "Use this combo",
+      "lock": "Lock",
+      "locked": "Locked",
+      "placeLabel": "Setting",
+      "whoLabel": "Accuser",
+      "clueLabel": "Wild evidence",
+      "template": "Trouble at {{place}} when {{who}} catches you red-handed with {{clue}}",
+      "places": [
+        "the morning exam hall",
+        "a rooftop BBQ table",
+        "a stalled office elevator",
+        "the family group chat",
+        "the dorm hallway at 2 AM",
+        "your best friend's wedding"
+      ],
+      "whos": [
+        "the strictest professor",
+        "a superstitious aunt",
+        "the micromanaging boss",
+        "an unimpressed orange cat",
+        "your ex by sheer coincidence",
+        "the flashlight-wielding warden"
+      ],
+      "clues": [
+        "a boba receipt with your name on it",
+        "CCTV footage of you tiptoeing away",
+        "a leaked screenshot in the wrong chat",
+        "your game victory jingle at full volume",
+        "a smoking rice cooker still plugged in",
+        "a secret tab popping up on the projector"
+      ]
+    },
     "recipe": {
       "caught": {
         "name": "Caught!",
@@ -643,7 +701,9 @@
     "heading": "With friends",
     "hint": "This story can be played in a room too. Every scene that asks the player something becomes a round.",
     "none": "Not ready for a group yet. It needs a title, a tagline, characters with a personality, and at least one scene that asks the player something.",
-    "cast": "Judges: {{names}}"
+    "cast": "Judges: {{names}}",
+    "launchDuo": "Host Duo Alibi Sync →",
+    "launchDuel": "Host Evidence Duel →"
   },
   "direct": {
     "heading": "Direct a line",

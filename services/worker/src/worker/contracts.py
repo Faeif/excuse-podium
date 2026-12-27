@@ -38,6 +38,16 @@ RoomPhase = Literal[
 ]
 FlowStep = Literal["SABOTAGE", "CHALLENGE", "PREP", "TWIST"]
 RoomMode = Literal["party", "solo", "online"]
+RoomFormat = Literal["classic", "alibi-sync", "courtroom-duel"]
+JudgeArchetype = Literal[
+    "classic",
+    "narcissist",
+    "mishearer",
+    "fortuneteller",
+    "feuding",
+    "impatient",
+    "pet",
+]
 Locale = Literal["th", "en"]
 PlayerRole = Literal["host", "defendant", "jury", "bot"]
 TurnInputMethod = Literal["voice", "text", "choice"]
@@ -105,6 +115,7 @@ def _validate_slug(value: str) -> str:
 
 PersonaText = Annotated[str, AfterValidator(_clean_single_line(1, 160))]
 WordText = Annotated[str, AfterValidator(_clean_single_line(1, 40))]
+JudgeRuleText = Annotated[str, AfterValidator(_clean_single_line(1, 120))]
 CastLineText = Annotated[str, AfterValidator(_clean_single_line(1, 140))]
 TranscriptText = Annotated[str, AfterValidator(_validate_transcript)]
 SlugText = Annotated[str, AfterValidator(_validate_slug)]
@@ -327,6 +338,15 @@ class RulesInputMultipliersContract(_StrictContractModel):
 class JudgeStyleContract(_StrictContractModel):
     mood: Literal["kind", "normal", "harsh"]
     taste: JudgeTasteContract | None = None
+    archetype: JudgeArchetype | None = None
+    customRule: JudgeRuleText | None = None
+
+    @field_validator("archetype", "customRule", mode="before")
+    @classmethod
+    def reject_explicit_null_judge_extras(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("optional judge fields must be omitted rather than null")
+        return value
 
 
 class RulesScoringContract(_StrictContractModel):
@@ -350,10 +370,18 @@ class GameRulesContract(_StrictContractModel):
         default_factory=lambda: ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"], min_length=1
     )
     turnOrder: Literal["oneByOne", "together"] = "together"
+    format: RoomFormat | None = None
     seconds: RulesSecondsContract
     points: RulesPointsContract
     limits: RulesLimitsContract
     scoring: RulesScoringContract
+
+    @field_validator("format", mode="before")
+    @classmethod
+    def reject_explicit_null_format(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("format must be omitted rather than null")
+        return value
 
     @field_validator("flow")
     @classmethod

@@ -175,7 +175,10 @@ class TurnPipeline:
         req = self._with_transcript(req)
         rules = rules or self._scenarios.load_rules()
         prompts = self._scenarios.build_cast_prompts(
-            req, custom_stage=custom_stage, judges=rules.scoring.judges
+            req,
+            custom_stage=custom_stage,
+            judges=rules.scoring.judges,
+            room_format=rules.format,
         )
         banned_pairs = [(c.word, c.thrownByPlayerId) for c in req.bannedCards]
 

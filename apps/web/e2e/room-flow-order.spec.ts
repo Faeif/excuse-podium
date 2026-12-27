@@ -97,3 +97,29 @@ test('host tunes room timers and sabotage card limits, and the room is created t
       sabotagePerDefendant: 3,
     })
 })
+
+test('host picks game format, weird judge archetype, and custom rule', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  let sent: { format?: string; scoring?: { judges?: object } } = {}
+  await page.route('**/api/rooms', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ status: 401, json: { error: 'UNAUTHORIZED' } })
+  })
+  await page.goto('/room/R327/setup?lang=th')
+
+  await page.getByRole('button', { name: /แยกสอบคู่หู/ }).click()
+  await page.getByText('ใครตัดสินผู้ชนะ').click()
+  await page.getByRole('button', { name: /สายมูดูดวง/ }).click()
+  await page.getByLabel(/กติกาลับกรรมการ/).fill('ห้ามอ้างเรื่องฝนตก')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+  await page.getByRole('button', { name: 'เปิดห้อง แล้วโชว์ QR →' }).click()
+  await expect.poll(() => sent.format).toBe('alibi-sync')
+  await expect
+    .poll(() => sent.scoring?.judges)
+    .toEqual({
+      mood: 'normal',
+      archetype: 'fortuneteller',
+      customRule: 'ห้ามอ้างเรื่องฝนตก',
+    })
+})

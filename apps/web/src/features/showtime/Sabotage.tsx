@@ -1,7 +1,12 @@
-import { type Player, type RoomSnapshot, SabotageThrowResponse } from '@ep/contracts'
+import {
+  type Player,
+  type RoomSnapshot,
+  SabotageThrowResponse,
+  TwistPickResponse,
+} from '@ep/contracts'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { gameDecks, situationText } from '../../content.ts'
+import { gameDecks, situationText, stageTwistsFor } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -516,7 +521,108 @@ export function SabotagePhone({
           {t('sabotage.safeLimitHint', { limit: perDefLimit })}
         </p>
       )}
+      {snapshot.rules.flow.includes('TWIST') && snapshot.rules.limits.twistsPerRound > 0 && (
+        <EvidenceTwistPicker
+          roomCode={roomCode}
+          snapshot={snapshot}
+          playerToken={playerToken}
+          fakeMode={fakeMode}
+        />
+      )}
     </div>
+  )
+}
+
+function EvidenceTwistPicker({
+  roomCode,
+  snapshot,
+  playerToken,
+  fakeMode,
+}: {
+  roomCode: string
+  snapshot: RoomSnapshot
+  playerToken: string | null
+  fakeMode: boolean
+}) {
+  const { t } = useTranslation('cards')
+  const twists = stageTwistsFor(snapshot)
+  const [pickedId, setPickedId] = useState<string | undefined>(snapshot.twistId)
+  const [status, setStatus] = useState<'idle' | 'pending' | 'done' | 'error'>('idle')
+  const activeTwistId = pickedId ?? snapshot.twistId
+
+  if (twists.length === 0) return null
+
+  const pickTwist = async (twistId: string) => {
+    if (status === 'pending' || (!playerToken && !fakeMode)) return
+    setStatus('pending')
+    if (fakeMode) {
+      setPickedId(twistId)
+      setStatus('done')
+      return
+    }
+    try {
+      const response = await fetch(`/api/rooms/${roomCode}/twist-pick`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${playerToken}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': crypto.randomUUID().replaceAll('-', ''),
+        },
+        body: JSON.stringify({ twistId }),
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!response.ok) throw new Error('twist-pick failed')
+      const result = TwistPickResponse.parse(await response.json())
+      setPickedId(result.twistId)
+      setStatus('done')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <section
+      aria-label={t('twist.weaponTitle')}
+      className={`mt-2 flex flex-col gap-2.5 rounded-card border-2 p-3.5 ${
+        snapshot.rules.format === 'courtroom-duel'
+          ? 'border-marquee bg-ink-soft shadow-offset-marquee'
+          : 'border-cream/20 bg-ink-soft/80'
+      }`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-label font-black text-marquee">
+          {t('twist.weaponTitle')}
+        </h2>
+        {status === 'done' && <Pill tone="saved">{t('twist.weaponPicked')}</Pill>}
+      </div>
+      <p className="text-small text-cream-dim">{t('twist.weaponHint')}</p>
+      <div className="flex flex-col gap-2">
+        {twists.slice(0, 3).map((item) => {
+          const active = activeTwistId === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              disabled={status === 'pending'}
+              aria-pressed={active}
+              onClick={() => void pickTwist(item.id)}
+              className={`min-h-12 cursor-pointer rounded-md border-2 px-3 py-2 text-left font-body text-small font-bold focus-visible:outline-3 focus-visible:outline-cream ${
+                active
+                  ? 'border-ink bg-marquee text-ink'
+                  : 'border-cream/20 bg-ink text-cream hover:border-marquee'
+              }`}
+            >
+              {item.text}
+            </button>
+          )
+        })}
+      </div>
+      {status === 'error' && (
+        <p role="alert" className="text-small font-bold text-onair">
+          {t('twist.weaponError')}
+        </p>
+      )}
+    </section>
   )
 }
 

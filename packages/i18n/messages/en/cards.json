@@ -166,6 +166,11 @@
     "title": "Hold on! Plot twist",
     "hint": "Your excuse has to deal with this too",
     "line": "Twist: {{text}}",
-    "tag": "Twist!"
+    "tag": "Twist!",
+    "weaponTitle": "Pick the courtroom evidence twist",
+    "weaponHint": "Tap 1 card to lock in this round’s surprise evidence",
+    "weaponPicked": "Evidence locked!",
+    "weaponActive": "Active evidence",
+    "weaponError": "Could not lock that evidence. Try again"
   }
 }

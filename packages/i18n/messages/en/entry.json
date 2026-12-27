@@ -172,6 +172,36 @@
       "normal": "Normal",
       "harsh": "Harsh"
     },
+    "archetype": {
+      "label": "Weird judge personality",
+      "classic": "By the book",
+      "classicHint": "Plays straight to the stage cast",
+      "narcissist": "Vain diva",
+      "narcissistHint": "Flattery gets you everywhere; ignoring them hurts",
+      "mishearer": "Mishears everything",
+      "mishearerHint": "Twists one word into absurd chaos",
+      "fortuneteller": "Astrology mystic",
+      "fortunetellerHint": "Judges your aura, zodiac, and bad omens",
+      "feuding": "Feuding bench",
+      "feudingHint": "Judges argue with each other mid-verdict",
+      "impatient": "Zero patience",
+      "impatientHint": "Hates rambling; rewards bold one-liners",
+      "pet": "Talking house pet",
+      "petHint": "Judges lies by snacks, naps, and betrayal"
+    },
+    "customRule": {
+      "label": "Custom judge quirk (1 optional line)",
+      "placeholder": "e.g. Hates excuses about rain, or melts if you mention cats"
+    },
+    "format": {
+      "label": "Game format",
+      "classic": "Classic Podium",
+      "classicHint": "Throw trap cards, defend on stage, and vote",
+      "alibi-sync": "Alibi Sync",
+      "alibi-syncHint": "Interrogated separately — judges catch contradicting stories",
+      "courtroom-duel": "Evidence Duel",
+      "courtroom-duelHint": "Weaponize a stage evidence twist before cross-examination"
+    },
     "taste": {
       "label": "What judges reward",
       "all": "Everything",

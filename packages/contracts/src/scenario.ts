@@ -101,6 +101,21 @@ export type TurnOrder = z.infer<typeof TurnOrder>
 
 export const JUDGE_MOODS = ['kind', 'normal', 'harsh'] as const
 export const JUDGE_TASTES = ['believable', 'funny', 'creative', 'inCharacter'] as const
+export const JUDGE_ARCHETYPES = [
+  'classic',
+  'narcissist',
+  'mishearer',
+  'fortuneteller',
+  'feuding',
+  'impatient',
+  'pet',
+] as const
+export const JudgeArchetype = z.enum(JUDGE_ARCHETYPES)
+export type JudgeArchetype = z.infer<typeof JudgeArchetype>
+
+export const ROOM_FORMATS = ['classic', 'alibi-sync', 'courtroom-duel'] as const
+export const RoomFormat = z.enum(ROOM_FORMATS)
+export type RoomFormat = z.infer<typeof RoomFormat>
 
 const Appetite = z.number().int().min(0).max(100)
 /** How much each quality counts. Only the proportions matter. */
@@ -119,6 +134,8 @@ export type JudgeTaste = z.infer<typeof JudgeTaste>
 export const JudgeStyle = z.strictObject({
   mood: z.enum(JUDGE_MOODS),
   taste: JudgeTaste.optional(),
+  archetype: JudgeArchetype.optional(),
+  customRule: cleanSingleLineText(1, 120).optional(),
 })
 export type JudgeStyle = z.infer<typeof JudgeStyle>
 
@@ -139,6 +156,7 @@ export const GameRules = z
     defendantsPerRound: z.number().int().min(1),
     flow: RoundFlow.default([...FLOW_STEPS]),
     turnOrder: TurnOrder.default('together'),
+    format: RoomFormat.optional(),
     seconds: z
       .object({
         eyecatch: Seconds,

@@ -112,6 +112,13 @@
     "openCta": "การ์ดจบเกม",
     "copyCta": "คัดลอกสรุปผล",
     "copied": "คัดลอกแล้ว!",
+    "downloadPng": "บันทึกรูปมีม (9:16)",
+    "savingPng": "กำลังสร้างรูปมีม...",
+    "savedPng": "บันทึกรูปแล้ว!",
+    "judgeRoastLabel": "ประโยคเด็ดจากกรรมการ",
+    "alibiTitle": "เทียบคำให้การคู่หู",
+    "alibiHint": "ดูกันชัดๆ ว่าเตี๊ยมกันเนียนหรือหลุดโป๊ะกลางศาล",
+    "alibiSilent": "(เงียบกริบ)",
     "eyebrow": "EXCUSE PODIUM · การ์ดสรุปตอน",
     "roomLabel": "ห้อง {{code}}",
     "ending": {

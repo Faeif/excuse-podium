@@ -1,8 +1,9 @@
-import type { AssetId } from '@ep/assets'
 import {
   OWN_SCREEN_SPEAKERS,
   type PlayMode,
+  ROOM_FORMATS,
   type RoomDoor,
+  type RoomFormat,
   type RoomPacing,
   type RoomScoring,
   type RoundFlow,
@@ -17,7 +18,6 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import { stagesIn, stageViewFor } from '../../content.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
-import { Sticker } from '../../ui/Sticker.tsx'
 import { DoorSettings } from '../apart/DoorSettings.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
@@ -31,19 +31,6 @@ import { usePlayModes } from './usePlayModes.ts'
 /** Playing alone needs no room, so it is not offered here. */
 type RoomPlayMode = Exclude<PlayMode, 'solo'>
 const ROOM_MODES: readonly RoomPlayMode[] = ['online', 'party']
-
-const MODE = {
-  party: {
-    label: 'pages.roomSetup.modeParty',
-    hint: 'pages.roomSetup.modePartyHint',
-    sticker: 'sticker.tv',
-  },
-  online: {
-    label: 'pages.roomSetup.modeOnline',
-    hint: 'pages.roomSetup.modeOnlineHint',
-    sticker: 'sticker.globe',
-  },
-} as const satisfies Record<RoomPlayMode, { label: string; hint: string; sticker: AssetId }>
 const NOTICE = 'rounded-md border-2 border-marquee bg-ink p-3 font-display text-label font-bold'
 type SubmitState = 'idle' | 'pending' | 'auth' | 'rateLimit' | 'failed' | 'unknown'
 
@@ -77,50 +64,6 @@ function SettingRow<T extends string>({
             {label}
           </button>
         ))}
-      </div>
-    </fieldset>
-  )
-}
-
-function ModeCards({
-  modes,
-  selected,
-  select,
-}: {
-  modes: readonly RoomPlayMode[]
-  selected: RoomPlayMode | undefined
-  select: (mode: RoomPlayMode) => void
-}) {
-  const { t } = useTranslation()
-  return (
-    <fieldset>
-      <legend className="sr-only">{t('pages.roomSetup.playModeLabel')}</legend>
-      <div className="grid gap-3 @min-[34rem]:auto-cols-fr @min-[34rem]:grid-flow-col">
-        {modes.map((mode) => {
-          const chosen = mode === selected
-          return (
-            <button
-              key={mode}
-              type="button"
-              aria-pressed={chosen}
-              onClick={() => select(mode)}
-              className={`flex cursor-pointer items-center gap-3 rounded-card border-3 p-4 text-left transition-transform focus-visible:outline-3 focus-visible:outline-cream motion-reduce:transition-none ${chosen ? 'border-ink bg-cream text-ink shadow-offset-marquee' : 'border-cream/20 bg-ink-soft text-cream hover:-translate-y-0.5'}`}
-            >
-              <Sticker id={MODE[mode].sticker} size="lg" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-display text-lead font-extrabold">
-                  {t(MODE[mode].label)}
-                </span>
-                <span
-                  className={`block text-label ${chosen ? 'text-muted-on-cream' : 'text-cream-dim'}`}
-                >
-                  {t(MODE[mode].hint)}
-                </span>
-              </span>
-              {chosen && <Sticker id="sticker.check" size="sm" />}
-            </button>
-          )
-        })}
       </div>
     </fieldset>
   )
@@ -188,7 +131,7 @@ function RoomPresets({
               type="button"
               aria-pressed={isChosen}
               onClick={() => onApply(item.id)}
-              className={`min-h-14 cursor-pointer rounded-card border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
+              className={`min-h-14 cursor-pointer rounded-card border-2 px-3 py-2.5 text-left focus-visible:outline-3 focus-visible:outline-cream ${
                 isChosen
                   ? 'border-ink bg-marquee text-ink shadow-offset-onair'
                   : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
@@ -197,6 +140,50 @@ function RoomPresets({
               <span className="block font-display text-label font-black">{item.label}</span>
               <span className={`block text-micro ${isChosen ? 'text-ink/80' : 'text-cream-dim'}`}>
                 {item.hint}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
+
+function FormatPicker({
+  selected,
+  onSelect,
+}: {
+  selected: RoomFormat
+  onSelect: (format: RoomFormat) => void
+}) {
+  const { t } = useTranslation('entry')
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="font-display text-caption font-bold text-cream-dim">
+        {t('scoring.format.label')}
+      </legend>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {ROOM_FORMATS.map((value) => {
+          const active = selected === value
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onSelect(value)}
+              className={`min-h-14 cursor-pointer rounded-card border-2 px-3 py-2.5 text-left focus-visible:outline-3 focus-visible:outline-cream ${
+                active
+                  ? 'border-ink bg-cream text-ink shadow-offset-logic'
+                  : 'border-cream/20 bg-ink-soft text-cream hover:border-logic'
+              }`}
+            >
+              <span className="block font-display text-label font-black">
+                {t(`scoring.format.${value}`)}
+              </span>
+              <span
+                className={`block text-micro ${active ? 'text-muted-on-cream' : 'text-cream-dim'}`}
+              >
+                {t(`scoring.format.${value}Hint`)}
               </span>
             </button>
           )
@@ -220,7 +207,17 @@ export function RoomSetup({
   const { t, i18n } = useTranslation()
   const [, navigate] = useLocation()
   const search = useSearch()
-  const initialPreset = new URLSearchParams(search).get('preset') as RoomPresetId | null
+  const searchParams = new URLSearchParams(search)
+  const presetParam = searchParams.get('preset')
+  const formatParam = searchParams.get('format')
+  const initialPreset: RoomPresetId | null =
+    presetParam === 'duo' || presetParam === 'group' || presetParam === 'party' ? presetParam : null
+  const initialFormat: RoomFormat =
+    formatParam === 'alibi-sync' || formatParam === 'courtroom-duel'
+      ? formatParam
+      : initialPreset === 'duo'
+        ? 'alibi-sync'
+        : 'classic'
   const [stageId, setStage] = useState(initialStage)
   const [locale, setLocale] = useState(
     createdEpisode?.text.locale ?? normalizeLocale(i18n.language),
@@ -230,6 +227,7 @@ export function RoomSetup({
   const [selectedMode, setMode] = useState<RoomPlayMode>(
     initialPreset === 'party' ? 'party' : 'online',
   )
+  const [format, setFormat] = useState<RoomFormat>(initialFormat)
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [chosenOrder, setTurnOrder] = useState<TurnOrder>()
@@ -259,15 +257,18 @@ export function RoomSetup({
       setDoor((before) => ({ ...before, maxPeople: 2 }))
       setTurnOrder('together')
       setPacing(DUO_PACING)
+      setFormat('alibi-sync')
     } else if (preset === 'group') {
       setMode('online')
       setDoor((before) => ({ ...before, maxPeople: OWN_SCREEN_SPEAKERS }))
       setTurnOrder('together')
       setPacing(undefined)
+      setFormat('classic')
     } else {
       setMode('party')
       setTurnOrder('oneByOne')
       setPacing(undefined)
+      setFormat('classic')
     }
   }
   const [status, setStatus] = useState<SubmitState>('idle')
@@ -291,6 +292,7 @@ export function RoomSetup({
         mode,
         flow: chosenFlow,
         turnOrder,
+        ...(format !== 'classic' && { format }),
         scoring,
         pacing,
         ...(isApart && { maxPeople: door.maxPeople, isListed: door.isListed }),
@@ -315,7 +317,7 @@ export function RoomSetup({
     <div className="@container">
       <fieldset
         disabled={status === 'pending'}
-        className="grid gap-5 @min-[52rem]:grid-cols-[1.6fr_1fr] @min-[52rem]:grid-rows-[auto_1fr] @min-[52rem]:gap-x-8"
+        className="grid gap-5 pb-6 @min-[52rem]:grid-cols-[1.6fr_1fr] @min-[52rem]:grid-rows-[auto_1fr] @min-[52rem]:gap-x-8"
       >
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-2">
           {stage && <StagePoster stage={stage} />}
@@ -325,7 +327,7 @@ export function RoomSetup({
         </div>
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-1 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1">
           <RoomPresets modes={modes} active={activePreset} onApply={applyPreset} />
-          {modes.length > 1 && <ModeCards modes={modes} selected={mode} select={setMode} />}
+          <FormatPicker selected={format} onSelect={setFormat} />
           <div className="overflow-hidden rounded-card border-2 border-cream/20 bg-ink-soft">
             {isApart && (
               <div className="border-b-2 border-cream/10 px-4 py-3">

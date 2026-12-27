@@ -12,6 +12,7 @@ from worker.contracts import (
     DeckContentContract,
     GameRulesContract,
     JudgeStyleContract,
+    RoomFormat,
     TurnRequestContract,
     TwistPromptContract,
 )
@@ -86,6 +87,64 @@ _MOODS = {
         "great one goes above 7. "
     ),
 }
+
+_ARCHETYPES = {
+    "classic": "",
+    "narcissist": (
+        "Judge quirk — NARCISSIST: You are ridiculously vain and make everything about yourself. "
+        "Praise or flattery earns bonus affection; ignoring your greatness offends you. "
+    ),
+    "mishearer": (
+        "Judge quirk — MISHEARER: You comically mishear one keyword from the player's excuse as "
+        "something wildly absurd and judge them based on your hilarious misunderstanding. "
+    ),
+    "fortuneteller": (
+        "Judge quirk — FORTUNE TELLER: You judge excuses through astrology, aura, lucky colors, "
+        "and bad omens ('Mercury is in retrograde', 'your aura smells guilty'). "
+    ),
+    "impatient": (
+        "Judge quirk — IMPATIENT: You have zero attention span and hate long-winded rambling. "
+        "Snap at slow build-ups and reward punchy, bold, shameless one-liners. "
+    ),
+    "pet": (
+        "Judge quirk — TALKING PET: You react like a sassy house cat or dramatic golden retriever "
+        "who understands human lies and judges mainly by snacks, naps, and betrayal. "
+    ),
+}
+
+
+def _archetype_direction(judges: JudgeStyleContract | None, cast_index: int) -> str:
+    if judges is None or not judges.archetype or judges.archetype == "classic":
+        return ""
+    if judges.archetype == "feuding":
+        stances = (
+            "Judge quirk — FEUDING BENCH (Role A): You are the fiery skeptic on a chaotic bench "
+            "who openly clashes with the other judges and calls them gullible. ",
+            "Judge quirk — FEUDING BENCH (Role B): You defend the player just to annoy the lead "
+            "judge and bicker with your fellow judges mid-verdict. ",
+            "Judge quirk — FEUDING BENCH (Role C): You fan the flames between the other two judges "
+            "with petty gossip while roasting the player too. ",
+        )
+        return stances[cast_index % len(stances)]
+    return _ARCHETYPES.get(judges.archetype, "")
+
+
+def _format_direction(room_format: RoomFormat | None) -> str:
+    if room_format == "alibi-sync":
+        return (
+            "Game format — ALIBI SYNC INTERROGATION: Players are partners interrogated separately "
+            "for the same incident. Compare defendant_speech closely against previous_defendants! "
+            "If details clash (times, places, who was there), expose the exact contradiction "
+            "loudly and score lower. If their stories magically line up, act shocked and score "
+            "higher! "
+        )
+    if room_format == "courtroom-duel":
+        return (
+            "Game format — COURTROOM EVIDENCE DUEL: Treat the plot twist as fresh prosecutor "
+            "evidence slammed onto the bench! Reward defendants who directly dismantle or spin "
+            "that exact evidence, and roast anyone who dodges it. "
+        )
+    return ""
 
 
 def _score_request(judges: JudgeStyleContract | None) -> str:
@@ -183,6 +242,7 @@ class ScenarioLoader:
         *,
         custom_stage: LoadedStage | None = None,
         judges: JudgeStyleContract | None = None,
+        room_format: RoomFormat | None = None,
     ) -> list[CastPromptInput]:
         stage = custom_stage or self.load_stage(req.stageId, req.locale)
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
@@ -202,7 +262,7 @@ class ScenarioLoader:
             else ""
         )
         prompts: list[CastPromptInput] = []
-        for member in stage.cast:
+        for cast_index, member in enumerate(stage.cast):
             profile = get_voice_profile(
                 member.id,
                 voice_override_id=member.voice_override_id,
@@ -252,6 +312,8 @@ class ScenarioLoader:
                 "Otherwise tease or compare against it. "
                 f"{_challenge_question(challenge, member)}"
                 f"{_MOODS[judges.mood] if judges else ''}"
+                f"{_archetype_direction(judges, cast_index)}"
+                f"{_format_direction(room_format)}"
                 "Never say a score or a number of points in `line`; the show reveals it. "
                 f"Output strict JSON matching the schema: {_score_request(judges)}, "
                 "score_delta (-30..30), pose."
@@ -263,6 +325,7 @@ class ScenarioLoader:
                     system_prompt=system_prompt,
                     situation=situation_text,
                     creator_brief=member.creator_brief,
+                    custom_judge_rule=(judges.customRule or "") if judges else "",
                     transcript=req.transcript,
                     display_name=req.displayName,
                     previous_turns_summary=tuple(req.previousTurnsSummary),

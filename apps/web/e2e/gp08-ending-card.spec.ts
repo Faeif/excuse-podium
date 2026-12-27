@@ -22,6 +22,7 @@ test.describe('GP-08 EndingCard 9:16 shareable poster', () => {
 
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByText(/ปลดล็อก/)).toHaveCount(0)
+    await expect(dialog.getByRole('button', { name: /บันทึกรูปมีม/ })).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(poster).toBeHidden()
   })

@@ -14,6 +14,9 @@ import { ModePicker } from './ModePicker.tsx'
 
 const STUDIO = '/create/new?idea=1'
 
+const FORMAT_BLUEPRINTS = ['solo', 'duo-alibi', 'courtroom', 'party'] as const
+type FormatBlueprint = (typeof FORMAT_BLUEPRINTS)[number]
+
 const PICTURES: Record<RecipeId, { backdrop: AssetId; cast: AssetId }> = {
   caught: {
     backdrop: 'backdrop.dorm-kitchen',
@@ -43,8 +46,11 @@ export function IdeaStart({ offer, signedIn }: { offer: ChatModels | null; signe
   const [, navigate] = useLocation()
   const [text, setText] = useState('')
   const [recipe, setRecipe] = useState<RecipeId | undefined>()
+  const [blueprint, setBlueprint] = useState<FormatBlueprint>('solo')
   const start = () => {
-    keepIdea({ text: text.trim(), recipe })
+    const prefix = blueprint === 'solo' ? '' : t(`idea.formats.${blueprint}.prompt`)
+    const combined = prefix ? `${prefix} ${text.trim()}` : text.trim()
+    keepIdea({ text: combined.slice(0, STORY_CHAT_LIMITS.text), recipe })
     navigate(signedIn ? STUDIO : loginPath(STUDIO))
   }
   const exampleOf = (id: RecipeId) => t(`idea.recipe.${id}.example`)
@@ -73,6 +79,38 @@ export function IdeaStart({ offer, signedIn }: { offer: ChatModels | null; signe
         </h1>
         <p className="max-w-2xl text-lead text-cream-dim">{t('idea.hint')}</p>
       </header>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="font-display text-label font-bold text-cream-dim">
+          {t('idea.formatLabel')}
+        </legend>
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          {FORMAT_BLUEPRINTS.map((id) => {
+            const active = blueprint === id
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setBlueprint(id)}
+                className={`min-h-14 cursor-pointer rounded-card border-2 px-3 py-2 text-left focus-visible:outline-3 focus-visible:outline-cream ${
+                  active
+                    ? 'border-ink bg-marquee text-ink shadow-offset-onair'
+                    : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
+                }`}
+              >
+                <span className="block font-display text-label font-black">
+                  {t(`idea.formats.${id}.name`)}
+                </span>
+                <span className={`block text-micro ${active ? 'text-ink/80' : 'text-cream-dim'}`}>
+                  {t(`idea.formats.${id}.hint`)}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
+
       <div className="flex flex-col gap-3">
         <TextArea
           id="story-idea"
@@ -94,6 +132,9 @@ export function IdeaStart({ offer, signedIn }: { offer: ChatModels | null; signe
           {offer && <Cost offer={offer} />}
         </div>
       </div>
+
+      <StorySlotMachine onApply={(combo) => setText(combo)} />
+
       <fieldset className="min-w-0">
         <legend className="mb-2 font-display text-lead font-bold">{t('idea.recipes')}</legend>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -109,6 +150,103 @@ export function IdeaStart({ offer, signedIn }: { offer: ChatModels | null; signe
       </fieldset>
       <h2 className="font-display text-heading font-black italic">{t('idea.self')}</h2>
     </form>
+  )
+}
+
+function nextIndex(current: number, length: number): number {
+  if (length <= 1) return 0
+  const offset = 1 + Math.floor(Math.random() * (length - 1))
+  return (current + offset) % length
+}
+
+function StorySlotMachine({ onApply }: { onApply: (idea: string) => void }) {
+  const { t } = useTranslation('studio')
+  const places = t('idea.slot.places', { returnObjects: true }) as string[]
+  const whos = t('idea.slot.whos', { returnObjects: true }) as string[]
+  const clues = t('idea.slot.clues', { returnObjects: true }) as string[]
+  const [indices, setIndices] = useState<[number, number, number]>([0, 0, 0])
+  const [locks, setLocks] = useState<[boolean, boolean, boolean]>([false, false, false])
+
+  if (!Array.isArray(places) || !Array.isArray(whos) || !Array.isArray(clues)) return null
+  const place = places[indices[0] % places.length] ?? ''
+  const who = whos[indices[1] % whos.length] ?? ''
+  const clue = clues[indices[2] % clues.length] ?? ''
+
+  const spin = () => {
+    setIndices(([p, w, c]) => [
+      locks[0] ? p : nextIndex(p, places.length),
+      locks[1] ? w : nextIndex(w, whos.length),
+      locks[2] ? c : nextIndex(c, clues.length),
+    ])
+  }
+  const toggleLock = (slot: 0 | 1 | 2) => {
+    setLocks((prev) => {
+      const next: [boolean, boolean, boolean] = [...prev]
+      next[slot] = !next[slot]
+      return next
+    })
+  }
+  const reels = [
+    { idx: 0 as const, label: t('idea.slot.placeLabel'), value: place },
+    { idx: 1 as const, label: t('idea.slot.whoLabel'), value: who },
+    { idx: 2 as const, label: t('idea.slot.clueLabel'), value: clue },
+  ]
+  const combo = t('idea.slot.template', { place, who, clue })
+
+  return (
+    <section
+      aria-label={t('idea.slot.heading')}
+      className="flex flex-col gap-3 rounded-card border-2 border-logic/70 bg-ink-soft p-4"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="font-display text-lead font-black text-marquee">
+            {t('idea.slot.heading')}
+          </h2>
+          <p className="text-small text-cream-dim">{t('idea.slot.hint')}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="secondary" size="sm" onClick={spin}>
+            {t('idea.slot.spin')}
+          </Button>
+          <Button type="button" variant="primary" size="sm" onClick={() => onApply(combo)}>
+            {t('idea.slot.use')}
+          </Button>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {reels.map((reel) => {
+          const isLocked = locks[reel.idx]
+          return (
+            <div
+              key={reel.idx}
+              className={`flex flex-col justify-between gap-2 rounded-md border-2 p-3 ${
+                isLocked ? 'border-marquee bg-ink' : 'border-cream/15 bg-ink/80'
+              }`}
+            >
+              <div>
+                <span className="block font-display text-micro font-bold text-cream-dim">
+                  {reel.label}
+                </span>
+                <p className="mt-0.5 font-display text-label font-black text-cream">{reel.value}</p>
+              </div>
+              <button
+                type="button"
+                aria-pressed={isLocked}
+                onClick={() => toggleLock(reel.idx)}
+                className={`min-h-11 w-full cursor-pointer rounded-pill border-2 px-2.5 font-display text-micro font-bold focus-visible:outline-3 focus-visible:outline-cream ${
+                  isLocked
+                    ? 'border-ink bg-marquee text-ink'
+                    : 'border-cream/20 bg-ink-soft text-cream-dim hover:border-cream hover:text-cream'
+                }`}
+              >
+                {t(isLocked ? 'idea.slot.locked' : 'idea.slot.lock')}
+              </button>
+            </div>
+          )
+        })}
+      </div>
+    </section>
   )
 }
 

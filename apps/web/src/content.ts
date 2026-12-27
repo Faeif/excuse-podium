@@ -90,6 +90,17 @@ export function situationText(
   ]
 }
 
+export function stageTwistsFor(
+  room: Pick<RoomSnapshot, 'stageId' | 'customEpisode' | 'locale'>,
+): readonly { id: string; text: string }[] {
+  if (!room.customEpisode) {
+    const stageTwists = stagesIn(room.locale).find((stage) => stage.spec.id === room.stageId)?.text
+      .twists
+    if (stageTwists && stageTwists.length > 0) return stageTwists
+  }
+  return gameDecks[room.locale].twists.slice(0, 4)
+}
+
 export function twistText(
   room: Pick<RoomSnapshot, 'twistId' | 'locale'> & { stageId?: string },
 ): string | undefined {

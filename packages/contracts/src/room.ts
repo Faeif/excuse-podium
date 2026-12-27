@@ -13,6 +13,7 @@ import {
   EpochMs,
   GameRules,
   Locale,
+  RoomFormat,
   RoundFlow,
   Slug,
   StorageObjectKey,
@@ -146,6 +147,7 @@ export const CreateRoomRequest = z
     mode: RoomMode.default('party'),
     flow: RoundFlow.optional(),
     turnOrder: TurnOrder.optional(),
+    format: RoomFormat.optional(),
     scoring: RoomScoring.optional(),
     pacing: RoomPacing.optional(),
     maxPeople: z.number().int().min(ROOM_PEOPLE.min).max(ROOM_PEOPLE.max).optional(),
@@ -209,6 +211,12 @@ export const ChallengePickResponse = z
   .object({ snapshot: RoomSnapshot, selection: ChallengeSelection })
   .strict()
 export type ChallengePickResponse = z.infer<typeof ChallengePickResponse>
+
+export const TwistPickRequest = z.object({ twistId: Slug }).strict()
+export type TwistPickRequest = z.infer<typeof TwistPickRequest>
+
+export const TwistPickResponse = z.object({ snapshot: RoomSnapshot, twistId: Slug }).strict()
+export type TwistPickResponse = z.infer<typeof TwistPickResponse>
 
 export const ChallengeOptionsResponse = z
   .object({
