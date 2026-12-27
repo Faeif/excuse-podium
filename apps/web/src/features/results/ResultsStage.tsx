@@ -75,6 +75,13 @@ export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: 
               ))}
             </ol>
           )}
+          {snapshot.rules.format === 'alibi-sync' && champion && others.length > 0 && (
+            <AlibiCompare
+              speakers={[champion, ...others].slice(0, 4)}
+              quoteOf={quoteOf}
+              turnResultsBySeat={turnResultsBySeat}
+            />
+          )}
           {awards.length > 0 && <Awards awards={awards} />}
           <JuryLeaderboardCard standings={standings} />
           {snapshot.mode === 'online' && <GoalReveal snapshot={snapshot} />}
@@ -255,6 +262,51 @@ function Awards({ awards }: { awards: readonly RoundAward[] }) {
           </li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+function AlibiCompare({
+  speakers,
+  quoteOf,
+  turnResultsBySeat,
+}: {
+  speakers: readonly RankedSpeaker[]
+  quoteOf: (speaker: RankedSpeaker) => string | undefined
+  turnResultsBySeat: Readonly<Record<number, TurnResponse>>
+}) {
+  const { t } = useTranslation('host')
+  return (
+    <section
+      aria-label={t('endingCard.alibiTitle')}
+      className="flex flex-col gap-2.5 rounded-card border-3 border-logic bg-ink-soft p-4"
+    >
+      <div>
+        <h3 className="font-display text-lead font-black text-marquee">
+          {t('endingCard.alibiTitle')}
+        </h3>
+        <p className="text-small text-cream-dim">{t('endingCard.alibiHint')}</p>
+      </div>
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {speakers.map((speaker) => {
+          const quote = quoteOf(speaker)
+          const judgeLine = turnResultsBySeat[speaker.player.seat]?.replies[0]?.line
+          return (
+            <div
+              key={speaker.player.id}
+              className="flex flex-col gap-1.5 rounded-md border-2 border-cream/20 bg-ink p-3"
+            >
+              <span className="font-display text-label font-black text-cream">
+                {speaker.player.displayName}
+              </span>
+              <p className="font-body text-small text-cream">
+                {quote ? `“${quote}”` : t('endingCard.alibiSilent')}
+              </p>
+              {judgeLine && <p className="text-micro text-marquee">{judgeLine}</p>}
+            </div>
+          )
+        })}
+      </div>
     </section>
   )
 }

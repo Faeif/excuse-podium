@@ -112,6 +112,7 @@ class CastPromptInput(BaseModel):
     system_prompt: str = Field(min_length=1, max_length=4000)
     situation: str = Field(min_length=1, max_length=SITUATION_MAX_CHARS)
     creator_brief: str = Field(default="", max_length=CREATOR_BRIEF_MAX_CHARS)
+    custom_judge_rule: str = Field(default="", max_length=120)
     transcript: str = Field(max_length=2000)
     display_name: str = Field(default="", max_length=32)
     previous_turns_summary: tuple[str, ...] = Field(default=(), max_length=3)

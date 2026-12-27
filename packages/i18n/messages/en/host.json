@@ -112,6 +112,13 @@
     "openCta": "Ending Card",
     "copyCta": "Copy Summary",
     "copied": "Copied!",
+    "downloadPng": "Save Meme Poster (9:16)",
+    "savingPng": "Rendering poster...",
+    "savedPng": "Poster saved!",
+    "judgeRoastLabel": "Sharpest judge roast",
+    "alibiTitle": "Alibi Side-by-Side",
+    "alibiHint": "See whose stories lined up and who blew the cover",
+    "alibiSilent": "(dead silent)",
     "eyebrow": "EXCUSE PODIUM · ENDING CARD",
     "roomLabel": "Room {{code}}",
     "ending": {

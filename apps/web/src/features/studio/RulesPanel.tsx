@@ -8,7 +8,8 @@ import { type Edit, setHelper } from '@ep/contracts/story-edit'
 import { normalizeLocale } from '@ep/i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../ui/Button.tsx'
+import { Link, useRoute } from 'wouter'
+import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Picker } from '../../ui/Picker.tsx'
@@ -159,6 +160,8 @@ function CastRules() {
 /** What a group gets out of the same story, so nobody has to make it twice. */
 function WithFriends() {
   const { story } = useStudioContext()
+  const [, params] = useRoute('/create/:slug')
+  const slug = params?.slug && params.slug !== 'new' ? params.slug : null
   const { t } = useTranslation('studio')
   const party = useMemo(() => partyStory('preview', story)?.episode, [story])
   return (
@@ -187,6 +190,22 @@ function WithFriends() {
             names: party.cast.map(({ id }) => party.text.cast[id]?.name).join(', '),
           })}
         </p>
+      )}
+      {party && slug && (
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Link
+            href={`/room/new/setup?stage=${slug}&preset=duo&format=alibi-sync`}
+            className={buttonClass('secondary', 'sm')}
+          >
+            {t('friends.launchDuo')}
+          </Link>
+          <Link
+            href={`/room/new/setup?stage=${slug}&format=courtroom-duel`}
+            className={buttonClass('secondary', 'sm')}
+          >
+            {t('friends.launchDuel')}
+          </Link>
+        </div>
       )}
     </section>
   )

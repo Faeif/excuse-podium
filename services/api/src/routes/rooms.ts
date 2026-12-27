@@ -93,6 +93,7 @@ function paceOf(asked: CreateRoomRequest, rules: GameRules) {
   return {
     flow: asked.flow ?? rules.flow,
     turnOrder: asked.turnOrder ?? (isApart ? 'together' : rules.turnOrder),
+    ...(asked.format && { format: asked.format }),
     ...(isApart && {
       defendantsPerRound: Math.min(asked.maxPeople ?? OWN_SCREEN_SPEAKERS, OWN_SCREEN_SPEAKERS),
     }),

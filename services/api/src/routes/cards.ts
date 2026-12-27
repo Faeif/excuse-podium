@@ -11,10 +11,13 @@ import {
   RoomSnapshot,
   SabotageCardEntry,
   type SSEEvent,
+  TwistPickRequest,
+  TwistPickResponse,
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
+import { roomTwistIds } from '../domain/situations.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
@@ -71,6 +74,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
   const sabotageLimiter = new SlidingWindowLimiter(60, 60_000)
   const challengeOptionsLimiter = new SlidingWindowLimiter(20, 60_000)
   const challengePickLimiter = new SlidingWindowLimiter(20, 60_000)
+  const twistPickLimiter = new SlidingWindowLimiter(20, 60_000)
 
   app.post('/api/rooms/:code/sabotage', async (c) => {
     const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
@@ -273,6 +277,90 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
         const committed = latest?.challengeSelections.find((item) => item.seat === player.seat)
         if (latest && committed && committed.challengeId === parsed.data.challengeId)
           return c.json(ChallengePickResponse.parse({ snapshot: latest, selection: committed }))
+        throw new AppError(409, 'INVALID_PHASE')
+      }
+    }
+    throw new AppError(409, 'INVALID_PHASE')
+  })
+
+  app.post('/api/rooms/:code/twist-pick', async (c) => {
+    const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
+    if (!parsedCode.success) throw new AppError(404, 'ROOM_NOT_FOUND')
+    const roomCode = parsedCode.data
+    const token = extractBearerToken(c.req.header('authorization'))
+    const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
+    if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
+    if (!twistPickLimiter.allow(`${roomCode}:${claims.playerId}`)) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+    if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
+      throw new AppError(401, 'INVALID_ROOM_TOKEN')
+    }
+    const key = c.req.header('x-idempotency-key')?.trim()
+    if (!key || !IDEM_KEY_RE.test(key)) throw new AppError(400, 'BAD_REQUEST')
+    let rawBody: unknown
+    try {
+      rawBody = await c.req.json()
+    } catch {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+    const parsed = TwistPickRequest.safeParse(rawBody)
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const snapshot = await deps.store.getSnapshot(roomCode)
+      if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+      const player = snapshot.players.find((candidate) => candidate.id === claims.playerId)
+      if (!player?.connected || player.seat !== claims.seat) throw new AppError(403, 'FORBIDDEN')
+      if (
+        snapshot.phase !== 'SABOTAGE' ||
+        (snapshot.phaseEndsAt !== null && Date.now() >= snapshot.phaseEndsAt) ||
+        !snapshot.rules.flow.includes('TWIST') ||
+        snapshot.rules.limits.twistsPerRound < 1
+      ) {
+        throw new AppError(409, 'INVALID_PHASE')
+      }
+      const allowed = roomTwistIds(
+        snapshot,
+        decks[snapshot.locale].twists.map((item) => item.id),
+      )
+      if (!allowed.includes(parsed.data.twistId)) throw new AppError(400, 'BAD_REQUEST')
+
+      const nowMs = Date.now()
+      const next = RoomSnapshot.parse({
+        ...snapshot,
+        seq: snapshot.seq + 1,
+        serverNow: nowMs,
+        twistId: parsed.data.twistId,
+      })
+      const event: SSEEvent = {
+        type: 'room.snapshot',
+        roomCode,
+        seq: next.seq,
+        serverNow: nowMs,
+        snapshot: next,
+      }
+      const result = await deps.store.commitTransition(
+        snapshot.seq,
+        next,
+        event,
+        snapshot.phaseEndsAt,
+        `twist:${player.id}:${snapshot.sabotageRound}:${key}`,
+      )
+      if (result.status === 'ok') {
+        return c.json(
+          TwistPickResponse.parse({ snapshot: result.snapshot, twistId: parsed.data.twistId }),
+        )
+      }
+      if (result.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+      if (result.status === 'deadline_expired') throw new AppError(409, 'INVALID_PHASE')
+      if (result.status === 'revoked') throw new AppError(401, 'INVALID_ROOM_TOKEN')
+      if (result.status === 'forbidden') throw new AppError(403, 'FORBIDDEN')
+      if (result.status === 'deduplicated') {
+        const latest = await deps.store.getSnapshot(roomCode)
+        if (latest?.twistId) {
+          return c.json(TwistPickResponse.parse({ snapshot: latest, twistId: latest.twistId }))
+        }
         throw new AppError(409, 'INVALID_PHASE')
       }
     }
