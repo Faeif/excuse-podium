@@ -1,10 +1,23 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { AssetId, CastPose, Locale, VOICE_SOUNDS, VoiceStaging, VoiceTone } from '@ep/contracts'
+import {
+  AssetId,
+  CastPose,
+  EXCLUDED_VOICE_IDS,
+  Locale,
+  SpeakerVoice,
+  VOICE_SOUNDS,
+  VoiceAccent,
+  VoiceStaging,
+  VoiceTone,
+} from '@ep/contracts'
 import { z } from 'zod'
 import { CATALOG_DIR } from './catalog.ts'
 
-const VoiceName = z.string().regex(/^[A-Z][a-z]+$/)
+const VoiceName = z
+  .string()
+  .regex(/^[A-Z][a-z]+$/)
+  .refine((name) => !EXCLUDED_VOICE_IDS.has(name), 'Voice is excluded from the catalog')
 /** What the voice provider calls a feeling or a sound. */
 const Tag = z.string().regex(/^\[[a-z]+(?: [a-z]+)?\]$/)
 const Way = VoiceStaging.pick({ tone: true, sound: true })
@@ -34,12 +47,19 @@ const StoryVoices = z
       z
         .object({
           voice: VoiceName,
+          accent: VoiceAccent,
+          /** Native English speaker used when playing a built-in story in English. */
+          enVoice: VoiceName.optional(),
           gender: z.enum(['male', 'female']),
           /** How they talk when nothing else says so. */
           manner: VoiceTone.optional(),
+          /** Character speaking pace multiplier (0.7-1.3). */
+          speed: z.number().min(0.7).max(1.3).optional(),
         })
         .strict(),
     ),
+    /** Curated country/accent speakers available directly in Studio (`speaker.<name>`). */
+    speakers: z.array(SpeakerVoice).min(20),
   })
   .strict()
 export type StoryVoices = z.infer<typeof StoryVoices>

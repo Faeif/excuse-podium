@@ -71,7 +71,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
       className="flex w-full flex-col gap-2"
     >
       <WordHints id={words} say={say} text={text} />
-      <div className="flex items-end gap-2">
+      <div className="flex items-end gap-1.5 sm:gap-2">
         <div className="relative min-w-0 flex-1">
           <TextArea
             ref={field}
@@ -104,13 +104,26 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
             />
           )}
         </div>
-        {hasMic && (isUnsaid || micBusy) ? (
-          <MicButton mic={mic} disabled={sending} onStart={listen} onStop={stop} />
-        ) : (
-          <Button type="submit" variant="danger" size="lg" disabled={!ready} className="shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {hasMic && (
+            <MicButton
+              mic={mic}
+              prominent={!ready}
+              disabled={sending}
+              onStart={listen}
+              onStop={stop}
+            />
+          )}
+          <Button
+            type="submit"
+            variant={ready ? 'danger' : 'secondary'}
+            size="md"
+            disabled={!ready}
+            className="shrink-0 px-3 sm:px-5"
+          >
             {t('send')}
           </Button>
-        )}
+        </div>
       </div>
       {problem && (
         <p role="alert" className="text-small text-cream">
@@ -150,11 +163,13 @@ function WordHints({ id, say, text }: { id: string; say: Say; text: string }) {
 
 function MicButton({
   mic,
+  prominent,
   disabled,
   onStart,
   onStop,
 }: {
   mic: MicState
+  prominent: boolean
   disabled: boolean
   onStart: () => void
   onStop: () => void
@@ -162,7 +177,7 @@ function MicButton({
   const { t } = useTranslation('solo')
   if (mic.status === 'on') {
     return (
-      <Button variant="saved" size="lg" onClick={onStop} className="shrink-0">
+      <Button variant="saved" size="md" onClick={onStop} className="shrink-0 px-3 sm:px-5">
         <span
           aria-hidden="true"
           className="size-3 animate-pulse rounded-pill bg-onair motion-reduce:animate-none"
@@ -174,11 +189,11 @@ function MicButton({
   const waiting = mic.status === 'opening' || mic.status === 'finishing' ? mic.status : null
   return (
     <Button
-      variant="danger"
-      size="lg"
+      variant={prominent ? 'danger' : 'secondary'}
+      size="md"
       disabled={disabled || waiting !== null}
       onClick={onStart}
-      className="shrink-0"
+      className="shrink-0 px-3 sm:px-5"
     >
       <Sticker id="sticker.mic" size="xs" />
       {t(`mic.${waiting ?? 'start'}`)}

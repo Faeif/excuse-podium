@@ -520,6 +520,7 @@ describe('speaking in solo play', () => {
       speakSeconds: 20,
       sttConfig: {
         languageHints: ['th'],
+        enableSpeakerDiarization: true,
         context: { terms: expect.arrayContaining([...words.must]) },
       },
     })
@@ -574,6 +575,30 @@ describe('characters that speak out loud', () => {
     expect(asked[0]).toMatchObject({ language: 'th', audio_format: 'pcm_s16le' })
     const speakers = new Set(beats.map(({ who }) => who))
     expect(new Set(asked.map(({ voice }) => voice)).size).toBe(speakers.size)
+  })
+
+  test('english locale switches portraits to native English voices and forwards character speed', async () => {
+    const { app, asked } = buildSpeakingApp()
+    const response = await post({ kind: 'start' }, EPISODE, 'en', app)
+    expect(response.status).toBe(200)
+    const { beats } = SoloTurnResponse.parse(await response.json())
+    for (const { voice } of beats) {
+      if (!voice) continue
+      expect((await listen(app, voice)).status).toBe(200)
+    }
+    expect(asked[0]).toMatchObject({ language: 'en', audio_format: 'pcm_s16le' })
+    const voicesCatalog = loadStoryVoices()
+    const nonNativeVoices = new Set(
+      Object.values(voicesCatalog.portraits)
+        .filter((p) => p.enVoice)
+        .map((p) => p.voice),
+    )
+    for (const payload of asked) {
+      expect(nonNativeVoices.has(String(payload.voice))).toBe(false)
+    }
+    expect(asked.some((payload) => typeof payload.speed === 'number' && payload.speed !== 1)).toBe(
+      true,
+    )
   })
 
   test('a line waits its turn when too many are being spoken', async () => {

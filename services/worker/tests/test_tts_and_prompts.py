@@ -72,6 +72,40 @@ def test_livekit_llm_spec_prefers_openrouter_and_falls_back_to_google() -> None:
         build_livekit_llm_spec(s_mock)
 
 
+EXCLUDED_ACCENT_VOICES = {
+    "Aarav",
+    "Aman",
+    "Arjun",
+    "Ashok",
+    "Bhavana",
+    "Deepa",
+    "Dev",
+    "Divya",
+    "Gurpreet",
+    "Ishita",
+    "Kabir",
+    "Karan",
+    "Karthik",
+    "Kavya",
+    "Lekha",
+    "Madhura",
+    "Manav",
+    "Meena",
+    "Mohan",
+    "Nikhil",
+    "Nisha",
+    "Priya",
+    "Rajan",
+    "Rohan",
+    "Shalini",
+    "Sneha",
+    "Sundar",
+    "Surya",
+    "Vani",
+    "Venkat",
+}
+
+
 def test_voice_profiles_cover_all_15_stage_cast_with_cadence_samples_and_cloned_override() -> None:
     loader = ScenarioLoader()
     for stage_id in [
@@ -85,6 +119,9 @@ def test_voice_profiles_cover_all_15_stage_cast_with_cadence_samples_and_cloned_
         for member in stage.cast:
             profile = DEFAULT_VOICE_PROFILES[member.id]
             assert len(profile.cadence_sample) >= 10
+            assert profile.voice_id not in EXCLUDED_ACCENT_VOICES
+
+    assert all(p.voice_id not in EXCLUDED_ACCENT_VOICES for p in DEFAULT_VOICE_PROFILES.values())
 
     cloned = get_voice_profile("pawn-uncle", voice_override_id="uuid-southern-clone-1")
     assert cloned.source == "cloned"

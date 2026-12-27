@@ -244,6 +244,7 @@ describe('Voice capture routes (#25 AI-02)', () => {
                   { id: 'Daniel', gender: 'male', description: 'British baritone' },
                   { id: 'Kenji', gender: 'male', description: 'Japanese narrator' },
                   { id: 'Sakura', gender: 'female', description: 'Gentle Japanese female' },
+                  { id: 'Rohan', gender: 'male', description: 'Excluded accent voice' },
                 ],
               },
             ],
@@ -265,6 +266,7 @@ describe('Voice capture routes (#25 AI-02)', () => {
     expect(body1.voices.some((v) => v.id === 'cloned-uuid-pending')).toBe(false)
     expect(body1.voices.some((v) => v.voiceId === 'Kenji')).toBe(true)
     expect(body1.voices.some((v) => v.voiceId === 'Sakura')).toBe(true)
+    expect(body1.voices.some((v) => v.voiceId === 'Rohan')).toBe(false)
     // Curated Daniel is not duplicated
     expect(body1.voices.filter((v) => v.voiceId === 'Daniel')).toHaveLength(1)
 

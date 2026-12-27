@@ -1,4 +1,11 @@
-import { partsOf, readVoiceName, type SoloBeat, type VoiceStaging } from '@ep/contracts'
+import {
+  type Locale,
+  partsOf,
+  readSpeakerVoiceName,
+  readVoiceName,
+  type SoloBeat,
+  type VoiceStaging,
+} from '@ep/contracts'
 import type { StoryVoices } from '@ep/scenarios'
 
 const PAUSE = '[pause]'
@@ -89,15 +96,25 @@ export function throughOf(say: string, { places }: StoryVoices): VoiceStaging['t
 export interface Speaker {
   voice: string
   manner?: Way['tone'] | undefined
+  speed?: number | undefined
 }
 
-/** Whose voice a character has: the one its creator chose when it is there, or that of its picture. */
+/** Whose voice a character has: cloned voice, explicit catalog speaker, or portrait (locale-aware). */
 export function speakerFor(
   { portrait = '', voice }: { portrait?: string | undefined; voice?: string | undefined },
-  { portraits }: StoryVoices,
+  { portraits, speakers }: StoryVoices,
   cloned: readonly string[] = [],
+  locale: Locale = 'th',
 ): Speaker | undefined {
   const own = readVoiceName(voice)
   if (own && cloned.includes(own)) return { voice: own }
-  return portraits[voice ?? ''] ?? portraits[portrait]
+  const direct = readSpeakerVoiceName(voice)
+  if (direct && speakers.some(({ id }) => id === direct)) return { voice: direct }
+  const entry = portraits[voice ?? ''] ?? portraits[portrait]
+  if (!entry) return undefined
+  return {
+    voice: locale === 'en' ? (entry.enVoice ?? entry.voice) : entry.voice,
+    ...(entry.manner && { manner: entry.manner }),
+    ...(entry.speed !== undefined && { speed: entry.speed }),
+  }
 }

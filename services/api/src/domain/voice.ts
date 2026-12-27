@@ -1,7 +1,14 @@
 import { createHash, createHmac, createSign } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { Locale, RoomCode, Slug, StageContent, StorageObjectKey } from '@ep/contracts'
+import {
+  EXCLUDED_VOICE_IDS,
+  Locale,
+  RoomCode,
+  Slug,
+  StageContent,
+  StorageObjectKey,
+} from '@ep/contracts'
 import { z } from 'zod'
 import { AppError } from '../lib/errors.ts'
 
@@ -77,7 +84,7 @@ export const EXPRESSIVE_AUDIO_TAGS = [
   '[laughing]',
   '[chuckles]',
   '[giggles]',
-  '[gasp]',
+  '[gasps]',
   '[sigh]',
   '[sighs]',
   '[whispering]',
@@ -120,19 +127,19 @@ export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
     source: 'builtin',
     styleHint: 'จริตตัวแม่จัดจ้าน แซวแรง ตกใจโอเวอร์ ขยายข่าวเก่งเหมือนเม้าท์หลังไมค์',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[gasp]', '[mockingly]', '[whispering]', '[dramatically]', '[surprised]'],
+    supportedAudioTags: ['[gasps]', '[mockingly]', '[whispering]', '[dramatically]', '[surprised]'],
   },
   {
     id: 'vp-captain-joke',
     castId: 'captain-joke',
     name: 'กัปตันระเบิดมุก (สายอนิเมะ · ตบมุกไว)',
-    voiceId: 'Rohan',
+    voiceId: 'Shane',
     gender: 'male',
-    speed: 1.12,
+    speed: 1.1,
     source: 'builtin',
     styleHint: 'พากย์เวอร์สไตล์พระเอกอนิเมะโชเน็น ชงมุกแรง ฮาดัง ตบมุกไม่พัก',
     dialectHint: 'anime',
-    supportedAudioTags: ['[laughs]', '[playful]', '[excited]', '[dramatically]', '[gasp]'],
+    supportedAudioTags: ['[laughs]', '[playful]', '[excited]', '[dramatically]', '[gasps]'],
   },
   {
     id: 'vp-ton-dorm',
@@ -144,7 +151,7 @@ export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
     source: 'builtin',
     styleHint: 'เพื่อนร่วมหอที่ของหายแล้วขึ้นง่าย พูดเร็ว ถามจี้หาความจริง',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[angry]', '[sighs]', '[gasp]', '[chuckles]'],
+    supportedAudioTags: ['[angry]', '[sighs]', '[gasps]', '[chuckles]'],
   },
   {
     id: 'vp-jay-dorm',
@@ -252,7 +259,7 @@ export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
     source: 'builtin',
     styleHint: 'เสียงทุ้มใหญ่สไตล์ราชาแฟนตาซี โอเวอร์แอคติ้งทุกประโยค',
     dialectHint: 'anime',
-    supportedAudioTags: ['[dramatically]', '[laughs]', '[angry]', '[gasp]'],
+    supportedAudioTags: ['[dramatically]', '[laughs]', '[angry]', '[gasps]'],
   },
   {
     id: 'vp-fantasy-mage',
@@ -264,7 +271,7 @@ export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
     source: 'builtin',
     styleHint: 'นักเวทย์ร่วมตี้ พูดจามีหลักการแต่ชอบเหน็บแรงๆ',
     dialectHint: 'anime',
-    supportedAudioTags: ['[sarcastic]', '[sighs]', '[chuckles]', '[gasp]'],
+    supportedAudioTags: ['[sarcastic]', '[sighs]', '[chuckles]', '[gasps]'],
   },
   {
     id: 'vp-pawn-uncle',
@@ -276,7 +283,7 @@ export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
     source: 'builtin',
     styleHint: 'จังหวะฉะฉานต่อรองเก่ง สอดแทรกสำนวนใต้ให้มีสีสัน',
     dialectHint: 'thai-south',
-    supportedAudioTags: ['[laughs]', '[warm]', '[chuckles]', '[gasp]'],
+    supportedAudioTags: ['[laughs]', '[warm]', '[chuckles]', '[gasps]'],
   },
 ]
 
@@ -495,7 +502,7 @@ export async function listAvailableVoices(params: {
       }
       const v2 = data.models?.find((m) => m.id === SONIOX_TTS_MODEL)
       for (const v of v2?.voices ?? []) {
-        if (!v.id || seenVoiceIds.has(v.id)) continue
+        if (!v.id || seenVoiceIds.has(v.id) || EXCLUDED_VOICE_IDS.has(v.id)) continue
         seenVoiceIds.add(v.id)
         profiles.push({
           id: `soniox-${v.id.toLowerCase()}`,

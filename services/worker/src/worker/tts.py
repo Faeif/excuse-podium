@@ -133,7 +133,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     ),
     "captain-joke": VoiceProfile(
         cast_id="captain-joke",
-        voice_id="Rohan",
+        voice_id="Shane",
         style_hint=(
             "Over-the-top shonen anime hype-man who yells dramatic punchlines and laughs loudly"
         ),
@@ -142,6 +142,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         ),
         dialect_hint="anime",
         allowed_tags=("[laughs]", "[playful]", "[excited]", "[dramatically]", "[gasps]"),
+        speed=1.1,
     ),
     "gossip-queen": VoiceProfile(
         cast_id="gossip-queen",

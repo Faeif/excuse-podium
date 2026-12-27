@@ -72,6 +72,87 @@ export function readVoiceName(name = '') {
   return hex ? withDashes(hex) : null
 }
 
+export const VOICE_ACCENTS = [
+  'american',
+  'british',
+  'australian',
+  'southeast_asian',
+  'japanese',
+  'korean',
+  'chinese',
+  'french',
+  'italian',
+  'german',
+  'spanish',
+  'latin_american',
+  'brazilian',
+  'portuguese',
+  'slavic',
+  'arabic',
+  'african',
+] as const
+export const VoiceAccent = z.enum(VOICE_ACCENTS)
+export type VoiceAccent = z.infer<typeof VoiceAccent>
+export const NATIVE_EN_ACCENTS: ReadonlySet<VoiceAccent> = new Set([
+  'american',
+  'british',
+  'australian',
+])
+export const VoiceAge = z.enum(['young', 'middle_aged', 'old'])
+export type VoiceAge = z.infer<typeof VoiceAge>
+export const SpeakerVoice = z
+  .object({
+    id: z.string().regex(/^[A-Z][a-z]+$/),
+    accent: VoiceAccent,
+    gender: z.enum(['male', 'female']),
+    age: VoiceAge,
+  })
+  .strict()
+export type SpeakerVoice = z.infer<typeof SpeakerVoice>
+
+/** Voice IDs excluded from the game catalog and picker (single source of truth). */
+export const EXCLUDED_VOICE_IDS: ReadonlySet<string> = new Set([
+  'Aarav',
+  'Aman',
+  'Arjun',
+  'Ashok',
+  'Bhavana',
+  'Deepa',
+  'Dev',
+  'Divya',
+  'Gurpreet',
+  'Ishita',
+  'Kabir',
+  'Karan',
+  'Karthik',
+  'Kavya',
+  'Lekha',
+  'Madhura',
+  'Manav',
+  'Meena',
+  'Mohan',
+  'Nikhil',
+  'Nisha',
+  'Priya',
+  'Rajan',
+  'Rohan',
+  'Shalini',
+  'Sneha',
+  'Sundar',
+  'Surya',
+  'Vani',
+  'Venkat',
+])
+
+/** The name a story uses for a direct speaker from the country/accent voice catalog. */
+export const speakerVoiceName = (id: string) => `speaker.${id.toLowerCase()}`
+const SPEAKER_VOICE = /^speaker\.([a-z]{2,24})$/
+/** Which catalog speaker a name means (capitalized voice ID), or null. */
+export function readSpeakerVoiceName(name = ''): string | null {
+  const [, slug] = SPEAKER_VOICE.exec(name) ?? []
+  return slug ? slug.charAt(0).toUpperCase() + slug.slice(1) : null
+}
+
 /** Every cloned voice a story speaks with. */
 export const voicesIn = (cast: readonly { voice?: string | undefined }[]): string[] => [
   ...new Set(cast.flatMap(({ voice }) => readVoiceName(voice) ?? [])),

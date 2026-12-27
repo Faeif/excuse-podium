@@ -136,4 +136,22 @@ test('a character and a line get their voice in the studio', async ({ page }) =>
       cast: [{ voice: `voice.${id.replaceAll('-', '')}` }],
       scenes: [{ lines: [{ stage: { voice: { tone: 'sarcastic' } } }] }],
     })
+
+  // Creators can also filter by country/accent & gender and pick a direct speaker (`speaker.<name>`)
+  await page.getByRole('button', { name: 'เปลี่ยนเสียง' }).click()
+  await picker
+    .getByRole('group', { name: 'สำเนียงและประเทศ' })
+    .getByRole('button', { name: 'ญี่ปุ่น' })
+    .click()
+  await picker.getByRole('group', { name: 'เพศเสียง' }).getByRole('button', { name: 'ชาย' }).click()
+  await picker.getByRole('button', { name: /Haruto/ }).click()
+  await expect.poll(() => listened).toHaveLength(3)
+  expect(listened[2]).toMatchObject({ who: { voice: 'speaker.haruto' } })
+  await picker.getByRole('button', { name: 'ใช้เสียงนี้' }).click()
+  await expect(page.getByText('Haruto (ญี่ปุ่น)')).toBeVisible()
+  await expect
+    .poll(() => (saved as SavedStory | null)?.draft)
+    .toMatchObject({
+      cast: [{ voice: 'speaker.haruto' }],
+    })
 })

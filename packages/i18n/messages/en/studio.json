@@ -1103,6 +1103,7 @@
     "label": "Voice",
     "byLooks": "Fits the looks",
     "of": "The voice of {{name}}",
+    "speakerLabel": "{{name}} ({{accent}})",
     "own": "A voice you cloned",
     "missing": "Your own picture has no voice yet. Pick one, or this character stays silent.",
     "change": "Change voice",
@@ -1116,6 +1117,42 @@
     "pickHint": "Tap to listen. Every voice says the same line.",
     "clone": "Clone your own voice",
     "use": "Use this voice",
+    "filterAccent": "Accent and region",
+    "filterGender": "Voice gender",
+    "tabs": {
+      "all": "All",
+      "own": "My voices",
+      "characters": "Game cast"
+    },
+    "gender": {
+      "all": "All",
+      "male": "Male",
+      "female": "Female"
+    },
+    "age": {
+      "young": "Young",
+      "middle_aged": "Adult",
+      "old": "Senior"
+    },
+    "accents": {
+      "american": "American",
+      "british": "British",
+      "australian": "Australian",
+      "southeast_asian": "Southeast Asian",
+      "japanese": "Japanese",
+      "korean": "Korean",
+      "chinese": "Chinese",
+      "french": "French",
+      "italian": "Italian",
+      "german": "German",
+      "spanish": "Spanish",
+      "latin_american": "Latin American",
+      "brazilian": "Brazilian",
+      "portuguese": "Portuguese",
+      "slavic": "Slavic",
+      "arabic": "Arabic",
+      "african": "African"
+    },
     "byItself": "From the line",
     "you": "The player says this line, so there is no voice to change.",
     "brackets": "Put actions in brackets, such as (whispers) or (sighs). They show on screen and are never read out.",
