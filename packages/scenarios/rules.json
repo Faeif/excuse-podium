@@ -14,12 +14,12 @@
     "reconnect": 60
   },
   "points": {
-    "mustSay": 3,
-    "banned": -3,
-    "challenge": 100,
-    "snipeBonus": 200,
-    "predictCorrect": 300,
-    "juryTop": [300, 200, 100]
+    "mustSay": 5,
+    "banned": -5,
+    "challenge": 10,
+    "snipeBonus": 20,
+    "predictCorrect": 30,
+    "juryTop": [30, 20, 10]
   },
   "limits": {
     "sabotagePerJuror": 2,
@@ -35,7 +35,7 @@
     "aiWeight": 0.85,
     "crowdWeight": 0.15,
     "crowdPriorVotes": 4,
-    "runoffGap": 30,
+    "runoffGap": 3,
     "inputMultipliers": {
       "voice": 1.0,
       "text": 0.9,

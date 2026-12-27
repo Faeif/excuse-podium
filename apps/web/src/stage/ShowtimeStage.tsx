@@ -1,5 +1,12 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import type { SharedEpisode, TurnResponse, TurnStamp } from '@ep/contracts'
+import {
+  judgePointScale,
+  judgeScoreToPoints,
+  SCORE_MAX_TOTAL,
+  type SharedEpisode,
+  type TurnResponse,
+  type TurnStamp,
+} from '@ep/contracts'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -11,6 +18,8 @@ import {
   LanguageSwitcher,
   ScorePaddle,
   type ScorePaddleTilt,
+  ScoreReceipt,
+  type ScoreReceiptItem,
   Sticker,
   useCountUp,
   VerdictStamp,
@@ -339,6 +348,63 @@ export function ShowtimeStage({
   const stampMeta = STAMP_CONFIG[result.stamp]
   const stageBgUrl = resolveStageBackground(stageId, createdEpisode?.backdrop)
 
+  const breakdown = result.scoreBreakdown
+  const judgeMax = breakdown?.judgeMax ?? judgePointScale(replies.length)
+  const judgePoints = replies.map(
+    (reply, idx) => breakdown?.judgePoints[idx] ?? judgeScoreToPoints(reply.score, replies.length),
+  )
+  const roundScoreMax = breakdown?.aiMax ?? (result.aiScore > SCORE_MAX_TOTAL ? 1000 : 85)
+  const receiptItems: ScoreReceiptItem[] = []
+  if (phase === 'verdict') {
+    const judgesSum = breakdown?.judgesTotal ?? judgePoints.reduce((acc, pts) => acc + pts, 0)
+    receiptItems.push({
+      id: 'judges',
+      label: t('stage.showtime.receipt.judges'),
+      value: `${judgesSum}`,
+      tone: 'neutral',
+    })
+    if (breakdown && breakdown.durationBonus > 0) {
+      receiptItems.push({
+        id: 'duration',
+        label: t('stage.showtime.receipt.duration'),
+        value: `+${breakdown.durationBonus}`,
+        tone: 'neutral',
+      })
+    }
+    if (breakdown && breakdown.mustBonus > 0) {
+      receiptItems.push({
+        id: 'must',
+        label: t('stage.showtime.receipt.must'),
+        value: `+${breakdown.mustBonus}`,
+        tone: 'saved',
+      })
+    }
+    if (breakdown && breakdown.bannedPenalty < 0) {
+      receiptItems.push({
+        id: 'banned',
+        label: t('stage.showtime.receipt.banned'),
+        value: `${breakdown.bannedPenalty}`,
+        tone: 'onair',
+      })
+    }
+    if (result.challengeBonus !== null && result.challengeBonus > 0) {
+      receiptItems.push({
+        id: 'challenge',
+        label: t('stage.showtime.receipt.challenge'),
+        value: `+${result.challengeBonus}`,
+        tone: 'marquee',
+      })
+    }
+    if (result.inputMultiplier !== 1) {
+      receiptItems.push({
+        id: 'multiplier',
+        label: t('stage.showtime.receipt.multiplier'),
+        value: `×${result.inputMultiplier}`,
+        tone: 'neutral',
+      })
+    }
+  }
+
   const handleAdvanceJudge = () => {
     setJudgeStep({
       key: turnKey,
@@ -482,7 +548,7 @@ export function ShowtimeStage({
                         isCurrent ? 'bg-ink/90 text-marquee' : 'bg-saved/20 text-saved'
                       }`}
                     >
-                      {reply.score.toFixed(1)}
+                      {judgePoints[idx] ?? 0}
                     </span>
                   )}
                   {isDone && <span aria-hidden="true">✓</span>}
@@ -530,8 +596,8 @@ export function ShowtimeStage({
                   label={resolveCastName(reply.castId, castNamesById)}
                   badge={resolveCastName(reply.castId, castNamesById)}
                   badgeClass={accent.pill}
-                  score={reply.score}
-                  scoreDelta={reply.scoreDelta}
+                  score={judgePoints[idx] ?? 0}
+                  maxScore={judgeMax}
                   expanded={false}
                   tilt={slot.tilt}
                   reducedMotion={Boolean(reducedMotion)}
@@ -559,8 +625,8 @@ export function ShowtimeStage({
               label={t('stage.showtime.judgeScoreLabel')}
               badge={resolveCastName(activeReply.castId, castNamesById)}
               badgeClass={activeAccent.pill}
-              score={activeReply.score}
-              scoreDelta={activeReply.scoreDelta}
+              score={judgePoints[safeJudgeIdx] ?? 0}
+              maxScore={judgeMax}
               expanded
               reducedMotion={Boolean(reducedMotion)}
             />
@@ -576,7 +642,7 @@ export function ShowtimeStage({
             tone={stampMeta.tone}
             headline={t(stampMeta.headlineKey)}
             subline={t(stampMeta.subKey)}
-            meta={`${t('stage.showtime.finalScoreLabel')} ${Math.round(rolledTotalScore)} / 1000`}
+            meta={`${t('stage.showtime.finalScoreLabel')} ${Math.round(rolledTotalScore)} / ${roundScoreMax}`}
             expanded
             autoAdvanceMs={onNext ? VERDICT_HOLD_MS : undefined}
             reducedMotion={Boolean(reducedMotion)}
@@ -630,18 +696,19 @@ export function ShowtimeStage({
                 : t('stage.showtime.excuseBy', { defendantName })}
             </span>
 
-            {verdictRevealed && result.challengeBonus !== null && (
-              <motion.span
-                initial={reducedMotion ? false : { y: 6, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                className={`rounded-pill border-2 border-ink px-3 py-0.5 font-display text-small font-black ${
-                  result.challengeBonus > 0 ? 'bg-saved text-ink' : 'bg-ink-soft text-cream'
-                }`}
-              >
-                {result.challengeBonus > 0
-                  ? t('stage.showtime.challengeDone', { points: result.challengeBonus })
-                  : t('stage.showtime.challengeMissed')}
-              </motion.span>
+            {verdictRevealed && (
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <ScoreReceipt items={receiptItems} />
+                {result.challengeBonus === 0 && (
+                  <motion.span
+                    initial={reducedMotion ? false : { y: 6, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className="rounded-pill border-2 border-ink bg-ink-soft px-3 py-0.5 font-display text-small font-black text-cream"
+                  >
+                    {t('stage.showtime.challengeMissed')}
+                  </motion.span>
+                )}
+              </div>
             )}
           </div>
 

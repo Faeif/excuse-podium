@@ -20,6 +20,12 @@ export {
   type SparkleBurstProps,
   useCountUp,
 } from './ScorePaddle.tsx'
+export {
+  ScoreReceipt,
+  type ScoreReceiptItem,
+  type ScoreReceiptProps,
+  type ScoreReceiptTone,
+} from './ScoreReceipt.tsx'
 export { StageFrame, type StageFrameProps } from './StageFrame.tsx'
 export { Sticker, type StickerProps } from './Sticker.tsx'
 export { Toast, type ToastProps, type ToastTone } from './Toast.tsx'

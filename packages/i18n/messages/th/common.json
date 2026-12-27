@@ -106,7 +106,15 @@
       "judgeStep": "กรรมการ {{current}}/{{total}} · {{castName}}",
       "nextJudgeCta": "กรรมการคนถัดไป →",
       "judgeScoreLabel": "ให้คะแนน",
-      "finalScoreLabel": "คะแนนรวม",
+      "finalScoreLabel": "คะแนนรอบนี้",
+      "receipt": {
+        "judges": "กรรมการ",
+        "duration": "ในเวลา",
+        "must": "คำต้องพูด",
+        "banned": "คำต้องห้าม",
+        "challenge": "ชาเลนจ์",
+        "multiplier": "โหมดพิมพ์/เลือก"
+      },
       "unheard": "ไมค์ไม่ได้ยินเสียงเลย",
       "footerMeta": "{{defendantName}} · จำเลย {{seat}} · {{seconds}} วิ",
       "nextCta": "คนต่อไป / โหวต →"
@@ -128,8 +136,8 @@
       "titleDefault": "ภารกิจแก้ตัว {{seconds}} วิ",
       "promptLabel": "โจทย์ของคุณ",
       "challengeLine": "ชาเลนจ์ (+{{points}}): {{title}} — {{rule}}",
-      "mustDone": "พูดครบแล้ว (+3)",
-      "mustTodo": "ต้องพูด (+3)",
+      "mustDone": "พูดครบแล้ว (+{{points}})",
+      "mustTodo": "ต้องพูด (+{{points}})",
       "mustEmpty": "ไม่มีคำบังคับ",
       "bannedHit": "โดนสไนป์! ({{points}})",
       "bannedSafe": "ห้ามพูด ({{points}})",

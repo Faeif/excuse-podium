@@ -106,7 +106,15 @@
       "judgeStep": "Judge {{current}}/{{total}} · {{castName}}",
       "nextJudgeCta": "Next judge →",
       "judgeScoreLabel": "Score",
-      "finalScoreLabel": "Total score",
+      "finalScoreLabel": "Round score",
+      "receipt": {
+        "judges": "Judges",
+        "duration": "Pacing",
+        "must": "Must-say",
+        "banned": "Banned",
+        "challenge": "Challenge",
+        "multiplier": "Input mode"
+      },
       "unheard": "The mic didn't catch a word",
       "footerMeta": "{{defendantName}} · Seat {{seat}} · {{seconds}}s",
       "nextCta": "Next / Vote →"
@@ -128,8 +136,8 @@
       "titleDefault": "{{seconds}}s Excuse Mission",
       "promptLabel": "Your situation",
       "challengeLine": "Challenge (+{{points}}): {{title}} — {{rule}}",
-      "mustDone": "Must-word hit (+3)",
-      "mustTodo": "Must say (+3)",
+      "mustDone": "Must-word hit (+{{points}})",
+      "mustTodo": "Must say (+{{points}})",
       "mustEmpty": "No required words",
       "bannedHit": "Sniped! ({{points}})",
       "bannedSafe": "Don't say ({{points}})",

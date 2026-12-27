@@ -133,17 +133,20 @@ def test_pipeline_with_real_process_pool_sniped_bonus_and_input_multipliers() ->
     assert voice_res.hitBannedWords == ["ลืม"]
     assert len(voice_res.snipedHits) == 1
     assert voice_res.snipedHits[0].thrownByPlayerId == "p_boss"
-    assert voice_res.snipedHits[0].bonusPoints == 200
+    assert voice_res.snipedHits[0].bonusPoints == 20
     assert voice_res.stamp == "cap"
-    assert 0 <= voice_res.aiScore <= 1000
+    assert 0 <= voice_res.aiScore <= 100
+    assert voice_res.scoreBreakdown is not None
+    assert voice_res.scoreBreakdown.maxTotal == 100
+    assert voice_res.scoreBreakdown.judgeMax == 20
 
     assert text_res.inputMultiplier == pytest.approx(0.9)
-    assert text_res.detScore >= 5.0
+    assert text_res.detScore == pytest.approx(0.0)
     assert text_res.aiScore < voice_res.aiScore
 
     # Choice inputs never trigger card words or sniped hits and use 0.6x multiplier
     assert choice_res.inputMultiplier == pytest.approx(0.6)
-    assert choice_res.detScore == pytest.approx(5.0)
+    assert choice_res.detScore == pytest.approx(0.0)
     assert choice_res.matchedMustWords == []
     assert choice_res.hitBannedWords == []
     assert choice_res.snipedHits == []
