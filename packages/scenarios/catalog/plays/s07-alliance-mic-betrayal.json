@@ -1,0 +1,2400 @@
+{
+  "title": {
+    "th": "ข้อความที่ไม่มีใครกดลบ",
+    "en": "The Message Nobody Deletes"
+  },
+  "tagline": {
+    "th": "เผลอส่งแผนโหวตกัปตันออกลงกรุ๊ปใหญ่ ทุกคนอ่านครบแล้วแต่ไม่มีใครกดลบ ต้องบลัฟกันแบบหงายไพ่",
+    "en": "You accidentally sent the blindside plan to the main group chat—now everyone bluffs with open cards"
+  },
+  "synopsis": {
+    "th": "ก่อนเข้าสภาโหวตออก คุณส่งข้อความลับ 'โหวตกัปตันภัทรออกเลย' ผิดเข้ากรุ๊ปใหญ่ อ่านครบทุกคนแต่ไม่มีใครลบ ทุกคนต้องบลัฟแบบหงายไพ่—ก่อนจะรู้ว่าทำไมกัปตันถึงโล่งใจ",
+    "en": "Before tribal council, your blindside text 'Vote Captain Phat out' hits the main chat. Read 6/6, undeleted. Everyone bluffs with open cards—till you spot why Phat looks relieved."
+  },
+  "mood": "heat",
+  "cast": [
+    {
+      "id": "captain-phat",
+      "name": {
+        "th": "กัปตันภัทร ขวัญใจมหาชน",
+        "en": "Captain Phat"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "หัวหน้าเผ่าขวัญใจคนดูที่แบกทีมมาทุกด่าน ยิ้มสุภาพตลอดแม้เพิ่งอ่านแผนหักหลังตัวเองเต็มจอ",
+        "en": "Fan-favourite tribe leader who carried every challenge—smiling calmly after reading his own blindside"
+      },
+      "secret": {
+        "th": "ร้านกาแฟเล็กๆ ที่เก็บเงินสร้างมาสามปีจะเปิดวันเสาร์นี้ แต่อายไม่กล้าถอนตัวเลยแอบหวังให้เพื่อนโหวตออกอย่างสมศักดิ์ศรี",
+        "en": "His dream café opens Saturday; too loyal to quit, secretly hoping the tribe votes him out cleanly"
+      }
+    },
+    {
+      "id": "ally-mint",
+      "name": {
+        "th": "มิ้นท์ คู่หูสายเนียน",
+        "en": "Mint the Smooth Ally"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "พันธมิตรลับของคุณที่รับมือวิกฤตได้ไวเหมือนนักกฎหมาย พยายามช่วยแถว่าข้อความนั่นคือรหัสลับ",
+        "en": "Your lightning-fast secret ally trying to spin the leaked message as a clever decoy"
+      },
+      "secret": {
+        "th": "จริงๆ แอบสงสัยตั้งแต่เมื่อเช้าว่าทำไมภัทรเก็บกระเป๋าเสื้อผ้าพับเรียบร้อยแล้ว",
+        "en": "Noticed Phat had already neatly packed his suitcase this morning"
+      }
+    },
+    {
+      "id": "jury-bank",
+      "name": {
+        "th": "แบงก์ ประธานลูกขุน",
+        "en": "Jury Chair Bank"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "ประธานคณะลูกขุนสุดเป๊ะที่ถือแท็บเล็ตแคปหน้าจอข้อความหลุดไว้เป็นหลักฐานชิ้นเอก",
+        "en": "Buttoned-up jury chair clutching a tablet screenshot of your leaked message"
+      },
+      "secret": {
+        "th": "อยากเห็นเกมชิงไหวพริบที่จริงใจมากกว่าดราม่าหักหลังลับหลัง",
+        "en": "Respects bold open-card strategy far more than cowardly backstabbing"
+      }
+    },
+    {
+      "id": "gm-luktao",
+      "name": {
+        "th": "อาจารย์ลูกเต๋า",
+        "en": "Game Master Luktao"
+      },
+      "portrait": "character.shark-vc",
+      "about": {
+        "th": "ผู้ดำเนินรายการสภาโหวตออกที่รู้จักแก๊งคุณตั้งแต่คืนหมาป่าคาเฟ่ ชอบเกมบลัฟหงายไพ่เป็นชีวิตจิตใจ",
+        "en": "Tribal-council host from Werewolf Café nights, thrilled by open-hand bluffing"
+      },
+      "secret": {
+        "th": "รู้วันเปิดร้านกาแฟของภัทรแต่คุมกติกาให้เป็นกลางร้อยเปอร์เซ็นต์",
+        "en": "Knows Phat’s café opening date yet keeps the council strictly impartial"
+      }
+    },
+    {
+      "id": "gossip-somjeed",
+      "name": {
+        "th": "ส้มจี๊ด",
+        "en": "Somjeed"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "เพื่อนสายเก็บข้อมูลจากแก๊งหมาป่าที่แคปทุกประโยคในกรุ๊ปแชตพร้อมจับพิรุธทุกคน",
+        "en": "Sharp observer from Werewolf nights logging every chat slip and raised eyebrow"
+      },
+      "secret": {
+        "th": "เห็นตั๋วรถกลับบ้านวันเสาร์โผล่จากกระเป๋าเสื้อกัปตันภัทรตั้งแต่ตอนเที่ยง",
+        "en": "Spotted Saturday’s return bus ticket sticking out of Phat’s jacket at noon"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "bluff",
+      "label": {
+        "th": "บลัฟหงายไพ่",
+        "en": "Open-card bluff"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อพลิกข้อความหลุดให้กลายเป็นเกมจิตวิทยาขั้นเทพ",
+        "en": "Rises when you spin the leaked DM into high-level mind games"
+      }
+    },
+    {
+      "id": "phat",
+      "label": {
+        "th": "อ่านใจกัปตันภัทร",
+        "en": "Reading Captain Phat"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสังเกตเห็นเหตุผลที่แท้จริงว่าทำไมภัทรอยากออกอย่างสง่างาม",
+        "en": "Rises when you catch why Phat quietly hopes to exit with grace"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "group-ping",
+      "name": {
+        "th": "ติ๊ง! อ่านแล้ว 6 คน",
+        "en": "Ping! Read by 6"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ติ๊ง! เสียงแจ้งเตือนกรุ๊ป 'เผ่าไฟแรง (รวมทุกคน)' ดังพร้อมกันหกเครื่อง ข้อความคุณค้างหราว่า 'มิ้นท์ คืนนี้โหวตกัปตันภัทรออกเลยนะ!' และหมดเวลายกเลิกแล้ว!",
+            "en": "Ping! Six phones buzz in 'Tribe Fire (ALL)'. Your text gleams onscreen: 'Mint—blindside Captain Phat tonight!'—and unsend just expired!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "alarm",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "20:45 น. · อ่านแล้ว 6/6 · เหลือ 15 นาทีก่อนโหวต",
+              "en": "8:45 PM · Read 6/6 · 15m to Vote"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบิกตากว้างเอามือปิดปากก่อนรีบทำหน้านิ่งขั้นสุด) ...เยี่ยมมากเพื่อน ส่งผิดห้องได้แม่นยำกว่าลูกธนูอีก",
+            "en": "(claps a hand over her mouth, then snaps into a poker face) ...Flawless aim, partner. Dead centre of the main group."
+          },
+          "who": "ally-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดแคปหน้าจอเสียงดังแชะแล้วยกแท็บเล็ตขึ้น) ชัดเจนครบหกเครื่องครับ! ข้อความนี้ไม่มีใครลบได้แล้ว สภาโหวตออกคืนนี้เดือดแน่นอน!",
+            "en": "(loud screenshot click, hoisting his tablet) Captured on all six screens! Undeletable—tribal council is going nuclear!"
+          },
+          "who": "jury-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "jury-bank",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 62,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(อาจารย์ลูกเต๋ายิ้มกริ่มเหมือนได้เจอเกมหมาป่ารอบที่ดีที่สุดในชีวิต) หงายไพ่หมดหน้าตักก่อนเข้าสภาแบบนี้... น่าสนุกกว่าเดิมสิบเท่าเลยนะครับ!",
+            "en": "(GM Luktao grins like it’s his dream Werewolf round) All cards face-up before tribal? Ten times more thrilling!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กัปตันภัทรจ้องจอมือถือเงียบๆ แล้วยิ้มมุมปากแบบโล่งใจแปลกๆ ก่อนรีบเก๊กหน้าขรึม) ...อ้อ คิดจะโหวตผมออกคืนนี้เหรอครับ ไหนลองอธิบายแผนให้ฟังหน่อยสิ",
+            "en": "(Captain Phat reads his phone with an oddly relieved flicker before composing himself) ...Voting me out tonight? Let’s hear your pitch."
+          },
+          "who": "captain-phat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนอ่านครบ 6/6 แล้วไม่มีใครลบ! คุณจะพลิกไพ่หงายบนโต๊ะนี้ยังไง",
+          "en": "Read 6/6 and undeleted. How do you play an open hand?"
+        },
+        "options": [
+          {
+            "id": "reverse-bluff-play",
+            "label": {
+              "th": "ตั้งใจส่งเข้ากรุ๊ปใหญ่! แผนหงายไพ่เช็กอาการ ใครรีบเข้าข้างกัปตันคนนั้นมีพิรุธ!",
+              "en": "Sent it to main chat on purpose! Open-hand test—whoever panics first is guilty!"
+            },
+            "next": "fork-open-cards",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตามองแท็บเล็ตอย่างทึ่ง) ...จิตวิทยาซ้อนสามชั้นเลยเหรอครับเนี่ย ชักเริ่มสนุกแล้วสิ!",
+                "en": "(squints at his tablet, impressed) ...Triple-layer reverse psychology? Now I’m hooked!"
+              },
+              "who": "jury-bank",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "watch-phat-smile",
+            "label": {
+              "th": "ก็ใช่ ฉันคิดจะโหวตภัทรจริง—แต่เดี๋ยวนะ ทำไมกัปตันถึงดูไม่โกรธแถมแอบยิ้มโล่งใจล่ะ?!",
+              "en": "Yeah, I meant it—wait, why do YOU look relieved instead of angry, Captain?!"
+            },
+            "next": "fork-phat-bag",
+            "reply": {
+              "say": {
+                "th": "(สะดุ้งนิดเดียวแล้วรีบหัวเราะกลบเกลื่อน) ปะ...เปล่านะครับ ผมแค่ชอบเกมที่มีสีสัน!",
+                "en": "(startles a fraction, laughing it off) N-not at all! Just admire bold gameplay!"
+              },
+              "who": "captain-phat",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "phat": 3,
+              "bluff": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-autocorrect",
+            "label": {
+              "th": "พิมพ์ผิด! จะพิมพ์ว่า 'คืนนี้โหวตกัปตันภัทรออก... ไปกินหมูกระทะหลังจบเกมกัน' ต่างหาก!",
+              "en": "Typo! Meant 'Vote Captain Phat out... to pick our post-show barbecue spot!'"
+            },
+            "next": "fork-open-cards",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มขำจดลงสมุด) มุกนี้เคยใช้ตอนคืนหมาป่าแล้วนะแก แต่ฉันยอมให้คะแนนความไว!",
+                "en": "(giggles jotting notes) You pulled that on Werewolf night—points for speed though!"
+              },
+              "who": "gossip-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "jury-bank",
+          "believed": {
+            "next": "fork-open-cards",
+            "reply": {
+              "say": {
+                "th": "ลูกขุนชอบคนไม่ยอมแพ้ง่ายๆ ครับ! เหลือสิบนาทีก่อนเข้าคบเพลิง ไปเดินเกมกันให้เต็มที่เลย!",
+                "en": "The jury loves nerve! Ten minutes till torches—work the room!"
+              },
+              "who": "jury-bank",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-phat-bag",
+            "reply": {
+              "say": {
+                "th": "ฟังดูแถอยู่ดีนะครับ แต่ผมจะรอดูหน้าคบเพลิงว่าใครจะกล้าเขียนชื่อใคร!",
+                "en": "Sounds like pure spin—let’s see whose name hits the urn!"
+              },
+              "who": "jury-bank",
+              "pose": "neutral"
+            },
+            "change": {
+              "phat": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "leaked-screen",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "หน้าจอแชต 'อ่านแล้ว 6 คน'",
+            "en": "The 'Read 6/6' group chat"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้อความของคุณยังค้างเด่นอยู่บนสุด และมีเพียงกัปตันภัทรคนเดียวที่กดอิโมจิยกนิ้วโป้งให้ข้อความนั้น!",
+            "en": "Your blindside plan sits undeleted—and Captain Phat is the ONLY person who gave it a thumbs-up reaction!"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-open-cards",
+      "name": {
+        "th": "วงซุบซิบหงายไพ่",
+        "en": "Open-card whispers"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังฉากห้องพักเผ่า ทุกคนนั่งถือมือถือเปิดหน้าจอแชตเดียวกันหมด ไม่มีใครซ่อนแผนอีกต่อไป มิ้นท์รีบดึงคุณกับส้มจี๊ดเข้ามุมข้างลังอุปกรณ์",
+            "en": "In the tribe lounge, every player stares at the exact same chat thread—zero secrets left. Mint pulls you and Somjeed beside the prop crates."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบไวปานสายฟ้า) เฮ้ย... แต่เรื่องแปลกคือเมื่อเช้าฉันเห็นภัทรพับเสื้อผ้าทุกตัวใส่กระเป๋าเดินทางรูดซิปเรียบร้อยแล้วนะ!",
+            "en": "(rapid whisper) Weirdest thing—this morning I saw Phat already fold every shirt and zip his suitcase shut!"
+          },
+          "who": "ally-mint",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบรูปถ่ายจากมือถือให้ดู) และตอนเที่ยงฉันเห็นใบปลิวเปิดร้านกาแฟวันเสาร์นี้กับตั๋วรถกลับบ้านโผล่จากกระเป๋าเสื้อพี่ภัทรด้วย!",
+            "en": "(flashes a photo on her phone) And at noon I saw a Saturday café-opening flyer and a bus ticket sticking out of Phat’s jacket!"
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาโตทันที) เดี๋ยวนะ... แปลว่ากัปตันภัทรกดไลก์ข้อความหลุดของเรา เพราะเขาอยากโดนโหวตออกคืนนี้เหรอ?!",
+            "en": "(eyes widening) Wait... Captain Phat thumbs-upped my leak because he WANTS to be voted out tonight?!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lounge-clue"
+      }
+    },
+    {
+      "id": "fork-phat-bag",
+      "name": {
+        "th": "กระเป๋าเดินทางที่รูดซิปแล้ว",
+        "en": "The zipped suitcase"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเดินผ่านมุมเก็บสัมภาระหลังเวทีแล้วสะดุดตากับกระเป๋าเดินทางของกัปตันภัทร—ของทุกชิ้นถูกพับเก็บเรียงเป๊ะพร้อมป้ายชื่อผู้โดยสารวันเสาร์ ส้มจี๊ดยืนกอดอกดูอยู่ข้างๆ",
+            "en": "Passing the backstage luggage rack, you spot Captain Phat’s suitcase zipped neat with a Saturday travel tag. Somjeed stands arms-crossed beside it."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นเหมือนกันใช่ไหมแก... คนที่อยากอยู่ต่อถึงสัปดาห์หน้าไม่เก็บแปรงสีฟันลงกระเป๋าล่วงหน้าหรอก",
+            "en": "Spotted it too, huh... Nobody planning to stay next week packs their toothbrush before council."
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินตามมาสมทบ) แถมเมื่อกี้ภัทรยังแอบมากระซิบชมฉันว่า 'แผนโหวตผมออกของพวกคุณมีน้ำหนักมากเลยนะ'!",
+            "en": "(joins in amazed) He even whispered to me that our plan to vote him out 'makes strong strategic sense'!"
+          },
+          "who": "ally-mint",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองป้ายเปิดร้านกาแฟที่เหน็บอยู่ข้างซิปกระเป๋า) วันเสาร์นี้ร้านกาแฟของภัทรเปิดวันแรก... แต่เขาไม่กล้าขอถอนตัวกลัวทีมเสียกำลังใจ",
+            "en": "(spots a café flyer tucked by the zipper) His café opens Saturday... and he’s too loyal to quit on his tribe."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lounge-clue"
+      }
+    },
+    {
+      "id": "lounge-clue",
+      "name": {
+        "th": "เหลือแปดนาทีก่อนคบเพลิง",
+        "en": "Eight minutes to torches"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงกลองเริ่มซาวด์เช็กจากลานสภาโหวตออก อาจารย์ลูกเต๋าเดินถือคบเพลิงผ่านมาแล้วหยุดส่งยิ้มมีนัยให้คุณ",
+            "en": "Tribal drums sound-check beyond the curtain. GM Luktao strolls past with a torch, flashing you a knowing smile."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เหมือนตอนเล่นหมาป่าที่คาเฟ่เลยนะครับ—บางทีคนที่อยากโดนโหวตออกมากที่สุด ก็คือคนที่ยิ้มสงบที่สุดบนโต๊ะ",
+            "en": "Just like Werewolf Café... sometimes the calmest smile at the table wants the vote most."
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาจารย์ลูกเต๋าก็รู้เรื่องร้านกาแฟพี่ภัทรใช่ไหมคะ แต่พูดตรงๆ ไม่ได้เพราะติดกติกา",
+            "en": "You know about Phat’s café too, right Luktao—just bound by host neutrality?"
+          },
+          "who": "gossip-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะนิ้วจุ๊ปากยิ้มๆ) ผมพูดได้แค่ว่า อีกห้านาทีเจอกันที่ลานคบเพลิงครับ!",
+            "en": "(places a finger to his lips smiling) All I can say is: five minutes to torchlight!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chat-silence"
+      }
+    },
+    {
+      "id": "chat-silence",
+      "name": {
+        "th": "ห้องแชตที่ไม่มีใครกล้าพิมพ์",
+        "en": "The silent group chat"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ในห้องพักเผ่า ไม่มีใครกดพิมพ์อะไรต่อในกรุ๊ปใหญ่สักตัวอักษรเดียว แต่ทุกคนคอยแอบชำเลืองสีหน้ากัปตันภัทรที่กำลังชงกาแฟดริปอย่างสบายใจ",
+            "en": "In the tribe lounge, nobody dares type another word in the group chat—every eye tracks Captain Phat calmly pouring drip coffee."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหูคุณ) ดูเขาชงกาแฟสิแก... คนกำลังจะโดนโหวตออกไม่น่าจะดริปกาแฟใจเย็นขนาดนี้นะ",
+            "en": "(whispers) Look at his steady pour... nobody dreading elimination drips coffee that peacefully."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแท็บเล็ตผ่านหน้าห้องพักไปที่ลานโหวต) อีกห้านาทีเจอกันรอบกองไฟนะครับทุกคน เตรียมเหตุผลเด็ดๆ ไว้ด้วย!",
+            "en": "(strolls past holding his tablet) Five minutes to the fire ring, folks—bring sharp arguments!"
+          },
+          "who": "jury-bank",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดหายใจเดินตามภัทรออกไปข้างนอก) เดี๋ยวฉันขอไปคุยกับกัปตันสองต่อสองแป๊บหนึ่งก่อนเข้าลาน",
+            "en": "(follows Phat outside) Going to talk to the Captain one-on-one before torches light."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "phat-corner"
+      }
+    },
+    {
+      "id": "phat-corner",
+      "name": {
+        "th": "มุมเงียบข้างคบเพลิง",
+        "en": "Quiet corner by the torches"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนเข้าสู่ลานโหวต คุณพบกัปตันภัทรยืนคนเดียวใต้เงาซุ้มไม้ มือลูบใบปลิวเปิดร้านกาแฟแผ่นเล็กๆ อยู่เงียบๆ",
+            "en": "Outside the torch ring, you find Captain Phat standing alone under a timber arch, thumbing a tiny café grand-opening flyer."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "card": {
+              "th": "20:54 น. · หลังลานคบเพลิง",
+              "en": "8:54 PM · Behind the Torches"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สะดุ้งเล็กน้อยก่อนพับใบปลิวเก็บแล้วยิ้มเก้อ) ...เห็นแล้วสินะครับ ร้านกาแฟเล็กๆ ที่ผมกับน้องสาวเก็บเงินสร้างมาสามปี ดันได้ฤกษ์เปิดวันเสาร์นี้พอดี",
+            "en": "(startles slightly, folding the flyer with a sheepish grin) ...Caught me. The little café my sister and I saved three years for opens this Saturday."
+          },
+          "who": "captain-phat",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมไม่บอกทีมตรงๆ ล่ะภัทร พวกเราเข้าใจอยู่แล้ว",
+            "en": "Why not just tell the tribe, Phat? Everyone would understand."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าผมขอถอนตัวกลางซีซัน แฟนรายการจะว่าผมทิ้งทีมกลางคัน แถมสัญญาถ่ายทำก็ยุ่งยาก... พอเห็นข้อความหลุดของคุณในกรุ๊ปใหญ่ ผมดีใจแทบกรี๊ดเลยครับ",
+            "en": "Quitting mid-season lets fans and teammates down, plus contract headaches... Honestly, when your message popped up in the main group, I nearly cheered."
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภัทรยิ้มเก้ออยู่ตรงหน้า เหลือสามนาทีก่อนอาจารย์ลูกเต๋าเรียกทุกคนนั่งรอบกองไฟ",
+          "en": "Phat smiles sheepishly—three minutes before Luktao summons the council."
+        },
+        "options": [
+          {
+            "id": "stage-honour-vote",
+            "label": {
+              "th": "จับมือวางแผนตรงนี้! ฉันจะยกย่องนายเป็นคนที่เก่งสุดจนต้องโหวตออก นายจะได้ออกอย่างตำนาน!",
+              "en": "Deal! I’ll praise you as our biggest threat so you exit a legend—and open Saturday!"
+            },
+            "next": "fork-legend-exit",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างจนตาหยี จับมือคุณแน่น) สุดยอดพันธมิตร!! วันเสาร์เชิญทั้งเผ่าไปกินกาแฟฟรีตลอดวันเลยนะครับ!",
+                "en": "(shakes your hand grinning ear to ear) Ultimate ally!! Free coffee for the whole tribe Saturday!"
+              },
+              "who": "captain-phat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-open-chaos",
+            "label": {
+              "th": "งั้นในสภาฉันจะบลัฟหงายไพ่ให้แบงก์ทึ่งสุดชีวิต แล้วปล่อยให้เสียงโหวตพานายกลับร้านเอง!",
+              "en": "I’ll run a wild open-card bluff for Bank and let the ballots carry you home!"
+            },
+            "next": "fork-jury-pitch",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะชอบใจ) ได้เลยครับ เดี๋ยวผมแกล้งทำหน้าช็อกสุดฝีมือตอนอาจารย์ลูกเต๋าอ่านชื่อผม!",
+                "en": "(laughs delighted) Deal—I’ll give an Oscar-worthy gasp when Luktao reads my name!"
+              },
+              "who": "captain-phat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 4,
+              "phat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tell-bank-truth",
+            "label": {
+              "th": "ลองแอบกระซิบบอกแบงก์กับมิ้นท์เรื่องร้านกาแฟไหม จะได้ไม่มีใครโกรธกันตอนจบเกม",
+              "en": "Should we quietly let Bank and Mint know about your café so zero hard feelings linger?"
+            },
+            "next": "fork-jury-pitch",
+            "reply": {
+              "say": {
+                "th": "บอกแค่มิ้นท์กับส้มจี๊ดก็พอครับ อย่าให้แบงก์รู้เดี๋ยวเขานึกว่าเรานัดกันล็อกผลโหวต!",
+                "en": "Tell Mint and Somjeed only—keep Bank in the dark so it stays pure strategy!"
+              },
+              "who": "captain-phat",
+              "pose": "neutral"
+            },
+            "change": {
+              "phat": 3,
+              "bluff": 1
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "captain-phat",
+          "believed": {
+            "next": "fork-legend-exit",
+            "reply": {
+              "say": {
+                "th": "ขอบใจมากจริงๆ นะครับ ข้อความส่งผิดห้องของคุณกลายเป็นของขวัญที่ดีที่สุดในชีวิตผมเลย",
+                "en": "Seriously, thank you—your mis-sent text just became the best gift of my life."
+              },
+              "who": "captain-phat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-jury-pitch",
+            "reply": {
+              "say": {
+                "th": "เอาตามเกมเต็มที่เลยครับ เจอกันรอบคบเพลิงในสองนาที!",
+                "en": "Play it full throttle—see you by the torches in two minutes!"
+              },
+              "who": "captain-phat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cafe-flyer",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "ใบปลิวเปิดร้านกาแฟกัปตันภัทร",
+            "en": "Captain Phat’s café opening flyer"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เขียนว่า 'คาเฟ่คบเพลิง · เปิดวันเสาร์ 09:00 น. กัปตันภัทรชงเองทุกแก้ว'",
+            "en": "Reads: 'Torch Café · Opening Saturday 9 AM — Every cup brewed by Phat himself'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-legend-exit",
+      "name": {
+        "th": "ซักซ้อมบทตำนาน",
+        "en": "Rehearsing a legendary exit"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรีบกระซิบแผน 'ส่งกัปตันออกอย่างสมศักดิ์ศรี' ให้มิ้นท์กับส้มจี๊ดฟัง ทั้งสองคนพยักหน้ายิ้มกว้างทันที",
+            "en": "You huddle quickly with Mint and Somjeed on the 'honourable legend exit' plan—both nod grinning immediately."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เก็ตเลย! ในสภาเราจะยกยอพี่ภัทรว่าเป็นราชาเกมนี้จนปล่อยไว้รอบชิงไม่ได้ ลูกขุนจะชมว่าเราเดินเกมโคตรคม!",
+            "en": "Got it! We hail Phat as the unstoppable king we HAVE to take out now—jury will applaud!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "และพี่ภัทรก็ได้ออกอย่างหล่อที่สุดในซีซันแถมเปิดร้านกาแฟทันวันเสาร์พอดี ฉลาดระดับหมาป่าตัวพ่อ!",
+            "en": "Phat exits a hero AND opens his café Saturday—peak Werewolf mastermind!"
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะมือรวมพลังกับเพื่อนทั้งสอง) เอาล่ะ เข้าสภาโหวตออกแบบหงายไพ่กันเลย!",
+            "en": "(high-fives both allies) Let’s walk into tribal council cards face-up!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกหนึ่งนาทีจะเดินเข้าลานคบเพลิง คุณจะให้ใครเปิดประเด็นเรื่องข้อความในกรุ๊ปใหญ่",
+          "en": "One minute to torchlight. Who opens the floor on the group-chat message?"
+        },
+        "options": [
+          {
+            "id": "own-message-first",
+            "label": {
+              "th": "ฉันเปิดเองเลย! ยืดอกรับว่าส่งข้อความนั้นเองเพราะเคารพฝีมือภัทรมากที่สุดในเผ่า!",
+              "en": "I open myself—own the text outright because Phat is the strongest player here!"
+            },
+            "next": "torch-walk",
+            "reply": {
+              "say": {
+                "th": "โคตรเท่! พูดแบบนี้แบงก์กับลูกขุนปรบมือให้ตั้งแต่ยังไม่นับคะแนนแน่!",
+                "en": "Pure class! Bank and the jury will applaud before ballots drop!"
+              },
+              "who": "ally-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "let-mint-pass-ball",
+            "label": {
+              "th": "ให้มิ้นท์แกล้งทักเรื่องข้อความในกรุ๊ปก่อน แล้วฉันค่อยปิดประโยคยกย่องภัทรอย่างนุ่มนวล!",
+              "en": "Let Mint bring up the leaked text so I can smoothly deliver the tribute to Phat!"
+            },
+            "next": "torch-walk",
+            "reply": {
+              "say": {
+                "th": "รับบทมือชงให้เต็มที่เลยเพื่อนรัก!",
+                "en": "Happy to set up the alley-oop!"
+              },
+              "who": "ally-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3,
+              "phat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "save-screenshot-joke",
+            "label": {
+              "th": "ขอเก็บข้อความนั้นไว้เป็นมีมประจำกลุ่มห้ามใครลบตลอดไป—แล้วเข้าโหวตแบบยิ้มๆ!",
+              "en": "Immortalize that undeleted text as our tribe meme—then vote smiling!"
+            },
+            "next": "torch-walk",
+            "reply": {
+              "say": {
+                "th": "ฉันตั้งเป็นภาพปกกรุ๊ปแชตเรียบร้อยแล้วแก!",
+                "en": "Already set it as our group-chat banner!"
+              },
+              "who": "gossip-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 3,
+              "bluff": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ballot-pen",
+          "asset": "prop.ballot-box",
+          "name": {
+            "th": "ปากกาเมจิกและใบลงคะแนน",
+            "en": "Council marker and parchment"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "วางเรียงบนแท่นไม้หลังม่าน พร้อมกระดาษหนาสำหรับเขียนชื่อผู้ถูกโหวตออก",
+            "en": "Thick marker and parchment cards stacked behind the voting curtain"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-jury-pitch",
+      "name": {
+        "th": "หน้าโต๊ะประธานลูกขุน",
+        "en": "Before the Jury Chair"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนนั่งประจำที่ แบงก์ประธานลูกขุนเดินมาดักคุยกับคุณพร้อมแท็บเล็ตข้อความหลุดที่สว่างจ้าในความมืด",
+            "en": "Before seats are taken, Jury Chair Bank intercepts you with the glowing screenshot of your leaked DM."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "พูดตรงๆ นะครับ ปกติคนส่งแผนผิดห้องจะหน้าเสียแล้วลนลาน แต่คุณกับภัทรดูนิ่งผิดปกติทั้งคู่ กำลังเล่นเกมอะไรกันอยู่ครับเนี่ย",
+            "en": "Straight talk—normally a leaked blindside causes panic, yet you and Phat look eerily calm. What’s your real play?"
+          },
+          "who": "jury-bank",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมุมปากแบบเซียนหมาป่า) ถ้าซ่อนไม่ได้ ก็ใช้ความจริงเป็นอาวุธสิแบงก์ ในเกมที่ทุกคนเห็นไพ่หมด คนที่อ่านจังหวะเก่งกว่าคือผู้ชนะ",
+            "en": "(Werewolf-pro smirk) If you can’t hide the card, weaponize the truth. Open hands reward timing."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าช้าๆ อย่างถูกใจ) ...ผมจะตั้งใจฟังการอภิปรายคืนนี้เป็นพิเศษเลยครับ",
+            "en": "(nods slowly, genuinely hooked) ...I’ll be hanging on every word tonight."
+          },
+          "who": "jury-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แบงก์เดินกลับไปนั่งแท่นลูกขุน คุณเตรียมเดินเข้าสู่วงคบเพลิง",
+          "en": "Bank returns to the jury bench as you step toward the fire ring."
+        },
+        "options": [
+          {
+            "id": "signal-mint-honour",
+            "label": {
+              "th": "ขยิบตาให้มิ้นท์กับส้มจี๊ดว่าเราจะโหวตภัทรออกอย่างให้เกียรติสูงสุด!",
+              "en": "Wink to Mint and Somjeed: we vote Phat out with maximum respect!"
+            },
+            "next": "torch-walk",
+            "reply": {
+              "say": {
+                "th": "รับทราบค่ะหัวหน้าเผ่าคนใหม่! คืนนี้เนียนกริบแน่นอน!",
+                "en": "Copy that, new tribe boss—cleanest vote of the season!"
+              },
+              "who": "gossip-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "double-down-mindgame",
+            "label": {
+              "th": "เตรียมปล่อยวาทะบลัฟหงายไพ่ให้ลูกขุนจำไปอีกสิบซีซัน!",
+              "en": "Unleash an open-card strategy speech the jury remembers for ten seasons!"
+            },
+            "next": "torch-walk",
+            "reply": {
+              "say": {
+                "th": "สายบลัฟจากคาเฟ่หมาป่าออกโรงแล้ว!",
+                "en": "Werewolf Café bluffer entering prime form!"
+              },
+              "who": "ally-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "check-phat-wink",
+            "label": {
+              "th": "หันไปสบตากัปตันภัทรหนึ่งทีเพื่อเช็กว่าพร้อมแสดงฉากจบสุดหล่อหรือยัง",
+              "en": "Catch Captain Phat’s eye to confirm he’s ready for his hero send-off"
+            },
+            "next": "torch-walk",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้ายิ้มเล็กๆ พร้อมชูกระเป๋าเดินทางลับๆ หลังพุ่มไม้) พร้อมร้อยเปอร์เซ็นต์ครับ!",
+                "en": "(gives a tiny grin toward his packed bag) Ready one hundred percent!"
+              },
+              "who": "captain-phat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bank-tablet",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "แท็บเล็ตจดคะแนนของแบงก์",
+            "en": "Jury Chair Bank’s tablet"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าจอจดคะแนนความเฉียบคมในการบลัฟของคุณไว้สูงลิ่วพร้อมโน้ตว่า 'น่าจับตามอง'",
+            "en": "Scores your open-hand composure sky-high with a margin note: 'One to watch'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "torch-walk",
+      "name": {
+        "th": "เดินเข้าสู่วงคบเพลิง",
+        "en": "Stepping into the torch ring"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "เปลวไฟคบเพลิงสว่างไสวทั่วลานกลางคืน ทุกคนเดินถือคบไฟประจำตัวมานั่งเรียงบนท่อนซุง อาจารย์ลูกเต๋าจุดไฟกลางลานพร้อมเสียงกลองรัว",
+            "en": "Torches flare across the night clearing. Players take their logs as GM Luktao ignites the central fire to rolling drums."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ยินดีต้อนรับสู่สภาโหวตออกที่ทุกคนอ่านแผนกันหมดแล้ว! ข้อความที่ไม่มีใครกดลบยังอยู่บนจอใหญ่ด้านหลังเราครับ!",
+            "en": "Welcome to the first tribal council where everyone read the blindside! The undeleted message gleams behind us!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างคุณพลางกลั้นยิ้ม) ขึ้นจอใหญ่ขนาดสามเมตรเลยแก โคตรประวัติศาสตร์!",
+            "en": "(whispers suppressing a grin) Three metres tall on the LED screen—pure history!"
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "left"
+              },
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งหลังตรงยิ้มสง่างามเหมือนพระเอกหนัง) พร้อมแล้วครับอาจารย์ลูกเต๋า เริ่มอภิปรายได้เลย!",
+            "en": "(sits tall smiling like a movie lead) Ready, Luktao—open the floor!"
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "urn-check"
+      }
+    },
+    {
+      "id": "urn-check",
+      "name": {
+        "th": "โถลงคะแนนข้างกองไฟ",
+        "en": "The voting urn"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "โถไม้ลงคะแนนตั้งตระหง่านอยู่หลังม่านสีดำ ลมค่ำพัดเปลวคบเพลิงไหววูบ มิ้นท์กับแบงก์สบตากันอย่างตื่นเต้นก่อนเริ่มยกอภิปราย",
+            "en": "The wooden ballot urn waits behind a black curtain as night breezes stir the torches. Mint and Bank trade sharp glances before the floor opens."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบเสียงเบา) ไม่เคยเห็นสภาไหนที่ทุกคนนั่งยิ้มรู้กันหมดแบบนี้มาก่อนเลยแก",
+            "en": "(whispers) Never seen a tribal council where every single face knows the whole hand."
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล้องทั้งหกตัวจับหน้าครบทุกคนแล้วครับ เชิญเปิดการอภิปรายหงายไพ่ได้เลย!",
+            "en": "All six cameras rolling—open this face-up council!"
+          },
+          "who": "jury-bank",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดลมหายใจนิ่งมองจอแชตยักษ์หลังกองไฟ) เอาล่ะ มาเปลี่ยนข้อความส่งผิดห้องให้เป็นตำนานกัน",
+            "en": "(steady breath facing the giant screen) Time to turn a mis-sent text into TV history."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "tribal-floor"
+      }
+    },
+    {
+      "id": "tribal-floor",
+      "name": {
+        "th": "สภาโหวตออก · หงายไพ่กลางกองไฟ",
+        "en": "Tribal Council · Open Cards"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "บนจอยักษ์หลังกองไฟ ข้อความ 'มิ้นท์ คืนนี้รวมเสียงโหวตกัปตันภัทรออกเลยนะ! (อ่านแล้ว 6)' สว่างชัดเจนเต็มตา แบงก์เอนตัวมาข้างหน้าฟังอย่างตั้งใจ",
+            "en": "Behind the fire, 'Mint—vote Captain Phat out tonight! (Read 6/6)' blazes across the jumbo screen. Bank leans forward intently."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "card": {
+              "th": "21:00 น. · สภาโหวตออกสด",
+              "en": "9:00 PM · Live Tribal Council"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนทุกคนเดินไปหย่อนบัตรหลังม่าน ขอฟังคำแถลงสุดท้ายจากเจ้าของข้อความประวัติศาสตร์นี้ครับ!",
+            "en": "Before ballots hit the urn, let’s hear closing remarks from the author of tonight’s historic text!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อเช้ายังบอกส้มจี๊ดว่าแค่ \"{lie}\" อยู่เลยนะครับ แต่สุดท้ายแผนโหวตกัปตันดันเด้งครบหกเครื่อง!",
+            "en": "This morning you told Somjeed you were just \"{lie}\", yet the blindside hit all six phones!"
+          },
+          "who": "jury-bank",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกขุนทุกคนกำลังจับตาดูอยู่ครับ คุณจะพูดอะไรกับกัปตันภัทรและคนทั้งเผ่า!",
+            "en": "Every juror is watching—what do you say to Captain Phat and the tribe?!"
+          },
+          "who": "jury-bank",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              },
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สบตาคุณอย่างเข้าใจและขอบคุณเงียบๆ) พูดตรงๆ ได้เลยครับ ผมรับได้ทุกคำ",
+            "en": "(meets your eyes with quiet gratitude) Give it to me straight—I can take it."
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟกองกลางลุกโชน ทั้งเผ่าและลูกขุนรอฟังคำพูดปิดท้ายก่อนเดินไปเขียนชื่อในบัตรโหวต",
+          "en": "Flames crackle high. Tribe and jury wait for your closing words before ballots drop."
+        },
+        "options": [
+          {
+            "id": "crown-phat-exit",
+            "label": {
+              "th": "ใช่ ฉันโหวตภัทร—เพราะเขาเก่งที่สุดและแบกเผ่ามามากพอแล้ว ถึงเวลาส่งราชาไปเริ่มบทใหม่!",
+              "en": "Yes, I vote Phat—our strongest player carried us long enough. Time for his next chapter!"
+            },
+            "next": "torch-snuff",
+            "reply": {
+              "say": {
+                "th": "(แสร้งทำสีหน้าซึ้งปนช็อกระดับออสการ์ก่อนลุกโค้งขอบคุณทั้งเผ่า) ...เป็นคำอำลาที่ผมภูมิใจที่สุดในชีวิตครับ ฝากเผ่าไว้กับพวกคุณด้วย!",
+                "en": "(nails an Oscar-level gasp before bowing warmly) ...Proudest send-off of my life. The tribe is in good hands!"
+              },
+              "who": "captain-phat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "phat",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "open-card-manifesto",
+            "label": {
+              "th": "เบื่อแอบนินทาลับหลังแล้ว! ขอประกาศโหวตภัทรโต้งๆ ใครจะโหวตฉันคืนก็เขียนชื่อมาตรงๆ!",
+              "en": "Tired of whispers! Voting Phat in daylight—anyone gunning for me, write my name openly!"
+            },
+            "next": "torch-snuff",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นปรบมือเสียงดัง) นี่แหละจิตวิญญาณเกมกลยุทธ์ที่ลูกขุนรอคอย! เฉียบขาดมาก!",
+                "en": "(stands applauding) THIS is the bold strategy the jury waited all season for!"
+              },
+              "who": "jury-bank",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "toast-group-chat",
+            "label": {
+              "th": "ข้อความนั้นห้ามใครลบ เก็บไว้เตือนใจว่าแข่งกันแค่บนเวที หลังปิดกล้องเรายังเป็นแก๊งเดิม!",
+              "en": "Never delete that text—ballots stay onstage, and friendships last offscreen!"
+            },
+            "next": "torch-snuff",
+            "reply": {
+              "say": {
+                "th": "ซึ้งจนแทบไม่อยากเขียนชื่อใครเลยแก แต่กติกาคือกติกา!",
+                "en": "Almost too sweet to write a name—rules are rules though!"
+              },
+              "who": "ally-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 3,
+              "bluff": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "write-own-name",
+            "label": {
+              "th": "ขอโทษทุกคนที่ส่งผิดห้องจนป่วนทั้งเผ่า คืนนี้ฉันขอเขียนชื่อตัวเองไถ่โทษเลยแล้วกัน!",
+              "en": "Sorry for wrecking camp with a mis-sent text—writing my own name as penance!"
+            },
+            "next": "torch-snuff",
+            "reply": {
+              "say": {
+                "th": "(เบิกตากว้าง) โอ้โห!! กติกาไม่ให้โหวตตัวเองครับ—แต่คำพูดนี้ทำให้ทุกคนเปลี่ยนเป้าหมายทันที!",
+                "en": "(eyes wide) Rules forbid self-votes—yet that speech just flipped every ballot!"
+              },
+              "who": "gm-luktao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "phat": -3,
+              "bluff": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "gm-luktao",
+          "believed": {
+            "next": "torch-snuff",
+            "reply": {
+              "say": {
+                "th": "ทุกเสียงหย่อนลงกล่องครบแล้วครับ! มาฟังผลโหวตที่ทุกคนหงายไพ่เล่นกันคืนนี้!",
+                "en": "All ballots are in! Time to read tonight’s open-hand verdict!"
+              },
+              "who": "gm-luktao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "phat": 2,
+              "bluff": 2
+            }
+          },
+          "doubted": {
+            "next": "torch-snuff",
+            "reply": {
+              "say": {
+                "th": "ผลโหวตออกมาแล้วครับ ไฟคบเพลิงกำลังจะบอกคำตอบ!",
+                "en": "The votes are counted—let the torches speak!"
+              },
+              "who": "gm-luktao",
+              "pose": "neutral"
+            },
+            "change": {
+              "bluff": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "snuffer-bell",
+          "asset": "prop.lantern",
+          "name": {
+            "th": "ที่ดับคบเพลิงทองเหลือง",
+            "en": "Brass torch snuffer"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เงาวับสะท้อนแสงไฟกลางลาน ข้างด้ามสลักคำว่า 'จบเกมแต่ไม่จบมิตรภาพ'",
+            "en": "Gleaming brass bell engraved along the handle: 'The game ends, friendship stays'"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "torch-snuff",
+      "name": {
+        "th": "เสียงดับคบเพลิง",
+        "en": "The snuffed torch"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "อาจารย์ลูกเต๋าคลี่ใบลงคะแนนทีละแผ่นจนครบเสียงข้างมาก เสียงปรบมือดังสนั่นรอบกองไฟเมื่อทุกคนเดินเข้ามากอดกัปตันภัทรอย่างอบอุ่น",
+            "en": "GM Luktao reads each parchment until the majority lands. Roaring applause rings round the fire as the entire tribe hugs Captain Phat goodbye."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างสะพายเป้เดินผ่านคุณ กระซิบเบาๆ) เจอกันวันเสาร์เก้าโมงเช้าที่ 'คาเฟ่คบเพลิง' นะครับ ลาเต้ฟรีไม่อั้น!",
+            "en": "(slings his pack grinning past you, whispering) Saturday 9 AM at Torch Café—unlimited free lattes!"
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดจ๊อบหงายไพ่ได้สวยกว่าคืนหมาป่าอีกแก!",
+            "en": "Pulled off an even cleaner bluff than Werewolf night!"
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "left"
+              },
+              {
+                "who": "captain-phat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมองคบเพลิงที่ค่อยๆ มอดลง) ข้อความที่ไม่มีใครกดลบ... สุดท้ายก็กลายเป็นฉากจบที่ดีที่สุดของซีซัน",
+            "en": "(watches the dying embers smiling) The message nobody deleted... became the finest exit of the season."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "camp-after"
+      }
+    },
+    {
+      "id": "camp-after",
+      "name": {
+        "th": "รถตู้หน้าลานคบเพลิง",
+        "en": "Van outside the council"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสปอตไลต์ดับลงเหลือเพียงแสงดาว ทีมงานช่วยยกกระเป๋าเดินทางที่รูดซิปไว้ตั้งแต่มะรืนของกัปตันภัทรขึ้นรถตู้สีขาว",
+            "en": "Spotlights click off under clear stars. Crew load Captain Phat’s pre-packed suitcase into the waiting white van."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดอกหัวเราะเบาๆ) สาบานเลยนะว่าวันเสาร์นี้เราจะบุกไปนั่งร้านพี่ภัทรตั้งแต่แปดโมงครึ่ง!",
+            "en": "(chuckles arms folded) Swearing right now we raid Phat’s café at 8:30 AM Saturday!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแท็บเล็ตมาตบไหล่คุณ) คืนนี้เป็นการเล่นเกมที่ซื่อสัตย์และฉลาดที่สุดตั้งแต่ผมเป็นประธานลูกขุนมาเลยครับ",
+            "en": "(pats your shoulder with his tablet) Smartest, cleanest play since I took the jury chair."
+          },
+          "who": "jury-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บที่ดับคบเพลิงลงกล่องอย่างอารมณ์ดี) ปิดสภาครับทุกคน เจอกันวันเสาร์ที่ร้านกาแฟนะ!",
+            "en": "(packs the brass snuffer smiling) Council adjourned—see everyone Saturday for coffee!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "captain-phat",
+    "backdrop": "backdrop.game-show-stage"
+  },
+  "follows": {
+    "story": "s08-werewolf-cafe-betrayal",
+    "title": {
+      "th": "หมาป่าในกรุ๊ปไลน์",
+      "en": "Werewolf in the Group Chat"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "never-bit",
+        "title": {
+          "th": "หมาป่าที่ไม่เคยกัดใคร",
+          "en": "The Wolf Who Never Bit"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากค่ำคืนหมาป่าที่ไม่มีใครยอมกัดกัน อาจารย์ลูกเต๋าก็ชวนคุณกับส้มจี๊ดมาลงสนามเรียลลิตี้สภาโหวตออกของจริง—และข้อความในกรุ๊ปใหญ่ก็เพิ่งลั่นออกไปเต็มตา",
+              "en": "After the Werewolf night where nobody had the heart to bite, GM Luktao brought you and Somjeed onto a real tribal-council show—where your secret DM just landed in the main chat."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "tense",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "last-friday",
+        "title": {
+          "th": "ศุกร์สุดท้าย ที่ดีที่สุด",
+          "en": "The Best Last Friday"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากคืนวันศุกร์ที่หัวเราะกันสี่สิบเอ็ดครั้ง อาจารย์ลูกเต๋าก็ดึงคุณกับส้มจี๊ดมาร่วมรายการสภาโหวตออกระดับประเทศ จนกระทั่งนิ้วคุณดันกดส่งแผนลับผิดห้องแชต",
+              "en": "After that Friday of forty-one laughs, GM Luktao drafted you and Somjeed onto primetime Tribal Council—where your thumb just sent a blindside plan to the main group."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "seven-nights",
+        "title": {
+          "th": "หมาป่าเจ็ดวัน",
+          "en": "Seven Nights of Werewolf"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "การเล่นหมาป่าเจ็ดวันติดทำให้คุณกับส้มจี๊ดกลายเป็นเซียนบลัฟที่อาจารย์ลูกเต๋าชวนมาแข่งสภาโหวตออก—แต่เซียนแค่ไหนก็ยังเผลอส่งแผนลับลงกรุ๊ปใหญ่จนได้",
+              "en": "Seven nights straight of Werewolf turned you and Somjeed into master bluffers for Luktao’s TV tribal council—yet even masters mis-send a DM into the main chat."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "action",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "friday-photo",
+        "title": {
+          "th": "รูปวันศุกร์",
+          "en": "The Friday Photo"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "รูปวันศุกร์ข้างเตาหมูกระทะทำให้รายการเกมโชว์ของอาจารย์ลูกเต๋าเชิญคุณกับส้มจี๊ดมาร่วมเผ่าเดียวกัน—ก่อนที่ข้อความโหวตกัปตันภัทรจะเด้งขึ้นจอมือถือทุกคนพร้อมกัน",
+              "en": "That grinning Friday photo landed you and Somjeed on Luktao’s strategy show—right until your message to vote out Captain Phat pings every phone at once."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "new-master",
+        "title": {
+          "th": "อาจารย์คนใหม่",
+          "en": "The New Master"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังรับผ้าคลุมบอร์ดจากอาจารย์ลูกเต๋า คุณกับส้มจี๊ดก็ถูกดึงเข้าสู่เวทีสภาโหวตออกของจริง ที่แผนหักหลังเพิ่งเด้งเข้ากรุ๊ปใหญ่แบบหงายไพ่ครบหกคน",
+              "en": "Fresh off taking Luktao’s tabletop crown, you and Somjeed enter a real TV tribal council—where your secret plan just hit the main chat for all six players."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "mystery",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "busy-friday",
+        "title": {
+          "th": "ศุกร์นี้ติดธุระ",
+          "en": "Busy This Friday"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังศุกร์ที่ทุกคนส่งข้อความ 'ติดธุระ' พร้อมกัน อาจารย์ลูกเต๋าเลยจับคุณกับส้มจี๊ดมาเข้าสภาโหวตออกที่ห้ามหนี—แล้วข้อความลับของคุณก็เด้งเข้ากรุ๊ปใหญ่เข้าจนได้",
+              "en": "After everyone texted 'busy Friday' in sync, Luktao pulled you and Somjeed into a televised tribal council—where your secret plan just fired into the group chat."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "tense",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "สิบห้านาทีก่อนสภาโหวตออก เสียงแจ้งเตือนมือถือหกเครื่องดังติ๊งพร้อมกัน ข้อความ 'คืนนี้โหวตกัปตันภัทรออกเลย' ขึ้นอ่านครบทั้งกรุ๊ปใหญ่แล้ว!",
+              "en": "Fifteen minutes before tribal council, six phones chime in unison. 'Vote Captain Phat out tonight' sits Read 6/6 in the main group chat."
+            },
+            "stage": {
+              "mood": "neon",
+              "music": "tense",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "torch-cafe-opening",
+      "title": {
+        "th": "วันเสาร์ที่คาเฟ่คบเพลิง",
+        "en": "Saturday at Torch Café"
+      },
+      "text": {
+        "th": "กัปตันภัทรออกจากรายการอย่างราชาที่ทุกคนเคารพรักไม่มีใครสงสัย และกลับไปตัดริบบิ้นเปิด 'คาเฟ่คบเพลิง' ทันเก้าโมงเช้าวันเสาร์พอดี วันเปิดตัวคุณ มิ้นท์ ส้มจี๊ด อาจารย์ลูกเต๋า และแบงก์ไปนั่งเต็มร้าน ผนังหลังเคาน์เตอร์ติดกรอบรูปแคปหน้าจอข้อความหลุดในกรุ๊ปใหญ่คู่กับถ้วยกาแฟใบแรกของร้าน",
+        "en": "Captain Phat exits as the season’s beloved king—and cuts the ribbon at Torch Café right on time Saturday at 9 AM. You, Mint, Somjeed, Luktao, and Bank pack the counter, where a framed screenshot of your leaked group chat hangs beside the café’s first espresso cup."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นแก้วลาเต้อาร์ตรูปคบเพลิงให้คุณ) แก้วแรกของร้านนี้ต้องเป็นของคุณครับ ขอบคุณที่ส่งข้อความผิดห้องนะ!",
+            "en": "(slides over a torch-shaped latte art) First cup is yours—thank goodness for that mis-sent DM!"
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมนูซิกเนเจอร์ของร้านชื่อ 'ลาเต้อ่านแล้วหกคน' อร่อยจริงจังมากค่ะ!",
+            "en": "Their signature 'Read 6/6 Latte' actually slaps!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["crown-phat-exit"]
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "open-card-champion",
+      "title": {
+        "th": "แชมป์บลัฟหงายไพ่",
+        "en": "Open-Card Strategy Legend"
+      },
+      "text": {
+        "th": "วาทะ 'โหวตกันกลางแจ้งไม่ต้องแอบนินทา' ของคุณชนะใจแบงก์และคณะลูกขุนแบบเอกฉันท์ คุณผ่านเข้าสู่รอบชิงชนะเลิศในฐานะผู้เล่นที่กล้าหาญที่สุดของซีซัน ส่วนกัปตันภัทรเปิดร้านกาแฟสำเร็จและส่งขนมเค้กมาเชียร์คุณถึงกองถ่ายในวันชิงแชมป์",
+        "en": "Your 'vote in daylight' manifesto wins Bank and the entire jury unanimously. You march into the finals as the boldest strategist of the season while Captain Phat celebrates his thriving café by sending pastries to cheer your finale."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คณะลูกขุนลงมติเอกฉันท์ครับ! การหงายไพ่กลางสภาคืนนั้นคือจุดเปลี่ยนของซีซัน!",
+            "en": "Unanimous jury vote! Playing cards face-up that night defined the whole season!"
+          },
+          "who": "jury-bank",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "jury-bank",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมกับที่จบจากสำนักหมาป่าคาเฟ่จริงๆ ครับ!",
+            "en": "True graduate of Werewolf Café!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["open-card-manifesto"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "undeleted-meme",
+      "title": {
+        "th": "ภาพปกกรุ๊ปแชตตลอดกาล",
+        "en": "Forever the Group-Chat Banner"
+      },
+      "text": {
+        "th": "คำพูดของคุณทำให้ข้อความ 'อ่านแล้ว 6 คน' กลายเป็นมีมรักเพื่อนแห่งปี แฟนรายการสั่งทำเสื้อยืดลายแชตหลุดใส่ไปอุดหนุนร้านกาแฟกัปตันภัทรจนแถวยาวออกหน้าร้าน มิ้นท์กับส้มจี๊ดเปิดพอดแคสต์เล่าเบื้องหลังคืนโหวตออกที่อบอุ่นที่สุดในประวัติศาสตร์",
+        "en": "Your 'ballots onstage, friends offscreen' line makes the Read 6/6 screenshot the wholesome meme of the year. Fans wear leaked-chat T-shirts straight to Phat’s café while Mint and Somjeed host a hit podcast recapping the warmest elimination ever."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เสื้อยืดลาย 'อ่านแล้ว 6 คน' ล็อตแรกหมดในห้านาทีแล้วแก!",
+            "en": "First batch of 'Read 6/6' tees sold out in five minutes!"
+          },
+          "who": "gossip-somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-somjeed",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่เสื้อลายนี้มาที่ร้านผม ลดค่ากาแฟสิบเปอร์เซ็นต์ตลอดปีเลยครับ!",
+            "en": "Wear that shirt to my café for ten percent off all year!"
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-group-chat"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "werewolf-graduate",
+      "title": {
+        "th": "เซียนหมาป่าครองสภา",
+        "en": "Werewolf Master of Tribal"
+      },
+      "text": {
+        "th": "การอ่านจังหวะหงายไพ่ระดับเซียนของคุณพาเผ่าผ่านสภาโหวตออกได้แบบไม่มีดราม่าบาดหมาง ภัทรกลับไปเปิดร้านกาแฟทันเวลาพอดี อาจารย์ลูกเต๋าปลื้มมากจนชวนทั้งแก๊งกลับไปเปิดโต๊ะหมาป่ารอบพิเศษที่คาเฟ่ของภัทรทุกคืนวันศุกร์",
+        "en": "Your sharp open-card instincts carry the tribe through tribal without a scratch of bitterness. Phat opens his café right on schedule, and GM Luktao launches a weekly Friday Werewolf table inside Torch Café."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ศุกร์นี้เจอกันที่คาเฟ่ภัทรนะครับ โต๊ะหมาป่าพร้อมแล้ว—คราวนี้ห้ามส่งผิดกรุ๊ปนะ!",
+            "en": "Friday Werewolf table at Phat’s café—and check which chat you text this time!"
+          },
+          "who": "gm-luktao",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gm-luktao",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันปิดปุ่มส่งข้อความในกรุ๊ปใหญ่ให้เพื่อนรักเรียบร้อยแล้วค่ะ!",
+            "en": "Muted your send button in main groups permanently!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "bluff",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "accidental-martyr",
+      "title": {
+        "th": "โหวตตัวเองจนโดนออกแทน",
+        "en": "Voted Out by Own Guilt"
+      },
+      "text": {
+        "th": "ความสำนึกผิดของคุณทำให้ทั้งเผ่า—รวมถึงกัปตันภัทรที่อุตส่าห์เก็บกระเป๋าไว้แล้ว—เผลอลงคะแนนโหวตคุณออกแทนแบบงงๆ คุณเดินถือคบเพลิงดับออกจากลานท่ามกลางเสียงหัวเราะเอ็นดู ส่วนภัทรต้องโทรฝากน้องสาวเปิดร้านกาแฟวันแรกไปก่อนพลางหัวเราะว่า 'แผนพังเพราะคุณใจดีเกินไป!'",
+        "en": "Offering yourself up flips every ballot onto you—leaving a suitcase-packed Phat hilariously stranded in the game! You exit to affectionate laughter while Phat calls his sister to open the café without him, chuckling that your conscience wrecked both plans."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(วิ่งเอาถุงเมล็ดกาแฟมายัดใส่มือคุณก่อนขึ้นรถ) ผมอุตส่าห์รูดซิปกระเป๋าไว้แล้วแท้ๆ! ฝากไปชิมกาแฟวันเสาร์แทนผมด้วยนะ!",
+            "en": "(presses coffee beans into your hands laughing) My bag was zipped and ready! Go cut my ribbon Saturday for me!"
+          },
+          "who": "captain-phat",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "captain-phat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดถุงกาแฟยิ้มแห้ง) คราวหน้าจะเช็กชื่อห้องแชตสามรอบก่อนกดส่งเลย...",
+            "en": "(hugs the coffee beans ruefully) Triple-checking every group chat name from now on..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.campsite"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "โหวตออก",
+        "en": "vote out"
+      },
+      {
+        "th": "กรุ๊ปใหญ่",
+        "en": "group chat"
+      },
+      {
+        "th": "กัปตันภัทร",
+        "en": "Captain Phat"
+      },
+      {
+        "th": "หงายไพ่",
+        "en": "open cards"
+      },
+      {
+        "th": "คบเพลิง",
+        "en": "torch"
+      },
+      {
+        "th": "คาเฟ่",
+        "en": "cafe"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ทรยศ",
+        "en": "traitor"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "ขี้โกหก",
+        "en": "liar"
+      },
+      {
+        "th": "เกลียด",
+        "en": "hate"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "torch-cafe-opening": {
+      "th": "เข้าใจเหตุผลของกัปตันภัทรและส่งเขาออกจากสภาอย่างสมเกียรติ",
+      "en": "Understand Captain Phat’s dream and give him a royal send-off at tribal council"
+    },
+    "open-card-champion": {
+      "th": "พลิกข้อความหลุดให้เป็นกลยุทธ์หงายไพ่ที่คว้าใจคณะลูกขุนทั้งแผง",
+      "en": "Turn the leaked message into a fearless open-hand play that sweeps the jury"
+    },
+    "undeleted-meme": {
+      "th": "เปลี่ยนข้อความหลุดสุดอับอายให้เป็นสัญลักษณ์มิตรภาพของทั้งเผ่า",
+      "en": "Turn the leaked DM into the tribe’s favourite badge of friendship"
+    },
+    "werewolf-graduate": {
+      "th": "คุมเกมหงายไพ่ได้อย่างเหนือชั้นจนทั้งรายการและเพื่อนร่วมเผ่าประทับใจ",
+      "en": "Command the open-hand council with cool composure"
+    },
+    "accidental-martyr": {
+      "th": "ยอมสละตัวเองไถ่โทษข้อความหลุดจนถูกโหวตออกแทนกัปตัน",
+      "en": "Fall on your sword over the leaked text and get voted out in Phat’s place"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-retired-demon-lord-tavern",
+    "line": {
+      "th": "จบเกมหงายไพ่จากคบเพลิง คืนถัดมาคุณก็มานั่งหลบเงียบๆ หลังเคาน์เตอร์โรงเตี๊ยมแฟนตาซี—จนกลุ่มผู้กล้าที่เคยเป็นคู่ปรับเดินผลักประตูเข้ามา",
+      "en": "Leaving torchlight behind, you keep a low profile behind a fantasy tavern counter—until the hero squad walks right through the door"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-somjeed",
+      "ask": {
+        "th": "เมื่อเช้าเห็นแอบพิมพ์มือถือยิกๆ หลังพุ่มไม้ กำลังส่งหาใคร",
+        "en": "Saw you typing furiously behind a bush this morning. Messaging who?"
+      },
+      "ideas": [
+        {
+          "th": "สั่งข้าวกล่องให้ทีมงาน",
+          "en": "ordering lunch boxes for the crew"
+        },
+        {
+          "th": "จดบันทึกแผนเกมหมาป่า",
+          "en": "writing Werewolf strategy notes"
+        },
+        {
+          "th": "คุยกับแม่เรื่องกลับบ้านวันเสาร์",
+          "en": "texting Mum about Saturday"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}
