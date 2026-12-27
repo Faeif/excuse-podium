@@ -34,5 +34,23 @@
       "helped wash it"
     ],
     "banned": ["hungry", "delicious", "sorry", "barbecue", "secretly", "broken"]
-  }
+  },
+  "twists": [
+    {
+      "id": "dorm-t1",
+      "text": "Somjeed the cat just dragged the evidence bag out from under your bed!"
+    },
+    {
+      "id": "dorm-t2",
+      "text": "The dorm landlady just knocked asking who ran out for a 2 a.m. food delivery"
+    },
+    {
+      "id": "dorm-t3",
+      "text": "Hallway CCTV caught someone wearing your exact mismatched slippers!"
+    },
+    {
+      "id": "dorm-t4",
+      "text": "A strong cloud of spicy sauce just wafted out of the hoodie you tried to hide"
+    }
+  ]
 }

@@ -26,5 +26,23 @@
   "words": {
     "must": ["upgrade", "strategy", "Demon King", "secret", "new skill", "parallel world"],
     "banned": ["pawn", "money", "gacha", "barbecue", "broken", "ran away"]
-  }
+  },
+  "twists": [
+    {
+      "id": "throne-t1",
+      "text": "The party mage's crystal ball just replayed you walking out of the pawnshop!"
+    },
+    {
+      "id": "throne-t2",
+      "text": "A royal messenger pigeon just dropped a signed pawn ticket right onto the throne!"
+    },
+    {
+      "id": "throne-t3",
+      "text": "The Holy Sword just telepathically snitched to the King: 'They traded me for barbecue!'"
+    },
+    {
+      "id": "throne-t4",
+      "text": "Glowing mana footprints lead straight from the royal vault to your boots!"
+    }
+  ]
 }

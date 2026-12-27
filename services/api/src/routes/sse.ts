@@ -21,7 +21,7 @@ import {
   type PlayerTokenClaims,
   verifyPlayerToken,
 } from '../domain/roomToken.ts'
-import { roomSituationIds } from '../domain/situations.ts'
+import { roomSituationIds, roomTwistIds } from '../domain/situations.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import { challengeOptions, loadGameDecks } from './cards.ts'
@@ -390,7 +390,10 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       (snap, now) =>
         applyHostPhaseAction(snap, action, now, {
           situationIds: roomSituationIds(snap),
-          twistIds: challengeDeck.twists.map((twist) => twist.id),
+          twistIds: roomTwistIds(
+            snap,
+            challengeDeck.twists.map((twist) => twist.id),
+          ),
         }),
       {
         idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,

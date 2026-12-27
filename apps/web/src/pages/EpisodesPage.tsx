@@ -49,6 +49,7 @@ export function EpisodesPage() {
         <div className="flex min-w-0 flex-col gap-9 max-sm:gap-7">
           <div className="flex min-w-0 flex-col gap-4">
             <TopBar wanted={wanted} />
+            <MultiplayerQuickBar activeFriends={genre === WITH_FRIENDS && !wanted} />
             <div className="flex flex-wrap gap-2 md:hidden">
               <Link href="/trophies" className={buttonClass('secondary', 'sm')}>
                 {t('keepsake.nav', { ns: 'solo' })}
@@ -67,7 +68,7 @@ export function EpisodesPage() {
             </div>
           )}
           {genre === WITH_FRIENDS && !wanted ? (
-            <FriendsShelf />
+            <FriendsHub catalog={catalog} />
           ) : (
             catalog && (
               <Stories catalog={catalog} genre={genre} wanted={wanted} mood={mood} face={face} />
@@ -189,12 +190,62 @@ function Stories({
   )
 }
 
+function MultiplayerQuickBar({ activeFriends }: { activeFriends: boolean }) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Link href="/room/new/setup?preset=duo" className={buttonClass('primary', 'sm')}>
+        {t('pages.explore.duoQuick')}
+      </Link>
+      <Link
+        href={genrePath(WITH_FRIENDS)}
+        className={buttonClass(activeFriends ? 'saved' : 'secondary', 'sm')}
+      >
+        {t('pages.explore.groupQuick')}
+      </Link>
+      <Link href="/rooms" className={buttonClass('secondary', 'sm')}>
+        {t('pages.explore.openRoomsQuick')}
+      </Link>
+    </div>
+  )
+}
+
 function FriendsShelf() {
   const { t } = useTranslation()
   return (
     <Shelf title={t('pages.explore.friends')} hint={t('pages.explore.friendsHint')} look="wide">
       <StageCards />
     </Shelf>
+  )
+}
+
+function FriendsHub({ catalog }: { catalog: CatalogListResponse | null }) {
+  const { t } = useTranslation()
+  const items = catalog?.items.slice(0, 12) ?? []
+  return (
+    <>
+      <FriendsShelf />
+      {items.length > 0 && catalog && (
+        <section aria-labelledby="friends-catalog-heading" className="flex flex-col gap-4">
+          <h2 id="friends-catalog-heading" className="font-display text-heading font-black italic">
+            {t('pages.explore.friendsCatalog')}
+          </h2>
+          <ul className={POSTER_GRID}>
+            {items.map((item) => (
+              <li key={item.id} className="flex flex-col gap-1.5">
+                <StoryCard item={item} seasons={catalog.seasons} />
+                <Link
+                  href={`/room/new/setup?stage=${item.id}`}
+                  className={`${buttonClass('secondary', 'sm')} w-full`}
+                >
+                  {t('pages.explore.hostThisStory')}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
   )
 }
 
@@ -229,15 +280,15 @@ function ForYou({
           onShuffle={onShuffle}
         />
       )}
-      <CaseShelf />
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
+      <FriendsShelf />
+      <CaseShelf />
       {session?.user && <FollowedShelf catalog={catalog} />}
       <Shelf title={t('pages.explore.forYou')} hint={t('pages.explore.forYouHint')}>
         {cards(forYou)}
       </Shelf>
       <FacesShelf items={catalog.items} />
       <PopularShelf catalog={catalog} />
-      <FriendsShelf />
       {because && because.items.length > 0 && (
         <Shelf
           title={t('pages.explore.because', {

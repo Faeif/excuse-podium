@@ -78,6 +78,10 @@ function crossCheck(stage: Stage): string[] {
       errors.push(`${where}: cast names must match stage.json cast ids`)
     if (JSON.stringify(Object.keys(c.situations)) !== JSON.stringify(spec.situations))
       errors.push(`${where}: situations must match stage.json situation ids in order`)
+    const thTwists = stage.content.th?.twists?.map((twist) => twist.id)
+    const curTwists = c.twists?.map((twist) => twist.id)
+    if (thTwists && JSON.stringify(curTwists) !== JSON.stringify(thTwists))
+      errors.push(`${where}: twists must match th.json twist ids in order`)
     return errors
   })
 }

@@ -78,3 +78,30 @@ test('phone tab bar has three tabs and shows only on tab roots', async ({ page }
     await expect(tabBar).toHaveCount(0)
   }
 })
+
+test('top bar stays locked in width and position across pages and opens join room modal', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await mockConfig(page, false)
+  await page.route('**/api/billing/wallet', (route) => route.fulfill({ status: 401, json: {} }))
+  await page.goto('/episodes?lang=th')
+  const header = page.locator('header').first()
+  await expect(header).toBeVisible()
+  const boxEpisodes = await header.boundingBox()
+  await page
+    .getByRole('navigation', { name: 'แถบนำทางหลัก' })
+    .getByRole('link', { name: 'สร้างตอน' })
+    .click()
+  await expect(page).toHaveURL(/\/create/)
+  const boxCreate = await header.boundingBox()
+  expect(Math.abs((boxEpisodes?.width ?? 0) - (boxCreate?.width ?? 0))).toBeLessThanOrEqual(1)
+  expect(Math.abs((boxEpisodes?.x ?? 0) - (boxCreate?.x ?? 0))).toBeLessThanOrEqual(1)
+
+  await page.getByRole('button', { name: 'เข้าห้อง' }).click()
+  const dialog = page.getByRole('dialog', { name: 'เข้าห้องเล่นกับเพื่อน' })
+  await expect(dialog).toBeVisible()
+  await dialog.getByLabel('รหัสห้อง').fill('https://example.test/j/r327')
+  await dialog.getByRole('button', { name: 'เข้าห้อง' }).click()
+  await expect(page).toHaveURL(/\/j\/R327/)
+})

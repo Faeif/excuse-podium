@@ -55,14 +55,28 @@ test('rounds bring different goals, and only speakers are told to outscore someb
   expect(kinds('w')).toEqual(new Set(['crown', 'sink', 'close']))
 })
 
-test('goals are judged by the final scores', () => {
+test('duo rooms (2 speakers) only assign competitive beat or close goals, never crown/sink', () => {
+  const duoPlayers = [person('host', 0, 'host'), person('a', 1), person('b', 2)]
+  const kinds = new Set(
+    Array.from(
+      { length: 40 },
+      (_, i) => secretGoalOf({ ...room, players: duoPlayers, situationId: `s${i}` }, 'a')?.kind,
+    ),
+  )
+  expect(kinds).toEqual(new Set(['beat', 'close']))
+})
+
+test('goals are judged by the final scores on the 0-100 scale', () => {
   const [, a, b, c] = players as [Player, Player, Player, Player]
-  const done = { ...room, scores: [score('a', 500), score('b', 900), score('c', 300)] }
+  const done = { ...room, scores: [score('a', 60), score('b', 82), score('c', 41)] }
   expect(isGoalMet(done, 'a', { kind: 'crown', target: b })).toBe(true)
   expect(isGoalMet(done, 'a', { kind: 'crown', target: c })).toBe(false)
   expect(isGoalMet(done, 'b', { kind: 'sink', target: c })).toBe(true)
   expect(isGoalMet(done, 'c', { kind: 'beat', target: a })).toBe(false)
   expect(isGoalMet(done, 'b', { kind: 'beat', target: a })).toBe(true)
   expect(isGoalMet(done, 'a', { kind: 'close' })).toBe(false)
-  expect(isGoalMet({ ...room, scores: [score('a', 500)] }, 'a', { kind: 'close' })).toBe(false)
+  expect(
+    isGoalMet({ ...room, scores: [score('a', 80), score('b', 86)] }, 'a', { kind: 'close' }),
+  ).toBe(true)
+  expect(isGoalMet({ ...room, scores: [score('a', 70)] }, 'a', { kind: 'close' })).toBe(false)
 })

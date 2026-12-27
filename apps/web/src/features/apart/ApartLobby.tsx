@@ -1,8 +1,10 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import type { Player, RoomSnapshot } from '@ep/contracts'
-import { useState } from 'react'
+import QRCode from 'qrcode'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { Modal } from '../../ui/Modal.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { DoorSettings } from './DoorSettings.tsx'
 import { changeDoor, kick, nextRound } from './roomActions.ts'
@@ -48,7 +50,24 @@ function Chair({ player, isMe, onKick }: { player: Player; isMe: boolean; onKick
 function Invite({ roomCode }: { roomCode: string }) {
   const { t } = useTranslation('lobby')
   const [isCopied, setCopied] = useState(false)
+  const [qrUrl, setQrUrl] = useState<string | null>(null)
+  const [qrExpanded, setQrExpanded] = useState(false)
   const url = `${window.location.origin}/j/${roomCode}`
+
+  useEffect(() => {
+    let cancelled = false
+    void QRCode.toDataURL(url, { margin: 1, width: 280, errorCorrectionLevel: 'M' })
+      .then((dataUrl) => {
+        if (!cancelled) setQrUrl(dataUrl)
+      })
+      .catch(() => {
+        if (!cancelled) setQrUrl(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [url])
+
   async function invite() {
     try {
       if (navigator.share) return await navigator.share({ title: t('apart.shareTitle'), url })
@@ -60,17 +79,70 @@ function Invite({ roomCode }: { roomCode: string }) {
     }
   }
   return (
-    <div className="flex items-center justify-between gap-3 rounded-card border-3 border-ink bg-cream p-4 text-ink shadow-offset-marquee">
-      <div>
-        <p className="text-caption text-muted-on-cream">{t('apart.code')}</p>
-        <p className="font-display text-display leading-none font-black tracking-widest">
-          {roomCode}
-        </p>
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border-3 border-ink bg-cream p-4 text-ink shadow-offset-marquee">
+        <div className="flex items-center gap-3">
+          {qrUrl && (
+            <button
+              type="button"
+              onClick={() => setQrExpanded(true)}
+              aria-label={t('apart.showQr')}
+              className="size-20 shrink-0 cursor-pointer overflow-hidden rounded-md border-2 border-ink bg-paper p-1 transition-transform hover:scale-105 focus-visible:outline-3 focus-visible:outline-ink"
+            >
+              <img
+                src={qrUrl}
+                alt={t('host.qrAlt', { code: roomCode })}
+                className="size-full object-contain"
+              />
+            </button>
+          )}
+          <div>
+            <p className="text-caption text-muted-on-cream">{t('apart.code')}</p>
+            <p
+              data-testid="apart-room-code"
+              className="font-display text-display leading-none font-black tracking-widest"
+            >
+              {roomCode}
+            </p>
+            {qrUrl && (
+              <p className="mt-1 text-micro font-bold text-muted-on-cream">
+                {t('apart.tapQrHint')}
+              </p>
+            )}
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          {qrUrl && (
+            <Button size="sm" variant="secondary" onClick={() => setQrExpanded(true)}>
+              {t('apart.showQr')}
+            </Button>
+          )}
+          <Button size="sm" variant="primary" onClick={() => void invite()}>
+            {t(isCopied ? 'apart.copied' : 'apart.invite')}
+          </Button>
+        </div>
       </div>
-      <Button size="sm" variant="secondary" onClick={() => void invite()}>
-        {t(isCopied ? 'apart.copied' : 'apart.invite')}
-      </Button>
-    </div>
+      <Modal open={qrExpanded} onClose={() => setQrExpanded(false)} title={t('apart.qrTitle')}>
+        <div className="flex flex-col items-center gap-4 text-center">
+          {qrUrl && (
+            <div className="aspect-square w-64 max-w-full rounded-card border-3 border-ink bg-paper p-3">
+              <img
+                src={qrUrl}
+                alt={t('host.qrAlt', { code: roomCode })}
+                className="size-full object-contain"
+              />
+            </div>
+          )}
+          <p className="font-display text-hero leading-none font-black tracking-widest text-marquee">
+            {roomCode}
+          </p>
+          <p className="text-small text-cream-dim">{t('host.scanToJoin')}</p>
+          <Button size="md" variant="primary" className="w-full" onClick={() => void invite()}>
+            {t(isCopied ? 'apart.copied' : 'apart.invite')}
+          </Button>
+        </div>
+      </Modal>
+    </>
   )
 }
 

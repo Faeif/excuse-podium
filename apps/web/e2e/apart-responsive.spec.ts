@@ -101,6 +101,7 @@ test('the host sees who came, decides who else may, and starts from the same dev
   }
   await enter(page, room('LOBBY'), { isHost: true })
   await expect(page.getByRole('heading', { name: 'มาแล้ว 3 จาก 6 คน' })).toBeVisible()
+  await expect(page.getByRole('img', { name: `QR Code สำหรับเข้าห้อง ${CODE}` })).toBeVisible()
   await expect(page.getByRole('list', { name: 'คนในห้อง' }).getByRole('listitem')).toHaveCount(3)
   await shot(page, 'lobby-host')
   await page.getByRole('button', { name: 'ใครก็ได้' }).click()

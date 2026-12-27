@@ -13,6 +13,7 @@ from worker.contracts import (
     GameRulesContract,
     JudgeStyleContract,
     TurnRequestContract,
+    TwistPromptContract,
 )
 from worker.llm.schema import CastPromptInput
 from worker.tts import VoiceProfile, get_voice_profile
@@ -42,6 +43,7 @@ class LoadedStage:
     tagline: str
     cast: tuple[CastMemberSpec, ...]
     situations: dict[str, str]
+    twists: tuple[TwistPromptContract, ...] = ()
 
 
 def _inner_life(member: CastMemberSpec, cast: tuple[CastMemberSpec, ...]) -> str:
@@ -163,12 +165,16 @@ class ScenarioLoader:
             )
             for c in spec["cast"]
         )
+        stage_twists = tuple(
+            TwistPromptContract.model_validate(item) for item in content.get("twists", [])
+        )
         return LoadedStage(
             id=spec["id"],
             title=content["title"],
             tagline=content["tagline"],
             cast=cast_members,
             situations=dict(content["situations"]),
+            twists=stage_twists,
         )
 
     def build_cast_prompts(
@@ -182,7 +188,9 @@ class ScenarioLoader:
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
 
         deck = self.load_deck("en" if req.locale.lower().startswith("en") else "th")
-        twist = next((t for t in deck.twists if t.id == req.twistId), None)
+        twist = next((t for t in stage.twists if t.id == req.twistId), None) or next(
+            (t for t in deck.twists if t.id == req.twistId), None
+        )
         challenge = next((c for c in deck.challenges if c.id == req.challengeId), None)
         if twist:
             situation_text = f"{situation_text}\nPlot twist just revealed: {twist.text}"
