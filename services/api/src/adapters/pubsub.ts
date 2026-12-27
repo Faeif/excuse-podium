@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import {
   AssetId,
   CustomCardEntry,
@@ -41,6 +42,61 @@ export const roomCommentWaitKey = (code: string, playerId: string) =>
   `ep:room:${code}:commentWait:${playerId}`
 export const roomCustomCardsKey = (code: string) => `ep:room:${code}:customCards`
 export const roomIdemKey = (code: string, key: string) => `ep:room:${code}:idem:${key}`
+
+const ADD_CUSTOM_CARD_LUA = `
+local key = KEYS[1]
+local cardId = ARGV[1]
+local cardJson = ARGV[2]
+local maxCards = tonumber(ARGV[3])
+local ttl = tonumber(ARGV[4])
+local targetKind = ARGV[5]
+local targetWordLower = ARGV[6]
+
+local existing = redis.call('HVALS', key)
+for _, raw in ipairs(existing) do
+  local ok, item = pcall(cjson.decode, raw)
+  if ok and type(item) == 'table' and item.status ~= 'rejected'
+     and item.kind == targetKind
+     and type(item.word) == 'string'
+     and string.lower(item.word) == targetWordLower then
+    return cjson.encode({ status = 'duplicate', card = raw })
+  end
+end
+
+if #existing >= maxCards then
+  return cjson.encode({ status = 'quota_exceeded' })
+end
+
+redis.call('HSET', key, cardId, cardJson)
+redis.call('EXPIRE', key, ttl)
+return cjson.encode({ status = 'ok', card = cardJson })
+`
+
+const MODERATE_CUSTOM_CARD_LUA = `
+local key = KEYS[1]
+local cardId = ARGV[1]
+local decision = ARGV[2]
+local ttl = tonumber(ARGV[3])
+
+local raw = redis.call('HGET', key, cardId)
+if not raw then
+  return nil
+end
+local ok, item = pcall(cjson.decode, raw)
+if not ok or type(item) ~= 'table' then
+  return nil
+end
+item.status = decision
+local updated = cjson.encode(item)
+redis.call('HSET', key, cardId, updated)
+redis.call('EXPIRE', key, ttl)
+return updated
+`
+
+const ADD_CUSTOM_CARD_SHA = createHash('sha1').update(ADD_CUSTOM_CARD_LUA).digest('hex')
+const MODERATE_CUSTOM_CARD_SHA = createHash('sha1').update(MODERATE_CUSTOM_CARD_LUA).digest('hex')
+const CUSTOM_CARDS_CACHE_TTL_MS = 2000
+const CUSTOM_CARDS_CACHE_MAX_ROOMS = 256
 
 /**
  * Atomic 1-RTT state commit with:
@@ -1523,9 +1579,35 @@ export class RedisRoomStore {
     return { body, contentType: 'audio/mpeg' }
   }
 
-  async listCustomCards(code: string): Promise<CustomCardEntry[]> {
+  private readonly customCardsCache = new Map<
+    string,
+    { cards: CustomCardEntry[]; expiresAt: number }
+  >()
+
+  private async evalLua(
+    sha: string,
+    script: string,
+    keys: string[],
+    args: (string | number)[],
+  ): Promise<unknown> {
+    try {
+      return await this.redis.evalsha(sha, keys.length, ...keys, ...args)
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('NOSCRIPT')) {
+        return this.redis.eval(script, keys.length, ...keys, ...args)
+      }
+      throw error
+    }
+  }
+
+  async listCustomCards(code: string, options?: { fresh?: boolean }): Promise<CustomCardEntry[]> {
+    const now = Date.now()
+    if (!options?.fresh) {
+      const cached = this.customCardsCache.get(code)
+      if (cached && cached.expiresAt > now) return cached.cards
+    }
     const raw = await this.redis.hgetall(roomCustomCardsKey(code))
-    return Object.values(raw)
+    const cards = Object.values(raw)
       .flatMap((value) => {
         try {
           return [CustomCardEntry.parse(JSON.parse(value))]
@@ -1534,21 +1616,48 @@ export class RedisRoomStore {
         }
       })
       .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))
+    if (this.customCardsCache.size >= CUSTOM_CARDS_CACHE_MAX_ROOMS) {
+      const oldest = this.customCardsCache.keys().next().value
+      if (oldest) this.customCardsCache.delete(oldest)
+    }
+    this.customCardsCache.set(code, { cards, expiresAt: now + CUSTOM_CARDS_CACHE_TTL_MS })
+    return cards
   }
 
   async addCustomCard(
     code: string,
     card: CustomCardEntry,
-  ): Promise<{ status: 'ok'; card: CustomCardEntry } | { status: 'quota_exceeded' }> {
+  ): Promise<
+    | { status: 'ok'; card: CustomCardEntry }
+    | { status: 'duplicate'; card: CustomCardEntry }
+    | { status: 'quota_exceeded' }
+  > {
     const valid = CustomCardEntry.parse(card)
-    const key = roomCustomCardsKey(code)
-    const existing = await this.redis.hlen(key)
-    if (existing >= MAX_CUSTOM_CARDS_PER_ROOM) {
-      return { status: 'quota_exceeded' }
+    const raw = await this.evalLua(
+      ADD_CUSTOM_CARD_SHA,
+      ADD_CUSTOM_CARD_LUA,
+      [roomCustomCardsKey(code)],
+      [
+        valid.id,
+        JSON.stringify(valid),
+        MAX_CUSTOM_CARDS_PER_ROOM,
+        ttlWithJitter(),
+        valid.kind,
+        valid.word.toLowerCase(),
+      ],
+    )
+    const parsed = z
+      .object({
+        status: z.enum(['ok', 'duplicate', 'quota_exceeded']),
+        card: z.string().optional(),
+      })
+      .parse(JSON.parse(String(raw)))
+    this.customCardsCache.delete(code)
+    if (parsed.status === 'quota_exceeded') return { status: 'quota_exceeded' }
+    return {
+      status: parsed.status,
+      card: CustomCardEntry.parse(JSON.parse(parsed.card ?? JSON.stringify(valid))),
     }
-    await this.redis.hset(key, valid.id, JSON.stringify(valid))
-    await this.redis.expire(key, ttlWithJitter())
-    return { status: 'ok', card: valid }
   }
 
   async moderateCustomCard(
@@ -1556,23 +1665,23 @@ export class RedisRoomStore {
     cardId: string,
     decision: 'approved' | 'rejected',
   ): Promise<CustomCardEntry | null> {
-    const key = roomCustomCardsKey(code)
-    const raw = await this.redis.hget(key, cardId)
-    if (!raw) return null
-    let parsed: CustomCardEntry
+    const raw = await this.evalLua(
+      MODERATE_CUSTOM_CARD_SHA,
+      MODERATE_CUSTOM_CARD_LUA,
+      [roomCustomCardsKey(code)],
+      [cardId, decision, ttlWithJitter()],
+    )
+    this.customCardsCache.delete(code)
+    if (!raw || typeof raw !== 'string') return null
     try {
-      parsed = CustomCardEntry.parse(JSON.parse(raw))
+      return CustomCardEntry.parse(JSON.parse(raw))
     } catch {
       return null
     }
-    const updated: CustomCardEntry = { ...parsed, status: decision }
-    await this.redis.hset(key, cardId, JSON.stringify(updated))
-    await this.redis.expire(key, ttlWithJitter())
-    return updated
   }
 
   async hasApprovedCustomCard(code: string, kind: CustomCardKind, word: string): Promise<boolean> {
-    const cards = await this.listCustomCards(code)
+    const cards = await this.listCustomCards(code, { fresh: true })
     return cards.some((c) => c.status === 'approved' && c.kind === kind && c.word === word)
   }
 }

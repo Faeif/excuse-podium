@@ -9,6 +9,7 @@ import {
   saysWholeWord,
 } from '@ep/contracts'
 import type { Hono } from 'hono'
+import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import commentFilter from '../../../../packages/scenarios/comment-filter.json' with { type: 'json' }
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
@@ -39,8 +40,14 @@ export function registerCustomCardRoutes<E extends { Variables: { requestId: str
   const createLimiter = new SlidingWindowLimiter(10, 60_000)
   const listLimiter = new SlidingWindowLimiter(60, 60_000)
   const moderateLimiter = new SlidingWindowLimiter(40, 60_000)
+  const limitBody = bodyLimit({
+    maxSize: 4096,
+    onError: () => {
+      throw new AppError(400, 'BAD_REQUEST')
+    },
+  })
 
-  app.post('/api/rooms/:code/cards/custom', async (c) => {
+  app.post('/api/rooms/:code/cards/custom', limitBody, async (c) => {
     const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
     if (!parsedCode.success) throw new AppError(404, 'ROOM_NOT_FOUND')
     const roomCode = parsedCode.data
@@ -87,7 +94,10 @@ export function registerCustomCardRoutes<E extends { Variables: { requestId: str
     if (added.status === 'quota_exceeded') {
       throw new AppError(409, 'QUOTA_EXCEEDED')
     }
-    return c.json(CustomCardSingleResponse.parse({ card: added.card }), 201)
+    return c.json(
+      CustomCardSingleResponse.parse({ card: added.card }),
+      added.status === 'duplicate' ? 200 : 201,
+    )
   })
 
   app.get('/api/rooms/:code/cards/custom', async (c) => {
@@ -130,7 +140,7 @@ export function registerCustomCardRoutes<E extends { Variables: { requestId: str
     return c.json(CustomCardsResponse.parse({ cards: visible }))
   })
 
-  app.post('/api/rooms/:code/cards/custom/:cardId/moderate', async (c) => {
+  app.post('/api/rooms/:code/cards/custom/:cardId/moderate', limitBody, async (c) => {
     const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
     if (!parsedCode.success) throw new AppError(404, 'ROOM_NOT_FOUND')
     const roomCode = parsedCode.data

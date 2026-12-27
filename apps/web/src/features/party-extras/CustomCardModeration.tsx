@@ -12,7 +12,7 @@ import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 
-const POLL_MS = 2500
+const POLL_MS = 4000
 
 const SPARK_BURST = [
   { id: 'sp-1', x: -34, y: -18, tone: 'bg-marquee' },
@@ -80,8 +80,17 @@ export function useRoomCustomCards({
   useEffect(() => {
     if (!enabled || fakeMode) return
     void refresh()
-    const timer = window.setInterval(() => void refresh(), POLL_MS)
-    return () => window.clearInterval(timer)
+    const timer = window.setInterval(() => {
+      if (!document.hidden) void refresh()
+    }, POLL_MS)
+    const onVisible = () => {
+      if (!document.hidden) void refresh()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [enabled, fakeMode, refresh])
 
   return { cards, setCards, refresh }
