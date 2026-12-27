@@ -200,13 +200,13 @@ function sceneNodes(
 const endingNode = ({ id, lines }: CreatedEnding) => (lines.length > 0 ? `x-${id}` : `e-${id}`)
 
 function endingNodes(ending: CreatedEnding, lastBackdrop: string) {
-  const { id, title, text, tone, lines } = ending
+  const { id, title, text, tone, lines, keepsake } = ending
   const place = `x-${id}`
   return {
     place: { id: place, name: title, backdrop: ending.backdrop ?? lastBackdrop },
     nodes: [
       ...(lines.length > 0 ? [{ id: place, kind: 'scene', place, lines, next: `e-${id}` }] : []),
-      { id: `e-${id}`, kind: 'ending', tone, title, text },
+      { id: `e-${id}`, kind: 'ending', tone, title, text, ...(keepsake && { keepsake }) },
     ],
   }
 }

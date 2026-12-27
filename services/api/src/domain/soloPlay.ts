@@ -3,6 +3,7 @@ import {
   BOND_LIMIT,
   beenFlag,
   type CastPose,
+  type EndingKeepsake,
   findNode,
   type GraphDeal,
   type HeldItem,
@@ -346,6 +347,57 @@ function mapFrom(
   })
 }
 
+const KEEPSAKE_POOL = [
+  'prop.gold-star-mug',
+  'prop.green-cream-tube',
+  'prop.pink-lighter',
+  'prop.cassette-tape',
+  'prop.elephant-hat',
+  'prop.pomelo',
+  'prop.yellow-card',
+  'prop.silver-bowl',
+  'prop.folding-fan',
+  'prop.cat-tote',
+  'prop.meatball-skewer',
+  'prop.raffle-ticket',
+  'prop.boxing-gloves',
+  'prop.floss-box',
+  'prop.wristband',
+  'prop.bamboo-ladle',
+  'prop.dart-blunt',
+  'prop.golden-trophy',
+] as const
+
+function hashString(input: string): number {
+  let hash = 2166136261
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+/** Every ending awards one keepsake: creator-chosen if present, else a deterministic prop from the story or keepsake pool. */
+export function keepsakeForEnding(
+  story: SoloStory,
+  ending: { id: string; title: string; keepsake?: EndingKeepsake | undefined },
+): EndingKeepsake {
+  if (ending.keepsake) return ending.keepsake
+  const storyProps = [
+    ...story.places.flatMap(({ things = [] }) => things.map(({ asset }) => asset)),
+    ...(story.items ?? []).map(({ asset }) => asset),
+  ].filter((asset) => asset.startsWith('prop.'))
+  const uniqueProps = [...new Set(storyProps)]
+  const pool = uniqueProps.length > 0 ? uniqueProps : KEEPSAKE_POOL
+  const picked = pool[hashString(`${story.id}:${ending.id}`) % pool.length] ?? 'prop.golden-trophy'
+  const cleanName =
+    ending.title
+      .replace(/[\r\n\t]+/g, ' ')
+      .trim()
+      .slice(0, 60) || ending.id
+  return { asset: picked, name: cleanName }
+}
+
 function describeNext(
   story: SoloStory,
   node: Shown['node'],
@@ -355,6 +407,7 @@ function describeNext(
   if (node.kind === 'ending') {
     const { id, tone, title, text } = node
     const total = story.nodes.filter(({ kind }) => kind === 'ending').length
+    const keepsake = keepsakeForEnding(story, node)
     return {
       kind: 'ending',
       id,
@@ -362,6 +415,7 @@ function describeNext(
       title,
       text,
       total,
+      keepsake,
       ...(story.leadsTo && { leadsTo: story.leadsTo }),
     }
   }

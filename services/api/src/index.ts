@@ -12,6 +12,7 @@ import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
 import { redisRateLimits } from './adapters/rateLimits.ts'
 import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
+import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { PostgresWalletStore } from './adapters/wallet.ts'
 import { createApp } from './app.ts'
 import { createAuth } from './lib/auth.ts'
@@ -37,6 +38,7 @@ const redisSub = createRedisSubscriberClient(env.REDIS_URL, logger)
 const roomStore = new RedisRoomStore(redis, logger)
 const openRooms = new OpenRoomIndex(redis)
 const pubsubHub = new RoomPubSubHub(redis, redisSub, logger, 250, env.SSE_VOTE_COALESCE_MS)
+const soloWatchHub = new SoloWatchHub({ publisher: redis, subscriber: redisSub, logger })
 const walletStore = new PostgresWalletStore(pool)
 const dmHistoryStore = new PostgresDmHistoryStore(pool)
 const clonedVoiceStore = new PostgresClonedVoiceStore(pool)
@@ -71,6 +73,7 @@ const app = createApp({
     getAuthUserId,
   },
   connector: { auth },
+  soloWatchHub,
   voiceClone: {
     clonedVoiceStore,
     walletStore,
@@ -115,7 +118,7 @@ const shutdown = async (signal: string) => {
   logger.info({ signal }, 'shutting down api')
 
   // Close active SSE streams BEFORE server.close() so Cloud Run drains cleanly without 8s hang
-  await pubsubHub.close().catch(() => undefined)
+  await Promise.allSettled([pubsubHub.close(), soloWatchHub.close()])
 
   const closeServer = new Promise<void>((resolveClose) => {
     server.close(() => resolveClose())

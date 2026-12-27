@@ -1,0 +1,158 @@
+[
+  {
+    "id": "wrong-group-chat",
+    "genre": "s04-office-startup",
+    "mood": "laugh",
+    "title": {
+      "th": "ส่งข้อความผิดกรุ๊ปตอนเที่ยงคืน",
+      "en": "Sent to the Wrong Group Chat at Midnight"
+    },
+    "brief": {
+      "th": "แต่งเรื่องที่ตัวเอกเผลอส่งความลับหรือรูปหลุดเข้ากรุ๊ปใหญ่ที่มีทั้งเจ้านายและญาติ แล้วต้องแถกู้หน้าก่อนทุกคนตื่นมาอ่าน",
+      "en": "Write a story where a secret or awkward photo lands in the biggest group chat at midnight—and the hero must talk their way out before morning."
+    }
+  },
+  {
+    "id": "borrowed-cat-alibi",
+    "genre": "s10-slice-of-absurd",
+    "mood": "heart",
+    "title": {
+      "th": "แมวจรที่ทุกคนอ้างว่าเป็นเจ้าของ",
+      "en": "The Stray Cat Everybody Claims as Theirs"
+    },
+    "brief": {
+      "th": "แต่งเรื่องที่แมวหนึ่งตัวกลายเป็นข้ออ้างของคนทั้งตึก แต่ความจริงข้างหลังกลับอบอุ่นกว่าที่คิด",
+      "en": "Write a story where one stray cat becomes the whole building’s favourite excuse—until a warm truth comes out."
+    }
+  },
+  {
+    "id": "last-train-suitcase",
+    "genre": "s09-thailand-chaos",
+    "mood": "heat",
+    "title": {
+      "th": "กระเป๋าเดินทางผิดใบก่อนรถไฟออก",
+      "en": "The Wrong Suitcase Before Last Departure"
+    },
+    "brief": {
+      "th": "สลับกระเป๋ากับคนแปลกหน้าก่อนขึ้นรถไฟหรือเครื่องบิน แล้วข้างในดันมีของที่อธิบายยากสุดๆ",
+      "en": "Swapped bags with a stranger right before boarding—and what is zipped inside takes real nerve to explain."
+    }
+  },
+  {
+    "id": "ghost-who-wants-noodles",
+    "genre": "s06-thai-horror-comedy",
+    "mood": "spooky",
+    "title": {
+      "th": "ผีประจำซอยที่หิวตอนตีสอง",
+      "en": "The Neighbourhood Ghost Craving 2 AM Noodles"
+    },
+    "brief": {
+      "th": "เรื่องผีสายฮาที่มีเบาะแสให้สืบ และคนที่เป็นผีแค่อยากกินของโปรดหรือฝากข้อความให้ใครสักคน",
+      "en": "A spooky comedy with real clues where the haunting turns out to be one unfinished craving or message."
+    }
+  },
+  {
+    "id": "accidental-vip-guest",
+    "genre": "s08-family-squad",
+    "mood": "laugh",
+    "title": {
+      "th": "เผลอเดินเข้างานเลี้ยงผิดห้องแล้วโดนเชิญขึ้นเวที",
+      "en": "Walked Into the Wrong Banquet and Got Handed the Mic"
+    },
+    "brief": {
+      "th": "ตัวเอกหลงเข้าไปในงานสำคัญของคนแปลกหน้า โดนทักผิดตัว และต้องเนียนจนจบงานให้ได้",
+      "en": "Mistaken for the guest of honour at a stranger’s big event—improvise your way through the night."
+    }
+  },
+  {
+    "id": "rainy-umbrella-swap",
+    "genre": "s02-romcom-love",
+    "mood": "heart",
+    "title": {
+      "th": "ร่มคันเดียวกับคำโกหกหน้าป้ายรถเมล์",
+      "en": "One Umbrella and a Rainy Bus-Stop Lie"
+    },
+    "brief": {
+      "th": "เรื่องรักปนแถในวันฝนตก ที่ต่างฝ่ายต่างแกล้งบังเอิญมาเจอกันโดยไม่ยอมรับตรงๆ",
+      "en": "A rainy rom-com where both people pretend it is pure coincidence—and neither wants to admit it first."
+    }
+  },
+  {
+    "id": "fake-cooking-judge",
+    "genre": "s07-survival-gameshow",
+    "mood": "laugh",
+    "title": {
+      "th": "กรรมการชิมอาหารจำเป็นทั้งที่แยกพริกไม่ออก",
+      "en": "Emergency Food-Show Judge Who Cannot Tell Spices Apart"
+    },
+    "brief": {
+      "th": "ถูกจับมานั่งเก้าอี้กรรมการออกทีวีสด ทั้งที่ทำกับข้าวไม่เป็น ต้องวิจารณ์ให้เนียนจนเชฟยอมรับ",
+      "en": "Drafted onto a live TV cooking panel with zero kitchen skill—bluff your tasting notes without offending the chef."
+    }
+  },
+  {
+    "id": "dorm-exam-blackout",
+    "genre": "s03-campus-dorm",
+    "mood": "heat",
+    "title": {
+      "th": "คืนไฟดับก่อนสอบปลายภาค",
+      "en": "Blackout on the Night Before Finals"
+    },
+    "brief": {
+      "th": "หอพักไฟดับทั้งตึกก่อนสอบหนึ่งคืน ของสำคัญของเพื่อนหายไป และทุกคนมีข้ออ้างของตัวเอง",
+      "en": "The dorm loses power the night before finals, something vital goes missing, and every roommate has an alibi."
+    }
+  },
+  {
+    "id": "retired-hero-day-job",
+    "genre": "s01-anime-isekai",
+    "mood": "laugh",
+    "title": {
+      "th": "ผู้กล้าตกอับมาสมัครงานพาร์ตไทม์",
+      "en": "Retired Fantasy Hero Applying for a Part-Time Job"
+    },
+    "brief": {
+      "th": "ตัวเอกจากโลกแฟนตาซีต้องซ่อนพลังวิเศษในร้านธรรมดา แต่ลูกค้าดันเป็นคู่ปรับเก่า",
+      "en": "A retired fantasy legend hiding their powers in an ordinary shop—until an old rival walks in as a customer."
+    }
+  },
+  {
+    "id": "missing-trophy-case",
+    "genre": "s05-detective-court",
+    "mood": "heat",
+    "title": {
+      "th": "ถ้วยรางวัลหายไปต่อหน้ากล้องสามตัว",
+      "en": "The Trophy Vanished in Front of Three Cameras"
+    },
+    "brief": {
+      "th": "คดีสืบสวนสุดป่วนที่ทุกคนในห้องล้วนมีเหตุผลแปลกๆ ที่ไม่อยากให้เปิดกล้องวงจรปิด",
+      "en": "A comic whodunit where every single suspect has an embarrassing reason not to replay the CCTV."
+    }
+  },
+  {
+    "id": "secret-birthday-coverup",
+    "genre": "s02-romcom-love",
+    "mood": "heart",
+    "title": {
+      "th": "โกหกทั้งวันเพื่อซ่อนงานเซอร์ไพรส์",
+      "en": "Lying All Day to Hide a Surprise Party"
+    },
+    "brief": {
+      "th": "ยิ่งพยายามปิดบังความลับงานวันเกิด เจ้าของวันเกิดยิ่งสงสัยว่าคุณกำลังมีพิรุธเรื่องอื่น",
+      "en": "The harder you hide a surprise party, the more the birthday person suspects you of something far worse."
+    }
+  },
+  {
+    "id": "festival-stage-standin",
+    "genre": "s09-thailand-chaos",
+    "mood": "laugh",
+    "title": {
+      "th": "ขึ้นเวทีงานวัดแทนนักร้องที่มาไม่ทัน",
+      "en": "Standing In for a Missing Temple-Fair Singer"
+    },
+    "brief": {
+      "th": "เหลืออีกห้านาทีจะถึงคิวขึ้นเวที นักร้องตัวจริงรถติด และโฆษกประกาศชื่อคุณออกไปเรียบร้อยแล้ว",
+      "en": "Five minutes to showtime, the headliner is stuck in traffic, and the announcer already called your name."
+    }
+  }
+]

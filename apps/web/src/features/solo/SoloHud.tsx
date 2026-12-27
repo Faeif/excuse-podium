@@ -58,6 +58,7 @@ export function SoloHud({
   onToggleSound,
   carries,
   onTakeOut,
+  extra,
 }: {
   /** Where leaving goes, if this is the place to leave from. */
   home?: string | undefined
@@ -66,6 +67,7 @@ export function SoloHud({
   onToggleSound: () => void
   carries?: { bag: number; hasMap: boolean; news: number }
   onTakeOut?: (what: Carried) => void
+  extra?: ReactNode
 }) {
   const { t } = useTranslation('solo')
   const { now, total } = turn.act
@@ -100,6 +102,7 @@ export function SoloHud({
             />
           </>
         )}
+        {extra}
         <Button variant="secondary" size="sm" onClick={() => setTuning(true)}>
           {t(soundOn ? 'tune.open' : 'tune.muted')}
         </Button>

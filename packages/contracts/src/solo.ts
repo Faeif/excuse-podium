@@ -16,6 +16,7 @@ import { StoryPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { AnswerTone, Staging, VoiceStaging } from './staging.ts'
+import { EndingKeepsake } from './storyExtras.ts'
 import { PlacedThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -264,6 +265,8 @@ export const SoloState = z
     version: StoryVersion.optional(),
     /** This one time of playing it, so that a creator can see where people stop. */
     play: z.uuid().optional(),
+    /** Signed token allowing an unauthenticated visitor to try the first scene. */
+    previewToken: z.string().max(400).optional(),
   })
   .strict()
 export type SoloState = z.infer<typeof SoloState>
@@ -492,6 +495,14 @@ export const SoloTurnResponse = z
     without: z.array(z.enum(['witness', 'bets'])).optional(),
     /** The story's own effects that these beats play. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
+    /** Set when a signed-out visitor is trying the first scene from a shareable link. */
+    preview: z
+      .object({
+        remaining: z.number().int().min(0).max(1),
+        requiresSignIn: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
     next: z.discriminatedUnion('kind', [
       z
         .object({
@@ -587,6 +598,8 @@ export const SoloTurnResponse = z
           total: z.number().int().positive().optional(),
           /** The player may take the story and change it into their own. */
           canRemix: z.literal(true).optional(),
+          /** Keepsake added to the player's trophy shelf for this ending. */
+          keepsake: EndingKeepsake.optional(),
           /** What leads on to another story. */
           leadsTo: z
             .object({

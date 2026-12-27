@@ -56,12 +56,28 @@ export function MadeStoryPage() {
 
 function MadeStory({ slug, story }: { slug: string; story: Poster }) {
   const { t } = useTranslation('create')
+  const [copied, setCopied] = useState(false)
+  const copyShare = () => {
+    const url = `${window.location.origin}/stories/${slug}/play`
+    navigator.clipboard
+      .writeText(url)
+      .then(() => {
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2500)
+      })
+      .catch(() => undefined)
+  }
   const links = (
     <>
       <SoloPlayLinks
         storyId={slug}
         after={story.part && { id: story.part.after, title: story.part.title }}
       />
+      {!story.adult && !story.part && (
+        <Button variant="secondary" size="lg" className="max-sm:w-full" onClick={copyShare}>
+          {t(copied ? 'preview.linkCopied' : 'preview.shareLink', { ns: 'solo' })}
+        </Button>
+      )}
       {story.party && (
         <Link
           href={`/room/new/setup?stage=${slug}`}

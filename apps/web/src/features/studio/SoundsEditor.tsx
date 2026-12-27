@@ -53,6 +53,14 @@ const GROUP_OF: Record<StageSoundId, 'phone' | 'home' | 'hit' | 'nature' | 'city
   gasp: 'show',
   rewind: 'show',
   fireworks: 'city',
+  heartbeat: 'show',
+  camera: 'phone',
+  snore: 'home',
+  cough: 'home',
+  meow: 'nature',
+  dog: 'nature',
+  typewriter: 'phone',
+  cheer: 'show',
 }
 const GROUPS = [...new Set(Object.values(GROUP_OF))]
 const POWERS = ['soft', 'normal', 'strong'] as const

@@ -263,6 +263,15 @@
       "1536": "files/backdrop/cinema@1536.webp"
     }
   },
+  "backdrop.cinema-screening": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/cinema-screening@768.webp",
+      "1536": "files/backdrop/cinema-screening@1536.webp"
+    }
+  },
   "backdrop.classroom-r301": {
     "kind": "backdrop",
     "width": 1536,
@@ -360,6 +369,15 @@
     "src": {
       "768": "files/backdrop/dental-clinic@768.webp",
       "1536": "files/backdrop/dental-clinic@1536.webp"
+    }
+  },
+  "backdrop.desert-island-camp": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/desert-island-camp@768.webp",
+      "1536": "files/backdrop/desert-island-camp@1536.webp"
     }
   },
   "backdrop.dorm-kitchen": {
@@ -614,6 +632,15 @@
       "1536": "files/backdrop/library@1536.webp"
     }
   },
+  "backdrop.live-news-studio": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/live-news-studio@768.webp",
+      "1536": "files/backdrop/live-news-studio@1536.webp"
+    }
+  },
   "backdrop.loy-krathong-river": {
     "kind": "backdrop",
     "width": 1536,
@@ -711,6 +738,15 @@
     "src": {
       "768": "files/backdrop/night-market@768.webp",
       "1536": "files/backdrop/night-market@1536.webp"
+    }
+  },
+  "backdrop.night-market-alley": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/night-market-alley@768.webp",
+      "1536": "files/backdrop/night-market-alley@1536.webp"
     }
   },
   "backdrop.night-train": {
@@ -2180,6 +2216,15 @@
       "1024": "files/character/glasses-guy@1024.webp"
     }
   },
+  "character.gym-coach": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gym-coach@512.webp",
+      "1024": "files/character/gym-coach@1024.webp"
+    }
+  },
   "character.head-nurse": {
     "kind": "character",
     "width": 1024,
@@ -2214,6 +2259,24 @@
     "src": {
       "512": "files/character/moto-rider@512.webp",
       "1024": "files/character/moto-rider@1024.webp"
+    }
+  },
+  "character.news-anchor": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/news-anchor@512.webp",
+      "1024": "files/character/news-anchor@1024.webp"
+    }
+  },
+  "character.pharmacist": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/pharmacist@512.webp",
+      "1024": "files/character/pharmacist@1024.webp"
     }
   },
   "character.sergeant": {
@@ -2268,6 +2331,15 @@
     "src": {
       "512": "files/character/teacher@512.webp",
       "1024": "files/character/teacher@1024.webp"
+    }
+  },
+  "character.tuk-tuk-driver": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/tuk-tuk-driver@512.webp",
+      "1024": "files/character/tuk-tuk-driver@1024.webp"
     }
   },
   "coin.legend-149": {
@@ -2450,6 +2522,15 @@
       "371": "files/prop/ballot-box@371.webp"
     }
   },
+  "prop.bamboo-ladle": {
+    "kind": "prop",
+    "width": 264,
+    "height": 275,
+    "src": {
+      "160": "files/prop/bamboo-ladle@160.webp",
+      "264": "files/prop/bamboo-ladle@264.webp"
+    }
+  },
   "prop.bed": {
     "kind": "prop",
     "width": 427,
@@ -2531,6 +2612,15 @@
       "460": "files/prop/bouquet@460.webp"
     }
   },
+  "prop.boxing-gloves": {
+    "kind": "prop",
+    "width": 280,
+    "height": 285,
+    "src": {
+      "160": "files/prop/boxing-gloves@160.webp",
+      "280": "files/prop/boxing-gloves@280.webp"
+    }
+  },
   "prop.buzzer": {
     "kind": "prop",
     "width": 395,
@@ -2601,6 +2691,24 @@
     "src": {
       "160": "files/prop/cash-box@160.webp",
       "384": "files/prop/cash-box@384.webp"
+    }
+  },
+  "prop.cassette-tape": {
+    "kind": "prop",
+    "width": 280,
+    "height": 210,
+    "src": {
+      "160": "files/prop/cassette-tape@160.webp",
+      "280": "files/prop/cassette-tape@280.webp"
+    }
+  },
+  "prop.cat-tote": {
+    "kind": "prop",
+    "width": 229,
+    "height": 287,
+    "src": {
+      "160": "files/prop/cat-tote@160.webp",
+      "229": "files/prop/cat-tote@229.webp"
     }
   },
   "prop.cctv-monitor": {
@@ -2729,6 +2837,15 @@
       "261": "files/prop/curtain-red@261.webp"
     }
   },
+  "prop.dart-blunt": {
+    "kind": "prop",
+    "width": 254,
+    "height": 264,
+    "src": {
+      "160": "files/prop/dart-blunt@160.webp",
+      "254": "files/prop/dart-blunt@254.webp"
+    }
+  },
   "prop.desk": {
     "kind": "prop",
     "width": 449,
@@ -2855,6 +2972,15 @@
       "213": "files/prop/electric-fan@213.webp"
     }
   },
+  "prop.elephant-hat": {
+    "kind": "prop",
+    "width": 334,
+    "height": 248,
+    "src": {
+      "160": "files/prop/elephant-hat@160.webp",
+      "334": "files/prop/elephant-hat@334.webp"
+    }
+  },
   "prop.elevator-buttons": {
     "kind": "prop",
     "width": 146,
@@ -2951,6 +3077,24 @@
     "src": {
       "160": "files/prop/flip-flop@160.webp",
       "428": "files/prop/flip-flop@428.webp"
+    }
+  },
+  "prop.floss-box": {
+    "kind": "prop",
+    "width": 219,
+    "height": 235,
+    "src": {
+      "160": "files/prop/floss-box@160.webp",
+      "219": "files/prop/floss-box@219.webp"
+    }
+  },
+  "prop.folding-fan": {
+    "kind": "prop",
+    "width": 323,
+    "height": 286,
+    "src": {
+      "160": "files/prop/folding-fan@160.webp",
+      "323": "files/prop/folding-fan@323.webp"
     }
   },
   "prop.food-cart": {
@@ -3077,6 +3221,33 @@
     "src": {
       "160": "files/prop/gloves-black@160.webp",
       "410": "files/prop/gloves-black@410.webp"
+    }
+  },
+  "prop.gold-star-mug": {
+    "kind": "prop",
+    "width": 235,
+    "height": 229,
+    "src": {
+      "160": "files/prop/gold-star-mug@160.webp",
+      "235": "files/prop/gold-star-mug@235.webp"
+    }
+  },
+  "prop.golden-trophy": {
+    "kind": "prop",
+    "width": 247,
+    "height": 294,
+    "src": {
+      "160": "files/prop/golden-trophy@160.webp",
+      "247": "files/prop/golden-trophy@247.webp"
+    }
+  },
+  "prop.green-cream-tube": {
+    "kind": "prop",
+    "width": 264,
+    "height": 257,
+    "src": {
+      "160": "files/prop/green-cream-tube@160.webp",
+      "264": "files/prop/green-cream-tube@264.webp"
     }
   },
   "prop.hand-bell": {
@@ -3326,6 +3497,15 @@
     "src": {
       "160": "files/prop/measuring-tape@160.webp",
       "461": "files/prop/measuring-tape@461.webp"
+    }
+  },
+  "prop.meatball-skewer": {
+    "kind": "prop",
+    "width": 267,
+    "height": 293,
+    "src": {
+      "160": "files/prop/meatball-skewer@160.webp",
+      "267": "files/prop/meatball-skewer@267.webp"
     }
   },
   "prop.megaphone": {
@@ -3598,6 +3778,14 @@
       "428": "files/prop/pinboard@428.webp"
     }
   },
+  "prop.pink-lighter": {
+    "kind": "prop",
+    "width": 98,
+    "height": 276,
+    "src": {
+      "98": "files/prop/pink-lighter@98.webp"
+    }
+  },
   "prop.plastic-stool": {
     "kind": "prop",
     "width": 245,
@@ -3614,6 +3802,15 @@
     "src": {
       "160": "files/prop/pocket-watch@160.webp",
       "414": "files/prop/pocket-watch@414.webp"
+    }
+  },
+  "prop.pomelo": {
+    "kind": "prop",
+    "width": 246,
+    "height": 274,
+    "src": {
+      "160": "files/prop/pomelo@160.webp",
+      "246": "files/prop/pomelo@246.webp"
     }
   },
   "prop.postcard": {
@@ -3641,6 +3838,15 @@
     "src": {
       "160": "files/prop/printer@160.webp",
       "289": "files/prop/printer@289.webp"
+    }
+  },
+  "prop.raffle-ticket": {
+    "kind": "prop",
+    "width": 260,
+    "height": 206,
+    "src": {
+      "160": "files/prop/raffle-ticket@160.webp",
+      "260": "files/prop/raffle-ticket@260.webp"
     }
   },
   "prop.ray-gun": {
@@ -3875,6 +4081,15 @@
     "src": {
       "160": "files/prop/shredded-paper@160.webp",
       "393": "files/prop/shredded-paper@393.webp"
+    }
+  },
+  "prop.silver-bowl": {
+    "kind": "prop",
+    "width": 274,
+    "height": 226,
+    "src": {
+      "160": "files/prop/silver-bowl@160.webp",
+      "274": "files/prop/silver-bowl@274.webp"
     }
   },
   "prop.sock-odd": {
@@ -4209,6 +4424,15 @@
       "438": "files/prop/wheelchair@438.webp"
     }
   },
+  "prop.wristband": {
+    "kind": "prop",
+    "width": 250,
+    "height": 177,
+    "src": {
+      "160": "files/prop/wristband@160.webp",
+      "250": "files/prop/wristband@250.webp"
+    }
+  },
   "prop.wristwatch-broken": {
     "kind": "prop",
     "width": 432,
@@ -4225,6 +4449,15 @@
     "src": {
       "160": "files/prop/xray@160.webp",
       "342": "files/prop/xray@342.webp"
+    }
+  },
+  "prop.yellow-card": {
+    "kind": "prop",
+    "width": 255,
+    "height": 278,
+    "src": {
+      "160": "files/prop/yellow-card@160.webp",
+      "255": "files/prop/yellow-card@255.webp"
     }
   },
   "sticker.bell": {

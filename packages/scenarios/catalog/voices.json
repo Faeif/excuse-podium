@@ -468,6 +468,26 @@
       "voice": "Matthias",
       "gender": "male",
       "manner": "calm"
+    },
+    "character.pharmacist": {
+      "voice": "Linh",
+      "gender": "female",
+      "manner": "warm"
+    },
+    "character.gym-coach": {
+      "voice": "Kabir",
+      "gender": "male",
+      "manner": "excited"
+    },
+    "character.news-anchor": {
+      "voice": "Victoria",
+      "gender": "female",
+      "manner": "serious"
+    },
+    "character.tuk-tuk-driver": {
+      "voice": "Budi",
+      "gender": "male",
+      "manner": "playful"
     }
   }
 }

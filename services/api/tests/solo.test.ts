@@ -769,9 +769,27 @@ describe('written lines are spoken once and kept', () => {
 describe('who may play', () => {
   const start = { kind: 'start' }
 
-  test('a story needs an account, and so does everything in it that costs money', async () => {
+  test('a guest can preview only the first scene, while continuing and paid extras need an account', async () => {
     const app = buildApp({}, undefined, GUEST)
-    expect((await post(start, EPISODE, 'th', app)).status).toBe(401)
+    const firstRes = await post(start, EPISODE, 'th', app)
+    expect(firstRes.status).toBe(200)
+    const first = SoloTurnResponse.parse(await firstRes.json())
+    expect(first.preview).toEqual({ remaining: 1 })
+    expect(first.state.previewToken).toBeTruthy()
+    const option = first.next.kind === 'answer' ? (first.next.options[0]?.index ?? 0) : 0
+    const secondRes = await post({ kind: 'choice', state: first.state, option }, EPISODE, 'th', app)
+    expect(secondRes.status).toBe(200)
+    const second = SoloTurnResponse.parse(await secondRes.json())
+    expect(second.preview).toEqual({ remaining: 0, requiresSignIn: true })
+    expect(second.state.previewToken).toBeUndefined()
+    // Continuing past the 1st-scene preview requires signing in
+    const thirdRes = await post(
+      { kind: 'choice', state: second.state, option: 0 },
+      EPISODE,
+      'th',
+      app,
+    )
+    expect(thirdRes.status).toBe(401)
     for (const [path, body] of [
       ['mic', { locale: 'th' }],
       ['chat', {}],

@@ -3,6 +3,7 @@ import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { AnswerTone, Staging } from './staging.ts'
+import { EndingKeepsake } from './storyExtras.ts'
 import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -193,6 +194,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       tone: z.enum(['good', 'bad', 'funny', 'secret']),
       title: Label,
       text: Line,
+      keepsake: EndingKeepsake.optional(),
     })
     .strict(),
 ])

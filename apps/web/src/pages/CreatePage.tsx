@@ -5,6 +5,7 @@ import { Link, Redirect, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { stagesIn } from '../content.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
+import { WeeklyPromptBanner } from '../features/community/WeeklyPromptBanner.tsx'
 import { useChatModels } from '../features/story-chat/chatApi.ts'
 import { IdeaStart } from '../features/story-chat/IdeaStart.tsx'
 import { MyStories } from '../features/studio/MyStories.tsx'
@@ -50,6 +51,7 @@ export function CreatePage() {
         >
           <Sticker id="sticker.clapper" size="lg" />
         </Door>
+        <WeeklyPromptBanner />
         {session?.user && (
           <>
             <MyStories />

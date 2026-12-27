@@ -36,6 +36,10 @@ const SharedEpisodePage = lazyPage(
 const StoryDetailPage = lazyPage('StoryDetailPage', () => import('../pages/StoryDetailPage.tsx'))
 const CasePage = lazyPage('CasePage', () => import('../pages/CasePage.tsx'))
 const SoloPlayPage = lazyPage('SoloPlayPage', () => import('../pages/SoloPlayPage.tsx'))
+const TrophiesPage = lazyPage('TrophiesPage', () => import('../pages/TrophiesPage.tsx'))
+const InboxPage = lazyPage('InboxPage', () => import('../pages/InboxPage.tsx'))
+const ChallengePage = lazyPage('ChallengePage', () => import('../pages/ChallengePage.tsx'))
+const SoloWatchPage = lazyPage('SoloWatchPage', () => import('../pages/SoloWatchPage.tsx'))
 const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
   : null
@@ -63,6 +67,10 @@ export function AppRouter() {
         <Route path="/stories/:id" component={StoryDetailPage} />
         <Route path="/cases/:id" component={CasePage} />
         <Route path="/stories/:id/play" component={SoloPlayPage} />
+        <Route path="/trophies" component={TrophiesPage} />
+        <Route path="/inbox" component={InboxPage} />
+        <Route path="/challenge/:id" component={ChallengePage} />
+        <Route path="/watch/:code" component={SoloWatchPage} />
         <Route path="/shared/:slug" component={SharedEpisodePage} />
         <Route path="/s/:slug" component={MadeStoryPage} />
         <Route path="/community" component={CommunityPage} />

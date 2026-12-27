@@ -111,7 +111,7 @@ export const STORY_TOOLS = {
       'tagline is one line under the title; synopsis says in two to four sentences what the player is caught in, without giving an ending away. mood and genre say where it is found. cover is the picture on its card: who (id of a character), pose (their expression) and backdrop; what it leaves out comes from the first scene.',
       'words: must help an excuse, banned hurt it.',
       'rules: judge, rounds and strictness say how hard it is to talk somebody round. witness lets the player ask somebody on stage to back them up, bets lets the cast bet on them in a group chat; both are on unless you say false. stake is what they bet.',
-      'helper is the id of a character whom a player who is stuck can call while looking around a place; what they say then is the tip of a thing.',
+      'helper is the id of a character whom a player who is stuck can call while looking around a place; what they say then is the tip of a thing. promptWeek tags this story for the active weekly writing prompt (YYYY-Www).',
     ].join(' '),
     input: z
       .object({
@@ -124,6 +124,7 @@ export const STORY_TOOLS = {
         words: StoryWords.optional(),
         rules: StoryRules.optional(),
         helper: shape.helper,
+        promptWeek: shape.promptWeek,
       })
       .strict(),
     target: () => ({ part: 'story', id: 'story' }),
@@ -308,7 +309,7 @@ export const STORY_TOOLS = {
   }),
   put_ending: tool({
     description:
-      'Add an ending, or replace the one with the same id. Endings are tried from first to last, and the first that fits wins. The last one catches everyone, so its `when` is dropped. A new ending is tried before the others, so it needs a `when`; to change what everyone else gets, replace the last one.',
+      'Add an ending, or replace the one with the same id. Endings are tried from first to last, and the first that fits wins. The last one catches everyone, so its `when` is dropped. A new ending is tried before the others, so it needs a `when`; to change what everyone else gets, replace the last one. Optional `keepsake: { asset, name }` sets the trophy shelf item for this ending.',
     input: EndingWords,
     target: ({ id }) => ({ part: 'ending', id }),
     refuse: ({ endings }, { id, when }) => {
@@ -479,14 +480,15 @@ export function runStoryTool(
   const next = CreatedStory.safeParse(run(story, data))
   if (!next.success) return no(whatIsWrong(next.error))
   const picture = pictureOf(next.data, target)
-  const { clip, stage, thing, phone } = data as {
+  const { clip, stage, thing, phone, keepsake } = data as {
     phone?: StoryItem['phone']
     clip?: string
     stage?: Staging
     thing?: StoryThing
+    keepsake?: { asset: string }
   }
   const onPhone = thing?.phone ?? phone
-  const wanted = [picture, ...(onPhone ? picturesOnPhone(onPhone) : [])]
+  const wanted = [picture, keepsake?.asset, ...(onPhone ? picturesOnPhone(onPhone) : [])]
   const missing = wanted.find((id) => id && !limits.hasPicture(id))
   if (missing) return no(`there is no picture called ${missing}`)
   if (stage?.show && !limits.hasPicture(stage.show))

@@ -571,5 +571,35 @@
     "prop.karaoke-machine",
     "prop.dumbbell",
     "prop.fish-tank"
-  ]
+  ],
+  "281de43a42185a820b3e98b13a9f5161e5e7fb92": [
+    "prop.gold-star-mug",
+    "prop.green-cream-tube",
+    "prop.pink-lighter",
+    "prop.cassette-tape",
+    "prop.elephant-hat",
+    "prop.pomelo",
+    "prop.yellow-card",
+    "prop.silver-bowl",
+    "prop.folding-fan"
+  ],
+  "e3696627b0b4336847e92782879189e31bf1f851": [
+    "prop.cat-tote",
+    "prop.meatball-skewer",
+    "prop.raffle-ticket",
+    "prop.boxing-gloves",
+    "prop.floss-box",
+    "prop.wristband",
+    "prop.bamboo-ladle",
+    "prop.dart-blunt",
+    "prop.golden-trophy"
+  ],
+  "01e09483ed69b71a90347a07f03e271005e13c19": "backdrop.night-market-alley",
+  "4cd6e51cbfde025e4bb39cc492f01ed5b6dacc58": "backdrop.desert-island-camp",
+  "7a8b96a58c148770392b1753a173cced3a89b953": "backdrop.live-news-studio",
+  "1b8e272a90a5b531b9ea62303fb4c1802347813a": "backdrop.cinema-screening",
+  "58e43edef389671c1d34cff0053fdd5d498bdc76": "character.pharmacist",
+  "1b4b4e3cb5588994cb82720ec5d2a4ee75a9e339": "character.gym-coach",
+  "2cf9c7001c0226d9cbf869b3d394edd36d846a0b": "character.news-anchor",
+  "adc56389da490d30f0aac6545cbd4ec44b713388": "character.tuk-tuk-driver"
 }
