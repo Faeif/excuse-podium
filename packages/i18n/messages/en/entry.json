@@ -103,7 +103,10 @@
     "rateLimit": "Please wait before creating another room.",
     "configError": "Play modes could not be loaded.",
     "locale": "Room language",
-    "auth": "Sign in before opening a room"
+    "auth": "Sign in free to open a room — includes +100 Play Bonus & 2 free rooms/day",
+    "guestHint": "Hosting requires a free sign-in · friends can join by code without signing in",
+    "quota": "You've used today's 2 free rooms · Top up (10 coins/room) or get Front-Row Pass for unlimited hosting",
+    "quotaCta": "View Pass / Get Coins"
   },
   "flow": {
     "title": "Arrange the show yourself",

@@ -4,6 +4,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import type { DailyCaps } from './adapters/dailyCaps.ts'
+import type { UserDailyQuotaStore } from './adapters/dailyQuotas.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
 import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { storyProgress } from './adapters/storyProgress.ts'
@@ -12,6 +13,7 @@ import { forgetVoice } from './domain/clonedVoices.ts'
 import { createDrawer } from './domain/drawer.ts'
 import { createFilmer } from './domain/filmer.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
+import { InMemoryLiveMeterLeaseStore, type LiveMeterLeaseStore } from './domain/liveTalk.ts'
 import { clearClips } from './domain/ownClips.ts'
 import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
@@ -68,6 +70,8 @@ export type AppDeps = {
   fetchFn?: typeof fetch
   chatPurse?: ChatPurse
   dailyCaps?: DailyCaps
+  userQuotas?: UserDailyQuotaStore
+  liveMeterLeases?: LiveMeterLeaseStore
   /** Where people's own pictures are kept. The bucket, unless a test brings its own. */
   files?: FileStore
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
@@ -188,9 +192,11 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     ...deps.voiceClone,
   })
+  const liveMeterLeases = deps.liveMeterLeases ?? new InMemoryLiveMeterLeaseStore()
   registerBillingRoutes(app, {
     env: deps.env,
     fetchFn: deps.fetchFn,
+    liveMeterLeases,
     ...deps.billing,
   })
   registerCatalogRoutes(app)
@@ -256,6 +262,8 @@ export function createApp(deps: AppDeps) {
     created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
     progress,
     dailyCaps: deps.dailyCaps,
+    walletStore,
+    userQuotas: deps.userQuotas,
   })
   registerStoryExtrasRoutes(app, {
     env: deps.env,
@@ -313,6 +321,8 @@ export function createApp(deps: AppDeps) {
   registerLiveTalkRoutes(app, {
     env: deps.env,
     walletStore: deps.billing?.walletStore,
+    getAuthUserId: getUserId,
+    liveMeterLeases,
     fetchFn: deps.fetchFn,
     ...deps.liveTalk,
     isPlayerRevoked: sharedIsPlayerRevoked,
@@ -334,6 +344,8 @@ export function createApp(deps: AppDeps) {
     }
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
+      walletStore,
+      userQuotas: deps.userQuotas,
       ...(pool && {
         findEpisode: (slug: string) => findPublishedEpisode(pool, slug),
         findStory: (slug: string) => findPartyStory(pool, slug),

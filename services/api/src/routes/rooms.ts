@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
@@ -24,8 +24,10 @@ import {
 } from '@ep/contracts'
 import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
+import type { UserDailyQuotaStore } from '../adapters/dailyQuotas.ts'
 import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
+import { COIN_COSTS, FREE_ROOMS_PER_DAY, type WalletStore } from '../domain/billing.ts'
 import { prepareDisplayName } from '../domain/displayName.ts'
 import { isFull, withFreedSeats } from '../domain/roomPeople.ts'
 import { openStory, type StoryMaps } from '../domain/roomStory.ts'
@@ -51,6 +53,8 @@ export type RoomRouteDeps = {
   findEpisode?: (shareSlug: string) => Promise<CustomEpisode | null>
   findStory?: (slug: string) => Promise<PartyStory | null>
   storyMaps?: StoryMaps
+  walletStore?: WalletStore | undefined
+  userQuotas?: UserDailyQuotaStore | undefined
 }
 
 const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
@@ -244,6 +248,42 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     }
     const parsed = CreateRoomRequest.safeParse(rawBody)
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    if (deps.walletStore && deps.userQuotas) {
+      const wallet = await deps.walletStore.getOrInitWallet(hostSession.userId)
+      const hasUnlimitedPass = wallet.passActiveUntil !== null || wallet.creatorActiveUntil !== null
+      if (!hasUnlimitedPass) {
+        const freeSlot = await deps.userQuotas.consumeFreeSlot(
+          hostSession.userId,
+          'host_room',
+          FREE_ROOMS_PER_DAY,
+        )
+        if (!freeSlot) {
+          const clientKey = c.req.header('x-idempotency-key')?.trim()
+          const spend = await deps.walletStore.spendCoins({
+            userId: hostSession.userId,
+            amount: COIN_COSTS.partyRoom,
+            reason: 'party_room',
+            idempotencyKey: clientKey
+              ? `room:${hostSession.userId}:${clientKey}`
+              : `room:${hostSession.userId}:${randomUUID()}`,
+            refId: parsed.data.stageId,
+          })
+          if (!spend.ok) {
+            return c.json(
+              {
+                error: 'QUOTA_EXCEEDED',
+                requiredCoins: COIN_COSTS.partyRoom,
+                freeDailyLimit: FREE_ROOMS_PER_DAY,
+                wallet: spend.wallet,
+              },
+              402,
+            )
+          }
+        }
+      }
+    }
+
     const created = loadOfficialStageIds().has(parsed.data.stageId)
       ? null
       : await loadCreatedEpisode(deps, parsed.data.stageId, parsed.data.locale)

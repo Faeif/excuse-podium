@@ -17,6 +17,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import { stagesIn, stageViewFor } from '../../content.ts'
+import { useSession } from '../../lib/auth-client.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { DoorSettings } from '../apart/DoorSettings.tsx'
 import { loginPath } from '../entry/returnPath.ts'
@@ -32,7 +33,7 @@ import { usePlayModes } from './usePlayModes.ts'
 type RoomPlayMode = Exclude<PlayMode, 'solo'>
 const ROOM_MODES: readonly RoomPlayMode[] = ['online', 'party']
 const NOTICE = 'rounded-md border-2 border-marquee bg-ink p-3 font-display text-label font-bold'
-type SubmitState = 'idle' | 'pending' | 'auth' | 'rateLimit' | 'failed' | 'unknown'
+type SubmitState = 'idle' | 'pending' | 'auth' | 'quota' | 'rateLimit' | 'failed' | 'unknown'
 
 type Choice<T extends string> = { value: T; label: string }
 function SettingRow<T extends string>({
@@ -277,6 +278,7 @@ export function RoomSetup({
       setFormat('classic')
     }
   }
+  const { data: session, isPending: sessionPending } = useSession()
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -385,6 +387,17 @@ export function RoomSetup({
               {t('setup.configError', { ns: 'entry' })}
             </p>
           )}
+          {!sessionPending && !session?.user && status !== 'auth' && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border-2 border-cream/20 bg-ink-soft px-3 py-2 text-caption text-cream-dim">
+              <span>{t('setup.guestHint', { ns: 'entry' })}</span>
+              <Link
+                href={loginPath(window.location.pathname + window.location.search)}
+                className="font-display font-bold text-marquee hover:underline"
+              >
+                {t('home.signIn', { ns: 'entry' })}
+              </Link>
+            </div>
+          )}
           {status === 'auth' && (
             <div
               role="alert"
@@ -398,6 +411,19 @@ export function RoomSetup({
                 className={buttonClass('primary')}
               >
                 {t('home.signIn', { ns: 'entry' })}
+              </Link>
+            </div>
+          )}
+          {status === 'quota' && (
+            <div
+              role="alert"
+              className={`${NOTICE} flex flex-wrap items-center justify-between gap-3`}
+            >
+              <p className="font-display text-label font-bold">
+                {t('setup.quota', { ns: 'entry' })}
+              </p>
+              <Link href="/settings?tab=plan" className={buttonClass('primary')}>
+                {t('setup.quotaCta', { ns: 'entry' })}
               </Link>
             </div>
           )}

@@ -12,8 +12,11 @@ import {
   costForSpendAction,
   DAILY_CHECKIN_COINS,
   DAY7_STREAK_BONUS_COINS,
+  FREE_ROOMS_PER_DAY,
+  FREE_SOLO_AI_TURNS_PER_DAY,
   getCoinPack,
   InMemoryWalletStore,
+  MAX_PROMO_BALANCE,
   PackId,
   RedeemPromoRequestSchema,
   resolveCheckoutPaymentMethods,
@@ -22,6 +25,7 @@ import {
   verifyStripeWebhookSignature,
   type WalletStore,
 } from '../domain/billing.ts'
+import { LIVEKIT_METER_LEASE_TTL_SECONDS, type LiveMeterLeaseStore } from '../domain/liveTalk.ts'
 import { isStepUp } from '../domain/plan.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { getPublicStageLore } from '../domain/stageLore.ts'
@@ -32,6 +36,7 @@ import { AppError } from '../lib/errors.ts'
 export type BillingRouteDeps = {
   env: ApiEnv
   walletStore?: WalletStore
+  liveMeterLeases?: LiveMeterLeaseStore
   getAuthUserId?: (req: Request) => Promise<string | null>
   fetchFn?: typeof fetch
   checkoutLimiter?: SlidingWindowLimiter
@@ -89,6 +94,11 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
       currency,
       stripeConfigured,
       costs: COIN_COSTS,
+      promoCap: MAX_PROMO_BALANCE,
+      dailyFreeQuotas: {
+        hostRooms: FREE_ROOMS_PER_DAY,
+        soloAiTurns: FREE_SOLO_AI_TURNS_PER_DAY,
+      },
       checkin: { dailyCoins: DAILY_CHECKIN_COINS, day7BonusCoins: DAY7_STREAK_BONUS_COINS },
       firstTopupAvailable: wallet ? wallet.firstTopupAvailable : true,
       vipTiers: VIP_TIERS,
@@ -185,6 +195,9 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
         },
         402,
       )
+    }
+    if (parsed.data.action === 'live_voice_12s' && parsed.data.refId && deps.liveMeterLeases) {
+      await deps.liveMeterLeases.grant(parsed.data.refId, userId, LIVEKIT_METER_LEASE_TTL_SECONDS)
     }
     return c.json({
       ok: true,

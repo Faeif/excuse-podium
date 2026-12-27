@@ -94,6 +94,9 @@ for (const [size, width, height] of [
     await page.route('**/api/billing/catalog*', (r) => r.fulfill({ json: CATALOG }))
     const shop = await openShop(page)
     await expect(shop.getByText('1240')).toBeVisible()
+    await expect(shop.getByText('Gold Coins', { exact: true })).toBeVisible()
+    await expect(shop.getByText('Play Bonus', { exact: true })).toBeVisible()
+    await expect(shop.getByText('AI Trial', { exact: true })).toBeVisible()
     await expect(shop.getByText('229 / 299', { exact: false })).toBeVisible()
     await expect(shop.getByRole('button', { name: /149.*950|950.*149/ }).last()).toBeInViewport({
       ratio: 1,

@@ -6,6 +6,8 @@ import { normalizePromoCode } from './storyFormat.ts'
 export const WELCOME_PROMO_COINS = 100
 /** Coins for the story AI that everyone gets once. Keep in step with migration 007. */
 export const AI_TRIAL_COINS = 20
+/** Hard ceiling on promotional play-bonus balance to prevent infinite check-in/promo hoarding. */
+export const MAX_PROMO_BALANCE = 200
 /** A hold this old belongs to an answer that never got to its end, so it is given back. */
 export const LOST_HOLD_MS = 15 * 60_000
 export const DAILY_CHECKIN_COINS = 20
@@ -14,15 +16,58 @@ export const PASS_DAILY_BONUS_COINS = 15
 export const PROMO_COINS_TTL_DAYS = 7
 export const VIP_ACTIVE_DAYS = 30
 export const VIP_RENEW_MIN_POINTS = 39
+export const FREE_ROOMS_PER_DAY = 2
+export const FREE_SOLO_AI_TURNS_PER_DAY = 15
 
 export const COIN_COSTS = {
   liveVoiceTick12s: 2,
   liveVoicePerMin: 10,
   voiceNote: 2,
-  stageGen: 5,
   voiceClone: 50,
-  partyGame: 15,
+  partyRoom: 10,
+  soloAi: 5,
 } as const
+
+/** Room-scoped anonymous guest players never receive free welcome/trial coins (prevents multi-room farming). */
+export function isAnonymousWalletUser(userId: string): boolean {
+  return userId.startsWith('player:')
+}
+
+/**
+ * Adds promotional play-bonus coins with a hard wallet cap and non-rolling expiry:
+ * if unexpired promo coins already exist, keep their earlier expiry instead of extending them forever.
+ */
+export function applyPromoGrant(params: {
+  currentPromo: number
+  currentExpiresAtMs: number | null
+  grant: number
+  nowMs: number
+  ttlDays?: number
+  cap?: number
+  bypassCap?: boolean
+}): { nextPromo: number; actualAward: number; nextExpiresAtMs: number | null } {
+  const grant = Math.max(0, Math.floor(params.grant))
+  if (grant <= 0) {
+    return {
+      nextPromo: params.currentPromo,
+      actualAward: 0,
+      nextExpiresAtMs: params.currentExpiresAtMs,
+    }
+  }
+  const effectiveCap = params.bypassCap
+    ? Number.MAX_SAFE_INTEGER
+    : (params.cap ?? MAX_PROMO_BALANCE)
+  const nextPromo = Math.min(effectiveCap, params.currentPromo + grant)
+  const actualAward = Math.max(0, nextPromo - params.currentPromo)
+  const hasActiveWindow =
+    params.currentPromo > 0 &&
+    params.currentExpiresAtMs !== null &&
+    params.currentExpiresAtMs > params.nowMs
+  const freshExpiresAtMs = params.nowMs + (params.ttlDays ?? PROMO_COINS_TTL_DAYS) * 86_400_000
+  const nextExpiresAtMs =
+    nextPromo > 0 ? (hasActiveWindow ? params.currentExpiresAtMs : freshExpiresAtMs) : null
+  return { nextPromo, actualAward, nextExpiresAtMs }
+}
 
 export const BillingCurrency = z.enum(['thb', 'usd'])
 export type BillingCurrency = z.infer<typeof BillingCurrency>
@@ -444,6 +489,8 @@ export interface SpendCoinsInput {
 export interface SpendCoinsResult {
   ok: boolean
   alreadyProcessed: boolean
+  spentPaid?: number
+  spentPromo?: number
   wallet: WalletSnapshot
 }
 
@@ -452,6 +499,8 @@ export interface CreditCoinsInput {
   paidDelta?: number
   promoDelta?: number
   promoTtlDays?: number
+  /** Refunds restore exact spent promo coins without clipping against MAX_PROMO_BALANCE. */
+  isRefund?: boolean
   reason: string
   idempotencyKey: string
   refId?: string | null
@@ -622,12 +671,15 @@ export class InMemoryWalletStore implements WalletStore {
       this.expirePromo(existing, now.getTime())
       return existing
     }
-    const expiresAtMs = now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000
+    const isAnon = isAnonymousWalletUser(userId)
+    const initialPromo = isAnon ? 0 : WELCOME_PROMO_COINS
+    const initialTrial = isAnon ? 0 : AI_TRIAL_COINS
+    const expiresAtMs = initialPromo > 0 ? now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000 : null
     const row: MemoryWalletRow = {
       userId,
       paidBalance: 0,
-      promoBalance: WELCOME_PROMO_COINS,
-      aiTrialBalance: AI_TRIAL_COINS,
+      promoBalance: initialPromo,
+      aiTrialBalance: initialTrial,
       promoExpiresAtMs: expiresAtMs,
       firstTopupClaimed: false,
       lastCheckinDate: null,
@@ -639,16 +691,19 @@ export class InMemoryWalletStore implements WalletStore {
       vipLevel: 0,
       vipActiveUntilMs: null,
       freeVoiceClonesRemaining: 0,
-      ledger: [
-        {
-          id: randomUUID(),
-          deltaPaid: 0,
-          deltaPromo: WELCOME_PROMO_COINS,
-          reason: 'welcome_trial',
-          refId: null,
-          createdAt: now.toISOString(),
-        },
-      ],
+      ledger:
+        initialPromo > 0
+          ? [
+              {
+                id: randomUUID(),
+                deltaPaid: 0,
+                deltaPromo: initialPromo,
+                reason: 'welcome_trial',
+                refId: null,
+                createdAt: now.toISOString(),
+              },
+            ]
+          : [],
     }
     this.accounts.set(userId, row)
     this.seenKeys.add(`welcome:${userId}`)
@@ -753,22 +808,29 @@ export class InMemoryWalletStore implements WalletStore {
     const bonusPct = snapBefore.vip.perks.checkinBonusPct
     const award = Math.round(baseAward * (1 + bonusPct / 100))
 
+    const grant = applyPromoGrant({
+      currentPromo: row.promoBalance,
+      currentExpiresAtMs: row.promoExpiresAtMs,
+      grant: award,
+      nowMs: now.getTime(),
+    })
+
     this.seenKeys.add(idemKey)
-    row.promoBalance += award
-    row.promoExpiresAtMs = now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000
+    row.promoBalance = grant.nextPromo
+    row.promoExpiresAtMs = grant.nextExpiresAtMs
     row.lastCheckinDate = today
     row.checkinStreak = nextStreak
     row.ledger.unshift({
       id: randomUUID(),
       deltaPaid: 0,
-      deltaPromo: award,
+      deltaPromo: grant.actualAward,
       reason: isDay7Bonus ? 'daily_checkin_day7' : 'daily_checkin',
       refId: today,
       createdAt: now.toISOString(),
     })
     return {
       claimed: true,
-      coinsAwarded: award,
+      coinsAwarded: grant.actualAward,
       streak: nextStreak,
       isDay7Bonus,
       wallet: this.toSnapshot(row, now),
@@ -822,17 +884,30 @@ export class InMemoryWalletStore implements WalletStore {
   async spendCoins(input: SpendCoinsInput, now = new Date()): Promise<SpendCoinsResult> {
     const row = this.ensureAccount(input.userId, now)
     if (this.seenKeys.has(input.idempotencyKey)) {
-      return { ok: true, alreadyProcessed: true, wallet: this.toSnapshot(row, now) }
+      return {
+        ok: true,
+        alreadyProcessed: true,
+        spentPaid: 0,
+        spentPromo: 0,
+        wallet: this.toSnapshot(row, now),
+      }
     }
     const amount = Math.max(0, Math.floor(input.amount))
     const total = row.paidBalance + row.promoBalance
     if (total < amount) {
-      return { ok: false, alreadyProcessed: false, wallet: this.toSnapshot(row, now) }
+      return {
+        ok: false,
+        alreadyProcessed: false,
+        spentPaid: 0,
+        spentPromo: 0,
+        wallet: this.toSnapshot(row, now),
+      }
     }
     const fromPromo = Math.min(row.promoBalance, amount)
     const fromPaid = amount - fromPromo
     row.promoBalance -= fromPromo
     row.paidBalance -= fromPaid
+    if (row.promoBalance === 0) row.promoExpiresAtMs = null
     this.seenKeys.add(input.idempotencyKey)
     row.ledger.unshift({
       id: randomUUID(),
@@ -842,7 +917,13 @@ export class InMemoryWalletStore implements WalletStore {
       refId: input.refId ?? null,
       createdAt: now.toISOString(),
     })
-    return { ok: true, alreadyProcessed: false, wallet: this.toSnapshot(row, now) }
+    return {
+      ok: true,
+      alreadyProcessed: false,
+      spentPaid: fromPaid,
+      spentPromo: fromPromo,
+      wallet: this.toSnapshot(row, now),
+    }
   }
 
   async creditCoins(
@@ -856,10 +937,17 @@ export class InMemoryWalletStore implements WalletStore {
     const paidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
     const promoDelta = Math.max(0, Math.floor(input.promoDelta ?? 0))
     row.paidBalance += paidDelta
+    const grant = applyPromoGrant({
+      currentPromo: row.promoBalance,
+      currentExpiresAtMs: row.promoExpiresAtMs,
+      grant: promoDelta,
+      nowMs: now.getTime(),
+      ...(input.promoTtlDays !== undefined && { ttlDays: input.promoTtlDays }),
+      bypassCap: Boolean(input.isRefund),
+    })
     if (promoDelta > 0) {
-      row.promoBalance += promoDelta
-      row.promoExpiresAtMs =
-        now.getTime() + (input.promoTtlDays ?? PROMO_COINS_TTL_DAYS) * 86_400_000
+      row.promoBalance = grant.nextPromo
+      row.promoExpiresAtMs = grant.nextExpiresAtMs
     }
     if (input.markFirstTopupClaimed) {
       row.firstTopupClaimed = true
@@ -876,7 +964,7 @@ export class InMemoryWalletStore implements WalletStore {
     row.ledger.unshift({
       id: randomUUID(),
       deltaPaid: paidDelta,
-      deltaPromo: promoDelta,
+      deltaPromo: grant.actualAward,
       reason: input.reason,
       refId: input.refId ?? null,
       createdAt: now.toISOString(),
@@ -941,6 +1029,7 @@ export class InMemoryWalletStore implements WalletStore {
     }
     entry.uses += 1
     this.promoRedemptions.add(claimKey)
+    const beforePromo = row.promoBalance
     const credited = await this.creditCoins(
       {
         userId,
@@ -951,7 +1040,8 @@ export class InMemoryWalletStore implements WalletStore {
       },
       now,
     )
-    return { status: 'redeemed', code, coinsAwarded: entry.coins, wallet: credited.wallet }
+    const awarded = Math.max(0, credited.wallet.promoBalance - beforePromo)
+    return { status: 'redeemed', code, coinsAwarded: awarded, wallet: credited.wallet }
   }
 }
 
@@ -1012,7 +1102,7 @@ export const RedeemPromoRequestSchema = z
 
 export const SpendCoinsRequestSchema = z
   .object({
-    action: z.enum(['live_voice_12s', 'voice_note', 'stage_gen', 'voice_clone', 'party_game']),
+    action: z.enum(['live_voice_12s', 'voice_note', 'voice_clone']),
     idempotencyKey: z.string().trim().min(6).max(120),
     refId: z.string().trim().max(120).optional(),
   })
@@ -1026,11 +1116,7 @@ export function costForSpendAction(
       return COIN_COSTS.liveVoiceTick12s
     case 'voice_note':
       return COIN_COSTS.voiceNote
-    case 'stage_gen':
-      return COIN_COSTS.stageGen
     case 'voice_clone':
       return COIN_COSTS.voiceClone
-    case 'party_game':
-      return COIN_COSTS.partyGame
   }
 }

@@ -52,7 +52,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
   const { t, i18n } = useTranslation()
   const closeRef = useRef<HTMLButtonElement>(null)
   const [tab, setTab] = useState<'coins' | 'pass'>('coins')
-  const [selectedPackId, setSelectedPackId] = useState<PackId>('legend_149')
+  const [selectedPackId, setSelectedPackId] = useState<PackId | null>(null)
 
   useEffect(() => {
     if (!open) return
@@ -82,11 +82,13 @@ export function CoinShopModal(props: CoinShopModalProps) {
   const pass = packs.find((p) => p.mode === 'subscription')
 
   const selectedPack =
-    coinRows.find((p) => p.id === selectedPackId) ??
-    (firstTopup?.id === selectedPackId ? firstTopup : undefined) ??
+    (selectedPackId
+      ? (coinRows.find((p) => p.id === selectedPackId) ??
+        (firstTopup?.id === selectedPackId ? firstTopup : undefined))
+      : undefined) ??
+    firstTopup ??
     coinRows.find((p) => p.popular) ??
-    coinRows[0] ??
-    firstTopup
+    coinRows[0]
 
   if (!open) return null
 
@@ -190,49 +192,77 @@ export function CoinShopModal(props: CoinShopModalProps) {
           </button>
         )}
 
-        {/* Auth Prompt OR Compact Wallet + 1-Line Daily Check-in */}
+        {/* Auth Prompt OR Option A Split Wallet (Gold Coins vs Play Bonus vs AI Trial) + Daily Check-in */}
         {wallet ? (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border-2 border-ink-soft bg-ink-soft px-3 py-2">
-            <div className="flex items-center gap-2">
-              <Sticker id="coin.mic-39" size="sm" />
-              <span className="font-display text-lead font-black text-marquee tabular-nums">
-                {wallet.totalBalance}
-              </span>
-              {props.liveTalkEnabled && (
-                <span className="text-caption text-cream-dim">
-                  {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}
-                </span>
-              )}
+          <div className="flex flex-col gap-2 rounded-card border-2 border-ink-soft bg-ink-soft px-3 py-2">
+            <div className="grid grid-cols-3 gap-1.5 text-center">
+              <div className="rounded-md bg-ink px-2 py-1.5">
+                <p className="font-display text-micro font-extrabold text-marquee">
+                  {t('voice.billing.goldLabel')}
+                </p>
+                <p className="font-display text-lead font-black text-marquee tabular-nums">
+                  {wallet.paidBalance}
+                </p>
+                <p className="text-micro text-cream-dim">{t('voice.billing.goldScope')}</p>
+              </div>
+              <div className="rounded-md bg-ink px-2 py-1.5">
+                <p className="font-display text-micro font-extrabold text-saved">
+                  {t('voice.billing.playBonusLabel')}
+                </p>
+                <p className="font-display text-lead font-black text-saved tabular-nums">
+                  {wallet.promoBalance}
+                </p>
+                <p className="text-micro text-cream-dim">{t('voice.billing.playBonusScope')}</p>
+              </div>
+              <div className="rounded-md bg-ink px-2 py-1.5">
+                <p className="font-display text-micro font-extrabold text-cream">
+                  {t('voice.billing.aiTrialLabel')}
+                </p>
+                <p className="font-display text-lead font-black text-cream tabular-nums">
+                  {wallet.aiTrialBalance}
+                </p>
+                <p className="text-micro text-cream-dim">{t('voice.billing.aiTrialScope')}</p>
+              </div>
             </div>
-            <div className="flex items-center gap-1.5">
-              {wallet.vip?.canClaimPassDaily && props.onClaimPassDaily && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Sticker id="coin.mic-39" size="sm" />
+                {props.liveTalkEnabled && (
+                  <span className="text-caption text-cream-dim">
+                    {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5">
+                {wallet.vip?.canClaimPassDaily && props.onClaimPassDaily && (
+                  <button
+                    type="button"
+                    disabled={props.isClaimingPassDaily}
+                    onClick={() => {
+                      play('tap')
+                      props.onClaimPassDaily?.()
+                    }}
+                    className="min-h-11 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-caption font-extrabold text-cream"
+                  >
+                    {t('voice.billing.passDailyClaim')}
+                  </button>
+                )}
                 <button
                   type="button"
-                  disabled={props.isClaimingPassDaily}
+                  disabled={!wallet.canClaimDaily || props.isClaimingDaily}
                   onClick={() => {
                     play('tap')
-                    props.onClaimPassDaily?.()
+                    props.onClaimDaily()
                   }}
-                  className="min-h-11 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-caption font-extrabold text-cream"
+                  className="min-h-11 rounded-pill border-2 border-ink bg-saved px-3 py-1 font-display text-caption font-extrabold text-ink disabled:bg-ink disabled:text-cream-dim"
                 >
-                  {t('voice.billing.passDailyClaim')}
+                  {wallet.canClaimDaily
+                    ? t('voice.billing.checkinQuickBtn', {
+                        coins: catalog?.checkin.dailyCoins ?? 20,
+                      })
+                    : t('voice.billing.checkinClaimedShort')}
                 </button>
-              )}
-              <button
-                type="button"
-                disabled={!wallet.canClaimDaily || props.isClaimingDaily}
-                onClick={() => {
-                  play('tap')
-                  props.onClaimDaily()
-                }}
-                className="min-h-11 rounded-pill border-2 border-ink bg-saved px-3 py-1 font-display text-caption font-extrabold text-ink disabled:bg-ink disabled:text-cream-dim"
-              >
-                {wallet.canClaimDaily
-                  ? t('voice.billing.checkinQuickBtn', {
-                      coins: catalog?.checkin.dailyCoins ?? 20,
-                    })
-                  : t('voice.billing.checkinClaimedShort')}
-              </button>
+              </div>
             </div>
           </div>
         ) : props.unauthorized ? (
@@ -390,7 +420,9 @@ export function CoinShopModal(props: CoinShopModalProps) {
           </button>
         )}
 
-        <p className="text-center text-caption text-cream-dim">{t('voice.billing.reassurance')}</p>
+        <p className="text-center text-caption text-cream-dim">
+          {t('voice.billing.allPurposeNote')}
+        </p>
       </div>
     </div>
   )

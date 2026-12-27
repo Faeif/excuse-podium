@@ -10,6 +10,8 @@ export const StoryChatRules = z.strictObject({
   /** What a coin is worth in AI cost. */
   usdPerCoin: Usd,
   dailyUsd: Usd,
+  /** Higher daily safety circuit-breaker for paying users so free-tier caps never block paid coins. */
+  paidDailyUsd: Usd,
   maxRounds: Count,
   budgetCoins: z.strictObject({ min: Count, default: Count, max: Count }),
   messagesPerHour: Count,

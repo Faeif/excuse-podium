@@ -10,9 +10,55 @@ export const SONIOX_TTS_REST_URL = 'https://tts-rt.soniox.com/tts'
 const MAX_VOICE_NOTE_BYTES = 262_144
 
 export const LIVEKIT_TOKEN_TTL_SECONDS = 300
+/** Short-lived publish token cap when metering is active so bypassing client ticks hard-expires. */
+export const LIVEKIT_MAX_METERED_TTL_SECONDS = 90
+export const LIVEKIT_MIN_METERED_TTL_SECONDS = 24
+export const LIVEKIT_METER_LEASE_TTL_SECONDS = 30
 export const LIVEKIT_NBF_LEEWAY_SECONDS = 10
 export const MAX_WHISPERS_PER_SCENE = 10
 export const MAX_TURNS_PER_WHISPER = 30
+
+export interface LiveMeterLeaseStore {
+  /** Grants or refreshes an active metering lease after server-verified coin balance / spend. */
+  grant(roomCode: string, actorId: string, ttlSec?: number): Promise<void> | void
+  /** Returns true only while a recent server-side billing tick/grant is active. */
+  isActive(roomCode: string, actorId: string): Promise<boolean> | boolean
+}
+
+export class InMemoryLiveMeterLeaseStore implements LiveMeterLeaseStore {
+  private readonly leases = new Map<string, number>()
+
+  grant(
+    roomCode: string,
+    actorId: string,
+    ttlSec = LIVEKIT_METER_LEASE_TTL_SECONDS,
+    nowMs = Date.now(),
+  ): void {
+    const key = `${roomCode.toUpperCase()}:${actorId}`
+    this.leases.set(key, nowMs + ttlSec * 1000)
+  }
+
+  isActive(roomCode: string, actorId: string, nowMs = Date.now()): boolean {
+    const key = `${roomCode.toUpperCase()}:${actorId}`
+    const expiresAt = this.leases.get(key)
+    if (!expiresAt) return false
+    if (expiresAt <= nowMs) {
+      this.leases.delete(key)
+      return false
+    }
+    return true
+  }
+}
+
+export function computeMeteredLiveKitTtl(totalCoins: number, costPer12s: number): number {
+  if (costPer12s <= 0) return LIVEKIT_MAX_METERED_TTL_SECONDS
+  const affordableTicks = Math.floor(Math.max(0, totalCoins) / costPer12s)
+  const affordableSec = affordableTicks * 12 + 12
+  return Math.max(
+    LIVEKIT_MIN_METERED_TTL_SECONDS,
+    Math.min(LIVEKIT_MAX_METERED_TTL_SECONDS, affordableSec),
+  )
+}
 
 const safeSingleLineText = (maxCodePoints: number) =>
   z
@@ -233,6 +279,7 @@ export function mintLiveKitSession(params: {
   livekitApiKey?: string
   livekitApiSecret?: string
   nowSec?: number
+  ttlSec?: number
 }) {
   const code = RoomCode.parse(params.roomCode)
   const roomName = `ep-room-${code.toLowerCase()}`
@@ -241,6 +288,7 @@ export function mintLiveKitSession(params: {
     (params.role === 'defendant' &&
       (params.activeDefendantSeat == null || params.activeDefendantSeat === params.seat))
   const canPublish = params.requestedPublish && isAuthorizedSpeaker
+  const effectiveTtl = params.ttlSec ?? LIVEKIT_TOKEN_TTL_SECONDS
 
   if (params.livekitUrl && params.livekitApiKey && params.livekitApiSecret) {
     const token = signLiveKitJwt({
@@ -251,13 +299,14 @@ export function mintLiveKitSession(params: {
       name: params.displayName,
       canPublish,
       nowSec: params.nowSec,
+      ttlSec: effectiveTtl,
     })
     return {
       url: params.livekitUrl,
       roomName,
       token,
       canPublish,
-      expiresInSeconds: LIVEKIT_TOKEN_TTL_SECONDS,
+      expiresInSeconds: effectiveTtl,
       mock: false,
     }
   }
@@ -271,7 +320,7 @@ export function mintLiveKitSession(params: {
     roomName,
     token: `mock_livekit_${code}_${params.playerId}`,
     canPublish,
-    expiresInSeconds: LIVEKIT_TOKEN_TTL_SECONDS,
+    expiresInSeconds: effectiveTtl,
     mock: true,
   }
 }

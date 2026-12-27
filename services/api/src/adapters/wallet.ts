@@ -1,5 +1,7 @@
 import type { Pool, PoolClient } from 'pg'
 import {
+  AI_TRIAL_COINS,
+  applyPromoGrant,
   buildWalletVipView,
   COIN_COSTS,
   type CoinGift,
@@ -13,6 +15,7 @@ import {
   getPreviousBangkokDateKey,
   getVipTier,
   holdFor,
+  isAnonymousWalletUser,
   LOST_HOLD_MS,
   PASS_DAILY_BONUS_COINS,
   type PassDailyClaimResult,
@@ -210,20 +213,24 @@ export class PostgresWalletStore implements WalletStore {
     userId: string,
     now: Date,
   ): Promise<AccountRow> {
-    const expiresAt = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
+    const isAnon = isAnonymousWalletUser(userId)
+    const initialPromo = isAnon ? 0 : WELCOME_PROMO_COINS
+    const initialTrial = isAnon ? 0 : AI_TRIAL_COINS
+    const expiresAt =
+      initialPromo > 0 ? new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000) : null
     const inserted = await client.query<{ user_id: string }>(
-      `INSERT INTO wallet_accounts (user_id, paid_balance, promo_balance, promo_expires_at, updated_at)
-       VALUES ($1, 0, $2, $3, $4)
+      `INSERT INTO wallet_accounts (user_id, paid_balance, promo_balance, ai_trial_balance, promo_expires_at, updated_at)
+       VALUES ($1, 0, $2, $3, $4, $5)
        ON CONFLICT (user_id) DO NOTHING
        RETURNING user_id`,
-      [userId, WELCOME_PROMO_COINS, expiresAt, now],
+      [userId, initialPromo, initialTrial, expiresAt, now],
     )
-    if (inserted.rowCount && inserted.rowCount > 0) {
+    if (inserted.rowCount && inserted.rowCount > 0 && initialPromo > 0) {
       await client.query(
         `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
          VALUES ($1, 0, $2, 'welcome_trial', $3, NULL, $4)
          ON CONFLICT (idempotency_key) DO NOTHING`,
-        [userId, WELCOME_PROMO_COINS, `welcome:${userId}`, now],
+        [userId, initialPromo, `welcome:${userId}`, now],
       )
     }
 
@@ -455,13 +462,26 @@ export class PostgresWalletStore implements WalletStore {
         now,
       })
       const award = Math.round(baseAward * (1 + vipView.perks.checkinBonusPct / 100))
+      const grant = applyPromoGrant({
+        currentPromo: row.promo_balance,
+        currentExpiresAtMs: row.promo_expires_at ? row.promo_expires_at.getTime() : null,
+        grant: award,
+        nowMs: now.getTime(),
+      })
 
       const ins = await client.query(
         `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
          VALUES ($1, 0, $2, $3, $4, $5, $6)
          ON CONFLICT (idempotency_key) DO NOTHING
          RETURNING id`,
-        [userId, award, isDay7Bonus ? 'daily_checkin_day7' : 'daily_checkin', idemKey, today, now],
+        [
+          userId,
+          grant.actualAward,
+          isDay7Bonus ? 'daily_checkin_day7' : 'daily_checkin',
+          idemKey,
+          today,
+          now,
+        ],
       )
       if (!ins.rowCount) {
         return {
@@ -473,8 +493,8 @@ export class PostgresWalletStore implements WalletStore {
         }
       }
 
-      const nextExp = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
-      row.promo_balance += award
+      const nextExp = grant.nextExpiresAtMs ? new Date(grant.nextExpiresAtMs) : null
+      row.promo_balance = grant.nextPromo
       row.promo_expires_at = nextExp
       row.last_checkin_date = today
       row.checkin_streak = nextStreak
@@ -486,7 +506,7 @@ export class PostgresWalletStore implements WalletStore {
       )
       return {
         claimed: true,
-        coinsAwarded: award,
+        coinsAwarded: grant.actualAward,
         streak: nextStreak,
         isDay7Bonus,
         wallet: await this.buildSnapshot(client, row, now),
@@ -577,6 +597,8 @@ export class PostgresWalletStore implements WalletStore {
         return {
           ok: true,
           alreadyProcessed: true,
+          spentPaid: 0,
+          spentPromo: 0,
           wallet: await this.buildSnapshot(client, row, now),
         }
       }
@@ -586,6 +608,8 @@ export class PostgresWalletStore implements WalletStore {
         return {
           ok: false,
           alreadyProcessed: false,
+          spentPaid: 0,
+          spentPromo: 0,
           wallet: await this.buildSnapshot(client, row, now),
         }
       }
@@ -594,6 +618,7 @@ export class PostgresWalletStore implements WalletStore {
       const fromPaid = amount - fromPromo
       row.promo_balance -= fromPromo
       row.paid_balance -= fromPaid
+      if (row.promo_balance === 0) row.promo_expires_at = null
 
       await client.query(
         `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
@@ -610,14 +635,16 @@ export class PostgresWalletStore implements WalletStore {
       )
       await client.query(
         `UPDATE wallet_accounts
-         SET paid_balance = $2, promo_balance = $3, updated_at = $4
+         SET paid_balance = $2, promo_balance = $3, promo_expires_at = $4, updated_at = $5
          WHERE user_id = $1`,
-        [input.userId, row.paid_balance, row.promo_balance, now],
+        [input.userId, row.paid_balance, row.promo_balance, row.promo_expires_at, now],
       )
 
       return {
         ok: true,
         alreadyProcessed: false,
+        spentPaid: fromPaid,
+        spentPromo: fromPromo,
         wallet: await this.buildSnapshot(client, row, now),
       }
     })
@@ -631,6 +658,14 @@ export class PostgresWalletStore implements WalletStore {
       const row = await this.ensureLockedAccount(client, input.userId, now)
       const paidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
       const promoDelta = Math.max(0, Math.floor(input.promoDelta ?? 0))
+      const grant = applyPromoGrant({
+        currentPromo: row.promo_balance,
+        currentExpiresAtMs: row.promo_expires_at ? row.promo_expires_at.getTime() : null,
+        grant: promoDelta,
+        nowMs: now.getTime(),
+        ...(input.promoTtlDays !== undefined && { ttlDays: input.promoTtlDays }),
+        bypassCap: Boolean(input.isRefund),
+      })
       const ins = await client.query(
         `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -639,7 +674,7 @@ export class PostgresWalletStore implements WalletStore {
         [
           input.userId,
           paidDelta,
-          promoDelta,
+          grant.actualAward,
           input.reason,
           input.idempotencyKey,
           input.refId ?? null,
@@ -652,10 +687,8 @@ export class PostgresWalletStore implements WalletStore {
 
       row.paid_balance += paidDelta
       if (promoDelta > 0) {
-        row.promo_balance += promoDelta
-        row.promo_expires_at = new Date(
-          now.getTime() + (input.promoTtlDays ?? PROMO_COINS_TTL_DAYS) * 86_400_000,
-        )
+        row.promo_balance = grant.nextPromo
+        row.promo_expires_at = grant.nextExpiresAtMs ? new Date(grant.nextExpiresAtMs) : null
       }
       if (input.markFirstTopupClaimed) {
         row.first_topup_claimed = true
@@ -791,6 +824,13 @@ export class PostgresWalletStore implements WalletStore {
         }
       }
 
+      const grant = applyPromoGrant({
+        currentPromo: row.promo_balance,
+        currentExpiresAtMs: row.promo_expires_at ? row.promo_expires_at.getTime() : null,
+        grant: promo.coins,
+        nowMs: now.getTime(),
+      })
+
       await client.query(
         'INSERT INTO promo_redemptions (code, user_id, redeemed_at) VALUES ($1, $2, $3)',
         [code, userId, now],
@@ -803,11 +843,18 @@ export class PostgresWalletStore implements WalletStore {
         `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
          VALUES ($1, 0, $2, $3, $4, $5, $6)
          ON CONFLICT (idempotency_key) DO NOTHING`,
-        [userId, promo.coins, `promo_code:${code}`, `promo_code:${code}:${userId}`, code, now],
+        [
+          userId,
+          grant.actualAward,
+          `promo_code:${code}`,
+          `promo_code:${code}:${userId}`,
+          code,
+          now,
+        ],
       )
 
-      const nextExp = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
-      row.promo_balance += promo.coins
+      const nextExp = grant.nextExpiresAtMs ? new Date(grant.nextExpiresAtMs) : null
+      row.promo_balance = grant.nextPromo
       row.promo_expires_at = nextExp
       await client.query(
         `UPDATE wallet_accounts
@@ -819,7 +866,7 @@ export class PostgresWalletStore implements WalletStore {
       return {
         status: 'redeemed',
         code,
-        coinsAwarded: promo.coins,
+        coinsAwarded: grant.actualAward,
         wallet: await this.buildSnapshot(client, row, now),
       }
     })

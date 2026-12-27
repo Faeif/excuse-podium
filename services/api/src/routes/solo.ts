@@ -33,8 +33,10 @@ import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { DAILY_CAP_LIMITS, type DailyCaps, localDailyCaps } from '../adapters/dailyCaps.ts'
+import type { UserDailyQuotaStore } from '../adapters/dailyQuotas.ts'
 import { createFileStore } from '../adapters/fileStore.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
+import { COIN_COSTS, FREE_SOLO_AI_TURNS_PER_DAY, type WalletStore } from '../domain/billing.ts'
 import { whisperTo } from '../domain/soloAside.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { gossip } from '../domain/soloGroup.ts'
@@ -153,12 +155,24 @@ interface SoloRouteDeps {
   progress?: StoryProgressStore | undefined
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
   dailyCaps?: DailyCaps | undefined
+  walletStore?: WalletStore | undefined
+  userQuotas?: UserDailyQuotaStore | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
 export function registerSoloRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, logger, fetchFn, created, getUserId, progress, dailyCaps }: SoloRouteDeps,
+  {
+    env,
+    logger,
+    fetchFn,
+    created,
+    getUserId,
+    progress,
+    dailyCaps,
+    walletStore,
+    userQuotas,
+  }: SoloRouteDeps,
 ): void {
   const visitorLimiter = new SlidingWindowLimiter(AI_REPLIES_PER_VISITOR, MINUTE_MS)
   const totalLimiter = new SlidingWindowLimiter(AI_REPLIES_IN_TOTAL, MINUTE_MS)
@@ -268,10 +282,33 @@ export function registerSoloRoutes(
       story: SoloStory,
       locale: Locale,
       past?: readonly string[],
+      isAuthenticated = false,
     ): Ask =>
     async (heard) => {
       const allowed = visitorLimiter.allow(player) && totalLimiter.allow('all')
       if (!allowed) return null
+      if (isAuthenticated && walletStore && userQuotas) {
+        const wallet = await walletStore.getOrInitWallet(player)
+        const hasUnlimitedPass =
+          wallet.passActiveUntil !== null || wallet.creatorActiveUntil !== null
+        if (!hasUnlimitedPass) {
+          const freeSlot = await userQuotas.consumeFreeSlot(
+            player,
+            'solo_ai',
+            FREE_SOLO_AI_TURNS_PER_DAY,
+          )
+          if (!freeSlot) {
+            const spend = await walletStore.spendCoins({
+              userId: player,
+              amount: COIN_COSTS.soloAi,
+              reason: 'solo_ai',
+              idempotencyKey: `solo_ai:${player}:${requestId}`,
+              refId: story.id,
+            })
+            if (!spend.ok) return null
+          }
+        }
+      }
       const onFailure = (reason: string) => logger?.warn({ requestId, reason }, 'solo_reply_failed')
       return askListener({ ...heard, story, locale, past }, { env, fetchFn, onFailure })
     }
@@ -341,7 +378,7 @@ export function registerSoloRoutes(
     if (isGuestPreview && story.follows) throw new AppError(401, 'UNAUTHORIZED')
     try {
       const past = pastFor(story, move)
-      const ask = listenerFor(player, c.get('requestId'), story, locale, past)
+      const ask = listenerFor(player, c.get('requestId'), story, locale, past, Boolean(user))
       const came = move.kind === 'start' ? await cameFrom(req.raw, story, move) : undefined
       const played = withPast(await playSoloTurn(story, move, loadSoloRules(), ask, came), past)
       const isDraft = version === DRAFT_VERSION

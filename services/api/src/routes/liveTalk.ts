@@ -4,12 +4,16 @@ import { type DmHistoryStore, InMemoryDmHistoryStore } from '../adapters/dmHisto
 import { COIN_COSTS, type WalletStore } from '../domain/billing.ts'
 import {
   buildDmTurnInput,
+  computeMeteredLiveKitTtl,
   createLiveDmDispatcher,
   createMockDmDispatcher,
   type DmQuotaStore,
   type DmTurnDispatcher,
   InGameDmRequest,
+  InMemoryLiveMeterLeaseStore,
+  LIVEKIT_METER_LEASE_TTL_SECONDS,
   LiveKitTokenRequest,
+  type LiveMeterLeaseStore,
   LruDmQuotaStore,
   mintLiveKitSession,
   OnDemandVoiceNoteRequest,
@@ -26,6 +30,8 @@ export type LiveTalkRouteDeps = {
   dmQuotaStore?: DmQuotaStore
   dmHistoryStore?: DmHistoryStore
   walletStore?: WalletStore
+  liveMeterLeases?: LiveMeterLeaseStore
+  getAuthUserId?: (req: Request) => Promise<string | null>
   fetchFn?: typeof fetch
   tokenLimiter?: SlidingWindowLimiter
   dmLimiter?: SlidingWindowLimiter
@@ -67,8 +73,17 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
 ) {
   const dmQuotaStore: DmQuotaStore = deps.dmQuotaStore ?? new LruDmQuotaStore()
   const dmHistoryStore: DmHistoryStore = deps.dmHistoryStore ?? new InMemoryDmHistoryStore()
+  const liveMeterLeases: LiveMeterLeaseStore =
+    deps.liveMeterLeases ?? new InMemoryLiveMeterLeaseStore()
   const tokenLimiter = deps.tokenLimiter ?? new SlidingWindowLimiter(15, 60_000)
   const dmLimiter = deps.dmLimiter ?? new SlidingWindowLimiter(25, 60_000)
+  const resolveWalletUserId = async (req: Request, playerId: string): Promise<string> => {
+    if (deps.getAuthUserId) {
+      const authUser = await deps.getAuthUserId(req).catch(() => null)
+      if (authUser) return authUser
+    }
+    return `player:${playerId}`
+  }
   const dispatchDmTurn: DmTurnDispatcher =
     deps.dispatchDmTurn ??
     (deps.env.LLM_MODE === 'mock'
@@ -108,6 +123,24 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       ? await deps.resolveSceneContext(claims.roomCode, {})
       : null
 
+    let ttlSec: number | undefined
+    if (parsed.data.canPublishAudio && deps.walletStore) {
+      const actorId = await resolveWalletUserId(c.req.raw, claims.playerId)
+      const wallet = await deps.walletStore.getOrInitWallet(actorId)
+      if (wallet.totalBalance < COIN_COSTS.liveVoiceTick12s) {
+        return c.json(
+          {
+            error: 'QUOTA_EXCEEDED',
+            requiredCoins: COIN_COSTS.liveVoiceTick12s,
+            wallet,
+          },
+          402,
+        )
+      }
+      ttlSec = computeMeteredLiveKitTtl(wallet.totalBalance, COIN_COSTS.liveVoiceTick12s)
+      await liveMeterLeases.grant(claims.roomCode, actorId, LIVEKIT_METER_LEASE_TTL_SECONDS)
+    }
+
     const session = mintLiveKitSession({
       roomCode: claims.roomCode,
       playerId: claims.playerId,
@@ -120,8 +153,24 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       livekitUrl: deps.env.LIVEKIT_URL,
       livekitApiKey: deps.env.LIVEKIT_API_KEY,
       livekitApiSecret: deps.env.LIVEKIT_API_SECRET,
+      ...(ttlSec !== undefined && { ttlSec }),
     })
     return c.json(session)
+  })
+
+  app.get('/api/rooms/:code/livekit-lease', async (c) => {
+    if (deps.env.flags.liveMode !== 'on') {
+      throw new AppError(403, 'FORBIDDEN')
+    }
+    const claims = await requireValidRoomMember(
+      c.req.header('authorization'),
+      c.req.param('code'),
+      deps.env.ROOM_TOKEN_SECRET,
+      deps.isPlayerRevoked,
+    )
+    const actorId = await resolveWalletUserId(c.req.raw, claims.playerId)
+    const active = await liveMeterLeases.isActive(claims.roomCode, actorId)
+    return c.json({ active })
   })
 
   app.post('/api/rooms/:code/dm', async (c) => {
@@ -275,16 +324,26 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       throw new AppError(400, 'BAD_REQUEST')
     }
 
+    if (deps.env.VOICE_MODE !== 'soniox' || !deps.env.SONIOX_API_KEY) {
+      throw new AppError(503, 'INTERNAL_ERROR')
+    }
+
+    const actorUserId = await resolveWalletUserId(c.req.raw, claims.playerId)
+    const spendIdemKey = `voice_note:${claims.roomCode}:${claims.playerId}:${parsed.data.turnId}`
     let updatedWallet = null
     let effectiveVoiceNoteCost: number = COIN_COSTS.voiceNote
+    let spentPaid = 0
+    let spentPromo = 0
+    let alreadyProcessed = false
+
     if (deps.walletStore) {
-      const currentWallet = await deps.walletStore.getOrInitWallet(`player:${claims.playerId}`)
+      const currentWallet = await deps.walletStore.getOrInitWallet(actorUserId)
       effectiveVoiceNoteCost = currentWallet.vip.perks.voiceNoteCost
       const spend = await deps.walletStore.spendCoins({
-        userId: `player:${claims.playerId}`,
+        userId: actorUserId,
         amount: effectiveVoiceNoteCost,
         reason: 'voice_note',
-        idempotencyKey: `voice_note:${claims.roomCode}:${claims.playerId}:${parsed.data.turnId}`,
+        idempotencyKey: spendIdemKey,
         refId: parsed.data.turnId,
       })
       if (!spend.ok) {
@@ -294,6 +353,9 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
         )
       }
       updatedWallet = spend.wallet
+      spentPaid = spend.spentPaid ?? 0
+      spentPromo = spend.spentPromo ?? 0
+      alreadyProcessed = spend.alreadyProcessed
     }
 
     const sceneCtx = deps.resolveSceneContext
@@ -301,20 +363,61 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       : null
     const voiceId = sceneCtx?.castById[parsed.data.targetCharacterId]?.voiceId ?? 'Daniel'
 
+    const refundOnFailure = async () => {
+      if (!deps.walletStore || alreadyProcessed || spentPaid + spentPromo <= 0) return
+      const refunded = await deps.walletStore.creditCoins({
+        userId: actorUserId,
+        paidDelta: spentPaid,
+        promoDelta: spentPromo,
+        isRefund: true,
+        reason: 'voice_note_refund',
+        idempotencyKey: `refund:${spendIdemKey}`,
+        refId: parsed.data.turnId,
+      })
+      updatedWallet = refunded.wallet
+    }
+
     let voiceNoteAudioUrl: string | null = null
-    if (deps.env.VOICE_MODE === 'soniox' && deps.env.SONIOX_API_KEY) {
+    try {
       voiceNoteAudioUrl = await synthesizeWhisperVoiceNote({
         sonioxApiKey: deps.env.SONIOX_API_KEY,
         voiceId,
         text: parsed.data.text,
         doFetch: deps.fetchFn ?? fetch,
       })
+    } catch {
+      await refundOnFailure()
+      return c.json(
+        {
+          turnId: parsed.data.turnId,
+          voiceNoteAudioUrl: null,
+          spent: 0,
+          refunded: true,
+          wallet: updatedWallet,
+        },
+        502,
+      )
+    }
+
+    if (!voiceNoteAudioUrl) {
+      await refundOnFailure()
+      return c.json(
+        {
+          turnId: parsed.data.turnId,
+          voiceNoteAudioUrl: null,
+          spent: 0,
+          refunded: true,
+          wallet: updatedWallet,
+        },
+        502,
+      )
     }
 
     return c.json({
       turnId: parsed.data.turnId,
       voiceNoteAudioUrl,
       spent: effectiveVoiceNoteCost,
+      refunded: false,
       wallet: updatedWallet,
     })
   })

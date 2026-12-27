@@ -553,6 +553,80 @@ describe('the story chat', () => {
     expect(full.asked).toEqual([])
   })
 
+  test('#5 paying users use the paid safety purse and are never blocked when free-tier daily cap is full', async () => {
+    const tierCalls: string[] = []
+    const freePurse: ChatPurse = {
+      hold: async () => {
+        tierCalls.push('free')
+        return false
+      },
+      settle: async () => {},
+    }
+    const paidPurse: ChatPurse = {
+      hold: async () => {
+        tierCalls.push('paid')
+        return true
+      },
+      settle: async () => {},
+    }
+    const splitPurse: ChatPurse = {
+      ...freePurse,
+      forTier: (tier) => (tier === 'paid' ? paidPurse : freePurse),
+    }
+
+    const walletStore = new InMemoryWalletStore()
+    await walletStore.creditCoins({
+      userId: 'paying-user',
+      paidDelta: 300,
+      reason: 'test',
+      idempotencyKey: 'pay_tier_1',
+    })
+    let activeUser = 'free-user'
+    const app = new Hono<{ Variables: { requestId: string } }>()
+    registerStoryChatRoutes(app, {
+      env: parseApiEnv({
+        NODE_ENV: 'test',
+        DATABASE_URL: 'postgres://ep:ep@127.0.0.1:5432/ep',
+        REDIS_URL: 'redis://127.0.0.1:6379',
+        BETTER_AUTH_SECRET: 'test-only-auth-secret-placeholder-value',
+        ROOM_TOKEN_SECRET: 'test-only-room-secret-placeholder-value',
+        CREATE_MODE: 'on',
+        LLM_MODE: 'openrouter',
+        OPENROUTER_API_KEY: 'test-key',
+      }),
+      purse: splitPurse,
+      walletStore,
+      getAuthUserId: async () => activeUser,
+      fetchFn: async (url) => {
+        if (String(url).endsWith('/models')) return Response.json(LISTED)
+        return streamed({ text: 'พร้อมเขียนแล้ว!' })
+      },
+    })
+
+    const sendChat = async () => {
+      const res = await app.request('/api/create/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ story: titled, text: 'ขอฮากว่านี้', model: MODEL }),
+      })
+      return (await res.text())
+        .trim()
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => StoryChatEvent.parse(JSON.parse(line)))
+    }
+
+    // Free trial user hits exhausted free purse -> day-full
+    activeUser = 'free-user'
+    expect((await sendChat()).at(-1)).toMatchObject({ kind: 'end', why: 'day-full' })
+    expect(tierCalls).toEqual(['free'])
+
+    // Paying user with paidBalance bypasses free purse -> succeeds via paid safety purse!
+    activeUser = 'paying-user'
+    expect((await sendChat()).at(-1)).toMatchObject({ kind: 'end', why: 'done' })
+    expect(tierCalls).toEqual(['free', 'paid'])
+  })
+
   test('says so when the AI breaks, and lets the creator try again', async () => {
     const { say } = setUp([])
     expect((await say()).events.at(-1)).toMatchObject({ kind: 'end', why: 'failed' })

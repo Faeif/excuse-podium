@@ -27,6 +27,7 @@ export async function createRoom(input: CreateRoomRequest) {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (response.status === 401) return { status: 'auth' } as const
+  if (response.status === 402) return { status: 'quota' } as const
   if (response.status === 429) return { status: 'rateLimit' } as const
   if (response.status !== 201) return { status: 'failed' } as const
   return { status: 'created', roomCode: readCreatedRoom(await response.json()) } as const

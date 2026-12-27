@@ -29,6 +29,8 @@ const FILL_CLASS: Record<CoinMeterState, string> = {
 
 export interface CoinEnergyBarProps {
   totalCoins: number
+  paidCoins?: number
+  promoCoins?: number
   /** Null when live talk is switched off, so coins are not priced in minutes nobody can use. */
   liveMinutes: number | null
   canClaimDaily: boolean
@@ -37,6 +39,8 @@ export interface CoinEnergyBarProps {
 
 export function CoinEnergyBar({
   totalCoins,
+  paidCoins,
+  promoCoins,
   liveMinutes,
   canClaimDaily,
   onOpenShop,
@@ -44,14 +48,19 @@ export function CoinEnergyBar({
   const { t } = useTranslation()
   const state = getCoinMeterState(totalCoins)
   const filled = countFilledSegments(totalCoins)
+  const hasSplit = paidCoins !== undefined && promoCoins !== undefined
+  const detailLabel = hasSplit
+    ? t('voice.billing.coinPillAriaDetail', { paid: paidCoins, promo: promoCoins })
+    : null
 
   return (
     <button
       type="button"
       data-meter-state={state}
+      title={detailLabel ?? undefined}
       aria-label={[
         liveMinutes === null
-          ? t('voice.billing.coinPillAriaPlain', { coins: totalCoins })
+          ? (detailLabel ?? t('voice.billing.coinPillAriaPlain', { coins: totalCoins }))
           : t('voice.billing.coinPillAria', { coins: totalCoins, minutes: liveMinutes }),
         canClaimDaily ? t('voice.billing.dailyDotAria') : '',
       ]

@@ -14,6 +14,8 @@ export interface ComposerProps {
   offer: ChatModels
   /** What the creator can still spend on the AI. Unknown until the wallet has loaded. */
   coins: number | null
+  /** Play-only bonus coins shown as context when AI coins run out so users aren't confused. */
+  playBonusCoins?: number | undefined
   onTopUp: () => void
   /** What is open next to the chat, and so what "only this" means. */
   target: { only: NonNullable<StoryChatRequest['only']>; name: string }
@@ -31,7 +33,14 @@ function ideasFor(steps: readonly Step[]): readonly string[] | undefined {
 }
 
 /** One box for everything that goes with a message: the words, where they apply and who answers. */
-export function Composer({ chat, offer, target, coins, onTopUp }: ComposerProps) {
+export function Composer({
+  chat,
+  offer,
+  target,
+  coins,
+  playBonusCoins = 0,
+  onTopUp,
+}: ComposerProps) {
   const { t } = useTranslation('studio')
   const [text, setText] = useState('')
   const [extras, setExtras] = useState(NOTHING_EXTRA)
@@ -139,16 +148,23 @@ export function Composer({ chat, offer, target, coins, onTopUp }: ComposerProps)
         </div>
       </div>
       {coins !== null && (
-        <p className="flex items-center justify-center gap-1 text-caption text-cream-dim tabular-nums">
-          {t('chat.left', { count: coins })}
-          <button
-            type="button"
-            onClick={onTopUp}
-            className="min-h-11 cursor-pointer rounded-pill px-2 font-bold text-marquee hover:underline focus-visible:outline-3 focus-visible:outline-cream"
-          >
-            {t('chat.topUp')}
-          </button>
-        </p>
+        <div className="flex flex-col items-center gap-0.5 text-center">
+          <p className="flex items-center justify-center gap-1 text-caption text-cream-dim tabular-nums">
+            {t('chat.left', { count: coins })}
+            <button
+              type="button"
+              onClick={onTopUp}
+              className="min-h-11 cursor-pointer rounded-pill px-2 font-bold text-marquee hover:underline focus-visible:outline-3 focus-visible:outline-cream"
+            >
+              {t('chat.topUp')}
+            </button>
+          </p>
+          {coins === 0 && playBonusCoins > 0 && (
+            <p className="text-micro text-saved">
+              {t('chat.playBonusOnlyNote', { bonus: playBonusCoins })}
+            </p>
+          )}
+        </div>
       )}
       <AddMenu
         isOpen={isAdding}

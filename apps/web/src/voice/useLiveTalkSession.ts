@@ -324,12 +324,15 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
     if (!isConnected || !isMicOn || !params.playerToken) return
     const sessionId = crypto.randomUUID()
     let tick = 0
+    let missedTicks = 0
+    const MAX_MISSED_TICKS = 2
     const timer = window.setInterval(async () => {
       if (!roomRef.current?.localParticipant.isMicrophoneEnabled) return
       tick += 1
       try {
         const res = await fetch(`${base}/api/billing/spend`, {
           method: 'POST',
+          credentials: 'include',
           headers: {
             Authorization: `Bearer ${params.playerToken}`,
             'Content-Type': 'application/json',
@@ -341,11 +344,17 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
           }),
           signal: AbortSignal.timeout(LIVE_VOICE_TICK_MS),
         })
-        if (res.status !== 402 && !res.ok) return
+        if (res.status !== 402 && !res.ok) {
+          missedTicks += 1
+          if (missedTicks >= MAX_MISSED_TICKS) muteForEmptyWallet()
+          return
+        }
+        missedTicks = 0
         setWallet(WalletEnvelope.parse(await res.json()).wallet)
         if (res.status === 402) muteForEmptyWallet()
       } catch {
-        // shortcut: a dropped metering tick is not retried; next tick bills normally
+        missedTicks += 1
+        if (missedTicks >= MAX_MISSED_TICKS) muteForEmptyWallet()
       }
     }, LIVE_VOICE_TICK_MS)
     return () => window.clearInterval(timer)
