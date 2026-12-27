@@ -1,0 +1,48 @@
+{
+  "title": "Wedding Banquet Meltdown",
+  "tagline": "300 staring guests, a furious bride, and an auntie tracking every envelope!",
+  "cast": {
+    "bride-fern": {
+      "name": "Bride Fern",
+      "criterion": "Saving Face"
+    },
+    "auntie-sri": {
+      "name": "Envelope-Tracking Auntie",
+      "criterion": "Etiquette"
+    },
+    "uncle-karaoke": {
+      "name": "Karaoke Uncle",
+      "criterion": "Party Spirit"
+    }
+  },
+  "situations": {
+    "s1": "You gave the best-man toast and blurted out the groom's ex's name into the microphone in front of three hundred guests.",
+    "s2": "The five-tier wedding cake collapsed onto the VIP elders' table, and strawberry frosting covers both your sleeves.",
+    "s3": "Your signed wedding gift envelope was opened to reveal Monopoly money and an expired boba coupon from last year.",
+    "s4": "You showed up in a floor-length white gown and accidentally walked onstage during the couple's spotlight photo.",
+    "s5": "You were in charge of the romantic slideshow, and accidentally played a clip of the groom sobbing karaoke two years ago.",
+    "s6": "You got caught at the welcome desk stuffing fourteen wedding favors and two bags of banquet leftovers into a tote."
+  },
+  "words": {
+    "must": ["Lucky omen", "Surprise", "Tradition", "Blessing", "Emotional", "Special gift"],
+    "banned": ["Ruined", "Drunk", "Cheap", "Ex", "Broke", "Sorry"]
+  },
+  "twists": [
+    {
+      "id": "wed-t1",
+      "text": "The videographer plays slow-motion footage on the ballroom screen showing you poking the cake right before it fell!"
+    },
+    {
+      "id": "wed-t2",
+      "text": "Auntie Sri opens her gift ledger mid-banquet and announces your table's envelope was suspiciously light!"
+    },
+    {
+      "id": "wed-t3",
+      "text": "Karaoke Uncle holds a live mic next to your mouth right as you whisper a roast about the banquet soup!"
+    },
+    {
+      "id": "wed-t4",
+      "text": "The groom's dad smiles and asks loudly: 'Wait, aren't you the friend who still owes my son rent money?'"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Bang-Thae Interrogation Room",
+  "tagline": "Separate rooms, one wild incident — sync your alibi or crack!",
+  "cast": {
+    "sergeant-pe": {
+      "name": "Sergeant Pe",
+      "criterion": "Alibi Match"
+    },
+    "detective-khem": {
+      "name": "Detective Khem",
+      "criterion": "Contradictions"
+    },
+    "win-pork": {
+      "name": "Moto-Taxi Eyewitness",
+      "criterion": "Pure Chaos"
+    }
+  },
+  "situations": {
+    "s1": "You told everyone you were studying, yet police found your car blocking a 2 AM BBQ shop with a stolen traffic cone in the trunk.",
+    "s2": "The convenience store lost power for ten seconds, every steamed bun vanished, and CCTV caught you giggling right beside the steamer.",
+    "s3": "The neighborhood chief's sedan got a smiley face scratched at 1 AM while you stood nearby holding spray paint claiming it was bug spray.",
+    "s4": "You called the police about a ghost in the alley, only for officers to find an unpaid BBQ bag hidden behind the bushes.",
+    "s5": "Full-blast karaoke shook the whole block at 3 AM; when officers knocked, everyone pretended to sleep while holding a glowing wireless mic.",
+    "s6": "The station stray dog trotted in carrying your pricey sneaker with a midnight buffet wristband still tied to the shoelace."
+  },
+  "words": {
+    "must": ["Good Samaritan", "Timeline", "Sleepwalking", "Witness", "Glitch", "Experiment"],
+    "banned": ["Stole", "Drunk", "Innocent", "Ran away", "Unlucky", "My friend made me"]
+  },
+  "twists": [
+    {
+      "id": "int-t1",
+      "text": "The Sergeant pulls a boba receipt from your partner's pocket timestamped to the exact minute of the incident!"
+    },
+    {
+      "id": "int-t2",
+      "text": "The moto-taxi rider plays dashcam footage clearly showing one of you sprinting away and abandoning the other!"
+    },
+    {
+      "id": "int-t3",
+      "text": "Detective Khem drops your partner's phone on the table as a message pops up: 'Do NOT mention the traffic cone!'"
+    },
+    {
+      "id": "int-t4",
+      "text": "The store clerk calls in to report salted-egg bun crumbs visible right on your shirt collar!"
+    }
+  ]
+}

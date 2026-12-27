@@ -3,10 +3,11 @@ import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import type { StageView } from '../../content.ts'
 
-/** Stage specs name the character; the manifest keys one image per pose. */
+/** Stage specs name the character; pose-keyed sheets append `.neutral`, single portraits use the asset directly. */
 export function castPortrait(asset: string, minWidth: number): string | null {
-  const id = `${asset}.neutral`
-  return hasAsset(id) ? assetUrl(id, minWidth) : null
+  const poseId = `${asset}.neutral`
+  if (hasAsset(poseId)) return assetUrl(poseId, minWidth)
+  return hasAsset(asset) ? assetUrl(asset, minWidth) : null
 }
 
 /** Cutouts standing side by side, lead in front. Decorative: names are always rendered as text nearby. */

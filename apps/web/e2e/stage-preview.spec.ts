@@ -1,4 +1,10 @@
+import { readdirSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+
+const OFFICIAL_STAGE_COUNT = readdirSync(
+  new URL('../../../packages/scenarios/stages', import.meta.url),
+  { withFileTypes: true },
+).filter((entry) => entry.isDirectory()).length
 
 test('cycles every stage by button and keyboard, wrapping around', async ({ page }) => {
   await page.goto('/preview')
@@ -6,13 +12,13 @@ test('cycles every stage by button and keyboard, wrapping around', async ({ page
   const first = await title.textContent()
   const seen = new Set([first])
   let previous = first
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < OFFICIAL_STAGE_COUNT - 1; i++) {
     await page.getByRole('button', { name: 'ฉากถัดไป' }).click()
     await expect(title).not.toHaveText(previous ?? '')
     previous = await title.textContent()
     seen.add(previous)
   }
-  expect(seen.size).toBe(5)
+  expect(seen.size).toBe(OFFICIAL_STAGE_COUNT)
   await page.keyboard.press('ArrowRight')
   await expect(title).toHaveText(first ?? '')
   await page.keyboard.press('ArrowLeft')
@@ -21,7 +27,7 @@ test('cycles every stage by button and keyboard, wrapping around', async ({ page
 
 test('every stage shows three cast images that load', async ({ page }) => {
   await page.goto('/preview')
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < OFFICIAL_STAGE_COUNT; i++) {
     const images = page.locator('figure img')
     await expect(images).toHaveCount(3)
     for (const img of await images.all())

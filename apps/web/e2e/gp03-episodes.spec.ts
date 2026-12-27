@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { readdirSync } from 'node:fs'
 import { RoomCode, RoomSnapshot } from '@ep/contracts'
 import { expect, test } from '@playwright/test'
 import detail from '../../../packages/scenarios/stages/rooftop-mookata/en.json' with {
@@ -8,6 +9,11 @@ import spec from '../../../packages/scenarios/stages/rooftop-mookata/stage.json'
   type: 'json',
 }
 
+const OFFICIAL_STAGE_COUNT = readdirSync(
+  new URL('../../../packages/scenarios/stages', import.meta.url),
+  { withFileTypes: true },
+).filter((entry) => entry.isDirectory()).length
+
 test('catalog and setup use the real pack and configured modes', async ({ page }) => {
   await page.route('**/api/config', (route) =>
     route.fulfill({
@@ -16,7 +22,7 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
   )
   await page.goto('/episodes?lang=en')
   const cards = page.locator('a[href^="/episodes/"]:not([href="/episodes/mine"])')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(OFFICIAL_STAGE_COUNT)
   await cards.filter({ hasText: detail.title }).click()
   await expect(page.getByText(detail.cast.guy.name, { exact: false }).first()).toBeVisible()
   await expect(page.getByText(`${spec.situations.length} situations`)).toBeVisible()
@@ -66,7 +72,7 @@ test('email host signs in and opens the lobby returned by the real API', async (
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page).toHaveURL(/\/episodes$/)
   const cards = page.locator('a[href^="/episodes/"]:not([href="/episodes/mine"])')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(OFFICIAL_STAGE_COUNT)
   await cards.filter({ hasText: detail.title }).click()
   await page.getByRole('button', { name: /Host Party/ }).click()
   const dialog = page.getByRole('dialog')

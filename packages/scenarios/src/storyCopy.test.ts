@@ -16,7 +16,7 @@ const ids = [...stages, ...loadAllCatalogEpisodes().map(({ id }) => id)]
 
 describe('starting from a story that already exists', () => {
   test('covers all of them', () => {
-    expect(ids).toHaveLength(105)
+    expect(ids).toHaveLength(111)
     expect(playIds()).toHaveLength(105)
   })
 

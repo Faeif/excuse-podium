@@ -53,7 +53,7 @@ def _sample_turn(
     )
 
 
-def test_scenario_loader_loads_all_five_stages_and_blocks_path_traversal() -> None:
+def test_scenario_loader_loads_all_official_stages_and_blocks_path_traversal() -> None:
     loader = ScenarioLoader()
     for stage_id in [
         "classroom-r301",
@@ -61,6 +61,12 @@ def test_scenario_loader_loads_all_five_stages_and_blocks_path_traversal() -> No
         "rooftop-mookata",
         "office-meeting",
         "fantasy-throne",
+        "interrogation-sync",
+        "live-talkshow",
+        "startup-scam-pitch",
+        "wedding-disaster",
+        "haunted-temple-3am",
+        "parents-curfew-2am",
     ]:
         stage = loader.load_stage(stage_id, "th")
         assert 1 <= len(stage.cast) <= 3

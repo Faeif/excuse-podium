@@ -1,0 +1,38 @@
+{
+  "id": "live-talkshow",
+  "backdrop": "backdrop.live-news-studio",
+  "cast": [
+    {
+      "id": "host-kanyee",
+      "role": "lead",
+      "asset": "character.news-anchor"
+    },
+    {
+      "id": "lawyer-pe",
+      "role": "bubble",
+      "asset": "character.shark-legal"
+    },
+    {
+      "id": "netizen-keng",
+      "role": "bubble",
+      "asset": "character.glasses-guy"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "live-talkshow",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "live-talkshow",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
+}
