@@ -50,7 +50,11 @@ export function CoinEnergyBar({
   const filled = countFilledSegments(totalCoins)
   const hasSplit = paidCoins !== undefined && promoCoins !== undefined
   const detailLabel = hasSplit
-    ? t('voice.billing.coinPillAriaDetail', { paid: paidCoins, promo: promoCoins })
+    ? t('voice.billing.coinPillAriaDetail', {
+        coins: totalCoins,
+        paid: paidCoins,
+        promo: promoCoins,
+      })
     : null
 
   return (

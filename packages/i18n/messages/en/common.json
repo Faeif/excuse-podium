@@ -297,7 +297,7 @@
       "errorUnauthorized": "Sign in with Google or join a live room first to buy coins.",
       "signInPrompt": "Sign in free for +100 Play Bonus & 20 free AI Trial coins.",
       "coinPillAriaPlain": "Coin wallet, {{coins}} coins. Open the coin shop",
-      "coinPillAriaDetail": "{{paid}} Gold Coins · {{promo}} Play Bonus. Open the coin shop"
+      "coinPillAriaDetail": "Coin wallet, {{coins}} coins ({{paid}} Gold Coins · {{promo}} Play Bonus). Open the coin shop"
     },
     "vip": {
       "title": "Podium Club (VIP Ranks)",
