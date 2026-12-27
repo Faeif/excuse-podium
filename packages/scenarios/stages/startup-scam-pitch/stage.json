@@ -1,0 +1,38 @@
+{
+  "id": "startup-scam-pitch",
+  "backdrop": "backdrop.startup-stage",
+  "cast": [
+    {
+      "id": "vc-boss",
+      "role": "lead",
+      "asset": "character.shark-vc"
+    },
+    {
+      "id": "rival-founder",
+      "role": "bubble",
+      "asset": "character.shark-founder"
+    },
+    {
+      "id": "legal-eagle",
+      "role": "bubble",
+      "asset": "character.shark-legal"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "startup-scam-pitch",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "startup-scam-pitch",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
+}

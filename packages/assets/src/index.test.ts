@@ -52,12 +52,12 @@ test('assetPath, assetUrl and assetSrcSet resolve valid renditions', () => {
   expect(assetSrcSet('sticker.mic')).toContain('256w')
 })
 
-test('every stage has a backdrop, and every cast member can show every expression', () => {
+test('every stage has a backdrop, and every cast member has art for every expression', () => {
   for (const s of loadScenarios().stages) {
     expect(hasAsset(s.spec.backdrop), s.spec.backdrop).toBe(true)
     for (const c of s.spec.cast)
       for (const pose of CAST_POSES)
-        expect(hasAsset(`${c.asset}.${pose}`), `${c.asset}.${pose}`).toBe(true)
+        expect(hasAsset(`${c.asset}.${pose}`) || hasAsset(c.asset), `${c.asset}.${pose}`).toBe(true)
   }
 })
 

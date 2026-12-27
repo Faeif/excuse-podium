@@ -106,7 +106,7 @@ EXCLUDED_ACCENT_VOICES = {
 }
 
 
-def test_voice_profiles_cover_all_15_stage_cast_with_cadence_samples_and_cloned_override() -> None:
+def test_voice_profiles_cover_all_stage_cast_with_cadence_samples_and_cloned_override() -> None:
     loader = ScenarioLoader()
     for stage_id in [
         "classroom-r301",
@@ -114,6 +114,12 @@ def test_voice_profiles_cover_all_15_stage_cast_with_cadence_samples_and_cloned_
         "rooftop-mookata",
         "office-meeting",
         "fantasy-throne",
+        "interrogation-sync",
+        "live-talkshow",
+        "startup-scam-pitch",
+        "wedding-disaster",
+        "haunted-temple-3am",
+        "parents-curfew-2am",
     ]:
         stage = loader.load_stage(stage_id, "th")
         for member in stage.cast:

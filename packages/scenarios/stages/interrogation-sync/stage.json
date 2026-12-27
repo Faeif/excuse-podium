@@ -1,0 +1,38 @@
+{
+  "id": "interrogation-sync",
+  "backdrop": "backdrop.interrogation-room",
+  "cast": [
+    {
+      "id": "sergeant-pe",
+      "role": "lead",
+      "asset": "character.sergeant"
+    },
+    {
+      "id": "detective-khem",
+      "role": "bubble",
+      "asset": "character.detective"
+    },
+    {
+      "id": "win-pork",
+      "role": "bubble",
+      "asset": "character.moto-rider"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "interrogation-sync",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "interrogation-sync",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
+}

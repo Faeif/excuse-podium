@@ -1,0 +1,38 @@
+{
+  "id": "haunted-temple-3am",
+  "backdrop": "backdrop.temple-night",
+  "cast": [
+    {
+      "id": "luang-phi",
+      "role": "lead",
+      "asset": "character.monk"
+    },
+    {
+      "id": "uncle-tuktuk",
+      "role": "bubble",
+      "asset": "character.tuk-tuk-driver"
+    },
+    {
+      "id": "nurse-fon",
+      "role": "bubble",
+      "asset": "character.head-nurse"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "haunted-temple-3am",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "haunted-temple-3am",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
+}

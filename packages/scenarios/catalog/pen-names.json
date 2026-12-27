@@ -73,7 +73,7 @@
     "greetingEn": "I don't eavesdrop, dear. The wall is just thin.",
     "aboutTh": "ประธานกลุ่มไลน์หมู่บ้านสี่สมัยซ้อน",
     "aboutEn": "Four terms running the village group chat.",
-    "stories": ["s08-karaoke-bill-escape", "s10-condo-secret-cat"]
+    "stories": ["parents-curfew-2am", "s08-karaoke-bill-escape", "s10-condo-secret-cat"]
   },
   {
     "id": "a04ca9c5-f0c3-55e6-8ab2-723c454771d0",
@@ -97,7 +97,7 @@
     "greetingEn": "If I vanish, I'm locked out. Not ignoring you.",
     "aboutTh": "เปลี่ยนรหัสบ่อยจนตัวเองเข้าไม่ได้ ปลอดภัยสุดๆ",
     "aboutEn": "Security so good it keeps out the owner.",
-    "stories": ["s05-supreme-excuse-tribunal", "s02-loy-krathong-secret-date"]
+    "stories": ["s05-supreme-excuse-tribunal", "s02-loy-krathong-secret-date", "startup-scam-pitch"]
   },
   {
     "id": "b273a93f-38d7-5620-8449-ad092a5b15fa",
@@ -126,7 +126,8 @@
       "s03-freshy-night-code-senior",
       "s10-reunion-karaoke-star",
       "s09-rainy-bus-stop-no-show",
-      "s05-golden-durian-trial"
+      "s05-golden-durian-trial",
+      "live-talkshow"
     ]
   },
   {
@@ -242,7 +243,8 @@
       "s03-warden-raid-mookata",
       "s02-wedding-crash-emergency-best-man",
       "s06-karaoke-ghost-fake-footage",
-      "s05-photobomb-small-claims"
+      "s05-photobomb-small-claims",
+      "haunted-temple-3am"
     ]
   },
   {
@@ -442,7 +444,8 @@
       "fantasy-throne",
       "s06-red-envelope-ghost-wedding",
       "s10-fake-sick-leave-ward",
-      "s05-noir-tape-betrayal"
+      "s05-noir-tape-betrayal",
+      "wedding-disaster"
     ]
   },
   {
@@ -484,7 +487,7 @@
     "greetingEn": "Every case ends in the same place: my own door.",
     "aboutTh": "ไขมาแล้วร้อยคดี คนร้ายคือตัวเองเก้าสิบเก้า",
     "aboutEn": "A hundred cases solved. Guilty in ninety-nine.",
-    "stories": ["s01-retired-demon-lord-tavern", "s10-pharmacy-awkward-cart"]
+    "stories": ["s01-retired-demon-lord-tavern", "s10-pharmacy-awkward-cart", "interrogation-sync"]
   },
   {
     "id": "dc7de5fc-8065-5c4c-8384-ecf39f2585f2",

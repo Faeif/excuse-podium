@@ -106,7 +106,7 @@ const shelves: [string, string[]][] = [
 ]
 
 test('the shelves hold every story', () => {
-  expect(shelves.flatMap(([, ids]) => ids)).toHaveLength(105)
+  expect(shelves.flatMap(([, ids]) => ids)).toHaveLength(111)
 })
 
 type Story = NonNullable<ReturnType<typeof getSoloStory>>

@@ -193,6 +193,12 @@ function FormatPicker({
   )
 }
 
+const STAGE_SIGNATURE_FORMAT: Partial<Record<string, RoomFormat>> = {
+  'interrogation-sync': 'alibi-sync',
+  'live-talkshow': 'courtroom-duel',
+  'parents-curfew-2am': 'alibi-sync',
+}
+
 export function RoomSetup({
   initialStage,
   createdEpisode,
@@ -217,7 +223,7 @@ export function RoomSetup({
       ? formatParam
       : initialPreset === 'duo'
         ? 'alibi-sync'
-        : 'classic'
+        : (STAGE_SIGNATURE_FORMAT[initialStage] ?? 'classic')
   const [stageId, setStage] = useState(initialStage)
   const [locale, setLocale] = useState(
     createdEpisode?.text.locale ?? normalizeLocale(i18n.language),
@@ -322,7 +328,15 @@ export function RoomSetup({
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-2">
           {stage && <StagePoster stage={stage} />}
           {!stageFixed && (
-            <StageThumbnails options={options} selected={stageId} onSelect={setStage} />
+            <StageThumbnails
+              options={options}
+              selected={stageId}
+              onSelect={(nextStage) => {
+                setStage(nextStage)
+                const suggested = STAGE_SIGNATURE_FORMAT[nextStage]
+                if (suggested) setFormat(suggested)
+              }}
+            />
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-1 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1">

@@ -12,6 +12,12 @@ const STAGE_BGM_TRACK: Record<string, MusicTrack> = {
   'dorm-night': 'lobby',
   'office-meeting': 'tension',
   'fantasy-throne': 'ending',
+  'interrogation-sync': 'tension',
+  'live-talkshow': 'tension',
+  'startup-scam-pitch': 'ending',
+  'wedding-disaster': 'bed',
+  'haunted-temple-3am': 'lobby',
+  'parents-curfew-2am': 'lobby',
 }
 
 export function resolveStageBgmTrack(stageId: string | undefined): MusicTrack {

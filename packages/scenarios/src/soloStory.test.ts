@@ -19,7 +19,7 @@ test('every written story has something to find and an old-lie setup in both lan
   const pictures = JSON.parse(
     readFileSync(new URL('../../assets/manifest.json', import.meta.url), 'utf8'),
   ) as object
-  expect(allIds).toHaveLength(105)
+  expect(allIds).toHaveLength(111)
   for (const id of allIds) {
     const [th, en] = (['th', 'en'] as const).map((locale) => {
       const story = getSoloStory(id, locale)

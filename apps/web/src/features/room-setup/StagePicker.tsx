@@ -78,7 +78,7 @@ export function StageThumbnails({
       <p aria-hidden="true" className="mb-2 font-display text-label font-bold">
         {t('pages.roomSetup.pickStageLabel')}
       </p>
-      <div className="grid grid-cols-3 gap-2 @min-[52rem]:grid-cols-5 @min-[52rem]:gap-1">
+      <div className="grid grid-cols-3 gap-2 @min-[52rem]:grid-cols-4 @min-[52rem]:gap-1.5">
         {options.map((stage) => {
           const chosen = stage.spec.id === selected
           const lead = stage.spec.cast[0]

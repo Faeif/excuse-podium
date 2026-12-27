@@ -14,6 +14,7 @@ import {
 import { getCase } from './cases.ts'
 import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
 import { getPlay, type WrittenPlay } from './plays.ts'
+import { getStageStory } from './stageStory.ts'
 
 export type SoloStory = StoryGraph & {
   words: { must: readonly string[]; banned: readonly string[] }
@@ -56,9 +57,12 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   if (known !== undefined) return known
   const play = getPlay(id, locale)
   const mystery = play ? null : getCase(id, locale)
+  const fromStage = play || mystery ? null : getStageStory(id, locale)
   const story = play
     ? { ...createdSoloStory(play.story), leadsTo: nextAfter(id, play, locale) }
-    : mystery && createdSoloStory(mystery)
+    : mystery
+      ? createdSoloStory(mystery)
+      : fromStage && createdSoloStory(fromStage)
   if (story) compiled.set(key, story)
   return story
 }

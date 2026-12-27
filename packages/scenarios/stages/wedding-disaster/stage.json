@@ -1,0 +1,38 @@
+{
+  "id": "wedding-disaster",
+  "backdrop": "backdrop.wedding",
+  "cast": [
+    {
+      "id": "bride-fern",
+      "role": "lead",
+      "asset": "character.bride"
+    },
+    {
+      "id": "auntie-sri",
+      "role": "bubble",
+      "asset": "character.market-auntie"
+    },
+    {
+      "id": "uncle-karaoke",
+      "role": "bubble",
+      "asset": "character.charm-uncle"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "wedding-disaster",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "wedding-disaster",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
+}
