@@ -19,6 +19,7 @@ interface AccountSummary {
   endingUnlocks: number
   matchesHosted: number
   walletBalance: number
+  hasPassword?: boolean
 }
 
 export function SettingsPage() {
@@ -31,6 +32,7 @@ export function SettingsPage() {
   const tab = opened ?? 'audio'
   const [summary, setSummary] = useState<AccountSummary | null>(null)
   const [confirmWord, setConfirmWord] = useState('')
+  const [deletePassword, setDeletePassword] = useState('')
   const [deleting, setDeleting] = useState(false)
   const [deleteFeedback, setDeleteFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
     null,
@@ -50,21 +52,43 @@ export function SettingsPage() {
     }
   }, [session?.user, tab])
 
+  const needsPassword = Boolean(summary?.hasPassword)
+  const canDelete =
+    Boolean(session?.user) &&
+    Boolean(summary) &&
+    confirmWord.trim().toUpperCase() === 'DELETE' &&
+    (!needsPassword || deletePassword.length > 0) &&
+    !deleting
+
   const handleDeleteAllData = async () => {
-    if (confirmWord.trim().toUpperCase() !== 'DELETE' || deleting) return
+    if (!canDelete) return
     setDeleting(true)
     setDeleteFeedback(null)
     try {
       const res = await fetch('/api/account/data', {
         method: 'DELETE',
         credentials: 'include',
+        ...(needsPassword
+          ? {
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password: deletePassword }),
+            }
+          : {}),
       })
       if (!res.ok) {
-        setDeleteFeedback({ kind: 'err', text: tSettings('data.deleteError') })
+        const body = (await res.json().catch(() => null)) as { error?: string } | null
+        const text =
+          body?.error === 'WRONG_PASSWORD'
+            ? tSettings('data.wrongPassword')
+            : res.status === 429
+              ? tSettings('data.tooManyTries')
+              : tSettings('data.deleteError')
+        setDeleteFeedback({ kind: 'err', text })
         return
       }
       setDeleteFeedback({ kind: 'ok', text: tSettings('data.deletedToast') })
       setConfirmWord('')
+      setDeletePassword('')
       await signOut().catch(() => {})
       setTimeout(() => navigate('/'), 600)
     } catch {
@@ -244,9 +268,25 @@ export function SettingsPage() {
                   />
                 </label>
 
+                {needsPassword && (
+                  <label className="flex flex-col gap-1">
+                    <span className="text-caption font-bold text-cream">
+                      {tSettings('data.passwordPrompt')}
+                    </span>
+                    <input
+                      type="password"
+                      autoComplete="current-password"
+                      value={deletePassword}
+                      placeholder={tSettings('data.passwordPlaceholder')}
+                      onChange={(e) => setDeletePassword(e.target.value)}
+                      className="min-h-11 max-w-xs rounded-md border-2 border-ink-soft bg-ink-soft px-3 py-2 font-display text-body font-bold text-cream"
+                    />
+                  </label>
+                )}
+
                 {deleteFeedback && (
                   <p
-                    role="status"
+                    role={deleteFeedback.kind === 'err' ? 'alert' : 'status'}
                     className={`font-display text-small font-bold ${
                       deleteFeedback.kind === 'ok' ? 'text-saved' : 'text-onair'
                     }`}
@@ -258,9 +298,7 @@ export function SettingsPage() {
                 <div>
                   <Button
                     variant="danger"
-                    disabled={
-                      !session?.user || confirmWord.trim().toUpperCase() !== 'DELETE' || deleting
-                    }
+                    disabled={!canDelete}
                     onClick={() => void handleDeleteAllData()}
                   >
                     {deleting ? tSettings('data.deleting') : tSettings('data.deleteCta')}

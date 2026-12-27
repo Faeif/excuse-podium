@@ -5,6 +5,7 @@ import { loadSpendLimits, loadStoryChatRules } from '@ep/scenarios'
 import { serve } from '@hono/node-server'
 import { chatPurse } from './adapters/chatPurse.ts'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
+import { DAILY_CAP_LIMITS, redisDailyCaps } from './adapters/dailyCaps.ts'
 import { capDailySpend } from './adapters/dailySpend.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
 import { OpenRoomIndex } from './adapters/openRooms.ts'
@@ -68,6 +69,7 @@ const app = createApp({
   authHandler: (req) => auth.handler(req),
   fetchFn: capDailySpend(redis, loadSpendLimits()),
   chatPurse: chatPurse(redis, loadStoryChatRules().dailyUsd),
+  dailyCaps: redisDailyCaps(redis, DAILY_CAP_LIMITS, { logger }),
   billing: {
     walletStore,
     getAuthUserId,

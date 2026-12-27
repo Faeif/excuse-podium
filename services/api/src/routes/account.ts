@@ -1,11 +1,23 @@
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
+import { z } from 'zod'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
 import { removeFilm } from '../domain/ownClips.ts'
 import { readPictureRow, removeFiles } from '../domain/ownPictures.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
+import { isPassword } from '../lib/passwordHash.ts'
+
+const DELETE_ATTEMPTS_PER_USER = 5
+const DELETE_WINDOW_MS = 15 * 60_000
+
+const DeleteAccountBody = z
+  .object({
+    password: z.string().max(512).optional(),
+  })
+  .strict()
 
 export type AccountRouteDeps = {
   pool?: Pool
@@ -21,6 +33,7 @@ export type AccountDataSummary = {
   endingUnlocks: number
   matchesHosted: number
   walletBalance: number
+  hasPassword: boolean
 }
 
 export type AccountDeletionCounts = {
@@ -50,6 +63,7 @@ export async function getAccountSummary(pool: Pool, userId: string): Promise<Acc
       endingUnlocks: 0,
       matchesHosted: 0,
       walletBalance: 0,
+      hasPassword: false,
     }
     if (await tableExists(client, 'public.cloned_voices')) {
       const r = await client.query<{ n: string }>(
@@ -78,6 +92,13 @@ export async function getAccountSummary(pool: Pool, userId: string): Promise<Acc
         [userId],
       )
       counts.walletBalance = Number(r.rows[0]?.bal ?? 0)
+    }
+    if (await tableExists(client, 'public."account"')) {
+      const r = await client.query<{ password: string | null }>(
+        `SELECT password FROM "account" WHERE "userId" = $1 AND "providerId" = 'credential' AND password IS NOT NULL LIMIT 1`,
+        [userId],
+      )
+      counts.hasPassword = Boolean(r.rows[0]?.password)
     }
     return counts
   })
@@ -234,16 +255,49 @@ async function removeAllPictures(pool: Pool, files: FileStore, userId: string): 
       : removeFiles(files, readPictureRow(row)))
 }
 
+async function findCredentialPasswordHash(pool: Pool, userId: string): Promise<string | null> {
+  return withUserScope(pool, userId, async (client) => {
+    if (!(await tableExists(client, 'public."account"'))) return null
+    const r = await client.query<{ password: string | null }>(
+      `SELECT password FROM "account" WHERE "userId" = $1 AND "providerId" = 'credential' AND password IS NOT NULL LIMIT 1`,
+      [userId],
+    )
+    return r.rows[0]?.password ?? null
+  })
+}
+
+async function readDeletePassword(req: Request): Promise<string | undefined> {
+  const raw = await req.text().catch(() => '')
+  if (raw.trim().length === 0) return undefined
+  let parsedJson: unknown
+  try {
+    parsedJson = JSON.parse(raw)
+  } catch {
+    throw new AppError(400, 'BAD_REQUEST')
+  }
+  const parsed = DeleteAccountBody.safeParse(parsedJson)
+  if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+  return parsed.data.password
+}
+
 export function registerAccountRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
   deps: AccountRouteDeps,
 ): void {
+  const deleteAttempts = new SlidingWindowLimiter(DELETE_ATTEMPTS_PER_USER, DELETE_WINDOW_MS)
+
   app.get('/api/account/summary', async (c) => {
     const userId = deps.getAuthUserId ? await deps.getAuthUserId(c.req.raw) : null
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!deps.pool) {
       return c.json({
-        summary: { clonedVoices: 0, endingUnlocks: 0, matchesHosted: 0, walletBalance: 0 },
+        summary: {
+          clonedVoices: 0,
+          endingUnlocks: 0,
+          matchesHosted: 0,
+          walletBalance: 0,
+          hasPassword: false,
+        },
       })
     }
     const summary = await getAccountSummary(deps.pool, userId)
@@ -255,7 +309,16 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
 
-    // First: when this fails nothing is gone yet, and it can be tried again.
+    const password = await readDeletePassword(c.req.raw)
+    const credentialHash = await findCredentialPasswordHash(deps.pool, userId)
+    if (credentialHash) {
+      if (!deleteAttempts.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+      if (!password || !(await isPassword({ hash: credentialHash, password }))) {
+        throw new AppError(403, 'WRONG_PASSWORD')
+      }
+    }
+
+    // First after auth: when this fails nothing is gone yet, and it can be tried again.
     if (deps.stripe) await endMemberships(deps.stripe, userId)
     if (deps.files) await removeAllPictures(deps.pool, deps.files, userId)
     if (deps.forgetVoice) await forgetAllVoices(deps.pool, deps.forgetVoice, userId)

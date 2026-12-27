@@ -37,12 +37,32 @@ export function shelvesOf(
     fresh[0]
   const rest = pick ? fresh.filter((item) => item !== pick) : fresh
   const forYou = rest.slice(0, ON_SHELF)
-  const playedOf = (id: string) =>
-    [...finished, ...unfinished].filter(({ seasonId }) => seasonId === id)
-  const byPlayed = seasons.toSorted((a, b) => playedOf(b.id).length - playedOf(a.id).length)
-  const [like] = byPlayed[0] ? playedOf(byPlayed[0].id) : []
-  const inGenre = (id: string) =>
-    [...unfinished, ...fresh, ...finished].filter((item) => item.seasonId === id)
+  const all = [...unfinished, ...fresh, ...finished]
+
+  // Single O(N) grouping by season keeps genre sorting O(S log S) instead of O(S log S * N).
+  const playedBySeason = new Map<string, CatalogSummaryItem[]>()
+  for (const item of finished) {
+    const list = playedBySeason.get(item.seasonId)
+    if (list) list.push(item)
+    else playedBySeason.set(item.seasonId, [item])
+  }
+  for (const item of unfinished) {
+    const list = playedBySeason.get(item.seasonId)
+    if (list) list.push(item)
+    else playedBySeason.set(item.seasonId, [item])
+  }
+
+  const allBySeason = new Map<string, CatalogSummaryItem[]>()
+  for (const item of all) {
+    const list = allBySeason.get(item.seasonId)
+    if (list) list.push(item)
+    else allBySeason.set(item.seasonId, [item])
+  }
+
+  const byPlayed = seasons.toSorted(
+    (a, b) => (playedBySeason.get(b.id)?.length ?? 0) - (playedBySeason.get(a.id)?.length ?? 0),
+  )
+  const [like] = byPlayed[0] ? (playedBySeason.get(byPlayed[0].id) ?? []) : []
   return {
     pick,
     unfinished,
@@ -54,7 +74,7 @@ export function shelvesOf(
       .slice(ON_SHELF)
       .filter(({ difficulty }) => difficulty <= EASY)
       .slice(0, ON_SHELF),
-    genres: byPlayed.map((season) => ({ season, items: inGenre(season.id) })),
-    all: [...unfinished, ...fresh, ...finished],
+    genres: byPlayed.map((season) => ({ season, items: allBySeason.get(season.id) ?? [] })),
+    all,
   }
 }
