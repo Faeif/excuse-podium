@@ -560,22 +560,24 @@ export function DefendantRecorder({
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <AudioLevelMeter level={micLevel} urgent={isUrgent} />
-                <div className="flex flex-col">
-                  <span className="font-display text-caption font-bold text-cream-dim">
-                    {t('voice.recorder.timeLeft')}
-                  </span>
-                  <span className="font-body text-micro text-cream-dim">
-                    {t('voice.recorder.badge.recording')}
-                  </span>
-                </div>
+                <span className="font-body text-micro font-semibold text-cream-dim">
+                  {t('voice.recorder.badge.recording')}
+                </span>
               </div>
-              <span
-                className={`font-display text-hero leading-none font-black tabular-nums ${
-                  isUrgent ? 'animate-pulse text-onair motion-reduce:animate-none' : 'text-marquee'
-                }`}
-              >
-                {secondsLeft}
-              </span>
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-caption font-bold text-cream-dim">
+                  {t('voice.recorder.timeLeft')}
+                </span>
+                <span
+                  className={`font-display text-hero leading-none font-black tabular-nums ${
+                    isUrgent
+                      ? 'animate-pulse text-onair motion-reduce:animate-none'
+                      : 'text-marquee'
+                  }`}
+                >
+                  {secondsLeft}
+                </span>
+              </div>
             </div>
 
             <div
