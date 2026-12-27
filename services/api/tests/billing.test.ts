@@ -1,16 +1,20 @@
 import { createHmac } from 'node:crypto'
 import { describe, expect, test } from 'vitest'
+import { InMemoryUserDailyQuotaStore } from '../src/adapters/dailyQuotas.ts'
 import { createApp } from '../src/app.ts'
 import {
   COIN_COSTS,
   DAILY_CHECKIN_COINS,
   DAY7_STREAK_BONUS_COINS,
+  FREE_ROOMS_PER_DAY,
   getCoinPack,
   InMemoryWalletStore,
+  MAX_PROMO_BALANCE,
   resolveCheckoutPaymentMethods,
   verifyStripeWebhookSignature,
   WELCOME_PROMO_COINS,
 } from '../src/domain/billing.ts'
+import { LIVEKIT_MAX_METERED_TTL_SECONDS } from '../src/domain/liveTalk.ts'
 import { planOf } from '../src/domain/plan.ts'
 import { signPlayerToken } from '../src/domain/roomToken.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
@@ -281,6 +285,7 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     )
 
     // 2. Stripe Webhook delivers checkout.session.completed (no Origin header!)
+    // Anonymous player:* wallets start at 0 (no free welcome coin farming), so +300 -> 300!
     const eventPayload = JSON.stringify({
       id: 'evt_topup_001',
       type: 'checkout.session.completed',
@@ -303,16 +308,16 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
       body: eventPayload,
     })
     expect(wh1.status).toBe(200)
-    expect(await wh1.json()).toEqual({ received: true, applied: true, balance: 400 })
+    expect(await wh1.json()).toEqual({ received: true, applied: true, balance: 300 })
 
-    // Duplicate webhook is idempotent (applied: false, balance stays 400!)
+    // Duplicate webhook is idempotent (applied: false, balance stays 300!)
     const wh2 = await app.request('/api/billing/webhook', {
       method: 'POST',
       headers: { 'stripe-signature': makeStripeSig(eventPayload, WEBHOOK_SECRET) },
       body: eventPayload,
     })
     expect(wh2.status).toBe(200)
-    expect(await wh2.json()).toEqual({ received: true, applied: false, balance: 400 })
+    expect(await wh2.json()).toEqual({ received: true, applied: false, balance: 300 })
 
     // Trying to buy first_topup_29 a second time is rejected (409)
     const coAgain = await app.request('/api/billing/checkout', {
@@ -348,7 +353,254 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     }
     expect(vnJson.spent).toBe(COIN_COSTS.voiceNote)
     expect(vnJson.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
-    expect(vnJson.wallet.totalBalance).toBe(398)
+    expect(vnJson.wallet.totalBalance).toBe(298)
+  })
+
+  describe('Security audit hardening (all 6 coin fixes + daily quotas)', () => {
+    test('#1 Voice Note pre-checks Soniox mode and refunds exact spent coins if TTS fails', async () => {
+      const walletStore = new InMemoryWalletStore()
+      // Non-soniox mode must reject 503 WITHOUT debiting
+      const mockApp = createApp({
+        env: makeEnv({ VOICE_MODE: 'mock' }),
+        logger: createLogger('silent'),
+        checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+        checkRedis: async () => ({ ok: true, rttMs: 1 }),
+        authHandler: () => new Response('ok'),
+        billing: { walletStore, getAuthUserId: async () => 'auth-user-1' },
+      })
+      const token = makeToken('p_vn_1', 'R329')
+      const blocked = await mockApp.request('/api/rooms/R329/dm/voice-note', {
+        method: 'POST',
+        headers: {
+          origin: 'http://localhost:5173',
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          turnId: 'dm_fail_0',
+          targetCharacterId: 'gossip-queen',
+          text: 'test',
+        }),
+      })
+      expect(blocked.status).toBe(503)
+      expect((await walletStore.getOrInitWallet('auth-user-1')).totalBalance).toBe(
+        WELCOME_PROMO_COINS,
+      )
+
+      // Soniox TTS HTTP 500 -> debits then auto-refunds exact balance
+      const failingTtsApp = createApp({
+        env: makeEnv({ VOICE_MODE: 'soniox', SONIOX_API_KEY: 'sx_test' }),
+        logger: createLogger('silent'),
+        checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+        checkRedis: async () => ({ ok: true, rttMs: 1 }),
+        authHandler: () => new Response('ok'),
+        billing: { walletStore, getAuthUserId: async () => 'auth-user-1' },
+        fetchFn: async () => new Response('upstream error', { status: 500 }),
+      })
+      const failed = await failingTtsApp.request('/api/rooms/R329/dm/voice-note', {
+        method: 'POST',
+        headers: {
+          origin: 'http://localhost:5173',
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          turnId: 'dm_fail_1',
+          targetCharacterId: 'gossip-queen',
+          text: 'test tts fail',
+        }),
+      })
+      expect(failed.status).toBe(502)
+      const body = (await failed.json()) as { spent: number; refunded: boolean }
+      expect(body.spent).toBe(0)
+      expect(body.refunded).toBe(true)
+      expect((await walletStore.getOrInitWallet('auth-user-1')).totalBalance).toBe(
+        WELCOME_PROMO_COINS,
+      )
+    })
+
+    test('#2 Anonymous player:* wallets get 0 welcome/trial coins while auth users use their own wallet', async () => {
+      const walletStore = new InMemoryWalletStore()
+      const anon = await walletStore.getOrInitWallet('player:anon_guest_1')
+      expect(anon.promoBalance).toBe(0)
+      expect(anon.aiTrialBalance).toBe(0)
+      expect(anon.totalBalance).toBe(0)
+
+      const signedIn = await walletStore.getOrInitWallet('real-user-42')
+      expect(signedIn.promoBalance).toBe(WELCOME_PROMO_COINS)
+      expect(signedIn.aiTrialBalance).toBe(20)
+    })
+
+    test('#3 LiveKit publish token requires balance, caps TTL <=90s, and tracks server metering lease', async () => {
+      const walletStore = new InMemoryWalletStore()
+      const app = createApp({
+        env: makeEnv({
+          LIVE_MODE: 'on',
+          LIVEKIT_URL: 'wss://demo.livekit.cloud',
+          LIVEKIT_API_KEY: 'lk_key',
+          LIVEKIT_API_SECRET: 'lk_secret',
+        }),
+        logger: createLogger('silent'),
+        checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+        checkRedis: async () => ({ ok: true, rttMs: 1 }),
+        authHandler: () => new Response('ok'),
+        billing: { walletStore },
+      })
+      // Anonymous guest with 0 coins cannot publish audio -> 402
+      const emptyToken = makeToken('p_broke', 'R329')
+      const denied = await app.request('/api/rooms/R329/livekit-token', {
+        method: 'POST',
+        headers: {
+          origin: 'http://localhost:5173',
+          authorization: `Bearer ${emptyToken}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ displayName: 'Broke', canPublishAudio: true }),
+      })
+      expect(denied.status).toBe(402)
+
+      // Funded player gets short metered TTL <= 90s and an active server lease
+      await walletStore.creditCoins({
+        userId: 'player:p_funded',
+        paidDelta: 20,
+        reason: 'test',
+        idempotencyKey: 'fund_live_1',
+      })
+      const fundedToken = makeToken('p_funded', 'R329')
+      const granted = await app.request('/api/rooms/R329/livekit-token', {
+        method: 'POST',
+        headers: {
+          origin: 'http://localhost:5173',
+          authorization: `Bearer ${fundedToken}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ displayName: 'Funded', canPublishAudio: true }),
+      })
+      expect(granted.status).toBe(200)
+      const session = (await granted.json()) as { expiresInSeconds: number; canPublish: boolean }
+      expect(session.canPublish).toBe(true)
+      expect(session.expiresInSeconds).toBeLessThanOrEqual(LIVEKIT_MAX_METERED_TTL_SECONDS)
+
+      const leaseRes = await app.request('/api/rooms/R329/livekit-lease', {
+        headers: { authorization: `Bearer ${fundedToken}` },
+      })
+      expect(leaseRes.status).toBe(200)
+      expect(await leaseRes.json()).toEqual({ active: true })
+    })
+
+    test('#4 Generic /api/billing/spend rejects dead stage_gen and party_game actions', async () => {
+      const walletStore = new InMemoryWalletStore()
+      const app = createApp({
+        env: makeEnv(),
+        logger: createLogger('silent'),
+        checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+        checkRedis: async () => ({ ok: true, rttMs: 1 }),
+        authHandler: () => new Response('ok'),
+        billing: { walletStore, getAuthUserId: async () => 'u_clean' },
+      })
+      for (const action of ['stage_gen', 'party_game']) {
+        const res = await app.request('/api/billing/spend', {
+          method: 'POST',
+          headers: { origin: 'http://localhost:5173', 'content-type': 'application/json' },
+          body: JSON.stringify({ action, idempotencyKey: `dead_${action}_1` }),
+        })
+        expect(res.status).toBe(400)
+      }
+    })
+
+    test('#6 Promo balance caps at MAX_PROMO_BALANCE and check-ins never extend earlier expiry', async () => {
+      const store = new InMemoryWalletStore()
+      const t0 = new Date('2026-12-01T10:00:00+07:00')
+      const w0 = await store.getOrInitWallet('u_cap', t0)
+      const originalExpiry = w0.promoExpiresAt
+      expect(originalExpiry).not.toBeNull()
+
+      // Claiming 6 consecutive days must NOT extend originalExpiry and must cap at MAX_PROMO_BALANCE
+      let last = w0
+      for (let d = 0; d < 6; d++) {
+        const res = await store.claimDailyCheckin('u_cap', new Date(t0.getTime() + d * 86_400_000))
+        last = res.wallet
+        expect(last.promoExpiresAt).toBe(originalExpiry)
+        expect(last.promoBalance).toBeLessThanOrEqual(MAX_PROMO_BALANCE)
+      }
+      expect(last.promoBalance).toBe(MAX_PROMO_BALANCE)
+
+      // Exactly at t0 + 7d + 1s, old promo expires (was NOT rolled forward by Day 6 check-in!)
+      const expired = await store.getOrInitWallet(
+        'u_cap',
+        new Date(t0.getTime() + 7 * 86_400_000 + 1000),
+      )
+      expect(expired.promoBalance).toBe(0)
+    })
+
+    test('Daily free quota: hosts get 2 free rooms/day, room #3 charges 10 coins, Pass is unlimited', async () => {
+      const walletStore = new InMemoryWalletStore()
+      const userQuotas = new InMemoryUserDailyQuotaStore(() => '2026-12-28')
+      const rooms = new Map<string, unknown>()
+      const app = createApp({
+        env: makeEnv(),
+        logger: createLogger('silent'),
+        checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+        checkRedis: async () => ({ ok: true, rttMs: 1 }),
+        authHandler: () => new Response('ok'),
+        billing: { walletStore, getAuthUserId: async () => 'host-quota-1' },
+        userQuotas,
+        roomRealtime: {
+          store: {
+            createRoom: async (snap: { code: string }) => {
+              rooms.set(snap.code, snap)
+              return true
+            },
+            getSnapshot: async () => null,
+            commitTransition: async () => ({ status: 'not_found' }),
+            isPlayerKicked: async () => false,
+            kickPlayer: async () => {},
+          } as never,
+          hub: {} as never,
+          roomTokenSecret: ROOM_SECRET,
+          getHostSession: async () => ({ userId: 'host-quota-1' }),
+        },
+      })
+
+      const openRoom = () =>
+        app.request('/api/rooms', {
+          method: 'POST',
+          headers: { origin: 'http://localhost:5173', 'content-type': 'application/json' },
+          body: JSON.stringify({ stageId: 'classroom-r301', locale: 'th', mode: 'party' }),
+        })
+
+      // First FREE_ROOMS_PER_DAY rooms cost 0 coins
+      for (let i = 0; i < FREE_ROOMS_PER_DAY; i++) {
+        expect((await openRoom()).status).toBe(201)
+      }
+      expect((await walletStore.getOrInitWallet('host-quota-1')).totalBalance).toBe(
+        WELCOME_PROMO_COINS,
+      )
+
+      // Room #3 debits COIN_COSTS.partyRoom (10 coins)
+      expect((await openRoom()).status).toBe(201)
+      expect((await walletStore.getOrInitWallet('host-quota-1')).totalBalance).toBe(
+        WELCOME_PROMO_COINS - COIN_COSTS.partyRoom,
+      )
+
+      // Drain remaining balance -> next room returns 402 QUOTA_EXCEEDED
+      await walletStore.spendCoins({
+        userId: 'host-quota-1',
+        amount: WELCOME_PROMO_COINS - COIN_COSTS.partyRoom,
+        reason: 'drain',
+        idempotencyKey: 'drain_all_1',
+      })
+      expect((await openRoom()).status).toBe(402)
+
+      // Activating pass_99 unlocks unlimited rooms even at 0 balance!
+      await walletStore.creditCoins({
+        userId: 'host-quota-1',
+        extendPassDays: 31,
+        reason: 'stripe:pass_99',
+        idempotencyKey: 'pass_unlock_1',
+      })
+      expect((await openRoom()).status).toBe(201)
+    })
   })
 
   describe('membership', () => {

@@ -565,8 +565,9 @@
         "about": "A next part that opens differently after every ending"
       }
     },
-    "left": "{{count}} coins left for the AI",
-    "topUp": "Get coins",
+    "left": "{{count}} AI coins left (Gold + Trial)",
+    "playBonusOnlyNote": "Your {{bonus}} Play Bonus coins above are for playing only · AI uses Gold Coins",
+    "topUp": "Get Gold Coins",
     "drawn": "Newly drawn, and in your library",
     "mode": {
       "button": "Mode: {{name}}",
@@ -1057,7 +1058,7 @@
       "busy": "The picture before is still being drawn. Wait a moment and try again.",
       "refused": "This cannot be drawn, and it cost nothing. Try describing something else.",
       "full": "Your library is full.",
-      "no-coins": "Not enough coins for this picture.",
+      "no-coins": "Not enough Gold Coins for this picture (Play Bonus is for playing only).",
       "closed": "Drawing is not available right now. Try again later."
     },
     "style": {
@@ -1116,7 +1117,7 @@
       "busy": "The clip before is still being filmed. Wait a moment and try again.",
       "refused": "This cannot be filmed, and it cost nothing. Try describing something else.",
       "full": "Your library is full.",
-      "no-coins": "Not enough coins for this clip.",
+      "no-coins": "Not enough Gold Coins for this clip (Play Bonus is for playing only).",
       "closed": "Filming is not available right now. Try again later."
     }
   },

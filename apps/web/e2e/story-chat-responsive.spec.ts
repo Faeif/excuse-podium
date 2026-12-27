@@ -279,10 +279,10 @@ test('what is left for the AI is shown, and running out leads to the coin shop',
   await page.goto('/create')
   await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
   await page.getByRole('button', { name: 'สร้างเลย' }).click()
-  await expect(page.getByText('ใช้กับ AI ได้อีก 140 เหรียญ')).toBeVisible()
+  await expect(page.getByText('เหรียญ AI คงเหลือ 140 (เหรียญทอง + ลอง AI)')).toBeVisible()
   await expect(page.getByRole('alert').filter({ hasText: 'เหรียญสำหรับ AI หมดแล้ว' })).toBeVisible()
   expect(await isFlat(page)).toBe(true)
-  await page.getByRole('log').getByRole('button', { name: 'เติมเหรียญ' }).click()
+  await page.getByRole('log').getByRole('button', { name: 'เติมเหรียญทอง' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
 })
 

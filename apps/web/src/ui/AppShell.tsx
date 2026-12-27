@@ -136,6 +136,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                 {billing.wallet ? (
                   <CoinEnergyBar
                     totalCoins={billing.wallet.totalBalance}
+                    paidCoins={billing.wallet.paidBalance}
+                    promoCoins={billing.wallet.promoBalance}
                     liveMinutes={liveTalkEnabled ? billing.wallet.liveMinutesRemaining : null}
                     canClaimDaily={billing.wallet.canClaimDaily}
                     onOpenShop={billing.openCoinShop}

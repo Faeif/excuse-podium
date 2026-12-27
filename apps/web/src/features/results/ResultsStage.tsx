@@ -7,6 +7,7 @@ import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { GoalReveal } from '../apart/SecretGoals.tsx'
+import { StandingBar } from '../creators/StandingBar.tsx'
 import { JuryLeaderboardCard } from '../party-extras/JuryLeaderboardCard.tsx'
 import { useJuryStandings } from '../party-extras/useJuryStandings.ts'
 import {
@@ -29,6 +30,8 @@ const AWARD_STICKER = {
   sniper: 'sticker.eye',
   daredevil: 'sticker.fire',
 } as const
+
+const UUID_SLUG = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export interface ResultsStageProps {
   snapshot: RoomSnapshot
@@ -91,6 +94,9 @@ export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: 
                 {t('endingCard.openCta')}
               </Button>
             </div>
+          )}
+          {snapshot.customEpisode && UUID_SLUG.test(snapshot.stageId) && (
+            <StandingBar slug={snapshot.stageId} />
           )}
           {host && <ResultsActions hasStory={snapshot.story !== undefined} host={host} />}
         </div>

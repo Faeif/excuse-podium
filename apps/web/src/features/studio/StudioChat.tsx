@@ -109,6 +109,7 @@ export function StudioChat(props: StudioChatProps) {
       <ChatPanel
         {...props}
         coins={billing.wallet && billing.wallet.aiTrialBalance + billing.wallet.paidBalance}
+        playBonusCoins={billing.wallet?.promoBalance ?? 0}
         onTopUp={billing.openCoinShop}
         target={
           spot.hand === 'cast' || spot.hand === 'endings' ? targets[spot.hand] : targets.scene

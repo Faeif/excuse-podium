@@ -6,8 +6,10 @@ import { serve } from '@hono/node-server'
 import { chatPurse } from './adapters/chatPurse.ts'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
 import { DAILY_CAP_LIMITS, redisDailyCaps } from './adapters/dailyCaps.ts'
+import { redisUserDailyQuotas } from './adapters/dailyQuotas.ts'
 import { capDailySpend } from './adapters/dailySpend.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
+import { redisLiveMeterLeases } from './adapters/liveMeterLease.ts'
 import { OpenRoomIndex } from './adapters/openRooms.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
@@ -60,6 +62,10 @@ const getAuthUserId = async (req: Request): Promise<string | null> => {
   return session?.user?.id ?? null
 }
 
+const storyChatRules = loadStoryChatRules()
+const liveMeterLeases = redisLiveMeterLeases(redis, logger)
+const userQuotas = redisUserDailyQuotas(redis, { logger })
+
 const app = createApp({
   env,
   logger,
@@ -68,8 +74,10 @@ const app = createApp({
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
   fetchFn: capDailySpend(redis, loadSpendLimits()),
-  chatPurse: chatPurse(redis, loadStoryChatRules().dailyUsd),
+  chatPurse: chatPurse(redis, storyChatRules.dailyUsd, undefined, storyChatRules.paidDailyUsd),
   dailyCaps: redisDailyCaps(redis, DAILY_CAP_LIMITS, { logger }),
+  userQuotas,
+  liveMeterLeases,
   billing: {
     walletStore,
     getAuthUserId,
@@ -85,6 +93,7 @@ const app = createApp({
     isPlayerRevoked: (code, playerId) => roomStore.isPlayerKicked(code, playerId),
     dmHistoryStore,
     walletStore,
+    getAuthUserId,
   },
   roomRealtime: {
     store: roomStore,

@@ -21,7 +21,9 @@ export interface OrderOutcome {
 
 export interface OrderDeps {
   purse: ChatPurse
-  walletStore: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'>
+  walletStore: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> & {
+    getOrInitWallet?: WalletStore['getOrInitWallet']
+  }
   getAuthUserId: (req: Request) => Promise<string | null>
 }
 
@@ -48,12 +50,19 @@ export function createTill({ purse, walletStore }: Pick<OrderDeps, 'purse' | 'wa
   /** Gives what finishes the sale, or says why it cannot be paid. */
   return async function hold({ user, spentOn, coins }: Sale) {
     const holdKey = `${spentOn}:${randomUUID()}`
+    const snap = walletStore.getOrInitWallet ? await walletStore.getOrInitWallet(user) : null
+    const tier =
+      snap &&
+      (snap.paidBalance > 0 || snap.passActiveUntil !== null || snap.creatorActiveUntil !== null)
+        ? 'paid'
+        : 'free'
+    const activePurse = purse.forTier ? purse.forTier(tier) : purse
     const held = await walletStore.holdAiCoins(user, holdKey, coins)
     const isPaid = held === coins
-    if (isPaid && (await purse.hold(coins * usdPerCoin)))
+    if (isPaid && (await activePurse.hold(coins * usdPerCoin)))
       return async ({ usd, result }: OrderOutcome) => {
         await walletStore.settleAiCoins(user, holdKey, 'id' in result ? coins : 0, spentOn)
-        await purse.settle(coins * usdPerCoin, usd ?? coins * usdPerCoin)
+        await activePurse.settle(coins * usdPerCoin, usd ?? coins * usdPerCoin)
         return result
       }
     if (held > 0) await walletStore.settleAiCoins(user, holdKey, 0, spentOn)

@@ -29,7 +29,12 @@ export interface StoryChatRouteDeps {
   fetchFn?: typeof fetch
   pool?: Pool | undefined
   purse?: ChatPurse | undefined
-  walletStore?: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> | undefined
+  walletStore?:
+    | Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins' | 'getOrInitWallet'>
+    | (Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> & {
+        getOrInitWallet?: WalletStore['getOrInitWallet']
+      })
+    | undefined
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
   /** Nothing when nothing can be drawn or filmed here. */
   workshop?: Workshop | undefined
@@ -130,11 +135,21 @@ export function registerStoryChatRoutes(
       const holdKey = `story-chat:${randomUUID()}`
       let held = 0
       let used = 0
+      let activePurse = purse
       try {
+        const snap = walletStore.getOrInitWallet ? await walletStore.getOrInitWallet(user) : null
+        const tier =
+          snap &&
+          (snap.paidBalance > 0 ||
+            snap.passActiveUntil !== null ||
+            snap.creatorActiveUntil !== null)
+            ? 'paid'
+            : 'free'
+        activePurse = purse.forTier ? purse.forTier(tier) : purse
         held = await walletStore.holdAiCoins(user, holdKey, wish)
         if (held === 0) return void (await end('no-coins'))
         const budgetUsd = held * rules.usdPerCoin
-        if (!(await purse.hold(budgetUsd))) return void (await end('day-full'))
+        if (!(await activePurse.hold(budgetUsd))) return void (await end('day-full'))
         const listOwn = async () =>
           pool
             ? withUserScope(pool, user, (db) => listOwnThings(db, user))
@@ -160,7 +175,7 @@ export function registerStoryChatRoutes(
             ),
         })
         const { usd, pictures } = result
-        await purse.settle(budgetUsd, usd + pictures.costUsd)
+        await activePurse.settle(budgetUsd, usd + pictures.costUsd)
         await record(user, model.id, request.recipe, Math.round(performance.now() - start), result)
         // An answer that broke is on us.
         used = result.why === 'failed' ? 0 : Math.min(held, inCoins(usd + pictures.priceUsd))

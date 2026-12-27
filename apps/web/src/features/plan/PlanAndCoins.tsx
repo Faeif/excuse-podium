@@ -136,9 +136,9 @@ function Coins({ billing, isMember }: { billing: CoinWallet; isMember: boolean }
   const { wallet } = billing
   if (!wallet) return null
   const kinds = [
-    ['bought', wallet.paidBalance],
-    ['bonus', wallet.promoBalance],
-    ['trial', wallet.aiTrialBalance],
+    ['bought', wallet.paidBalance, 'text-marquee'],
+    ['bonus', wallet.promoBalance, 'text-saved'],
+    ['trial', wallet.aiTrialBalance, 'text-cream'],
   ] as const
   return (
     <Section
@@ -151,13 +151,13 @@ function Coins({ billing, isMember }: { billing: CoinWallet; isMember: boolean }
       }
     >
       <dl className="grid gap-px overflow-hidden rounded-md bg-ink-soft sm:grid-cols-3">
-        {kinds.map(([kind, coins]) => (
+        {kinds.map(([kind, coins, tone]) => (
           <div
             key={kind}
             className="grid grid-cols-[1fr_auto] items-center gap-x-4 bg-ink p-4 sm:block"
           >
-            <dt className="font-display text-label font-bold text-cream">{t(`plan.${kind}`)}</dt>
-            <dd className="row-span-2 font-display text-title font-black text-marquee tabular-nums">
+            <dt className={`font-display text-label font-bold ${tone}`}>{t(`plan.${kind}`)}</dt>
+            <dd className={`row-span-2 font-display text-title font-black tabular-nums ${tone}`}>
               {coins.toLocaleString(i18n.language)}
             </dd>
             <dd className="text-caption text-cream-dim">{t(`plan.${kind}Note`)}</dd>
