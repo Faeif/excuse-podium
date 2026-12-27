@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'vitest'
-import { evaluateCapFlood } from './partyExtras.ts'
+import {
+  CustomCardCreateRequest,
+  CustomCardModerateRequest,
+  evaluateCapFlood,
+} from './partyExtras.ts'
 
 describe('evaluateCapFlood', () => {
   test('stays quiet below threshold and triggers cross then fire above threshold', () => {
@@ -18,5 +22,19 @@ describe('evaluateCapFlood', () => {
       stickerId: 'sticker.fire',
       lineIndex: 2,
     })
+  })
+})
+
+describe('custom sabotage card contracts', () => {
+  test('validates custom card create and moderate payloads strictly', () => {
+    expect(CustomCardCreateRequest.parse({ kind: 'must', word: '  ชานมไข่มุก  ' })).toEqual({
+      kind: 'must',
+      word: 'ชานมไข่มุก',
+    })
+    expect(CustomCardCreateRequest.safeParse({ kind: 'must', word: '   ' }).success).toBe(false)
+    expect(CustomCardModerateRequest.parse({ decision: 'approved' })).toEqual({
+      decision: 'approved',
+    })
+    expect(CustomCardModerateRequest.safeParse({ decision: 'pending' }).success).toBe(false)
   })
 })

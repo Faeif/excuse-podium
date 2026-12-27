@@ -9,6 +9,11 @@ import { Meter } from '../../ui/Meter.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import {
+  CustomCardComposer,
+  CustomCardQueue,
+  useRoomCustomCards,
+} from '../party-extras/CustomCardModeration.tsx'
+import {
   CountdownBox,
   DefendantAvatar,
   SabotagePlayingCard,
@@ -35,11 +40,15 @@ export function SabotageStage({
   snapshot,
   stageTitle,
   clockOffsetMs = 0,
+  canModerate = false,
+  fakeMode = false,
   onNextFake,
 }: {
   snapshot: RoomSnapshot
   stageTitle?: string
   clockOffsetMs?: number
+  canModerate?: boolean
+  fakeMode?: boolean
   onNextFake?: () => void
 }) {
   const { t } = useTranslation('cards')
@@ -96,6 +105,8 @@ export function SabotageStage({
             <CountdownBox seconds={countdown} srLabel={t('prep.seconds', { seconds: countdown })} />
           )}
         </header>
+
+        <CustomCardQueue roomCode={snapshot.code} canModerate={canModerate} fakeMode={fakeMode} />
 
         <div className={`grid grid-cols-1 gap-5 ${gridCols}`}>
           {defendants.map((defendant) => {
@@ -174,14 +185,23 @@ export function SabotageStage({
 }
 
 /** One table never throws the same word twice, until the deck runs out. */
-function wordsLeft(kind: 'must' | 'banned', room: RoomSnapshot): readonly string[] {
-  const words = gameDecks[room.locale].sabotage[kind]
+function wordsLeft(
+  kind: 'must' | 'banned',
+  room: RoomSnapshot,
+  approvedCustomWords: readonly string[] = [],
+): readonly string[] {
+  const baseWords = gameDecks[room.locale].sabotage[kind]
+  const words = [...new Set([...approvedCustomWords, ...baseWords])]
   const unused = words.filter((word) => !room.sabotageCards.some((card) => card.word === word))
   return unused.length > 0 ? unused : words
 }
 
-function freshWord(kind: 'must' | 'banned', room: RoomSnapshot): string {
-  const pool = wordsLeft(kind, room)
+function freshWord(
+  kind: 'must' | 'banned',
+  room: RoomSnapshot,
+  approvedCustomWords: readonly string[] = [],
+): string {
+  const pool = wordsLeft(kind, room, approvedCustomWords)
   return pool[Math.floor(Math.random() * pool.length)] ?? ''
 }
 
@@ -209,6 +229,19 @@ export function SabotagePhone({
   const [word, setWord] = useState(() => freshWord('must', snapshot))
   const [state, setState] = useState<ThrowState>({ status: 'idle' })
   const [sentCardIds, setSentCardIds] = useState<string[]>([])
+  const { cards: customCards, setCards: setCustomCards } = useRoomCustomCards({
+    roomCode,
+    enabled: Boolean(playerToken) || fakeMode,
+    playerToken,
+    fakeMode,
+  })
+  const approvedMust = customCards
+    .filter((c) => c.status === 'approved' && c.kind === 'must')
+    .map((c) => c.word)
+  const approvedBanned = customCards
+    .filter((c) => c.status === 'approved' && c.kind === 'banned')
+    .map((c) => c.word)
+  const approvedForKind = kind === 'must' ? approvedMust : approvedBanned
   const retry = useRef<{ body: string; key: string } | null>(null)
   const ownCardIds = new Set(
     snapshot.sabotageCards
@@ -243,7 +276,7 @@ export function SabotagePhone({
     openTargets[0]?.seat ??
     connectedDefendants[0]?.seat ??
     null
-  const currentWordList = wordsLeft(kind, snapshot)
+  const currentWordList = wordsLeft(kind, snapshot, approvedForKind)
   const selectedWord = currentWordList.includes(word) ? word : (currentWordList[0] ?? '')
 
   const onThrow = async (selected: string) => {
@@ -297,8 +330,9 @@ export function SabotagePhone({
 
   const mustPts = snapshot.rules.points.mustSay
   const bannedPts = snapshot.rules.points.banned
-  const mustPreview = kind === 'must' ? selectedWord : wordsLeft('must', snapshot)[0]
-  const bannedPreview = kind === 'banned' ? selectedWord : wordsLeft('banned', snapshot)[0]
+  const mustPreview = kind === 'must' ? selectedWord : wordsLeft('must', snapshot, approvedMust)[0]
+  const bannedPreview =
+    kind === 'banned' ? selectedWord : wordsLeft('banned', snapshot, approvedBanned)[0]
 
   return (
     <div className="flex flex-col gap-4 py-1">
@@ -375,6 +409,22 @@ export function SabotagePhone({
             )
           })}
         </div>
+        <CustomCardComposer
+          roomCode={roomCode}
+          kind={kind}
+          maxChars={snapshot.rules.limits.createCardMaxChars}
+          playerToken={playerToken}
+          fakeMode={fakeMode}
+          authorPlayerId={player.id}
+          authorName={player.displayName}
+          cards={customCards}
+          onCreated={(card) => {
+            setCustomCards((prev) => [...prev, card])
+            if (card.status === 'approved' && card.kind === kind) {
+              setWord(card.word)
+            }
+          }}
+        />
       </div>
 
       <div className="flex flex-col gap-3">
@@ -508,16 +558,17 @@ function WordPicker({
         aria-expanded={open}
         aria-labelledby={labelId}
         onClick={() => setOpen((prev) => !prev)}
-        variant="ghost"
+        variant={open ? 'primary' : 'secondary'}
         size="sm"
+        className={
+          open
+            ? 'px-3.5!'
+            : 'border-2! border-marquee! bg-marquee/15! px-3.5! text-marquee! shadow-offset-marquee hover:bg-marquee/25!'
+        }
       >
-        <span id={labelId} className="font-body text-body font-bold text-marquee">
-          {label}
-          <span className="sr-only"> {value}</span>
-        </span>
         <svg
-          width="18"
-          height="18"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -525,8 +576,29 @@ function WordPicker({
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className={`shrink-0 text-marquee transition-transform duration-fast motion-reduce:transition-none ${
-            open ? 'rotate-180 text-marquee' : ''
+          className="shrink-0"
+        >
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+          <path d="M21 3v5h-5" />
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+          <path d="M3 21v-5h5" />
+        </svg>
+        <span id={labelId} className="font-display text-small font-extrabold">
+          {label}
+          <span className="sr-only"> {value}</span>
+        </span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className={`shrink-0 transition-transform duration-fast motion-reduce:transition-none ${
+            open ? 'rotate-180' : ''
           }`}
         >
           <path d="m6 9 6 6 6-6" />
@@ -534,11 +606,11 @@ function WordPicker({
       </Button>
 
       {open && (
-        <div className="absolute right-0 left-0 top-full z-30 mt-2 overflow-hidden rounded-card border-2 border-marquee bg-ink-soft shadow-float">
+        <div className="absolute right-0 left-0 top-full z-30 mt-2 overflow-hidden rounded-card border-3 border-ink bg-cream text-ink shadow-offset-marquee">
           <div
             role="listbox"
             aria-labelledby={labelId}
-            className="flex max-h-56 flex-col gap-0.5 overflow-y-auto p-1.5 [color-scheme:dark]"
+            className="flex max-h-60 flex-col gap-1 overflow-y-auto p-2"
           >
             {options.map((choice) => {
               const active = choice === value
@@ -553,9 +625,17 @@ function WordPicker({
                   }}
                   variant={active ? 'primary' : 'ghost'}
                   size="sm"
-                  className="w-full shrink-0 text-left"
+                  className={
+                    active
+                      ? 'w-full shrink-0 text-left'
+                      : 'w-full shrink-0 text-left text-ink! hover:bg-cream-warm! hover:text-ink!'
+                  }
                 >
-                  <span className="flex-1 wrap-anywhere pr-2 font-body text-lead font-medium">
+                  <span
+                    className={`flex-1 wrap-anywhere pr-2 font-body text-lead ${
+                      active ? 'font-extrabold' : 'font-semibold'
+                    }`}
+                  >
                     {choice}
                   </span>
                   {active && (
