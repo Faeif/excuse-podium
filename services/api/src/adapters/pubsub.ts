@@ -1,9 +1,12 @@
 import {
   AssetId,
+  CustomCardEntry,
+  type CustomCardKind,
   compareScores,
   computeJuryStandings,
   computeRunoffDecision,
   JurySnipeEntry,
+  MAX_CUSTOM_CARDS_PER_ROOM,
   RoomCode,
   RoomSnapshot,
   SSEEvent,
@@ -36,6 +39,7 @@ export const roomKickedKey = (code: string) => `ep:room:${code}:kicked`
 const roomDevicesKey = (code: string) => `ep:room:${code}:devices`
 export const roomCommentWaitKey = (code: string, playerId: string) =>
   `ep:room:${code}:commentWait:${playerId}`
+export const roomCustomCardsKey = (code: string) => `ep:room:${code}:customCards`
 export const roomIdemKey = (code: string, key: string) => `ep:room:${code}:idem:${key}`
 
 /**
@@ -1517,5 +1521,58 @@ export class RedisRoomStore {
     const body = await this.redis.getBuffer(`ep:room:${code}:media:tts:${turnKey}`)
     if (!body || body.length === 0) return null
     return { body, contentType: 'audio/mpeg' }
+  }
+
+  async listCustomCards(code: string): Promise<CustomCardEntry[]> {
+    const raw = await this.redis.hgetall(roomCustomCardsKey(code))
+    return Object.values(raw)
+      .flatMap((value) => {
+        try {
+          return [CustomCardEntry.parse(JSON.parse(value))]
+        } catch {
+          return []
+        }
+      })
+      .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id))
+  }
+
+  async addCustomCard(
+    code: string,
+    card: CustomCardEntry,
+  ): Promise<{ status: 'ok'; card: CustomCardEntry } | { status: 'quota_exceeded' }> {
+    const valid = CustomCardEntry.parse(card)
+    const key = roomCustomCardsKey(code)
+    const existing = await this.redis.hlen(key)
+    if (existing >= MAX_CUSTOM_CARDS_PER_ROOM) {
+      return { status: 'quota_exceeded' }
+    }
+    await this.redis.hset(key, valid.id, JSON.stringify(valid))
+    await this.redis.expire(key, ttlWithJitter())
+    return { status: 'ok', card: valid }
+  }
+
+  async moderateCustomCard(
+    code: string,
+    cardId: string,
+    decision: 'approved' | 'rejected',
+  ): Promise<CustomCardEntry | null> {
+    const key = roomCustomCardsKey(code)
+    const raw = await this.redis.hget(key, cardId)
+    if (!raw) return null
+    let parsed: CustomCardEntry
+    try {
+      parsed = CustomCardEntry.parse(JSON.parse(raw))
+    } catch {
+      return null
+    }
+    const updated: CustomCardEntry = { ...parsed, status: decision }
+    await this.redis.hset(key, cardId, JSON.stringify(updated))
+    await this.redis.expire(key, ttlWithJitter())
+    return updated
+  }
+
+  async hasApprovedCustomCard(code: string, kind: CustomCardKind, word: string): Promise<boolean> {
+    const cards = await this.listCustomCards(code)
+    return cards.some((c) => c.status === 'approved' && c.kind === kind && c.word === word)
   }
 }

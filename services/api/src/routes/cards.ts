@@ -94,11 +94,14 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     }
     const parsed = SabotageRequest.safeParse(rawBody)
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    if (
-      !Object.values(decks).some(({ sabotage }) =>
-        sabotage[parsed.data.kind].includes(parsed.data.word),
-      )
-    ) {
+    const inSharedDeck = Object.values(decks).some(({ sabotage }) =>
+      sabotage[parsed.data.kind].includes(parsed.data.word),
+    )
+    const inApprovedCustomDeck =
+      !inSharedDeck &&
+      typeof deps.store.hasApprovedCustomCard === 'function' &&
+      (await deps.store.hasApprovedCustomCard(roomCode, parsed.data.kind, parsed.data.word))
+    if (!inSharedDeck && !inApprovedCustomDeck) {
       throw new AppError(400, 'BAD_REQUEST')
     }
     const result = await deps.store.throwSabotage({
