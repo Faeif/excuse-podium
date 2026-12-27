@@ -153,7 +153,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
               <button
                 type="button"
-                aria-label={t('lang.switcherAria')}
+                title={t('lang.switcherAria')}
                 onClick={() => setAppLocale(nextLocale)}
                 className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border-2 border-ink-soft bg-ink-soft px-2 font-display text-micro font-extrabold text-cream transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream sm:hidden"
               >
