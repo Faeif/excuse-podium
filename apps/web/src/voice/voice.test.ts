@@ -84,6 +84,27 @@ describe('SonioxRealtimeClient & live word matching', () => {
     expect(sanitizeTypedTranscript('  คำแก้ตัว\nบรรทัด2\u200b  ', 20)).toBe('คำแก้ตัว บรรทัด2')
   })
 
+  test('filters background classmate crosstalk to the dominant speaker when primarySpeakerOnly is enabled', () => {
+    const acc = new SonioxTranscriptAccumulator({ primarySpeakerOnly: true })
+    const res = acc.ingest({
+      tokens: [
+        { text: 'อาจารย์ครับ ', start_ms: 0, end_ms: 400, is_final: true, speaker: '1' },
+        { text: 'เฮ้ยเบาๆ ', start_ms: 420, end_ms: 700, is_final: true, speaker: '2' },
+        {
+          text: 'เมื่อคืนผมทำสไลด์ถึงตีสามจริงๆ',
+          start_ms: 710,
+          end_ms: 1500,
+          is_final: true,
+          speaker: '1',
+        },
+        { text: 'ขำว่ะ', start_ms: 1510, end_ms: 1700, is_final: false, speaker: '2' },
+      ],
+    })
+    expect(res.finalText).toBe('อาจารย์ครับ เมื่อคืนผมทำสไลด์ถึงตีสามจริงๆ')
+    expect(res.fullText).toBe('อาจารย์ครับ เมื่อคืนผมทำสไลด์ถึงตีสามจริงๆ')
+    expect(res.detectedSpeakers).toEqual(['1', '2'])
+  })
+
   test('SonioxRealtimeClient connects, flushes trailing tokens on finished, and rejects premature close', async () => {
     class FakeWebSocket {
       static OPEN = 1

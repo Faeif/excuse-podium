@@ -66,13 +66,40 @@ describe('whose voice', () => {
   const [first = '', second = ''] = Object.keys(voices.portraits)
 
   test('a chosen character lends theirs, whatever the picture', () => {
-    expect(speakerFor({ portrait: first, voice: second }, voices)).toEqual(voices.portraits[second])
-    expect(speakerFor({ portrait: first }, voices)).toEqual(voices.portraits[first])
+    expect(speakerFor({ portrait: first, voice: second }, voices)?.voice).toBe(
+      voices.portraits[second]?.voice,
+    )
+    expect(speakerFor({ portrait: first }, voices)?.voice).toBe(voices.portraits[first]?.voice)
   })
 
   test('a cloned voice only speaks while its owner has it', () => {
     expect(speakerFor({ portrait: first, voice: own }, voices, [id])?.voice).toBe(id)
-    expect(speakerFor({ portrait: first, voice: own }, voices, [])).toEqual(voices.portraits[first])
+    expect(speakerFor({ portrait: first, voice: own }, voices, [])?.voice).toBe(
+      voices.portraits[first]?.voice,
+    )
+  })
+
+  test('switches non-English portraits to native English voice in en locale and preserves explicit catalog speakers', () => {
+    const seaPortrait = 'cast.classroom-r301.gossip-queen.neutral'
+    expect(speakerFor({ portrait: seaPortrait }, voices, [], 'th')).toMatchObject({
+      voice: 'Reyna',
+      speed: 1.08,
+    })
+    expect(speakerFor({ portrait: seaPortrait }, voices, [], 'en')).toMatchObject({
+      voice: 'Kayla',
+      speed: 1.08,
+    })
+    // Explicit catalog speaker stays consistent in both locales
+    expect(speakerFor({ portrait: first, voice: 'speaker.haruto' }, voices, [], 'th')).toEqual({
+      voice: 'Haruto',
+    })
+    expect(speakerFor({ portrait: first, voice: 'speaker.haruto' }, voices, [], 'en')).toEqual({
+      voice: 'Haruto',
+    })
+    // Excluded/unknown speaker falls back cleanly to portrait voice
+    expect(speakerFor({ portrait: first, voice: 'speaker.rohan' }, voices, [], 'en')?.voice).toBe(
+      voices.portraits[first]?.enVoice ?? voices.portraits[first]?.voice,
+    )
   })
 })
 

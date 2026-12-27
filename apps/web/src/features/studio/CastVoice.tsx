@@ -7,6 +7,7 @@ import { libraryKey } from './library.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
 import { useListen } from './useListen.ts'
 import { useOwnVoices, VoicePicker } from './VoicePicker.tsx'
+import { findCatalogSpeaker } from './voiceCatalog.ts'
 
 const LONGEST_SAMPLE = 120
 
@@ -22,9 +23,16 @@ export function CastVoice() {
   const own = useOwnVoices()
   const { portrait, voice } = member
   const cloned = readVoiceName(voice)
+  const speaker = findCatalogSpeaker(voice)
   const isMissing = !voice && portrait.startsWith('own.')
   const whose = () => {
     if (cloned) return own.find(({ voiceId }) => voiceId === cloned)?.name ?? t('voice.own')
+    if (speaker) {
+      return t('voice.speakerLabel', {
+        name: speaker.id,
+        accent: t(`voice.accents.${speaker.accent}`),
+      })
+    }
     if (voice) return t('voice.of', { name: name(libraryKey(voice) as never) as string })
     return t(isMissing ? 'voice.missing' : 'voice.byLooks')
   }

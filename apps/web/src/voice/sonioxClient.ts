@@ -67,11 +67,43 @@ type RawSonioxMessage = {
   finished?: boolean
 }
 
+function dominantSpeaker(tokens: readonly SonioxToken[]): string | null {
+  const stats = new Map<string, { chars: number; firstMs: number }>()
+  for (const token of tokens) {
+    if (!token.speaker) continue
+    const weight = token.text.replace(/\s+/g, '').length
+    const prev = stats.get(token.speaker)
+    if (!prev) {
+      stats.set(token.speaker, { chars: weight, firstMs: token.startMs })
+    } else {
+      prev.chars += weight
+      if (token.startMs < prev.firstMs) prev.firstMs = token.startMs
+    }
+  }
+  if (stats.size < 2) return null
+  let winner: string | null = null
+  let bestChars = -1
+  let bestFirst = Number.POSITIVE_INFINITY
+  for (const [speaker, { chars, firstMs }] of stats) {
+    if (chars > bestChars || (chars === bestChars && firstMs < bestFirst)) {
+      winner = speaker
+      bestChars = chars
+      bestFirst = firstMs
+    }
+  }
+  return winner
+}
+
 export class SonioxTranscriptAccumulator {
   private readonly finalTokens: SonioxToken[] = []
   private partialTokens: SonioxToken[] = []
   private readonly finalTranslationTokens: SonioxToken[] = []
   private partialTranslationTokens: SonioxToken[] = []
+  private readonly primarySpeakerOnly: boolean
+
+  constructor(options: { primarySpeakerOnly?: boolean } = {}) {
+    this.primarySpeakerOnly = options.primarySpeakerOnly ?? false
+  }
 
   ingest(raw: RawSonioxMessage): SonioxTranscriptSnapshot {
     const incoming = raw.tokens ?? []
@@ -111,13 +143,18 @@ export class SonioxTranscriptAccumulator {
   }
 
   snapshot(): SonioxTranscriptSnapshot {
-    const finalText = this.finalTokens.map((t) => t.text).join('')
-    const partialText = this.partialTokens.map((t) => t.text).join('')
+    const allTokens = [...this.finalTokens, ...this.partialTokens]
+    const primary = this.primarySpeakerOnly ? dominantSpeaker(allTokens) : null
+    const keep = (t: SonioxToken) => !primary || !t.speaker || t.speaker === primary
+    const keptFinal = this.finalTokens.filter(keep)
+    const keptPartial = this.partialTokens.filter(keep)
+    const finalText = keptFinal.map((t) => t.text).join('')
+    const partialText = keptPartial.map((t) => t.text).join('')
     const translatedFinal = this.finalTranslationTokens.map((t) => t.text).join('')
     const translatedPartial = this.partialTranslationTokens.map((t) => t.text).join('')
     const languages = new Set<string>()
     const speakers = new Set<string>()
-    for (const t of [...this.finalTokens, ...this.partialTokens]) {
+    for (const t of allTokens) {
       if (t.language) languages.add(t.language)
       if (t.speaker) speakers.add(t.speaker)
     }
@@ -128,7 +165,7 @@ export class SonioxTranscriptAccumulator {
       translatedText: `${translatedFinal}${translatedPartial}`.trim(),
       detectedLanguages: [...languages],
       detectedSpeakers: [...speakers],
-      tokens: [...this.finalTokens, ...this.partialTokens],
+      tokens: [...keptFinal, ...keptPartial],
     }
   }
 }
@@ -163,7 +200,7 @@ export function buildSonioxHandshakePayload(config: SonioxSttSessionConfig): str
 
 export class SonioxRealtimeClient {
   private ws: WebSocket | null = null
-  private readonly accumulator = new SonioxTranscriptAccumulator()
+  private readonly accumulator: SonioxTranscriptAccumulator
   private finishResolver: (() => void) | null = null
 
   constructor(
@@ -173,7 +210,11 @@ export class SonioxRealtimeClient {
       onError?: (message: string) => void
       onClose?: () => void
     },
-  ) {}
+  ) {
+    this.accumulator = new SonioxTranscriptAccumulator({
+      primarySpeakerOnly: Boolean(config.enableSpeakerDiarization),
+    })
+  }
 
   connect(timeoutMs = 2500): Promise<void> {
     return new Promise((resolve, reject) => {

@@ -4,7 +4,8 @@
  * says that it plays media.
  */
 type AudioSession = { type: string }
-const SPOKEN = { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+// Disable browser AGC so silent pauses never boost nearby classmates' voices by +25 dB.
+const SPOKEN = { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
 
 let engine: AudioContext | null = null
 const listening = new Set<MediaStream>()

@@ -25,6 +25,8 @@ const SpokenLine = z
     voice: z.string().min(1),
     locale: Locale,
     expMs: z.number(),
+    /** Character speaking pace multiplier forwarded to TTS when non-default. */
+    speed: z.number().min(0.7).max(1.3).optional(),
     /** Written in the script, so the next player hears the very same words. */
     written: z.boolean().optional(),
   })
@@ -72,18 +74,28 @@ export function voiceBeats(
   return beats.map((beat) => {
     const member = cast.find(({ id }) => id === beat.who)
     const speaker = beat.who
-      ? member && speakerFor(member, voices, cloned)
-      : { voice: voices.narrator, manner: undefined }
+      ? member && speakerFor(member, voices, cloned, locale)
+      : { voice: voices.narrator, manner: undefined, speed: undefined }
     const words = speaker && directWords(beat, voices, { manner: speaker.manner, lastTag })
     if (!speaker || !words) return beat
-    const { voice } = speaker
+    const { voice, speed } = speaker
     const { text } = words
     lastTag = words.tag
     const through = beat.who && !beat.stage?.voice?.through && throughOf(beat.say, voices)
     return {
       ...beat,
       ...(through && { stage: { ...beat.stage, voice: { ...beat.stage?.voice, through } } }),
-      voice: signSpokenLine({ text, voice, locale, written: written.has(beat.say) }, secret, nowMs),
+      voice: signSpokenLine(
+        {
+          text,
+          voice,
+          locale,
+          ...(speed !== undefined && speed !== 1 && { speed }),
+          written: written.has(beat.say),
+        },
+        secret,
+        nowMs,
+      ),
     }
   })
 }
@@ -96,11 +108,16 @@ export function thinkAloud(
   nowMs = Date.now(),
 ): string | undefined {
   const member = cast.find(({ id }) => id === who)
-  const speaker = member && speakerFor(member, voices, cloned)
+  const speaker = member && speakerFor(member, voices, cloned, locale)
   const sounds = voices.thinking[locale]
   const text = sounds[turn % sounds.length]
   if (!speaker || !text) return undefined
-  return signSpokenLine({ text, voice: speaker.voice, locale, written: true }, secret, nowMs)
+  const { voice, speed } = speaker
+  return signSpokenLine(
+    { text, voice, locale, ...(speed !== undefined && speed !== 1 && { speed }), written: true },
+    secret,
+    nowMs,
+  )
 }
 
 const writtenLinesCache = new WeakMap<SoloStory, ReadonlySet<string>>()
@@ -138,9 +155,12 @@ export function writtenLines(story: SoloStory): ReadonlySet<string> {
 /** Where lines of a cloned voice are kept, so that they go when the voice does. */
 export const clonedVoiceShelf = (voice: string) => `cloned/${voice}/`
 
-/** Changes with the words, the voice or the model, so an edited line is spoken again. */
-export function spokenLineFile({ text, voice, locale }: SpokenLine): string {
-  const made = [SONIOX_TTS_MODEL, SOLO_VOICE_SAMPLE_RATE, voice, text]
+/** Changes with the words, the voice, speed or the model, so an edited line is spoken again. */
+export function spokenLineFile({ text, voice, locale, speed }: SpokenLine): string {
+  const made =
+    speed !== undefined && speed !== 1
+      ? [SONIOX_TTS_MODEL, SOLO_VOICE_SAMPLE_RATE, voice, speed, text]
+      : [SONIOX_TTS_MODEL, SOLO_VOICE_SAMPLE_RATE, voice, text]
   const shelf = z.uuid().safeParse(voice).success ? clonedVoiceShelf(voice) : ''
   return `${shelf}${locale}/${createHash('sha256').update(JSON.stringify(made)).digest('hex')}.pcm`
 }
@@ -184,7 +204,7 @@ export function keepWholeLine(
 
 /** Raw samples, passed on as they are made so the character starts talking right away. */
 export async function speakLine(
-  { text, voice, locale }: SpokenLine,
+  { text, voice, locale, speed }: SpokenLine,
   apiKey: string,
   hangUp: AbortSignal,
   fetchFn: typeof fetch = fetch,
@@ -198,6 +218,7 @@ export async function speakLine(
         model: SONIOX_TTS_MODEL,
         language: locale,
         voice,
+        ...(speed !== undefined && { speed }),
         audio_format: 'pcm_s16le',
         sample_rate: SOLO_VOICE_SAMPLE_RATE,
         text,

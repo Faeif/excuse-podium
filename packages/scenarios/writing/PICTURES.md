@@ -10,15 +10,15 @@ Everybody in one play needs a different VOICE (last but one column), and none ma
 - avatar.f4-chaotic | Praew the troublemaker | Renata | female
 - avatar.m1-eng | Tae the engineer | Haruto | male
 - avatar.m2-street | Tom from the street scene | Trevor | male
-- avatar.m3-sporty | Phum the athlete | Kabir | male
+- avatar.m3-sporty | Phum the athlete | Owen | male
 - avatar.m4-biz | Boss in business | Giulio | male
-- avatar.u1-highschool | Tonkla the high schooler | Karthik | male
+- avatar.u1-highschool | Tonkla the high schooler | Freddie | male
 - avatar.u2-sleepy | Bew the sleepy one | Sota | male
-- avatar.x1-cat | Som the bow-tie cat | Vani | female
+- avatar.x1-cat | Som the bow-tie cat | Poppy | female
 - avatar.x2-bot | Little Bot | Nanami | female
 - cast.case.butler.neutral | The white-gloved butler | Matthias | male
 - cast.case.dorm-ghost.neutral | The dorm head's ghost | Walter | male
-- cast.case.forensic.neutral | The forensic nerd | Karthik | male
+- cast.case.forensic.neutral | The forensic nerd | Elliot | male
 - cast.case.guard-uncle.neutral | The sleepy guard | Curtis | male
 - cast.case.heir.neutral | The spoiled heir | Lorenzo | male
 - cast.case.inspector.neutral | The sharp inspector | Victoria | female
@@ -27,7 +27,7 @@ Everybody in one play needs a different VOICE (last but one column), and none ma
 - cast.case.medium.neutral | The spirit medium | Valeria | female
 - cast.case.rider.neutral | The delivery rider | Seojun | male
 - cast.classroom-r301.ajarn-pae.neutral | Professor Pae | Adrian | male
-- cast.classroom-r301.captain-joke.neutral | Joke the ringleader | Rohan | male
+- cast.classroom-r301.captain-joke.neutral | Joke the ringleader | Shane | male
 - cast.classroom-r301.gossip-queen.neutral | Pim the grapevine | Reyna | female
 - cast.dorm-night.jay.neutral | Jay next door | Gilang | male
 - cast.dorm-night.somjeed.neutral | Somjeed the detective cat | Rina | female
@@ -58,7 +58,7 @@ Everybody in one play needs a different VOICE (last but one column), and none ma
 - character.gen-e94f8c | The sly old king | Reinhard | male
 - character.gen-f9ab95 | Madam with the fan | Colleen | female
 - character.glasses-guy | The guy with glasses | Seojun | male
-- character.head-nurse | The head nurse | Shalini | female
+- character.head-nurse | The head nurse | Grace | female
 - character.market-auntie | The market auntie | Maricel | female
 - character.monk | The monk | Wahyu | male
 - character.moto-rider | The motorbike taxi rider | Cooper | male

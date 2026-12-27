@@ -136,7 +136,7 @@ export const STORY_TOOLS = {
   }),
   put_character: tool({
     description:
-      'Add a character, or replace the one with the same id. `voice` is the id of a character of the game whose voice they speak with; leave it out and it fits the portrait.',
+      'Add a character, or replace the one with the same id. `voice` is either the portrait id of a character of the game or `speaker.<name>` from the country/accent voice catalog (e.g. `speaker.shane`, `speaker.haruto`, `speaker.camille`); leave it out and it fits the portrait.',
     input: CreatedCastMember,
     target: ({ id }) => ({ part: 'cast', id }),
     run: (story, member) => {

@@ -479,7 +479,7 @@ export function registerSoloRoutes(
         ...story.words.banned,
         ...story.cast.map(({ name }) => name),
       ],
-      enableSpeakerDiarization: false,
+      enableSpeakerDiarization: true,
       maxSessionSeconds: speakSeconds + MIC_SPARE_SECONDS,
       fetchFn,
     })

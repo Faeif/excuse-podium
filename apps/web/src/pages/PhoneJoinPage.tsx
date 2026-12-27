@@ -223,6 +223,7 @@ export function PhoneJoinPage() {
         body: JSON.stringify({
           stageId,
           languageHints: i18n.language.startsWith('th') ? ['th', 'en'] : ['en', 'th'],
+          enableSpeakerDiarization: true,
         }),
         signal: AbortSignal.timeout(3000),
       })
