@@ -348,24 +348,24 @@ function mapFrom(
 }
 
 const KEEPSAKE_POOL = [
-  'prop.gold-star-mug',
-  'prop.green-cream-tube',
-  'prop.pink-lighter',
-  'prop.cassette-tape',
-  'prop.elephant-hat',
-  'prop.pomelo',
-  'prop.yellow-card',
-  'prop.silver-bowl',
-  'prop.folding-fan',
-  'prop.cat-tote',
-  'prop.meatball-skewer',
-  'prop.raffle-ticket',
-  'prop.boxing-gloves',
-  'prop.floss-box',
-  'prop.wristband',
-  'prop.bamboo-ladle',
-  'prop.dart-blunt',
-  'prop.golden-trophy',
+  { asset: 'prop.gold-star-mug', th: 'แก้วกาแฟดาวทอง', en: 'Gold-star coffee mug' },
+  { asset: 'prop.green-cream-tube', th: 'หลอดยาหม่องเขียว', en: 'Green ointment tube' },
+  { asset: 'prop.pink-lighter', th: 'ไฟแช็กสีชมพู', en: 'Pink lighter' },
+  { asset: 'prop.cassette-tape', th: 'ตลับเทปคาสเซต', en: 'Cassette tape' },
+  { asset: 'prop.elephant-hat', th: 'หมวกลายช้าง', en: 'Elephant bucket hat' },
+  { asset: 'prop.pomelo', th: 'ส้มโอผูกเชือก', en: 'Tied pomelo' },
+  { asset: 'prop.yellow-card', th: 'ใบเหลืองกรรมการ', en: 'Referee yellow card' },
+  { asset: 'prop.silver-bowl', th: 'ขันเงินโบราณ', en: 'Embossed silver bowl' },
+  { asset: 'prop.folding-fan', th: 'พัดจีบแดงทอง', en: 'Red and gold fan' },
+  { asset: 'prop.cat-tote', th: 'ถุงผ้าลายแมวส้ม', en: 'Orange cat tote bag' },
+  { asset: 'prop.meatball-skewer', th: 'ลูกชิ้นปิ้งไม้เด็ด', en: 'Grilled meatball skewer' },
+  { asset: 'prop.raffle-ticket', th: 'หางตั๋วชิงโชค', en: 'Raffle ticket stub' },
+  { asset: 'prop.boxing-gloves', th: 'นวมมวยไทย', en: 'Muay Thai boxing gloves' },
+  { asset: 'prop.floss-box', th: 'กล่องไหมขัดฟัน', en: 'Dental floss box' },
+  { asset: 'prop.wristband', th: 'สายรัดข้อมือคนไข้', en: 'Patient wristband' },
+  { asset: 'prop.bamboo-ladle', th: 'กระบวยกะลา', en: 'Coconut shell ladle' },
+  { asset: 'prop.dart-blunt', th: 'ลูกดอกปาโป่ง', en: 'Carnival balloon dart' },
+  { asset: 'prop.golden-trophy', th: 'ถ้วยดาวทอง', en: 'Golden star trophy' },
 ] as const
 
 function hashString(input: string): number {
@@ -377,25 +377,34 @@ function hashString(input: string): number {
   return hash >>> 0
 }
 
-/** Every ending awards one keepsake: creator-chosen if present, else a deterministic prop from the story or keepsake pool. */
+/** Every ending awards one keepsake: creator-chosen if present, else a real prop from the story or keepsake pool. */
 export function keepsakeForEnding(
   story: SoloStory,
   ending: { id: string; title: string; keepsake?: EndingKeepsake | undefined },
 ): EndingKeepsake {
   if (ending.keepsake) return ending.keepsake
-  const storyProps = [
-    ...story.places.flatMap(({ things = [] }) => things.map(({ asset }) => asset)),
-    ...(story.items ?? []).map(({ asset }) => asset),
-  ].filter((asset) => asset.startsWith('prop.'))
-  const uniqueProps = [...new Set(storyProps)]
-  const pool = uniqueProps.length > 0 ? uniqueProps : KEEPSAKE_POOL
-  const picked = pool[hashString(`${story.id}:${ending.id}`) % pool.length] ?? 'prop.golden-trophy'
-  const cleanName =
-    ending.title
-      .replace(/[\r\n\t]+/g, ' ')
-      .trim()
-      .slice(0, 60) || ending.id
-  return { asset: picked, name: cleanName }
+  const storyProps = new Map<string, string>()
+  for (const thing of [
+    ...story.places.flatMap(({ things = [] }) => things),
+    ...(story.items ?? []),
+  ]) {
+    if (thing.asset.startsWith('prop.') && !storyProps.has(thing.asset)) {
+      const label = thing.name
+        .replace(/[\r\n\t]+/g, ' ')
+        .trim()
+        .slice(0, 60)
+      if (label && label !== ending.title) storyProps.set(thing.asset, label)
+    }
+  }
+  const idx = hashString(`${story.id}:${ending.id}`)
+  if (storyProps.size > 0) {
+    const entries = [...storyProps.entries()]
+    const [asset, name] = entries[idx % entries.length] ?? ['prop.golden-trophy', 'ถ้วยดาวทอง']
+    return { asset, name }
+  }
+  const picked = KEEPSAKE_POOL[idx % KEEPSAKE_POOL.length] ?? KEEPSAKE_POOL[0]
+  const isThai = /[\u0E00-\u0E7F]/.test(story.title)
+  return { asset: picked.asset, name: isThai ? picked.th : picked.en }
 }
 
 function describeNext(
