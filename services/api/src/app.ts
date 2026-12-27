@@ -35,6 +35,7 @@ import {
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
 import { registerCreatorRoutes } from './routes/creators.ts'
+import { registerCustomCardRoutes } from './routes/customCards.ts'
 import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
@@ -340,6 +341,7 @@ export function createApp(deps: AppDeps) {
       }),
     })
     registerCardRoutes(app, deps.roomRealtime)
+    registerCustomCardRoutes(app, deps.roomRealtime)
     const env = deps.env
     const gcsUpload =
       env.GCS_AUDIO_BUCKET && env.GCS_SIGNER_EMAIL && env.GCS_SIGNER_PRIVATE_KEY

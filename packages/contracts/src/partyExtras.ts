@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { cleanSingleLineText, DisplayName } from './player.ts'
+import { EpochMs } from './scenario.ts'
 
 export const CapFloodDecision = z
   .object({
@@ -30,3 +32,53 @@ export function evaluateCapFlood(
     lineIndex: overflow % 3,
   }
 }
+
+export const CustomCardKind = z.enum(['must', 'banned'])
+export type CustomCardKind = z.infer<typeof CustomCardKind>
+
+export const CustomCardStatus = z.enum(['pending', 'approved', 'rejected'])
+export type CustomCardStatus = z.infer<typeof CustomCardStatus>
+
+export const MAX_CUSTOM_CARDS_PER_ROOM = 24
+
+export const CustomCardEntry = z
+  .object({
+    id: z.string().min(1).max(64),
+    kind: CustomCardKind,
+    word: cleanSingleLineText(1, 40),
+    authorPlayerId: z.string().min(1).max(64),
+    authorName: DisplayName,
+    status: CustomCardStatus,
+    createdAt: EpochMs,
+  })
+  .strict()
+export type CustomCardEntry = z.infer<typeof CustomCardEntry>
+
+export const CustomCardCreateRequest = z
+  .object({
+    kind: CustomCardKind,
+    word: cleanSingleLineText(1, 40),
+  })
+  .strict()
+export type CustomCardCreateRequest = z.infer<typeof CustomCardCreateRequest>
+
+export const CustomCardModerateRequest = z
+  .object({
+    decision: z.enum(['approved', 'rejected']),
+  })
+  .strict()
+export type CustomCardModerateRequest = z.infer<typeof CustomCardModerateRequest>
+
+export const CustomCardsResponse = z
+  .object({
+    cards: z.array(CustomCardEntry).max(MAX_CUSTOM_CARDS_PER_ROOM),
+  })
+  .strict()
+export type CustomCardsResponse = z.infer<typeof CustomCardsResponse>
+
+export const CustomCardSingleResponse = z
+  .object({
+    card: CustomCardEntry,
+  })
+  .strict()
+export type CustomCardSingleResponse = z.infer<typeof CustomCardSingleResponse>

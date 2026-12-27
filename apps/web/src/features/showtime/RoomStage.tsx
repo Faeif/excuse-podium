@@ -200,6 +200,8 @@ export function RoomStage({
           snapshot={snapshot}
           stageTitle={stageView?.text.title ?? t('app.name')}
           clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
+          canModerate={Boolean(host) || fakeMode}
+          fakeMode={fakeMode}
           onNextFake={fakeMode ? () => onFakePhase?.('CHALLENGE') : undefined}
         />
       ) : snapshot && activePhase === 'PREP' ? (
