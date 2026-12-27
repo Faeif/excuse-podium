@@ -1,0 +1,232 @@
+import { z } from 'zod'
+import { CatalogSeasonId } from './catalog.ts'
+import { StoryMood } from './mood.ts'
+import { cleanSingleLineText } from './player.ts'
+import { AssetId, Locale, Slug } from './scenario.ts'
+
+export const PromptWeek = z.string().regex(/^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/)
+export type PromptWeek = z.infer<typeof PromptWeek>
+
+/** One keepsake collected from an ending on the player's trophy shelf. */
+export const EndingKeepsake = z
+  .object({
+    asset: AssetId,
+    name: cleanSingleLineText(1, 60),
+  })
+  .strict()
+export type EndingKeepsake = z.infer<typeof EndingKeepsake>
+
+export const TrophyItem = z
+  .object({
+    story: Slug,
+    storyTitle: z.string(),
+    endingId: Slug,
+    endingTitle: z.string(),
+    tone: z.enum(['good', 'bad', 'funny', 'secret']),
+    asset: AssetId,
+    name: z.string(),
+    unlockedAt: z.string(),
+    isCreatorStory: z.boolean().optional(),
+  })
+  .strict()
+export type TrophyItem = z.infer<typeof TrophyItem>
+
+export const TrophyShelfResponse = z
+  .object({
+    trophies: z.array(TrophyItem),
+    total: z.number().int().min(0),
+  })
+  .strict()
+export type TrophyShelfResponse = z.infer<typeof TrophyShelfResponse>
+
+/** Friend challenge: answer the same prompt and compare reactions side by side. */
+export const CreateChallengeRequest = z
+  .object({
+    storyId: Slug,
+    version: z.number().int().positive().optional(),
+    locale: Locale,
+    nodeId: Slug.optional(),
+    storyTitle: cleanSingleLineText(1, 100),
+    prompt: cleanSingleLineText(1, 320),
+    listenerId: Slug.optional(),
+    listenerName: cleanSingleLineText(1, 60),
+    listenerPortrait: AssetId,
+    backdrop: AssetId,
+    challengerName: cleanSingleLineText(1, 24),
+    challengerAnswer: cleanSingleLineText(1, 320),
+    challengerReply: cleanSingleLineText(1, 320),
+    challengerBelieved: z.boolean(),
+  })
+  .strict()
+export type CreateChallengeRequest = z.infer<typeof CreateChallengeRequest>
+
+export const ChallengeReplyRequest = z
+  .object({
+    responderName: cleanSingleLineText(1, 24),
+    answer: cleanSingleLineText(1, 320),
+  })
+  .strict()
+export type ChallengeReplyRequest = z.infer<typeof ChallengeReplyRequest>
+
+export const ChallengeReplyItem = z
+  .object({
+    id: z.uuid(),
+    responderName: z.string(),
+    answer: z.string(),
+    reply: z.string(),
+    believed: z.boolean(),
+    createdAt: z.string(),
+  })
+  .strict()
+export type ChallengeReplyItem = z.infer<typeof ChallengeReplyItem>
+
+export const ChallengeView = z
+  .object({
+    id: z.uuid(),
+    storyId: Slug,
+    version: z.number().int().positive().nullable(),
+    locale: Locale,
+    storyTitle: z.string(),
+    prompt: z.string(),
+    listenerName: z.string(),
+    listenerPortrait: AssetId,
+    backdrop: AssetId,
+    challengerName: z.string(),
+    challengerAnswer: z.string(),
+    challengerReply: z.string(),
+    challengerBelieved: z.boolean(),
+    createdAt: z.string(),
+    replies: z.array(ChallengeReplyItem),
+  })
+  .strict()
+export type ChallengeView = z.infer<typeof ChallengeView>
+
+/** Character follow-up inbox after finishing a story. */
+export const CharacterMessageItem = z
+  .object({
+    id: z.string(),
+    sender: z.enum(['character', 'player']),
+    body: z.string(),
+    createdAt: z.string(),
+  })
+  .strict()
+export type CharacterMessageItem = z.infer<typeof CharacterMessageItem>
+
+export const CharacterThread = z
+  .object({
+    story: Slug,
+    storyTitle: z.string(),
+    endingId: Slug,
+    endingTitle: z.string(),
+    characterId: Slug,
+    characterName: z.string(),
+    portrait: AssetId,
+    backdrop: AssetId,
+    updatedAt: z.string(),
+    messages: z.array(CharacterMessageItem),
+  })
+  .strict()
+export type CharacterThread = z.infer<typeof CharacterThread>
+
+export const CharacterInboxResponse = z
+  .object({
+    threads: z.array(CharacterThread),
+  })
+  .strict()
+export type CharacterInboxResponse = z.infer<typeof CharacterInboxResponse>
+
+export const CharacterReplyRequest = z
+  .object({
+    locale: Locale,
+    text: cleanSingleLineText(1, 200),
+    playerName: cleanSingleLineText(1, 24).optional(),
+  })
+  .strict()
+export type CharacterReplyRequest = z.infer<typeof CharacterReplyRequest>
+
+/** Weekly writing prompt ranked strictly by real play counts. */
+export const WeeklyPromptEntry = z
+  .object({
+    slug: z.uuid(),
+    title: z.string(),
+    tagline: z.string(),
+    backdrop: AssetId,
+    portrait: AssetId,
+    creatorName: z.string().nullable(),
+    plays: z.number().int().min(0),
+    hearts: z.number().int().min(0),
+  })
+  .strict()
+export type WeeklyPromptEntry = z.infer<typeof WeeklyPromptEntry>
+
+export const WeeklyPromptView = z
+  .object({
+    week: PromptWeek,
+    title: z.string(),
+    brief: z.string(),
+    endsAt: z.string(),
+    suggestedGenre: CatalogSeasonId,
+    suggestedMood: StoryMood,
+    entries: z.array(WeeklyPromptEntry),
+  })
+  .strict()
+export type WeeklyPromptView = z.infer<typeof WeeklyPromptView>
+
+/** Live solo spectating & friend heckles. */
+export const HECKLE_STAMPS = ['cap', 'lol', 'sus', 'cheer'] as const
+export type HeckleStamp = (typeof HECKLE_STAMPS)[number]
+
+export const WatchCode = z.string().regex(/^[A-Z2-9]{6}$/)
+export type WatchCode = z.infer<typeof WatchCode>
+
+export const SoloWatchMeter = z
+  .object({
+    label: z.string().max(60),
+    value: z.number().int().min(0).max(100),
+    goal: z.number().int().min(0).max(100),
+  })
+  .strict()
+
+export const SoloWatchSyncRequest = z
+  .object({
+    storyId: Slug,
+    title: cleanSingleLineText(1, 100),
+    playerName: cleanSingleLineText(1, 24).optional(),
+    backdrop: AssetId,
+    speakerName: cleanSingleLineText(0, 60).optional(),
+    speakerPortrait: AssetId.optional(),
+    line: cleanSingleLineText(0, 320),
+    prompt: cleanSingleLineText(0, 320).optional(),
+    meters: z.array(SoloWatchMeter).max(3).default([]),
+    endingTitle: cleanSingleLineText(0, 100).optional(),
+  })
+  .strict()
+export type SoloWatchSyncRequest = z.infer<typeof SoloWatchSyncRequest>
+
+export const SoloWatchHeckleRequest = z
+  .object({
+    name: cleanSingleLineText(1, 20),
+    text: cleanSingleLineText(1, 60),
+    stamp: z.enum(HECKLE_STAMPS).optional(),
+  })
+  .strict()
+export type SoloWatchHeckleRequest = z.infer<typeof SoloWatchHeckleRequest>
+
+export const SoloWatchHeckle = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    text: z.string(),
+    stamp: z.enum(HECKLE_STAMPS).optional(),
+    at: z.number().int(),
+  })
+  .strict()
+export type SoloWatchHeckle = z.infer<typeof SoloWatchHeckle>
+
+export const SoloWatchState = SoloWatchSyncRequest.extend({
+  code: WatchCode,
+  seq: z.number().int().min(0),
+  viewers: z.number().int().min(0),
+  heckles: z.array(SoloWatchHeckle).max(20),
+}).strict()
+export type SoloWatchState = z.infer<typeof SoloWatchState>

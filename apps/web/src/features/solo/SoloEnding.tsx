@@ -1,9 +1,12 @@
+import { assetUrl, hasAsset } from '@ep/assets'
 import type { SoloTurnResponse } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
+import { readSavedPlayerName } from '../../lib/storyFormat.ts'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { useMoment } from '../../stage/effects/moments.ts'
 import { posed } from '../../stage/posed.ts'
@@ -12,6 +15,7 @@ import { Pill } from '../../ui/Pill.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { CatalogStandingBar, StandingBar } from '../creators/StandingBar.tsx'
+import { createChallenge } from './extrasApi.ts'
 import { Face } from './phone/PhoneApps.tsx'
 import { ShareDialog } from './ShareDialog.tsx'
 import type { SharedLine } from './shareCard.ts'
@@ -29,6 +33,9 @@ const STAMP = {
 
 interface SoloEndingProps {
   storyId: string
+  storyTitle?: string
+  backdrop?: string
+  version?: number
   /** The page the story was opened from. */
   home: string
   isDraft: boolean
@@ -43,6 +50,9 @@ interface SoloEndingProps {
 
 export function SoloEnding({
   storyId,
+  storyTitle,
+  backdrop,
+  version,
   home,
   isDraft,
   ending,
@@ -52,7 +62,14 @@ export function SoloEnding({
   cast,
 }: SoloEndingProps) {
   const [isSharing, setSharing] = useState(false)
+  const [challengeStatus, setChallengeStatus] = useState<
+    | { kind: 'idle' }
+    | { kind: 'creating' }
+    | { kind: 'failed' }
+    | { kind: 'ready'; id: string; copied: boolean }
+  >({ kind: 'idle' })
   const { t, i18n } = useTranslation('solo')
+  const locale = normalizeLocale(i18n.language)
   const found = readSoloSave(storyId).endings.length
   const catalog = useCatalog()
   const guess =
@@ -62,12 +79,73 @@ export function SoloEnding({
   const upNext =
     ending.leadsTo ??
     (guess && { id: guess.id, title: pickLocale(i18n.language, guess.titleTh, guess.titleEn) })
+
+  async function onCreateChallenge() {
+    if (challengeStatus.kind === 'creating') return
+    setChallengeStatus({ kind: 'creating' })
+    const lead = cast[0]
+    const listenerName = shared?.name ?? lead?.name ?? t('teller')
+    const listenerPortrait = lead?.portrait ?? 'avatar.f1-creator'
+    const sceneBackdrop = (shared?.backdrop || backdrop || 'backdrop.classroom-r301').trim()
+    const challengerName = readSavedPlayerName()?.trim() || t('you')
+    const challengerAnswer = shared?.you?.trim() || ending.title
+    const challengerReply = shared?.say?.trim() || ending.text
+    const prompt = shared?.say?.trim() || ending.title
+    try {
+      const created = await createChallenge({
+        storyId,
+        ...(version !== undefined && { version }),
+        locale,
+        storyTitle: (storyTitle ?? shared?.title ?? storyId).slice(0, 100),
+        prompt: prompt.slice(0, 320),
+        listenerName: listenerName.slice(0, 60),
+        listenerPortrait,
+        backdrop: sceneBackdrop,
+        challengerName: challengerName.slice(0, 24),
+        challengerAnswer: challengerAnswer.slice(0, 320),
+        challengerReply: challengerReply.slice(0, 320),
+        challengerBelieved:
+          ending.tone === 'good' || ending.tone === 'funny' || ending.tone === 'secret',
+      })
+      const shareUrl = `${window.location.origin}/challenge/${created.id}`
+      const copied = await navigator.clipboard
+        .writeText(shareUrl)
+        .then(() => true)
+        .catch(() => false)
+      setChallengeStatus({ kind: 'ready', id: created.id, copied })
+    } catch {
+      setChallengeStatus({ kind: 'failed' })
+    }
+  }
+
   return (
     <section
       aria-labelledby="solo-ending"
       className="relative z-20 flex flex-col items-center gap-4 p-4 pb-6 text-center"
     >
       <EndingCard ending={ending} />
+      {ending.keepsake && !isDraft && (
+        <div className="flex w-full max-w-md items-center gap-3 rounded-card border-3 border-marquee bg-ink-soft p-3 text-left shadow-stage">
+          {hasAsset(ending.keepsake.asset) && (
+            <img
+              src={assetUrl(ending.keepsake.asset, 160)}
+              alt={ending.keepsake.name}
+              className="size-14 shrink-0 rounded-md border-2 border-cream/15 bg-ink object-contain p-1"
+            />
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-caption font-bold text-marquee">
+              {t('keepsake.badge')}
+            </p>
+            <p className="truncate font-display text-lead font-black text-cream">
+              {keepThaiWords(ending.keepsake.name)}
+            </p>
+          </div>
+          <Link href="/trophies" className={buttonClass('secondary', 'sm')}>
+            {t('keepsake.viewShelf')}
+          </Link>
+        </div>
+      )}
       <CurtainCall cast={cast} tone={ending.tone} />
       <p className="flex flex-wrap items-center justify-center gap-2">
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}
@@ -91,6 +169,24 @@ export function SoloEnding({
         <Button size="lg" onClick={onRestart}>
           {t('again')}
         </Button>
+        {!isDraft && challengeStatus.kind !== 'ready' && (
+          <Button
+            size="lg"
+            variant="secondary"
+            disabled={challengeStatus.kind === 'creating'}
+            onClick={() => void onCreateChallenge()}
+          >
+            {t(challengeStatus.kind === 'creating' ? 'challenge.creating' : 'challenge.dare')}
+          </Button>
+        )}
+        {challengeStatus.kind === 'ready' && (
+          <Link
+            href={`/challenge/${challengeStatus.id}`}
+            className={buttonClass('secondary', 'lg')}
+          >
+            {t(challengeStatus.copied ? 'challenge.copied' : 'challenge.openLink')}
+          </Link>
+        )}
         {shared && (
           <Button size="lg" variant="secondary" onClick={() => setSharing(true)}>
             {t('share.open')}
@@ -105,6 +201,11 @@ export function SoloEnding({
           </Link>
         )}
       </div>
+      {challengeStatus.kind === 'failed' && (
+        <p role="alert" className="text-small text-onair">
+          {t('challenge.failed')}
+        </p>
+      )}
       {!isDraft && (
         <div className="w-full max-w-2xl text-left empty:hidden">
           {home.startsWith('/s/') ? (

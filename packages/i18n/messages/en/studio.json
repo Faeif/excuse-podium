@@ -235,7 +235,15 @@
     "fallback": "The last one has no conditions. Whoever fits nothing else ends here.",
     "when": "Ends this way when",
     "lines": "Lines before the end (optional)",
-    "remove": "Remove ending"
+    "remove": "Remove ending",
+    "keepsake": {
+      "label": "Ending keepsake (optional)",
+      "pick": "Pick keepsake prop",
+      "change": "Change prop",
+      "none": "Auto-pick",
+      "name": "Keepsake name",
+      "nameHint": "e.g. Boss's gold-star mug"
+    }
   },
   "endingTone": {
     "good": "Good",
@@ -274,7 +282,11 @@
     "stakeExample": "A pack of noodles",
     "helper": "Who helps when they are stuck",
     "noHelper": "Nobody, just the usual hints",
-    "helperHint": "Players can call this character while they look around"
+    "helperHint": "Players can call this character while they look around",
+    "weeklyHeading": "Weekly writing prompt",
+    "weeklyToggle": "Enter this week's prompt ({{week}})",
+    "weeklyHint": "Published entries are ranked on the weekly board strictly by real plays.",
+    "weeklyTagged": "Tagged for {{week}}"
   },
   "try": {
     "label": "Try an excuse",
@@ -808,7 +820,11 @@
     "action": "Chase",
     "triumph": "Triumph",
     "festival": "Festival",
-    "lullaby": "Lullaby"
+    "lullaby": "Lullaby",
+    "jazz": "Lounge jazz",
+    "detective": "Detective noir",
+    "dreamy": "Dreamy",
+    "chase": "High chase"
   },
   "moves": {
     "timeline": "Timeline of the line",
@@ -1350,7 +1366,15 @@
     "gasp": "Gasp",
     "rewind": "Tape rewind",
     "fireworks": "Fireworks",
-    "zip": "Zip"
+    "zip": "Zip",
+    "heartbeat": "Heartbeat",
+    "camera": "Shutter flash",
+    "snore": "Snore",
+    "cough": "Cough",
+    "meow": "Cat meow",
+    "dog": "Dog bark",
+    "typewriter": "Typewriter",
+    "cheer": "Crowd cheer"
   },
   "soundGroup": {
     "phone": "Phone and desk",

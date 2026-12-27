@@ -1,0 +1,277 @@
+import {
+  ChallengeReplyRequest,
+  ChallengeView,
+  CharacterInboxResponse,
+  CharacterReplyRequest,
+  CreateChallengeRequest,
+  Locale,
+  Slug,
+  startStory,
+  TrophyShelfResponse,
+  WeeklyPromptView,
+} from '@ep/contracts'
+import { loadSoloRules } from '@ep/scenarios'
+import type { Hono } from 'hono'
+import { bodyLimit } from 'hono/body-limit'
+import type { Pool } from 'pg'
+import { z } from 'zod'
+import {
+  appendCharacterExchange,
+  buildTrophyShelf,
+  insertChallenge,
+  insertChallengeReply,
+  loadChallenge,
+  loadCharacterInbox,
+  loadWeeklyPromptView,
+  resolveStoryForExtras,
+} from '../adapters/storyExtras.ts'
+import type { StoryProgressStore } from '../adapters/storyProgress.ts'
+import { answerText } from '../domain/soloChat.ts'
+import { askListener, questionAt } from '../domain/soloJudge.ts'
+import { judgeExcuse } from '../domain/soloPlay.ts'
+import { checkSafeText } from '../domain/textSafety.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
+import type { ApiEnv } from '../lib/env.ts'
+import { AppError } from '../lib/errors.ts'
+import type { Logger } from '../lib/logger.ts'
+import { extractClientIp } from './rooms.ts'
+
+const MAX_BODY_BYTES = 16 * 1024
+const MINUTE_MS = 60_000
+const HOUR_MS = 60 * MINUTE_MS
+
+export interface StoryExtrasDeps {
+  env: ApiEnv
+  pool?: Pool | undefined
+  progress?: StoryProgressStore | undefined
+  getUserId?: ((req: Request) => Promise<string | null>) | undefined
+  fetchFn?: typeof fetch | undefined
+  logger?: Pick<Logger, 'warn'> | undefined
+}
+
+export function registerStoryExtrasRoutes(
+  app: Hono<{ Variables: { requestId: string } }>,
+  { env, pool, progress, getUserId, fetchFn, logger }: StoryExtrasDeps,
+): void {
+  const challengeCreateLimiter = new SlidingWindowLimiter(20, HOUR_MS)
+  const challengeAnswerLimiter = new SlidingWindowLimiter(12, MINUTE_MS)
+  const inboxReplyLimiter = new SlidingWindowLimiter(15, MINUTE_MS)
+  const limitBody = bodyLimit({
+    maxSize: MAX_BODY_BYTES,
+    onError: () => {
+      throw new AppError(400, 'BAD_REQUEST')
+    },
+  })
+
+  app.get('/api/trophies', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!progress) return c.json(TrophyShelfResponse.parse({ trophies: [], total: 0 }))
+    const locale = Locale.catch('th').parse(c.req.query('locale'))
+    return c.json(TrophyShelfResponse.parse(await buildTrophyShelf(pool, progress, user, locale)))
+  })
+
+  app.post('/api/challenges', limitBody, async (c) => {
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const user = await getUserId?.(c.req.raw)
+    const actor = user ?? extractClientIp(c.req.raw)
+    if (!challengeCreateLimiter.allow(actor)) throw new AppError(429, 'RATE_LIMITED')
+
+    const parsed = CreateChallengeRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const data = parsed.data
+    const unsafe = [
+      data.storyTitle,
+      data.prompt,
+      data.listenerName,
+      data.challengerName,
+      data.challengerAnswer,
+      data.challengerReply,
+    ].some((text) => checkSafeText(text))
+    if (unsafe) throw new AppError(422, 'CONTENT_REFUSED')
+
+    const resolved = await resolveStoryForExtras(pool, data.storyId, data.locale, data.version)
+    if (!resolved) throw new AppError(404, 'NOT_FOUND')
+    const { story } = resolved
+    const firstQuestion =
+      (data.nodeId && story.nodes.find((n) => n.id === data.nodeId && questionAt(n)?.say)) ||
+      story.nodes.find((n) => Boolean(questionAt(n)?.say)) ||
+      story.nodes.find((n) => Boolean(questionAt(n)))
+    const nodeId = firstQuestion?.id ?? story.start
+    const listenerId =
+      data.listenerId ?? questionAt(firstQuestion)?.say?.to ?? story.cast[0]?.id ?? 'listener'
+
+    const challenge = await insertChallenge(pool, user ?? null, data, { nodeId, listenerId })
+    return c.json({ id: challenge.id, challenge: ChallengeView.parse(challenge) }, 201)
+  })
+
+  app.get('/api/challenges/:id', async (c) => {
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const id = z.uuid().safeParse(c.req.param('id'))
+    if (!id.success) throw new AppError(404, 'NOT_FOUND')
+    const loaded = await loadChallenge(pool, id.data)
+    if (!loaded) throw new AppError(404, 'NOT_FOUND')
+    return c.json(ChallengeView.parse(loaded.view))
+  })
+
+  app.post('/api/challenges/:id/answer', limitBody, async (c) => {
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const id = z.uuid().safeParse(c.req.param('id'))
+    if (!id.success) throw new AppError(404, 'NOT_FOUND')
+    const user = await getUserId?.(c.req.raw)
+    const actor = user ?? extractClientIp(c.req.raw)
+    if (!challengeAnswerLimiter.allow(actor)) throw new AppError(429, 'RATE_LIMITED')
+
+    const parsed = ChallengeReplyRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const { responderName, answer } = parsed.data
+    if (checkSafeText(`${responderName}\n${answer}`)) throw new AppError(422, 'CONTENT_REFUSED')
+
+    const loaded = await loadChallenge(pool, id.data)
+    if (!loaded) throw new AppError(404, 'NOT_FOUND')
+    const { view, nodeId } = loaded
+
+    const resolved = await resolveStoryForExtras(pool, view.storyId, view.locale, view.version)
+    let believed = false
+    let replyText =
+      view.locale === 'en'
+        ? `Hmm... bold claim, ${responderName}, I'm still not convinced.`
+        : `หืม... กล้าพูดนะ ${responderName} แต่ยังไม่ค่อยเชื่อเท่าไหร่`
+
+    if (resolved) {
+      const { story } = resolved
+      const rules = loadSoloRules()
+      const ruling = judgeExcuse(answer, story.words, [], rules)
+      const mustDoubt = ruling.reason === 'banned-word'
+      const aiNode = story.nodes.find((n) => n.id === nodeId && questionAt(n)?.say)
+        ? nodeId
+        : story.nodes.find((n) => Boolean(questionAt(n)?.say))?.id
+      const reaction = aiNode
+        ? await askListener(
+            {
+              story,
+              locale: view.locale,
+              nodeId: aiNode,
+              excuse: answer,
+              before: [],
+              lastChance: true,
+              mustDoubt,
+              name: responderName,
+            },
+            {
+              env,
+              fetchFn,
+              onFailure: (reason) =>
+                logger?.warn({ requestId: c.get('requestId'), reason }, 'challenge_judge_failed'),
+            },
+          )
+        : null
+      if (reaction && !mustDoubt) {
+        believed = reaction.sway >= 1 || (reaction.sway >= 0 && ruling.believed)
+        replyText = reaction.line
+      } else {
+        believed = ruling.believed
+        if (believed) {
+          replyText =
+            view.locale === 'en'
+              ? `Okay ${responderName}, that actually holds up. You're off the hook!`
+              : `เออ ฟังขึ้นแฮะ ${responderName} รอบนี้ยอมปล่อยผ่านก็ได้!`
+        } else if (mustDoubt && ruling.word) {
+          replyText =
+            view.locale === 'en'
+              ? `Wait — did you just say “${ruling.word}”? Busted!`
+              : `เดี๋ยวนะ หลุดคำว่า “${ruling.word}” ออกมาเองเลย โป๊ะเต็มๆ!`
+        }
+      }
+    }
+
+    const saved = await insertChallengeReply(pool, id.data, user ?? null, {
+      responderName,
+      answer,
+      reply: replyText.slice(0, 320),
+      believed,
+    })
+    const refreshed = await loadChallenge(pool, id.data)
+    return c.json({ reply: saved, challenge: ChallengeView.parse(refreshed?.view ?? view) }, 201)
+  })
+
+  app.get('/api/inbox', async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool || !progress) return c.json(CharacterInboxResponse.parse({ threads: [] }))
+    const locale = Locale.catch('th').parse(c.req.query('locale'))
+    return c.json(
+      CharacterInboxResponse.parse(await loadCharacterInbox(pool, progress, user, locale)),
+    )
+  })
+
+  app.post('/api/inbox/:storyId/reply', limitBody, async (c) => {
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    if (!pool || !progress) throw new AppError(503, 'INTERNAL_ERROR')
+    if (!inboxReplyLimiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+
+    const slug = Slug.safeParse(c.req.param('storyId'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const parsed = CharacterReplyRequest.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const { locale, text, playerName } = parsed.data
+    if (checkSafeText(`${playerName ?? ''}\n${text}`)) throw new AppError(422, 'CONTENT_REFUSED')
+
+    const inbox = await loadCharacterInbox(pool, progress, user, locale)
+    const thread = inbox.threads.find((t) => t.story === slug.data)
+    if (!thread) throw new AppError(404, 'NOT_FOUND')
+
+    const resolved = await resolveStoryForExtras(pool, slug.data, locale)
+    let replyBody =
+      locale === 'en'
+        ? `Haha, classic you. Next time we meet in ${thread.storyTitle}, I'm watching closer.`
+        : `ฮั่นแน่ พูดเก่งเหมือนเดิมเลยนะ ไว้เจอกันรอบหน้าใน “${thread.storyTitle}” จะจับตาดูให้ดี!`
+
+    if (resolved) {
+      const { story } = resolved
+      const { bonds } = startStory(story)
+      const endNode = story.nodes.find((n) => n.id === thread.endingId) ?? story.nodes[0]
+      const recent = thread.messages.slice(-8).map((msg) => ({
+        from: msg.sender === 'player' ? ('you' as const) : ('them' as const),
+        text: msg.body.slice(0, 140),
+      }))
+      const aiReply = await answerText(
+        {
+          story,
+          locale,
+          to: thread.characterId,
+          text,
+          name: playerName,
+          thread: recent,
+          state: {
+            nodeId: endNode?.id ?? story.start,
+            bonds: { ...bonds },
+            clues: [],
+            flags: [],
+            usedWords: [],
+          },
+        },
+        {
+          env,
+          fetchFn,
+          onFailure: (reason) =>
+            logger?.warn({ requestId: c.get('requestId'), reason }, 'inbox_reply_failed'),
+        },
+      )
+      if (aiReply.bubbles.length > 0) {
+        replyBody = aiReply.bubbles.join(' ')
+      }
+    }
+
+    await appendCharacterExchange(pool, user, slug.data, thread.characterId, text, replyBody)
+    const refreshed = await loadCharacterInbox(pool, progress, user, locale)
+    const updated = refreshed.threads.find((t) => t.story === slug.data) ?? thread
+    return c.json({ thread: updated })
+  })
+
+  app.get('/api/weekly-prompt', async (c) => {
+    const locale = Locale.catch('th').parse(c.req.query('locale'))
+    return c.json(WeeklyPromptView.parse(await loadWeeklyPromptView(pool, locale)))
+  })
+}

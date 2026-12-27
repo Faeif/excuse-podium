@@ -78,8 +78,8 @@ export async function addStory(
   )
   if (limit !== null && rows[0].total >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
   const added = await db.query(
-    'INSERT INTO created_stories(author_id,request_key,draft) VALUES($1,$2,$3) RETURNING *',
-    [user, key, draft],
+    'INSERT INTO created_stories(author_id,request_key,draft,prompt_week) VALUES($1,$2,$3,$4) RETURNING *',
+    [user, key, draft, draft.promptWeek ?? null],
   )
   return savedStory(added.rows[0])
 }
@@ -112,8 +112,8 @@ export async function changeStory<Result extends { ok: boolean; story?: CreatedS
   const result = change(CreatedStory.parse(rows[0].draft))
   if (result.ok && result.story)
     await db.query(
-      'UPDATE created_stories SET draft=$3,rev=rev+1,updated_at=now() WHERE id=$1 AND author_id=$2',
-      [id, user, result.story],
+      'UPDATE created_stories SET draft=$3,prompt_week=$4,rev=rev+1,updated_at=now() WHERE id=$1 AND author_id=$2',
+      [id, user, result.story, result.story.promptWeek ?? null],
     )
   return result
 }
@@ -388,8 +388,8 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
       if (expected && expected !== revisionOf(found(rows[0])))
         throw new AppError(412, 'BAD_REQUEST')
       const changed = await db.query(
-        'UPDATE created_stories SET draft=$3,rev=rev+1,updated_at=now() WHERE id=$1 AND author_id=$2 RETURNING *',
-        [id, user, draft],
+        'UPDATE created_stories SET draft=$3,prompt_week=$4,rev=rev+1,updated_at=now() WHERE id=$1 AND author_id=$2 RETURNING *',
+        [id, user, draft, draft.promptWeek ?? null],
       )
       return found(changed.rows[0])
     })

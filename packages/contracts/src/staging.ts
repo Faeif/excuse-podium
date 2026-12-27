@@ -99,6 +99,10 @@ export const STAGE_MUSIC = [
   'triumph',
   'festival',
   'lullaby',
+  'jazz',
+  'detective',
+  'dreamy',
+  'chase',
 ] as const
 export type StageMusic = (typeof STAGE_MUSIC)[number]
 
@@ -168,6 +172,14 @@ export const STAGE_SOUNDS = [
   'rewind',
   'fireworks',
   'zip',
+  'heartbeat',
+  'camera',
+  'snore',
+  'cough',
+  'meow',
+  'dog',
+  'typewriter',
+  'cheer',
 ] as const
 export type StageSoundId = (typeof STAGE_SOUNDS)[number]
 

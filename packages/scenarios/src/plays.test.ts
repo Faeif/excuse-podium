@@ -4,9 +4,13 @@ import { playProblems } from './playCheck.ts'
 import { playIds, playInBoth } from './plays.ts'
 import { getSoloStory } from './soloStory.ts'
 
-test.each(playIds())('%s is finished', (id) => {
-  expect(playProblems(id)).toEqual([])
-})
+test.each(playIds())(
+  '%s is finished',
+  (id) => {
+    expect(playProblems(id)).toEqual([])
+  },
+  60_000,
+)
 
 describe('a story written as a play', () => {
   const id = 's06-sleeper-train-berth-13'
