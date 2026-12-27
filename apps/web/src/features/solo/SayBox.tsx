@@ -71,7 +71,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
       className="flex w-full flex-col gap-2"
     >
       <WordHints id={words} say={say} text={text} />
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+      <div className="flex items-end gap-1.5 sm:gap-2">
         <div className="relative min-w-0 flex-1">
           <TextArea
             ref={field}
@@ -104,7 +104,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
             />
           )}
         </div>
-        <div className="flex shrink-0 items-center justify-end gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {hasMic && (
             <MicButton
               mic={mic}
@@ -119,7 +119,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
             variant={ready ? 'danger' : 'secondary'}
             size="md"
             disabled={!ready}
-            className="min-w-24 flex-1 sm:flex-none"
+            className="shrink-0 px-3 sm:px-5"
           >
             {t('send')}
           </Button>
@@ -177,7 +177,7 @@ function MicButton({
   const { t } = useTranslation('solo')
   if (mic.status === 'on') {
     return (
-      <Button variant="saved" size="md" onClick={onStop} className="flex-1 sm:flex-none">
+      <Button variant="saved" size="md" onClick={onStop} className="shrink-0 px-3 sm:px-5">
         <span
           aria-hidden="true"
           className="size-3 animate-pulse rounded-pill bg-onair motion-reduce:animate-none"
@@ -193,7 +193,7 @@ function MicButton({
       size="md"
       disabled={disabled || waiting !== null}
       onClick={onStart}
-      className="flex-1 sm:flex-none"
+      className="shrink-0 px-3 sm:px-5"
     >
       <Sticker id="sticker.mic" size="xs" />
       {t(`mic.${waiting ?? 'start'}`)}
