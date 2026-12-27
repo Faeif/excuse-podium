@@ -2567,10 +2567,6 @@
             "change": {
               "score": 2
             },
-            "needs": {
-              "meters": [],
-              "picked": ["shield-tag"]
-            },
             "tone": "sweet"
           },
           {
@@ -2936,8 +2932,14 @@
               "score": 2
             },
             "needs": {
-              "meters": [],
-              "picked": ["carry-it"]
+              "meters": [
+                {
+                  "id": "score",
+                  "min": 2
+                }
+              ],
+              "picked": [],
+              "found": []
             },
             "tone": "sweet"
           },

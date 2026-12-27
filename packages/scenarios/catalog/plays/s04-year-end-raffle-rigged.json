@@ -2274,8 +2274,13 @@
         }
       ],
       "when": {
-        "meters": [],
-        "picked": ["put-daeng-in-box", "keep-ticket-souvenir"]
+        "meters": [
+          {
+            "id": "grace",
+            "min": 3
+          }
+        ],
+        "picked": ["keep-ticket-souvenir"]
       },
       "backdrop": "backdrop.hotel-lobby"
     },

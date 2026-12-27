@@ -1014,7 +1014,7 @@ play(
                     "roast-laugh",
                 ),
             ],
-            when(picked=["put-daeng-in-box", "keep-ticket-souvenir"]),
+            when(picked=["keep-ticket-souvenir"], grace=(3, None)),
             "hotel-lobby",
         ),
         ending(

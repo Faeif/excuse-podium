@@ -826,6 +826,18 @@
           }
         },
         {
+          "who": "fern-maid-of-honor",
+          "say": {
+            "th": "หน้าซุ้มลงทะเบียนยังอ้างอยู่เลยว่า \"{lie}\" แต่แบงก์ร้อยใบนั้นเจ้าสาวจำได้แม่นตั้งแต่สมัยเรียน!",
+            "en": "At sign-in you claimed \"{lie}\", yet the bride recognized that exact hundred-baht note immediately!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ให้คุณเฟิร์นไปแล้วครับ เธอเดินมาถามหาพลาสเตอร์ เท้าเจ้าสาวถลอก ลุงเลยบอกว่ามีคนฝากเงินไว้เป็นกองกลาง",
             "en": "I gave it to Miss Fern. She was asking for plasters, for the bride’s feet. So I told her that somebody had left some money, for emergencies."
@@ -3040,5 +3052,30 @@
       "th": "เช้าวันจันทร์มีหมายเรียกมาถึง \"ข้อหา: ใจดีโดยไม่เปิดเผยชื่อ\" ศาลสูงสุดแห่งข้ออ้างนัดเก้าโมง",
       "en": "On Monday morning a summons arrives. “The charge: kindness under a false name.” The Supreme Court of Excuses expects you at nine"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "fern-maid-of-honor",
+      "ask": {
+        "th": "ก่อนพิธีกรจะเรียกเปิดซองบนเวที บอกตามตรง ซองของคุณทำไมมันบางเฉียบกว่าเพื่อนเลย",
+        "en": "Before they open envelopes onstage—why is yours noticeably thinner than the rest?"
+      },
+      "ideas": [
+        {
+          "th": "ใส่เช็คของขวัญใบเดียวเลยดูบาง",
+          "en": "single gift cheque inside, looks slim"
+        },
+        {
+          "th": "โอนพร้อมเพย์เข้าบัญชีเจ้าบ่าวไปแล้ว",
+          "en": "already PromptPay’d the groom"
+        },
+        {
+          "th": "ใช้กระดาษซองรุ่นบางพิเศษรักษ์โลก",
+          "en": "ultra-thin eco-friendly envelope"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -834,6 +834,18 @@
           }
         },
         {
+          "who": "ally-mint",
+          "say": {
+            "th": "ข้างล่างยังซ้อมคำตอบอยู่เลยว่า \"{lie}\" แต่คนสัมภาษณ์ข้างในคือคนที่เจอเมื่อเช้าทั้งนั้น!",
+            "en": "Downstairs you rehearsed \"{lie}\", yet every interviewer is someone from this morning!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ครับ ผมเห็นด้วยกับกระดาษครับ",
             "en": "Yes. I agree with the paper."
@@ -2542,7 +2554,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["first-lift", "shaft-phone"]
+              "found": ["first-lift"]
             },
             "tone": "bold"
           },
@@ -2920,5 +2932,30 @@
       "th": "หกเดือนต่อมา คุณยื่นใบลาออก พร้อมข้อเสนองานใหม่ที่ไม่มีอยู่จริง พี่กนกถอดถุงมือยางทีละข้าง \"ไหนคะ ขอดูหน่อย\"",
       "en": "Six months later you hand in your notice, with a job offer that does not exist. Kanok takes off her rubber gloves, one at a time: “May I see it?”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-mint",
+      "ask": {
+        "th": "ก่อนเข้าห้องสัมภาษณ์รอบแรก ถ้าเขาถามว่าทำไมมาสายห้านาทีจะตอบว่าไง",
+        "en": "Before round one—what’s your excuse for arriving five minutes late?"
+      },
+      "ideas": [
+        {
+          "th": "ช่วยคุณยายข้ามถนนหน้าตึกพอดี",
+          "en": "helped a grandmother cross outside"
+        },
+        {
+          "th": "ลิฟต์ตัวที่เก้าไม่ยอมเปิดประตู",
+          "en": "lift number nine refused to open"
+        },
+        {
+          "th": "รอรับป้ายชื่อใหม่ตรงประชาสัมพันธ์",
+          "en": "waiting for a new badge at reception"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

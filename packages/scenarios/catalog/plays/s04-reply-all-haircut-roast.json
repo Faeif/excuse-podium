@@ -115,7 +115,7 @@
         "th": "มองเห็นคนข้างหลัง",
         "en": "Seeing the person"
       },
-      "start": -1,
+      "start": -4,
       "goal": 6,
       "look": "heart",
       "about": {
@@ -1302,9 +1302,13 @@
               "heart": 4
             },
             "needs": {
-              "meters": [],
-              "picked": [],
-              "found": ["gold-thermos"]
+              "meters": [
+                {
+                  "id": "heart",
+                  "min": 2
+                }
+              ],
+              "picked": []
             },
             "tone": "sweet"
           }
@@ -2262,69 +2266,9 @@
       ],
       "when": {
         "meters": [],
-        "picked": ["pass-gold-stars", "send-star-egg"]
-      },
-      "backdrop": "backdrop.company-meeting-room"
-    },
-    {
-      "id": "warm-apology",
-      "title": {
-        "th": "อ่านแล้ว 300 และเข้าใจแล้ว",
-        "en": "Read by 300, Understood"
-      },
-      "text": {
-        "th": "คุณไม่ได้แก้ตัว ไม่ได้โยนให้แมว และไม่ได้เอาเรื่องลูกเขาไปป่าวประกาศก่อนได้รับอนุญาต วันจันทร์ต่อมา หัวหน้าสมชายวางสติกเกอร์ดาวทองหนึ่งดวงไว้บนโต๊ะคุณ พร้อมข้อความสั้นๆ ว่า 'ขอบคุณที่เป็นคนตรงไปตรงมาครับ'",
-        "en": "You made no excuses, blamed no cats, and shared nothing without his permission. Next Monday a single gold star waits on your desk with one line: 'Thank you for shooting straight.'"
-      },
-      "tone": "good",
-      "lines": [
-        {
-          "say": {
-            "th": "คนทำพลาดแล้วเดินมาเคาะประตูเอง หายากกว่าคนไม่เคยพลาดอีกครับ",
-            "en": "People who knock on the door themselves after a mistake are rarer than people who never slip."
-          },
-          "who": "boss-somchai",
-          "pose": "roast-laugh",
-          "stage": {
-            "mood": "clear",
-            "music": "triumph",
-            "shots": ["closer"],
-            "stand": [
-              {
-                "who": "boss-somchai",
-                "spot": "centre"
-              }
-            ],
-            "voice": {
-              "tone": "warm"
-            }
-          }
-        },
-        {
-          "say": {
-            "th": "ฉันเอาวิกที่สั่งด่วนไปคืนร้านแล้วนะ โล่งอกชะมัด",
-            "en": "Cancelled the emergency escape wig. What a relief."
-          },
-          "who": "ally-fah",
-          "pose": "roast-laugh",
-          "stage": {
-            "stand": [
-              {
-                "who": "ally-fah",
-                "spot": "right"
-              }
-            ],
-            "voice": {
-              "tone": "relieved"
-            }
-          }
-        }
-      ],
-      "when": {
-        "meters": [],
         "picked": ["send-star-egg"]
       },
-      "backdrop": "backdrop.office-meeting"
+      "backdrop": "backdrop.company-meeting-room"
     },
     {
       "id": "egg-charity",
@@ -2450,6 +2394,71 @@
       "backdrop": "backdrop.office-meeting"
     },
     {
+      "id": "warm-apology",
+      "title": {
+        "th": "อ่านแล้ว 300 และเข้าใจแล้ว",
+        "en": "Read by 300, Understood"
+      },
+      "text": {
+        "th": "คุณไม่ได้แก้ตัว ไม่ได้โยนให้แมว และไม่ได้เอาเรื่องลูกเขาไปป่าวประกาศก่อนได้รับอนุญาต วันจันทร์ต่อมา หัวหน้าสมชายวางสติกเกอร์ดาวทองหนึ่งดวงไว้บนโต๊ะคุณ พร้อมข้อความสั้นๆ ว่า 'ขอบคุณที่เป็นคนตรงไปตรงมาครับ'",
+        "en": "You made no excuses, blamed no cats, and shared nothing without his permission. Next Monday a single gold star waits on your desk with one line: 'Thank you for shooting straight.'"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนทำพลาดแล้วเดินมาเคาะประตูเอง หายากกว่าคนไม่เคยพลาดอีกครับ",
+            "en": "People who knock on the door themselves after a mistake are rarer than people who never slip."
+          },
+          "who": "boss-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเอาวิกที่สั่งด่วนไปคืนร้านแล้วนะ โล่งอกชะมัด",
+            "en": "Cancelled the emergency escape wig. What a relief."
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "heart",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
       "id": "mute-forever",
       "title": {
         "th": "ปิดแจ้งเตือนตลอดชีพ",
@@ -2557,10 +2566,6 @@
       "th": "สังเกตแก้วดาวทองของหัวหน้า แล้วชวนทั้งห้องส่งกำลังใจให้น้องมะลิ",
       "en": "Notice Somchai’s gold-star mug and bring the whole room into Mali’s team"
     },
-    "warm-apology": {
-      "th": "ยอมรับผิดตรงๆ ด้วยความจริงใจและเคารพความเป็นส่วนตัวของหัวหน้า",
-      "en": "Own the mistake honestly and respect Somchai’s privacy"
-    },
     "egg-charity": {
       "th": "เปลี่ยนพายุสติกเกอร์ไข่ต้มให้กลายเป็นกองทุนของเล่นเด็ก",
       "en": "Turn the boiled-egg sticker storm into a children’s ward toy fund"
@@ -2568,6 +2573,10 @@
     "protein-friday": {
       "th": "ปั่นแคมเปญไข่ต้มให้เนียนจนทั้งบริษัทเชื่อว่าเป็นเรื่องจริง",
       "en": "Spin the breakfast campaign hard enough to get real budget"
+    },
+    "warm-apology": {
+      "th": "ยอมรับผิดตรงๆ ด้วยความจริงใจและเคารพความเป็นส่วนตัวของหัวหน้า",
+      "en": "Own the mistake honestly and respect Somchai’s privacy"
     },
     "mute-forever": {
       "th": "ปล่อยให้เรื่องเงียบไปเองโดยไม่ได้คุยกันให้จบ",

@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   CREATED_STORY_LIMITS,
   type CreatedStory,
@@ -19,8 +21,9 @@ import {
 } from '@ep/contracts'
 import { getCatalogEpisodeById } from './catalog.ts'
 import { playInBoth, type WrittenPlay } from './plays.ts'
-import { loadStageSoloStory } from './soloStory.ts'
 import { loadStoryVoices } from './voices.ts'
+
+const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
 
 const THAI = /[ก-ฮะ-ฺเ-๎]/
 /** The player can be anybody, so their own words may not say who. */
@@ -174,9 +177,16 @@ function craft(story: CreatedStory, isStage: boolean): string[] {
   ]
 }
 
+function stageCastOf(id: string): readonly { id: string }[] {
+  const path = join(STAGES_DIR, id, 'stage.json')
+  if (!existsSync(path)) return []
+  const spec = JSON.parse(readFileSync(path, 'utf8')) as { cast?: { id: string }[] }
+  return spec.cast ?? []
+}
+
 /** The group game and the story's page know them by these ids. */
 function samePeople(id: string, { cast }: CreatedStory): string[] {
-  const known = getCatalogEpisodeById(id)?.cast ?? loadStageSoloStory(id)?.episode.cast ?? []
+  const known = getCatalogEpisodeById(id)?.cast ?? stageCastOf(id)
   return known
     .filter((member) => !cast.some((one) => one.id === member.id))
     .map((member) => `${member.id} is missing`)

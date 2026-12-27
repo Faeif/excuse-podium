@@ -890,6 +890,18 @@
           }
         },
         {
+          "who": "ally-nampueng",
+          "say": {
+            "th": "เมื่อกี้ยังมั่นใจตอบว่า \"{lie}\" แต่ในห้องเก็บของหมอมีไหมขัดฟันยังไม่แกะอีกสามสิบกล่อง!",
+            "en": "At reception you swore \"{lie}\", yet Dr. Pimpan has thirty unopened boxes hidden back here!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "หมอไม่ได้ใช้เลยเหรอ",
             "en": "She doesn’t use it?"
@@ -3106,5 +3118,30 @@
       "th": "ฟันสะอาดแล้ว คุณให้รางวัลตัวเองด้วยหนังหนึ่งเรื่อง สิบนาทีต่อมาคุณเผลอพูดตอนจบออกมาดังๆ ไฟในโรงหนังสว่างขึ้น",
       "en": "Your teeth are clean, and you treat yourself to a film. Ten minutes later you say the ending out loud. The lights go up in the cinema"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-nampueng",
+      "ask": {
+        "th": "ก่อนเข้าห้องตรวจฟัน หมอพิมพ์พรรณฝากถามว่าหกเดือนที่ผ่านมาใช้ไหมขัดฟันบ่อยแค่ไหน",
+        "en": "Before stepping into the dentist’s chair—how often did you floss these six months?"
+      },
+      "ideas": [
+        {
+          "th": "ขัดทุกเช้าเย็นไม่เคยเว้นสักวัน",
+          "en": "morning and night, never missed a day"
+        },
+        {
+          "th": "พกไหมขัดฟันติดกระเป๋าทุกมื้อ",
+          "en": "carry floss after every single meal"
+        },
+        {
+          "th": "เพิ่งหมดกล่องที่สามเมื่อคืนนี้เอง",
+          "en": "finished my third box just last night"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

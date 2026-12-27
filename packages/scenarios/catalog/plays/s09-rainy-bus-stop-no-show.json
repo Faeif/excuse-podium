@@ -842,6 +842,18 @@
           }
         },
         {
+          "who": "gossip-bow",
+          "say": {
+            "th": "ตอนแรกยังเตรียมคำแก้ตัวไว้ว่า \"{lie}\" แต่ไม่รู้เลยว่ามินท์มองเห็นคุณตั้งแต่นาทีที่สี่แล้ว!",
+            "en": "You prepped \"{lie}\", never knowing Mind spotted you four minutes in and stayed anyway!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "คันนั้นไม่ให้ยืม มีคนฝากไว้... บอกว่าถ้ามีคนมายืนตรงนี้ แล้วไม่กล้าข้าม ก็ให้คนนั้น",
             "en": "That one’s not for lending. Somebody left it with me... She said: if anyone ever stands here and doesn’t dare to cross, it’s theirs."
@@ -2902,7 +2914,7 @@
         "meters": [
           {
             "id": "nerve",
-            "min": 5
+            "min": 8
           }
         ],
         "picked": []
@@ -3091,5 +3103,30 @@
       "th": "สมุดเล่มนั้นมีคำสารภาพรักสองร้อยกว่าหน้า หน้าสุดท้ายยังไม่มีชื่อ มีแต่เลขโต๊ะในโรงอาหาร",
       "en": "The notebook holds more than two hundred pages of confessions. The last has no name, only the number of a table in the canteen"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-bow",
+      "ask": {
+        "th": "ก่อนฝนจะเทลงมาอีกรอบ สารภาพมาเถอะ ทำไมวันนั้นถึงหายไปจากป้ายรถเมล์สองชั่วโมง",
+        "en": "Before the rain pours again—why did you vanish from the bus stop for two hours?"
+      },
+      "ideas": [
+        {
+          "th": "รถติดหนักจนรถเมล์ไม่ขยับเลย",
+          "en": "gridlock froze every bus on the avenue"
+        },
+        {
+          "th": "มือถือแบตหมดเลยทักบอกไม่ได้",
+          "en": "phone died so I couldn’t message"
+        },
+        {
+          "th": "หลบฝนอยู่ร้านซ่อมร่มฝั่งตรงข้าม",
+          "en": "waiting out rain across the street"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

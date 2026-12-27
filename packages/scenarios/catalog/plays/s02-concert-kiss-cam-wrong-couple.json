@@ -1008,6 +1008,18 @@
           }
         },
         {
+          "who": "taengthai-bestfriend",
+          "say": {
+            "th": "ก่อนเข้าฮอลล์ยังพิมพ์บอกอยู่เลยว่า \"{lie}\" แล้วจอยักษ์ดันซูมหน้าเต็มจอ!",
+            "en": "Before entering you texted \"{lie}\"—right before the giant kiss-cam zoomed in!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ยายเจ็ดสิบสี่",
             "en": "Granny, you’re seventy-four."
@@ -2917,5 +2929,30 @@
       "th": "ยายดึงแขนคุณ \"ขากลับอย่าขึ้นตู้เจ็ดนะ เตียงสิบสามมีคนรออยู่ รอนานกว่ายายอีก\"",
       "en": "Granny pulls at your sleeve. “Don’t take carriage seven home. There’s somebody waiting in berth thirteen. She has been waiting longer than me.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "taengthai-bestfriend",
+      "ask": {
+        "th": "คืนนี้บอกที่บ้านว่าจะไปไหน ก่อนออกมาดูคอนเสิร์ต",
+        "en": "What did you tell everyone at home before sneaking to this concert?"
+      },
+      "ideas": [
+        {
+          "th": "ไปติวหนังสือเงียบๆ ห้องสมุด",
+          "en": "quiet study session at the library"
+        },
+        {
+          "th": "ไปช่วยเพื่อนย้ายหอแถวรัชดา",
+          "en": "helping a friend move dorms"
+        },
+        {
+          "th": "ไปวิ่งออกกำลังกายสวนสาธารณะ",
+          "en": "evening jog in the park"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

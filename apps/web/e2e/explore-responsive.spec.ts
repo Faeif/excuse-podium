@@ -67,7 +67,9 @@ test('an answer typed on the episodes page waits at the first question of the st
   // Whoever asked on the page asks the same thing in the story.
   await expect(page.getByText(asked.replaceAll('\u2060', '').slice(0, 12)).first()).toBeVisible()
   await expect(page.getByRole('textbox')).toHaveValue('แมวกินไปแล้วครับ')
-  await page.getByRole('button', { name: 'แถเลย' }).click()
+  const submit = page.getByRole('button', { name: 'แถเลย' })
+  await submit.click()
+  await expect(submit).toBeHidden()
   const skip = page.getByRole('button', { name: 'ข้ามบทพูด' })
   const advance = async () => {
     const decision = answers(page).first()

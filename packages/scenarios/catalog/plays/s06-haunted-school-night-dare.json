@@ -1017,6 +1017,18 @@
           }
         },
         {
+          "who": "gossip-pim",
+          "say": {
+            "th": "หน้าตึกยังตกลงกันว่าจะตอบว่า \"{lie}\" แต่ตอนนี้ครูสมศรีถือไม้เรียวเดินขึ้นมาถึงห้องเบาะยิมแล้ว!",
+            "en": "Outside we agreed on \"{lie}\", and now Teacher Somsri is right outside the gym mats!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "บนเบาะยูโดมีผ้าห่มลายหมีพับเรียบร้อย แปรงสีฟัน กับนาฬิกาปลุกตั้งไว้ตีห้าครึ่ง ก่อนภารโรงเปิดประตู",
             "en": "On the judo mats: a blanket with bears on it, neatly folded. A toothbrush. An alarm clock set for half past five, before anyone unlocks the gate."
@@ -3064,7 +3076,7 @@
         "meters": [
           {
             "id": "panic",
-            "min": 5
+            "min": 8
           }
         ],
         "picked": []
@@ -3216,5 +3228,30 @@
       "th": "บนบันไดขั้นที่สองจากบน มีคนใหม่มานั่งแล้ว ที่คาดผมของเขากะพริบเป็นสีเขียว",
       "en": "On the second step from the top sits somebody new. Their hair band is blinking green"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-pim",
+      "ask": {
+        "th": "ก่อนข้ามรั้วเข้าตึกเก่าตอนดึก ถ้าครูเวรจับได้จะอ้างว่ามาทำอะไร",
+        "en": "Before climbing the school gate at night—what’s our excuse if the duty teacher spots us?"
+      },
+      "ideas": [
+        {
+          "th": "ลืมการบ้านคณิตไว้ใต้โต๊ะเรียน",
+          "en": "left maths homework inside my desk"
+        },
+        {
+          "th": "ตามหาแมวของป้าสาที่วิ่งเข้าตึก",
+          "en": "chasing Auntie Sa’s cat into the hall"
+        },
+        {
+          "th": "มาถ่ายคลิปโครงการวิทยาศาสตร์กลางคืน",
+          "en": "filming a night science project"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

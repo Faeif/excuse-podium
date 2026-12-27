@@ -881,6 +881,18 @@
           }
         },
         {
+          "who": "gossip-nurse-bow",
+          "say": {
+            "th": "เมื่อกี้หน้าวอร์ดยังอ้างว่า \"{lie}\" แต่กลิ่นลูกชิ้นปิ้งตลาดนัดลอยฟุ้งทั้งเตียงแปดเลย!",
+            "en": "Earlier you claimed \"{lie}\", while night-market meatball skewers scent the entire ward!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ลุงชวนคะ เช้านี้ลุงผ่าตัด กินไม่ได้ค่ะ",
             "en": "Uncle Chuan. You have your operation this morning. You can’t eat."
@@ -2703,9 +2715,14 @@
               "trust": 3
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": -2
+                }
+              ],
               "picked": [],
-              "found": ["red-ink"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -3160,5 +3177,30 @@
       "th": "ขาคุณเดินไปร้านยาเองได้แล้ว ใบสั่งยามีสี่รายการ รายการที่สี่ คุณภาวนาขอให้ไม่มีใครต่อแถวข้างหลัง",
       "en": "You can walk to the pharmacy yourself now. There are four things on the prescription. For the fourth, you pray that nobody is behind you"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-nurse-bow",
+      "ask": {
+        "th": "ก่อนหัวหน้าวันเพ็ญจะตรวจเตียง ตกลงเมื่อกี้แอบหายจากวอร์ดไปไหนมา",
+        "en": "Before Head Nurse Wan checks the ward—where did you sneak off to?"
+      },
+      "ideas": [
+        {
+          "th": "เดินไปกดน้ำอุ่นหน้าลิฟต์เฉยๆ",
+          "en": "just grabbing warm water by the lift"
+        },
+        {
+          "th": "หลงทางตอนเดินหาห้องน้ำปลายตึก",
+          "en": "got lost looking for the far restroom"
+        },
+        {
+          "th": "ออกไปยืดเส้นยืดสายตรงระเบียง",
+          "en": "stretching my legs on the balcony"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

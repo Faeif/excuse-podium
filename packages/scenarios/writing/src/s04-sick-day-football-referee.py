@@ -138,7 +138,7 @@ play(
         meter(
             "sick",
             "อาการป่วยลาม | The illness spreads",
-            -1,
+            -3,
             6,
             "laugh",
             "ขึ้นเมื่อโรคของคุณพิสดารขึ้น | Rises as your illness gets stranger",
@@ -1130,7 +1130,7 @@ play(
                             "shocked-rage",
                         ),
                         "finish",
-                        needs=when(found=["photo"]),
+                        needs=when(nine=(2, None)),
                         tone="kind",
                         nine=5,
                     ),
@@ -1154,7 +1154,7 @@ play(
                         ),
                         "finish",
                         tone="bluff",
-                        sick=5,
+                        sick=1,
                     ),
                     opt(
                         "kick-quiet",

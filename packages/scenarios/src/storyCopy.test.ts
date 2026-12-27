@@ -1,5 +1,3 @@
-import { readdirSync } from 'node:fs'
-import { join } from 'node:path'
 import {
   advanceStory,
   CreatedStory,
@@ -9,12 +7,11 @@ import {
   startStory,
 } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
-import { loadAllCatalogEpisodes, SCENARIOS_DIR } from './index.ts'
+import { loadAllCatalogEpisodes, loadScenarios } from './index.ts'
 import { playIds } from './plays.ts'
-import { loadStageSoloStory } from './soloStory.ts'
 import { copyWrittenStory } from './storyCopy.ts'
 
-const stages = readdirSync(join(SCENARIOS_DIR, 'stages')).filter((id) => loadStageSoloStory(id))
+const stages = loadScenarios().stages.map(({ spec }) => spec.id)
 const ids = [...stages, ...loadAllCatalogEpisodes().map(({ id }) => id)]
 
 describe('starting from a story that already exists', () => {

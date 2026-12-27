@@ -117,7 +117,7 @@
         "th": "อาการป่วยลาม",
         "en": "The illness spreads"
       },
-      "start": -1,
+      "start": -3,
       "goal": 6,
       "look": "laugh",
       "about": {
@@ -1230,6 +1230,19 @@
         },
         {
           "say": {
+            "th": "ในแชตตอนเช้ายังพิมพ์มาเลยนะว่า \"{lie}\" แต่ตอนบ่ายยืนเป่านกหวีดเต็มสนามเลยค่ะ!",
+            "en": "This morning you texted \"{lie}\", yet here you are sprinting down the pitch!"
+          },
+          "who": "gossip-jeab",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "(ดูดน้ำ ไม่ได้อ่านป้าย) เออ ใครเอาน้ำมาให้ทุกอาทิตย์วะ ดีจัง",
             "en": "(drinks, without reading the label) Say, who brings us water every week? It’s really nice of them."
           },
@@ -2287,9 +2300,13 @@
               "nine": 5
             },
             "needs": {
-              "meters": [],
-              "picked": [],
-              "found": ["photo"]
+              "meters": [
+                {
+                  "id": "nine",
+                  "min": 2
+                }
+              ],
+              "picked": []
             },
             "tone": "kind"
           },
@@ -2325,7 +2342,7 @@
               }
             },
             "change": {
-              "sick": 5
+              "sick": 1
             },
             "tone": "bluff"
           },
@@ -2999,5 +3016,30 @@
       "th": "คืนนั้นท้องคุณปวดขึ้นมาจริงๆ ข้างขวา คุณโทรลาป่วย คราวนี้ไม่มีใครเชื่อสักคน",
       "en": "That night your stomach really begins to hurt. On the right. You call in sick. This time nobody believes you"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-jeab",
+      "ask": {
+        "th": "เช้านี้ส่งใบลาป่วยเข้ากรุ๊ปแล้ว ตอนบ่ายหมอว่ายังไงบ้างคะ",
+        "en": "Sent your sick leave this morning—what did the doctor say?"
+      },
+      "ideas": [
+        {
+          "th": "หมอสั่งนอนนิ่งห้ามลุก",
+          "en": "doctor ordered strict bed rest"
+        },
+        {
+          "th": "ไข้ขึ้นจนพิมพ์ไม่ไหว",
+          "en": "too feverish to type"
+        },
+        {
+          "th": "กินยาแล้วหลับยาวถึงเย็น",
+          "en": "meds knocked me out till dusk"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

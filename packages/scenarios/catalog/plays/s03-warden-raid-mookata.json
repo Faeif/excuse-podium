@@ -1069,6 +1069,18 @@
           }
         },
         {
+          "who": "jay-roommate",
+          "say": {
+            "th": "ตอนแรกตกลงกันไว้ว่าจะตอบว่า \"{lie}\" แต่ตอนนี้คนใต้เตียงขยับจนเตียงสั่นแล้ว!",
+            "en": "We rehearsed \"{lie}\", yet everyone under the bed is shaking the mattress!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ครับ ข้อสิบสี่ ภาษาสวยมาก... นั่นสันคอเหรอครับ",
             "en": "I did. Rule fourteen. Beautifully worded... Is that pork neck?"
@@ -3383,7 +3395,7 @@
         "meters": [
           {
             "id": "crew",
-            "min": 7
+            "min": 9
           }
         ],
         "picked": []
@@ -3503,5 +3515,30 @@
       "th": "สัญญาณกันไฟดังมาจากครัวรวมชั้นล่าง ทั้งที่คืนนี้คุณยังไม่ได้ปิ้งอะไร มีคนตะโกนว่า \"ไข่อยู่บนเพดาน\"",
       "en": "The fire alarm goes off in the kitchen downstairs, and tonight you have grilled nothing. Somebody is shouting: “There’s egg on the ceiling!”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "jay-roommate",
+      "ask": {
+        "th": "ก่อนป้าเจี๊ยบจะเดินขึ้นมาชั้นสาม ถ้าป้าถามว่ากลิ่นอะไรจะตอบว่าไง",
+        "en": "Before Auntie Jeab checks floor three—what explains this sizzling smell?"
+      },
+      "ideas": [
+        {
+          "th": "สเปรย์ปรับอากาศกลิ่นบาร์บีคิวญี่ปุ่น",
+          "en": "Japanese barbecue room spray"
+        },
+        {
+          "th": "เปิดคลิปทำอาหารเสียงดังไปหน่อย",
+          "en": "watching a cooking video too loud"
+        },
+        {
+          "th": "กลิ่นลอยมาจากตลาดโต้รุ่งปากซอย",
+          "en": "wind blowing in from the night market"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

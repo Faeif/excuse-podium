@@ -989,6 +989,18 @@
           "who": "you"
         },
         {
+          "who": "baitoey-influencer",
+          "say": {
+            "th": "ตอนถ่ายคลิปยังยิ้มตอบว่า \"{lie}\" แต่ป้ายชื่อในปกครุยเขียนชื่อลำดับที่หนึ่งนะ!",
+            "en": "On camera you claimed \"{lie}\", yet the sewn tag inside belongs to the gold medallist!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "...คมว่ะ จดไว้ ต้องพูดตั้งห้านาที",
             "en": "...That’s good. Write it down. You’ve got five minutes to fill."
@@ -3909,5 +3921,30 @@
       "th": "ใบเตยส่งคลิปสุนทรพจน์ของคุณเข้ากลุ่ม ห้านาทีต่อมามีเบอร์แปลกโทรมา \"พูดเก่งใช่ไหม ว่างไหม เพื่อนเจ้าบ่าวเราหายไป\"",
       "en": "Baitoey shares a clip of your speech. Five minutes later a stranger rings: “You can talk, can’t you? Are you free? Our best man has vanished.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "baitoey-influencer",
+      "ask": {
+        "th": "ก่อนขึ้นแถวซ้อมรับปริญญา ถามหน่อย ทำไมครุยตัวนี้มันดูใหญ่กว่าตัวจัง",
+        "en": "Before lining up—why does that graduation gown look two sizes too big?"
+      },
+      "ideas": [
+        {
+          "th": "ตั้งใจเผื่อไซส์ไว้ใส่เสื้อกันหนาวข้างใน",
+          "en": "sized up for a warm sweater underneath"
+        },
+        {
+          "th": "ร้านซักรีดรีดจนผ้ามันยืดออก",
+          "en": "laundry shop stretched the fabric"
+        },
+        {
+          "th": "ชอบทรงโอเวอร์ไซส์ถ่ายรูปขึ้นดี",
+          "en": "oversized fit looks better in photos"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

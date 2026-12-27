@@ -964,6 +964,18 @@
           }
         },
         {
+          "who": "gossip-uncle-kom",
+          "say": {
+            "th": "ตอนแรกยังอ้างหน้าตาเฉยว่า \"{lie}\" แต่หูฟังแบตหมดไปแล้ว—แล้วใครกำลังพูดอยู่ข้างบน!",
+            "en": "Earlier you claimed \"{lie}\", yet the battery died—so whose voice is answering now?!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "ช่องเจ็ดไม่มีอะไรเสียบอยู่เลยโยม",
             "en": "There is nothing plugged into channel seven."
@@ -2396,9 +2408,14 @@
               "mercy": 5
             },
             "needs": {
-              "meters": [],
+              "meters": [
+                {
+                  "id": "mercy",
+                  "min": 1
+                }
+              ],
               "picked": [],
-              "found": ["queue-roll"]
+              "found": []
             },
             "tone": "sweet"
           },
@@ -3014,5 +3031,30 @@
       "th": "ตอนเก็บของ หลวงพี่ชี้ไปที่ร้านปาเป้า ลูกดอกร้านนั้นทู่ทุกดอก แต่เจ้าของแอบแจกตุ๊กตาให้เด็กคนหนึ่งทุกปี",
       "en": "As you pack up, the monk nods at the dart stall. Every dart is blunt. And yet each year the owner secretly gives one child a teddy bear"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-uncle-kom",
+      "ask": {
+        "th": "ก่อนเข้าพิธีหน้าวิหาร ถามหน่อย เสียงกระซิบในหูฟังมันคือเคล็ดลับอะไร",
+        "en": "Before the temple ceremony—what is that earpiece tucked under your hair?"
+      },
+      "ideas": [
+        {
+          "th": "เครื่องช่วยฟังกันเสียงกลองยาวดัง",
+          "en": "ear protection against the loud temple drums"
+        },
+        {
+          "th": "หูฟังเปิดบทสวดมนต์ทำสมาธิ",
+          "en": "looping chanting audio to stay calm"
+        },
+        {
+          "th": "สมอลทอล์กเผื่อที่บ้านโทรตามกลับ",
+          "en": "headset in case family calls"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -862,6 +862,18 @@
           }
         },
         {
+          "who": "gossip-pta-ploy",
+          "say": {
+            "th": "เมื่อกี้ยังอ้างกับผู้ปกครองว่า \"{lie}\" แต่หนวดดินสอเขียนคิ้วเริ่มละลายแล้วนะคุณอา!",
+            "en": "Earlier you boasted \"{lie}\", yet your eyebrow-pencil moustache is melting fast!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "(ดึงแขนเสื้อ) พี่... ผมต้องไปทิ้งขยะแป๊บนึง",
             "en": "(pulls at your sleeve) I just... have to throw something away."
@@ -2208,7 +2220,7 @@
               "meters": [
                 {
                   "id": "home",
-                  "min": 9
+                  "min": 7
                 }
               ],
               "picked": []
@@ -2566,7 +2578,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["old-print", "comb"]
+              "found": ["old-print"]
             },
             "tone": "playful"
           },
@@ -2851,5 +2863,30 @@
       "th": "ในกระเป๋าสูทพ่อมีใบรับชุดครุย ชื่อบนใบเป็นชื่อคุณ แต่ชุดที่ร้านส่งมา ไม่ใช่ของคุณ",
       "en": "In the pocket of Dad’s suit is a receipt for a graduation gown. The name on it is yours. The gown they sent isn’t"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-khaotu",
+      "ask": {
+        "th": "ก่อนเข้าห้องประชุมผู้ปกครอง ถ้าครูมุกถามว่าทำไมคุณอาดูหน้าเด็กจังจะตอบว่าไง",
+        "en": "Before parent night—what if Teacher Muk asks why Uncle looks so young?"
+      },
+      "ideas": [
+        {
+          "th": "ทาครีมกันแดดทุกวันตั้งแต่ประถม",
+          "en": "daily sunscreen since primary school"
+        },
+        {
+          "th": "ดื่มน้ำวันละแปดแก้วและนอนเร็ว",
+          "en": "eight glasses of water and early bedtimes"
+        },
+        {
+          "th": "พันธุกรรมบ้านนี้หน้าเด็กทั้งตระกูล",
+          "en": "youthful genes run in the whole family"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

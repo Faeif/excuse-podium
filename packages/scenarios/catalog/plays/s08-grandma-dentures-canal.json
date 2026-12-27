@@ -904,6 +904,18 @@
           }
         },
         {
+          "who": "gossip-aunt-taew",
+          "say": {
+            "th": "ตอนแรกยังกระซิบบอกญาติว่า \"{lie}\" แต่ตอนนี้ข่าวฟันยายดังข้ามไปฝั่งโน้นแล้ว!",
+            "en": "Earlier you whispered \"{lie}\", and now the entire canal knows Grandma’s teeth went sailing!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "แปดสิบชามในสิบนาที! เอ็งมาทำงานกับเจ๊ไหม เรื่องยายค่อยว่ากัน",
             "en": "Eighty bowls in ten minutes! Do you want a job? Your granny can wait."
@@ -3120,5 +3132,30 @@
       "th": "น้าแต๋วส่งชื่อคุณไปแล้ว รายการเกมโชว์ รางวัลหนึ่งล้าน เขาขอคนที่ \"ไม่รู้คำตอบ แต่ตอบเสียงดัง\"",
       "en": "Aunt Taew has already sent in your name to a game show. A million baht. They want “someone who doesn’t know the answer, but says it loudly”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-tor",
+      "ask": {
+        "th": "ก่อนพายเรือตามหาฟันปลอม ถ้าญาติถามว่าฟันยายหล่นหายไปได้ยังไงจะว่าไง",
+        "en": "Before paddling after the dentures—how did Grandma’s teeth end up in the canal?"
+      },
+      "ideas": [
+        {
+          "th": "ยายหัวเราะมุกตลกแรงไปหน่อย",
+          "en": "Grandma laughed too hard at a joke"
+        },
+        {
+          "th": "เรือหางยาวแล่นผ่านจนแก้วสั่น",
+          "en": "speedboat wake rattled the glass"
+        },
+        {
+          "th": "นกกระยางโฉบเฉียดชามน้ำใกล้ท่าน้ำ",
+          "en": "a heron swooped past the pier bowl"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -897,6 +897,18 @@
           }
         },
         {
+          "who": "vlogger-nook",
+          "say": {
+            "th": "ตอนเช้ายังอ้างกับกล้องว่า \"{lie}\" แต่ตอนนี้ช้อนข้าวเหนียวมะม่วงดันโผล่มาครบทุกคนเลย!",
+            "en": "This morning you told my vlog \"{lie}\", yet every single passenger took one spoonful!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "เสียงรองเท้าครับ ได้ยินไหม ก๊อก... ก๊อก... (ซ่อนมือไว้ข้างหลัง)",
             "en": "Her shoes. Can you hear them? Tock... tock... (hides his hands behind his back)"
@@ -3062,5 +3074,30 @@
       "th": "เช้านั้นเมฆนับม่านเตียงได้สามสิบ แต่มีคนนอนอยู่ผิดเตียงสองคน และทั้งคู่ไม่ยอมบอกว่าใครขอแลกก่อน",
       "en": "In the morning Mek counts thirty curtains, and two people in the wrong beds. Neither will say who asked to change"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "vlogger-nook",
+      "ask": {
+        "th": "ก่อนจ่าวิทย์จะปิดตู้เสบียงสอบสวน เมื่อคืนตอนตีหนึ่งคุณลุกจากเตียงไปไหน",
+        "en": "Before Sergeant Wit seals the carriage—why were you out of your berth at 1 AM?"
+      },
+      "ideas": [
+        {
+          "th": "เดินไปเติมน้ำร้อนชงโกโก้",
+          "en": "fetching hot water for instant cocoa"
+        },
+        {
+          "th": "ปวดท้องเลยเดินไปเข้าห้องน้ำ",
+          "en": "quick trip down to the restroom"
+        },
+        {
+          "th": "ออกมาดูดาวตรงหน้าต่างทางเดิน",
+          "en": "watching stars from the corridor window"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

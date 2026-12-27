@@ -115,7 +115,7 @@
         "th": "นักสืบถูกใจ",
         "en": "The detective likes you"
       },
-      "start": -2,
+      "start": -4,
       "goal": 6,
       "look": "clue",
       "about": {
@@ -1064,6 +1064,18 @@
           "stage": {
             "voice": {
               "tone": "calm"
+            }
+          }
+        },
+        {
+          "who": "grandson-tonkla",
+          "say": {
+            "th": "ตอนไฟดับยังอ้างอยู่เลยว่า \"{lie}\" แต่ในลิฟต์นี้มีเบาะแสของอาม่าซ่อนอยู่!",
+            "en": "During the blackout you claimed \"{lie}\", yet Ama’s real clue is right here in the lift!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -2999,5 +3011,30 @@
       "th": "ในกระเป๋าอาม่ามีบัตรร้านกาแฟของอาจารย์เก่าที่สอนเธอหนีเรียน บนบัตรเขียนว่า \"ลูกศิษย์ที่โดดฝึก ยินดีต้อนรับเสมอ\"",
       "en": "In Ama’s handbag is the card of an old master who once taught her to play truant. It says: “Pupils who skip training are always welcome. Coffee inside”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "grandson-tonkla",
+      "ask": {
+        "th": "ก่อนนักสืบโอฬารจะล็อกประตูโรงแรม เมื่อกี้ตอนไฟดับคุณยืนอยู่ตรงไหน",
+        "en": "Before Detective Olan locks the lobby—where were you when the lights flickered?"
+      },
+      "ideas": [
+        {
+          "th": "ยืนชิมเค้กใกล้โต๊ะเครื่องดื่ม",
+          "en": "sampling cake near the drinks table"
+        },
+        {
+          "th": "ก้มผูกเชือกรองเท้าอยู่หน้าลิฟต์",
+          "en": "tying my shoelace by the elevator"
+        },
+        {
+          "th": "เดินไปเช็กแอร์ตรงมุมล็อบบี้",
+          "en": "checking the lobby thermostat"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

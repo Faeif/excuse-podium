@@ -978,6 +978,18 @@
           }
         },
         {
+          "who": "gossip-jay",
+          "say": {
+            "th": "เมื่อกี้ยังอ้างอยู่เลยว่า \"{lie}\" แต่ชื่อบนสมุดเช็กชื่อห้อง 303 มันเขียนมาตั้งแต่ปีก่อนแล้ว!",
+            "en": "Just now you blamed \"{lie}\", yet that absent mark in room 303 goes back years!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "...นายทำการบ้านส่งให้มันเหรอ",
             "en": "...You’ve been doing his homework?"
@@ -3116,5 +3128,30 @@
       "th": "ในสมุดเช็กชื่อมีบัตรห้องสมุดคั่นอยู่ ยืมไปปี 2530 ยังไม่คืน มีคนกระซิบว่า \"เกินกำหนดแล้วนะคะ\"",
       "en": "In the roll book there is a library slip from 1987, never returned. Somebody whispers: “That is overdue.”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-ton",
+      "ask": {
+        "th": "ก่อนลุงสมจิตจะเริ่มเช็กชื่อตีหนึ่ง ถ้าลุงถามว่าเมื่อคืนทำไมไม่ขานจะว่าไง",
+        "en": "Before roll call at 1 AM—why didn’t you answer last night?"
+      },
+      "ideas": [
+        {
+          "th": "ใส่หูฟังตัดเสียงรบกวนจนหลับ",
+          "en": "fell asleep in noise-cancelling headphones"
+        },
+        {
+          "th": "ติดอยู่ในห้องน้ำชั้นสองตอนไฟดับ",
+          "en": "stuck in the bathroom during the outage"
+        },
+        {
+          "th": "ขานไปแล้วแต่เสียงเบาเกิน",
+          "en": "answered too softly to hear"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -85,7 +85,7 @@
         "th": "ป้าแต๋วใจอ่อน",
         "en": "Auntie Taew softens"
       },
-      "start": -3,
+      "start": -6,
       "goal": 6,
       "look": "trust",
       "about": {
@@ -967,6 +967,18 @@
             ],
             "voice": {
               "tone": "nervous"
+            }
+          }
+        },
+        {
+          "who": "gossip-jaemint",
+          "say": {
+            "th": "หน้าลิฟต์ยังอ้างในไลฟ์ว่า \"{lie}\" แต่ตาชั่งลิฟต์ดันเกินมา 3.8 กิโลเป๊ะๆ!",
+            "en": "On my livestream you claimed \"{lie}\", yet the lift scale is over by exactly 3.8 kilos!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
             }
           }
         },
@@ -2942,5 +2954,30 @@
       "th": "เช้าวันนั้นลิฟต์ปกติแล้ว แต่คุณสายมาก หน้าตึกมีวินคันหนึ่งติดเครื่องรอ ท้ายรถผูกโบว์งานแต่ง",
       "en": "The lift is working again, but you are terribly late. Outside, a motorbike taxi is running, with a wedding ribbon tied to its back"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-jaemint",
+      "ask": {
+        "th": "ก่อนลิฟต์จะเลื่อนขึ้นชั้นสิบสาม ถามหน่อย ในกระเป๋าเป้คุณแบกอะไรหนักจัง",
+        "en": "Before the lift climbs to floor 13—what heavy thing is in your backpack?"
+      },
+      "ideas": [
+        {
+          "th": "หนังสือเรียนเล่มหนาห้าเล่ม",
+          "en": "five heavy hardcover textbooks"
+        },
+        {
+          "th": "ดัมเบลสองข้างเพิ่งซื้อมาฟิตหุ่น",
+          "en": "a brand-new pair of dumbbells"
+        },
+        {
+          "th": "หม้อหุงข้าวไฟฟ้าของที่บ้าน",
+          "en": "my family’s heavy rice cooker"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

@@ -880,6 +880,18 @@
           }
         },
         {
+          "who": "gossip-queen-fon",
+          "say": {
+            "th": "เมื่อเช้ายังแก้ตัวไว้ว่า \"{lie}\" แต่ขนนกสีดำดันหล่นอยู่หน้าโต๊ะ ผอ. พอดี!",
+            "en": "This morning you claimed \"{lie}\", right where that black feather landed by his desk!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
           "say": {
             "th": "...เขาออกมาแล้ว แต่ไม่ได้ออกมาในฐานะเขา",
             "en": "...He has come out. Just not as himself."
@@ -2297,7 +2309,7 @@
             "needs": {
               "meters": [],
               "picked": [],
-              "found": ["hair-broom", "nest-look"]
+              "found": ["hair-broom"]
             },
             "tone": "sweet"
           },
@@ -2621,5 +2633,30 @@
       "th": "วันกีฬาสีสัปดาห์หน้า หัวมาสคอตหายไปหนึ่งหัว เต้พบขนสีดำอีกเส้น แต่คราวนี้อีกามีพยานยืนยันที่อยู่",
       "en": "Next week is sports day, and the mascot has lost its head. Tae has found another black feather. This time the crow has an alibi"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-queen-fon",
+      "ask": {
+        "th": "ก่อนชมรมนักสืบจิ๋วจะเรียกสอบ เมื่อเช้าเห็นคุณอยู่หน้าห้อง ผอ. ไปทำอะไรมา",
+        "en": "Before the kid detectives question you—what were you doing by the principal’s door?"
+      },
+      "ideas": [
+        {
+          "th": "เดินผ่านไปซื้อขนมที่สหกรณ์",
+          "en": "walking past toward the school co-op"
+        },
+        {
+          "th": "ช่วยป้าไพเก็บใบไม้หน้าห้อง",
+          "en": "helping Auntie Phai sweep leaves"
+        },
+        {
+          "th": "มาดูตารางสอนที่บอร์ดข้างประตู",
+          "en": "checking the timetable on the wall"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }
