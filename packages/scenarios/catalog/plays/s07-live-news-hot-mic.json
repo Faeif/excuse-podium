@@ -1,0 +1,2438 @@
+{
+  "title": {
+    "th": "ไฟแดงยังติดอยู่",
+    "en": "The Red Lamp Was On"
+  },
+  "tagline": {
+    "th": "เผลอบ่นเครื่องดื่มสปอนเซอร์ว่าเหมือนน้ำต้มหญ้าหน้าสถานี ตอนไฟออนแอร์ยังแดงจ้า",
+    "en": "You called the sponsor’s drink boiled car-park grass while ON AIR blazed red"
+  },
+  "synopsis": {
+    "th": "คุณนึกว่าตัดเข้าโฆษณาแล้วเลยบ่นออกไมค์สดว่าน้ำสมุนไพรสปอนเซอร์รสชาติเหมือนน้ำต้มหญ้าหน้าสถานี แต่ไฟออนแอร์ยังแดงจ้า มีเวลาแค่ช่วงพักโฆษณาหกสิบวินาทีในการกู้สถานการณ์",
+    "en": "Thinking you were in a commercial break, you told the nation the sponsor’s herbal drink tastes like boiled lawn grass. ON AIR was glowing red. Now only sixty-second ad breaks let you speak freely."
+  },
+  "mood": "heat",
+  "cast": [
+    {
+      "id": "anchor-varin",
+      "name": {
+        "th": "พี่วารินทร์ ข่าวเจาะลึก",
+        "en": "Senior Anchor Varin"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "ผู้ประกาศข่าวหญิงมือหนึ่ง อ่านสคริปต์ได้ไม่สะดุดแม้ฟ้าผ่ากลางสตูดิโอ",
+        "en": "Veteran news anchor who reads teleprompters calmly through earthquakes"
+      },
+      "secret": {
+        "th": "ดื่มน้ำสมุนไพรตัวนี้เข้าไปคำเดียวเมื่อเช้าแล้วแอบคายใส่กระถางต้นไม้เหมือนกัน",
+        "en": "Took one sip of the same drink this morning and secretly spat it into a potted fern"
+      }
+    },
+    {
+      "id": "producer-boom",
+      "name": {
+        "th": "บูม ห้องคอนโทรล",
+        "en": "Producer Boom"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "โปรดิวเซอร์ที่พูดใส่หูฟังอินเอียร์รัวเหมือนปืนกล นับถอยหลังทุกวินาที",
+        "en": "Control-room producer rattling countdowns into your earpiece at machine-gun speed"
+      },
+      "secret": {
+        "th": "ลืมกดปุ่มปิดไมค์ให้คุณเองเพราะมัวแต่ตบยุงในห้องคอนโทรล",
+        "en": "Forgot to mute your mic while swatting a mosquito in the control booth"
+      }
+    },
+    {
+      "id": "rep-kanya",
+      "name": {
+        "th": "คุณกันยา ฝ่ายการตลาด",
+        "en": "Marketing VP Kanya"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "ผู้บริหารเจ้าของแบรนด์น้ำสมุนไพร ยืนกอดอกหน้าจอมอนิเตอร์ข้างเวที",
+        "en": "Brand VP standing arms-crossed by the studio monitor"
+      },
+      "secret": {
+        "th": "สูตรนี้คือสูตรแม่ของเธอ โรงงานแอบเปลี่ยนน้ำผึ้งเป็นสารให้ความหวานจนรสเพี้ยน และไม่มีใครกล้าบอกเธอตรงๆ",
+        "en": "It is her mother’s recipe; the factory swapped real honey for cheap sweetener and nobody dared tell her"
+      }
+    },
+    {
+      "id": "intern-ice",
+      "name": {
+        "th": "ไอซ์ เด็กฝึกงานถือป้าย",
+        "en": "Ice the Cue-Card Intern"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "วิ่งถือป้ายคิวกับกระดาษทิชชู่ทั่วสตูดิโอ เขียนคำใบ้ตัวโตๆ ให้คุณอ่านตลอด",
+        "en": "Races around set with cue cards, scribbling giant rescue hints for you"
+      },
+      "secret": {
+        "th": "แอบชิมล็อตเก่ากับล็อตใหม่ในตู้เย็นหลังฉากแล้วรู้ว่ารสต่างกันฟ้ากับเหว",
+        "en": "Tasted an old bottle vs the new batch backstage and knows why it tastes awful"
+      }
+    },
+    {
+      "id": "sound-uncle",
+      "name": {
+        "th": "ลุงชิด ฝ่ายเสียง",
+        "en": "Uncle Chid on Sound"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ช่างเสียงรุ่นเก๋าผู้ดูแลไฟแดงออนแอร์มาสามสิบปี รู้ทุกความลับที่หลุดตอนพักเบรก",
+        "en": "Thirty-year sound engineer running the ON AIR lamp. Knows every off-air secret"
+      },
+      "secret": {
+        "th": "เก็บขวดล็อตแรกที่แม่คุณกันยาต้มเองไว้ในตู้เย็นห้องเสียง",
+        "en": "Keeps a bottle from Kanya’s mother’s original batch in the sound-booth fridge"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "save",
+      "label": {
+        "th": "กู้หน้าสด",
+        "en": "Live recovery"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อพลิกคำพูดกลางอากาศได้เนียน",
+        "en": "Rises when you spin the live gaffe smoothly"
+      }
+    },
+    {
+      "id": "truth",
+      "label": {
+        "th": "พูดความจริงเรื่องสูตร",
+        "en": "Recipe honesty"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อกล้าบอกความจริงเรื่องรสชาติที่เปลี่ยนไป",
+        "en": "Rises when you speak honestly about what changed in the drink"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hot-mic",
+      "name": {
+        "th": "ออนแอร์ 19:02 น.",
+        "en": "ON AIR 7:02 PM"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "สตูดิโอข่าวค่ำเงียบกริบ คุณเพิ่งจิบเครื่องดื่มสมุนไพรขวดเขียวของสปอนเซอร์ วางแก้วลง แล้วเอนตัวพูดใส่พี่วารินทร์อย่างโล่งใจ",
+            "en": "Evening news desk. You sip the sponsor’s green herbal bottle, set it down, and lean over to Varin."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "alarm",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "19:02 น. · ON AIR (ไฟแดงติดอยู่)",
+              "en": "7:02 PM · ON AIR (Red Lamp Lit)"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โห รสชาติเหมือนน้ำต้มหญ้าหน้าสถานีเลย ขมปร่าแถมหวานแปลกๆ ใครจะกล้ากินหมดขวด",
+            "en": "Whoa, tastes like boiled car-park grass—bitter with weird fake sweetness. Who finishes this?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหนือกล้องหมายเลขหนึ่ง ไฟสีแดงคำว่า ON AIR สว่างจ้าเต็มตา ยอดคนดูไลฟ์บนจอข้างๆ กระโดดจากสองหมื่นเป็นแปดหมื่นในสามวินาที",
+            "en": "Above Camera One, the red ON AIR lamp blazes bright. Live viewers jump from 20k to 80k in three seconds."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กรีดร้องผ่านหูฟังอินเอียร์) เฮ้ย!! ไมค์ยังเปิดอยู่!! ตัดเข้าโฆษณาไม่ได้อีกสี่สิบวินาที! แถเดี๋ยวนี้เลย!",
+            "en": "(shrieks in your earpiece) MIC IS LIVE!! Forty seconds till ad break! Save it NOW!"
+          },
+          "who": "producer-boom",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "through": "phone",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มค้างหน้ากล้องระดับมืออาชีพ มุมปากแทบไม่ขยับ) แหม... คมคายมากค่ะ เดี๋ยวให้ผู้ร่วมรายการขยายความคำว่า 'น้ำต้มหญ้า' สักนิดนะคะ",
+            "en": "(frozen broadcast smile) My... vivid phrasing. Care to clarify 'boiled grass' for our viewers?"
+          },
+          "who": "anchor-varin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงยังติดจ้า ข้างเวทีคุณกันยายืนถือแฟ้มจ้องจอตาไม่กะพริบ",
+          "en": "ON AIR stays bright red. Offstage, Kanya stares unblinking at the monitor."
+        },
+        "options": [
+          {
+            "id": "spin-organic",
+            "label": {
+              "th": "หมายถึงมันสดเหมือนยอดหญ้าอ่อนหน้าสถานีที่เพิ่งโดนน้ำค้าง ออร์แกนิกแท้ร้อยเปอร์เซ็นต์!",
+              "en": "Meaning fresh as morning dew on young grass—one hundred percent pure organic!"
+            },
+            "next": "mic-clip",
+            "reply": {
+              "say": {
+                "th": "(กลั้นขำสุดชีวิต) ลึกซึ้งมากค่ะ เป็นคำชมเชิงกวีที่เราไม่ค่อยได้ยินในข่าวค่ำ",
+                "en": "(fighting a laugh) Deeply poetic praise rarely heard on evening news."
+              },
+              "who": "anchor-varin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "taste-changed",
+            "label": {
+              "th": "ขออภัย หมายถึงขวดวันนี้รสไม่เหมือนขวดเดือนก่อนที่เคยกินหอมน้ำผึ้งเลย ตกใจเลยหลุดปาก",
+              "en": "Sorry—this bottle tastes nothing like last month’s honey-sweet batch. Caught me off guard"
+            },
+            "next": "mic-clip",
+            "reply": {
+              "say": {
+                "th": "(ข้างเวที ชะงักกึกแล้วลดแฟ้มลงช้าๆ) ...เดี๋ยวนะ เขาจำรสเดือนก่อนได้เหรอ",
+                "en": "(offstage, freezes and lowers her folder) ...Wait. They noticed last month’s batch?"
+              },
+              "who": "rep-kanya",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "gulp-whole",
+            "label": {
+              "th": "(ยกขวดซดอึกใหญ่ต่อหน้ากล้อง) ขมเป็นยา กินแล้วตาสว่างทันที!",
+              "en": "(chugs a huge gulp live) Bitter means medicine—wakes you right up!"
+            },
+            "next": "mic-clip",
+            "reply": {
+              "say": {
+                "th": "(ในหูฟัง) หน้าแดงถึงใบหูแล้วแก แต่ยอดไลฟ์ขึ้นแสนสองแล้ว!",
+                "en": "(in earpiece) Ears glowing red, yet viewers just hit 120k!"
+              },
+              "who": "producer-boom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 2,
+              "truth": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "anchor-varin",
+          "believed": {
+            "next": "mic-clip",
+            "reply": {
+              "say": {
+                "th": "ขอบพระคุณค่ะ เราพักโฆษณาสักครู่ เดี๋ยวกลับมาพบกันช่วงที่สองนะคะ!",
+                "en": "Thank you! Brief commercial break—back in sixty seconds!"
+              },
+              "who": "anchor-varin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 2
+            }
+          },
+          "doubted": {
+            "next": "mic-clip",
+            "reply": {
+              "say": {
+                "th": "เรา... พักโฆษณาด่วนหกสิบวินาทีค่ะ กลับมาเจอกันใหม่นะคะ!",
+                "en": "Taking an... urgent sixty-second break! Stay tuned!"
+              },
+              "who": "anchor-varin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "green-bottle",
+          "asset": "prop.potion",
+          "name": {
+            "th": "ขวดน้ำสมุนไพรล็อตใหม่",
+            "en": "New-batch herbal bottle"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ฉลากข้างขวดตัวเล็กจิ๋วเขียนส่วนผสมใหม่: 'สารให้ความหวานแทนน้ำตาล 0.4%' ไม่มีคำว่าน้ำผึ้งป่าแล้ว",
+            "en": "Tiny print on the label: 'Artificial sweetener 0.4%'—wild honey is gone"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "ad-break-1",
+      "name": {
+        "th": "พักโฆษณา 60 วินาที",
+        "en": "60-second ad break"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดงดับลงปุ๊บ สตูดิโอระเบิดความวุ่นวายทันที นาฬิกาดิจิทัลบนผนังเริ่มนับถอยหลัง 00:59",
+            "en": "The red lamp dies and chaos erupts. The wall clock ticks down from 00:59."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "พักโฆษณา · เหลือ 59 วินาที",
+              "en": "AD BREAK · 59s Left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบถอดหูฟังพัดหน้า) เบาใจได้หน่อย... เช้านี้พี่ก็แอบคายใส่กระถางเฟิร์นเหมือนกัน รสมันเพี้ยนจริงๆ",
+            "en": "(rips off earpiece, fanning herself) Off record—I spat mine into the studio fern this morning. Something’s off."
+          },
+          "who": "anchor-varin",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งถือขวดสองใบมาหน้าโต๊ะ) พี่! ดูฉลากเทียบกัน! ล็อตเดือนที่แล้วใช้น้ำผึ้งป่า ล็อตนี้โรงงานเปลี่ยนเป็นสารสังเคราะห์!",
+            "en": "(sprints up with two bottles) Look at the labels! Last month used wild honey—this batch switched to fake sweetener!"
+          },
+          "who": "intern-ice",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "right"
+              },
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "intern-ice",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 88,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 65,
+                    "y": 0,
+                    "size": 106,
+                    "tilt": -3,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้าวฉับๆ ขึ้นมาบนฉาก มือถือแก้วตัวอย่าง) เหลือเวลาสี่สิบวินาที... คุณบอกฉันมาตรงๆ เลย ขวดนี้มันต่างจากเดือนก่อนตรงไหน",
+            "en": "(strides onstage holding a sample cup) Forty seconds left. Tell me straight—what changed since last month?"
+          },
+          "who": "rep-kanya",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นาฬิกานับถอยหลัง 00:35 คุณกันยายืนรออยู่ตรงหน้า ส่วนบูมตะโกนให้รีบพูดคำขอโทษ",
+          "en": "Clock ticks 00:35. Kanya waits right in front of you while Boom begs for an apology."
+        },
+        "options": [
+          {
+            "id": "show-label-kanya",
+            "label": {
+              "th": "ชี้ฉลากส่วนผสมให้คุณกันยาดู: ล็อตนี้ไม่มีน้ำผึ้งป่า เหลือแต่สารให้ความหวานสังเคราะห์",
+              "en": "Point to the label for Kanya: wild honey is gone, replaced by artificial sweetener"
+            },
+            "next": "fork-booth",
+            "reply": {
+              "say": {
+                "th": "(เบิกตากว้าง มือสั่นเล็กน้อย) ...โรงงานบอกฉันว่าไม่ได้เปลี่ยนสูตร! มันลดต้นทุนลับหลังฉัน!",
+                "en": "(eyes wide, hands shaking slightly) ...The factory swore nothing changed! They cut corners behind my back!"
+              },
+              "who": "rep-kanya",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "truth": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "duck-to-sound",
+            "label": {
+              "th": "ขอเวลาสิบวิไปหยิบขวดล็อตเก่าจากห้องเสียงลุงชิดมาเทียบให้ชิมสดๆ เลย!",
+              "en": "Ten seconds—let me grab an old-batch bottle from Uncle Chid’s fridge to compare!"
+            },
+            "next": "fork-fridge",
+            "reply": {
+              "say": {
+                "th": "วิ่งเลยพี่! ตู้เย็นลุงชิดอยู่หลังฉากซ้ายมือ!",
+                "en": "Run! Uncle Chid’s fridge is right behind stage left!"
+              },
+              "who": "intern-ice",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 3,
+              "save": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "offer-apology-script",
+            "label": {
+              "th": "ถ้าคุณกันยาต้องการ เดี๋ยวพอไฟแดงติดฉันจะอ่านสคริปต์ขอโทษและชมสินค้าเต็มที่เลย",
+              "en": "If you want, once ON AIR lights up I’ll read a full apology and praise the drink"
+            },
+            "next": "fork-booth",
+            "reply": {
+              "say": {
+                "th": "(ขมวดคิ้วผิดหวัง) ทุกคนก็พูดแบบนี้ทั้งนั้น... มีใครสักคนในตึกนี้กล้าพูดความจริงกับฉันไหม",
+                "en": "(frowns disappointed) Everyone says that... will anyone in this building tell me the truth?"
+              },
+              "who": "rep-kanya",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "save": 2,
+              "truth": -1
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cue-cards",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ป้ายคิวของไอซ์",
+            "en": "Ice’s cue cards"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "แผ่นแรกเขียน 'ยิ้มสู้ไว้!' แผ่นสองเขียน 'เช็กส่วนผสมข้างขวด!' แผ่นสามวาดรูปหญ้ากำลังร้องไห้",
+            "en": "Card 1: 'Keep smiling!' Card 2: 'Check the label!' Card 3: a crying tuft of grass"
+          },
+          "as": "paper",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-booth",
+      "name": {
+        "th": "หน้าห้องคอนโทรล",
+        "en": "Outside control"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างห้องกระจกคอนโทรล ลุงชิดเปิดประตูส่งขวดแก้วทรงโบราณใบหนึ่งออกมาให้คุณกันยา",
+            "en": "Beside the glass control room, Uncle Chid opens the door and hands Kanya an old-style glass bottle."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขวดนี้ล็อตแรกเมื่อปีก่อนที่แม่คุณกันยาต้มมาฝากทีมเสียงครับ ผมเก็บไว้ในตู้เย็นยังไม่กล้าทิ้งเลย หอมน้ำผึ้งป่าแท้ๆ",
+            "en": "First batch from last year—your mother brewed it for the sound crew. Kept it in my fridge. Pure wild honey."
+          },
+          "who": "sound-uncle",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sound-uncle",
+                "spot": "left"
+              },
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดฝาดมแล้วตาวูบไหว น้ำตาคลอทันที) ...กลิ่นครัวแม่ฉันจริงๆ ด้วย แล้วไอ้ขวดที่วางขายอยู่ตอนนี้มันอะไรกัน",
+            "en": "(sniffs the cap, eyes misting immediately) ...My mother’s kitchen. What on earth is in those new bottles?"
+          },
+          "who": "rep-kanya",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนจากข้างใน) สิบห้าวินาทีเข้ารายการช่วงสองครับ! จะตัดโฆษณาเพิ่มหรือเข้าสดดี!",
+            "en": "(shouts inside) Fifteen seconds to segment two! Extend ads or go live?!"
+          },
+          "who": "producer-boom",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือสิบห้าวินาที คุณกันยาถือขวดสูตรแม่ไว้แน่น",
+          "en": "Fifteen seconds left. Kanya clutches her mother’s original bottle."
+        },
+        "options": [
+          {
+            "id": "go-live-honest",
+            "label": {
+              "th": "เข้าสดเลย! ให้คุณกันยามานั่งชิมเทียบสองขวดแล้วประกาศเรียกคืนล็อตที่เพี้ยนกลางรายการ!",
+              "en": "Go live! Taste both bottles onstage and announce a real-honey recall on air!"
+            },
+            "next": "desk-check",
+            "reply": {
+              "say": {
+                "th": "(เช็ดหางตา ยืดตัวตรงทันที) ดี! ถ้าโรงงานกล้าลดสูตรแม่ฉัน ก็ให้คนดูทั้งประเทศเป็นพยาน!",
+                "en": "(wipes her eyes, stands tall) Good! If the factory touched Mum’s recipe, let the nation witness it!"
+              },
+              "who": "rep-kanya",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 4,
+              "save": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "taste-quiet-first",
+            "label": {
+              "th": "ให้ลุงชิดรินสูตรแม่ให้ฉันชิมก่อน ไฟแดงติดเมื่อไหร่ฉันจะเล่าความต่างให้คนดูฟังเอง",
+              "en": "Let me taste your mother’s original right now so I can describe the real flavour live"
+            },
+            "next": "desk-check",
+            "reply": {
+              "say": {
+                "th": "(รินใส่แก้วเล็กยื่นให้) อึ้บ! หวานชุ่มคอ หอมสมุนไพรแท้ๆ เลยใช่ไหมล่ะ",
+                "en": "(pours a tiny cup) See? Smooth, herbal, real wild honey."
+              },
+              "who": "sound-uncle",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 3,
+              "save": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-boom-buffer",
+            "label": {
+              "th": "บูม ขอโฆษณาเพิ่มอีกเบรกหนึ่ง ให้คุณกันยาโทรเช็กโรงงานให้ชัวร์ก่อนออกอากาศ",
+              "en": "Boom, run one more ad break so Kanya can verify with the factory first"
+            },
+            "next": "desk-check",
+            "reply": {
+              "say": {
+                "th": "จัดไป! อัดสปอตยาสีฟันเข้าไปอีกสามสิบวิ!",
+                "en": "Done! Slotting thirty seconds of toothpaste ads!"
+              },
+              "who": "producer-boom",
+              "pose": "neutral"
+            },
+            "change": {
+              "save": 2,
+              "truth": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mom-bottle",
+          "asset": "prop.flask",
+          "name": {
+            "th": "ขวดสูตรต้นตำรับของแม่",
+            "en": "Mother’s original bottle"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ฉลากเขียนด้วยลายมือ: 'ต้มไฟอ่อน 3 ชม. ใส่น้ำผึ้งป่าเดือนห้า ห้ามลดของ'",
+            "en": "Handwritten label: 'Simmer 3 hrs, fifth-month wild honey, never cut corners'"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-fridge",
+      "name": {
+        "th": "ตู้เย็นห้องเสียง",
+        "en": "Sound-booth fridge"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณพุ่งเข้าห้องเสียง ลุงชิดกำลังนั่งจิบชาอยู่หน้ามิกเซอร์ เห็นคุณวิ่งมาก็ชี้ไปที่ตู้เย็นเล็กทันที",
+            "en": "You burst into the sound booth. Uncle Chid takes one look and points straight at the mini-fridge."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รู้เลยว่าจะมาเอาอะไร! ขวดล็อตแรกที่แม่คุณกันยาทำเองอยู่ชั้นบนสุดครับ ส่วนใบส่งของโรงงานที่ผมเก็บไว้ตอนรับลังอยู่ข้างๆ กัน",
+            "en": "Knew what you came for! Mum’s original bottle is top shelf; the factory invoice I saved is right beside it."
+          },
+          "who": "sound-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sound-uncle",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งตามมาหอบแฮ่ก) เหลือยี่สิบวินาทีครับพี่! ลองชิมเทียบดูเลย ต่างกันเหมือนน้ำผึ้งกับน้ำยาล้างจาน!",
+            "en": "(pants in behind you) Twenty seconds! Taste the difference—honey versus dish soap!"
+          },
+          "who": "intern-ice",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "right"
+              },
+              {
+                "who": "sound-uncle",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จิบสูตรเก่าแล้วตาโต) เฮ้ย... อันนี้อร่อยจริง! หอมชุ่มคอมาก คนละเรื่องกับขวดบนโต๊ะเลย!",
+            "en": "(sips the original, eyes widening) Whoa—this is genuinely delicious! Worlds apart from the desk bottle!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณถือขวดสูตรแท้กับใบส่งของโรงงานอยู่ในมือ อีกสิบห้าวินาทีเข้ารายการสด",
+          "en": "Original bottle and factory invoice in hand—fifteen seconds to air."
+        },
+        "options": [
+          {
+            "id": "bring-kanya-both",
+            "label": {
+              "th": "วิ่งเอาทั้งขวดสูตรแท้ทั้งใบส่งของไปให้คุณกันยาหน้าฉากเลย",
+              "en": "Sprint both the original bottle and invoice straight to Kanya onstage"
+            },
+            "next": "hallway-fern",
+            "reply": {
+              "say": {
+                "th": "ไปเลย! เดี๋ยวลุงคุมไมค์ให้ชัดกริบ ไม่มีเสียงแทรกสักแอะ!",
+                "en": "Go! I’ll keep every mic crystal clear!"
+              },
+              "who": "sound-uncle",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "blind-taste-live",
+            "label": {
+              "th": "เอาสองขวดไปตั้งบนโต๊ะข่าว แล้วท้าคุณกันยากับพี่วารินทร์ชิมเทียบสดๆ กลางอากาศ!",
+              "en": "Put both bottles on the anchor desk for a live taste-off with Varin and Kanya!"
+            },
+            "next": "hallway-fern",
+            "reply": {
+              "say": {
+                "th": "เรตติ้งคืนนี้ทะลุสองแสนแน่นอนครับพี่!",
+                "en": "Ratings hitting 200k tonight for sure!"
+              },
+              "who": "intern-ice",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 3,
+              "truth": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "swap-bottle-quiet",
+            "label": {
+              "th": "แอบเปลี่ยนขวดบนโต๊ะเป็นสูตรแม่ แล้วดื่มชมออกอากาศให้สปอนเซอร์รอดก่อน",
+              "en": "Swap the desk bottle for Mum’s original so we praise the real taste on air"
+            },
+            "next": "hallway-fern",
+            "reply": {
+              "say": {
+                "th": "ก็ได้อยู่ครับ แต่ถ้าโรงงานยังไม่รู้ตัว ลูกค้าที่ซื้อตามร้านก็ยังได้รสน้ำต้มหญ้าอยู่นะ",
+                "en": "Works for TV, though shoppers still buy boiled grass until someone tells the factory."
+              },
+              "who": "sound-uncle",
+              "pose": "neutral"
+            },
+            "change": {
+              "save": 3
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "factory-slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบส่งของโรงงานบรรจุขวด",
+            "en": "Bottling-plant invoice"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รายการที่ 3 ขีดฆ่า 'น้ำผึ้งป่า 200 กก.' เปลี่ยนเป็น 'สารให้ความหวานราคาประหยัด' โดยไม่มีลายเซ็นคุณกันยา",
+            "en": "Line 3 crosses out '200 kg wild honey' for 'budget sweetener' without Kanya’s signature"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "live-seg-2",
+      "name": {
+        "th": "ออนแอร์ช่วงสอง · 19:05 น.",
+        "en": "ON AIR Segment 2"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "สาม สอง หนึ่ง ไฟแดง ON AIR สว่างจ้าอีกครั้ง ยอดผู้ชมไลฟ์พุ่งแตะสองแสนคนเพราะคลิป 'น้ำต้มหญ้า' ไวรัลไปแล้ว",
+            "en": "Three, two, one—ON AIR blazes red again. Live viewers surge past 200k as the 'boiled grass' clip trends."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "alarm",
+            "music": "action",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "19:05 น. · ON AIR · ผู้ชม 210,000",
+              "en": "7:05 PM · ON AIR · 210k Live"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลับมาพบกันในช่วงที่สองค่ะ และตอนนี้เรามีแขกรับเชิญพิเศษ คุณกันยา ฝ่ายการตลาดเจ้าของผลิตภัณฑ์ นั่งอยู่กับเราแล้วค่ะ",
+            "en": "Welcome back to segment two—joined live by Marketing VP Kanya herself."
+          },
+          "who": "anchor-varin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              },
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนเข้ารายการยังบอกน้องไอซ์ว่า \"{lie}\" อยู่เลยนะคะ แต่ไฟแดงไม่โกหกใครค่ะ",
+            "en": "Before air you told Ice \"{lie}\", yet the red lamp hides nothing."
+          },
+          "who": "anchor-varin",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกล้องนิ่งสงบแต่แววตามุ่งมั่น) สวัสดีค่ะ เมื่อสักครู่หลายคนคงได้ยินคำวิจารณ์ตรงไปตรงมาเรื่องรสชาติน้ำสมุนไพรของเรา",
+            "en": "(steady eyes on camera) Good evening. Moments ago you heard an unusually frank review of our herbal drink."
+          },
+          "who": "rep-kanya",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบสั่นๆ ในหูฟัง) เธอกำลังจะฟ้องเราออกอากาศหรือเปล่าวะเนี่ย...",
+            "en": "(trembling in earpiece) Is she about to sue us live on air..."
+          },
+          "who": "producer-boom",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "scared",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณกันยาหันมาส่งสัญญาณให้คุณพูดต่อกลางรายการสด ไฟแดงติดสว่าง",
+          "en": "Kanya turns to you live under the glowing red lamp."
+        },
+        "options": [
+          {
+            "id": "reveal-mom-recipe",
+            "label": {
+              "th": "ขอโทษที่พูดแรง แต่เคยกินสูตรน้ำผึ้งป่าของคุณแม่เลยรู้ว่าโรงงานแอบลดของ",
+              "en": "Sorry for speaking bluntly—having tasted Mum’s wild honey, this batch cut corners"
+            },
+            "next": "fork-kanya-call",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มสง่างามแล้วหยิบขวดเก่าชูขึ้นกล้อง) ขอบคุณที่กล้าพูดความจริงค่ะ คืนนี้เราขอเรียกคืนล็อตนี้ทั้งหมดและกลับไปใช้น้ำผึ้งป่าสูตรแม่ร้อยเปอร์เซ็นต์!",
+                "en": "(lifts the original bottle proudly) Thank you for telling the truth. Tonight we recall this batch and restore Mum’s wild honey 100%!"
+              },
+              "who": "rep-kanya",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "live-taste-show",
+            "label": {
+              "th": "ท้าพิสูจน์กลางรายการเลย! ลองชิมขวดสูตรแท้กับขวดใหม่ให้คนดูสองแสนคนเห็นสีหน้าพร้อมกัน!",
+              "en": "Live taste test! Compare the original and new bottle right in front of 200,000 viewers!"
+            },
+            "next": "fork-varin-desk",
+            "reply": {
+              "say": {
+                "th": "(จิบสูตรเก่าแล้วตาโตจริงๆ) โอ้โห... อันนี้หอมน้ำผึ้งชุ่มคอจริงๆ ค่ะ ไม่เหมือนแก้วเมื่อเช้าเลย!",
+                "en": "(sips original, genuinely amazed) Oh! Rich wild honey—nothing like this morning’s cup!"
+              },
+              "who": "anchor-varin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 3,
+              "truth": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "apologize-grass",
+            "label": {
+              "th": "ขออภัยที่เปรียบเทียบเกินจริง ความขมคือเอกลักษณ์สมุนไพรไทยที่ดื่มยากแต่ดี",
+              "en": "Apologies for exaggerating—the bitterness is just traditional herbal punch"
+            },
+            "next": "fork-kanya-call",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปชั่วครู่ก่อนตอบสุภาพ) ค่ะ... แต่พรุ่งนี้ดิฉันขอตรวจสอบโรงงานอยู่ดีค่ะ",
+                "en": "(pauses, then replies politely) Right... though I’m auditing that factory tomorrow anyway."
+              },
+              "who": "rep-kanya",
+              "pose": "neutral"
+            },
+            "change": {
+              "save": 2,
+              "truth": -2
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "rep-kanya",
+          "believed": {
+            "next": "fork-kanya-call",
+            "reply": {
+              "say": {
+                "th": "คำพูดตรงๆ ของคุณช่วยรักษาสูตรของแม่ดิฉันไว้ได้เลยค่ะ ขอบคุณนะคะ",
+                "en": "Your honest words just saved my mother’s recipe. Thank you."
+              },
+              "who": "rep-kanya",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 3
+            }
+          },
+          "doubted": {
+            "next": "fork-varin-desk",
+            "reply": {
+              "say": {
+                "th": "เราพักโฆษณาอีกสักครู่ แล้วกลับมาสรุปข่าวค่ำกันต่อนะคะ",
+                "en": "One short break, then we wrap evening news."
+              },
+              "who": "rep-kanya",
+              "pose": "neutral"
+            },
+            "change": {
+              "save": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fork-kanya-call",
+      "name": {
+        "th": "สายด่วนถึงโรงงาน",
+        "en": "Hotline to the plant"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "พอตัดโฆษณาปุ๊บ คุณกันยากดโทรตรงหาผู้จัดการโรงงานทันที เสียงสนทนาสั้น กระชับ และเย็นเยียบกว่าแอร์ในสตูดิโอ",
+            "en": "The second ads hit, Kanya calls the plant manager—short, crisp, colder than studio air-con."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดใส่โทรศัพท์เสียงนิ่งกริบ) ล็อตนี้หยุดส่งทั้งหมดค่ะ พรุ่งนี้เก้าโมงเช้านำใบสั่งซื้อน้ำผึ้งป่ามาวางบนโต๊ะดิฉันด้วย",
+            "en": "(ice-calm on the phone) Halt this entire shipment. Nine AM tomorrow, wild-honey invoices on my desk."
+          },
+          "who": "rep-kanya",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นแก้วน้ำอุ่นให้) สุดยอดเลยคุณกันยา... สมกับที่เป็นสูตรของคุณแม่จริงๆ",
+            "en": "(hands her warm water) That was fearless—truly your mother’s daughter."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางสายแล้วถอนหายใจโล่งอก) ขอบคุณที่กล้าพูดตอนไฟแดงติดนะคะ ไม่งั้นฉันคงไม่รู้ไปอีกนาน",
+            "en": "(hangs up, exhaling relief) Thank you for speaking while ON AIR burned. I might never have known."
+          },
+          "who": "rep-kanya",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ad-break-2"
+      }
+    },
+    {
+      "id": "fork-varin-desk",
+      "name": {
+        "th": "โต๊ะข่าวแทบแตก",
+        "en": "Chaos at the desk"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าจอแท็บเล็ตของพี่วารินทร์สั่นรัวเพราะข้อความจากบรรณาธิการและผู้ชมที่อยากลองชิมสูตรแม่ให้ได้",
+            "en": "Varin’s tablet buzzes nonstop with messages from editors and viewers begging to taste Mum’s original."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โอ้โห บก.ส่งข้อความมาบอกว่าคลิปชิมเทียบสองขวดติดอันดับหนึ่งเทรนด์ประเทศภายในห้านาทีค่ะ!",
+            "en": "My editor says our live taste-off just hit number one trending nationwide in five minutes!"
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งเอาแก้วมาเรียงเพิ่ม) คนดูขอให้เปิดสูตรแม่ขายล็อตพิเศษพรุ่งนี้เลยครับคุณกันยา!",
+            "en": "(lines up fresh cups) Viewers want a special wild-honey drop tomorrow, Kanya!"
+          },
+          "who": "intern-ice",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "right"
+              },
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จากเกือบโดนฟ้องกลางข่าว กลายเป็นยอดพรีออร์เดอร์ถล่มทลายเฉยเลย",
+            "en": "From almost getting sued live to crashing the pre-order page."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ad-break-2"
+      }
+    },
+    {
+      "id": "ad-break-2",
+      "name": {
+        "th": "พักโฆษณารอบสอง · คอมเมนต์ทะลุจอ",
+        "en": "Break 2 · Comments explode"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดงดับอีกรอบ บูมเปิดประตูกระจกวิ่งออกมาชูแท็บเล็ตคอมเมนต์ที่ไหลเร็วกว่าน้ำตก",
+            "en": "Red lamp switches off. Boom bursts out holding a tablet where viewer comments pour like a waterfall."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "19:12 น. · พักเบรกสุดท้าย",
+              "en": "7:12 PM · Final Break"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอดแล้วโว้ย!! คอมเมนต์ชมกันเต็มจอเลยว่า 'รายการข่าวจริงใจแห่งปี' สปอนเซอร์ไม่ถอนแถมจองคิวเพิ่มทั้งเดือน!",
+            "en": "We survived!! Comments call us the most honest broadcast of the year—sponsor just booked the whole month!"
+          },
+          "who": "producer-boom",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-boom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจิบสูตรแม่อีกอึก) ขวดนี้พี่ขอกลับบ้านสองขวดได้ไหมคะคุณกันยา",
+            "en": "(sips Mum’s batch again) Could I take two bottles of this original home, Kanya?"
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "right"
+              },
+              {
+                "who": "producer-boom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาเป็นประกายอ่อนโยน) แม่ฉันคงหัวเราะชอบใจมาก ถ้าได้ยินใครเรียกสูตรที่โดนแอบแก้ว่า 'น้ำต้มหญ้าหน้าสถานี'",
+            "en": "(eyes warm and bright) Mum would have laughed so hard hearing someone call that tampered batch 'boiled car-park grass'."
+          },
+          "who": "rep-kanya",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างให้คุณกันยา) อย่างน้อยคืนนี้คนทั้งประเทศก็ได้รู้แล้วว่าสูตรแท้ของคุณแม่มีน้ำผึ้งป่าอยู่เต็มขวด ไม่ใช่สารสังเคราะห์",
+            "en": "(smiles warmly at Kanya) At least tonight the whole country knows your mother’s true recipe holds pure wild honey, not fake sweetener."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดประตูห้องเสียงยื่นถ้วยน้ำอุ่นมาให้) ดื่มล้างคอกันก่อนครับทั้งสองคน เหลือช่วงปิดท้ายอีกสามสิบวินาทีเท่านั้น ไฟแดงรอบสุดท้ายลุงจะกดให้ตรงจังหวะเป๊ะ!",
+            "en": "(cracks the sound door with warm mugs) Wet your throats before the final thirty seconds—I’ll flip the last red lamp right on the dot!"
+          },
+          "who": "sound-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sound-uncle",
+                "spot": "left"
+              },
+              {
+                "who": "rep-kanya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โบกป้ายคิวที่เพิ่งวาดรูปขวดน้ำผึ้งป่า) ผมวาดป้ายใหม่เสร็จแล้วครับพี่ ขึ้นจอปิดท้ายรับรองคนสั่งจองล็อตใหม่ถล่มทลายแน่นอน!",
+            "en": "(waves a fresh cue card showing a honey jar) Just drew the closing card—next week’s wild-honey batch is going to sell out instantly!"
+          },
+          "who": "intern-ice",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "control-glass"
+      }
+    },
+    {
+      "id": "studio-wrap",
+      "name": {
+        "th": "สามสิบวินาทีสุดท้าย",
+        "en": "Final thirty seconds"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไอซ์ยกป้ายคิว '30 วินาทีปิดรายการ' ลุงชิดชูนิ้วโป้งจากหลังกระจกห้องเสียง เหลือแค่ประโยคปิดท้ายก่อนไฟแดงดับสนิท",
+            "en": "Ice holds up '30s TO SIGN-OFF'. Uncle Chid gives a thumbs-up behind the sound glass. One closing line before ON AIR fades."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูป้ายคิวที่เพิ่งเขียนสด) 'พูดปิดให้ปังไปเลยพี่!'",
+            "en": "(flashes a fresh card) 'Stick the landing!'"
+          },
+          "who": "intern-ice",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สาม สอง หนึ่ง... ไฟแดงติดแล้วค่ะ เชิญฝากประโยคปิดท้ายได้เลยค่ะ",
+            "en": "Three, two, one... ON AIR is lit. Take us out."
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟสีแดง ON AIR สว่างเป็นครั้งสุดท้ายของคืนนี้",
+          "en": "The red ON AIR lamp glows one last time tonight."
+        },
+        "options": [
+          {
+            "id": "toast-mom-honey",
+            "label": {
+              "th": "(ยกแก้วสูตรแม่ชูให้กล้อง) ขอให้ทุกสูตรดีๆ ในบ้านเรายังซื่อสัตย์เหมือนวันแรก!",
+              "en": "(raises Mum’s glass) Here’s to every honest family recipe staying true!"
+            },
+            "next": "sign-off",
+            "reply": {
+              "say": {
+                "th": "(ยกแก้วชนเบาๆ หน้ากล้อง) เจอกันล็อตน้ำผึ้งป่าแท้สัปดาห์หน้าค่ะ!",
+                "en": "(clinks glasses gently on air) Real wild-honey batch back next week!"
+              },
+              "who": "rep-kanya",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "slogan-grass",
+            "label": {
+              "th": "ล็อตหน้าสัญญาเลยว่าไม่มีกลิ่นหญ้าหน้าสถานีแน่นอน เตรียมรอชิมพร้อมกันได้เลย!",
+              "en": "Next batch guaranteed zero car-park grass—taste it with us next week!"
+            },
+            "next": "sign-off",
+            "reply": {
+              "say": {
+                "th": "(ในหูฟัง) คำนี้กลายเป็นสโลแกนขายดีแน่!",
+                "en": "(in earpiece) Instant million-baht slogan!"
+              },
+              "who": "producer-boom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thank-crew-honest",
+            "label": {
+              "th": "ขอบคุณทีมข่าวและคุณกันยาที่เปิดพื้นที่ให้ความจริงใจในคืนนี้ สวัสดีตอนค่ำ!",
+              "en": "Thanks to the crew and Kanya for making room for honesty tonight. Goodnight!"
+            },
+            "next": "sign-off",
+            "reply": {
+              "say": {
+                "th": "สวัสดีค่ะ พบกันใหม่พรุ่งนี้หนึ่งทุ่มตรง!",
+                "en": "Goodnight! See you tomorrow at seven sharp!"
+              },
+              "who": "anchor-varin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "check-mic-off",
+            "label": {
+              "th": "(รีบเอามือป้องไมค์) บูม ปิดไมค์ยัง... อ้าว ยังติดอยู่นี่หว่า ราตรีสวัสดิ์!",
+              "en": "(cups the mic) Boom, am I muted yet? ...Nope, still live. Goodnight!"
+            },
+            "next": "sign-off",
+            "reply": {
+              "say": {
+                "th": "(กดสวิตช์ปิดไฟแดงดังป๊อก) ปิดแล้วครับ! วันหลังมองไฟสีแดงก่อนพูดนะ!",
+                "en": "(clicks the red lamp off) Muted! Check the red lamp next time!"
+              },
+              "who": "sound-uncle",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": -3,
+              "truth": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "anchor-varin",
+          "believed": {
+            "next": "sign-off",
+            "reply": {
+              "say": {
+                "th": "ปิดรายการได้ยอดเยี่ยมมากค่ะ พรุ่งนี้มานั่งคู่กันอีกนะคะ!",
+                "en": "Superb sign-off. Join me at the desk again tomorrow!"
+              },
+              "who": "anchor-varin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "save": 2,
+              "truth": 2
+            }
+          },
+          "doubted": {
+            "next": "sign-off",
+            "reply": {
+              "say": {
+                "th": "จบรายการจนได้... พี่ขอยาดมหนึ่งอันค่ะบูม",
+                "en": "Made it to sign-off... Boom, pass the inhaler."
+              },
+              "who": "anchor-varin",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "save": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "on-air-lamp",
+          "asset": "prop.spotlight",
+          "name": {
+            "th": "โคมไฟแดง ON AIR",
+            "en": "The red ON AIR lamp"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กระจกสีแดงสดที่ลุงชิดเช็ดทุกวัน ใต้โคมมีสติกเกอร์เล็กๆ แปะไว้ว่า 'มองก่อนบ่น'",
+            "en": "Gleaming red lens Uncle Chid polishes daily. Tiny sticker underneath: 'Look before venting'"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "mic-clip",
+      "name": {
+        "th": "เสี้ยววินาทีก่อนตัดโฆษณา",
+        "en": "Seconds before ads"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไมค์หนีบปกสีดำตัวเล็กยังคงร้อนผ่าวที่อกเสื้อ ไอซ์รีบวิ่งเอาทิชชู่มาซับเหงื่อให้คุณระหว่างที่โฆษณาน้ำยาล้างจานเริ่มฉาย",
+            "en": "The tiny black clip-on mic still burns on your lapel as Ice sprints over with tissues while a dish-soap ad rolls."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "โฆษณาเข้าแล้วครับพี่! เหลือห้าสิบเก้าวินาทีก่อนไฟแดงกลับมาติด!",
+            "en": "Commercials rolled! Fifty-nine seconds before ON AIR flips back!"
+          },
+          "who": "intern-ice",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บูมลืมปิดไมค์ให้ฉันได้ยังไงเนี่ย เหงื่อไหลเข้าตาหมดแล้ว!",
+            "en": "How did Boom forget to mute me?! Sweat’s dripping into my eyes!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงอ่อยในหูฟัง) โทษทีแก... ยุงห้องคอนโทรลตัวเท่าแม่ไก่เลยเมื่อกี้!",
+            "en": "(sheepish in earpiece) Sorry... mosquito in control was the size of a hen!"
+          },
+          "who": "producer-boom",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ad-break-1"
+      }
+    },
+    {
+      "id": "hallway-fern",
+      "name": {
+        "th": "กระถางเฟิร์นข้างฉาก",
+        "en": "Past the studio fern"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างวิ่งกลับเข้าโต๊ะข่าว คุณเฉียดกระถางเฟิร์นข้างฉากที่เขียวสดผิดปกติหลังพี่วารินทร์แอบเทน้ำสมุนไพรใส่เมื่อเช้า",
+            "en": "Sprinting back to the desk, you pass the studio fern looking suspiciously perky after Varin’s secret morning pour."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างโต๊ะ) อย่าบอกใครเรื่องกระถางนี้นะคะ เจ็ดวินาทีเข้ารายการแล้ว!",
+            "en": "(whispers at the desk) Keep the fern our secret—seven seconds to air!"
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สบายใจได้พี่วารินทร์ เดี๋ยวสูตรน้ำผึ้งป่าแท้กลับมา เฟิร์นต้นนี้คงอดกินแล้ว!",
+            "en": "Relax, Varin—once wild honey comes back, that fern loses its daily treat!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้า สี่ สาม... เงียบทั้งสตูดิโอครับพี่!",
+            "en": "Five, four, three... quiet on set!"
+          },
+          "who": "intern-ice",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "right"
+              },
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "live-seg-2"
+      }
+    },
+    {
+      "id": "desk-check",
+      "name": {
+        "th": "วางขวดสองใบข้างกัน",
+        "en": "Two bottles on the desk"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "สคริปต์โฆษณาเวอร์ๆ บนโต๊ะถูกขีดฆ่าออกเกือบหมด เหลือเพียงขวดสูตรเก่ากับขวดใหม่วางคู่กันใต้แสงไฟ",
+            "en": "Almost every stiff ad line on the script is crossed out, leaving the old and new bottles side by side under studio lights."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมค่ะ เดี๋ยวฉันนั่งข้างคุณเอง ขอบคุณที่ไม่ยอมปล่อยให้เรื่องนี้ผ่านไปเงียบๆ นะคะ",
+            "en": "Ready. I’ll sit right beside you. Thank you for not letting this slide quietly."
+          },
+          "who": "rep-kanya",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนดูสองแสนคนรออยู่ สูตรแม่คุณกันยาจะได้กลับคืนมาคืนนี้แหละ",
+            "en": "Two hundred thousand viewers waiting—tonight your mother’s recipe comes home."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปิดไมค์ทั้งสามตัวเรียบร้อย เข้าช่วงสองในสามวินาทีค่ะ",
+            "en": "All three mics hot. Segment two in three seconds."
+          },
+          "who": "anchor-varin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              },
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "live-seg-2"
+      }
+    },
+    {
+      "id": "control-glass",
+      "name": {
+        "th": "หลังกระจกห้องเสียง",
+        "en": "Behind the sound glass"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังกระจกห้องเสียง ลุงชิดยกนิ้วโป้งให้แล้วเอื้อมมือแตะสวิตช์ไฟแดงเป็นครั้งสุดท้ายของคืนนี้",
+            "en": "Behind the sound-room glass, Uncle Chid gives a thumbs-up and rests a finger on the ON AIR switch one last time."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งเสียงเบาๆ ผ่านอินเอียร์) ไฟแดงสุดท้ายแล้วนะลูก พูดให้เต็มที่เลย",
+            "en": "(quietly in your earpiece) Last red lamp of the night. Give it everything."
+          },
+          "who": "sound-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มให้กระจกห้องเสียง) รับทราบเลยลุงชิด รอบนี้มองไฟแดงไม่พลาดแน่!",
+            "en": "(smiles toward the glass) Copy that, Uncle Chid—eyes glued to the red lamp this time!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างๆ) จบข่าวแล้วอย่าเพิ่งกลับนะคะ ฉันเตรียมสูตรแม่ไว้ให้ชิมอีกเพียบ",
+            "en": "(whispers beside you) Don’t dash off after wrap—I’ve got plenty more original batch to share."
+          },
+          "who": "rep-kanya",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "studio-wrap"
+      }
+    },
+    {
+      "id": "sign-off",
+      "name": {
+        "th": "ไฟแดงดับลงสนิท",
+        "en": "Red lamp fades out"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดงคำว่า ON AIR ดับลงพร้อมเสียงปรบมือดังลั่นจากทั้งสตูดิโอ ไอซ์โยนป้ายคิวขึ้นฟ้า",
+            "en": "The red ON AIR lamp clicks dark to roaring studio applause as Ice tosses his cue cards skyward."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คัต!! รอดตายกันทั้งตึกแล้วโว้ย!! ยอดคนดูสดทะลุสามแสนคน!",
+            "en": "Cut!! The whole building survived!! Three hundred thousand live viewers!"
+          },
+          "who": "producer-boom",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-boom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดหูฟังหัวเราะโล่งอก) คืนนี้เป็นข่าวค่ำที่จำไปจนวันเกษียณเลยค่ะ พรุ่งนี้พี่จะเอาเฟิร์นข้างฉากไปรดน้ำเปล่าธรรมดาแล้วนะคะ",
+            "en": "(pulls off her earpiece laughing) An evening broadcast I’ll remember until retirement. Tomorrow that studio fern goes back to plain tap water."
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              },
+              {
+                "who": "producer-boom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือขวดสูตรแม่สองใบมาวางตรงหน้าคุณกับลุงชิด) ขอบคุณทุกคนในตึกนี้จริงๆ นะคะที่ทำให้คืนไมค์ค้างกลายเป็นคืนที่มีความหมายที่สุดในชีวิตฉัน",
+            "en": "(sets two original bottles in front of you and Uncle Chid) Thank you all for turning a hot-mic scare into the most meaningful broadcast of my life."
+          },
+          "who": "rep-kanya",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              },
+              {
+                "who": "producer-boom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "anchor-varin",
+    "backdrop": "backdrop.news-studio"
+  },
+  "endings": [
+    {
+      "id": "wild-honey-back",
+      "title": {
+        "th": "น้ำผึ้งป่าสูตรแม่",
+        "en": "Mother’s Wild Honey"
+      },
+      "text": {
+        "th": "เช้าวันจันทร์ โรงงานถูกเปลี่ยนเจ้าใหม่ทั้งหมด ล็อตน้ำผึ้งป่าแท้กลับมาวางขายพร้อมสติกเกอร์หน้าขวดว่า 'สูตรแท้ไม่ลดของ' ยอดขายพุ่งสามเท่าในอาทิตย์เดียว คุณกันยาส่งขวดแรกที่ต้มใหม่มาให้คุณกับลุงชิด พร้อมการ์ดเขียนว่า 'ขอบคุณที่ไม่ยอมโกหกเพื่อเอาใจฉัน'",
+        "en": "Monday morning, Kanya drops the corner-cutting plant and restores her mother’s real wild-honey batch. Sales triple in a week. Kanya sends the very first fresh bottle to you and Uncle Chid with a card: 'Thank you for refusing to flatter me.'"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยิ้มถือขวดสูตรใหม่) คราวนี้ชิมแล้วห้ามเรียกว่าน้ำต้มหญ้าแล้วนะคะ",
+            "en": "(smiling with a fresh bottle) Taste this one—no calling it boiled grass now."
+          },
+          "who": "rep-kanya",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "rep-kanya",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หอมถึงห้องเสียงเลยครับ ไฟแดงวันนี้สวยเป็นพิเศษ",
+            "en": "Smells great all the way from the sound booth. Red lamp looks lovely today."
+          },
+          "who": "sound-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sound-uncle",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-mom-honey"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "honest-broadcast",
+      "title": {
+        "th": "ข่าวค่ำที่คนเชื่อที่สุด",
+        "en": "The Most Trusted Broadcast"
+      },
+      "text": {
+        "th": "คลิปชิมเทียบสองขวดและการประกาศเรียกคืนสินค้าอย่างจริงใจกลายเป็นกรณีศึกษาการตลาดแห่งปี ช่องข่าวได้รางวัลความน่าเชื่อถือสูงสุด บูมเลิกตบยุงในห้องคอนโทรล และพี่วารินทร์ขอให้คุณมาจัดช่วงชิมจริงทุกวันศุกร์",
+        "en": "The live honesty clip becomes marketing case study of the year. The channel wins top trust ratings, Boom stops swatting mosquitoes near the mute switch, and Varin books you for a weekly honest-review slot."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนดูไม่ได้อยากฟังคำชมปลอมๆ ค่ะ เขาแค่อยากรู้ว่าเราพูดความจริงไหม",
+            "en": "Viewers never wanted fake praise—just someone who tells it straight."
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              },
+              {
+                "who": "rep-kanya",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมทำป้ายคิวใหม่แล้วครับ: 'ชิมจริง บ่นจริง!'",
+            "en": "Made a new cue card: 'Real sips, real talk!'"
+          },
+          "who": "intern-ice",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["thank-crew-honest"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "no-grass-slogan",
+      "title": {
+        "th": "รับประกันไม่ใช่น้ำต้มหญ้า",
+        "en": "Guaranteed Not Boiled Grass"
+      },
+      "text": {
+        "th": "ประโยคหลุดปากของคุณถูกฝ่ายการตลาดเอาไปพิมพ์ลงป้ายบิลบอร์ดทั่วเมือง: 'รับประกันไม่เหมือนน้ำต้มหญ้าหน้าสถานี!' คลิปไมค์ค้างมียอดวิวสิบสองล้าน สปอนเซอร์เชิญคุณไปถ่ายโฆษณาตัวใหม่คู่กับกระถางเฟิร์นของพี่วารินทร์",
+        "en": "Marketing puts your hot-mic quote on billboards nationwide: 'Guaranteed NOT boiled car-park grass!' The clip hits twelve million views and you star in the next TV spot beside Varin’s potted fern."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "บิลบอร์ดหน้าทางด่วนขึ้นรูปคุณถือแก้วสมุนไพรแล้วครับ! ดังกว่าข่าวพาดหัวอีก!",
+            "en": "Express-way billboard has you holding the bottle! Bigger than the headlines!"
+          },
+          "who": "producer-boom",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "producer-boom",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระถางเฟิร์นของพี่ก็ได้ค่าตัวเป็นปุ๋ยออร์แกนิกหนึ่งกระสอบค่ะ",
+            "en": "Even my fern got paid a bag of organic fertilizer."
+          },
+          "who": "anchor-varin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "anchor-varin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["slogan-grass"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "ferns-club",
+      "title": {
+        "th": "สโมสรชิมจริง",
+        "en": "The Live Taste-Off Show"
+      },
+      "text": {
+        "th": "ช่วงชิมเทียบสองขวดฮิตระเบิดจนสถานีเปิดรายการใหม่ให้คุณทดสอบสินค้าสปอนเซอร์ทุกสัปดาห์ บูมตั้งกฎใหม่ห้ามปิดไมค์ช่วงพักโฆษณาเพราะคนดูชอบตอนหลุดปากมากกว่าสคริปต์จริงเสียอีก",
+        "en": "Your live taste-off spawns a weekly show testing sponsor goods live on air. Boom refuses to mute commercial breaks now because audiences love the off-script banter twice as much."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "สัปดาห์หน้าสปอนเซอร์ปลากระป๋องส่งมาให้ชิมสดห้าสูตรครับพี่!",
+            "en": "Next week’s canned-fish sponsor sent five flavours for live tasting!"
+          },
+          "who": "intern-ice",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "intern-ice",
+                "spot": "left"
+              },
+              {
+                "who": "producer-boom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงเตรียมกระถางเฟิร์นสำรองไว้ข้างโต๊ะให้แล้วครับ",
+            "en": "Put a spare fern beside the desk just in case."
+          },
+          "who": "sound-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "save",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "double-hot-mic",
+      "title": {
+        "th": "ไมค์ค้างสองรอบในคืนเดียว",
+        "en": "Hot Mic Twice in One Night"
+      },
+      "text": {
+        "th": "คุณเผลอถามว่าปิดไมค์หรือยังตอนไฟแดงยังติดอยู่ เป็นคลิปฮาที่ถูกตัดวนในโซเชียลทั้งอาทิตย์ บูมเอาเทปสีแดงแปะรอบไฟ ON AIR ใหญ่กว่าเดิมสามเท่า ส่วนคุณถูกย้ายไปอ่านพยากรณ์อากาศตีสี่หนึ่งสัปดาห์",
+        "en": "Asking 'am I muted yet?' while ON AIR stayed red loops across social media all week. Boom frames the red lamp in giant neon tape, and you spend a week reading the 4 AM weather."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(แปะป้ายตัวเท่าฝาบ้านใต้ไฟแดง) รอบหน้าอ่านป้ายนี้ก่อนถอนหายใจนะครับ",
+            "en": "(tapes a giant sign under the red lamp) Read this before exhaling next time."
+          },
+          "who": "sound-uncle",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "sound-uncle",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเจื่อน) ขอโทษลุงชิด... ตีสี่พรุ่งนี้ฉันจะไม่บ่นสักคำเลย",
+            "en": "(sheepish grin) Sorry Uncle Chid... zero muttering at 4 AM tomorrow."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.news-studio"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ออนแอร์",
+        "en": "on air"
+      },
+      {
+        "th": "น้ำผึ้งป่า",
+        "en": "wild honey"
+      },
+      {
+        "th": "สมุนไพร",
+        "en": "herbal"
+      },
+      {
+        "th": "ไมค์",
+        "en": "mic"
+      },
+      {
+        "th": "โฆษณา",
+        "en": "commercial"
+      },
+      {
+        "th": "สูตรแม่",
+        "en": "recipe"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ห่วย",
+        "en": "trash"
+      },
+      {
+        "th": "ขยะ",
+        "en": "garbage"
+      },
+      {
+        "th": "ฟ้อง",
+        "en": "sue"
+      },
+      {
+        "th": "ยาพิษ",
+        "en": "poison"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "wild-honey-back": {
+      "th": "เปิดความจริงเรื่องโรงงานลดสูตรแม่กลางอากาศ แล้วชูแก้วให้สูตรแท้ตอนปิดรายการ",
+      "en": "Expose the swapped-honey batch live and toast the real family recipe at sign-off"
+    },
+    "honest-broadcast": {
+      "th": "ยืนหยัดพูดความจริงเรื่องรสชาติอย่างสุภาพจนทั้งผู้ชมและสปอนเซอร์ยอมรับ",
+      "en": "Stand by the honest taste review until both viewers and sponsor applaud"
+    },
+    "no-grass-slogan": {
+      "th": "พลิกคำหลุดปาก 'น้ำต้มหญ้า' ให้กลายเป็นสโลแกนขายดีทั่วประเทศ",
+      "en": "Turn the 'boiled grass' slip into a nationwide hit slogan"
+    },
+    "ferns-club": {
+      "th": "เอาตัวรอดหน้ากล้องด้วยความกล้าจนได้รายการใหม่ของตัวเอง",
+      "en": "Survive live television with enough nerve to land your own segment"
+    },
+    "double-hot-mic": {
+      "th": "เผลอหลุดปากตอนปิดรายการซ้ำรอยเดิม",
+      "en": "Get caught by the red ON AIR lamp a second time at sign-off"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-concert-kiss-cam-wrong-couple",
+    "line": {
+      "th": "รอดจากกล้องข่าวค่ำได้ไม่ทันไร กล้องอีกตัวก็จับหน้าคุณขึ้นจอยักษ์กลางคอนเสิร์ต คิสแคมมาหยุดตรงหน้าคุณพอดี",
+      "en": "Barely free of the news cameras when a concert kiss-cam locks straight onto your face on the jumbo screen"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "intern-ice",
+      "ask": {
+        "th": "เมื่อเช้าก่อนเข้ารายการ ทำไมทำหน้าแปลกๆ ตอนจิบน้ำสมุนไพร",
+        "en": "Why did you make that face sipping the herbal drink before air?"
+      },
+      "ideas": [
+        {
+          "th": "ลิ้นพองเพราะกาแฟ",
+          "en": "scalded my tongue on coffee"
+        },
+        {
+          "th": "เพิ่งแปรงฟันมารสมิ้นต์ตีกัน",
+          "en": "toothpaste clashed with the herbs"
+        },
+        {
+          "th": "ซ้อมทำหน้าจริงจังอ่านข่าว",
+          "en": "practising my serious anchor face"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}
