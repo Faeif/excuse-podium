@@ -1456,6 +1456,44 @@
               "gap": "quick"
             }
           }
+        },
+        {
+          "say": {
+            "th": "(กระซิบเบาๆ ลอดม่านสีน้ำเงินมาก่อนหลับตา) ฝันดีนะลูกๆ ทุกคน คืนนี้ป้าอุ่นใจที่สุดในรอบสามปีเลยจ้ะ",
+            "en": "(whispers softly through the blue curtain before closing her eyes) Sweet dreams, kids—warmest train ride I’ve had in three whole years."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบตอบจากเตียง 21 พร้อมเสียงแป้นพิมพ์ปิดเครื่อง) ฝันดีค่ะป้าแต๋ว ขอบคุณสำหรับข้าวผัดปูกับปลั๊กไฟนะคะ!",
+            "en": "(whispers from Berth 21 shutting her laptop) Goodnight Auntie Taew—thank you for the crab fried rice and the outlet!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
         }
       ],
       "after": {

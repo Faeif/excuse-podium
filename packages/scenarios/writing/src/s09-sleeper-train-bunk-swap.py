@@ -648,6 +648,18 @@ play(
                     "(ดึงผ้าห่มขึ้นปิดคางพลางฟังเสียงล้อเหล็ก) ...ราตรีสวัสดิ์เตียงล่าง 23 | (pulls the blanket up, listening to the steel rails) ...Goodnight, Lower 23.",
                     "voice:warm gap:quick",
                 ),
+                L(
+                    A,
+                    "(กระซิบเบาๆ ลอดม่านสีน้ำเงินมาก่อนหลับตา) ฝันดีนะลูกๆ ทุกคน คืนนี้ป้าอุ่นใจที่สุดในรอบสามปีเลยจ้ะ | (whispers softly through the blue curtain before closing her eyes) Sweet dreams, kids—warmest train ride I’ve had in three whole years.",
+                    "voice:soft stand:auntie-taew=right",
+                    "roast-laugh",
+                ),
+                L(
+                    P,
+                    "(กระซิบตอบจากเตียง 21 พร้อมเสียงแป้นพิมพ์ปิดเครื่อง) ฝันดีค่ะป้าแต๋ว ขอบคุณสำหรับข้าวผัดปูกับปลั๊กไฟนะคะ! | (whispers from Berth 21 shutting her laptop) Goodnight Auntie Taew—thank you for the crab fried rice and the outlet!",
+                    "voice:soft stand:student-pim=far-left",
+                    "roast-laugh",
+                ),
             ],
             go("dawn-lamphun"),
         ),
