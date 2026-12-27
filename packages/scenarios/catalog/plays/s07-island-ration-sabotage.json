@@ -1,0 +1,2566 @@
+{
+  "title": {
+    "th": "ทัพพีตอนตีสาม",
+    "en": "The 3 AM Ladle"
+  },
+  "tagline": {
+    "th": "มาม่าหม้อสุดท้ายบนเกาะหายเกลี้ยงตอนตีสาม โดรนจับเงาคุณถือทัพพีเต็มตา",
+    "en": "The last noodle pot vanished at 3 AM. The drone caught you holding the ladle"
+  },
+  "synopsis": {
+    "th": "วันที่เก้าบนเกาะร้อยล้าน มาม่าเสบียงหม้อสุดท้ายหายเกลี้ยงตอนตีสาม ภาพโดรนจับเงาคุณยืนถือทัพพีกลางแคมป์เต็มๆ ตา หน้าห้องสารภาพบาปคุณต้องเล่าอย่างหนึ่ง แต่ในค่ายความจริงอีกอย่างหนึ่ง",
+    "en": "Day 9 on Million-Baht Island: the last emergency noodle pot vanished at 3 AM and the night drone caught you holding the ladle. Say one thing to the confessional lens, another in camp."
+  },
+  "mood": "heat",
+  "cast": [
+    {
+      "id": "host-kritsada",
+      "name": {
+        "th": "พิธีกรกริช ไฟแรง",
+        "en": "Host Krit"
+      },
+      "portrait": "character.shark-founder",
+      "about": {
+        "th": "พิธีกรเรียลลิตี้เสียงดัง ถือแท็บเล็ตภาพโดรน รักดราม่ามากกว่าข้าวเช้า",
+        "en": "Loud reality host gripping a drone-footage tablet. Loves drama more than breakfast"
+      },
+      "secret": {
+        "th": "จริงๆ แอบเป็นห่วงสุขภาพผู้เข้าแข่งขันแต่ต้องทำหน้าขึงขังให้ได้เรตติ้ง",
+        "en": "Secretly worries about contestants’ health but plays ruthless for ratings"
+      }
+    },
+    {
+      "id": "ally-kaopun",
+      "name": {
+        "th": "ข้าวปั้น สายลุย",
+        "en": "Kaopun the Scout"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "น้องเล็กอายุสิบเก้า ขยันหาฟืนและตักน้ำที่สุดในค่าย แต่เช้านี้หน้าซีดผิดปกติ",
+        "en": "Nineteen-year-old camp scout. Works hardest hauling firewood, unusually pale today"
+      },
+      "secret": {
+        "th": "ปวดท้องและมีไข้อ่อนๆ แต่ไม่กล้ากดปุ่มหมอเพราะกลัวโดนคัดออกก่อนหาเงินซ่อมเรือให้พ่อ",
+        "en": "Hiding fever and cramps so he won’t be medically pulled before fixing his dad’s boat"
+      }
+    },
+    {
+      "id": "gossip-linda",
+      "name": {
+        "th": "ลินดา ข่าวไว",
+        "en": "Linda the Scooper"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "ผู้เข้าแข่งขันสายวางแผน จ้องจับผิดทุกคนเพื่อเก็บซีนในห้องสารภาพบาป",
+        "en": "Scheming contestant hunting every slip for confessional airtime"
+      },
+      "secret": {
+        "th": "แอบซ่อนลูกอมขิงไว้ในเป้เพราะตัวเองก็เวียนหัวเหมือนกัน",
+        "en": "Keeps ginger candy hidden in her pack for her own motion sickness"
+      }
+    },
+    {
+      "id": "hr-jinda",
+      "name": {
+        "th": "พี่กนก ก๋วยเตี๋ยวเรือ",
+        "en": "Kanok’s Boat Noodles"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "อดีตฝ่ายบุคคลเจ้าของร้านก๋วยเตี๋ยวเรือ ถูกชวนมาร่วมเกาะเพราะคลิปฮีโร่น้ำท่วม รู้ทันทุกคนจากการดูรองเท้า",
+        "en": "Ex-HR turned noodle-shop owner, invited after the flood clip. Still reads everyone by their shoes"
+      },
+      "secret": {
+        "th": "เป็นคนต้มซุปร้อนให้ข้าวปั้นตอนตีสามแล้วส่งทัพพีให้คุณช่วยบังกล้อง",
+        "en": "Simmered the 3 AM broth for Kaopun and handed you the ladle to block the drone"
+      }
+    },
+    {
+      "id": "ally-mint",
+      "name": {
+        "th": "มิ้นท์",
+        "en": "Mint"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "เพื่อนร่วมงานเก่าจากบริษัทลิฟต์ พกหมวกกันแดดและสมุดจดแผนเอาตัวรอดมาเกาะด้วย",
+        "en": "Your old colleague from the lift firm, armed with a sunhat and survival checklist"
+      },
+      "secret": {
+        "th": "จดจำนวนซองมาม่าไว้ครบทุกซองตั้งแต่คืนแรก",
+        "en": "Tallied every single noodle packet since night one"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "tv",
+      "label": {
+        "th": "ซีนหน้ากล้อง",
+        "en": "Camera spin"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อคุมเกมในห้องสารภาพบาปได้อยู่หมัด",
+        "en": "Rises when you command the confessional camera"
+      }
+    },
+    {
+      "id": "shield",
+      "label": {
+        "th": "ปกป้องน้องเล็ก",
+        "en": "Protecting Kaopun"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อช่วยข้าวปั้นโดยไม่หักหลังเพื่อน",
+        "en": "Rises when you look after Kaopun cleanly"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "drone-morning",
+      "name": {
+        "th": "ภาพโดรนตีสาม",
+        "en": "The 3 AM drone clip"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงแดดเจ็ดโมงส่องหม้ออะลูมิเนียมที่คว่ำอยู่ข้างกองไฟ พิธีกรกริชชูแท็บเล็ตฉายภาพอินฟราเรดสีเขียว เงาคนถือทัพพีชัดเจนจนเห็นท่าจับ",
+            "en": "Seven AM sun glints off an empty pot by the ashes. Host Krit thrusts up a tablet showing green night-vision: your silhouette gripping a ladle."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "วันที่ 9 · 07:10 น. กลางค่าย",
+              "en": "Day 9 · 7:10 AM, Camp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ชมทางบ้านครับ! เสบียงฉุกเฉินมาม่าหกซองหายเกลี้ยงตีสาม และผู้ต้องสงสัยถือทัพพียืนอยู่ตรงนี้แล้ว!",
+            "en": "Viewers at home! Six emergency noodle packs vanished at 3 AM, and our ladle suspect stands right here!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "host-kritsada",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 80,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้หน้าพร้อมหันหาเลนส์กล้อง) เห็นไหมคะ! เมื่อคืนฉันได้ยินเสียงซดน้ำซุปดังถึงเต็นท์! โหวตออกคืนนี้เลยค่ะ!",
+            "en": "(points at you while angling for the lens) Told you! I heard slurping from my tent! Vote them out tonight!"
+          },
+          "who": "gossip-linda",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-linda",
+                "spot": "right"
+              },
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนจับท้องอยู่หลังต้นมะพร้าว หน้าซีดมาก) ...เดี๋ยวครับพี่กริช อย่าเพิ่งโทษพี่เขา...",
+            "en": "(clutches his stomach behind a palm, pale) ...Wait, Krit, don’t blame them..."
+          },
+          "who": "ally-kaopun",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-kaopun",
+                "spot": "back-left"
+              },
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบตบหลังข้าวปั้นเบาๆ แล้วเงยหน้ามองกล้องหน้าตาย) มาม่าหกซองนั่นยังอยู่ครบไหม เช็กหลังกองไฟหรือยังคะคุณพิธีกร",
+            "en": "(steadies Kaopun quietly, deadpan to camera) Are you sure all six packs vanished? Did you check behind the fire, Host?"
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกสมุดจดเช็กสต็อกเสียงสั่น) เมื่อคืนก่อนนอนฉันยังนับได้หกซองครบเป๊ะอยู่เลยนะพี่!",
+            "en": "(flips her inventory notebook nervously) I counted all six packs right before lights out!"
+          },
+          "who": "ally-mint",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "far-right"
+              },
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เหล่ตามองทัพพีในมือตัวเองแล้วถอนหายใจ) ...สถานการณ์นี้พูดอะไรไปก็ดูมีพิรุธทั้งนั้นเลยสินะ",
+            "en": "(glances at the ladle in your hand and sighs) ...Anything I say right now sounds guilty, doesn’t it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องสามตัวซูมเข้ามาพร้อมกัน กริชยื่นไมค์รอคำแรกของคุณ",
+          "en": "Three cameras zoom in together. Krit thrusts the mic at you."
+        },
+        "options": [
+          {
+            "id": "take-heat",
+            "label": {
+              "th": "ฉันกินเองคนเดียวทั้งหกซอง หิวจนนอนไม่หลับ ใครมีปัญหาไหม!",
+              "en": "I ate all six packs myself. Starving at 3 AM. Problem?"
+            },
+            "next": "cam-setup",
+            "reply": {
+              "say": {
+                "th": "โอ้โห!! ยอมรับกลางแจ้ง! เรตติ้งพุ่งแล้วครับคุณผู้ชม! เข้าห้องสารภาพบาปเดี๋ยวนี้!",
+                "en": "Whoa!! Full confession on air! Ratings spike! Confessional booth, now!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 3,
+              "tv": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wild-boar",
+            "label": {
+              "th": "ตีสามฉันถือทัพพีวิ่งไล่ตัวเงินตัวทองที่คาบมาม่าไปต่างหาก!",
+              "en": "At 3 AM I grabbed that ladle to chase off a monitor lizard stealing noodles!"
+            },
+            "next": "cam-setup",
+            "reply": {
+              "say": {
+                "th": "ตัวเงินตัวทองต้มน้ำร้อนใส่ผงปรุงรสเองด้วยเหรอคะ?!",
+                "en": "A monitor lizard boiled water and tore open the seasoning packs?!"
+              },
+              "who": "gossip-linda",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tv": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "check-pot-first",
+            "label": {
+              "th": "อย่าเพิ่งเดา ดูทัพพีกับหม้อก่อน มันไม่ได้มีกลิ่นมาม่าทั้งหกซอง",
+              "en": "Hold on—smell the pot first. That’s not six packs of instant noodles"
+            },
+            "next": "cam-setup",
+            "reply": {
+              "say": {
+                "th": "(ดมฝาหม้อ) จริงด้วย! กลิ่นตะไคร้กับขิงอ่อนๆ เหมือนน้ำซุปคนป่วยเลย!",
+                "en": "(sniffs the lid) Wait—lemongrass and ginger! Like sickroom soup!"
+              },
+              "who": "ally-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "shield": 2
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "host-kritsada",
+          "believed": {
+            "next": "cam-setup",
+            "reply": {
+              "say": {
+                "th": "ปากคำนี้เด็ดมาก! เดี๋ยวเราไปขยายความต่อในห้องสารภาพบาปกันเลย!",
+                "en": "Gold television! Let’s unpack this in the confessional booth!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 3
+            }
+          },
+          "doubted": {
+            "next": "cam-setup",
+            "reply": {
+              "say": {
+                "th": "ฟังดูมีพิรุธสุดๆ ครับคุณผู้ชม! เข้าห้องสารภาพบาปทีละคนเดี๋ยวนี้!",
+                "en": "Pure suspicion, folks! Confessional booth, one by one!"
+              },
+              "who": "host-kritsada",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "shield": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "ladle-pot",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "หม้อและทัพพีตีสาม",
+            "en": "The 3 AM pot and ladle"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ก้นหม้อมีกลิ่นขิงกับตะไคร้ต้มอ่อนๆ ไม่มีน้ำมันพริกเผาสักหยด เหมือนต้มให้คนปวดท้องกิน",
+            "en": "Bottom of the pot smells of mild ginger and lemongrass—zero chilli oil, brewed for a sore stomach"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "confessional-1",
+      "name": {
+        "th": "ห้องสารภาพบาป · กล้องเดี่ยว",
+        "en": "Confessional · Solo cam"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสีแดงบนกล้องสารภาพบาปติดสว่าง คุณนั่งคนเดียวในซุ้มไม้ไผ่ เสียงโปรดิวเซอร์ถามผ่านลำโพง",
+            "en": "The red tally lamp clicks on. You sit alone in the bamboo confessional booth as the producer’s voice crackles over the speaker."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "mystery",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "card": {
+              "th": "ห้องสารภาพบาป · บันทึกเทป 1",
+              "en": "Confessional · Tape 1"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงผ่านลำโพง) อยู่คนเดียวแล้วครับ พูดความจริงกับคนดูหน่อย เมื่อคืนตีสามคุณทำอะไรกับทัพพี",
+            "en": "(via speaker) Just you and the audience now. What really happened with that ladle at 3 AM?"
+          },
+          "who": "host-kritsada",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองเลนส์กล้องที่สะท้อนเงาตัวเอง) ตรงนี้ไม่มีใครได้ยินใช่ไหม นอกจากคนดูทั้งประเทศ",
+            "en": "(stares into the lens) Totally private, right? Just the entire nation watching."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใช่ครับ! แต่ถ้าคุณมีพันธมิตรลับ หรือใครแอบกินของกลาง บอกตอนนี้ได้ซีนพระเอกเลยนะ",
+            "en": "Exactly! If someone else ate it, name them now and get the hero edit!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงกล้องกระพริบ คุณจะป้อนเรื่องแบบไหนให้ตัดต่อไปออกอากาศ",
+          "en": "The red lens waits. What story do you feed the edit?"
+        },
+        "options": [
+          {
+            "id": "feed-villain-edit",
+            "label": {
+              "th": "บอกกล้องหน้าตาย: ฉันเป็นจอมโจรทัพพีเอง คืนนี้จะซดน้ำซุปให้เกลี้ยงเกาะ!",
+              "en": "Deadpan to camera: I’m the Phantom Ladle. Tonight I finish every soup on the island!"
+            },
+            "next": "camp-whisper",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะชอบใจผ่านลำโพง) ทีมตัดต่อรักคุณตายเลย! ใส่ซาวด์ตัวร้ายรอไว้แล้ว!",
+                "en": "(cheers over speaker) Editors adore you! Queuing villain violins!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 3,
+              "shield": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hint-herb-soup",
+            "label": {
+              "th": "บอกกล้องแค่ว่า: บางคืนบนเกาะมีคนต้องการน้ำอุ่นมากกว่าเรตติ้ง",
+              "en": "Tell the lens: some nights on this island, someone needs warm broth more than ratings"
+            },
+            "next": "camp-whisper",
+            "reply": {
+              "say": {
+                "th": "(เสียงผ่านลำโพงเงียบไปหนึ่งจังหวะ) ...ประโยคนี้ลึกดีครับ กลับเข้าค่ายได้แล้ว",
+                "en": "(a beat of quiet over the speaker) ...Deep line. Head back to camp."
+              },
+              "who": "host-kritsada",
+              "pose": "neutral"
+            },
+            "change": {
+              "shield": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "point-linda-bag",
+            "label": {
+              "th": "ลองซูมดูเป้ลินดาสิ เมื่อคืนมีกลิ่นขนมขิงลอยออกมาด้วยนะ",
+              "en": "Try zooming in on Linda’s pack—smelled ginger candy over there last night"
+            },
+            "next": "camp-whisper",
+            "reply": {
+              "say": {
+                "th": "โอ้โห! โยนไฟใส่ลินดา! เดี๋ยวส่งตากล้องไปดักหน้าเต็นท์เธอเลย!",
+                "en": "Ooh, tossing sparks at Linda! Sending a cam to her tent right now!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 3,
+              "shield": -1
+            },
+            "tone": "blame"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cue-note",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "บอร์ดคำถามโปรดิวเซอร์",
+            "en": "Producer’s prompt card"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เขียนปากกาแดงไว้ว่า: 'อย่าเพิ่งกดคัดออกใครก่อนเที่ยง ถ้ามีคนป่วยจริงต้องให้หมอดูทันที'",
+            "en": "Red marker reads: 'No eliminations before noon; if anyone is genuinely ill, medics step in immediately'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "camp-whisper",
+      "name": {
+        "th": "หลังเต็นท์ฟืน",
+        "en": "Behind the firewood"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "กลับมาในค่าย จุดอับกล้องหลังกองฟืน พี่กนกกำลังประคบผ้าเปียกบนหน้าผากข้าวปั้น ส่วนมิ้นท์คอยดูทิศโดรน",
+            "en": "Back in camp’s camera blind spot behind the firewood, Kanok presses a wet cloth to Kaopun’s forehead while Mint tracks the drone."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "08:00 น. · จุดอับกล้องหลังค่าย",
+              "en": "8:00 AM · Blind Spot"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไข้ลดลงหน่อยแล้วค่ะ แต่ปวดท้องตั้งแต่เมื่อคืนเพราะน้องไปดำน้ำเก็บหอยให้ทีมแล้วกินข้าวไม่ตรงเวลา",
+            "en": "Fever’s easing, though he’s been cramping since diving for shellfish for the team on an empty stomach."
+          },
+          "who": "hr-jinda",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              },
+              {
+                "who": "ally-kaopun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงแหบ) พี่อย่าให้ผมโดนโหวตออกเพราะป่วยเลยนะครับ... ค่าซ่อมเรือประมงพ่อเหลืออีกแค่สองหมื่น ถ้าผมอยู่ถึงวันศุกร์จะได้เบี้ยเลี้ยงครบพอดี",
+            "en": "(hoarse) Don’t let them pull me for being sick... Dad’s boat needs twenty thousand more. If I make it to Friday the stipend covers it."
+          },
+          "who": "ally-kaopun",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หน้ามาเตือน) ลินดากำลังเดินถือกล้องโกโปรมาทางนี้แล้ว! แยกย้ายเร็ว!",
+            "en": "(peeks around the stack) Linda’s marching this way with a GoPro! Scatter!"
+          },
+          "who": "ally-mint",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลินดากำลังเดินมาพร้อมตากล้อง คุณต้องเลือกทางรับมือก่อนถึงรอบโหวตเที่ยง",
+          "en": "Linda approaches with a cameraman. Choose your move before the noon vote."
+        },
+        "options": [
+          {
+            "id": "decoy-beach",
+            "label": {
+              "th": "ล่อลินดาไปตรวจหาด บอกว่าเห็นมาม่าสี่ซองซ่อนไว้ใต้เรือคายัค",
+              "en": "Lure Linda to the beach—claim four noodle packs are hidden under a kayak"
+            },
+            "next": "fork-kayak",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวฉันแอบเอามาม่าที่เหลือจริงสี่ซองไปวางรอไว้ใต้เรือให้! จะได้มีหลักฐาน!",
+                "en": "I’ll sneak the four real leftover packs under the kayak so she finds them!"
+              },
+              "who": "ally-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 2,
+              "shield": 2
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "talk-linda-real",
+            "label": {
+              "th": "ดักคุยกับลินดานอกไมค์ ขอลูกอมขิงในเป้เธอมาช่วยน้องเล็ก",
+              "en": "Pull Linda off-mic and ask for the ginger candy in her pack for Kaopun"
+            },
+            "next": "fork-linda",
+            "reply": {
+              "say": {
+                "th": "เสี่ยงหน่อยนะคะ แต่รองเท้าลินดาเก่ากว่าเพื่อนในเกาะ เธอไม่ได้ใจร้ายอย่างที่พูดหน้ากล้องหรอก",
+                "en": "Risky, though Linda’s shoes are the most worn here—she isn’t as cold as she plays for TV."
+              },
+              "who": "hr-jinda",
+              "pose": "neutral"
+            },
+            "change": {
+              "shield": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "check-medic-rule",
+            "label": {
+              "th": "ไปแอบคุยกับกริชเรื่องกฎหมอ ถ้าน้องได้ยาโดยไม่โดนคัดออกจะเป็นไปได้ไหม",
+              "en": "Quietly check the medic rule with Krit—can Kaopun get medicine without elimination?"
+            },
+            "next": "fork-linda",
+            "reply": {
+              "say": {
+                "th": "อย่าบอกพี่กริชว่าผมป่วยหนักนะครับพี่ เดี๋ยวเขาจับผมขึ้นเรือกลับทันที!",
+                "en": "Don’t tell Krit it’s bad—he’ll put me straight on the boat home!"
+              },
+              "who": "ally-kaopun",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "shield": 2,
+              "tv": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "kaopun-bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "เป้สนามของข้าวปั้น",
+            "en": "Kaopun’s field pack"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ข้างในมีรูปเรือประมงสีฟ้าลำเก่ากับใบเสนอราคาซ่อมเครื่องเรือ 20,000 บาทพับเก็บในถุงกันน้ำ",
+            "en": "Inside sits a photo of an old blue fishing boat and a 20,000-baht engine repair quote in a dry bag"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fork-kayak",
+      "name": {
+        "th": "ใต้เรือคายัค",
+        "en": "Under the kayak"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ริมหาดแดดเปรี้ยง ลินดากับตากล้องพลิกเรือคายัคขึ้นแล้วเจอซองมาม่าสี่ซองที่มิ้นท์เพิ่งวางไว้จริงๆ",
+            "en": "Blazing sun on the sand. Linda flips the kayak and finds the four real noodle packs Mint just stashed."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาโตใส่กล้อง) เจอแล้วค่ะ! ซ่อนไว้สี่ซอง! แปลว่าเมื่อคืนหายไปแค่สองซอง... ไม่ใช่หกซอง!",
+            "en": "(eyes wide to camera) Found four! Only TWO packs went missing last night—not six!"
+          },
+          "who": "gossip-linda",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-linda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แกล้งทำหน้าตื่นเต้นเก่งระดับออสการ์) ใช่! สงสัยฉันนับผิดตอนง่วงเมื่อเช้า! ขอโทษจอมโจรทัพพีด้วยนะ!",
+            "en": "(Oscar-level gasp) Oh! I miscounted half-asleep this morning! Sorry, Phantom Ladle!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-linda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดเสียงลงตอนกล้องแพนไปถ่ายซองมาม่า) ...แต่สองซองที่หายไป มีกลิ่นขิงนะ เธอกับพี่กนกต้มให้ข้าวปั้นใช่ไหม",
+            "en": "(lowers voice as camera pans to the packets) ...Those two missing packs smelled of ginger. You and Kanok cooked for Kaopun, didn’t you?"
+          },
+          "who": "gossip-linda",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องหันไปถ่ายคลื่นสามวินาที ลินดากระซิบถามคุณตรงๆ",
+          "en": "The camera pans to the waves for three seconds. Linda whispers straight at you."
+        },
+        "options": [
+          {
+            "id": "trust-linda-here",
+            "label": {
+              "th": "ใช่ น้องไข้ขึ้นตั้งแต่เมื่อคืน แค่ต้มน้ำอุ่นให้กิน ถ้าเธอเก็บเงียบได้จะขอบคุณมาก",
+              "en": "Yes, he’s had a fever since last night. Just warm soup. Please keep it quiet"
+            },
+            "next": "palm-shade",
+            "reply": {
+              "say": {
+                "th": "(โยนลูกอมขิงใส่กระเป๋ากางเกงคุณอย่างไว) ...เอาไปให้น้องอมซะ ฉันไม่ได้อยากชนะเพราะเด็กป่วย",
+                "en": "(slips ginger candy into your pocket) ...Give him these. I’m not winning off a sick kid."
+              },
+              "who": "gossip-linda",
+              "pose": "neutral"
+            },
+            "change": {
+              "shield": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bluff-diet",
+            "label": {
+              "th": "ฉันเองแหละที่ท้องอืด เลยให้พี่กนกต้มขิงให้กินสองซอง",
+              "en": "My own upset stomach—asked Kanok for ginger broth"
+            },
+            "next": "palm-shade",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตาแต่ไม่ซักต่อ) โอเค... ถ้างั้นเอาลูกอมขิงนี่ไปกินแก้ท้องอืดแล้วกันนะ",
+                "en": "(narrows eyes, lets it go) Right... then take these ginger candies for your 'stomach'."
+              },
+              "who": "gossip-linda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 2,
+              "shield": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "challenge-vote",
+            "label": {
+              "th": "อยากได้ซีนเดือดไหม คืนนี้โหวตแข่งกันตัวต่อตัวเลย อย่าดึงคนอื่นมาเกี่ยว",
+              "en": "Want fireworks? Face me one-on-one at vote tonight, leave everyone else out"
+            },
+            "next": "palm-shade",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มมุมปาก) ชอบคนแบบนี้แหละ แต่เอาลูกอมนี่ไปวางข้างหม้อด้วยนะ เผื่อ 'ใครบางคน' เจ็บคอ",
+                "en": "(smirks) Love the nerve. Leave these candies by the pot in case 'someone' has a sore throat."
+              },
+              "who": "gossip-linda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fork-linda",
+      "name": {
+        "th": "ลูกอมขิงในเป้",
+        "en": "Ginger candy in the pack"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้ร่มมะพร้าวริมชายหาด ลินดากำลังเช็ดเลนส์มือถืออยู่คนเดียว ไม่มีตากล้องตามมา",
+            "en": "Under a shady palm, Linda wipes her phone lens alone, cameras elsewhere."
+          },
+          "stage": {
+            "cut": "blinds",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "จะมาต่อรองเรื่องโหวตเที่ยงนี้เหรอคะ บอกก่อนเลยว่าฉันไม่รับดีลลมๆ แล้งๆ นะ",
+            "en": "Here to trade noon votes? Warning you, I don’t take empty deals."
+          },
+          "who": "gossip-linda",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-linda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้มาขอคะแนนโหวต มาขอลูกอมขิงในเป้เธอให้ข้าวปั้น น้องปวดท้องตั้งแต่เมื่อคืนแต่ไม่กล้าบอกหมอ",
+            "en": "Not here for votes. Asking for your ginger candy for Kaopun—stomach cramps all night, terrified of being pulled."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักนิ่งไปนาน ก่อนรูดซิปเป้หยิบถุงลูกอมขิงยื่นให้ทั้งถุง) ...ที่บ้านฉันก็เป็นชาวประมง รู้ดีว่าค่าซ่อมเครื่องเรือมันแพงแค่ไหน",
+            "en": "(freezes a long beat, then unzips her pack and hands over the whole bag) ...My family’s fishing folk too. I know what a boat engine costs."
+          },
+          "who": "gossip-linda",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลินดายื่นถุงลูกอมขิงให้พร้อมยิ้มบางๆ แบบที่ไม่เคยเห็นหน้ากล้อง",
+          "en": "Linda offers the ginger candies with a quiet smile she never shows on TV."
+        },
+        "options": [
+          {
+            "id": "ally-protect",
+            "label": {
+              "th": "งั้นเที่ยงนี้เราร่วมมือกันดึงซีนมาที่ทัพพีแทน ข้าวปั้นจะได้นอนพักให้หาย",
+              "en": "Help me keep the noon spotlight on the ladle so Kaopun can rest"
+            },
+            "next": "confessional-2",
+            "reply": {
+              "say": {
+                "th": "ตกลงค่ะ เดี๋ยวหน้ากล้องฉันจะแกล้งด่าเธอแรงๆ ให้ตากล้องตามถ่ายเราสองคนแทน!",
+                "en": "Deal! On camera I’ll roast you extra loud so every lens stays on us!"
+              },
+              "who": "gossip-linda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 4,
+              "tv": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-krit-medic",
+            "label": {
+              "th": "เธอว่าถ้าเราไปขอยาธาตุจากพี่กริชแบบเงียบๆ เขาจะจับน้องออกไหม",
+              "en": "Think Krit would slip us stomach medicine off-camera without cutting him?"
+            },
+            "next": "confessional-2",
+            "reply": {
+              "say": {
+                "th": "พี่กริชเสียงดังแค่ตอนไฟแดงติดค่ะ ตอนปิดกล้องแกใจอ่อนกว่าที่คิด ลองดูก็ได้",
+                "en": "Krit’s only ruthless when the red light’s on. Off camera he’s a softie."
+              },
+              "who": "gossip-linda",
+              "pose": "neutral"
+            },
+            "change": {
+              "shield": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "keep-distance",
+            "label": {
+              "th": "ขอบใจมาก เรื่องเกมเรายังแข่งกันเหมือนเดิมนะ",
+              "en": "Thanks a lot. Game-wise, we’re still rivals"
+            },
+            "next": "confessional-2",
+            "reply": {
+              "say": {
+                "th": "แฟร์ดีค่ะ ถ้างั้นเจอกันหน้ากล้องตอนเที่ยง!",
+                "en": "Fair enough. See you on camera at noon!"
+              },
+              "who": "gossip-linda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 2,
+              "shield": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "linda-shoes",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าแตะข้างเต็นท์ลินดา",
+            "en": "Linda’s sandals"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "พื้นรองเท้าสึกจนเกือบทะลุ มีสายยางมัดซ่อมไว้ตรงหูหนีบ เหมือนคนที่ผ่านงานหนักมาก่อน",
+            "en": "Soles worn paper-thin, strap mended with a rubber band—someone who knows hard work"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "confessional-2",
+      "name": {
+        "th": "ห้องสารภาพบาป · รอบสอง",
+        "en": "Confessional · Tape 2"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนโหวตเที่ยง ทุกคนต้องเข้าห้องสารภาพบาปอีกรอบ คราวนี้กริชเดินถือแก้วน้ำอุ่นเข้ามาด้วยตัวเองโดยยังไม่เปิดไฟแดงกล้อง",
+            "en": "Before the noon vote, Krit steps into the confessional himself with a cup of warm water—red tally lamp still off."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "11:30 น. · ปิดกล้องชั่วคราว",
+              "en": "11:30 AM · Camera Off"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางยาธาตุน้ำขาวขวดเล็กลงบนโต๊ะไม้ไผ่) ไฟแดงดับอยู่ครับ... ผมดูฟุตเทจโดรนแบบซูมแล้ว เมื่อคืนตีสามพี่กนกต้มน้ำขิงให้น้องข้าวปั้นใช่ไหมครับ",
+            "en": "(sets a tiny bottle of stomach tonic on the bamboo table) Red light’s off... I zoomed the drone feed. Kanok brewed ginger broth for Kaopun at 3 AM, didn’t she?"
+          },
+          "who": "host-kritsada",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองขวดยาแล้วเงยหน้ามองกริช) ...แล้วรายการจะตัดสิทธิ์น้องเขาไหม",
+            "en": "(eyes the medicine, then Krit) ...Are you pulling him from the show?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเป็นแค่ท้องอืดกับเพลียแดด หมอบอกกินยาแล้วนอนสามชั่วโมงก็หาย ไม่ต้องคัดออกครับ... แต่เรตติ้งตอนเที่ยงนี้ผมยังต้องการตอนจบเรื่องทัพพีอยู่นะ!",
+            "en": "Just mild cramps and sun fatigue—medic says tonic and a three-hour nap fixes it, no pull needed... though my noon episode still needs a payoff for that ladle!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กริชเลื่อนขวดยาธาตุมาตรงหน้าคุณ ไฟแดงกล้องกำลังจะเปิดในสิบวินาที",
+          "en": "Krit slides the stomach tonic toward you. The red tally light rolls in ten seconds."
+        },
+        "options": [
+          {
+            "id": "take-tonic-honest",
+            "label": {
+              "th": "รับยาไปให้น้องก่อน แล้วหน้ากล้องค่อยเล่าความจริงเรื่องน้ำซุปตีสามแบบอบอุ่น",
+              "en": "Take the medicine to Kaopun, then tell the warm truth of the 3 AM soup on air"
+            },
+            "next": "soup-nap",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้าง) ซีนอบอุ่นก็เรียกน้ำตาคนดูได้เหมือนกันครับ เตรียมรับยาได้เลย!",
+                "en": "(grins) Heartwarming sells tissues too. Take the bottle!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "stage-cooking-show",
+            "label": {
+              "th": "รับยาไปให้น้อง แล้วหน้ากล้องเราจัดฉากให้พี่กนกเปิดคลาสสอนต้มน้ำซุปเอาตัวรอดกลางเกาะ!",
+              "en": "Take the tonic, then turn noon into Kanok’s live island soup-cooking masterclass!"
+            },
+            "next": "soup-nap",
+            "reply": {
+              "say": {
+                "th": "อัจฉริยะ!! สปอนเซอร์บะหมี่ต้องกรี๊ดแน่!",
+                "en": "Genius!! The noodle sponsor will scream with joy!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 4,
+              "shield": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "take-vote-heat",
+            "label": {
+              "th": "ไม่ต้องพูดชื่อข้าวปั้นหน้ากล้องเลย ให้ฉันรับบทตัวร้ายถือทัพพีไปคนเดียวจนจบตอน",
+              "en": "Keep Kaopun off the edit—let me play the lone ladle villain through the vote"
+            },
+            "next": "noon-check",
+            "reply": {
+              "say": {
+                "th": "ยอมสละซีนตัวเองเพื่อเด็กสิบเก้า... เอาเถอะ ผมจัดไฟตัวร้ายให้สุดอลังการเลย!",
+                "en": "Taking the villain edit for a nineteen-year-old... fine, I’ll light you dramatically!"
+              },
+              "who": "host-kritsada",
+              "pose": "neutral"
+            },
+            "change": {
+              "shield": 3,
+              "tv": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "host-kritsada",
+          "believed": {
+            "next": "soup-nap",
+            "reply": {
+              "say": {
+                "th": "ตกลงครับ เดี๋ยวผมให้ทีมหมอแวะดูน้องเงียบๆ หลังจบถ่ายด้วย",
+                "en": "Deal. I’ll have the medic quietly check him right after wrap too."
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 3
+            }
+          },
+          "doubted": {
+            "next": "noon-check",
+            "reply": {
+              "say": {
+                "th": "รับยาไปก่อนครับ แต่หน้ากล้องเที่ยงนี้ผมต้องได้คำตอบชัดๆ นะ",
+                "en": "Take the medicine, and give me a clean answer onstage at noon."
+              },
+              "who": "host-kritsada",
+              "pose": "neutral"
+            },
+            "change": {
+              "tv": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "tonic-bottle",
+          "asset": "prop.pill-bottle",
+          "name": {
+            "th": "ขวดยาธาตุน้ำขาว",
+            "en": "Stomach tonic bottle"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ข้างขวดติดสติกเกอร์พยาบาลเกาะ: 'กินหลังน้ำอุ่น พักในร่มสามชั่วโมง หายขาด'",
+            "en": "Island medic label: 'Take with warm water, three hours shade rest, full recovery'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "soup-nap",
+      "name": {
+        "th": "ซุ้มเปลญวน",
+        "en": "Shade hammock"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเอายาธาตุกับลูกอมขิงมาให้ข้าวปั้น พี่กนกช่วยประคองให้น้องดื่มน้ำอุ่นแล้วเอนลงบนเปลญวนใต้ร่มไม้",
+            "en": "You bring Kaopun the tonic and ginger candy. Kanok helps him sip warm water and settle into a shaded hammock."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(สีหน้าดีขึ้นทันตา) ขอบคุณทุกคนมากครับ... ผมนึกว่าเกมนี้มีแต่คนจ้องหักหลังกันซะอีก",
+            "en": "(colour already returning) Thank you all... I thought this show was only about stabbing backs."
+          },
+          "who": "ally-kaopun",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-kaopun",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรตติ้งก็เรื่องหนึ่ง คนกินข้าวอุ่นก็เรื่องหนึ่งค่ะ นอนพักไปเลย เดี๋ยวพี่กับเพื่อนจัดการเวทีเที่ยงเอง",
+            "en": "Ratings are one thing, hot soup is another. Sleep—we’ll handle the noon stage."
+          },
+          "who": "hr-jinda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              },
+              {
+                "who": "ally-kaopun",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ห่มผ้าคลุมกันแดดให้ข้าวปั้น) หายดีแล้วค่อยมาแกะหอยให้พวกเรากินรอบเย็นนะน้อง",
+            "en": "(tucks a light cloth over Kaopun) Rest up and you can grill shellfish for us tonight."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาปรือ) ตกลงครับพี่... ขอบคุณสำหรับซุปตีสามจริงๆ นะครับ",
+            "en": "(sleepy grin) Deal... and thanks again for the 3 AM soup."
+          },
+          "who": "ally-kaopun",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "fire-ring"
+      }
+    },
+    {
+      "id": "noon-check",
+      "name": {
+        "th": "หม้อใบเดิมก่อนถ่ายสด",
+        "en": "The pot before noon"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "มิ้นท์ล้างทัพพีจนเงาวับวางไว้กลางลาน เสียงนกหวีดเรียกประชุมสภาเกาะดังขึ้น",
+            "en": "Mint polishes the ladle gleaming bright as the camp whistle summons everyone to the council."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าวปั้นได้กินยาแล้วหลับอยู่หลังเต็นท์ค่ะ ลินดาก็ส่งซิกมาแล้วว่าจะช่วยคุมจังหวะให้",
+            "en": "Kaopun took the tonic and is resting behind the tent. Linda signalled she’s backing our play."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝากดูน้องตอนฉันขึ้นเวทีด้วยนะมิ้นท์ อย่าให้โดรนบินเข้าไปใกล้เต็นท์นั้นเด็ดขาด",
+            "en": "Keep an eye on him while I’m onstage, Mint—no drones near that tent."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบผ่านไหล่) พร้อมแสดงบทตัวร้ายหรือยังคะ จอมโจรทัพพี",
+            "en": "(whispers walking past) Ready for your villain close-up, Phantom Ladle?"
+          },
+          "who": "gossip-linda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-linda",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวพี่ถือหม้อเปล่าเดินตามหลังไปเองค่ะ ให้กล้องเห็นเต็มตาเลย",
+            "en": "I’ll march right behind you holding the empty pot for maximum drama."
+          },
+          "who": "hr-jinda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "fire-ring"
+      }
+    },
+    {
+      "id": "tribal-vote",
+      "name": {
+        "th": "สภาเกาะตอนเที่ยง",
+        "en": "Noon island council"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสตูดิโอกลางแจ้งเปิดจ้า กริชยกทัพพีสเตนเลสขึ้นชูเหมือนหลักฐานชิ้นเอก กล้องห้าตัวจับภาพทุกคนรอบกองไฟ",
+            "en": "Outdoor stage lights flare. Krit holds the stainless ladle aloft like Exhibit A while five cameras ring the fire."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "12:00 น. · สภาเกาะร้อยล้าน",
+              "en": "12:00 PM · Island Council"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถึงเวลาเปิดความจริงเรื่องทัพพีตีสามครับ! คุณจะบอกผู้ชมทั้งประเทศว่ายังไง!",
+            "en": "Time for the truth of the 3 AM ladle! What do you tell the nation!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเมื่อคืนที่มีคนบอกว่า \"{lie}\" นั่นคือข้ออ้างก่อนซดหมดหม้อใช่ไหมคะ!",
+            "en": "And last night when somebody claimed \"{lie}\", was that before emptying the pot?!"
+          },
+          "who": "gossip-linda",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันหาเลนส์แบบมืออาชีพ) ก่อนโหวต ขอดูสีหน้าเจ้าของทัพพีก่อนนะคะ!",
+            "en": "(angles cleanly to camera) Before we vote, let’s hear from the owner of the ladle!"
+          },
+          "who": "gossip-linda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-linda",
+                "spot": "right"
+              },
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเย็นถือตะไคร้หนึ่งต้น) พูดเลยค่ะ เดี๋ยวพี่รับมุกต่อเอง",
+            "en": "(calm smile, holding a stalk of lemongrass) Go ahead. I’ll catch your pass."
+          },
+          "who": "hr-jinda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องซูมเข้าใกล้หน้าคุณที่สุดของวัน ข้าวปั้นแอบชะโงกหน้าดูจากหลังต้นไม้",
+          "en": "The camera pushes into your tightest close-up yet. Kaopun peeks from behind a palm."
+        },
+        "options": [
+          {
+            "id": "raise-ladle-secret",
+            "label": {
+              "th": "(ยกทัพพีชูสูง) กองทัพเดินด้วยท้อง ซุปขิงพี่กนกช่วยคนป่วยทั้งเกาะได้!",
+              "en": "(raises the ladle) An army marches on soup—Kanok’s ginger broth heals the island!"
+            },
+            "next": "boat-dock",
+            "reply": {
+              "say": {
+                "th": "(ก้าวออกมากลางเฟรม) สูตรก๋วยเตี๋ยวเรือไม่ใส่พริกค่ะ ต้มให้คนปวดท้องตอนตีสาม อร่อยกว่ามาม่าดิบเยอะ!",
+                "en": "(steps centre) Boat-noodle broth, zero chilli, simmered at 3 AM for a sore stomach!"
+              },
+              "who": "hr-jinda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "shield",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cook-show-finale",
+            "label": {
+              "th": "นี่ไม่ใช่การขโมยเสบียง แต่คือรายการพิเศษ 'ครัวเกาะตีสามกับพี่กนก' ถ่ายฟรีเพื่อสปอนเซอร์!",
+              "en": "Not ration theft—a bonus episode: '3 AM Island Kitchen with Kanok' for the sponsor!"
+            },
+            "next": "boat-dock",
+            "reply": {
+              "say": {
+                "th": "สปอนเซอร์โทรเข้ามาห้องคอนโทรลแล้วครับ! เขาขอซื้อโฆษณาเพิ่มสามเบรก!",
+                "en": "The sponsor just called control! Buying three extra ad breaks!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tv": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "honest-camp-bond",
+            "label": {
+              "th": "เมื่อคืนมีคนไม่สบาย พวกเราแค่ต้มน้ำอุ่นให้กิน ถ้าการดูแลเพื่อนผิดกติกา โหวตฉันออกได้เลย",
+              "en": "Someone was ill last night so we cooked warm soup. If caring breaks the rules, vote me out"
+            },
+            "next": "boat-dock",
+            "reply": {
+              "say": {
+                "th": "(โยนป้ายโหวตทิ้ง) ใครโหวตคนต้มซุปให้เพื่อนออกก็บ้าแล้วค่ะ! งดโหวตรอบนี้!",
+                "en": "(tosses her ballot) Who votes out the soup crew? Skip this vote!"
+              },
+              "who": "gossip-linda",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "villain-exit",
+            "label": {
+              "th": "ใช่ ฉันกินเองหมดหม้อ โหวตฉันออกได้เลย จะได้กลับไปนอนแอร์!",
+              "en": "Yep, ate the whole pot myself. Vote me off so I get air-con!"
+            },
+            "next": "boat-dock",
+            "reply": {
+              "say": {
+                "th": "(อึ้งไปสองวิ) โห ยอมรับแบบไม่แคร์ใครเลย! งั้นนับคะแนนโหวตเลยครับ!",
+                "en": "(stunned two beats) Unapologetic! Count the ballots!"
+              },
+              "who": "host-kritsada",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "shield": -3,
+              "tv": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "host-kritsada",
+          "believed": {
+            "next": "boat-dock",
+            "reply": {
+              "say": {
+                "th": "นี่แหละครับตอนที่ดีที่สุดของซีซัน! ปรบมือให้เกาะร้อยล้านครับ!",
+                "en": "Best episode of the season! Applause for Million-Baht Island!"
+              },
+              "who": "host-kritsada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "shield": 2,
+              "tv": 2
+            }
+          },
+          "doubted": {
+            "next": "boat-dock",
+            "reply": {
+              "say": {
+                "th": "ผู้ชมตัดสินเองทางบ้านได้เลยครับ ส่วนคืนนี้ค่ายเราสงบศึกชั่วคราว!",
+                "en": "Viewers decide at home—truce in camp tonight!"
+              },
+              "who": "host-kritsada",
+              "pose": "neutral"
+            },
+            "change": {
+              "tv": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "vote-urn",
+          "asset": "prop.ballot-box",
+          "name": {
+            "th": "กล่องโหวตกลางกองไฟ",
+            "en": "Campfire ballot box"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้างกล่องมีรอยเขียนปากกาเมจิกจากข้าวปั้น: 'ขอบคุณสำหรับน้ำซุปร้อนๆ นะครับ'",
+            "en": "Kaopun wrote on the side in marker: 'Thank you for the hot soup'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cam-setup",
+      "name": {
+        "th": "ทางเดินเข้าห้องสารภาพบาป",
+        "en": "Walk to the booth"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างเดินไปซุ้มไม้ไผ่ ตากล้องเดินถอยหลังซูมหม้อเปล่าในมือคุณ พี่กนกส่งสายตานิ่งๆ ให้จากหลังเตาไฟ",
+            "en": "On the walk to the bamboo booth, a cameraman backs up zooming on the empty pot. Kanok gives you one steady nod from the fire."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบตอนเดินสวน) อย่าลืมนะว่าไฟแดงติดเมื่อไหร่คือพูดให้คนดูทั้งประเทศฟัง!",
+            "en": "(whispers passing you) Remember—once that red lamp lights, the whole country listens!"
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดหายใจลึก) เข้าใจแล้ว หน้ากล้องเรื่องหนึ่ง หลังค่ายอีกเรื่องหนึ่ง",
+            "en": "(deep breath) Got it. One story for TV, another for camp."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่จดยอดมาม่าไว้ครบแล้วค่ะ ข้างในพูดอะไรก็ได้แต่อย่าหลุดชื่อข้าวปั้นนะ",
+            "en": "I’ve tallied every packet. Say what you must inside, just keep Kaopun out of it."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "confessional-1"
+      }
+    },
+    {
+      "id": "palm-shade",
+      "name": {
+        "th": "ร่มมะพร้าวริมหาด",
+        "en": "Palm-shaded sand"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมทะเลพัดผ่านแนวต้นมะพร้าว ลินดาเดินนำหน้าไปล้างมือเงียบๆ โดยไม่หันมามองกล้อง",
+            "en": "Sea breeze rustles the palms. Linda walks ahead to rinse her hands, ignoring the trailing lens."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินมาสมทบ) ลูกอมขิงนี่ช่วยน้องได้เยอะแน่ เตรียมเข้าห้องสารภาพบาปรอบสองได้เลย!",
+            "en": "(catches up) That ginger candy will help heaps—ready for confessional round two!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลินดาดูแข็งๆ หน้ากล้อง แต่พอนอกไมค์เธอก็ห่วงน้องเหมือนกันนะ",
+            "en": "Linda acts ice-cold on camera, yet off-mic she’s rooting for him too."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนเกาะร้างแบบนี้ ไม่มีใครอยากชนะบนความลำบากของเด็กสิบเก้าหรอกค่ะ",
+            "en": "Out here nobody wants to win off a sick nineteen-year-old."
+          },
+          "who": "ally-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "confessional-2"
+      }
+    },
+    {
+      "id": "fire-ring",
+      "name": {
+        "th": "ลานกองไฟก่อนโหวต",
+        "en": "Gathering at the fire ring"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงกลองเรียกทุกคนเดินมารวมตัวรอบลานกองไฟ ข้าวปั้นโบกมือเล็กๆ จากหลังต้นมะพร้าวแล้วค่อยๆ กลับไปนอนพัก",
+            "en": "Drums summon everyone to the fire ring. Kaopun offers a tiny wave from behind a palm before resting."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมแล้วค่ะ เดี๋ยวพี่ถือต้นตะไคร้ไปยืนข้างๆ เป็นกองหนุน",
+            "en": "Ready. I’ll stand beside you with a stalk of lemongrass as backup."
+          },
+          "who": "hr-jinda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็กไมค์กลางลาน) กล้องหนึ่ง สอง สาม พร้อมนะครับ เดี๋ยวเริ่มถ่ายสภาเกาะในสิบวินาที!",
+            "en": "(checks mic centre stage) Cameras one, two, three set—island council rolling in ten!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กำด้ามทัพพีแน่น) เอาล่ะ มาปิดคดีมาม่าตีสามกันให้จบสวยๆ",
+            "en": "(grips the ladle handle) Time to wrap the 3 AM noodle case cleanly."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "tribal-vote"
+      }
+    },
+    {
+      "id": "boat-dock",
+      "name": {
+        "th": "ท่าเรือข้างค่าย",
+        "en": "Camp jetty"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังการโหวตเสร็จสิ้น ลมบ่ายพัดเอากลิ่นน้ำเค็มและเสียงคลื่นมาถึงลานกองไฟ ข้าวปั้นเดินยิ้มกว้างออกมาจากร่มไม้",
+            "en": "After the final call, the afternoon tide rolls past the jetty as Kaopun steps smiling out of the shade."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สีหน้าน้องกลับมาแดงมีเลือดฝาดแล้วค่ะ ยาธาตุกับซุปขิงได้ผลเกินคาด!",
+            "en": "Colour’s right back in his cheeks—tonic and ginger soup worked magic!"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล้องหลักเก็บภาพครบแล้วครับ มาดูผลสรุปของคืนทัพพีตีสามกัน!",
+            "en": "Main cameras got it all—let’s see how the night of the 3 AM ladle lands!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "host-kritsada",
+    "backdrop": "backdrop.campsite"
+  },
+  "follows": {
+    "story": "s09-flood-wfh-hero",
+    "title": {
+      "th": "ฮีโร่น้ำท่วม ไข้สามสิบเก้า",
+      "en": "The Flood Hero With a Temperature"
+    },
+    "part": 4,
+    "openings": [
+      {
+        "ending": "eighteen-tubs",
+        "title": {
+          "th": "กะละมังสิบแปดใบ",
+          "en": "Eighteen Washtubs"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คลิปขบวนกะละมังสิบแปดใบลอยเข้าออฟฟิศดังข้ามคืน รายการเกาะร้อยล้านรีบส่งตั๋วเชิญคุณ มิ้นท์ และพี่กนกลงเรือทันที คืนที่เก้า เสบียงก็หมดพอดี",
+              "en": "The viral clip of eighteen washtubs floating to the office landed you, Mint, and Kanok straight onto Million-Baht Island. By night nine, rations are gone."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "same-here",
+        "title": {
+          "th": "เราก็เหมือนกัน",
+          "en": "Same Here"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "กระแส 'เราก็เหมือนกัน' ทำให้คุณ พี่กนก และมิ้นท์ถูกเชิญไปออกเรียลลิตี้เอาตัวรอดในฐานะทีมจริงใจที่สุดของปี คืนที่เก้า โดรนก็จับภาพทัพพีในมือคุณพอดี",
+              "en": "The 'Same Here' wave got you, Kanok, and Mint cast as the year’s most honest team. On night nine, a drone spots a ladle in your hand."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "really-ill",
+        "title": {
+          "th": "สามสิบเก้าจุดสอง",
+          "en": "Thirty-Nine Point Two"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "พอหายไข้สามสิบเก้าจุดสอง คุณก็ถูกชวนลงเกาะร้อยล้านพร้อมพี่กนกกับมิ้นท์ คราวนี้คุณรู้ดีที่สุดว่าอาการแอบป่วยมันทรมานแค่ไหน",
+              "en": "Once your 39.2 fever broke, Million-Baht Island invited you, Kanok, and Mint aboard. This time you know better than anyone what hiding a fever feels like."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "statue",
+        "title": {
+          "th": "อนุสาวรีย์ผู้แบกช้าง",
+          "en": "The Hero Who Carried the Elephant"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากอนุสาวรีย์ผู้แบกช้างกลายเป็นแลนด์มาร์ก รายการเกาะร้อยล้านก็เชิญตัวจริงอย่างคุณ พี่กนก และมิ้นท์มาพิสูจน์ฝีมือเอาตัวรอดกลางทะเล",
+              "en": "After the elephant-hero statue went famous, Million-Baht Island summoned you, Kanok, and Mint to test real survival skills."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "action",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "perfectly-fine",
+        "title": {
+          "th": "สบายดีมาก",
+          "en": "Perfectly Fine"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คลิปเก้าล้านวิวจากวันน้ำท่วมพาคุณ มิ้นท์ และพี่กนกมาถึงเกาะร้างในฐานะแขกรับเชิญพิเศษ แต่คืนที่เก้าเสบียงหม้อสุดท้ายดันหายไปตอนตีสาม",
+              "en": "Nine million views from the flood brought you, Mint, and Kanok to a desert island—where the last pot of noodles vanished at 3 AM."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "วันที่เก้าบนเกาะร้อยล้าน เช้านี้ค่ายเงียบผิดปกติ เพราะหม้อมาม่าเสบียงฉุกเฉินว่างเปล่า และโดรนบันทึกเงาคุณถือทัพพีไว้เต็มจอ",
+              "en": "Day 9 on Million-Baht Island. Camp is eerily quiet: the emergency noodle pot is empty, and the drone caught you holding the ladle."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "tense",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "boat-repaired",
+      "title": {
+        "th": "น้ำซุปตีสามกับเรือสีฟ้า",
+        "en": "3 AM Soup and the Blue Boat"
+      },
+      "text": {
+        "th": "ตอน 'ทัพพีตีสาม' ทำเรตติ้งสูงสุดของซีซัน ข้าวปั้นหายดีภายในบ่ายวันนั้นและอยู่ครบจนวันศุกร์ได้เบี้ยเลี้ยงซ่อมเรือให้พ่อครบทุกบาท แถมผู้ชมทางบ้านแห่ไปอุดหนุนร้านก๋วยเตี๋ยวเรือพี่กนกจนคิวยาวออกถนน เดือนต่อมาข้าวปั้นส่งรูปเรือสีฟ้าลำใหม่ที่ข้างกราบเรือเขียนชื่อว่า 'เรือทัพพี'",
+        "en": "'The 3 AM Ladle' breaks season ratings. Kaopun recovers by afternoon, makes Friday, and repairs his father’s fishing boat in full. Fans queue down the block at Kanok’s noodle shop. Next month Kaopun sends a photo of the freshly painted blue boat, named 'The Ladle' along the bow."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูรูปเรือสีฟ้า) พ่อผมตั้งชื่อเรือให้เลยครับ พี่กนกกับพี่มาลงเรือฟรีตลอดชีวิต!",
+            "en": "(holds up the blue-boat photo) Dad named the boat himself! Free rides for life!"
+          },
+          "who": "ally-kaopun",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-kaopun",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวพี่เอาหม้อก๋วยเตี๋ยวเรือลงไปขายบนเรือด้วยเลยค่ะ ท่าจะขายดี",
+            "en": "I’ll bring my noodle pot right onto that boat. Guaranteed hit."
+          },
+          "who": "hr-jinda",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["raise-ladle-secret"]
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "no-vote-night",
+      "title": {
+        "th": "คืนที่ไม่มีใครโดนโหวตออก",
+        "en": "The Night Nobody Went Home"
+      },
+      "text": {
+        "th": "เป็นครั้งแรกในประวัติศาสตร์เกาะร้อยล้านที่ทั้งค่ายพร้อมใจกันโยนป้ายโหวตทิ้ง ข้าวปั้นได้พักจนหายสนิท ลินดาแบ่งลูกอมขิงให้ทั้งค่าย และกริชประกาศเพิ่มเสบียงน้ำซุปอุ่นให้ทุกคนทุกคืนจนจบซีซัน",
+        "en": "For the first time in Million-Baht Island history, the whole camp tosses its ballots. Kaopun recovers completely, Linda shares ginger candy around the fire, and Krit adds nightly warm soup to camp rations."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าเอาไปบอกใครนะว่าฉันร้องไห้ตอนถ่ายตอนนี้น่ะ เสียลุคตัวร้ายหมด",
+            "en": "Tell nobody I cried during this episode. Ruins my villain brand."
+          },
+          "who": "gossip-linda",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-linda",
+                "spot": "right"
+              },
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช้าไปแล้วลินดา ตากล้องซูมหน้าเธอเต็มจอเลยเมื่อกี้",
+            "en": "Too late, Linda—camera had you in full close-up."
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["honest-camp-bond"]
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "island-kitchen",
+      "title": {
+        "th": "ครัวเกาะตีสาม",
+        "en": "3 AM Island Kitchen"
+      },
+      "text": {
+        "th": "สปอนเซอร์บะหมี่ถูกใจมุก 'ครัวเกาะตีสาม' จนขอเปิดช่วงพิเศษให้พี่กนกสอนต้มมาม่าสมุนไพรทุกวันศุกร์ ส่วนคุณได้ตำแหน่งผู้ช่วยถือทัพพีประจำรายการ เรตติ้งดีจนกริชแทบไม่ต้องหาดราม่าปลอมอีกเลย",
+        "en": "The noodle sponsor loves '3 AM Island Kitchen' so much they spin off a weekly cooking slot for Kanok with you as official ladle assistant. Ratings soar so high Krit stops manufacturing drama altogether."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ต้อนรับสู่ครัวเกาะตีสามครับ! วันนี้เชฟกนกมีสูตรซุปขิงไล่ไข้!",
+            "en": "Welcome to 3 AM Island Kitchen! Today Chef Kanok brews fever-beating ginger broth!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "host-kritsada",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอดับไฟสปอตไลต์ลงหน่อยได้ไหมคะ น้ำซุปเดือดเร็วเกินไป",
+            "en": "Could we dim one spotlight? The broth is boiling too fast."
+          },
+          "who": "hr-jinda",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hr-jinda",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cook-show-finale"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "phantom-ladle",
+      "title": {
+        "th": "ตำนานจอมโจรทัพพี",
+        "en": "Legend of the Phantom Ladle"
+      },
+      "text": {
+        "th": "คุณคุมซีนหน้ากล้องได้มันส์จนแฟนคลับตั้งฉายา 'จอมโจรทัพพี' ให้ติดเทรนด์อันดับหนึ่งทั้งสัปดาห์ ข้าวปั้นรอดอยู่ต่อสบายๆ ส่วนคุณได้ขายทัพพีลายเซ็นออนไลน์หมดเกลี้ยงห้าร้อยอันในสิบนาที",
+        "en": "Your confessional performance trends number one all week as the 'Phantom Ladle.' Kaopun stays safely in camp, and signed ladles sell out five hundred units online in ten minutes."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คนสั่งซื้อทัพพีลายเซ็นคุณเพิ่มอีกสองร้อยอันแล้วค่ะพี่ จะให้เซ็นถึงเช้าไหม",
+            "en": "Two hundred more orders for signed ladles! Planning to sign till dawn?"
+          },
+          "who": "ally-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-mint",
+                "spot": "left"
+              },
+              {
+                "who": "host-kritsada",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซีซันหน้ากลับมาเป็นกรรมการทัพพีด้วยนะครับ!",
+            "en": "Come back next season as guest Ladle Judge!"
+          },
+          "who": "host-kritsada",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "tv",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "boat-home",
+      "title": {
+        "th": "เรือกลับฝั่งบ่ายสอง",
+        "en": "The 2 PM Ferry Home"
+      },
+      "text": {
+        "th": "คุณยอมรับบทตัวร้ายแล้วถูกโหวตออกตามแผน เรือสปีดโบ๊ตพาคุณกลับฝั่งตอนบ่ายสองอย่างเงียบๆ ข้าวปั้นรอดอยู่ต่อถึงวันศุกร์ได้เงินซ่อมเรือครบ แต่ทั้งประเทศจำคุณในฐานะคนที่แอบกินมาม่าหกซองตอนตีสามคนเดียว",
+        "en": "You take the villain vote and ride the 2 PM speedboat back to shore. Kaopun survives to Friday and fixes his dad’s boat—while the entire country remembers you as the person who secretly ate six packs of noodles at 3 AM."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองเกาะที่เล็กลงเรื่อยๆ จากท้ายเรือ) อย่างน้อยเรือสีฟ้าลำนั้นก็ได้ซ่อมล่ะนะ",
+            "en": "(watches the island shrink off the stern) At least that blue boat gets fixed."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้ามือถือตอนเรือถึงฝั่ง) ขอบคุณมากครับพี่ ผมจะเลี้ยงก๋วยเตี๋ยวพี่ทั้งปีเลย!",
+            "en": "(texts as you dock) Thank you so much—noodles on me all year!"
+          },
+          "who": "ally-kaopun",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.campsite"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ทัพพี",
+        "en": "ladle"
+      },
+      {
+        "th": "มาม่า",
+        "en": "noodles"
+      },
+      {
+        "th": "น้ำซุป",
+        "en": "broth"
+      },
+      {
+        "th": "โดรน",
+        "en": "drone"
+      },
+      {
+        "th": "เกาะ",
+        "en": "island"
+      },
+      {
+        "th": "ห้องสารภาพบาป",
+        "en": "confessional"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "วางยา",
+        "en": "poison"
+      },
+      {
+        "th": "ฆ่า",
+        "en": "kill"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "boat-repaired": {
+      "th": "รับยาจากกริชแบบตรงไปตรงมา แล้วชูทัพพีเล่าเรื่องน้ำซุปพี่กนกกลางสภาเกาะ",
+      "en": "Take the tonic honestly from Krit and raise Kanok’s broth story at council"
+    },
+    "no-vote-night": {
+      "th": "ปกป้องข้าวปั้นด้วยความจริงใจจนทั้งค่ายยอมวางแผนหักหลังลง",
+      "en": "Protect Kaopun honestly until the whole camp drops the backstabbing"
+    },
+    "island-kitchen": {
+      "th": "พลิกคดีขโมยเสบียงให้เป็นรายการทำอาหารกลางเกาะ",
+      "en": "Spin the ration mystery into a live island cooking special"
+    },
+    "phantom-ladle": {
+      "th": "คุมเกมห้องสารภาพบาปให้สุดทางจนกลายเป็นตำนานหน้าจอ",
+      "en": "Own the confessional camera all the way into reality-TV legend"
+    },
+    "boat-home": {
+      "th": "ยอมรับผิดแทนแบบไม่แก้ต่างจนถูกโหวตออก",
+      "en": "Take the full villain blame alone and sail off the island"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-survival-fire-lighter",
+    "line": {
+      "th": "กลับจากเกาะร้างไม่ทันไร ทีมสารคดีก็ชวนไปค่ายเอาตัวรอดกลางป่าอีกงาน คราวนี้จุดไฟด้วยไม้ไผ่ แต่ไฟแช็กสีชมพูดันร่วงต่อหน้ากล้อง",
+      "en": "Barely back from the island, a wilderness crew casts you to spark fire from bamboo—until a neon pink lighter drops on camera"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-mint",
+      "ask": {
+        "th": "เมื่อคืนก่อนนอนเห็นยืนเฝ้าหม้อข้างกองไฟ ทำอะไรอยู่",
+        "en": "Saw you guarding the pot by the fire last night. What were you doing?"
+      },
+      "ideas": [
+        {
+          "th": "ต้มน้ำอุ่นไล่ยุง",
+          "en": "boiling water to chase mosquitoes"
+        },
+        {
+          "th": "เช็กว่าฟืนยังไม่มอด",
+          "en": "checking the embers"
+        },
+        {
+          "th": "แอบชิมน้ำซุปดูว่าเค็มไหม",
+          "en": "tasting the broth for salt"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -1,0 +1,2396 @@
+{
+  "title": {
+    "th": "เตียงล่างหมายเลขยี่สิบสาม",
+    "en": "Lower Berth Twenty-Three"
+  },
+  "tagline": {
+    "th": "เผลอหลับผิดเตียงบนรถนอนขบวนเหนือ จนต้องจับทั้งตู้สลับเตียงเป็นจิ๊กซอว์กลางดึก",
+    "en": "You napped in the wrong sleeper bunk—triggering a midnight carriage-wide bunk swap"
+  },
+  "synopsis": {
+    "th": "รถนอนขบวนเหนือไปเชียงใหม่ คุณเผลอนอนเตียงล่าง 23 ของป้าแต๋วจนต้องเจรจาสลับเตียงทั้งตู้ ก่อนจะรู้ว่าทำไมข้าวผัดในมือป้าถึงมีช้อนสองคันเสมอ",
+    "en": "Northern sleeper to Chiang Mai: you dozed off in Auntie Taew’s Lower Berth 23. Trading bunks across the coach reveals why her fried-rice box always packs two spoons."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "auntie-taew",
+      "name": {
+        "th": "ป้าแต๋ว เตียงล่าง",
+        "en": "Auntie Taew"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ผู้โดยสารขาประจำขบวนเหนือ ถือกล่องข้าวผัดปูใบใหญ่และหวงเตียงล่างหมายเลข 23 สุดชีวิต",
+        "en": "Northern-line regular clutching a large crab fried-rice box, fiercely guarding Lower 23"
+      },
+      "secret": {
+        "th": "จองเตียงล่าง 23 มาตลอดยี่สิบปีให้สามีที่เข่าไม่ดี แม้ตอนนี้แกต้องเดินทางคนเดียวแล้วก็ตาม",
+        "en": "Booked Lower 23 for twenty years for her husband’s bad knees—still books it even travelling alone"
+      }
+    },
+    {
+      "id": "ally-nui",
+      "name": {
+        "th": "หนุ่ย ง่วงตลอดกาล",
+        "en": "Sleepy Nui"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "เพื่อนร่วมทริปที่หลับได้ทุกที่แม้แต่ยืนรอขึ้นรถไฟ ทำตั๋วเตียงตัวเองสลับกับคุณตั้งแต่สถานีกลาง",
+        "en": "Travel buddy who sleeps standing up—mixed up your tickets back at the main station"
+      },
+      "secret": {
+        "th": "แอบจองเตียงล่าง 21 ติดปลั๊กไฟไว้ให้คุณแต่จำเลขผิดเอง",
+        "en": "Booked Lower 21 with a power socket for you then misread the ticket"
+      }
+    },
+    {
+      "id": "gossip-mai",
+      "name": {
+        "th": "ไหม แบกเป้",
+        "en": "Mai the Backpacker"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "สาวนักเดินทางเตียงข้างๆ ที่ชอบสอดรู้และช่วยเจรจาแลกเตียงทั้งตู้เหมือนตลาดหุ้น",
+        "en": "Energetic backpacker trading sleeper berths up and down the aisle like a stockbroker"
+      },
+      "secret": {
+        "th": "อยากแลกไปเตียง 25 เพื่อจะได้นั่งใกล้หน้าต่างถ่ายรูปแสงเช้า",
+        "en": "Desperate to trade into Berth 25 for sunrise window photos"
+      }
+    },
+    {
+      "id": "conductor-sorn",
+      "name": {
+        "th": "นายตรวจศร ขบวนเหนือ",
+        "en": "Conductor Sorn"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "นายตรวจรถไฟใจดีแต่เป๊ะกฎ เดินถือที่เจาะตั๋วตรวจทุกเตียงก่อนรถออกจากอยุธยา",
+        "en": "Kind but by-the-book ticket inspector checking every berth before Ayutthaya"
+      },
+      "secret": {
+        "th": "จำป้าแต๋วกับสามีได้ตั้งแต่สิบปีก่อนเลยแอบกันเตียง 23 ไว้ให้แกทุกทริป",
+        "en": "Remembers Taew and her husband from ten years back and silently looks out for her"
+      }
+    },
+    {
+      "id": "student-pim",
+      "name": {
+        "th": "พิมพ์ นิสิตกลับบ้าน",
+        "en": "Pim Heading Home"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "นิสิตปีสามที่หอบปลั๊กพ่วงกับหนังสือสอบขึ้นเตียงบน 24 ยอมสลับเตียงถ้าได้เตียงใกล้ปลั๊ก",
+        "en": "Junior student juggling exam notes and a power strip on Upper 24, happy to swap for an outlet"
+      },
+      "secret": {
+        "th": "ไม่ได้กินข้าวเย็นตั้งแต่เย็นเพราะรีบวิ่งขึ้นรถไฟแทบไม่ทัน",
+        "en": "Missed dinner sprinting onto the platform with seconds to spare"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "deal",
+      "label": {
+        "th": "สลับเตียงทั้งตู้",
+        "en": "Carriage barter"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อเจรจาสลับเตียงแบบโดมิโนให้ทั้งตู้ลงตัวได้",
+        "en": "Rises when you pull off the carriage-wide bunk domino trade"
+      }
+    },
+    {
+      "id": "taew",
+      "label": {
+        "th": "เข้าใจหัวใจป้าแต๋ว",
+        "en": "Warmth with Taew"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสังเกตเห็นและดูแลความรู้สึกของป้าแต๋วอย่างอ่อนโยน",
+        "en": "Rises when you notice and honour Auntie Taew’s quiet ritual"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "curtain-yank",
+      "name": {
+        "th": "ม่านเตียง 23 ถูกกระชากออก",
+        "en": "Curtain 23 yanked open"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "รถไฟขบวนด่วนพิเศษออกจากชานชาลาพอดี คุณเพิ่งซุกตัวห่มผ้าห่มสีขาวบนเตียงล่าง 23 อย่างฟิน—ก่อนที่ผ้าม่านสีน้ำเงินจะถูกกระชากเปิดพรึ่บพร้อมกลิ่นข้าวผัดปูหอมกรุ่น!",
+            "en": "The northern express pulls out smoothly. You snuggle happily under the crisp blanket of Lower 23—until the blue curtain whips open alongside the scent of crab fried rice!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "22:15 น. · ตู้นอนคันที่ 8 · เตียงล่าง 23",
+              "en": "10:15 PM · Coach 8 · Lower 23"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนถือกล่องข้าวผัดปูใบเบ้อเริ่ม มองตั๋วในมือสลับกับหน้าคุณ) หนูจ๊ะ... เตียงล่าง 23 นี่ป้าจองตั้งแต่วันแรกที่เปิดขายนะจ๊ะ ลุกเลยลูก!",
+            "en": "(grips a giant fried-rice box, eyeing her ticket) Excuse me, dear—I booked Lower 23 the minute sales opened. Up you get!"
+          },
+          "who": "auntie-taew",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "auntie-taew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกหัวห้อยลงมาจากเตียงบน 23 ตาปรือแทบปิด) อ้าว... โทษทีเพื่อน ตั๋วแกมันเตียงบน 24 ส่วนฉันก็ปีนผิดเตียงเหมือนกัน...",
+            "en": "(dangles half-asleep from Upper 23) Oh... my bad. Your ticket’s Upper 24—and I climbed the wrong bunk too..."
+          },
+          "who": "ally-nui",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nui",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หน้าจากเตียงฝั่งตรงข้ามอย่างตื่นเต้น) เดี๋ยวนะ! ถ้าน้องคนนี้สลับไปเตียง 21 แล้วยกเตียง 25 ให้ฉัน เราก็สลับกันครบทั้งหกเตียงเลยนะ!",
+            "en": "(pops out across the aisle beaming) Hold on! If you swap to 21 and I get 25, all six bunks trade clean!"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงที่เจาะตั๋วดังกริ๊กมาจากต้นตู้) เตรียมตรวจตั๋วตู้นอนคันที่แปดครับ ทุกท่านกลับเข้าเตียงตามหมายเลขด้วยครับ!",
+            "en": "(ticket punch clicks down the aisle) Ticket check for Coach Eight! Everyone in their assigned berth please!"
+          },
+          "who": "conductor-sorn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าแต๋วยืนถือกล่องข้าวผัดปูรออยู่ นายตรวจศรเดินใกล้เข้ามาทุกที คุณจะเริ่มแก้เกมยังไง",
+          "en": "Auntie Taew stands waiting with her fried rice while Conductor Sorn approaches. Your opening move?"
+        },
+        "options": [
+          {
+            "id": "jump-up-polite",
+            "label": {
+              "th": "(ดีดตัวลุกพับผ้าห่มคืน) ขอโทษป้าแต๋วด้วย หลับผิดเตียงเอง เชิญป้านอนเตียงล่างได้เลย!",
+              "en": "(springs up, folding the blanket) So sorry Auntie—wrong bunk! Lower 23 is yours!"
+            },
+            "next": "fork-aisle-trade",
+            "reply": {
+              "say": {
+                "th": "(สีหน้าคลายความดุลงทันที) เออ ค่อยน่ารักหน่อยลูก... เดี๋ยวป้าช่วยดูให้ว่าเตียงจริงหนูอยู่ตรงไหน",
+                "en": "(expression softens instantly) Well, polite at least... let’s check where your real bunk is."
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "pitch-domino-swap",
+            "label": {
+              "th": "อย่าเพิ่งลุกหมด! แผนสลับสี่ทอด ป้าได้เตียงล่าง ไหมได้วิวหน้าต่าง พิมพ์ได้ปลั๊กไฟ!",
+              "en": "Wait—four-way swap: Auntie keeps Lower 23, Mai gets window, Pim gets an outlet!"
+            },
+            "next": "fork-broker-map",
+            "reply": {
+              "say": {
+                "th": "เอาเลย! ฉันพร้อมเป็นนายหน้าแลกเตียงประจำขบวนเหนือแล้ว!",
+                "en": "Yes!! Official northern-line bunk broker reporting for duty!"
+              },
+              "who": "gossip-mai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bluff-train-sway",
+            "label": {
+              "th": "รถไฟมันโยกแรงจนฉันกลิ้งตกลงมาจากเตียงบนพอดีเลยป้า แรงโน้มถ่วงล้วนๆ!",
+              "en": "The carriage jolted so hard I rolled straight down from the upper bunk—pure gravity!"
+            },
+            "next": "fork-broker-map",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะหึๆ) กลิ้งตกยังไงให้ห่มผ้าเรียบร้อยแถมถอดรองเท้าเรียงไว้ใต้เตียงจ๊ะลูก!",
+                "en": "(chuckles dryly) Rolled down neatly tucked under a blanket with your shoes lined up?"
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 2,
+              "taew": 1
+            },
+            "tone": "bluff"
+          }
+        ],
+        "say": {
+          "to": "auntie-taew",
+          "believed": {
+            "next": "fork-aisle-trade",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไรลูก ลุกมานั่งขอบเตียงคุยกันก่อนก็ได้ นายตรวจยังไม่ถึง",
+                "en": "No harm done, sit by the edge a second while we sort tickets."
+              },
+              "who": "auntie-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "taew": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-broker-map",
+            "reply": {
+              "say": {
+                "th": "จะสลับกันทั้งตู้ก็เชิญเลยลูก แต่เตียงล่าง 23 ของป้าห้ามแตะเด็ดขาดนะ!",
+                "en": "Trade the whole coach if you like—just nobody touches Lower 23!"
+              },
+              "who": "auntie-taew",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "deal": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "fried-rice-box",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "กล่องข้าวผัดปูใบใหญ่ของป้าแต๋ว",
+            "en": "Auntie Taew’s large fried-rice box"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้างในเป็นข้าวผัดปูหอมฉุยปริมาณสำหรับสองคน และมัดช้อนพลาสติกติดฝาไว้สองคันเสมอทั้งที่ป้ามาคนเดียว",
+            "en": "Generous portion of crab fried rice for two, with TWO plastic spoons taped to the lid even though she rides solo"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-aisle-trade",
+      "name": {
+        "th": "วงเจรจากลางทางเดิน",
+        "en": "Aisle-side negotiation"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณก้าวออกมายืนกลางทางเดินแคบๆ พิมพ์ชะโงกหน้าลงมาจากเตียงบน 24 พร้อมสายชาร์จมือถือที่สั้นเกินกว่าจะเอื้อมถึงปลั๊กไฟ",
+            "en": "Stepping into the narrow aisle, you spot student Pim leaning off Upper 24 dangling a phone charger inches short of the outlet."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "พี่คะ ถ้าเตียงบน 23 ของเพื่อนพี่อยู่ใกล้ปลั๊กไฟ หนูขอแลกเตียง 24 ได้ไหมคะ คืนนี้ต้องส่งรายงานก่อนเที่ยงคืน!",
+            "en": "Hey, if your buddy’s Upper 23 reaches that socket, can we swap? Paper due at midnight!"
+          },
+          "who": "student-pim",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าทั้งที่ตายังปิด) แลกเลยน้อง... ขอแค่มีหมอนฉันนอนได้ทุกเลข...",
+            "en": "(nods eyes still shut) Trade away... just leave me a pillow..."
+          },
+          "who": "ally-nui",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nui",
+                "spot": "right"
+              },
+              {
+                "who": "student-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กางตั๋วสี่ใบเรียงกันในมือ) งั้นเหลือแค่หาเตียงที่ลงตัวให้ครบทุกคนก่อนนายตรวจศรมาถึง!",
+            "en": "(fans four tickets in hand) Now just fit the rest of the puzzle before Conductor Sorn arrives!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bunk-puzzle"
+      }
+    },
+    {
+      "id": "fork-broker-map",
+      "name": {
+        "th": "ตลาดหุ้นเตียงนอน",
+        "en": "The sleeper-berth exchange"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ไหมหยิบปากกาเคมีมาวาดแผนผังเตียง 21 ถึง 26 ลงบนหลังถุงขนมเหมือนวางแผนปล้นธนาคาร ทั้งตู้เริ่มยื่นหน้ามาร่วมวงอย่างสนุกสนาน",
+            "en": "Mai sketches Berths 21–26 on a snack wrapper like a heist map as half the carriage leans out to join the trade."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"]
+          }
+        },
+        {
+          "say": {
+            "th": "ฟังนะทุกคน! หนุ่ยไปเตียงบน 26 พิมพ์ลงมาติดปลั๊ก 21 ฉันขยับไป 25 วิวสวย ส่วนป้าแต๋วยึดเตียงล่าง 23 มั่นคงดุจขุนเขา!",
+            "en": "Listen up! Nui takes Upper 26, Pim grabs outlet 21, I slide to sunrise 25, and Auntie Taew reigns supreme on Lower 23!"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาเป็นประกายจากเตียงบน) จริงเหรอคะ! ถ้าได้ปลั๊กไฟ 21 หนูส่งงานทันแน่นอน ขอบคุณมากค่ะ!",
+            "en": "(lights up from above) Really?! Outlet 21 saves my term paper—thank you!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่เรากำลังนั่งรถไฟหรือจัดโต๊ะจีนกันแน่เนี่ย ทุกคนขยับกระเป๋าก่อนนายตรวจมาเร็ว!",
+            "en": "Is this a sleeper train or a wedding seating chart? Move bags before the inspector hits!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bunk-puzzle"
+      }
+    },
+    {
+      "id": "bunk-puzzle",
+      "name": {
+        "th": "ขบวนย้ายกระเป๋ากลางดึก",
+        "en": "Midnight luggage shuffle"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "กระเป๋าเดินทางห้าใบ หมอนสามใบ และพัดลมพกพาถูกส่งต่อข้ามทางเดินอย่างเงียบเชียบ ป้าแต๋วมองเด็กๆ วุ่นวายสลับเตียงด้วยแววตาเอ็นดูขึ้นเรื่อยๆ",
+            "en": "Five suitcases, three pillows, and a mini-fan pass silently across the aisle as Auntie Taew watches the young crowd with growing amusement."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกล่องข้าวผัดปูลงบนโต๊ะพับข้างหน้าต่าง) พวกหนูนี่ตลกดีนะ สลับกันวุ่นวายทั้งตู้แต่ไม่มีใครทะเลาะกันสักคำ",
+            "en": "(sets her fried-rice box on the fold-out window tray) Funny bunch—swapping half the coach without a single cross word."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างคุณพลางชี้ที่ฝากล่องข้าวผัดปู) ...เฮ้ย สังเกตไหม ป้าแต๋วมาคนเดียวแต่ในกล่องมีช้อนสองคันทุกทริปเลยนะ",
+            "en": "(whispers nodding toward the food tray) ...Notice Auntie Taew rides alone, yet she always brings two spoons?"
+          },
+          "who": "gossip-mai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              },
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นายตรวจศรเดินมาหยุดหน้าเตียง 23 พอดี) ถึงคิวแถวนี้แล้วครับ—อ้าว ป้าแต๋ว! สวัสดีครับ รอบนี้ไปเยี่ยมหลานที่เชียงใหม่อีกแล้วเหรอครับ",
+            "en": "(Conductor Sorn arrives at Berth 23) Ticket check—oh, Auntie Taew! Visiting the grandkids in Chiang Mai again?"
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "inspector-stop"
+      }
+    },
+    {
+      "id": "inspector-stop",
+      "name": {
+        "th": "ด่านตรวจตั๋วกลางตู้",
+        "en": "Ticket check mid-aisle"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "นายตรวจศรยกแว่นขึ้นส่องตั๋วห้าใบที่ชื่อไม่ตรงเตียงสักใบเดียว ยกเว้นป้าแต๋วที่นั่งเตียงล่าง 23 ตรงเป๊ะ",
+            "en": "Conductor Sorn raises his glasses over five tickets where not a single passenger sits in their printed berth—save Auntie Taew in Lower 23."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "22:35 น. · นายตรวจตรวจตั๋ว",
+              "en": "10:35 PM · Ticket Inspection"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขมวดคิ้วนิดๆ พลางเคาะที่เจาะตั๋ว) เดี๋ยวนะครับ... ทำไมเลขเตียงของสี่คนนี้ไม่ตรงกับตั๋วสักคนเลยล่ะครับ ถ้าสลับกันเองเดี๋ยวตอนลงสถานีลำปางผมปลุกผิดคนนะ!",
+            "en": "(taps his ticket punch, frowning slightly) Hold on... why do four berths not match their stubs? If I wake the wrong bunk at Lampang there’ll be chaos!"
+          },
+          "who": "conductor-sorn",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่สถานีกลางยังบอกหนุ่ยว่าแค่ \"{lie}\" แล้วสุดท้ายก็ดันมานอนเตียงล่าง 23 ของป้าแต๋วเฉยเลย!",
+            "en": "At the terminal you told Nui \"{lie}\", yet somehow ended up curled in Auntie Taew’s Lower 23!"
+          },
+          "who": "gossip-mai",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หน้าซีดรีบกอดแล็ปท็อปแน่น) ขอโทษค่ะนายตรวจ หนูแค่อยากได้ปลั๊กไฟส่งงานก่อนเที่ยงคืน...",
+            "en": "(clutches her laptop nervously) Sorry Inspector, I just needed an outlet before midnight..."
+          },
+          "who": "student-pim",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "right"
+              },
+              {
+                "who": "conductor-sorn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตาละเมอจากเตียง 26) ...ลงเชียงใหม่ครับ... ปลุกตอนเช้าเลยครับ...",
+            "en": "(sleep-talking from Berth 26) ...Chiang Mai... wake me at sunrise..."
+          },
+          "who": "ally-nui",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองนายตรวจศรแล้วยิ้มอ่อนโยน) ศรจ๊ะ อย่าดุเด็กๆ เลย คืนนี้ทุกคนลงเชียงใหม่ปลายทางเหมือนกันหมด ป้ารับรองให้เอง",
+            "en": "(smiles gently at Sorn) Easy on them, Sorn. Everyone rides all the way to Chiang Mai—I’ll vouch for them."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นายตรวจศรกำลังชั่งใจว่าจะให้ทุกคนย้ายกลับเตียงเดิมไหม",
+          "en": "Conductor Sorn weighs making everyone haul their bags back."
+        },
+        "options": [
+          {
+            "id": "hand-neat-chart",
+            "label": {
+              "th": "ยื่นผังสลับเตียงที่จดชื่อกับสถานีลงให้ครบทุกเตียง รับรองนายตรวจปลุกไม่ผิดคนแน่นอน!",
+              "en": "Hand Sorn our tidy swap chart listing every name and stop so nobody misses their station!"
+            },
+            "next": "fork-dining-car",
+            "reply": {
+              "say": {
+                "th": "(รับกระดาษมาดูแล้วหลุดยิ้ม) เขียนละเอียดกว่าบัญชีผมอีกนะครับ! โอเค อนุโลมให้หนึ่งคืน!",
+                "en": "(reads the wrapper and chuckles) Neater than my own manifest! Approved for tonight!"
+              },
+              "who": "conductor-sorn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "stay-by-taew",
+            "label": {
+              "th": "ย้ายกลับได้นะ แต่วันนี้ขอช่วยยกกระเป๋าและนั่งคุยเป็นเพื่อนป้าแต๋วสักครู่ก่อนได้ไหม",
+              "en": "Happy to move back if needed—just let me sit and chat with Auntie Taew first"
+            },
+            "next": "fork-taew-story",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาหยีตบเบาะข้างตัว) นายตรวจอนุญาตแล้วล่ะ นั่งคุยกับป้าสักแป๊บสิลูก",
+                "en": "(pats the edge of her seat warmly) Sorn’s letting it slide—sit with me a bit, dear."
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "offer-pim-snack",
+            "label": {
+              "th": "น้องพิมพ์ยังไม่ได้กินข้าวเลย ถ้าให้นั่งต่อ พวกเราจะช่วยกันดูแลตู้ 8 ให้เงียบกริบ!",
+              "en": "Look, Pim missed dinner—let us keep these bunks and Coach 8 stays quieter than a library!"
+            },
+            "next": "fork-dining-car",
+            "reply": {
+              "say": {
+                "th": "เอาเถอะครับ เห็นแก่นิสิตปั่นรายงานกับป้าแต๋วนะครับ อย่าเสียงดังรบกวนเตียงอื่นล่ะ",
+                "en": "Fine—for the student and Auntie Taew. Keep voices low."
+              },
+              "who": "conductor-sorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "deal": 2,
+              "taew": 2
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "conductor-sorn",
+          "believed": {
+            "next": "fork-taew-story",
+            "reply": {
+              "say": {
+                "th": "เรียบร้อยครับทุกเตียง ราตรีสวัสดิ์และเดินทางปลอดภัยนะครับ!",
+                "en": "All punched and logged. Smooth ride and goodnight!"
+              },
+              "who": "conductor-sorn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 2,
+              "taew": 1
+            }
+          },
+          "doubted": {
+            "next": "fork-dining-car",
+            "reply": {
+              "say": {
+                "th": "ผมให้เวลาสิบนาทีจัดของให้เรียบร้อยนะครับ แล้วจะเดินกลับมาเช็กอีกรอบ!",
+                "en": "Ten minutes to settle every bag—I’ll check back once more!"
+              },
+              "who": "conductor-sorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "deal": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "swap-manifest",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ผังสลับเตียงหลังถุงขนม",
+            "en": "Snack-bag swap chart"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลายมือไหมเขียนลูกศรโยงหกเตียงพร้อมดาวดวงใหญ่ตรงเลข 23 ว่า 'ห้ามย้ายป้าแต๋ว!'",
+            "en": "Mai’s arrows linking six berths with a giant star on 23: 'DO NOT MOVE AUNTIE TAEW!'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-taew-story",
+      "name": {
+        "th": "ข้าวผัดปูกับช้อนสองคัน",
+        "en": "Crab fried rice and two spoons"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟทางเดินหรี่ลงเป็นสีส้มอุ่น เสียงล้อเหล็กกระทบทางรถไฟเป็นจังหวะสม่ำเสมอ ป้าแต๋วค่อยๆ เปิดฝากล่องข้าวผัดปูแล้วยื่นช้อนคันที่สองให้คุณ",
+            "en": "Corridor lights dim to warm amber. Steel wheels click softly along the tracks as Auntie Taew lifts the lid of her fried rice and offers you the second spoon."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "23:10 น. · ข้างหน้าต่างเตียงล่าง 23",
+              "en": "11:10 PM · Lower 23 Window"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินด้วยกันสิลูก ป้าผัดเผื่อไว้สองคนจนชิน... เมื่อก่อนลุงเขาเข่าไม่ดี ปีนเตียงบนไม่ไหว ป้าเลยจองเตียงล่าง 23 ทุกครั้งตั้งแต่ยี่สิบปีก่อน",
+            "en": "Share it with me, dear. Still cook for two out of habit... My husband’s knees couldn’t climb upper bunks, so we booked Lower 23 for twenty years."
+          },
+          "who": "auntie-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับช้อนมาถือไว้เบาๆ อย่างเคารพ) ...ขอโทษนะป้า เมื่อกี้ฉันไม่รู้เลยว่าเตียงนี้สำคัญกับป้าขนาดนี้",
+            "en": "(holds the spoon gently) ...I’m so sorry, Auntie. I had no idea what this berth meant to you."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มอบอุ่นมองเงาสะท้อนในกระจกหน้าต่าง) ไม่ต้องขอโทษหรอกลูก ลุงเขาจากไปสามปีแล้ว ป้าแค่ยังไม่อยากเปลี่ยนเลขเตียง... แต่คืนนี้ไม่เงียบเหงาเลยเพราะพวกหนูนะ",
+            "en": "(warm smile toward the dark window) Don’t apologize, child. He passed three years ago; I just wasn’t ready to change numbers... Yet tonight doesn’t feel lonely at all thanks to you kids."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กลิ่นข้าวผัดปูอุ่นๆ ลอยคลุ้งเตียง 23 คุณเห็นพิมพ์แอบกลืนน้ำลายจากเตียง 21 ที่หิวข้าวเย็นอยู่",
+          "en": "Warm crab fried rice fills the alcove. Nearby on 21, hungry Pim sneaks a glance over her laptop."
+        },
+        "options": [
+          {
+            "id": "share-with-pim",
+            "label": {
+              "th": "ป้าแต๋ว ชวนน้องพิมพ์กับไหมมากินข้าวผัดปูฝีมือป้าด้วยกันดีไหม น้องยังไม่ได้กินข้าวเย็นเลย!",
+              "en": "Auntie, mind if Pim and Mai share a spoonful? Pim missed dinner catching this train!"
+            },
+            "next": "midnight-tea",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างอย่างมีความสุขทันที) มาเลยลูกๆ! ลุงเขาชอบเห็นคนกินข้าวอร่อยๆ อยู่แล้ว!",
+                "en": "(beams instantly) Come right over, kids! My husband always loved seeing folks eat well!"
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toast-uncle-23",
+            "label": {
+              "th": "กินเป็นเพื่อนป้าตรงนี้สองคนก่อน ขอชิมฝีมือข้าวผัดปูสูตรลุงกับป้าให้เต็มคำเลย!",
+              "en": "Sit right here and share it with you—tell me your favourite northern-line memory of Uncle!"
+            },
+            "next": "midnight-tea",
+            "reply": {
+              "say": {
+                "th": "ปีหนึ่งลุงเขาเคยทำแตงโมกลิ้งไปจนถึงตู้เสบียงเลยนะลูก ฮากันทั้งขบวน!",
+                "en": "Once he dropped a whole watermelon that rolled all the way to the dining car!"
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "fetch-hot-water",
+            "label": {
+              "th": "เดี๋ยวฉันเดินไปกดน้ำร้อนจากตู้เสบียงมาชงชาให้ป้ากับพิมพ์กินแกล้มข้าวผัดนะ!",
+              "en": "Let me fetch hot tea from the dining car for you and Pim to go with the rice!"
+            },
+            "next": "midnight-tea",
+            "reply": {
+              "say": {
+                "th": "น่ารักจริงลูกคนนี้ ระวังทางเดินมันโคลงนะ!",
+                "en": "What a sweetheart—watch your footing in the corridor!"
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 3,
+              "deal": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-stub-23",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "ตั๋วรถไฟเก่าในกระเป๋าป้าแต๋ว",
+            "en": "Old train ticket in Taew’s purse"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ตั๋วกระดาษสีเหลืองปี 2549 เตียงล่าง 23 กับรูปถ่ายคู่สามีภรรยายืนยิ้มหน้าสถานีเชียงใหม่",
+            "en": "Faded 2006 stub for Lower 23 tucked beside a smiling photo of Taew and her husband at Chiang Mai station"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-dining-car",
+      "name": {
+        "th": "หน้าตู้เสบียง",
+        "en": "Outside the dining car"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับไหมเดินถือแก้วกระดาษมารอกดน้ำร้อนตรงข้อต่อตู้เสบียง นายตรวจศรเดินผ่านมาจิบกาแฟพอดี",
+            "en": "You and Mai wait by the hot-water urn near the dining-car vestibule as Conductor Sorn passes with coffee."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมองแก้วน้ำร้อนในมือคุณ) ป้าแต๋วแกใจดีนะคุณ... เมื่อก่อนแกขึ้นขบวนนี้กับลุงทุกปี ลุงเข่าไม่ดีเลยต้องเตียงล่าง 23 ตลอด พอสามปีก่อนลุงเสียไป แกก็ยังซื้อข้าวผัดปูสองช้อนเหมือนเดิม",
+            "en": "(smiles watching the steam) Auntie Taew’s got a big heart... Used to ride with her husband every year—bad knees meant Lower 23 always. Three years after he passed, she still packs fried rice for two."
+          },
+          "who": "conductor-sorn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาแดงขึ้นมาทันที) โธ่... เมื่อกี้ฉันยังแซวเรื่องป้าหวงเตียงอยู่เลย รู้สึกผิดจัง",
+            "en": "(eyes misting immediately) Oh no... I was just joking about her guarding that bunk. Feel awful now."
+          },
+          "who": "gossip-mai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              },
+              {
+                "who": "conductor-sorn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นเราซื้อชาอุ่นๆ กับขนมจากตู้เสบียงกลับไปนั่งกินเป็นเพื่อนป้าแต๋วกับพิมพ์กันเถอะ",
+            "en": "Let’s bring hot tea and snacks from the dining car back to share with Taew and Pim."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณถือถาดชาอุ่นจากตู้เสบียงพร้อมกลับเข้าตู้นอนคันที่ 8",
+          "en": "Tray of hot tea from the dining car, heading back to Coach 8."
+        },
+        "options": [
+          {
+            "id": "bring-tea-taew",
+            "label": {
+              "th": "เอาชาร้อนไปให้ป้าแต๋วเป็นคนแรก แล้วขอชิมข้าวผัดปูสองช้อนฝีมือป้า",
+              "en": "Bring Auntie Taew the first cup of hot tea and ask to share her famous fried rice"
+            },
+            "next": "carriage-picnic",
+            "reply": {
+              "say": {
+                "th": "ดีเลย! เดี๋ยวฉันช่วยถือขนมไปแจกน้องพิมพ์กับปลุกหนุ่ยมากินด้วย!",
+                "en": "Perfect! I’ll carry snacks for Pim and wake Nui!"
+              },
+              "who": "gossip-mai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "host-coach-supper",
+            "label": {
+              "th": "ชวนทั้งหกเตียงที่สลับกันเมื่อกี้มาตั้งวงกินมื้อดึกเงียบๆ ข้างเตียง 23!",
+              "en": "Invite all six swapped bunks to a quiet midnight tea circle around Lower 23!"
+            },
+            "next": "carriage-picnic",
+            "reply": {
+              "say": {
+                "th": "อย่าเสียงดังเกินเตียง 20 นะครับ เดี๋ยวผมแวะเอาทิชชู่มาฝากด้วย",
+                "en": "Keep it hushed past Berth 20—I’ll drop off extra napkins."
+              },
+              "who": "conductor-sorn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 3,
+              "taew": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-quiet-note",
+            "label": {
+              "th": "วางชาอุ่นไว้ให้ป้าพร้อมโน้ตสั้นๆ ขอบคุณที่ให้เตียง 23 เป็นศูนย์กลางของตู้เรา",
+              "en": "Leave warm tea with a quiet thank-you note beside Lower 23"
+            },
+            "next": "carriage-picnic",
+            "reply": {
+              "say": {
+                "th": "น่ารักมากครับ ป้าแกเห็นโน้ตนี้ต้องยิ้มทั้งคืนแน่นอน",
+                "en": "Thoughtful touch—she’ll smile all night reading that."
+              },
+              "who": "conductor-sorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "taew": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "dining-cup",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "แก้วชาร้อนตู้เสบียง",
+            "en": "Dining-car hot tea cups"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ชามะลิร้อนหอมกรุ่นห้าแก้ววางบนถาดกระดาษพร้อมซองน้ำตาลและขนมผิง",
+            "en": "Five steaming jasmine teas on a cardboard tray beside sugar sachets and Thai cookies"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "midnight-tea",
+      "name": {
+        "th": "วงข้าวผัดเที่ยงคืน",
+        "en": "Midnight fried-rice circle"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงช้อนเคาะกล่องเบาๆ ใต้แสงไฟสีส้ม พิมพ์ยิ้มแก้มตุ่ยหลังส่งรายงานเสร็จทัน 23:58 น. ป้าแต๋วตักเนื้อปูก้อนใหญ่ที่สุดวางลงบนช้อนพิมพ์",
+            "en": "Soft spoons clink beneath amber lamps. Pim beams after submitting her essay at 11:58 PM as Auntie Taew spoons the biggest lump of crab onto her plate."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "lullaby",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "อร่อยกว่าทุกร้านที่เคยกินมาเลยค่ะป้าแต๋ว! ขอบคุณที่ช่วยหนูส่งงานทันแถมอิ่มท้องด้วย!",
+            "en": "Better than any restaurant, Auntie Taew! Saved my deadline AND my stomach!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลูบผมพิมพ์เบาๆ อย่างเอ็นดู) คืนนี้กินให้อิ่มแล้วนอนหลับให้สบายนะลูก พรุ่งนี้เช้าถึงเชียงใหม่พอดี",
+            "en": "(pats Pim’s hand gently) Sleep tight now—Chiang Mai waits at sunrise."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองหนุ่ยที่ยังหลับสนิทอยู่เตียงบน 26 แล้วยิ้ม) เป็นการนอนผิดเตียงที่โชคดีที่สุดในชีวิตเลย",
+            "en": "(glances at Nui snoozing blissfully on Upper 26) Luckiest wrong-bunk nap of my life."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lights-out-coach"
+      }
+    },
+    {
+      "id": "carriage-picnic",
+      "name": {
+        "th": "ชามะลิข้างเตียงยี่สิบสาม",
+        "en": "Jasmine tea at Berth 23"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับไหมยกชาร้อนกลับมาถึงเตียง 23 ป้าแต๋วเปิดกล่องข้าวผัดปูแบ่งใส่ฝาให้ทุกคนชิมคนละคำอย่างอบอุ่น",
+            "en": "Returning with steaming jasmine tea, you find Auntie Taew happily sharing her crab fried rice around Lower 23."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "lullaby",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบใจชาร้อนนะลูกๆ นานมากแล้วที่ข้าวผัดปูกล่องนี้หมดเกลี้ยงก่อนถึงลำปาง",
+            "en": "Thank you for the hot tea, kids. First time in years this fried rice vanished before Lampang."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มซึ้ง) สูตรป้าอร่อยจริงค่ะ คราวหน้าหนูขอจองเตียง 24 ข้างป้าเลยได้ไหมคะ",
+            "en": "(smiling warmly) Truly delicious—can I book Berth 24 next to you next trip?"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              },
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รายงานหนูส่งผ่านแล้วค่ะทุกคน!! ขอบคุณปลั๊กไฟเตียง 21 กับข้าวผัดป้าแต๋ว!",
+            "en": "Essay submitted!! Thank you Berth 21 outlet and Auntie Taew!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lights-out-coach"
+      }
+    },
+    {
+      "id": "lights-out-coach",
+      "name": {
+        "th": "เสียงรางรถไฟผ่านอุโมงค์ขุนตาน",
+        "en": "Through Khun Tan tunnel"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสามตรง ขบวนรถไฟวิ่งผ่านอุโมงค์ขุนตานเสียงก้องกังวาน ผ้าม่านสีน้ำเงินทั้งตู้ 8 ปิดเรียบร้อย ทุกคนหลับสนิทในเตียงที่ลงตัวที่สุดของคืนนี้",
+            "en": "Three AM. The express rumbles through Khun Tan tunnel. Every blue curtain in Coach 8 stays drawn tight, each traveller fast asleep in the exact bunk they needed."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือไฟฉายตรวจความเรียบร้อยกลางตู้เบาๆ แล้วยิ้มเมื่อเห็นป้าแต๋วหลับสบาย) ...คืนนี้ตู้แปดสงบสุขกว่าทุกคืนเลยแฮะ",
+            "en": "(glides softly down the aisle with his torch, smiling as Taew sleeps peacefully) ...Quietest, warmest Coach 8 I’ve seen in years."
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กรนเบาๆ จากเตียงบน 26 อย่างมีความสุข) ...ขอข้าวผัดปูเพิ่มอีกคำครับ...",
+            "en": "(snores softly from Upper 26) ...One more spoon of crab rice..."
+          },
+          "who": "ally-nui",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nui",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงผ้าห่มขึ้นปิดคางพลางฟังเสียงล้อเหล็ก) ...ราตรีสวัสดิ์เตียงล่าง 23",
+            "en": "(pulls the blanket up, listening to the steel rails) ...Goodnight, Lower 23."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบเบาๆ ลอดม่านสีน้ำเงินมาก่อนหลับตา) ฝันดีนะลูกๆ ทุกคน คืนนี้ป้าอุ่นใจที่สุดในรอบสามปีเลยจ้ะ",
+            "en": "(whispers softly through the blue curtain before closing her eyes) Sweet dreams, kids—warmest train ride I’ve had in three whole years."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบตอบจากเตียง 21 พร้อมเสียงแป้นพิมพ์ปิดเครื่อง) ฝันดีค่ะป้าแต๋ว ขอบคุณสำหรับข้าวผัดปูกับปลั๊กไฟนะคะ!",
+            "en": "(whispers from Berth 21 shutting her laptop) Goodnight Auntie Taew—thank you for the crab fried rice and the outlet!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "dawn-lamphun"
+      }
+    },
+    {
+      "id": "dawn-lamphun",
+      "name": {
+        "th": "รุ่งเช้าผ่านลำพูน",
+        "en": "Dawn past Lamphun"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงแดดสีทองยามเช้าส่องผ่านทิวเขาลำพูนเข้ามาในตู้นอน ไหมกดชัตเตอร์ถ่ายหมอกเช้าจากหน้าต่างเตียง 25 ได้สมใจ นายตรวจศรเดินประกาศเตรียมเข้าสถานีเชียงใหม่",
+            "en": "Golden sunrise streams past Lamphun hills into Coach 8. Mai captures misty morning shots from Berth 25 as Conductor Sorn announces Chiang Mai."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "06:40 น. · เข้าใกล้สถานีเชียงใหม่",
+              "en": "6:40 AM · Approaching Chiang Mai"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปีนลงจากเตียง 26 หาวกว้างอย่างสดชื่นที่สุดในชีวิต) หลับสนิทเลยแก! เดี๋ยว—ทำไมเมื่อคืนฉันจำได้ว่านอนเตียง 23",
+            "en": "(climbs down from 26, gloriously rested) Best sleep ever! Wait—didn’t I fall asleep in 23?"
+          },
+          "who": "ally-nui",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nui",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บกล่องข้าวผัดที่ล้างสะอาดแล้วลงถุงผ้า หันมายิ้มให้คุณ) ขอบใจมากนะลูกที่ช่วยจัดเตียงให้ทุกคนเข้าที่เข้าทางเมื่อคืนนี้",
+            "en": "(packs her clean empty lunchbox and smiles at you) Thank you for sorting our whole carriage last night."
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกสิบนาทีถึงสถานีเชียงใหม่ครับ เตรียมเก็บสัมภาระกันได้เลยครับทุกท่าน!",
+            "en": "Ten minutes to Chiang Mai station—gather your bags, everyone!"
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถไฟกำลังชะลอเข้าชานชาลาเชียงใหม่ ทุกคนยืนถือกระเป๋ารอบเตียงล่าง 23",
+          "en": "The express slows toward Chiang Mai platform. Everyone gathers by Lower 23."
+        },
+        "options": [
+          {
+            "id": "carry-taew-bag",
+            "label": {
+              "th": "ช่วยป้าแต๋วยกกระเป๋าลงชานชาลา แล้วนัดปีหน้ามาจองตู้ 8 แถวเตียง 23 ด้วยกันอีก!",
+              "en": "Carry Auntie Taew’s bag onto the platform and promise to ride Coach 8 together next year!"
+            },
+            "next": "platform-goodbye",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาเป็นประกาย) ได้เลยลูก ปีหน้าป้าจะผัดข้าวผัดปูมาสามกล่องใหญ่เลย!",
+                "en": "(eyes bright) Done! Next year I’m bringing three giant boxes of crab fried rice!"
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "taew",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "group-photo-23",
+            "label": {
+              "th": "ชวนป้าแต๋ว ไหม พิมพ์ หนุ่ย และนายตรวจศรถ่ายรูปรวมหน้าป้าย 'เตียงล่าง 23' เป็นที่ระลึก!",
+              "en": "Snap a group photo with Taew, Mai, Pim, Nui, and Sorn right beside the 'Lower 23' sign!"
+            },
+            "next": "platform-goodbye",
+            "reply": {
+              "say": {
+                "th": "หนึ่ง สอง สาม เตียงล่าง 23!! ภาพนี้สวยกว่าวิวหมอกอีก!",
+                "en": "Three, two, one—Lower 23!! Even prettier than the sunrise!"
+              },
+              "who": "gossip-mai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hand-sorn-gold-chart",
+            "label": {
+              "th": "มอบผังสลับเตียงหลังถุงขนมให้นายตรวจศรเป็นที่ระลึก แถมสัญญาว่าทริปหน้าจะนอนให้ถูกเลข!",
+              "en": "Gift Sorn our snack-bag swap chart and promise to sleep in the right berth next trip!"
+            },
+            "next": "platform-goodbye",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะชอบใจ) เก็บไว้เป็นตัวอย่างการสลับเตียงอย่างสันติประจำขบวนเหนือครับ!",
+                "en": "(laughs warmly) Framing this as our textbook peaceful bunk swap!"
+              },
+              "who": "conductor-sorn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 3,
+              "taew": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "forget-shoes-23",
+            "label": {
+              "th": "(เดินลงชานชาลาอย่างเท่... ก่อนนึกขึ้นได้ว่ารองเท้าผ้าใบยังวางเรียงอยู่ใต้เตียง 23!)",
+              "en": "(strides off proudly... then realizes your sneakers are still lined up under Berth 23!)"
+            },
+            "next": "platform-goodbye",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย!! วิ่งกลับขึ้นไปหยิบเร็ว รถไฟยังไม่ปิดประตู!!",
+                "en": "WHOA!! Run back in before the doors lock!!"
+              },
+              "who": "ally-nui",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "deal": -3,
+              "taew": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "auntie-taew",
+          "believed": {
+            "next": "platform-goodbye",
+            "reply": {
+              "say": {
+                "th": "เดินทางเที่ยวเชียงใหม่ให้สนุกนะลูกๆ ป้าไปหาหลานก่อนนะ!",
+                "en": "Enjoy Chiang Mai, kids—off to see my grandkids!"
+              },
+              "who": "auntie-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "taew": 2,
+              "deal": 2
+            }
+          },
+          "doubted": {
+            "next": "platform-goodbye",
+            "reply": {
+              "say": {
+                "th": "สถานีเชียงใหม่ครับทุกท่าน อย่าลืมรองเท้ากับหมอนบนเตียงนะครับ!",
+                "en": "Chiang Mai station—check under your bunks for shoes and pillows!"
+              },
+              "who": "conductor-sorn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "deal": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "berth-23-plate",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ป้ายเลขเตียงล่าง 23",
+            "en": "Lower Berth 23 number plate"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "แผ่นเหล็กสีน้ำเงินขัดมันที่ผ่านการเดินทางมาแล้วหลายพันคืน และคืนนี้ได้เพื่อนใหม่เต็มตู้",
+            "en": "Polished blue metal plate that has seen thousands of nights—and tonight, five new friends"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "platform-goodbye",
+      "name": {
+        "th": "ชานชาลาเชียงใหม่",
+        "en": "Chiang Mai platform"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงเบรกรถไฟหยุดสนิทที่ชานชาลาเชียงใหม่ อากาศเย็นสดชื่นพัดเข้าหน้าต่าง ทุกคนเดินลงจากตู้นอนคันที่ 8 พร้อมรอยยิ้มเหมือนรู้จักกันมาทั้งปี",
+            "en": "Air brakes hiss to a halt in crisp Chiang Mai morning air. Coach 8 steps onto the platform smiling like lifelong friends."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แม่หนูมารอรับหน้าสถานีแล้วค่ะ! ขอบคุณทุกคนมากนะคะ ไว้เจอกันขากลับกรุงเทพฯ นะคะ!",
+            "en": "Mum’s waving by the gate! Thank you all—see you on the train back!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันสร้างกลุ่มแชตชื่อ 'พันธมิตรเตียง 23' ไว้ให้ครบทุกคนแล้วนะ ห้ามกดออกล่ะ!",
+            "en": "Made a group chat called 'Berth 23 Alliance'—nobody dare leave!"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              },
+              {
+                "who": "student-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โบกมือให้ป้าแต๋วกับทุกคนกลางแดดเช้า) เจอกันทริปหน้านะทุกคน!",
+            "en": "(waves to Auntie Taew and the crew in bright morning sun) See you next journey!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "station-gate"
+      }
+    },
+    {
+      "id": "station-gate",
+      "name": {
+        "th": "หน้าสถานีรถไฟเชียงใหม่",
+        "en": "Chiang Mai station gate"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "กลิ่นกาแฟโบราณและข้าวมันไก่ยามเช้าลอยมาแตะจมูกหน้าสถานี ป้าแต๋วหันมายิ้มโบกมืออีกครั้งก่อนเดินไปกอดหลานสาวที่มารอรับ",
+            "en": "Morning coffee and chicken-rice steam drifts past the station arch. Auntie Taew waves one last bright goodbye as she hugs her waiting granddaughter."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "ดูแลสุขภาพกันด้วยนะลูกๆ ปีหน้าเจอกันบนขบวนเดิมตู้เดิมนะจ๊ะ!",
+            "en": "Take care of yourselves, kids—same train, same coach next year!"
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หิ้วเป้เดินตามคุณอย่างสดใส) คราวหน้าให้ฉันเป็นคนดูเลขตั๋วเอง—เอ๊ย ให้แกดูดีกว่าเนอะ",
+            "en": "(slings his pack grinning) Next time I’ll read the berth numbers—no, better let you do it!"
+          },
+          "who": "ally-nui",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nui",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะหมวกนายตรวจทำความเคารพให้ทุกคน) เที่ยวเชียงใหม่ให้สนุกครับพันธมิตรเตียง 23!",
+            "en": "(tips his conductor cap) Enjoy Chiang Mai, Berth 23 Alliance!"
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาโบกมือยิ้มกว้างก่อนขึ้นรถแม่) ขอบคุณสำหรับคืนรถนอนที่อบอุ่นที่สุดในชีวิตเลยนะคะทุกคน!",
+            "en": "(waves beaming beside her mum’s car) Thank you all for the warmest sleeper-train night of my life!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกกล้องกดถ่ายอีกแชะกลางแดดเช้า) ใครไปถึงคาเฟ่ก่อนส่งโลเคชันเข้ากลุ่มเตียง 23 ด้วยนะ!",
+            "en": "(snaps one more sunny frame) Whoever hits coffee first, drop the pin in Berth 23 chat!"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดอากาศเย็นเชียงใหม่เต็มปอด) เผลอหลับผิดเตียงคืนเดียว... ได้เพื่อนเพิ่มมาทั้งตู้รถไฟเลย",
+            "en": "(breathes in crisp Chiang Mai air) Dozed off in the wrong berth—walked off with a whole carriage of friends."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "cover": {
+    "who": "auntie-taew",
+    "backdrop": "backdrop.sleeper-train"
+  },
+  "endings": [
+    {
+      "id": "three-boxes-next-year",
+      "title": {
+        "th": "ข้าวผัดปูสามกล่องปีหน้า",
+        "en": "Three Boxes Next Year"
+      },
+      "text": {
+        "th": "คุณเดินถือกระเป๋าไปส่งป้าแต๋วจนถึงหน้าสถานีเชียงใหม่ หลานสาวของป้าประหลาดใจที่เห็นคุณยายยิ้มสดใสกว่าทุกปีตลอดสามปีที่ผ่านมา ป้าแต๋วหันมาบีบมือคุณเบาๆ แล้วกระซิบว่า 'คืนนี้ลุงเขาคงดีใจมากที่เห็นเตียง 23 มีเสียงหัวเราะอีกครั้ง' ปีต่อมาทุกคนในกลุ่มแชตนัดจองตู้นอนคันที่ 8 พร้อมกันทั้งหกเตียงจริงๆ",
+        "en": "You carry Auntie Taew’s bag all the way to her grandkids at the station gate. Her granddaughter marvels at the brightest smile she’s worn in three years. Taew squeezes your hand: 'He’d be so happy hearing laughter at Berth 23 again.' Next year all six friends book Coach 8 together."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(โบกมือให้จากหน้าสถานีพร้อมหลานสาว) ปีหน้าห้ามลืมจองตู้แปดนะลูก เดี๋ยวป้าเตรียมช้อนไว้หกคันเลย!",
+            "en": "(waves beside her granddaughter) Don’t forget Coach 8 next year—I’m packing six spoons!"
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "auntie-taew",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมจองเลข 21 ถึง 26 รอไว้ให้แก๊งนี้ทุกปีเลยครับ!",
+            "en": "Holding Berths 21 through 26 for this gang every year!"
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["carry-taew-bag"]
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "berth-23-portrait",
+      "title": {
+        "th": "ภาพหมู่หน้าป้ายเตียง 23",
+        "en": "Portrait by Berth 23"
+      },
+      "text": {
+        "th": "รูปถ่ายหมู่หน้าป้ายเลข 23 ที่ไหมถ่ายไว้กลายเป็นภาพประจำกลุ่มแชตที่ทุกคนชอบที่สุด พิมพ์ได้คะแนนเอเต็มในรายงานที่ปั่นบนเตียง 21 หนุ่ยตื่นเต็มตาครั้งแรกในรอบสัปดาห์ และป้าแต๋วอัดรูปใส่กรอบวางไว้ข้างรูปถ่ายเก่าเมื่อปี 2549",
+        "en": "Mai’s portrait beside the Lower 23 plaque becomes the group’s favourite photo. Pim aces the essay she finished on Berth 21, Nui wakes refreshed for once, and Auntie Taew frames the print right beside her 2006 Chiang Mai snapshot."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อัปรูปลงกลุ่มแล้วนะ! ป้าแต๋วบอกว่าชอบรูปนี้ที่สุดในรอบหลายปีเลย!",
+            "en": "Uploaded the photo—Auntie Taew says it’s her favourite in years!"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-taew",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาจารย์ให้เอรายงานด้วยค่ะ ต้องยกเครดิตให้ปลั๊กไฟเตียง 21 เลย!",
+            "en": "Got an A on the paper—all credit to Berth 21’s power socket!"
+          },
+          "who": "student-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "student-pim",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["group-photo-23"]
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "master-bunk-broker",
+      "title": {
+        "th": "นายหน้าเตียงนอนแห่งชาติ",
+        "en": "Master Bunk Broker"
+      },
+      "text": {
+        "th": "ผังสลับเตียงหลังถุงขนมของคุณกับไหมโด่งดังในหมู่นายตรวจขบวนเหนือ นายตรวจศรเก็บไว้เป็นคู่มือแก้ปัญหาการแลกเตียงอย่างสันติ ทุกครั้งที่ขึ้นรถนอนตอนกลางคืน ไหมจะแท็กชวนคุณช่วยจัดคิวปลั๊กไฟกับวิวหน้าต่างเสมอ",
+        "en": "Your snack-bag swap chart becomes legend among northern-line conductors. Conductor Sorn keeps it as his guide to peaceful berth diplomacy, and Mai still tags you whenever travellers need outlet-and-window trades."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตั้งแต่ขับรถไฟสายเหนือมา ยังไม่เคยเห็นใครแลกเตียงหกคนแล้วแฮปปี้หมดทุกคนแบบนี้เลยครับ!",
+            "en": "Never seen a six-way bunk trade leave every single passenger grinning!"
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปิดบริษัทรับจัดเตียงรถนอนด้วยกันไหมแก ค่าบริการข้าวผัดปูหนึ่งกล่อง!",
+            "en": "Launch a sleeper-berth consultancy with me? Fee: one crab fried rice!"
+          },
+          "who": "gossip-mai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["hand-sorn-gold-chart"]
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "smooth-northern-ride",
+      "title": {
+        "th": "ขบวนเหนือสุดลงตัว",
+        "en": "Smooth Northern Ride"
+      },
+      "text": {
+        "th": "การเจรจาสุดลื่นไหลของคุณทำให้ทั้งตู้หลับสนิทตลอดคืนไม่มีเสียงทะเลาะสักแอะ เช้าวันใหม่หนุ่ยลงจากเตียงอย่างสดชื่น พิมพ์ส่งงานทัน และป้าแต๋วฝากส้มสายน้ำผึ้งเชียงใหม่ให้ทุกคนติดมือกลับบ้านคนละถุง",
+        "en": "Your smooth diplomacy lets the entire coach sleep without a single squabble. Nui wakes fresh, Pim beats her deadline, and Auntie Taew sends everyone off with bags of sweet Chiang Mai tangerines."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "สรุปเมื่อคืนฉันนอนเตียงเลขอะไรนะ... ช่างเถอะ หลับสบายสุดยอด!",
+            "en": "Wait, which berth number did I sleep in? Whatever—best nap ever!"
+          },
+          "who": "ally-nui",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-nui",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-mai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวหน้าอย่าขึ้นเตียงผิดอีกนะลูก แต่แวะมาทักป้าที่เตียง 23 ได้เสมอเลยจ้ะ",
+            "en": "Check your berth number next time—though always stop by 23 to say hi!"
+          },
+          "who": "auntie-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "deal",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "sneakers-under-23",
+      "title": {
+        "th": "รองเท้าผ้าใบใต้เตียงยี่สิบสาม",
+        "en": "Sneakers Under Berth 23"
+      },
+      "text": {
+        "th": "คุณเดินลงชานชาลาด้วยถุงเท้าเปล่าก่อนจะเพิ่งรู้ตัวว่ารองเท้าผ้าใบยังเรียงสวยงามอยู่ใต้เตียงล่าง 23 ดีที่นายตรวจศรวิ่งถือรองเท้าสองข้างตามลงมาส่งให้ทันก่อนขบวนจะลากเข้าโรงเก็บ เสียงหัวเราะของไหมกับหนุ่ยดังลั่นชานชาลาเชียงใหม่ตั้งแต่เจ็ดโมงเช้า",
+        "en": "You stride onto Chiang Mai platform in stocking feet before realizing your sneakers remain neatly lined up under Lower 23. Conductor Sorn sprints down the steps dangling your shoes as Mai and Nui howl across the 7 AM platform."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นรองเท้าผ้าใบสองข้างให้อย่างเอ็นดู) สลับเตียงเก่งทั้งตู้ แต่ดันลืมรองเท้าไว้ที่จุดเริ่มต้นนะครับ!",
+            "en": "(hands over your sneakers chuckling) Mastered a six-way bunk swap, still left your shoes at square one!"
+          },
+          "who": "conductor-sorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "conductor-sorn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบสวมรองเท้าหน้าแดง) ...อย่างน้อยรองเท้าก็ได้นั่งเตียงล่าง 23 จนสุดสายล่ะนะ",
+            "en": "(slips shoes on blushing) ...At least my sneakers enjoyed Lower 23 all the way."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.sleeper-train"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เตียงล่าง",
+        "en": "lower berth"
+      },
+      {
+        "th": "รถนอน",
+        "en": "sleeper train"
+      },
+      {
+        "th": "ข้าวผัดปู",
+        "en": "fried rice"
+      },
+      {
+        "th": "สลับเตียง",
+        "en": "swap"
+      },
+      {
+        "th": "เชียงใหม่",
+        "en": "Chiang Mai"
+      },
+      {
+        "th": "ป้าแต๋ว",
+        "en": "Taew"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ไล่",
+        "en": "kick out"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "ด่า",
+        "en": "curse"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "three-boxes-next-year": {
+      "th": "เข้าใจเรื่องราวของป้าแต๋วและเดินส่งป้าพร้อมสัญญาจะร่วมขบวนกันอีกในปีหน้า",
+      "en": "Honour Auntie Taew’s quiet ritual and promise a Coach-8 reunion next year"
+    },
+    "berth-23-portrait": {
+      "th": "รวมทุกคนในตู้มาถ่ายภาพความทรงจำหน้าเตียง 23",
+      "en": "Gather every swapped passenger for a keepsake photo by Berth 23"
+    },
+    "master-bunk-broker": {
+      "th": "จัดระบบสลับเตียงทั้งตู้ได้เนียนกริบจนนายตรวจยอมรับ",
+      "en": "Pull off a flawless carriage-wide swap chart that wins over the inspector"
+    },
+    "smooth-northern-ride": {
+      "th": "ประสานการสลับเตียงอย่างคล่องแคล่วจนทุกคนถึงเชียงใหม่อย่างมีความสุข",
+      "en": "Broker the carriage smoothly so everyone reaches Chiang Mai smiling"
+    },
+    "sneakers-under-23": {
+      "th": "เดินลงรถไฟลืมรองเท้าไว้ใต้เตียง 23",
+      "en": "Step off the sleeper train leaving your shoes parked under Lower 23"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-sleeper-train-sticky-rice",
+    "line": {
+      "th": "ขากลับบนรถไฟตู้นอนอีกครั้ง คราวนี้ข้าวเหนียวหมูทอดในตู้หายไปทีละคำ—และดูเหมือนผู้โดยสารทั้งหกคนจะมีเอี่ยวกันหมด",
+      "en": "On the sleeper train back, fried pork and sticky rice vanish spoonful by spoonful—and all six passengers look suspicious"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-nui",
+      "ask": {
+        "th": "ตอนรอรถไฟที่สถานีกลาง ทำไมถึงเดินวนตู้แปดตั้งสามรอบ",
+        "en": "Why did you pace past Coach 8 three times back at the terminal?"
+      },
+      "ideas": [
+        {
+          "th": "หาตู้ที่มีปลั๊กไฟแรงที่สุด",
+          "en": "hunting the coach with the best outlets"
+        },
+        {
+          "th": "ตามกลิ่นข้าวผัดปูจากชานชาลา",
+          "en": "following the smell of crab fried rice"
+        },
+        {
+          "th": "ดูเลขตู้ไม่ชัดเพราะง่วง",
+          "en": "too sleepy to read the coach number"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

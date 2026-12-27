@@ -1,0 +1,2208 @@
+{
+  "title": {
+    "th": "ถุงผ้าลายแมวแปดโมงสี่สิบเจ็ด",
+    "en": "The 8:47 AM Cat Tote"
+  },
+  "tagline": {
+    "th": "สลับถุงผ้ากลางชั่วโมงเร่งด่วนอโศก ต้องใช้ชีวิตแทนคนแปลกหน้าสามสิบนาทีก่อนเก้าโมง",
+    "en": "Rush-hour bag swap at Asok BTS: live thirty minutes of a stranger’s morning before 9 AM"
+  },
+  "synopsis": {
+    "th": "แปดโมงสี่สิบเจ็ดที่บีทีเอสอโศก ถุงผ้าคุณสลับกับถุงผ้าลายแมวของคนแปลกหน้า ข้างในมีมือถือและงานสำคัญของกันและกัน สามสิบนาทีนี้ต้องสลับชีวิตช่วยกันให้รอด!",
+    "en": "8:47 AM at Asok BTS: your work bag swaps with a grumpy-cat tote holding a stranger’s phone and art while he takes your deck. Thirty frantic minutes to save each other."
+  },
+  "mood": "wild",
+  "cast": [
+    {
+      "id": "wan-director",
+      "name": {
+        "th": "คุณวรรณ ไม่รอใคร",
+        "en": "Director Wan"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "ผู้อำนวยการสุดเป๊ะที่เริ่มประชุมเก้าโมงตรงเป๊ะและเกลียดข้อแก้ตัวเรื่องรถติดที่สุด",
+        "en": "Razor-sharp director starting meetings at 9:00 sharp who despises traffic excuses"
+      },
+      "secret": {
+        "th": "เลี้ยงแมวส้มที่บ้านและแอบอ่อนใจกับของลายแมวทุกชนิดแต่ทำหน้านิ่งไว้",
+        "en": "Secretly adores orange cats at home yet keeps an icy boardroom poker face"
+      }
+    },
+    {
+      "id": "ally-tee",
+      "name": {
+        "th": "ตี๋ โค้ชวิดีโอคอล",
+        "en": "Tee on Video Call"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "เพื่อนซี้ฝ่ายไอทีที่คอยกางแผนที่อโศกกับส่งไฟล์สำรองให้คุณทางมือถือ",
+        "en": "Tech-savvy best friend routing you around Asok gridlock on video call"
+      },
+      "secret": {
+        "th": "กำลังวิ่งถือสายชาร์จสำรองจากชั้นล่างขึ้นมาช่วยคุณที่ห้องประชุม",
+        "en": "Racing upstairs with a spare charger to rescue your presentation"
+      }
+    },
+    {
+      "id": "gossip-fon",
+      "name": {
+        "th": "ฝน คู่แข่งยิ้มหวาน",
+        "en": "Fon the Rival"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "เพื่อนร่วมงานคู่แข่งที่ยิ้มหวานแต่จ้องเสียบพรีเซนต์แทนคุณทันทีที่คุณมาสายหนึ่งนาที",
+        "en": "Sweet-smiling office rival ready to steal your slot the second you’re one minute late"
+      },
+      "secret": {
+        "th": "จริงๆ แค่กลัวไม่ผ่านโปรเดือนนี้เลยต้องรีบโชว์ผลงานแข่งกับคุณ",
+        "en": "Terrified of failing probation this month, pushing hard to prove herself"
+      }
+    },
+    {
+      "id": "stranger-khao",
+      "name": {
+        "th": "ข้าว เจ้าของถุงผ้าแมว",
+        "en": "Khao With Your Bag"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "นักวาดภาพประกอบหนุ่มที่ถือแฟ้มงานคุณวิ่งไปผิดฝั่งและต้องส่งภาพปกหนังสือด่วนก่อนเก้าโมงสิบห้า",
+        "en": "Illustrator holding your laptop while racing to drop off his debut book cover by 9:15"
+      },
+      "secret": {
+        "th": "เก่งเรื่องพูดปลอบและนำเสนองานต่อหน้าผู้ใหญ่ แต่ขี้ประหม่าเวลาส่งงานตัวเอง",
+        "en": "Smooth presenter for others yet panics handing in his own artwork"
+      }
+    },
+    {
+      "id": "guard-lung-dum",
+      "name": {
+        "th": "ลุงดำ รปภ.รถไฟฟ้า",
+        "en": "Guard Uncle Dum"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "เจ้าหน้าที่รักษาความปลอดภัยสถานีอโศกที่จำหน้าผู้โดยสารและทางลัดทุกซอกมุมได้แม่น",
+        "en": "Veteran Asok BTS guard who knows every shortcut and commuter face by heart"
+      },
+      "secret": {
+        "th": "เคยช่วยหาถุงผ้าหลงให้ผู้โดยสารมาแล้วสี่สิบเจ็ดใบ",
+        "en": "Has reunited forty-seven swapped bags along the Sukhumvit line"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "pitch",
+      "label": {
+        "th": "รอดประชุมเก้าโมง",
+        "en": "9 AM Survival"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อพลิกสถานการณ์หน้าคุณวรรณให้ผ่านฉลุยได้",
+        "en": "Rises when you survive Director Wan’s strict 9 AM boardroom"
+      }
+    },
+    {
+      "id": "swap",
+      "label": {
+        "th": "ช่วยชีวิตคู่สลับกระเป๋า",
+        "en": "Saving Khao’s Day"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อยอมช่วยส่งงานและแก้ปัญหาให้ข้าวอย่างเต็มใจ",
+        "en": "Rises when you genuinely step up to save Khao’s debut morning"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "asok-swap",
+      "name": {
+        "th": "บีทีเอสอโศก 08:47 น.",
+        "en": "Asok BTS 8:47 AM"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงออดปิดประตูรถไฟฟ้าดังติ๊ดๆ คลื่นมนุษย์ชั่วโมงเร่งด่วนดันคุณหลุดออกมาที่ชานชาลาอโศก—ในมือคุณไม่ใช่กระเป๋าโน้ตบุ๊กสีดำ แต่เป็นถุงผ้าลายแมวส้มหน้าบึ้งที่มือถือข้างในกำลังสั่นรัว!",
+            "en": "Closing-door chimes blare. The Sukhumvit rush surges you onto Asok platform—clutching not your black work bag, but a grumpy-orange-cat tote whose unfamiliar phone is vibrating nonstop!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "08:47 น. · ชานชาลาบีทีเอสอโศก",
+              "en": "8:47 AM · Asok BTS"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงหอบแฮ่กดังจากมือถือในถุงผ้าแมว) ฮัลโหล!! คุณถือถุงผ้าลายแมวของผมอยู่ใช่ไหมครับ! ผมถือกระเป๋าแฟ้มสีดำของคุณอยู่บนขบวนที่เพิ่งวิ่งออกไป!!",
+            "en": "(panting through the ringing phone inside the cat tote) HELLO!! Got my orange-cat tote?! I’m holding your black laptop bag on the train pulling out!!"
+          },
+          "who": "stranger-khao",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "scared",
+              "through": "phone",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองขบวนรถไฟพุ่งลับโค้งพร้อมเบิกตากว้าง) อีกสิบสามนาทีฉันต้องพรีเซนต์งานกับคุณวรรณ! แล้วของในถุงผ้าแมวนี่คืออะไรเนี่ย?!",
+            "en": "(stares at taillights disappearing) Thirteen minutes to Director Wan’s pitch! What’s even in this cat tote?!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นต้นฉบับภาพปกหนังสือเล่มแรกในชีวิตผม ต้องส่งสำนักพิมพ์ชั้นหกตึกตรงข้ามสกายวอล์กก่อนเก้าโมงสิบห้าครับ! ตายแน่ๆ ผมลงสถานีพร้อมพงษ์แล้วย้อนกลับมาไม่ทันแน่!",
+            "en": "My debut book-cover art—due at the publisher across the skywalk by 9:15! I can’t double back from Phrom Phong in time!"
+          },
+          "who": "stranger-khao",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุงดำ รปภ. เป่านกหวีดคุมแถวแล้วหันมาเห็นหน้าคุณซีด) อ้าว ถุงผ้าสลับกันอีกรายแล้วเหรอ อย่าเพิ่งสติแตก ลุงรู้ทางลัดลงสกายวอล์กไวสุด!",
+            "en": "(Uncle Dum blows his whistle, spotting your panic) Another bag swap? Deep breath—I know the fastest skywalk shortcut!"
+          },
+          "who": "guard-lung-dum",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-lung-dum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "moves": [
+              {
+                "who": "guard-lung-dum",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 28,
+                    "y": 0,
+                    "size": 106,
+                    "tilt": 3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือ 13 นาทีก่อนเก้าโมง คุณมีถุงผ้าแมวของข้าว ส่วนข้าวมีแฟ้มพรีเซนต์ของคุณ!",
+          "en": "Thirteen minutes to 9 AM. You have Khao’s art; he has your deck!"
+        },
+        "options": [
+          {
+            "id": "swap-lives-deal",
+            "label": {
+              "th": "ตกลง! ฉันจะวิ่งเอาภาพปกไปส่งสำนักพิมพ์ให้ก่อน ส่วนนายถ่ายรูปสไลด์ฉันส่งให้ตี๋ด่วนเลย!",
+              "en": "Deal! I’ll drop your art across the skywalk—you snap my deck and send it to Tee NOW!"
+            },
+            "next": "fork-skywalk-sprint",
+            "reply": {
+              "say": {
+                "th": "จริงเหรอครับ?! ขอบคุณมาก!! ผมกำลังเปิดแฟ้มถ่ายทุกหน้าส่งให้เพื่อนคุณเดี๋ยวนี้เลย!",
+                "en": "Seriously?! Thank you!! Snapping every page for your friend right now!"
+              },
+              "who": "stranger-khao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sprint-office-first",
+            "label": {
+              "th": "ฉันขอวิ่งเข้าตึกออฟฟิศรายงานคุณวรรณก่อนเก้าโมงเป๊ะ แล้วค่อยวิ่งเอาภาพปกไปส่งให้ข้าวทีหลัง!",
+              "en": "Let me check into Wan’s office at 9 sharp first, then dash your art across at 9:08!"
+            },
+            "next": "fork-office-lift",
+            "reply": {
+              "say": {
+                "th": "เก้าโมงสิบห้าเป๊ะนะครับ บก.สำนักพิมพ์ดุมาก ขอให้ทันด้วยเถอะ!",
+                "en": "9:15 sharp—that editor’s terrifying! Please make it!"
+              },
+              "who": "stranger-khao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "pitch": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-dum-relay",
+            "label": {
+              "th": "ลุงดำ! ข้าวจะฝากกระเป๋าฉันไว้ที่สถานีพร้อมพงษ์ ช่วยวอให้ รปภ. ขบวนสวนเอามาส่งอโศกได้ไหม!",
+              "en": "Uncle Dum! Can Phrom Phong security relay my bag back on the return train?!"
+            },
+            "next": "fork-skywalk-sprint",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวลุงวอประสานให้ได้ แต่มันใช้เวลาสิบสองนาทีนะ ระหว่างนี้ต้องเอาตัวรอดไปก่อน!",
+                "en": "I’ll radio them—takes twelve minutes, so survive till then!"
+              },
+              "who": "guard-lung-dum",
+              "pose": "neutral"
+            },
+            "change": {
+              "pitch": 2,
+              "swap": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "stranger-khao",
+          "believed": {
+            "next": "fork-skywalk-sprint",
+            "reply": {
+              "say": {
+                "th": "เราสองคนลงเรือลำเดียวกันแล้วนะ! เดี๋ยวผมโทรค้างสายบอกทางเข้าสำนักพิมพ์ให้เลย!",
+                "en": "We’re in this together—staying on the line to guide you to the publisher!"
+              },
+              "who": "stranger-khao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-office-lift",
+            "reply": {
+              "say": {
+                "th": "รีบเข้าตึกคุณก่อนเลยครับ เดี๋ยวผมซิ่งมอเตอร์ไซค์ย้อนจากพร้อมพงษ์ตามไปเจอที่สกายวอล์ก!",
+                "en": "Hit your office first—I’m grabbing a motorbike back from Phrom Phong!"
+              },
+              "who": "stranger-khao",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "pitch": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cat-tote",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "ถุงผ้าลายแมวส้มหน้าบึ้ง",
+            "en": "Grumpy orange-cat tote"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ผ้าแคนวาสหนาพิมพ์ลายแมวส้มตาขวาง ด้านในมีกระบอกใส่ภาพสีน้ำต้นฉบับและพวงกุญแจแมวอ้วน",
+            "en": "Canvas tote with a glaring orange cat; inside sits a watercolour art tube and chubby cat charm"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fork-skywalk-sprint",
+      "name": {
+        "th": "สกายวอล์กอโศก · สวมรอยนักวาด",
+        "en": "Asok skywalk · Playing Khao"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณวิ่งฝ่าฝูงชนข้ามสกายวอล์กพร้อมถือกระบอกภาพสีน้ำของข้าว มือถือในกระเป๋าอีกข้างมีตี๋วิดีโอคอลโผล่หน้ามาแบบหอบๆ",
+            "en": "You weave across Asok skywalk clutching Khao’s art tube while Tee pops onto video call on your spare line."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้ยแก! คุณข้าวส่งรูปสไลด์มาครบแล้ว ฉันกำลังอัปเข้าคลาวด์ให้—แต่ฝนมันเพิ่งเดินเข้าห้องประชุมไปบอกคุณวรรณว่าแกมาสายแล้วนะ!",
+            "en": "Khao just sent all your slide photos—uploading now! Warning: Fon just told Wan you’re running late!"
+          },
+          "who": "ally-tee",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อีกสายดังแทรกมา) ถึงชั้นหกสำนักพิมพ์แล้วใช่ไหมครับ! วางกระบอกภาพให้พี่แอดมินแล้วบอกว่า 'ข้าวฝากปรับแสงท้องฟ้าให้แล้ว' นะครับ!",
+            "en": "(cutting in on line two) Made it to the sixth floor? Hand over the tube and say 'Khao brightened the sky as requested!'"
+          },
+          "who": "stranger-khao",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นกระบอกภาพให้เจ้าหน้าที่สำนักพิมพ์ทันฉิวเฉียด 08:54 น.) เรียบร้อยข้าว! พี่แอดมินชมด้วยว่าสีสวยมาก—ทีนี้ถึงตาฉันวิ่งเข้าห้องประชุมแล้ว!",
+            "en": "(drops the tube right at 8:54 AM) Delivered, Khao! Admin even praised the colours—now my turn to sprint!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "elevator-dash"
+      }
+    },
+    {
+      "id": "fork-office-lift",
+      "name": {
+        "th": "โถงลิฟต์ชั้นล่าง",
+        "en": "Office lobby rush"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณพุ่งเข้าตึกออฟฟิศพร้อมถุงผ้าลายแมวส้มหน้าบึ้งที่เด่นสะดุดตาทุกแผนก ฝนเดินถือแฟ้มเนี้ยบสวนมาแล้วยิ้มหวานอย่างมีนัย",
+            "en": "You burst into the office lobby swinging a bright orange-cat tote. Fon glides past holding a crisp binder with a razor-sweet smile."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว แปดโมงห้าสิบห้าแล้วนะคะ ทำไมถือถุงผ้าลายแมวมาประชุมล่ะคะ แล้วโน้ตบุ๊กพรีเซนต์หายไปไหนเอ่ย",
+            "en": "8:55 already—bringing an orange-cat tote to Wan’s boardroom? Where’s your pitch laptop?"
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่ออกมาจากหลังเสาถือสายชาร์จกับไอแพด) อย่าไปฟังมันแก! คุณข้าวเพิ่งถ่ายสไลด์แกส่งเข้าไอแพดฉันครบทุกหน้าแล้ว!",
+            "en": "(leaps from behind a pillar with an iPad) Ignore her! Khao photographed every slide onto my iPad!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-fon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คว้าไอแพดแล้วเหล่มองกระบอกภาพในถุงผ้าแมว) เดี๋ยวฉันเข้าห้องประชุมก่อน แล้วรีบหาทางส่งภาพปกให้ข้าวให้ทันเก้าโมงสิบห้า!",
+            "en": "(grabs the iPad, eyeing the art tube) Handle Wan first, then somehow get Khao’s art across by 9:15!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "elevator-dash"
+      }
+    },
+    {
+      "id": "elevator-dash",
+      "name": {
+        "th": "หน้าห้องประชุมชั้น 18",
+        "en": "Outside Boardroom 18"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์เปิดชั้น 18 เวลา 08:58 น. ตี๋รีบเช็ดเหงื่อบนหน้าผากให้คุณ ส่วนฝนเปิดประตูห้องประชุมเตรียมขึ้นจอแทนแล้ว",
+            "en": "Lift dings at Floor 18, 8:58 AM. Tee dabs sweat off your brow as Fon opens the boardroom door ready to claim your slot."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟล์ขึ้นจอใหญ่พร้อมแล้วแก แต่ถุงผ้าลายแมวนั่นวางแอบไว้ใต้โต๊ะนะ คุณวรรณไม่ชอบของกุ๊กกิ๊กบนโต๊ะประชุม!",
+            "en": "Deck’s synced! Just hide that cat tote under the table—Wan hates clutter!"
+          },
+          "who": "ally-tee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความด่วนเด้งบนมือถือในถุงผ้าแมว) ผมนั่งวินมาถึงหน้าตึกออฟฟิศคุณแล้ว! ยืนรอรับถุงผ้ากับส่งกระเป๋าแลกกันหน้าล็อบบี้เลยครับ!",
+            "en": "(urgent text pops on Khao’s phone) Just hit your office lobby by motorbike taxi! Waiting downstairs to swap back!"
+          },
+          "who": "stranger-khao",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้าวเข้าห้องประชุมตอน 08:59:40 เป๊ะ) ...ทันเวลาพอดิบพอดี อีกยี่สิบวินาทีเก้าโมง!",
+            "en": "(steps into the boardroom at 8:59:40 sharp) ...Made it with twenty seconds to spare!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "boardroom-seat"
+      }
+    },
+    {
+      "id": "boardroom-seat",
+      "name": {
+        "th": "ยี่สิบวินาทีก่อนเก้าโมง",
+        "en": "Twenty seconds to nine"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรีบเลื่อนเก้าอี้นั่งลงตรงข้ามคุณวรรณแล้วเปิดไอแพดของตี๋ขึ้นจอใหญ่ แต่หูถุงผ้าลายแมวส้มดันโผล่พ้นขอบโต๊ะขึ้นมาจ้องหน้าผู้อำนวยการเป๊ะ",
+            "en": "You slide opposite Director Wan syncing Tee’s iPad—only for the orange-cat tote’s grumpy face to peek squarely over the boardroom edge."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบผ่านข้อความบนไอแพด) ถุงผ้าแมวโผล่แล้วแก ดึงลงหน่อยเร็ว!",
+            "en": "(pops a chat note on the iPad) Cat ears showing—tuck it down!"
+          },
+          "who": "ally-tee",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จัดเอกสารบนโต๊ะอย่างมั่นใจพลางชำเลืองมองถุงผ้า) พร้อมทุกเมื่อนะคะคุณวรรณ ฝนเตรียมไฟล์สำรองไว้พร้อมแล้วค่ะ",
+            "en": "(straightens her binder eyeing the cat tote) Backup deck loaded and ready whenever you say, Wan."
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มสู้ตรงหน้าจอใหญ่) ไม่ต้องใช้แผนสำรองหรอกฝน ไฟล์ตัวจริงขึ้นจอเรียบร้อยแล้ว!",
+            "en": "(smiles facing the screen) No backup needed, Fon—live slides are up!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "wan-boardroom"
+      }
+    },
+    {
+      "id": "wan-boardroom",
+      "name": {
+        "th": "ห้องประชุมเก้าโมงตรง",
+        "en": "Boardroom 9:00 Sharp"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "นาฬิกาผนังกระดิกแตะ 09:00 น. เป๊ะ คุณวรรณนั่งหัวโต๊ะกอดอก สายตาคมกริบกวาดมองคุณ ฝน และถุงผ้าลายแมวส้มหน้าบึ้งที่ดันโผล่หูแมวพ้นขอบโต๊ะขึ้นมา!",
+            "en": "The wall clock clicks 9:00 AM sharp. Director Wan sits at the head of the table—sharp gaze locking onto you, Fon, and the grumpy orange-cat tote peeking right over the tabletop!"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "09:00 น. · ห้องประชุมใหญ่ชั้น 18",
+              "en": "9:00 AM · Boardroom 18"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคาะปากกาลงโต๊ะหนึ่งครั้ง) เก้าโมงตรงค่ะ ไม่สายก็ถือว่าผ่านด่านแรก... แต่ช่วยอธิบายหน่อยค่ะว่าถุงผ้าลายแมวส้มนั่นเกี่ยวอะไรกับแผนไตรมาสนี้",
+            "en": "(taps her pen once) Nine sharp—pass round one. Now explain what an orange-cat tote has to do with our quarterly plan."
+          },
+          "who": "wan-director",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "wan-director",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เช้านี้บอกตี๋ว่าสายเพราะ \"{lie}\" เหรอคะ มิน่าถึงหยิบถุงผ้าลายแมวส้มติดมือมาประชุมด้วย!",
+            "en": "Told Tee you ran late because \"{lie}\"? No wonder you brought an orange-cat tote to the boardroom!"
+          },
+          "who": "gossip-fon",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบยิ้มหวานแทรกทันที) ถ้าระบบไฟล์ยังไม่พร้อม ฝนขอนำเสนอแผนสำรองของฝนก่อนได้นะคะคุณวรรณ จะได้ไม่เสียเวลาทีมค่ะ",
+            "en": "(jumps in smiling sweetly) If their files aren’t ready, I can present my backup deck right now so nobody waits!"
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "right"
+              },
+              {
+                "who": "wan-director",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชำเลืองมองลายแมวส้มบนถุงผ้าแวบหนึ่ง แววตาแข็งกร้าวอ่อนลงครึ่งเสี้ยววินาที) ...หน้าตามันเหมือนเจ้าส้มที่บ้านฉันเลยแฮะ เอ๊ย—เชิญเริ่มนำเสนอค่ะ มีเวลาห้านาที!",
+            "en": "(glances at the painted orange cat, sternness softening half a blink) ...Looks just like my Ginger at home—ahem. Five minutes, begin!"
+          },
+          "who": "wan-director",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณมีเวลาห้านาทีต่อหน้าคุณวรรณ ขณะเดียวกันข้างล่างล็อบบี้ข้าวกำลังรอรับกระบอกภาพปกให้ทัน 09:15 น.",
+          "en": "Five minutes before Director Wan, while Khao waits downstairs needing his art by 9:15 AM."
+        },
+        "options": [
+          {
+            "id": "pitch-human-story",
+            "label": {
+              "th": "เปิดพรีเซนต์พร้อมเล่าเรื่องสลับถุงผ้าเช้านี้ว่าแบรนด์เราต้องเข้าถึงชีวิตคนอโศกแบบนี้!",
+              "en": "Pitch your real deck using this morning’s Asok bag swap as our live commuter case study!"
+            },
+            "next": "fork-wan-cat",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ อย่างทึ่ง) ตัวอย่างสดจากบีทีเอสอโศกตอนแปดโมงสี่สิบเจ็ด... จริงกว่าตัวเลขในสไลด์เยอะเลยค่ะ!",
+                "en": "(nods slowly, impressed) Live case study from 8:47 AM Asok... sharper than any chart!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "pitch-with-fon",
+            "label": {
+              "th": "ชวนฝนขึ้นมารวมแผนตรงนี้เลย! แผนฉันเจาะคนเดินทาง แผนฝนเก็บงบ—รวมกันปังกว่า!",
+              "en": "Invite Fon to co-present! My commuter hook plus her execution numbers beat solo decks!"
+            },
+            "next": "fork-fon-truce",
+            "reply": {
+              "say": {
+                "th": "(ชะงักตาโต ก่อนยิ้มจริงใจครั้งแรก) ...จริงเหรอคะ?! งั้นหน้าต่อไปฝนช่วยเสริมตัวเลขงบให้เลยค่ะ!",
+                "en": "(blinks in surprise, then genuinely smiles) ...Really?! Then let me cover the budget slide right after!"
+              },
+              "who": "gossip-fon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 3,
+              "swap": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "show-khao-art-fast",
+            "label": {
+              "th": "ขออนุญาตใช้ภาพแมวส้มของนักวาดอิสระในถุงผ้านี้เป็นตัวอย่างมาสคอตแคมเปญใหม่ของเรา!",
+              "en": "Pitch the grumpy orange cat on this indie illustrator’s tote as our new campaign mascot!"
+            },
+            "next": "fork-wan-cat",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกายเกินควบคุม) ...ลายเส้นมีเอกลักษณ์มากค่ะ! ใครเป็นคนวาดคะ ฉันอยากจ้างเขาทำแพ็กเกจจิ้ง!",
+                "en": "(eyes lighting up unmistakably) ...Distinctive brushwork! Who illustrated this? I want to commission them!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 4,
+              "pitch": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "wan-director",
+          "believed": {
+            "next": "fork-wan-cat",
+            "reply": {
+              "say": {
+                "th": "นำเสนอได้คมและมีชีวิตชีวามากค่ะ แต่ช่วยบอกฉันเรื่องเจ้าของถุงผ้าลายแมวนั่นต่ออีกนิดนะ!",
+                "en": "Crisp, lively pitch—now tell me more about whoever owns that orange-cat tote!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 2,
+              "swap": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-fon-truce",
+            "reply": {
+              "say": {
+                "th": "ไอเดียดีแต่ยังขาดไฟล์ต้นฉบับตัวเต็มนะคะ ให้เวลาสิบนาทีไปเอากระเป๋าคืนมาปิดจบ!",
+                "en": "Good bones, still need the full source files—ten minutes to fetch your bag and wrap!"
+              },
+              "who": "wan-director",
+              "pose": "neutral"
+            },
+            "change": {
+              "pitch": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "wan-mug",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "แก้วกาแฟส่วนตัวคุณวรรณ",
+            "en": "Director Wan’s private mug"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ด้านหลังแก้วที่หันหนีคนทั้งห้องมีสติกเกอร์เล็กๆ รูปแมวส้มอ้วนเขียนชื่อว่า 'เจ้าส้ม'",
+            "en": "Hidden on the back of her mug sits a tiny chubby orange-cat sticker labelled 'Ginger'"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-wan-cat",
+      "name": {
+        "th": "ความลับแมวส้มของคุณวรรณ",
+        "en": "Wan’s orange-cat secret"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "พอพักเบรกห้านาที คุณวรรณเดินเข้ามาดูถุงผ้าลายแมวส้มใกล้ๆ ด้วยสีหน้าอ่อนโยนที่ไม่เคยมีใครในบริษัทเคยเห็นมาก่อน",
+            "en": "During the five-minute recess, Director Wan steps closer to inspect the orange-cat tote with a gentle smile nobody in the firm has ever witnessed."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดเสียงลงเหมือนกลัวแผนกอื่นได้ยิน) ลายเส้นนี้เหมือนแมวส้มที่บ้านฉันมากเลยค่ะ เจ้าของถุงผ้าเขาเป็นนักวาดอิสระเหรอคะ",
+            "en": "(lowers voice so the floor won’t hear) Looks just like my Ginger at home. Is the tote’s owner an indie illustrator?"
+          },
+          "who": "wan-director",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "wan-director",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใช่ ชื่อข้าว กำลังยืนรอเปลี่ยนกระเป๋าอยู่หน้าล็อบบี้ชั้นล่างพอดี—และเขากำลังจะส่งภาพปกหนังสือเล่มแรกในชีวิตก่อนเก้าโมงสิบห้า!",
+            "en": "Yes—Khao! Waiting downstairs in our lobby right now with my bag, racing to hit his debut book-cover deadline by 9:15!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมุมปากอย่างมีแผนดีๆ) ถ้างั้นรีบลงไปแลกกระเป๋าเดี๋ยวนี้เลยค่ะ แล้วชวนคุณข้าวขึ้นมาจิบกาแฟกับฉันตอนเก้าโมงครึ่งด้วยถ้าเขาส่งงานทัน",
+            "en": "(knowing smile) Sprint downstairs and swap back right now—and tell Khao to grab coffee with me at 9:30 once his cover’s in."
+          },
+          "who": "wan-director",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "09:07 น.! คุณมีเวลาแปดนาทีวิ่งลงล็อบบี้ไปเจอกับข้าวและรับกระเป๋าคืน",
+          "en": "9:07 AM! Eight minutes to hit the lobby, reunite with Khao, and swap back."
+        },
+        "options": [
+          {
+            "id": "sprint-give-wan-card",
+            "label": {
+              "th": "ขอนามบัตรคุณวรรณติดมือลงไปด้วย จะได้ยื่นให้ข้าวพร้อมถุงผ้าแมวเป็นข่าวดีคูณสอง!",
+              "en": "Grab Wan’s business card to hand Khao alongside his cat tote for double good news!"
+            },
+            "next": "lobby-race",
+            "reply": {
+              "say": {
+                "th": "(ยื่นนามบัตรให้อย่างไว) นี่ค่ะ ฝากบอกว่าแมวส้มของเขาชนะใจบอร์ดบริหารไปแล้ว!",
+                "en": "(hands over her card) Tell him his grumpy orange cat already won the boardroom!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "take-tee-shortcut",
+            "label": {
+              "th": "ชวนตี๋วิ่งลงบันไดหนีไฟไปด้วยกันเพราะลิฟต์เช้านี้ช้ามาก!",
+              "en": "Take the stairwell sprint with Tee—morning lifts take forever!"
+            },
+            "next": "lobby-race",
+            "reply": {
+              "say": {
+                "th": "สิบแปดชั้นขาลงจิ๊บๆ วิ่งเลยแก!",
+                "en": "Eighteen flights downhill? Easy—let’s fly!"
+              },
+              "who": "ally-tee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 3,
+              "swap": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "invite-fon-help",
+            "label": {
+              "th": "ฝากฝนเปิดไฟล์สำรองรอในห้องประชุม เดี๋ยวฉันวิ่งลงไปแลกกระเป๋าสามนาทีแล้วขึ้นมาปิดจ๊อบ!",
+              "en": "Ask Fon to cue the backup slides while I swap bags downstairs in three minutes!"
+            },
+            "next": "lobby-race",
+            "reply": {
+              "say": {
+                "th": "ไว้ใจฝนได้เลยค่ะ รีบวิ่งเลยนะ อย่าให้คุณข้าวพลาดงานปกหนังสือ!",
+                "en": "Count on me—run so Khao makes his deadline!"
+              },
+              "who": "gossip-fon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 3,
+              "swap": 2
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wan-card",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "นามบัตรผู้อำนวยการวรรณ",
+            "en": "Director Wan’s business card"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้านหลังเขียนลายมือสั้นๆ ว่า 'ชอบลายเส้นแมวส้มมาก อยากคุยเรื่องแคมเปญใหม่ — วรรณ'",
+            "en": "Handwritten note on back: 'Love your orange-cat art—let’s talk campaign — Wan'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-fon-truce",
+      "name": {
+        "th": "สงบศึกหน้าตู้กดน้ำ",
+        "en": "Truce at the water cooler"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่วงพักห้านาที ฝนเดินถือแก้วน้ำเย็นตามคุณออกมาหน้าห้องประชุม แววตาแข่งขันหายไปหมดเหลือแค่ความโล่งใจ",
+            "en": "During the five-minute break, Fon follows you into the hall with cold water, rivalry gone."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษเมื่อเช้านะคะที่พูดแซะเรื่องถุงผ้าแมว... เดือนนี้ฝนใกล้ประเมินผ่านโปรเลยกดดันจนทำตัวไม่น่ารักไปหน่อย",
+            "en": "Sorry for sniping about the cat tote earlier... probation review’s this month and I panicked."
+          },
+          "who": "gossip-fon",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เข้าใจเลยฝน งานวันนี้เราสองคนช่วยกันพรีเซนต์ดีกว่าเดิมตั้งเยอะ—แต่ตอนนี้ฉันต้องรีบวิ่งลงไปแลกกระเป๋ากับข้าวข้างล่างก่อนเก้าโมงสิบห้า!",
+            "en": "Totally get it, Fon—our joint pitch was twice as strong. Right now I need to sprint downstairs and swap bags with Khao by 9:15!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างรีบกดปุ่มลิฟต์ผู้บริหารให้ทันที) เดี๋ยวฝนเปิดห้องประชุมรอไว้ให้ค่ะ! รีบเอาภาพปกไปคืนคุณข้าวให้ทันนะ!",
+            "en": "(grins, tapping the express lift button) I’ll hold the boardroom—go save Khao’s book cover!"
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูลิฟต์เปิดพอดี เวลา 09:08 น. ข้าวส่งข้อความมาว่ารออยู่หน้าประตูหมุนชั้นล่าง",
+          "en": "Express lift opens at 9:08 AM. Khao texts he’s right by the revolving door."
+        },
+        "options": [
+          {
+            "id": "swap-fast-and-pitch",
+            "label": {
+              "th": "ลงไปแลกกระเป๋ากับข้าวแล้วชวนเขาส่งพอร์ตลายแมวส้มมาให้คุณวรรณดูด้วย!",
+              "en": "Swap bags with Khao and tell him to send his cat portfolio straight to Director Wan!"
+            },
+            "next": "lobby-race",
+            "reply": {
+              "say": {
+                "th": "เก๋มากค่ะ! คุณวรรณแอบติดสติกเกอร์แมวส้มหลังแก้วกาแฟจริงๆ ด้วย ฉันเห็นประจำ!",
+                "en": "Genius—Wan really does hide an orange-cat sticker on her mug!"
+              },
+              "who": "gossip-fon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "thank-fon-team",
+            "label": {
+              "th": "ขอบคุณนะฝน! กลับมาแล้วเรามารวมสไลด์ปิดจ๊อบให้คุณวรรณอนุมัติผ่านโปรไปด้วยกัน!",
+              "en": "Thanks Fon! Once I’m back, let’s nail the close so you crush probation!"
+            },
+            "next": "lobby-race",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาเป็นประกาย) ลุยเลยค่ะ เดี๋ยวฝนเตรียมชาร์ตตัวเลขรอไว้เลย!",
+                "en": "(beaming) Let’s do this—prepping the budget chart now!"
+              },
+              "who": "gossip-fon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "call-dum-back",
+            "label": {
+              "th": "โทรขอบคุณลุงดำที่บีทีเอสด้วย บอกว่าเจอกระเป๋าคู่กรณีแล้วไม่ต้องวอตามรถไฟแล้ว!",
+              "en": "Ring Uncle Dum at Asok BTS so he knows we found each other!"
+            },
+            "next": "lobby-race",
+            "reply": {
+              "say": {
+                "th": "(รับสายหัวเราะลั่น) เยี่ยมมาก! ถุงผ้าคู่ที่สี่สิบแปดกลับถึงเจ้าของโดยสวัสดิภาพ!",
+                "en": "(laughs over phone) Splendid! Swapped bag number forty-eight safely home!"
+              },
+              "who": "guard-lung-dum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 3,
+              "pitch": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "fon-binder",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "แฟ้มประเมินผ่านโปรของฝน",
+            "en": "Fon’s probation prep binder"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เต็มไปด้วยไฮไลต์สีพาสเทลและโน้ตซ้อมพูดหน้ากระจกสามหน้า แสดงให้เห็นว่าเธอตั้งใจทำงานหนักมาก",
+            "en": "Packed with pastel highlights and three pages of rehearsed scripts—she’s been working twice as hard"
+          },
+          "as": "paper",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "lobby-race",
+      "name": {
+        "th": "หน้าประตูหมุนชั้นล็อบบี้",
+        "en": "Lobby revolving door"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "09:10 น. คุณพุ่งพ้นลิฟต์ลงมาถึงล็อบบี้ ข้าวกำลังยืนหอบกอดกระเป๋าโน้ตบุ๊กสีดำของคุณไว้แน่นเหมือนกอดลูกแมว",
+            "en": "9:10 AM. You burst into the lobby where Khao hugs your black laptop bag like a precious kitten."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างสุดชีวิตเมื่อเห็นถุงผ้าแมวส้มยังครบดี) เจอตัวจริงสักที!! นี่กระเป๋าโน้ตบุ๊กคุณครับ ผมไม่ทำตกแม้แต่นิดเดียว!",
+            "en": "(grins ear to ear spotting his cat tote intact) At last!! Your laptop bag—not a single scratch!"
+          },
+          "who": "stranger-khao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นถุงผ้าลายแมวคืนให้พร้อมยิ้ม) และนี่ถุงผ้าแมวส้มของคุณ! งานปกหนังสือก็เรียบร้อย—แถมหัวหน้าฉันเพิ่งหลงรักลายเส้นแมวส้มของคุณเข้าเต็มเปาด้วย!",
+            "en": "(hands back the cat tote grinning) And your grumpy orange cat! Book cover safe—plus my boss just fell in love with your art!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งตามลงมาทันพอดีพร้อมหอบ) อีกห้านาทีคุณวรรณเรียกสรุปปิดห้องประชุมแล้วแก! รีบขึ้นไปปิดจ๊อบกันเลย!",
+            "en": "(pants into the lobby) Five minutes till Wan’s final sign-off—back upstairs!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              },
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lift-up-18"
+      }
+    },
+    {
+      "id": "lift-up-18",
+      "name": {
+        "th": "ลิฟต์ขาขึ้นชั้น 18",
+        "en": "Express lift back to 18"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูลิฟต์ด่วนปิดลง คุณ ตี๋ และข้าวที่หิ้วถุงผ้าแมวส้มติดมือขึ้นมาด้วย ยืนมองตัวเลขชั้นวิ่งจาก 1 ไป 18 อย่างลุ้นระทึก",
+            "en": "Express lift doors close. You, Tee, and Khao—cat tote swinging proudly—watch floor numbers climb from 1 to 18."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(จัดปกเสื้ออย่างตื่นเต้น) เดี๋ยวนะครับ หัวหน้าคุณวรรณชอบลายแมวส้มผมจริงเหรอ ผมนึกว่าคนในตึกออฟฟิศอโศกจะเครียดกันหมดเสียอีก!",
+            "en": "(straightens his collar buzzing) Director Wan really liked my orange cat? Thought everyone in Asok high-rises hated fun!"
+          },
+          "who": "stranger-khao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเป็นเรื่องแมวส้ม คุณวรรณยอมละลายน้ำแข็งได้ภายในสามวินาทีเลยครับคุณข้าว!",
+            "en": "Mention orange cats and Wan melts in three seconds flat, Khao!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              },
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คว้ากระเป๋าโน้ตบุ๊กตัวจริงเตรียมก้าวออกจากลิฟต์) ถึงชั้นสิบแปดแล้ว ปิดดีลเก้าโมงสิบห้ากันเลย!",
+            "en": "(grips your real laptop as doors open) Floor eighteen—time to close 9:15!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "nine-fifteen"
+      }
+    },
+    {
+      "id": "nine-fifteen",
+      "name": {
+        "th": "เก้าโมงสิบห้า · ปิดดีล",
+        "en": "9:15 AM · The Close"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "09:15 น. ประตูห้องประชุมเปิดออกพร้อมโน้ตบุ๊กตัวจริงในมือคุณ คุณวรรณ ฝน และตี๋รอฟังบทสรุป—และข้างประตูมีข้าวยืนถือถุงผ้าแมวส้มแอบชูนิ้วโป้งเชียร์อยู่!",
+            "en": "9:15 AM. You stride back into Boardroom 18 with your real laptop. Director Wan, Fon, and Tee await the wrap—while Khao peeks past the glass giving a thumbs-up beside his orange-cat tote!"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "09:15 น. · สรุปดีลไตรมาส",
+              "en": "9:15 AM · Final Sign-Off"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้กระเป๋าตัวจริงกลับมาครบแล้วนะคะ สรุปสั้นๆ ให้ฉันอนุมัติแผนไตรมาสนี้เลยค่ะ!",
+            "en": "Real laptop back in hand. Give me your closing line to sign off this quarter!"
+          },
+          "who": "wan-director",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "wan-director",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มให้กำลังใจจากข้างจอ) ชาร์ตงบประมาณพร้อมแล้วค่ะ ปิดจบให้ปังเลย!",
+            "en": "(encouraging smile beside the screen) Budget slide locked—bring it home!"
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "right"
+              },
+              {
+                "who": "wan-director",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกนิ้วโป้งจากโต๊ะโปรเจกเตอร์) แปดโมงสี่สิบเจ็ดถึงเก้าโมงสิบห้า สามสิบนาทีสุดเดือด จบสวยแน่นอน!",
+            "en": "(thumbs-up from the projector) 8:47 to 9:15—wildest thirty minutes ever, stick the landing!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาเซ็นอนุมัติอยู่ในมือคุณวรรณแล้ว ประโยคปิดเช้านี้คืออะไร",
+          "en": "Wan’s approval pen hovers over the plan. Your closing line?"
+        },
+        "options": [
+          {
+            "id": "sign-khao-campaign",
+            "label": {
+              "th": "อนุมัติแผนวันนี้พร้อมชวนคุณข้าวเจ้าของถุงผ้าแมวส้มมาวาดแคมเปญใหม่ให้บริษัทเราเลย!",
+              "en": "Approve the deck AND hire Khao—owner of the grumpy orange cat—to illustrate our campaign!"
+            },
+            "next": "asok-coffee",
+            "reply": {
+              "say": {
+                "th": "(จรดปากกาเซ็นฉับทันที) อนุมัติทั้งแผนทั้งศิลปินค่ะ! เชิญคุณข้าวเข้ามานั่งคุยได้เลย!",
+                "en": "(signs with a crisp flourish) Both plan and artist approved! Bring Khao in!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "swap": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "swap",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "credit-fon-tee",
+            "label": {
+              "th": "แผนนี้สำเร็จเพราะทีมเวิร์ก—ทั้งฝน ตี๋ และคนแปลกหน้าที่ช่วยถ่ายรูปสไลด์บนรถไฟฟ้า!",
+              "en": "This worked because of teamwork—Fon, Tee, and a kind stranger snapping slides on the BTS!"
+            },
+            "next": "asok-coffee",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มพอใจมาก) ฉันชอบทีมที่ช่วยกันมากกว่าแทงหลังกัน อนุมัติเต็มวงเงินค่ะ!",
+                "en": "(warm, rare smile) Give me a team that lifts each other any day. Full budget approved!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "sell-asok-chaos",
+            "label": {
+              "th": "ถ้าเราเอาตัวรอดจากบีทีเอสอโศกแปดโมงสี่สิบเจ็ดได้ ตลาดไหนในประเทศเราก็ชนะหมด!",
+              "en": "If we can survive 8:47 AM at Asok BTS, no market in Thailand stands a chance!"
+            },
+            "next": "asok-coffee",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะเสียงดังกลางห้องประชุม) ยอมเลยค่ะ เหตุผลนี้หักล้างไม่ได้จริงๆ อนุมัติ!",
+                "en": "(laughs aloud in the boardroom) Unbeatable logic. Approved!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wrong-slide-cat",
+            "label": {
+              "th": "(กดเปิดไฟล์โน้ตบุ๊กผิดโฟลเดอร์—ดันขึ้นภาพสเก็ตช์แมวส้มของข้าวเต็มจอยักษ์แทนตารางงบ!)",
+              "en": "(opens the wrong folder—flashing Khao’s giant grumpy cat sketch instead of the budget!)"
+            },
+            "next": "asok-coffee",
+            "reply": {
+              "say": {
+                "th": "(ชะงักก่อนถอนหายใจยิ้มอ่อน) ...แผนการตลาดยังต้องแก้อีกนิด แต่ภาพแมวนี้ฉันขอเซฟไว้ตั้งวอลเปเปอร์นะ",
+                "en": "(pauses, softening with a sigh) ...Budget needs edits, though I’m keeping that cat as my wallpaper."
+              },
+              "who": "wan-director",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "pitch": -3,
+              "swap": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "wan-director",
+          "believed": {
+            "next": "asok-coffee",
+            "reply": {
+              "say": {
+                "th": "ปิดประชุมเก้าโมงยี่สิบเป๊ะ! วันนี้ฉันเลี้ยงกาแฟทั้งทีมรวมถึงเจ้าของถุงผ้าแมวด้วย!",
+                "en": "Adjourned at 9:20 sharp! Coffee’s on me—cat-tote artist included!"
+              },
+              "who": "wan-director",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "pitch": 2,
+              "swap": 2
+            }
+          },
+          "doubted": {
+            "next": "asok-coffee",
+            "reply": {
+              "say": {
+                "th": "ขอให้ส่งเอกสารสรุปตอนบ่ายสองนะคะ อย่างน้อยเช้านี้ก็ได้เห็นไหวพริบทุกคนแล้ว",
+                "en": "Final paperwork by two—at least I saw everyone think on their feet!"
+              },
+              "who": "wan-director",
+              "pose": "neutral"
+            },
+            "change": {
+              "pitch": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "laptop-reunited",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "โน้ตบุ๊กตัวจริงที่เพิ่งได้คืน",
+            "en": "Your reunited laptop"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มุมเครื่องมีโพสต์อิตที่ข้าวแอบวาดรูปแมวส้มยกนิ้วโป้งเขียนว่า 'ขอบคุณที่ช่วยงานปกผมไว้!'",
+            "en": "Sticky note from Khao showing an orange cat giving thumbs-up: 'Thanks for saving my cover!'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "asok-coffee",
+      "name": {
+        "th": "กาแฟสิบโมงใต้ตึกอโศก",
+        "en": "10 AM coffee below Asok"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบโมงตรง ฝูงชนชั่วโมงเร่งด่วนบนสกายวอล์กอโศกซาลงแล้ว คุณ ข้าว ฝน และตี๋นั่งชนแก้วกาแฟเย็นใต้ตึกพร้อมวางถุงผ้าแมวส้มไว้กลางโต๊ะ",
+            "en": "Ten AM. Asok rush hour finally eases. You, Khao, Fon, and Tee clink iced coffees downstairs with the grumpy orange-cat tote resting proudly between you."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินถือแก้วกาแฟ) ไม่เคยคิดเลยว่าการสลับถุงผ้าบนรถไฟฟ้าจะทำให้ได้ทั้งงานใหม่ทั้งเพื่อนใหม่ครบแก๊งเลยครับ!",
+            "en": "(grins over his iced coffee) Never imagined a BTS bag swap would land me a new campaign and a whole crew of friends!"
+          },
+          "who": "stranger-khao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวหน้าถ้าใครสลับถุงผ้าบนอโศกอีก โทรหาลุงดำกับแก๊งเราได้เลยนะ!",
+            "en": "Next time anyone swaps bags at Asok, call Uncle Dum and us!"
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "left"
+              },
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมองรถไฟฟ้าขบวนใหม่วิ่งผ่านเหนือหัว) สามสิบนาทีที่เหนื่อยที่สุด... แต่คุ้มที่สุดในรอบปีเลย",
+            "en": "(watches another skytrain glide overhead) Most exhausting thirty minutes of the year—and worth every second."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "skywalk-wave"
+      }
+    },
+    {
+      "id": "skywalk-wave",
+      "name": {
+        "th": "สกายวอล์กอโศกยามสาย",
+        "en": "Mid-morning Asok skywalk"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "บนสกายวอล์กอโศกที่แดดสายส่องใส ลุงดำยืนโบกมือส่งข้าวขึ้นรถไฟฟ้าพร้อมถุงผ้าแมวส้มที่คล้องแขนแน่นกว่าเดิมสองเท่า",
+            "en": "On the sunlit mid-morning skywalk, Uncle Dum waves Khao onto the platform hugging his orange-cat tote twice as tight."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะอารมณ์ดี) เคสสลับกระเป๋าหมายเลขสี่สิบแปดจบแบบแฮปปี้เอนดิ้งที่สุดตั้งแต่ลุงทำงานมาเลย!",
+            "en": "(chuckles warmly) Bag-swap case forty-eight wins happiest ending of my career!"
+          },
+          "who": "guard-lung-dum",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-lung-dum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้าแชตทีมสั้นๆ) ขอบคุณทุกคนสำหรับเช้านี้ค่ะ เจอกันพรุ่งนี้เก้าโมงตรงเหมือนเดิมนะ",
+            "en": "(drops a brief message in team chat) Great work this morning, everyone—9:00 sharp tomorrow as usual."
+          },
+          "who": "wan-director",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้ฉันจะซื้อป้ายแท็กชื่อเรืองแสงมาแขวนให้กระเป๋าแกเอง!",
+            "en": "Buying you a glow-in-the-dark luggage tag tomorrow!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              },
+              {
+                "who": "guard-lung-dum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "cover": {
+    "who": "wan-director",
+    "backdrop": "backdrop.skytrain-platform"
+  },
+  "endings": [
+    {
+      "id": "orange-cat-campaign",
+      "title": {
+        "th": "แคมเปญแมวส้มอโศก",
+        "en": "The Asok Orange-Cat Campaign"
+      },
+      "text": {
+        "th": "คุณวรรณเซ็นสัญญาจ้างข้าววาดภาพประกอบให้แคมเปญใหญ่ของบริษัททันที ส่วนปกหนังสือเล่มแรกของข้าวก็ส่งทันเวลาและได้พิมพ์ซ้ำรอบสองตั้งแต่วันเปิดตัว เช้าวันหนึ่งบนบีทีเอสอโศก ป้ายโฆษณาลายแมวส้มหน้าบึ้งของข้าวขึ้นเต็มชานชาลา และลุงดำยืนยิ้มชี้ให้ผู้โดยสารดูอย่างภูมิใจ",
+        "en": "Director Wan signs Khao for the firm’s flagship campaign on the spot, and his debut book cover hits its second print run on launch week. Weeks later, Khao’s grumpy orange cat lines Asok BTS billboards while Uncle Dum beams proudly at commuters."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นถุงผ้าแมวส้มรุ่นลิมิเต็ดที่วาดหน้าคุณคู่กับเจ้าส้มให้) ใบนี้ทำให้พิเศษเลยครับ ห้ามทำสลับบนอโศกอีกนะ!",
+            "en": "(gifts you a limited cat tote featuring your portrait) Custom print—don’t lose this one at Asok!"
+          },
+          "who": "stranger-khao",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "stranger-khao",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าส้มที่บ้านฉันยังนอนกอดถุงผ้ารุ่นนี้ทุกคืนเลยค่ะ",
+            "en": "Even my Ginger at home sleeps on this tote every night."
+          },
+          "who": "wan-director",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "wan-director",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sign-khao-campaign"]
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "dream-team-approved",
+      "title": {
+        "th": "ทีมเวิร์กเก้าโมงตรง",
+        "en": "Nine-Sharp Dream Team"
+      },
+      "text": {
+        "th": "คุณวรรณอนุมัติแผนงานเต็มวงเงินพร้อมชื่นชมความร่วมมือของคุณกับฝน ฝนผ่านโปรด้วยคะแนนสูงสุดของรุ่น ตี๋ได้โบนัสพิเศษจากระบบซิงก์ไฟล์ฉุกเฉิน และข้าวแวะเอาขนมมาเลี้ยงแผนกคุณทุกวันศุกร์",
+        "en": "Director Wan approves full budget praising your teamwork with Fon. Fon sails past probation at the top of her cohort, Tee scores a bonus for his emergency sync, and Khao drops Friday pastries for the whole team."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอบคุณที่ไม่ตัดหน้าฝนเมื่อเช้านะคะ ฝนผ่านโปรแล้ว เย็นนี้ฝนเลี้ยงชาบูทั้งแก๊งเลย!",
+            "en": "Thanks for lifting me up instead of cutting me off—probation passed, shabu’s on me!"
+          },
+          "who": "gossip-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-fon",
+                "spot": "left"
+              },
+              {
+                "who": "ally-tee",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอหมูสามชั้นสองถาดนะครับฝน ฐานวิ่งขึ้นลงบันไดสิบแปดชั้น!",
+            "en": "Two pork-belly trays for running eighteen flights of stairs!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["credit-fon-tee"]
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "asok-survivor-legend",
+      "title": {
+        "th": "ตำนานผู้รอดชีวิตอโศก",
+        "en": "Legend of 8:47 AM Asok"
+      },
+      "text": {
+        "th": "วาทะ 'ใครรอดบีทีเอสอโศกแปดโมงสี่สิบเจ็ดได้ก็ชนะทุกตลาด' กลายเป็นสโลแกนประจำแผนก คุณวรรณเอาไปเล่าเปิดงานสัมมนาทุกเดือน และลุงดำตั้งป้ายเล็กๆ หน้าชานชาลาว่า 'ระวังสลับถุงผ้าลายแมว' ทำเอาคนเดินทางยิ้มกันทั้งสถานี",
+        "en": "'Survive 8:47 AM Asok and conquer any market' becomes the department motto. Wan quotes it at every conference, and Uncle Dum puts up a cheeky platform sign: 'Watch out for orange-cat totes.'"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนยิ้มข้างป้ายเตือนถุงผ้าบนสถานีอโศก) ตอนนี้ผู้โดยสารกอดถุงผ้ากันแน่นทุกคนเลยครับ!",
+            "en": "(grins beside the platform sign) Every commuter hugs their tote tight now!"
+          },
+          "who": "guard-lung-dum",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "guard-lung-dum",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนกเราทำเข็มกลัด 'ผู้รอดชีวิตอโศก 08:47' แจกทุกคนแล้วแก!",
+            "en": "Our team printed '8:47 Asok Survivor' pins for everyone!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sell-asok-chaos"]
+      },
+      "backdrop": "backdrop.skytrain-platform"
+    },
+    {
+      "id": "thirty-minute-hero",
+      "title": {
+        "th": "สามสิบนาทีสลับชีวิต",
+        "en": "Thirty Minutes in Another Life"
+      },
+      "text": {
+        "th": "แม้เช้านี้จะเหนื่อยจนแทบหมดแรง แต่คุณก็เอาตัวรอดได้ทั้งเรื่องงานและช่วยงานปกหนังสือของข้าวได้ครบถ้วน คุณวรรณยิ้มรับแผนงานอย่างพอใจ และทุกเช้าแปดโมงสี่สิบเจ็ด คุณกับข้าวจะทักทายกันบนชานชาลาอโศกพร้อมโชว์พวงกุญแจกันสลับกระเป๋า",
+        "en": "Exhausting as those thirty minutes were, both your pitch and Khao’s debut cover landed safely. Wan signs off happily, and every morning at 8:47 you and Khao wave across Asok platform showing off bright anti-swap keychains."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "พรุ่งนี้ติดแท็กชื่อตัวเท่าฝาบ้านไว้บนกระเป๋าเลยนะแก ฉันหัวใจจะวายตาม!",
+            "en": "Put a billboard-sized nametag on your bag tomorrow—my heart can’t take another!"
+          },
+          "who": "ally-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-tee",
+                "spot": "left"
+              },
+              {
+                "who": "stranger-khao",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมติดกระดิ่งแมวไว้ที่ถุงผ้าแล้วครับ ดังกรุ๊งกริ๊งไม่มีทางสลับอีกแน่!",
+            "en": "Tied a cat bell onto mine—impossible to swap now!"
+          },
+          "who": "stranger-khao",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "pitch",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.skytrain-platform"
+    },
+    {
+      "id": "cat-on-budget-slide",
+      "title": {
+        "th": "แมวส้มยึดจอบอร์ดบริหาร",
+        "en": "Cat Hijacks the Budget Screen"
+      },
+      "text": {
+        "th": "ภาพแมวส้มหน้าบึ้งที่เผลอเปิดขึ้นจอใหญ่แทนตารางงบทำเอาทั้งห้องประชุมเงียบกริบสามวินาทีก่อนคุณวรรณจะหลุดขำแล้วสั่งให้กลับไปแก้งบส่งใหม่ตอนบ่ายสอง แต่คุณวรรณดันแอบขอไฟล์แมวส้มไปตั้งเป็นภาพหน้าจอมือถือจริงๆ",
+        "en": "Flashing a glaring orange cat instead of quarterly numbers freezes the boardroom for three seconds before Wan laughs and asks for revised figures by 2 PM—while still asking you to email her that cat sketch for her lockscreen."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(โชว์หน้าจอมือถือรูปแมวส้ม) บ่ายสองส่งตารางงบตัวจริงด้วยนะคะ แต่แมวรูปนี้น่ารักมากจริงๆ ค่ะ",
+            "en": "(flashes her new cat lockscreen) Real numbers at two, please—though this cat really is adorable."
+          },
+          "who": "wan-director",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "wan-director",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบเปิดสเปรดชีตแก้ตัวเลข) ...อย่างน้อยแมวส้มก็ช่วยไม่ให้โดนดุหนักล่ะนะ",
+            "en": "(opens spreadsheets fast) ...At least the grumpy cat cushioned the blow."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.office-meeting"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "อโศก",
+        "en": "Asok"
+      },
+      {
+        "th": "ถุงผ้า",
+        "en": "tote"
+      },
+      {
+        "th": "แมวส้ม",
+        "en": "orange cat"
+      },
+      {
+        "th": "บีทีเอส",
+        "en": "BTS"
+      },
+      {
+        "th": "พรีเซนต์",
+        "en": "pitch"
+      },
+      {
+        "th": "สกายวอล์ก",
+        "en": "skywalk"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ไล่ออก",
+        "en": "fired"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "สาย",
+        "en": "late"
+      },
+      {
+        "th": "พัง",
+        "en": "ruined"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "orange-cat-campaign": {
+      "th": "ช่วยงานปกหนังสือของข้าวให้ทันและเสนอให้คุณวรรณดึงลายเส้นแมวส้มมาร่วมแคมเปญ",
+      "en": "Save Khao’s book cover and pitch his grumpy orange cat straight into Wan’s campaign"
+    },
+    "dream-team-approved": {
+      "th": "แบ่งปันเครดิตให้ทั้งฝน ตี๋ และข้าวจนคว้าใจคุณวรรณ",
+      "en": "Share credit with Fon, Tee, and Khao to win Wan’s full approval"
+    },
+    "asok-survivor-legend": {
+      "th": "ปิดห้องประชุมด้วยวาทะผู้รอดชีวิตบีทีเอสอโศกจนคุณวรรณหลุดขำอนุมัติ",
+      "en": "Close the boardroom with your Asok rush-hour battle cry"
+    },
+    "thirty-minute-hero": {
+      "th": "เอาตัวรอดในห้องประชุมด้วยไหวพริบจนผ่านเช้าสุดป่วนไปได้",
+      "en": "Survive the chaotic rush-hour switch through pure quick thinking"
+    },
+    "cat-on-budget-slide": {
+      "th": "เปิดผิดโฟลเดอร์จนภาพสเก็ตช์แมวส้มขึ้นเต็มจอห้องประชุม",
+      "en": "Open the wrong folder and project Khao’s grumpy cat over the budget slide"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-q4-deck-cat-memes",
+    "line": {
+      "th": "ไม่กี่วันถัดมา ถึงคิวพรีเซนต์ผลประกอบการไตรมาสสี่ที่ตัวเลขแดงเถือก—แต่ไฟล์พรีเซนต์ดันกลายเป็นมีมแมวล้วนทั้งสี่สิบหน้า",
+      "en": "Days later comes your Q4 review with dismal numbers—except someone replaced all forty slides with cat memes"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-tee",
+      "ask": {
+        "th": "เช้านี้ก่อนขึ้นบีทีเอส ทำไมออกจากคอนโดช้ากว่าปกติสิบนาที",
+        "en": "Why did you leave the condo ten minutes late before the BTS this morning?"
+      },
+      "ideas": [
+        {
+          "th": "แวะเล่นกับแมวส้มหน้าตึก",
+          "en": "stopped to pet the orange lobby cat"
+        },
+        {
+          "th": "หารองเท้าอีกข้างไม่เจอ",
+          "en": "couldn’t find my left shoe"
+        },
+        {
+          "th": "ซ้อมพูดพรีเซนต์หน้ากระจกนานไป",
+          "en": "rehearsed my pitch too long in the mirror"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

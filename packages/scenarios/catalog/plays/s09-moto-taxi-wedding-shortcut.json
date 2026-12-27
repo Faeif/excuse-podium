@@ -1,0 +1,2241 @@
+{
+  "title": {
+    "th": "หมวกกันน็อกใบที่สอง",
+    "en": "The Second Helmet"
+  },
+  "tagline": {
+    "th": "ซิ่งวินซอยลัดไปเป็นพิธีกรงานแต่ง แต่ทุกซอยที่ลัดกลับพาผ่านชีวิตของพี่วินและงานแต่งลูกสาวเขาเอง",
+    "en": "Racing to MC a wedding by motorbike taxi—only every shortcut leads through the rider’s own life"
+  },
+  "synopsis": {
+    "th": "คุณคือพิธีกรงานแต่งที่ติดฝนและรถติดจนต้องโบกวินเบอร์ 17 ซิ่งลัดซอย แต่พี่วินกลับแวะทั้งร้านตัดเสื้อและแผงมาลัยตลอดทาง ก่อนจะรู้ว่าเจ้าสาวในงานคือลูกสาวแท้ๆ ที่เขาไม่กล้าเดินเข้าไปเจอ",
+    "en": "Gridlocked on your way to MC a wedding, you hop on Win #17. Every shortcut winds past his tailor and garland stall—until you realize the blazing bride waiting inside is his own estranged daughter."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "bride-praew",
+      "name": {
+        "th": "แพรว เจ้าสาวไฟลุก",
+        "en": "Bride Praew"
+      },
+      "portrait": "character.bride",
+      "about": {
+        "th": "เจ้าสาวสวยดุที่ถือช่อดอกไม้เดินวนหน้าห้องจัดเลี้ยง โทรจี้พิธีกรทุกสองนาที",
+        "en": "Fiery bride pacing the ballroom foyer with her bouquet, phoning her MC every two minutes"
+      },
+      "secret": {
+        "th": "แอบกันเก้าอี้แถวหน้าว่างไว้หนึ่งตัวเผื่อพ่อจะยอมมาทันพิธีรดน้ำสังข์",
+        "en": "Quietly saved one empty front-row seat hoping her father might show up in time"
+      }
+    },
+    {
+      "id": "ally-win",
+      "name": {
+        "th": "พี่วินเสื้อส้ม เบอร์ 17",
+        "en": "Win #17"
+      },
+      "portrait": "character.moto-rider",
+      "about": {
+        "th": "คนขับวินมอเตอร์ไซค์ฝีมือเทพ รู้ทุกซอยลัดในกรุงเทพฯ ยื่นหมวกกันน็อกใบที่สองที่มีสติกเกอร์การ์ตูนเก่าๆ ให้คุณใส่",
+        "en": "Ace Bangkok motorbike rider knowing every alley—handing you a second helmet lined with a faded kid’s sticker"
+      },
+      "secret": {
+        "th": "เป็นพ่อแท้ๆ ของเจ้าสาวแพรว ทะเลาะกันเมื่อห้าปีก่อนเลยไม่กล้าเดินเข้างานในชุดเสื้อวิน",
+        "en": "Actually Bride Praew’s father—too ashamed to walk into her wedding in an orange vest after an old quarrel"
+      }
+    },
+    {
+      "id": "gossip-palm",
+      "name": {
+        "th": "ปาล์ม พิธีกรสำรอง",
+        "en": "Backup MC Palm"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "เพื่อนสายมุกแป้กที่จ้องจะแย่งไมค์ขึ้นเวทีแทนคุณพร้อมสคริปต์มุกตลกยุคเก้าศูนย์",
+        "en": "Wisecracking friend itching to hijack the MC mic with painful 90s wedding jokes"
+      },
+      "secret": {
+        "th": "ซ้อมมุกเปิดงานมาห้าชั่วโมงแล้วแต่ก็รู้ว่าแพรวไว้ใจคุณมากกว่า",
+        "en": "Rehearsed five hours of dad jokes yet knows Praew trusts you most"
+      }
+    },
+    {
+      "id": "groom-ek",
+      "name": {
+        "th": "เอก เจ้าบ่าวใจเย็น",
+        "en": "Groom Ek"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "เจ้าบ่าวหนุ่มสุภาพที่คอยปลอบเจ้าสาวและแอบส่งการ์ดเชิญสีทองให้พ่อตาทางร้านตัดเสื้อเมื่อเดือนก่อน",
+        "en": "Calm groom soothing his bride—who secretly slipped a gold invite to Praew’s dad last month"
+      },
+      "secret": {
+        "th": "รู้ดีว่าแพรวคิดถึงพ่อทุกวันและอยากให้พ่อลูกคืนดีกันในวันนี้",
+        "en": "Knows how deeply Praew misses her dad and hopes today heals them"
+      }
+    },
+    {
+      "id": "aunt-noi",
+      "name": {
+        "th": "ป้าน้อย หน้าปากซอย",
+        "en": "Auntie Noi at the Corner"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "แม่ค้าพวงมาลัยปากซอยที่รู้จักพี่วินมาตั้งแต่ลูกสาวแกยังซ้อนท้ายไปโรงเรียนอนุบาล",
+        "en": "Corner garland seller who knew Win #17 back when his little girl rode pillion to kindergarten"
+      },
+      "secret": {
+        "th": "เก็บรูปตอนแพรวใส่หมวกกันน็อกใบที่สองไว้หลังแผงดอกมะลิ",
+        "en": "Keeps a snapshot of tiny Praew wearing that very second helmet"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "mc",
+      "label": {
+        "th": "รอดไมค์พิธีกร",
+        "en": "Saving the ceremony"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อไปถึงงานและคุมบรรยากาศพิธีกรได้ราบรื่น",
+        "en": "Rises when you reach the ballroom and save the ceremony"
+      }
+    },
+    {
+      "id": "dad",
+      "label": {
+        "th": "เชื่อมใจพ่อลูก",
+        "en": "Reuniting father & bride"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อช่วยเปิดทางให้พี่วินกล้าเดินเข้าไปหาแพรวในงาน",
+        "en": "Rises when you help Win #17 find the nerve to walk in for Praew"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "alley-hop",
+      "name": {
+        "th": "ซอยลัดที่หนึ่ง · หมวกใบที่สอง",
+        "en": "Shortcut 1 · Second Helmet"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าโมงสิบห้า ถนนใหญ่ติดเป็นอัมพาต คุณกระโดดซ้อนท้ายพี่วินเสื้อส้มเบอร์ 17 พี่วินส่งหมวกกันน็อกใบที่สองให้—ข้างในมีสติกเกอร์ดาวสีชมพูเขียนลายมือเด็กว่า 'ของน้องแพรว'",
+            "en": "9:15 AM. Main road frozen solid. You leap behind Win #17 as he passes back his second helmet—inside sticks a faded pink star reading 'Little Praew’s.'"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "09:15 น. · ปากซอยลัด · เหลือ 30 นาที",
+              "en": "9:15 AM · Shortcut Alley · 30m Left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงกรี๊ดลอดโทรศัพท์มือถือ) เหลือสามสิบนาทีจะเริ่มพิธีแล้วนะ! ปาล์มมันถือไมค์เตรียมเล่นมุกรถไฟชนกันแล้ว รีบมาเดี๋ยวนี้เลย!",
+            "en": "(crackling over your phone) Thirty minutes to ceremony! Palm’s warming up terrible jokes—GET HERE NOW!"
+          },
+          "who": "bride-praew",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "angry",
+              "through": "phone",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(บิดคันเร่งพุ่งเข้าซอยแคบพลางตะโกนแข่งเสียงลม) เกาะแน่นๆ นะ! ซอยนี้ลัดไปโรงแรมริมน้ำได้ในยี่สิบนาที—แต่ขอแวะร้านตัดเสื้อข้างหน้าแป๊บเดียวได้ไหม!",
+            "en": "(leans into a narrow alley shouting over wind) Hold tight! Shortcut hits the riverside hotel in twenty—mind one quick stop at the tailor?!"
+          },
+          "who": "ally-win",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "ally-win",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 28,
+                    "y": 0,
+                    "size": 106,
+                    "tilt": 4,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(แทรกเสียงเข้ามือถืออย่างสะใจ) ไม่ต้องรีบหรอกเพื่อน! ฉันเปิดสคริปต์มุก 'เจ้าบ่าวใจกล้า' รอเสียบแทนแล้ว!",
+            "en": "(cuts into the call gleefully) Take your time, pal! My 'brave groom' monologue is locked and loaded!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มมองสติกเกอร์ 'ของน้องแพรว' ในหมวกกันน็อกอย่างเอะใจ) พี่วิน... สติกเกอร์ในหมวกใบนี้ชื่อเจ้าสาวงานที่ฉันกำลังจะไปเป๊ะเลยนะ!",
+            "en": "(blinks at the 'Little Praew’s' sticker inside the helmet) Wait—the name inside this helmet matches my bride!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่วินชะลอรถหน้าร้านตัดเสื้อเก่าแก่ในซอย คุณเหลือเวลายี่สิบห้านาทีก่อนพิธีเริ่ม",
+          "en": "Win #17 slows by an old alley tailor. Twenty-five minutes till curtain."
+        },
+        "options": [
+          {
+            "id": "allow-tailor-stop",
+            "label": {
+              "th": "แวะเลยพี่วิน! สองนาทีไม่สายหรอก ขอฉันลงไปช่วยถือเสื้อให้ด้วย!",
+              "en": "Stop right ahead, Rider! Two minutes won’t hurt—let me hold the hanger!"
+            },
+            "next": "fork-tailor-shirt",
+            "reply": {
+              "say": {
+                "th": "(หันมายิ้มอ่อนโยนแปลกตา) ขอบใจมากนะ... แค่ไปรับเสื้อเชิ้ตสีขาวที่รีดไว้ตั้งแต่เมื่อวานน่ะ",
+                "en": "(turns with a soft, unexpected smile) Thanks... just picking up a pressed white dress shirt."
+              },
+              "who": "ally-win",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "urge-fast-lane",
+            "label": {
+              "th": "ขอซิ่งตรงไปโรงแรมก่อนได้ไหมพี่วิน เดี๋ยวปาล์มแย่งไมค์ฉันไปพังงานแต่งแพรวจริงๆ!",
+              "en": "Can we blast straight to the hotel first? Palm’s about to ruin Praew’s ceremony!"
+            },
+            "next": "fork-garland-stall",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้ารับแล้วเร่งเครื่อง) ได้เลย! งั้นขอแวะแผงดอกมะลิปากซอยป้าน้อยสามสิบวินาทีพอ!",
+                "en": "(nods, revving up) You got it—just thirty seconds at Auntie Noi’s garland stall!"
+              },
+              "who": "ally-win",
+              "pose": "neutral"
+            },
+            "change": {
+              "mc": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-helmet-name",
+            "label": {
+              "th": "พี่วิน... น้องแพรวในหมวกกันน็อกใบนี้ คือแพรวเจ้าสาวที่โรงแรมริมน้ำใช่ไหม",
+              "en": "Rider... is 'Little Praew' on this helmet the bride at the riverside hotel?"
+            },
+            "next": "fork-tailor-shirt",
+            "reply": {
+              "say": {
+                "th": "(ชะงักมือบิดคันเร่งเงียบไปสองวิ) ...บังเอิญชื่อซ้ำกันมั้ง อย่าคิดมากเลย",
+                "en": "(hand stills on the throttle two beats) ...Common Thai name. Don’t overthink it."
+              },
+              "who": "ally-win",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "dad": 3,
+              "mc": 1
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "ally-win",
+          "believed": {
+            "next": "fork-tailor-shirt",
+            "reply": {
+              "say": {
+                "th": "แวะสองนาทีพอครับ เดี๋ยวพี่เร่งทางลัดริมคลองชดเชยเวลาให้ทันเป๊ะ!",
+                "en": "Two minutes flat—I’ll make it up along the canal!"
+              },
+              "who": "ally-win",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-garland-stall",
+            "reply": {
+              "say": {
+                "th": "งั้นไม่แวะร้านเสื้อแล้ว ซิ่งผ่านแผงป้าน้อยมุ่งหน้าโรงแรมเลย!",
+                "en": "Skipping the tailor—passing Auntie Noi straight to the hotel!"
+              },
+              "who": "ally-win",
+              "pose": "neutral"
+            },
+            "change": {
+              "mc": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "second-helmet",
+          "asset": "prop.helmet",
+          "name": {
+            "th": "หมวกกันน็อกใบที่สอง",
+            "en": "The second helmet"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ขอบโฟมด้านในมีสติกเกอร์ดาวสีชมพูจางๆ เขียนว่า 'ของน้องแพรว ป.3' ขัดเช็ดสะอาดเอี่ยมเหมือนใหม่ทุกวัน",
+            "en": "Inside lining holds a faded pink star reading 'Little Praew, Grade 3'—still polished spotless every day"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-tailor-shirt",
+      "name": {
+        "th": "ร้านตัดเสื้อซอยเก่า",
+        "en": "Old alley tailor"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่วินรับถุงพลาสติกคลุมเสื้อเชิ้ตสีขาวเรียบกริบพร้อมกางเกงสแล็กสีกรมท่าออกมาจากร้านตัดเสื้อเล็กๆ ที่แขวนป้ายเก่ากว่ายี่สิบปี",
+            "en": "Win #17 emerges from a twenty-year-old tailor shop carrying a crisp pressed white dress shirt and navy trousers in clear garment plastic."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลูบปกเสื้อขาวเบาๆ ก่อนยัดใส่ตะกร้าหน้ารถ) ใส่เสื้อวินสีส้มมาทั้งปี เกรงใจงานหรูโรงแรมริมน้ำเขา",
+            "en": "(brushes the white collar gently before tucking it in the front basket) Wear an orange vest all year—wouldn’t want to embarrass a fancy hotel."
+          },
+          "who": "ally-win",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ป้าน้อยแผงมาลัยข้างร้านตะโกนทักทันที) เฮ้ย ตาชัย! รีดเสื้อหล่อขนาดนี้จะไปงานแต่งหนูแพรวใช่ไหม! ป้าร้อยมาลัยดอกมะลิไว้ให้สองพวงแน่ะ!",
+            "en": "(Auntie Noi calls from the garland stall next door) Hey Chai! Dressed sharp for little Praew’s wedding?! Braided two jasmine garlands for you!"
+          },
+          "who": "aunt-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-noi",
+                "spot": "right"
+              },
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาเบิกกว้างเมื่อต่อจิ๊กซอว์ติดครบ) พี่ชัย... พี่คือพ่อของแพรว!",
+            "en": "(eyes widening as every piece clicks) Uncle Chai... you’re Praew’s father!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "canal-bridge"
+      }
+    },
+    {
+      "id": "fork-garland-stall",
+      "name": {
+        "th": "แผงมาลัยป้าน้อย",
+        "en": "Auntie Noi’s jasmine stall"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "รถมอเตอร์ไซค์เบรกเอี๊ยดหน้าแผงพวงมาลัยดอกมะลิหอมฟุ้ง ป้าน้อยรีบส่งถุงพวงมาลัยคู่สวยให้พี่วินพร้อมกระซิบเสียงดังจนคุณได้ยินชัดทุกคำ",
+            "en": "The bike stops beside a fragrant jasmine stall. Auntie Noi hands over two braided wedding garlands in a stage whisper loud enough for the whole alley."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เอาไปเลยตาชัย! ตั้งแต่หนูแพรวซ้อนท้ายแกใส่หมวกใบนั้นไปอนุบาล จนวันนี้จะแต่งงานแล้ว แกต้องเดินเข้าไปรดน้ำสังข์ลูกนะ อย่าไปยืนแอบนอกประตู!",
+            "en": "Take these, Chai! Since little Praew rode pillion in that helmet to kindergarten, you waited for today—walk inside for the blessing, don’t hide by the doors!"
+          },
+          "who": "aunt-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-noi",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หน้าแดงก่ำรีบใส่เกียร์) ป้าน้อยพูดมากจัง เดี๋ยวลูกค้าฉันไปเป็นพิธีกรสายหรอก!",
+            "en": "(ears turning red, kicking into gear) Enough chatter, Noi—my MC passenger’s going to be late!"
+          },
+          "who": "ally-win",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              },
+              {
+                "who": "aunt-noi",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดถุงพวงมาลัยดอกมะลิไว้ในมือ) พี่ชัย... พี่เป็นพ่อของแพรวใช่ไหม ทำไมถึงจะยืนแอบนอกประตู",
+            "en": "(cradles the jasmine garlands) Uncle Chai... you’re Praew’s dad. Why stay outside the doors?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "canal-bridge"
+      }
+    },
+    {
+      "id": "canal-bridge",
+      "name": {
+        "th": "สะพานไม้ข้ามคลอง",
+        "en": "Wooden canal bridge"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ล้อรถมอเตอร์ไซค์แล่นช้าๆ ข้ามสะพานไม้ริมคลองเก่า พี่วินชะลอความเร็วลงเมื่อเห็นยอดตึกโรงแรมริมน้ำอยู่ห่างออกไปแค่สองโค้ง",
+            "en": "The motorbike rolls slowly across an old canal bridge as the riverside hotel towers loom just two turns away."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดแข่งเสียงเครื่องยนต์เบาๆ) ห้าปีก่อนตอนแม่แพรวเสีย พี่กินเหล้าเมาจนเถียงกับลูกแรงมาก แพรวเลยย้ายออกไปอยู่หอ... พี่เลิกเหล้ามาขี่วินเก็บเงินตั้งแต่วันนั้น แต่ไม่กล้าไปสู้หน้าลูกเลย",
+            "en": "(speaks softly over the idling engine) Five years back when her mum passed, I drank and yelled awful things. Praew moved out... Quit drinking and rode this bike ever since, just never had the nerve to face her."
+          },
+          "who": "ally-win",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงสายเรียกเข้าจากเอก เจ้าบ่าว ดังขึ้นในมือถือคุณ) ฮัลโหล! ถึงไหนแล้วครับ แพรวฝากถาม—อ้าว นั่นเสียงมอเตอร์ไซค์หรือครับ",
+            "en": "(Groom Ek rings your phone) Hey! How close are you? Praew’s pacing—wait, is that a motorbike?"
+          },
+          "who": "groom-ek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างทันทีที่ได้ยินเสียงเอก) เอก! ฉันกำลังจะถึงหน้าโรงแรมในห้านาที—และฉันพาแขกคนสำคัญที่สุดของแพรวมาด้วย!",
+            "en": "(grins instantly) Ek! Five minutes from the lobby—and I’m bringing Praew’s most important guest!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "river-turn"
+      }
+    },
+    {
+      "id": "river-turn",
+      "name": {
+        "th": "โค้งสุดท้ายเลียบริมน้ำ",
+        "en": "Last riverside turn"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมจากแม่น้ำเจ้าพระยาพัดปะทะหน้าเมื่อรถมอเตอร์ไซค์พ้นซอยแคบเข้าสู่ทางเข้าโรงแรมริมน้ำ พี่ชัยกำแฮนด์แน่นแต่สีหน้าสงบลงกว่าเมื่อครึ่งชั่วโมงก่อนเยอะ",
+            "en": "River breeze sweeps past as Win #17 exits the narrow lane onto the riverside drive. Uncle Chai grips the bars tighter, steadier than half an hour ago."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ถึงหน้าโรงแรมแล้วนะลูก... ขอให้พิธีกรทำงานราบรื่น ฝากอวยพรเจ้าสาวแทนพ่อด้วยก็พอ",
+            "en": "Hotel’s right ahead... run a smooth wedding, kid. Wish the bride well for me."
+          },
+          "who": "ally-win",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดถุงเสื้อเชิ้ตขาวกับพวงมาลัยแน่น) ไม่ยอมให้กลับง่ายๆ หรอกพี่ชัย เอกออกมายืนรอหน้าประตูแล้วนั่น!",
+            "en": "(hugs the pressed white shirt and jasmine) Not letting you flee, Chai—look, Ek’s waiting at the porch!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงข้อความป้าน้อยเด้งเข้ามือถือพี่วิน) 'ตาชัย! ถ้าไม่เข้างานแต่งลูก ป้าจะไม่ขายมาลัยให้แกตลอดปีนะ!'",
+            "en": "(Auntie Noi texts Win’s phone) 'Chai! Walk inside for Praew or you’re banned from my garlands all year!'"
+          },
+          "who": "aunt-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "hotel-porch"
+      }
+    },
+    {
+      "id": "hotel-porch",
+      "name": {
+        "th": "หน้าประตูโรงแรมริมน้ำ",
+        "en": "Riverside hotel porch"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "09:35 น. รถมอเตอร์ไซค์เบอร์ 17 จอดสนิทใต้ซุ้มดอกไม้หรูหน้าโรงแรม พนักงานเปิดประตูมองเสื้อกั๊กสีส้มอย่างงุนงง ขณะที่เอกกับปาล์มรีบวิ่งออกมารับคุณ",
+            "en": "9:35 AM. Win #17 pulls up beneath crystal chandeliers and white roses. Doormen blink at the orange vest as Groom Ek and Backup MC Palm sprint out."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "09:35 น. · หน้าโรงแรม · เหลือ 10 นาที",
+              "en": "9:35 AM · Hotel Porch · 10m Left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักเมื่อเห็นหน้าพี่วินก่อนรีบยกมือไหว้นอบน้อมทันที) ...คุณพ่อ!! คุณพ่อได้รับการ์ดเชิญที่ผมฝากไว้ร้านตัดเสื้อจริงๆ ด้วย!!",
+            "en": "(freezes recognizing Win #17, then offers a deep wai) ...Dad!! You really did get the gold invite I left at the tailor!!"
+          },
+          "who": "groom-ek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              },
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อเช้าอ้างว่า \"{lie}\" แต่สุดท้ายดันซิ่งซ้อนวินเสื้อส้มเบอร์ 17 มาจอดใต้ซุ้มดอกไม้ห้าดาวเฉยเลย!",
+            "en": "Claimed you were \"{lie}\" this morning—and rolled under a five-star floral arch on Win #17!"
+          },
+          "who": "gossip-palm",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดหมวกกันน็อกทำตัวไม่ถูก มือถือถุงเสื้อเชิ้ตขาวไว้แน่น) เอ่อ... พ่อแค่มาส่งพิธีกรให้เฉยๆ ลูก ฝากพวงมาลัยให้แพรวด้วยนะ พ่อใส่เสื้อวินเข้าไปเดี๋ยวแขกตกใจ",
+            "en": "(fumbles his helmet clutching the white shirt bag) I just dropped the MC off, son... pass these garlands to Praew. Can’t walk in wearing an orange vest."
+          },
+          "who": "ally-win",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              },
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือไมค์สแตนด์บายยืนอึ้ง) เดี๋ยวนะ นี่มันดราม่าซึ้งกว่าสคริปต์มุกรถไฟชนกันของฉันตั้งล้านเท่า!",
+            "en": "(stands stunned holding the backup mic) Hold on—this beats my train-crash comedy script by a million!"
+          },
+          "who": "gossip-palm",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือสิบนาทีก่อนพิธีรดน้ำสังข์เริ่ม พี่วินกำลังจะบิดรถกลับซอย ทั้งที่ในตะกร้าหน้ารถมีเสื้อเชิ้ตขาวรีดเรียบเตรียมมาแล้ว!",
+          "en": "Ten minutes till the blessing ceremony. Win #17 is about to ride off—pressed white shirt sitting right in his basket!"
+        },
+        "options": [
+          {
+            "id": "pull-win-dressroom",
+            "label": {
+              "th": "ห้ามหนีพี่ชัย! เอกช่วยพาพ่อไปเปลี่ยนเสื้อเชิ้ตขาวเดี๋ยวนี้เลย ฉันจะถ่วงหน้าเวทีให้!",
+              "en": "Don’t ride off! Ek, get Dad into that pressed white shirt—I’ll hold the stage!"
+            },
+            "next": "fork-dressing-room",
+            "reply": {
+              "say": {
+                "th": "ห้องแต่งตัวเจ้าบ่าวอยู่ซ้ายมือครับคุณพ่อ แพรวกันเก้าอี้แถวหน้าไว้ให้คุณพ่อตัวหนึ่งตั้งแต่เมื่อคืนแล้วครับ!",
+                "en": "Groom’s suite right here, Dad—Praew saved an empty front-row chair for you since last night!"
+              },
+              "who": "groom-ek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hand-praew-helmet",
+            "label": {
+              "th": "เอาหมวกใบที่สองกับมาลัยไปให้แพรวเห็นก่อน ให้เจ้าสาวเดินออกมาเชิญพ่อเข้างานเอง!",
+              "en": "Bring the second helmet and jasmine to Praew so the bride invites Dad in herself!"
+            },
+            "next": "fork-bride-foyer",
+            "reply": {
+              "say": {
+                "th": "ถ้าแพรวเห็นสติกเกอร์ดาวสีชมพูในหมวกนั้น เธอวิ่งออกมากอดคุณพ่อทันทีแน่นอนครับ!",
+                "en": "One look at that pink star sticker and Praew sprints straight into his arms!"
+              },
+              "who": "groom-ek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 4,
+              "mc": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "calm-palm-first",
+            "label": {
+              "th": "ฝากเอกคุยกับคุณพ่อไว้ก่อน ส่วนฉันขอไปคว้าไมค์คืนจากปาล์มและตั้งลำดับพิธีหน้าเวทีให้เป๊ะ!",
+              "en": "Ek, keep Dad right here while I reclaim the MC mic from Palm and steady the ballroom!"
+            },
+            "next": "fork-bride-foyer",
+            "reply": {
+              "say": {
+                "th": "คืนไมค์ให้เลยเพื่อน! งานนี้ต้องมืออาชีพอย่างแกแล้วล่ะ!",
+                "en": "Mic is all yours, pal—this moment needs a real pro!"
+              },
+              "who": "gossip-palm",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mc": 4
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "groom-ek",
+          "believed": {
+            "next": "fork-dressing-room",
+            "reply": {
+              "say": {
+                "th": "ไว้ใจผมเลยครับ เดี๋ยวผมช่วยผูกเนกไทให้คุณพ่อเสร็จภายในห้านาที!",
+                "en": "Count on me—I’ll tie his necktie in five minutes flat!"
+              },
+              "who": "groom-ek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-bride-foyer",
+            "reply": {
+              "say": {
+                "th": "รีบเข้าไปบอกแพรวก่อนนะครับ เดี๋ยวผมชวนคุณพ่อดื่มน้ำเย็นรอตรงนี้ไม่ให้หนี!",
+                "en": "Go brief Praew first—I’ll keep Dad chatting right here!"
+              },
+              "who": "groom-ek",
+              "pose": "neutral"
+            },
+            "change": {
+              "mc": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "gold-invite",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "การ์ดเชิญสีทองในกระเป๋าเสื้อวิน",
+            "en": "Gold wedding invite in Win’s vest"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มุมการ์ดมีรอยพับเปิดอ่านหลายสิบรอบ ด้านในเอกเขียนด้วยลายมือว่า 'แพรวรอคุณพ่ออยู่ทุกวันนะครับ'",
+            "en": "Creased from dozens of readings; inside Ek wrote: 'Praew waits for you every day, Dad'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-dressing-room",
+      "name": {
+        "th": "ห้องแต่งตัวเจ้าบ่าว",
+        "en": "Groom’s dressing suite"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "ในห้องแต่งตัวหรู เอกช่วยกลัดกระดุมเสื้อเชิ้ตสีขาวและติดดอกไม้ที่อกเสื้อให้พี่ชัย มือที่จับแฮนด์มอเตอร์ไซค์มานานสั่นน้อยๆ หน้ากระจก",
+            "en": "In the dressing suite, Ek pins a white rose boutonniere onto Uncle Chai’s crisp pressed shirt as hands weathered by handlebars tremble slightly before the mirror."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(มองเงาตัวเองในกระจกอย่างไม่คุ้นเคย) พี่ไม่ได้ใส่เสื้อเชิ้ตขาวแบบนี้มาห้าปีแล้วนะ... กลัวแพรวเห็นหน้าแล้วจะเสียบรรยากาศงานมงคล",
+            "en": "(gazes unfamiliarly at the mirror) Haven’t worn a white shirt in five years... terrified seeing me ruins her happy day."
+          },
+          "who": "ally-win",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าสาวที่กันเก้าอี้แถวหน้าว่างไว้หนึ่งตัวตั้งแต่วันซ้อม ไม่มีวันโกรธที่พ่อมาหรอกพี่ชัย",
+            "en": "A bride who saved one empty front-row seat since rehearsal isn’t going to turn her dad away."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับไหล่พ่อตาแน่น) หล่อมากครับคุณพ่อ! พิธีกรพร้อมเชิญขึ้นเวทีแล้วครับ!",
+            "en": "(claps his father-in-law’s shoulder grinning) Looking sharp, Dad! MC, take the stage!"
+          },
+          "who": "groom-ek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              },
+              {
+                "who": "ally-win",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือห้านาทีก่อนเริ่มพิธี พี่ชัยใส่เสื้อเชิ้ตขาวหล่อเนี้ยบพร้อมพวงมาลัยดอกมะลิในมือ",
+          "en": "Five minutes to ceremony. Chai looks sharp in pressed white, jasmine garlands in hand."
+        },
+        "options": [
+          {
+            "id": "surprise-aisle-walk",
+            "label": {
+              "th": "ให้พี่ชัยรอหน้าประตูห้องจัดเลี้ยง พอฉันประกาศเปิดตัว แพรวจะได้หันมาเจอพ่อเต็มตา!",
+              "en": "Wait by the ballroom doors—when I announce our guest of honour, Praew sees you!"
+            },
+            "next": "ballroom-entry",
+            "reply": {
+              "say": {
+                "th": "(สูดลมหายใจลึกพยักหน้าแน่วแน่) ตกลงครับ... ถึงเวลาพ่อทำหน้าที่สักที",
+                "en": "(deep breath, resolute nod) Deal... time a father did his job."
+              },
+              "who": "ally-win",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "carry-helmet-ribbon",
+            "label": {
+              "th": "ขอเอาหมวกกันน็อกใบที่สองวางคู่พวงมาลัยไว้หน้าประตูให้แพรวเห็นเป็นคำใบ้แรก!",
+              "en": "Set the second helmet beside the garlands at the doorway as Praew’s first clue!"
+            },
+            "next": "ballroom-entry",
+            "reply": {
+              "say": {
+                "th": "รับรองแพรวเห็นดาวสีชมพูปุ๊บ ร้องไห้ก่อนเริ่มพิธีแน่นอนครับ!",
+                "en": "One glance at that pink star and she cries happy tears instantly!"
+              },
+              "who": "groom-ek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 3,
+              "mc": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "brief-palm-music",
+            "label": {
+              "th": "สั่งปาล์มเปิดเพลงบรรเลงซึ้งๆ แทนเพลงโจ๊ะ แล้วเตรียมไมค์หลักให้ฉันขึ้นคุมงาน!",
+              "en": "Cue Palm to swap dance tracks for soft strings and hand me the main mic!"
+            },
+            "next": "ballroom-entry",
+            "reply": {
+              "say": {
+                "th": "จัดให้เต็มระบบเลยเพื่อน! ซาวด์ซึ้งพร้อม!",
+                "en": "Full cinematic strings queued and ready!"
+              },
+              "who": "gossip-palm",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mc": 3,
+              "dad": 1
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "white-shirt-tag",
+          "asset": "prop.garland",
+          "name": {
+            "th": "พวงมาลัยดอกมะลิป้าน้อย",
+            "en": "Auntie Noi’s jasmine garlands"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ร้อยจากดอกมะลิสดหอมเย็น ป้าน้อยแอบผูกริบบิ้นสีส้มเส้นเล็กๆ ไว้ตรงชายพวงมาลัย",
+            "en": "Fresh cool jasmine braided tight with a tiny lucky orange ribbon at the tassel"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-bride-foyer",
+      "name": {
+        "th": "หน้าห้องเจ้าสาว",
+        "en": "Bride’s foyer"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณวิ่งถือหมวกกันน็อกใบที่สองเข้ามาหยุดหน้าห้องจัดเลี้ยง แพรวในชุดเจ้าสาวสีขาวกำลังจะเอ็ดคุณเรื่องมาสาย—แต่สายตากลับสะดุดเข้ากับสติกเกอร์ดาวสีชมพูในหมวกทันที",
+            "en": "You jog into the foyer holding the second helmet. Bride Praew opens her mouth to roast you for running late—then freezes dead at the faded pink star sticker inside."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงดุหายวับไปทันที มือสั่นเอื้อมมาแตะสติกเกอร์ดาวสีชมพู) ...หมวกใบนี้... เธอซ้อนวินเบอร์ 17 ของพ่อฉันมาเหรอ?!",
+            "en": "(anger vanishes instantly; trembling fingers touch the pink star) ...This helmet... did you ride my dad’s Win #17 here?!"
+          },
+          "who": "bride-praew",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใช่แพรว พ่อแวะร้านตัดเสื้อไปรับเสื้อเชิ้ตขาวกับซื้อมาลัยป้าน้อยมาให้เธอด้วย ตอนนี้เอกพาพ่อไปเปลี่ยนเสื้ออยู่ข้างนอก!",
+            "en": "Yes, Praew! He stopped by the tailor for a crisp white shirt and Auntie Noi’s jasmine—Ek’s helping him change outside right now!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้ำตาคลอแต่รีบเงยหน้าไม่ให้มาสคาร่าเลอะ แล้วยิ้มกว้างที่สุดในรอบห้าปี) ...ไอ้พ่อดื้อเอ๊ย ไหนบอกไม่มาไง... ขอบคุณมากนะที่พามา!",
+            "en": "(tilts her chin up saving mascara, glowing with her widest smile in five years) ...Stubborn old man... thank you so much for bringing him!"
+          },
+          "who": "bride-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวพร้อมเดินเข้าห้องจัดเลี้ยงแล้ว เหลือเวลาสามนาทีก่อนเปิดประตูพิธี",
+          "en": "Praew glows ready for the aisle—three minutes before ballroom doors open."
+        },
+        "options": [
+          {
+            "id": "walk-with-dad-aisle",
+            "label": {
+              "th": "ให้พี่ชัยเดินไปรับแพรวหน้าประตูห้องจัดเลี้ยงเพื่อเดินเข้างานด้วยกันเลย!",
+              "en": "Bring Uncle Chai to the foyer so father and daughter walk down the aisle together!"
+            },
+            "next": "ballroom-entry",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าตาแดงด้วยความดีใจ) ใช่! ให้พ่อเดินจูงมือฉันเข้างานเลย!",
+                "en": "(nods through happy tears) Yes!! Let Dad walk me down the aisle!"
+              },
+              "who": "bride-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "take-mc-stage-now",
+            "label": {
+              "th": "เดี๋ยวฉันรีบขึ้นเวทีคว้าไมค์คืนจากปาล์มแล้วเปิดฉากงานแต่งที่อบอุ่นที่สุดให้เธอเอง!",
+              "en": "Let me grab the mic back from Palm and open the warmest wedding ever!"
+            },
+            "next": "ballroom-entry",
+            "reply": {
+              "say": {
+                "th": "ฝากจัดการปาล์มด้วยนะ อย่าให้มันเล่นมุกรถไฟชนกันเด็ดขาด!",
+                "en": "Keep Palm off that mic—zero train-crash jokes allowed!"
+              },
+              "who": "bride-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mc": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "save-front-chair",
+            "label": {
+              "th": "ให้เอกพาพี่ชัยไปนั่งเก้าอี้แถวหน้าที่แพรวกันไว้ พอไฟส่องจะได้เห็นพ่อชัดๆ!",
+              "en": "Seat Uncle Chai in that saved front-row chair so he’s the first face you see!"
+            },
+            "next": "ballroom-entry",
+            "reply": {
+              "say": {
+                "th": "ดีเลยค่ะ! เก้าอี้ตัวนั้นรอพ่อมาตั้งห้าปีแล้ว!",
+                "en": "Perfect—that seat has waited five years for him!"
+              },
+              "who": "bride-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 3,
+              "mc": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "front-chair",
+          "asset": "prop.bouquet",
+          "name": {
+            "th": "เก้าอี้แถวหน้าที่กันไว้",
+            "en": "The saved front-row chair"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "พนักเก้าอี้ผูกโบสีทองพร้อมป้ายชื่อเล็กๆ ที่แพรวแอบเขียนเองว่า 'ที่นั่งพ่อ'",
+            "en": "Gold ribbon tied neatly on the seat back with Praew’s tiny handwritten card: 'Dad’s Seat'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "ballroom-entry",
+      "name": {
+        "th": "หน้าประตูห้องจัดเลี้ยง",
+        "en": "At the ballroom doors"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "09:43 น. แขกสามร้อยคนในห้องจัดเลี้ยงหันหน้าไปยังประตูไม้บานใหญ่ ปาล์มส่งไมค์ไร้สายคืนใส่มือคุณพร้อมรอยยิ้มโล่งใจ",
+            "en": "9:43 AM. Three hundred guests turn toward the double oak doors. Palm hands you the wireless mic with a relieved grin."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ดีใจที่แกมาทันนะเพื่อน ไม่งั้นฉันคงต้องเล่นมุกแป้กอีกสามหน้ากระดาษ!",
+            "en": "Thank goodness you made it—I was about to burn three pages of terrible puns!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งสัญญาณมือจากข้างประตู) คุณพ่อกับแพรวคุยกันแล้วครับ ร้องไห้กอดกันกลมเลย—พร้อมเปิดประตูในสามวินาที!",
+            "en": "(signals from the doorway) Dad and Praew already hugged it out—doors open in three!"
+          },
+          "who": "groom-ek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็กเสียงไมค์เบาๆ แล้วยิ้มมองซุ้มดอกไม้) ถึงเวลาเริ่มพิธีที่คุ้มค่าที่สุดของเช้านี้แล้ว",
+            "en": "(tests the mic lightly smiling at the arch) Time to open the best ceremony of the year."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "podium-check"
+      }
+    },
+    {
+      "id": "podium-check",
+      "name": {
+        "th": "หน้าโพเดียมพิธีกร",
+        "en": "At the MC podium"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณก้าวขึ้นโพเดียมพิธีกรใต้แชนเดอเลียร์คริสตัล พวงมาลัยดอกมะลิหอมเย็นของป้าน้อยส่งกลิ่นอ่อนๆ มาถึงเวที แขกสามร้อยคนค่อยๆ เงียบลงอย่างตื่นเต้น",
+            "en": "You step behind the crystal-lit podium as faint cool jasmine from Auntie Noi’s garlands drifts onstage. Three hundred guests quiet in warm anticipation."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างโพเดียมก่อนถอยลงไปคุมเพลง) ไมค์เช็กเสียงคมกริบเลยเพื่อน โชว์ให้ทั้งห้องดูเลยว่ามืออาชีพเป็นยังไง!",
+            "en": "(whispers retreating to the audio desk) Mic sounds crystal—show this ballroom how a real MC owns it!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าให้สัญญาณจากหน้าประตูห้องจัดเลี้ยงพร้อมยิ้มกว้าง) คุณพ่อกับแพรวจับมือกันแน่นแล้วครับ เปิดงานได้เลย!",
+            "en": "(nods beaming from the oak doors) Dad and Praew are arm in arm—cue the doors!"
+          },
+          "who": "groom-ek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกไมค์ขึ้นอย่างมั่นใจที่สุดในชีวิต) ...ขอเชิญแขกผู้มีเกียรติทุกท่านปรบมือต้อนรับเจ้าสาวและแขกคนสำคัญที่สุดของเช้านี้!",
+            "en": "(raises the mic steadier than ever) ...Honoured guests, please rise for our bride and her most treasured escort!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "aisle-reveal"
+      }
+    },
+    {
+      "id": "aisle-reveal",
+      "name": {
+        "th": "เปิดประตูห้องจัดเลี้ยง",
+        "en": "Ballroom doors swing open"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงดนตรีบรรเลงดังกังวาน ประตูไม้บานใหญ่เปิดออก เผยภาพเจ้าสาวแพรวควงแขนชายในเสื้อเชิ้ตขาวเรียบกริบที่มีพวงมาลัยดอกมะลิหอมกรุ่นคล้องข้อมือ—พ่อของเธอเอง!",
+            "en": "Soft strings swell. The grand oak doors swing open onto Bride Praew arm-in-arm with a beaming man in pressed white holding fresh jasmine—her father!"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "09:45 น. · พิธีเปิดงานแต่ง",
+              "en": "9:45 AM · Ceremony Opens"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มทั้งน้ำตาหันมามองคุณบนเวที) เปิดงานเลยพิธีกรคนเก่งของเรา!",
+            "en": "(beaming through happy tears toward the podium) Take it away, best MC in Bangkok!"
+          },
+          "who": "bride-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนตัวตรงมองลูกสาวอย่างภูมิใจที่สุดในชีวิต) ...ขอบคุณมากนะเจ้าหนูพิธีกร",
+            "en": "(standing tall, bursting with pride) ...Thank you, kid."
+          },
+          "who": "ally-win",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              },
+              {
+                "who": "bride-praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูป้ายไฟเชียร์ข้างเวที) พูดเปิดงานให้ทั้งห้องน้ำตาไหลไปเลยเพื่อน!",
+            "en": "(cheering offstage) Give us an opening toast that melts the whole room!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์พิธีกรอยู่ในมือคุณ แขกสามร้อยคนและพ่อลูกที่เพิ่งคืนดีกันรอฟังคำเปิดงาน!",
+          "en": "MC mic in hand—three hundred guests and a reunited father and daughter await your opening!"
+        },
+        "options": [
+          {
+            "id": "toast-second-helmet",
+            "label": {
+              "th": "ซอยลัดที่ดีที่สุดเช้านี้ไม่ได้แค่พาฉันมาทัน แต่พาพ่อกับลูกสาวกลับมาจับมือกันอีกครั้ง!",
+              "en": "Bangkok’s best shortcut didn’t just get me here—it reunited father and daughter!"
+            },
+            "next": "after-toast",
+            "reply": {
+              "say": {
+                "th": "(กอดแขนพ่อแน่นท่ามกลางเสียงปรบมือกึกก้อง) รักพ่อนะคะ หนูเก็บเก้าอี้ไว้ให้พ่อทุกวันเลย!",
+                "en": "(hugs her dad tight to thunderous applause) Love you, Dad—that seat was always yours!"
+              },
+              "who": "bride-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "dad",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toast-win-17-hero",
+            "label": {
+              "th": "ขอเสียงปรบมือให้ฮีโร่เบอร์ 17 ผู้พิชิตรถติดและคุณพ่อเจ้าสาวที่เท่ที่สุดในห้องนี้!",
+              "en": "Give it up for Win #17—conqueror of Bangkok traffic and coolest father of the bride!"
+            },
+            "next": "after-toast",
+            "reply": {
+              "say": {
+                "th": "(โค้งรับเสียงปรบมืออย่างเขินๆ แต่มีความสุขที่สุด) ซอยลัดของพ่อไม่เคยพลาดสักครั้งครับ!",
+                "en": "(bows shyly beaming) My shortcuts never miss!"
+              },
+              "who": "ally-win",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mc": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "toast-praew-ek",
+            "label": {
+              "th": "ยินดีต้อนรับสู่งานแต่งแพรวกับเอก—ความรักที่อบอุ่นจนรถติดกรุงเทพฯ ก็ขวางไม่ได้!",
+              "en": "Welcome to Praew and Ek’s wedding—a love so warm not even Bangkok gridlock could stop it!"
+            },
+            "next": "after-toast",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณพิธีกรที่ทำให้วันนี้สมบูรณ์แบบร้อยเปอร์เซ็นต์ครับ!",
+                "en": "Thank you for making today one hundred percent complete!"
+              },
+              "who": "groom-ek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mc": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "read-palm-joke",
+            "label": {
+              "th": "(เผลออ่านการ์ดปาล์มผิดแผ่น) ยินดีต้อนรับสู่... เอ่อ 'มุกรถไฟชนกันที่อโศก' อุ๊ย!",
+              "en": "(accidentally reads Palm’s card) Welcome to... uh, 'Asok train-crash pun #1'—wrong card!"
+            },
+            "next": "after-toast",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย!! แกขโมยมุกไม้ตายฉันไปใช้เฉยเลย!!",
+                "en": "HEY!! You stole my signature dad joke!!"
+              },
+              "who": "gossip-palm",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mc": -3,
+              "dad": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "bride-praew",
+          "believed": {
+            "next": "after-toast",
+            "reply": {
+              "say": {
+                "th": "พิธีกรที่ดีที่สุดในโลก!! มาถ่ายรูปด้วยกันบนเวทีเลย!",
+                "en": "Best MC alive!! Get onstage for photos!"
+              },
+              "who": "bride-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "dad": 2,
+              "mc": 2
+            }
+          },
+          "doubted": {
+            "next": "after-toast",
+            "reply": {
+              "say": {
+                "th": "ถึงจะเกือบสายและมีสะดุดนิดหน่อย แต่ก็น่ารักที่สุดเลยล่ะ!",
+                "en": "Nearly late, slightly chaotic—still wouldn’t trade you!"
+              },
+              "who": "bride-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mc": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "mc-cards",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "การ์ดสคริปต์พิธีกรงานแต่ง",
+            "en": "Wedding MC cue cards"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มุมล่างมีรูปวาดรถมอเตอร์ไซค์เล็กๆ ที่ปาล์มวาดแซวไว้ พร้อมรายชื่อแขกผู้ใหญ่ครบถ้วน",
+            "en": "Palm doodled a tiny motorbike in the margin beside the ceremony order"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "after-toast",
+      "name": {
+        "th": "ซุ้มถ่ายรูปหลังพิธี",
+        "en": "Photo arch after the vows"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "พิธีรดน้ำสังข์จบลงอย่างงดงาม พี่ชัยวางหมวกกันน็อกใบที่สองไว้บนโต๊ะของชำร่วยข้างช่อดอกไม้ แขกเหรื่อเดินมาถ่ายรูปกับพ่อเจ้าสาวไม่ขาดสาย",
+            "en": "The water-blessing concludes warmly. Uncle Chai rests the second helmet beside the floral favours as guests line up for photos with the proud father of the bride."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ป้าน้อยหิ้วตะกร้าพวงมาลัยโผล่เข้ามาอวยพรด้วย) เห็นไหมตาชัย ป้าบอกแล้วว่าเสื้อเชิ้ตขาวหล่อกว่าเสื้อส้มเยอะ!",
+            "en": "(Auntie Noi arrives beaming) Told you pressed white beat the orange vest, Chai!"
+          },
+          "who": "aunt-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "aunt-noi",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะลั่นอย่างโล่งใจ) ค่าโดยสารวันนี้พี่ไม่คิดสักบาทนะลูก แถมบริการซ้อนท้ายฟรีตลอดชีพเลย!",
+            "en": "(laughs freely) Fare’s zero baht today, kid—free rides for life!"
+          },
+          "who": "ally-win",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              },
+              {
+                "who": "aunt-noi",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มชูหมวกกันน็อกใบที่สองขึ้นถ่ายรูป) ดีลเลยพี่ชัย ถือว่าเป็นซอยลัดที่ดีที่สุดในกรุงเทพฯ แล้ว!",
+            "en": "(lifts the second helmet smiling for the camera) Deal, Uncle Chai—best shortcut in Bangkok!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "evening-arch"
+      }
+    },
+    {
+      "id": "evening-arch",
+      "name": {
+        "th": "ลาแขกหน้าซุ้มดอกไม้",
+        "en": "Under the floral arch"
+      },
+      "backdrop": "backdrop.wedding",
+      "lines": [
+        {
+          "say": {
+            "th": "งานเลี้ยงช่วงเที่ยงจบลงอย่างอบอุ่น แพรวกับเอกเดินส่งแขกหน้าซุ้มดอกไม้ โดยมีพี่ชัยในเสื้อเชิ้ตขาวเรียบยืนยิ้มเคียงข้างไม่ห่าง",
+            "en": "The afternoon reception closes warmly. Praew and Ek see guests off beneath the white roses with Uncle Chai smiling proudly at their side."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดแขนคุณแล้วหัวเราะสดใส) ขอบคุณนะที่วันนั้นดันรถติดจนต้องโบกวินเบอร์ 17 ของพ่อฉันพอดี!",
+            "en": "(hugs your arm beaming) Thank goodness traffic jammed you straight onto my dad’s Win #17!"
+          },
+          "who": "bride-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "bride-praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวหน้าถ้ามีเพื่อนคนไหนแต่งงาน ผมแนะนำพิธีกรคนนี้กับวินเบอร์ 17 เป็นแพ็กเกจคู่เลยครับ!",
+            "en": "Recommending this MC and Win #17 as a package deal for every wedding from now on!"
+          },
+          "who": "groom-ek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              },
+              {
+                "who": "bride-praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือการ์ดมุกรถไฟชนกันตามมาหัวเราะ) เอาเถอะ ยอมรับว่าซีนพ่อลูกซึ้งกว่ามุกฉันเยอะเลยเพื่อน!",
+            "en": "(laughs waving his pun cards) Fine—father-daughter reunion beats my comedy set hands down!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "cover": {
+    "who": "bride-praew",
+    "backdrop": "backdrop.wedding"
+  },
+  "endings": [
+    {
+      "id": "father-daughter-hand",
+      "title": {
+        "th": "ซอยลัดกลับบ้านของพ่อ",
+        "en": "Dad’s Shortcut Home"
+      },
+      "text": {
+        "th": "คำเปิดงานเรื่องหมวกกันน็อกใบที่สองและซอยลัดทำให้แขกทั้งห้องลุกขึ้นปรบมือทั้งน้ำตา พี่ชัยเดินจูงมือแพรวตลอดพิธีด้วยรอยยิ้มที่หายไปห้าปี หลังจบงานแพรวกับเอกชวนพี่ชัยย้ายมาอยู่บ้านใกล้กัน และทุกเช้าวันอาทิตย์พี่ชัยยังคงขี่มอเตอร์ไซค์เบอร์ 17 แวะเอาขนมป้าน้อยมาส่งให้ลูกสาวเหมือนสมัยอนุบาล",
+        "en": "Your toast about the second helmet brings three hundred guests to their feet in tears. Uncle Chai wears the proud smile missing for five years. After the wedding Praew and Ek invite him over every Sunday—and Win #17 still brings Auntie Noi’s treats like kindergarten mornings."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(กอดไหล่ลูกสาวแน่นหน้าซุ้มดอกไม้) ขอบใจมากนะลูกพิธีกร วันนี้พ่อได้ลูกสาวคืนมาแล้ว",
+            "en": "(hugs Praew tight under the roses) Thank you, MC—today I got my daughter back."
+          },
+          "who": "ally-win",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "left"
+              },
+              {
+                "who": "bride-praew",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้เช้าพ่อขี่มารับหนูไปกินโจ๊กปากซอยเหมือนตอน ป.3 นะ!",
+            "en": "Pick me up for morning congee tomorrow just like third grade, Dad!"
+          },
+          "who": "bride-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-second-helmet"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "win-17-vip",
+      "title": {
+        "th": "พ่อเจ้าสาวเบอร์สิบเจ็ด",
+        "en": "Father of the Bride #17"
+      },
+      "text": {
+        "th": "เสียงปรบมือให้ฮีโร่เสื้อส้มเบอร์ 17 ดังสนั่นจนคลิปงานแต่งกลายเป็นไวรัลอบอุ่นแห่งปี เพื่อนร่วมวินทั้งซอยพากันขับรถมาต่อแถวบีบแตรอวยพรหน้าโรงแรมอย่างน่ารัก และคุณได้บัตรซ้อนวินฟรีทั่วเขตพระนครตลอดปี",
+        "en": "Applause for Orange-Vest Hero #17 turns the wedding clip into the feel-good viral hit of the year. His entire motorbike-taxi stand honks a joyful salute outside the hotel, and you win free rides across the district all year."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูหมวกกันน็อกรับเสียงเฮ) ใครรถติดงานแต่งงานบวช เรียกวินเบอร์ 17 ได้เลยครับ!",
+            "en": "(raises his helmet to cheers) Stuck in traffic for a wedding? Call Win #17!"
+          },
+          "who": "ally-win",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "ally-win",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายหน้าร้านพี่วินตอนนี้ติดรูปงานแต่งลูกสาวใหญ่กว่าป้ายราคาแล้วแก!",
+            "en": "His corner sign now shows Praew’s wedding photo bigger than the fare chart!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-win-17-hero"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "flawless-ceremony",
+      "title": {
+        "th": "งานแต่งที่ไม่มีวันลืม",
+        "en": "Unforgettable Vows"
+      },
+      "text": {
+        "th": "พิธีแต่งงานของแพรวกับเอกผ่านไปอย่างราบรื่น ซึ้งกินใจ และตรงเวลาเป๊ะจนไม่มีใครรู้เลยว่าพิธีกรเพิ่งซิ่งซ้อนวินลัดซอยมาเมื่อสิบนาทีก่อน แขกในงานแห่มาขอคอนแทกต์จองคิวคุณไปเป็นพิธีกรงานแต่งอีกห้างานรวด และพ่อลูกก็ได้กลับมากินข้าวพร้อมหน้ากันทุกสัปดาห์",
+        "en": "Praew and Ek’s wedding flows so smoothly nobody guesses the MC arrived on a motorbike ten minutes before curtain. Five guests immediately book you to host their own weddings, and Praew eats dinner with her dad every week."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แขกขอเบอร์พิธีกรไปห้ารายแล้วครับ รวยแน่นอนปีนี้!",
+            "en": "Five guests asked for our MC’s number—you’re booked all year!"
+          },
+          "who": "groom-ek",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "groom-ek",
+                "spot": "left"
+              },
+              {
+                "who": "bride-praew",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบคุณที่ซิ่งฝ่าฝนรถติดมาเพื่อวันสำคัญของฉันนะ!",
+            "en": "Thanks for racing Bangkok traffic for my big day!"
+          },
+          "who": "bride-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-praew-ek"]
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "shortcut-mc-pro",
+      "title": {
+        "th": "พิธีกรสายซอยลัด",
+        "en": "Shortcut Pro MC"
+      },
+      "text": {
+        "th": "ชื่อเสียงเรื่องพิธีกรที่ซิ่งซอยลัดมาถึงก่อนพิธีสองนาทีแต่พูดเปิดงานได้เป๊ะทุกคำกลายเป็นตำนานของกลุ่มเพื่อน ปาล์มยอมรับความพ่ายแพ้โดยดีและขอเป็นลูกมือถือสคริปต์ให้คุณทุกงานตั้งแต่นั้นมา",
+        "en": "Arriving two minutes before vows by back-alley motorbike and still nailing every cue makes you a legend among friends. Palm concedes defeat and volunteers as your loyal cue-card assistant ever after."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ยอมรับฝีมือเลยเพื่อน ต่อไปนี้ฉันขอเป็นฝ่ายเปิดเพลงให้ก็พอ!",
+            "en": "You win, pro—I’m sticking to cueing the soundtrack!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              },
+              {
+                "who": "groom-ek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวหน้าจัดงานแต่งใคร อย่าลืมสั่งมาลัยป้าน้อยด้วยนะลูก!",
+            "en": "Next wedding you host, order Auntie Noi’s jasmine!"
+          },
+          "who": "aunt-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "mc",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "train-pun-slip",
+      "title": {
+        "th": "เผลออ่านมุกรถไฟชนกัน",
+        "en": "The Accidental Dad Joke"
+      },
+      "text": {
+        "th": "คุณดันหยิบการ์ดสคริปต์ของปาล์มขึ้นมาอ่านมุกรถไฟชนกันกลางห้องจัดเลี้ยงสุดหรู จนแขกสามร้อยคนเงียบกริบสองวินาทีก่อนระเบิดเสียงหัวเราะพร้อมกัน แพรวส่ายหน้ายิ้มขำส่วนพี่ชัยตบไหล่ปลอบว่าอย่างน้อยก็ช่วยคลายความตื่นเต้นให้พ่อเจ้าสาวได้เยอะเลย",
+        "en": "Accidentally reading Palm’s terrible train-crash pun freezes three hundred guests for two seconds before erupting into laughter. Praew shakes her head grinning while Uncle Chai laughs that it completely cured his father-of-the-bride nerves."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระโดดดีใจข้างเวที) ในที่สุดมุกรถไฟชนกันของฉันก็ได้ขึ้นเวทีโรงแรมห้าดาว!!",
+            "en": "(leaping joyfully offstage) My train-crash pun finally played a five-star ballroom!!"
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเจื่อนเก็บการ์ดคืนปาล์ม) อย่างน้อยพ่อเจ้าสาวก็หายเกร็งแล้วล่ะนะ...",
+            "en": "(hands the card back sheepishly) At least it broke the ice for Dad..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.wedding"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "วินมอเตอร์ไซค์",
+        "en": "motorbike taxi"
+      },
+      {
+        "th": "ซอยลัด",
+        "en": "shortcut"
+      },
+      {
+        "th": "หมวกกันน็อก",
+        "en": "helmet"
+      },
+      {
+        "th": "งานแต่ง",
+        "en": "wedding"
+      },
+      {
+        "th": "พวงมาลัย",
+        "en": "garland"
+      },
+      {
+        "th": "เจ้าสาว",
+        "en": "bride"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ชน",
+        "en": "crash"
+      },
+      {
+        "th": "พัง",
+        "en": "ruin"
+      },
+      {
+        "th": "ไล่",
+        "en": "kick out"
+      },
+      {
+        "th": "สาย",
+        "en": "late"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "father-daughter-hand": {
+      "th": "ช่วยพี่ชัยเปลี่ยนเสื้อเชิ้ตขาวและกล่าวเปิดงานเชื่อมใจพ่อลูกด้วยเรื่องหมวกกันน็อกใบที่สอง",
+      "en": "Help Uncle Chai step in wearing his white shirt and open with the second-helmet toast"
+    },
+    "win-17-vip": {
+      "th": "ยกย่องพี่วินเบอร์ 17 กลางเวทีงานแต่งจนกลายเป็นขวัญใจแขกทั้งห้อง",
+      "en": "Celebrate Win #17 onstage until the entire ballroom cheers him on"
+    },
+    "flawless-ceremony": {
+      "th": "คุมเวทีพิธีกรได้อย่างสง่างามและอบอุ่นจนงานแต่งสมบูรณ์แบบ",
+      "en": "Command the wedding podium with poise and warmth"
+    },
+    "shortcut-mc-pro": {
+      "th": "ฝ่ารถติดมาขึ้นเวทีทันเวลาและคุมงานแต่งได้อย่างมืออาชีพ",
+      "en": "Beat rush-hour traffic and hold the wedding stage like a pro"
+    },
+    "train-pun-slip": {
+      "th": "หยิบการ์ดผิดแผ่นจนเผลอปล่อยมุกแป้กของปาล์มกลางพิธี",
+      "en": "Grab Palm’s card by mistake and unleash his infamous dad joke onstage"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-rooftop-bar-fake-durian-heir",
+    "line": {
+      "th": "จบงานแต่งสุดอบอุ่นได้ไม่กี่คืน คุณก็ต้องขึ้นไปแกล้งเป็นทายาทสวนทุเรียนบนบาร์ดาดฟ้า—ทั้งที่ชั้นล่างแม่กำลังตั้งแผงขายทุเรียนอยู่เอง",
+      "en": "Nights after the wedding, you pretend to be a billionaire durian heir on a rooftop bar—while Mum runs her real durian stall downstairs"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-palm",
+      "ask": {
+        "th": "เมื่อเช้าก่อนออกจากบ้านทำไมโทรไปไม่รับสายเลย เตรียมตัวยังไงถึงเกือบสาย",
+        "en": "Why didn’t you pick up this morning? How did you nearly run late for a wedding?"
+      },
+      "ideas": [
+        {
+          "th": "รีดสูทจนเตารีดไหม้",
+          "en": "nearly scorched my jacket ironing"
+        },
+        {
+          "th": "ซ้อมพูดเปิดงานหน้ากระจกเพลิน",
+          "en": "rehearsed my MC opening too long"
+        },
+        {
+          "th": "หาเนกไทสีเข้าธีมไม่เจอ",
+          "en": "hunted everywhere for a matching tie"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

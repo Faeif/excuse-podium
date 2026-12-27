@@ -1,0 +1,2585 @@
+{
+  "title": {
+    "th": "สไลด์ไตรมาสสี่กับแมวสิบสี่ตัว",
+    "en": "Q4 Results in Fourteen Cats"
+  },
+  "tagline": {
+    "th": "ต้องพรีเซนต์ยอดขายตกให้ลูกค้าวีไอพีฟัง ผ่านสไลด์มีมแมวสิบสี่หน้า",
+    "en": "Present falling Q4 numbers to a VIP client using fourteen slides of cat memes"
+  },
+  "synopsis": {
+    "th": "คุณรัชนีลูกค้าวีไอพีบินมาฟังสรุปยอดไตรมาสสี่ แต่พอคุณกดรีโมต สไลด์แรกกลายเป็นแมวส้มใส่แว่นพร้อมคำว่า 'ยอดขายเหรอ ไม่รู้จัก' และคุณต้องเล่าข่าวร้ายทั้งหมดผ่านแมวสิบสี่ตัว",
+    "en": "VIP client Khun Ratchanee flew in for Q4 results. You click slide one: an orange cat in sunglasses captioned 'Sales? Don’t know her.' Now you must deliver the real bad news through fourteen cats."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "client-ratchanee",
+      "name": {
+        "th": "คุณรัชนี ลูกค้าวีไอพี",
+        "en": "Khun Ratchanee, VIP Client"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "กรรมการผู้จัดการสายเนี้ยบ ไม่เคยยิ้มในห้องประชุม จ้องทุกตัวเลขเหมือนเหยี่ยว",
+        "en": "Razor-sharp MD. Never smiles in boardrooms, hunts every decimal like a hawk"
+      },
+      "secret": {
+        "th": "ฝั่งเธอเองยอดไตรมาสสี่ก็ตกหนัก และแมวส้มแก่ที่บ้านกำลังนอนให้น้ำเกลืออยู่ที่คลินิก",
+        "en": "Her own side missed Q4 badly, and her old orange cat is on a drip at the vet today"
+      }
+    },
+    {
+      "id": "ally-bow",
+      "name": {
+        "th": "โบว์ ฝ่ายดีไซน์",
+        "en": "Bow from Design"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "ตั้งชื่อไฟล์ว่า Final_Real_V9_Cat แล้วอัปโหลดผิดโฟลเดอร์ แต่ซ่อนไฟล์จริงไว้ในสไลด์ 14",
+        "en": "Named her file Final_Real_V9_Cat and uploaded the wrong deck, hiding the real plan on Slide 14"
+      },
+      "secret": {
+        "th": "แอบทำแผนกู้ยอดแบบจริงใจไว้หน้าสุดท้ายเพราะกลัวไม่มีใครกล้าพูดความจริง",
+        "en": "Built an honest recovery slide at the end because nobody dared tell the truth"
+      }
+    },
+    {
+      "id": "gossip-tee",
+      "name": {
+        "th": "พี่ตี๋ ไฮป์ทุกงาน",
+        "en": "Tee the Hype Guy"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "สายบิลด์ประจำออฟฟิศ ไม่ว่าบนจอจะขึ้นอะไรก็พร้อมตะโกนว่า 'ว้าว! อินไซต์ระดับโลก!'",
+        "en": "Resident hype man. Whatever hits the screen, he shouts 'World-class insight!'"
+      },
+      "secret": {
+        "th": "ยังไม่รู้จนป่านนี้ว่าไฟล์ถูกสลับ นึกว่านี่คือศิลปะการตลาดยุคใหม่",
+        "en": "Still thinks the cat deck is avant-garde marketing art"
+      }
+    },
+    {
+      "id": "sec-krit",
+      "name": {
+        "th": "กฤต เลขาคุณรัชนี",
+        "en": "Krit, Ratchanee’s Assistant"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "ถือแฟ้มหนังสีดำ จดทุกคำพูดแบบไม่กะพริบตา คอยเช็กข้อความจากคลินิกสัตว์ให้เจ้านาย",
+        "en": "Carries a black leather folder, notes every word, quietly monitors vet updates for his boss"
+      },
+      "secret": {
+        "th": "ในแฟ้มมีรายงานยอดฝั่งลูกค้าที่ตัวแดงเถือกพอกัน",
+        "en": "His folder holds the client’s own red-ink Q4 sheet"
+      }
+    },
+    {
+      "id": "acc-chai",
+      "name": {
+        "th": "พี่ชัย ฝ่ายบัญชี",
+        "en": "Chai from Accounting"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "จำตัวเลขได้ทุกช่องทศนิยม แต่เสียงสั่นทุกครั้งที่ต้องพูดคำว่าติดลบ",
+        "en": "Knows every decimal by heart, voice trembles whenever he says 'minus'"
+      },
+      "secret": {
+        "th": "เขียนตัวเลขจริงลงกระดาษทิชชู่วางไว้ใต้รีโมตให้คุณ",
+        "en": "Wrote the real numbers on a napkin tucked under your clicker"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "cat",
+      "label": {
+        "th": "แถผ่านแมว",
+        "en": "Cat metaphor"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแปลมีมแมวเป็นศัพท์ธุรกิจได้เนียน",
+        "en": "Rises when you turn cat memes into boardroom wisdom"
+      }
+    },
+    {
+      "id": "honest",
+      "label": {
+        "th": "กล้าบอกตัวเลขจริง",
+        "en": "Straight numbers"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อยอมรับข่าวร้ายตรงไปตรงมา",
+        "en": "Rises when you face the real bad news"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "slide-1",
+      "name": {
+        "th": "สไลด์ 1 · แมวส้มใส่แว่น",
+        "en": "Slide 1 · Shades Cat"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟห้องประชุมหรี่ลง จอยักษ์สว่างวาบ แมวส้มอ้วนใส่แว่นกันแดดยืนกอดอกพร้อมฟอนต์สีนีออน: 'ยอดขายเหรอ ไม่รู้จัก'",
+            "en": "Lights dim. The giant screen blazes: a plump orange cat in sunglasses crossing its paws under neon text—'Sales? Don’t know her.'"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "สไลด์ 1 / 14 · 10:00 น.",
+              "en": "Slide 1 / 14 · 10:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มุดหน้าลงใต้โต๊ะ กระซิบเสียงสั่น) พี่... โบว์ส่งผิดไฟล์! สไลด์มีมแมวของห้องดีไซน์!",
+            "en": "(dives under the table, whispering) Wrong file! That’s Design’s cat-meme folder!"
+          },
+          "who": "ally-bow",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-bow",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 20,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 18,
+                    "y": 12,
+                    "size": 92,
+                    "tilt": -6,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นปรบมือดังลั่น) สุดยอด! เปิดตัวแบบดิสรับทีฟ! คุณรัชนีดูแววตาแมวตัวนี้สิครับ มีความมั่นใจระดับพันล้าน!",
+            "en": "(leaps up applauding) Brilliant! Disruptive opener! Look at that feline confidence, Khun Ratchanee!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              },
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่กระพริบตา เคาะปากกาลงบนโต๊ะหนึ่งที) ...ดิฉันบินจากเชียงใหม่มาสองชั่วโมง เพื่อดูแมวส้มใส่แว่นใช่ไหมคะ",
+            "en": "(doesn’t blink, taps her pen once) ...I flew two hours from Chiang Mai to see an orange cat in sunglasses?"
+          },
+          "who": "client-ratchanee",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดแฟ้มช้าๆ) ผมบันทึกหัวข้อการประชุมวันนี้ว่า 'แมวส้มกับไตรมาสสี่' นะครับ",
+            "en": "(opens folder slowly) Logging today’s agenda as 'Orange Cat and Q4'."
+          },
+          "who": "sec-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "far-right"
+              },
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นทิชชู่เปื้อนตัวเลขให้ใต้โต๊ะ) ยอดจริงอยู่บนทิชชู่นี้ครับพี่ สู้ๆ นะครับ",
+            "en": "(slides napkin under table) Real numbers on this napkin. Good luck."
+          },
+          "who": "acc-chai",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รีโมตอยู่ในมือคุณ คุณรัชนีจ้องจอ สไลด์แรกค้างอยู่ที่แมวส้ม",
+          "en": "Clicker in hand. Ratchanee stares at the orange cat."
+        },
+        "options": [
+          {
+            "id": "metaphor-cat",
+            "label": {
+              "th": "แมวตัวนี้คือตัวแทนตลาดไตรมาสสี่ ที่เมินโฆษณาแบบเดิมหมดแล้ว",
+              "en": "This cat represents the Q4 market: ignoring traditional ads completely"
+            },
+            "next": "slide-2",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตามองแมวบนจอ) ...แปลกดีค่ะ แต่หูมันเหมือนแมวที่บ้านดิฉันเลย พูดต่อสิคะ",
+                "en": "(squints at the screen) ...Odd. Its ears look just like my cat at home. Go on."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "cat": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "own-wrong-file",
+            "label": {
+              "th": "ขออภัย ไฟล์ถูกสลับ แต่ตัวเลขจริงอยู่ในหัวแล้ว ขอเล่าตรงๆ เลยโดยไม่หลบหลังกราฟ",
+              "en": "Wrong file loaded, sorry. The real numbers are in my head—let me give them straight"
+            },
+            "next": "slide-2",
+            "reply": {
+              "say": {
+                "th": "(เลิกคิ้ว) คนกล้ายอมรับตั้งแต่นาทีแรกไม่ค่อยมีนะคะ งั้นลองพูดมาเลยค่ะ",
+                "en": "(raises a brow) Rare to hear honesty in minute one. Let’s hear it."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "blame-tee",
+            "label": {
+              "th": "นี่เป็นไอเดียเปิดตัวของพี่ตี๋ บอกว่าอยากให้ห้องประชุมไม่เครียดก่อนฟังตัวเลขจริง",
+              "en": "That was Tee’s icebreaker so nobody panics before the real numbers"
+            },
+            "next": "slide-2",
+            "reply": {
+              "say": {
+                "th": "(ยืดอกภูมิใจ) ใช่ครับ! ทฤษฎีแมวส้มลดความดันโลหิตก่อนดูงบการเงิน!",
+                "en": "(puffs chest proudly) Yes! Orange-cat theory lowers blood pressure before balance sheets!"
+              },
+              "who": "gossip-tee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 1,
+              "honest": -1
+            },
+            "tone": "blame"
+          }
+        ],
+        "say": {
+          "to": "client-ratchanee",
+          "believed": {
+            "next": "slide-2",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) น่าสนใจกว่ากราฟแท่งสีน้ำเงินที่ดิฉันดูมาทั้งอาทิตย์นะคะ กดหน้าต่อไปค่ะ",
+                "en": "(nods slowly) More engaging than the blue bar charts I’ve seen all week. Next slide."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "cat": 2,
+              "honest": 1
+            }
+          },
+          "doubted": {
+            "next": "slide-2",
+            "reply": {
+              "say": {
+                "th": "ดิฉันให้เวลาคุณอีกสามสไลด์ ถ้ายังไม่มีตัวเลขจริง เราจบประชุมค่ะ",
+                "en": "Three more slides. No real numbers by then, we adjourn."
+              },
+              "who": "client-ratchanee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "honest": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "napkin-nums",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ทิชชู่ตัวเลขของพี่ชัย",
+            "en": "Chai’s napkin numbers"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายมือสั่นๆ เขียนว่า: ยอดขาย -18%, ลูกค้าเก่าอยู่ครบ 94%, ปัญหาคือแคมเปญเดือนพฤศจิกาแป้ก",
+            "en": "Shaky ink: Sales -18%, retention 94%, November campaign flopped"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "slide-2",
+      "name": {
+        "th": "สไลด์ 2 · แมวจ้องตู้ปลา",
+        "en": "Slide 2 · Cat at the fish tank"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สไลด์ที่สองโผล่มาเป็นแมวสามสียืนเกาะกระจกตู้ปลาทอง พร้อมข้อความ 'อยากได้แต่เอื้อมไม่ถึง'",
+            "en": "Slide two pops up: a calico pressed against a goldfish tank, captioned 'Want it, can’t reach it.'"
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "plop"
+              }
+            ],
+            "card": {
+              "th": "สไลด์ 2 / 14 · เป้ายอดตุลาคม",
+              "en": "Slide 2 / 14 · October Target"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบเสียงสั่น) เดือนตุลาคมเราตั้งเป้าสูงเกินจริงไปสามสิบเปอร์เซ็นต์ครับ... เหมือนแมวเกาะตู้ปลาเลย",
+            "en": "(whispers shakily) October target was thirty percent too high... literally a cat pawing glass."
+          },
+          "who": "acc-chai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สุดยอดความเปรียบเปรย! ปลาทองคือลูกค้ากลุ่มใหม่ ตู้กระจกคือกำแพงราคา!",
+            "en": "Genius metaphor! Goldfish are new buyers, glass is price friction!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              },
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พึมพำเบาๆ ขณะจด) ...หรือปลาทองคือโบนัสสิ้นปีของผม",
+            "en": "(mutters taking notes) ...Or the goldfish is my year-end bonus."
+          },
+          "who": "sec-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณรัชนีจดจ้องหน้าจอ รอฟังว่าคุณจะอธิบายสไลด์ตู้ปลายังไง",
+          "en": "Ratchanee eyes the screen, waiting for your take on the fish tank."
+        },
+        "options": [
+          {
+            "id": "fish-honest",
+            "label": {
+              "th": "ตุลาคมเราตั้งเป้าเกินจริงเอง ปลาอยู่ใกล้แค่กระจกกั้นแต่เราไม่ได้เปิดฝา",
+              "en": "October’s goal was unrealistic. We set a wall between us and buyers"
+            },
+            "next": "slide-4",
+            "reply": {
+              "say": {
+                "th": "พูดชัดดีค่ะ เป้าที่ไม่สมจริงทำให้ทีมเหนื่อยเปล่า",
+                "en": "Clear. Unrealistic goals only burn out teams."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "fish-cat",
+            "label": {
+              "th": "แมวฉลาดจะไม่ทุบตู้ปลา มันรอคนมาเปิดฝา นั่นคือแผนเดือนมกราของเรา!",
+              "en": "Smart cats don’t smash glass—they wait for the lid. That’s our January plan!"
+            },
+            "next": "slide-4",
+            "reply": {
+              "say": {
+                "th": "คมกริบ! กดหน้าต่อไปเลยครับกำลังมันส์!",
+                "en": "Razor sharp! Next slide, we’re on fire!"
+              },
+              "who": "gossip-tee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fish-skip",
+            "label": {
+              "th": "(รีบกดข้ามสไลด์ไปหน้า 4 ทันที) เดี๋ยวขอข้ามไปไฮไลต์เดือนพฤศจิกาเลยดีกว่า",
+              "en": "(clicks fast toward slide 4) Let’s jump straight to November’s highlight"
+            },
+            "next": "slide-4",
+            "reply": {
+              "say": {
+                "th": "รีบข้ามเชียวค่ะ หวังว่าหน้าต่อไปจะไม่ใช่แมวตกน้ำนะคะ",
+                "en": "Skipping fast. Hope the next one isn’t a wet cat."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "cat": -1,
+              "honest": -1
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-4",
+      "name": {
+        "th": "สไลด์ 4 · แมวตกโซฟา",
+        "en": "Slide 4 · Cat falling off sofa"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกดรีโมต สไลด์ 4 ขึ้นรูปแมวอ้วนไถลตกจากโซฟาสี่สิบห้าองศา ด้านล่างเขียนว่า 'กราฟชีวิตเดือนพฤศจิกา'",
+            "en": "Click. Slide 4 shows a chubby cat sliding off a sofa at forty-five degrees. Caption: 'November trajectory.'"
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "สไลด์ 4 / 14 · ยอดเดือนพฤศจิกายน",
+              "en": "Slide 4 / 14 · November"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหูคุณ เหงื่อแตก) นั่นมันกราฟยอดเราเป๊ะเลยครับ ลงสี่สิบห้าองศาเหมือนกัน!",
+            "en": "(whispers, sweating) That’s our exact slope! Forty-five degrees straight down!"
+          },
+          "who": "acc-chai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขยับแว่น เหลือบมองแฟ้มสีดำในมือตัวเองแล้วเงียบกริบ) ...มุมเอียงคุ้นมากครับ",
+            "en": "(adjusts glasses, glances at his own black folder, goes quiet) ...Very familiar angle."
+          },
+          "who": "sec-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "right"
+              },
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยอดเดือนพฤศจิกาตกลงกี่เปอร์เซ็นต์คะ อย่าบอกนะคะว่าตกเท่าความสูงโซฟา",
+            "en": "How many percent did November drop? Don’t tell me one sofa-height."
+          },
+          "who": "client-ratchanee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบจากหลังโน้ตบุ๊ก) พี่ ขอย้ำว่าลูกค้าเก่าเราอยู่ครบเก้าสิบสี่เปอร์เซ็นต์นะ บอกเขาด้วย!",
+            "en": "(whispers behind laptop) Remind her ninety-four percent of loyal customers stayed!"
+          },
+          "who": "ally-bow",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "และแมวตกโซฟาไม่เคยเจ็บครับ มันพลิกตัวลงสี่ขาได้เสมอ!",
+            "en": "And cats never get hurt falling off sofas—always land on all fours!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณรัชนีรอตัวเลข พี่ชัยชูนิ้ว 18 อยู่ใต้โต๊ะ",
+          "en": "Ratchanee waits. Chai flashes 18 under the table."
+        },
+        "options": [
+          {
+            "id": "say-minus-18",
+            "label": {
+              "th": "ลบสิบแปดเปอร์เซ็นต์ แคมเปญพฤศจิกาพลาดเอง แต่ลูกค้าเก่าอยู่ครบเก้าสิบสี่",
+              "en": "Down 18%. November missed, yet 94% of loyal customers stayed"
+            },
+            "next": "chai-ledger",
+            "reply": {
+              "say": {
+                "th": "(เอนหลังพิงเก้าอี้ หลับตาครู่หนึ่ง) ...เก้าสิบสี่เปอร์เซ็นต์เหรอคะ แปลว่าคนยังเชื่อใจอยู่ แค่โฆษณาพลาด",
+                "en": "(leans back, closes eyes briefly) ...Ninety-four percent? So people still trust us—the ads just missed."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "soft-landing",
+            "label": {
+              "th": "สังเกตขาหน้าแมวสิ มันกางออกเตรียมลงพื้นนุ่มๆ นี่คือกราฟพักฐานเพื่อกระโดดไตรมาสหนึ่ง!",
+              "en": "Notice the front paws bracing for a soft landing—this is a Q1 springboard dip!"
+            },
+            "next": "tee-applause",
+            "reply": {
+              "say": {
+                "th": "สปรินต์บอร์ดแมวเหมียว! จดเลยครับทุกคน คำนี้ขายได้!",
+                "en": "Feline springboard! Write that down, people!"
+              },
+              "who": "gossip-tee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-krit-angle",
+            "label": {
+              "th": "เมื่อกี้คุณกฤตบอกว่ามุมเอียงคุ้นๆ ฝั่งคุณรัชนีเดือนพฤศจิกาก็เจอตลาดซึมเหมือนกันใช่ไหม",
+              "en": "Krit just said the angle looked familiar—did your side hit a quiet November too?"
+            },
+            "next": "chai-ledger",
+            "reply": {
+              "say": {
+                "th": "(รีบปิดแฟ้มดังปึก) อะ...เอ่อ ผมหมายถึงโซฟาที่บ้านผมรุ่นเดียวกันครับ!",
+                "en": "(slams folder shut) Uh—I meant I own that exact sofa!"
+              },
+              "who": "sec-krit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "honest": 2,
+              "cat": 1
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "krit-folder",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "แฟ้มหนังสีดำของคุณกฤต",
+            "en": "Krit’s black folder"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กระดาษสีแดงโผล่ออกมาครึ่งนิ้ว เห็นหัวตาราง 'Q4 ฝั่งลูกค้า: -22%' กับใบเสร็จคลินิกสัตว์",
+            "en": "A red sheet pokes half an inch out: 'Client Q4: -22%' beside a vet clinic receipt"
+          },
+          "as": "paper",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "coffee-break",
+      "name": {
+        "th": "พักเบรกสิบนาที",
+        "en": "Ten-minute break"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรัชนีขอพักสิบนาทีแล้วเดินออกไปรับโทรศัพท์ตรงหน้าต่างล็อบบี้ โบว์รีบวิ่งมาดึงแขนคุณข้างซุ้มกาแฟ",
+            "en": "Ratchanee calls a ten-minute break and takes a call by the lobby window. Bow grabs your sleeve by the coffee urn."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "10:25 น. · พักเบรกหน้าห้องประชุม",
+              "en": "10:25 AM · Lobby Break"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูแฟลชไดรฟ์) พี่! โบว์หาไฟล์จริงเจอแล้ว แต่มันมีแผนกู้ยอดแบบไม่แต่งตัวเลขอยู่ในสไลด์ 14 ของไฟล์แมวนี่แหละ!",
+            "en": "(holds up a USB drive) Found the backup—and wait, my real honest recovery plan is already sitting on Slide 14 of the cat deck!"
+          },
+          "who": "ally-bow",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงสั่น) ถ้าสลับไฟล์ตอนนี้ คุณรัชนีจะรู้ทันทีว่าเมื่อกี้เราแถหมดเลยนะครับ",
+            "en": "(trembling) Swap decks now and she’ll know we bluffed the entire first half!"
+          },
+          "who": "acc-chai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "right"
+              },
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงหน้าต่างกระจก คุณรัชนีวางสาย มือลูบหน้าจอมือถือรูปแมวส้มแก่ที่นอนใส่ปลอกคอกันเลีย สีหน้าเธอไม่ได้โกรธเลย เธอดูเหนื่อยมาก",
+            "en": "By the window, Ratchanee hangs up and strokes her lockscreen—an old orange cat in a vet cone. She doesn’t look angry. She looks exhausted."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณมีเวลาห้านาทีก่อนกลับเข้าห้อง โบว์ยื่นแฟลชไดรฟ์ให้ ส่วนคุณรัชนียืนอยู่คนเดียวริมหน้าต่าง",
+          "en": "Five minutes left. Bow offers the USB while Ratchanee stands alone by the glass."
+        },
+        "options": [
+          {
+            "id": "talk-window",
+            "label": {
+              "th": "เดินไปยื่นน้ำอุ่นให้คุณรัชนีริมหน้าต่างก่อน",
+              "en": "Bring Ratchanee a warm cup by the window"
+            },
+            "next": "fork-window",
+            "reply": {
+              "say": {
+                "th": "(ชะงักก่อนรับแก้ว) ขอบคุณค่ะ... ข้างนอกฝนตั้งเค้าแล้วนะคะ",
+                "en": "(pauses, then takes the cup) Thank you... looks like rain outside."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "edit-cats",
+            "label": {
+              "th": "เก็บไฟล์แมวไว้ แล้วให้โบว์ใส่ตัวเลขจริงทับลงบนสไลด์แมวให้หมดเลย!",
+              "en": "Keep the cat deck and have Bow paste the real numbers straight onto the cats!"
+            },
+            "next": "fork-edit",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกาย) ได้เลยพี่! แมวส้มพร้อมตัวเลขจริงภายในสามนาที!",
+                "en": "(eyes lighting up) On it! Real numbers on orange cats in three minutes flat!"
+              },
+              "who": "ally-bow",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "swap-real-deck",
+            "label": {
+              "th": "เสียบแฟลชไดรฟ์สลับเป็นสไลด์ทางการ แล้วเก็บสไลด์ 14 ไว้เป็นไม้ตาย",
+              "en": "Swap to the formal deck, keeping Slide 14 as our closing card"
+            },
+            "next": "fork-edit",
+            "reply": {
+              "say": {
+                "th": "ค่อยหายใจออกหน่อยครับ อย่างน้อยตัวเลขผมจะได้ไม่ต้องนั่งข้างแมว",
+                "en": "Finally I can breathe—my decimals off the cats."
+              },
+              "who": "acc-chai",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 2,
+              "cat": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bow-usb",
+          "asset": "prop.usb-drive",
+          "name": {
+            "th": "แฟลชไดรฟ์สีส้มของโบว์",
+            "en": "Bow’s orange USB drive"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ข้างในมีโฟลเดอร์เดียวชื่อ 'สไลด์ 14 ถ้าทุกคนกล้าพูดความจริง' มีรูปแมวหลับกับแผนตัดงบที่ไม่จำเป็น",
+            "en": "One folder: 'Slide 14 if everyone dares be honest'—a sleeping cat beside a lean recovery plan"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fork-window",
+      "name": {
+        "th": "ทองคำอายุสิบสี่",
+        "en": "Thongkham, fourteen"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนเม็ดแรกแตะกระจกล็อบบี้ คุณรัชนีมองมือถือเงียบๆ ก่อนหันมายิ้มจางๆ",
+            "en": "First raindrops tap the lobby glass. Ratchanee looks down at her phone, then offers a faint smile."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะคะที่เมื่อกี้เสียงแข็ง... แมวที่บ้านชื่อทองคำ อายุสิบสี่แล้ว เช้านี้ต้องนอนให้น้ำเกลือ พอเห็นแมวส้มบนจอคุณเลยใจหายแวบ",
+            "en": "Sorry I snapped earlier... My cat Thongkham is fourteen. He went on an IV drip this morning. Seeing an orange cat on your screen caught me off guard."
+          },
+          "who": "client-ratchanee",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วหมอว่ายังไงบ้าง",
+            "en": "What did the vet say?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอบอกว่าแค่แก่แล้ว กินน้อยลง... เหมือนยอดขายบริษัทดิฉันไตรมาสนี้เลยค่ะ (หัวเราะเบาๆ) จริงๆ ฝั่งดิฉันก็ลบยี่สิบสอง ไม่กล้าบอกทีมคุณเหมือนกัน",
+            "en": "Just getting old, eating less... rather like my company’s Q4. (laughs softly) Truth is, we’re down twenty-two percent too. Didn’t dare tell your team."
+          },
+          "who": "client-ratchanee",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณรัชนีเปิดความจริงให้ฟังคนเดียวก่อนกลับเข้าห้องประชุม",
+          "en": "Ratchanee just trusted you with her side of the truth."
+        },
+        "options": [
+          {
+            "id": "promise-slide-14",
+            "label": {
+              "th": "งั้นครึ่งหลังไม่ต้องอวดตัวเลขสวยๆ กันแล้ว มาดูสไลด์ 14 ด้วยกันดีกว่า",
+              "en": "Then let’s drop the glossy charts in part two and look at Slide 14 together"
+            },
+            "next": "slide-7",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มจริงเป็นครั้งแรก) ตกลงค่ะ แต่ห้ามตัดแมวส้มออกหมดนะคะ ดูแล้วหายเครียดดี",
+                "en": "(smiles genuinely for the first time) Deal. Don’t cut all the orange cats—they actually help."
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "wish-thongkham",
+            "label": {
+              "th": "เดี๋ยวประชุมจบไวๆ จะได้รีบไปเยี่ยมทองคำทันเย็นนี้",
+              "en": "Let’s wrap fast so you make evening visiting hours for Thongkham"
+            },
+            "next": "slide-7",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ... ไม่มีใครในห้องประชุมเคยถามเรื่องแมวดิฉันมาก่อนเลย",
+                "en": "Thank you... nobody in a boardroom has ever asked about my cat."
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 3,
+              "cat": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "team-cat-pitch",
+            "label": {
+              "th": "งั้นเดี๋ยวครึ่งหลังเราเล่าแผนฟื้นตัวเป็นภาษาน้องแมวให้ทั้งห้องหายเกร็งเลย",
+              "en": "Let’s tell the recovery plan in cat terms so the whole room stops sweating"
+            },
+            "next": "slide-7",
+            "reply": {
+              "say": {
+                "th": "คุณนี่กล้ามากนะคะ แต่ลองดูก็ได้ค่ะ อยากเห็นหน้าเลขาคุณกฤตตอนจดตาม",
+                "en": "Bold move. Let’s try it—I want to see Krit take minutes on that."
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 3,
+              "honest": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "vet-card",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "หน้าจอมือถือคุณรัชนี",
+            "en": "Ratchanee’s lockscreen"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "แมวส้มอ้วนหลับพุงปลิ้นอยู่บนแฟ้มงบการเงิน ข้อความจากคลินิกเพิ่งเด้ง: 'น้องกินปลาทูหมดจานแล้วครับ'",
+            "en": "A fat orange cat sprawled on a ledger. New vet text: 'He finished his whole mackerel plate!'"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "fork-edit",
+      "name": {
+        "th": "สามนาทีแห่งชีวิต",
+        "en": "Three-minute rescue"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "โบว์รัวคีย์บอร์ดเหมือนนักเปียโน พี่ชัยอ่านตัวเลขกำกับ ส่วนพี่ตี๋คอยดูต้นทางที่ประตู",
+            "en": "Bow hammers her keyboard like a concert pianist, Chai dictates figures, and Tee watches the door."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เสร็จแล้วพี่! สไลด์ 9 ถึง 13 มีทั้งตัวเลขจริงทั้งแมว ส่วนสไลด์ 14 เป็นแผนกู้ยอดสามเดือนแบบไม่เวอร์!",
+            "en": "Done! Slides 9 to 13 have real numbers AND cats, and Slide 14 is a no-fluff three-month rebuild!"
+          },
+          "who": "ally-bow",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              },
+              {
+                "who": "acc-chai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแก้วน้ำผ่านมา แอบกระซิบเบาๆ) ...ขอแนะนำนิดหนึ่งนะครับ ถ้าในสไลด์มีแมวส้มอย่าเพิ่งลบนะครับ เจ้านายผมเพิ่งยิ้มตอนเห็นแมวหน้าคล้ายน้องทองคำ",
+            "en": "(strolls past with water, whispering) ...Small tip: don’t delete the orange cats. My boss just smiled at one that looks like Thongkham."
+          },
+          "who": "sec-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณกฤตแอบส่งซิกให้ขนาดนี้ เหลือหนึ่งนาทีก่อนกลับเข้าห้อง",
+          "en": "Krit just handed you golden intel with one minute left."
+        },
+        "options": [
+          {
+            "id": "keep-orange-cats",
+            "label": {
+              "th": "เก็บแมวส้มไว้ทุกหน้า แล้ววางตัวเลขจริงคู่กันแบบไม่อ้อมค้อม",
+              "en": "Keep every orange cat and pair them with the honest numbers"
+            },
+            "next": "slide-7",
+            "reply": {
+              "say": {
+                "th": "จัดไป! สวยด้วย จริงด้วย เจ้านายยิ้มด้วย!",
+                "en": "Locked in! Cute, true, and boss-approved!"
+              },
+              "who": "ally-bow",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 3,
+              "honest": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-krit-numbers",
+            "label": {
+              "th": "ขอบคุณคุณกฤต ว่าแต่ฝั่งคุณรัชนีไตรมาสนี้เป็นยังไงบ้าง จะได้ปรับแผนช่วยกันตรงจุด",
+              "en": "Thanks Krit. How did your side’s quarter go, so we tailor the plan?"
+            },
+            "next": "slide-7",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มบางๆ) บอกได้แค่ว่า... แผนตัดของฟุ่มเฟือยในสไลด์ 14 ของคุณ จะช่วยเราทั้งสองฝั่งครับ",
+                "en": "(faint smile) Let’s just say the lean plan on your Slide 14 helps both of us."
+              },
+              "who": "sec-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "hype-tee-role",
+            "label": {
+              "th": "พี่ตี๋ ครึ่งหลังขอเบาเสียงไฮป์ลงครึ่งนึง แล้วให้พี่ชัยพูดตัวเลขจริงบ้างนะ",
+              "en": "Tee, dial hype down fifty percent in part two and let Chai read the real decimals"
+            },
+            "next": "slide-7",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาคลอ) ในที่สุดฝ่ายบัญชีก็ได้ถือไมค์!",
+                "en": "(tearing up) Accounting gets the mic at last!"
+              },
+              "who": "acc-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 1,
+              "cat": -1
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide-7",
+      "name": {
+        "th": "สไลด์ 7 · แมวซ่อนใต้ผ้าห่ม",
+        "en": "Slide 7 · Cat under the blanket"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "กลับมาในห้องประชุม สไลด์ 7 เปิดด้วยภาพแมวส้มมุดหัวใต้ผ้าห่มเหลือแต่หางโผล่ แคปชันว่า 'เปิดเมลวันจันทร์ไม่ไหวแล้ว'",
+            "en": "Back inside. Slide 7 shows an orange cat buried under a blanket, tail sticking out: 'Cannot open Monday emails.'"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "card": {
+              "th": "สไลด์ 7 / 14 · สรุปทีมขาย",
+              "en": "Slide 7 / 14 · Sales Team"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) นั่นสภาพทั้งแผนกตอนเห็นรายงานต้นเดือนธันวาเลยค่ะพี่",
+            "en": "(whispers) Literally our whole department opening December’s report."
+          },
+          "who": "ally-bow",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลุดยิ้มมุมปาก) หางมันโผล่ออกมาแบบนั้น คิดว่าซ่อนมิดแล้วเหรอคะ",
+            "en": "(cracks a tiny smile) Tail sticking straight out—does it really think it’s hidden?"
+          },
+          "who": "client-ratchanee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวลาบริษัทเราไม่กล้าส่งตัวเลขจริง เราก็เหมือนแมวตัวนี้แหละครับ ซ่อนแค่หัวแต่หางโผล่อยู่ดี",
+            "en": "Whenever we hide bad numbers, we’re just that cat—head covered, tail in plain sight."
+          },
+          "who": "acc-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "slide-9"
+      }
+    },
+    {
+      "id": "slide-9",
+      "name": {
+        "th": "สไลด์ 9 · แมวเมินกล่องหรู",
+        "en": "Slide 9 · Cat ignores luxury bed"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "กลับมาในห้องประชุม จอขึ้นภาพแมวส้มนอนในลังกระดาษเก่าๆ โดยเมินที่นอนราคาสามพันข้างๆ",
+            "en": "Back inside. The screen shows an orange cat curled in a cheap cardboard box beside an untouched luxury bed."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "สไลด์ 9 / 14 · งบโฆษณาที่เสียเปล่า",
+              "en": "Slide 9 / 14 · Wasted Spend"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อื้อหือ! แมวเลือกกล่องกระดาษ! นี่คือการประชดงบยิงแอดที่ไม่มีใครคลิกใช่ไหมครับ!",
+            "en": "Whoa! The cat chose the cardboard box! A critique of bloated ad spend nobody clicked!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อคืนบอกโบว์ว่า \"{lie}\" ...ไม่นึกว่าจะเปิดด้วยแมวส้มใส่แว่นจริงๆ ครับ!",
+            "en": "Last night you told Bow \"{lie}\"... Never thought you meant a literal orange cat in shades!"
+          },
+          "who": "gossip-tee",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดโพย) เราจ่ายค่าโฆษณาหรูไปสามล้าน แต่ลูกค้าจริงกลับมาซื้อเพราะรีวิวธรรมดาที่ต้นทุนแค่สองแสนครับ",
+            "en": "(checks notes) We spent three million on flashy ads, while real buyers came from plain two-hundred-thousand-baht reviews."
+          },
+          "who": "acc-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าช้าๆ) ตรงดีค่ะ... แปลว่าทั้งสองบริษัทกำลังซื้อที่นอนราคาสามพันให้แมวที่ไม่นอนใช่ไหมคะ",
+            "en": "(nods slowly) Blunt. So both our firms have been buying luxury beds for a cat that prefers the box?"
+          },
+          "who": "client-ratchanee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แอบยิ้มโล่งใจ) แปลว่าเรายังเหลือเวลาปรับงบไตรมาสหนึ่งทันก่อนเงินหมดใช่ไหมคะ",
+            "en": "(relieved smile) Meaning we still have time to fix Q1 before the budget burns out?"
+          },
+          "who": "ally-bow",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              },
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าเบาๆ) ฝั่งเรามีโครงการที่นอนแมวสามพันอยู่สามโปรเจกต์เลยครับ",
+            "en": "(nods faintly) Our side has three of those luxury-cat-bed projects running right now."
+          },
+          "who": "sec-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห้องประชุมเริ่มผ่อนคลาย คุณรัชนีเปิดช่องให้คุณเสนอทางออกจริง",
+          "en": "The room thaws. Ratchanee opens the floor for your real proposal."
+        },
+        "options": [
+          {
+            "id": "cut-fluff",
+            "label": {
+              "th": "ตัดโฆษณาฟุ่มเฟือยครึ่งนึง แล้วเอาเวลามาดูแลลูกค้าเก่า 94% แทน",
+              "en": "Cut flashy ads in half and invest in the 94% who stayed"
+            },
+            "next": "lobby-rain",
+            "reply": {
+              "say": {
+                "th": "กฤต จดบรรทัดนี้ไว้เลยค่ะ นี่คือประโยคแรกของปีที่ฟังแล้วไม่เสียดายค่าตั๋วเครื่องบิน",
+                "en": "Krit, note that line. First sentence all year worth the airfare."
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "cat-box-strategy",
+            "label": {
+              "th": "เรียกแผนนี้ว่า 'กลยุทธ์ลังกระดาษ' เบา ประหยัด และลูกค้ากระโดดลงมานอนเอง!",
+              "en": "Call it the Cardboard-Box Strategy: cheap, lean, and customers climb right in!"
+            },
+            "next": "cat-archive",
+            "reply": {
+              "say": {
+                "th": "(จดลงแฟ้มหน้าตาเฉย) 'กลยุทธ์ลังกระดาษ' ...ผมชอบชื่อนี้ครับ",
+                "en": "(writes deadpan) 'Cardboard-Box Strategy'... I actually like it."
+              },
+              "who": "sec-krit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "share-red-numbers",
+            "label": {
+              "th": "ถ้าฝั่งคุณรัชนีมีช่องไหนที่ยอดชะลอเหมือนกัน เรามาแชร์ตัวเลขแล้วตัดกล่องแพงๆ ออกพร้อมกันไหม",
+              "en": "If your side has slow lines too, let’s share numbers and cut the pricey boxes together"
+            },
+            "next": "lobby-rain",
+            "reply": {
+              "say": {
+                "th": "(มองกฤตแล้วพยักหน้า) กฤต เปิดหน้าตัวแดงของเราให้ทีมนี้ดูด้วยค่ะ เราลงเรือลำเดียวกันแล้ว",
+                "en": "(nods to Krit) Krit, show them our red sheet too. Same boat."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 3,
+              "cat": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "client-ratchanee",
+          "believed": {
+            "next": "lobby-rain",
+            "reply": {
+              "say": {
+                "th": "เข้าใจตรงกันแล้วค่ะ ขอดูหน้าสุดท้ายเลย สไลด์ 14 มีอะไรรออยู่",
+                "en": "We’re on the same page. Let’s see Slide 14."
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 2,
+              "cat": 1
+            }
+          },
+          "doubted": {
+            "next": "cat-archive",
+            "reply": {
+              "say": {
+                "th": "ไอเดียดีค่ะ แต่ขอดูแผนจริงหน้าสุดท้ายก่อนตัดสินใจนะคะ",
+                "en": "Nice idea—show me the final slide before I decide."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "honest": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "slide-14",
+      "name": {
+        "th": "สไลด์ 14 · แมวส้มหลับ",
+        "en": "Slide 14 · The sleeping cat"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกดรีโมตครั้งสุดท้าย ไม่มีฟอนต์นีออน ไม่มีมุกตลก มีแค่รูปแมวส้มแก่หลับสบายบนแดดอุ่น กับข้อความสามบรรทัด: 'พักหนึ่งไตรมาส ตัดสิ่งที่ไม่จำเป็น แล้วโตไปด้วยกัน'",
+            "en": "Final click. No neon text, no joke. Just an old orange cat sleeping in warm sunlight beside three lines: 'Breathe one quarter. Cut the noise. Rebuild together.'"
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "สไลด์ 14 / 14",
+              "en": "Slide 14 / 14"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งห้องเงียบสนิท โบว์กลั้นหายใจ มือถือของคุณรัชนีเด้งแจ้งเตือนจากคลินิกสัตว์ว่าแมวเธอกินข้าวได้แล้ว",
+            "en": "The room falls quiet. Bow holds her breath. Ratchanee’s phone chimes softly from the vet—Thongkham just ate dinner."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงยหน้าขึ้น ดวงตาเป็นประกายอ่อนโยน) ...สไลด์นี้ใครทำคะ",
+            "en": "(looks up, eyes unexpectedly soft) ...Who made this slide?"
+          },
+          "who": "client-ratchanee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบาลงครั้งแรกของวัน) ...ไม่มีกราฟสักเส้น แต่ฟังแล้วเชื่อกว่าสิบสามหน้าแรกอีกครับ",
+            "en": "(quiet for the first time all day) ...Not a single bar chart, yet I believe it more than the first thirteen."
+          },
+          "who": "gossip-tee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตัวเลขตัดงบสามบรรทัดนี้ผมตรวจแล้วครับ ทำได้จริงทุกบาทตั้งแต่สัปดาห์หน้าเลย",
+            "en": "I verified those three budget lines—every single baht works starting next week."
+          },
+          "who": "acc-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณรัชนีเปิดปากกาหมึกซึมรอเซ็นสัญญาต่ออีกหนึ่งปี",
+          "en": "Ratchanee uncaps her fountain pen over next year’s contract."
+        },
+        "options": [
+          {
+            "id": "credit-bow-honest",
+            "label": {
+              "th": "โบว์แอบทำไว้ เพราะกลัวเราสองฝั่งจะมัวแต่งตัวเลขจนลืมช่วยกันจริง",
+              "en": "Bow made it in secret, afraid both sides would fudge charts instead of helping"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หน้าแดงจัด) โบว์แค่คิดว่า... เวลายอดตก คนเราแค่ต้องการแผนที่ไม่หลอกตัวเองค่ะ",
+                "en": "(blushes bright red) I just thought... when numbers fall, you need a plan that doesn’t lie to itself."
+              },
+              "who": "ally-bow",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "pitch-cat-brand",
+            "label": {
+              "th": "ถ้าคุณรัชนีชอบ ขอเสนอให้ 'น้องทองคำ' เป็นพรีเซนเตอร์แคมเปญจริงใจไตรมาสหน้าเลยไหม",
+              "en": "Since you like it, what if Thongkham stars in next quarter’s honest campaign?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเสียงใสจนกฤตตกใจ) ค่าตัวแพงนะคะ ต้องจ่ายเป็นปลาทูต้มไม่เค็ม!",
+                "en": "(laughs aloud so hard Krit jumps) His fee is steep—unsalted steamed mackerel!"
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["talk-window"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sell-meme-agency",
+            "label": {
+              "th": "ไหนๆ ก็มาทางนี้แล้ว เราเปิดแผนกมีมการตลาดเต็มรูปแบบเลยดีไหม!",
+              "en": "Since we’re here, should we launch a full meme-marketing division?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ผมขอจองตำแหน่งผู้อำนวยการฝ่ายแมวส้มครับ!",
+                "en": "Calling dibs on Chief Orange Cat Officer!"
+              },
+              "who": "gossip-tee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cat": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "apologize-close",
+            "label": {
+              "th": "ขออภัยเรื่องไฟล์ผิดพลาด เดี๋ยวส่งไฟล์ทางการแก้ให้ทางเมลเย็นนี้",
+              "en": "Sorry for the file mix-up—we’ll email the formal deck tonight"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ปิดปากกาเบาๆ) ค่ะ... ส่งมาให้กฤตแล้วกัน",
+                "en": "(caps her pen softly) Right... send it to Krit."
+              },
+              "who": "client-ratchanee",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "honest": -4,
+              "cat": -4
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "client-ratchanee",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เซ็นแล้วค่ะ ขอบคุณสำหรับเช้าวันนี้ และฝากขอบคุณแมวทั้งสิบสี่ตัวด้วยนะคะ",
+                "en": "Signed. Thank you for this morning—and thank all fourteen cats."
+              },
+              "who": "client-ratchanee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "honest": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ดิฉันให้โอกาสอีกหนึ่งไตรมาส แต่คราวหน้าช่วยตรวจชื่อไฟล์ก่อนเปิดจอนะคะ",
+                "en": "One more quarter—and next time check the filename before sharing screen."
+              },
+              "who": "client-ratchanee",
+              "pose": "neutral"
+            },
+            "change": {
+              "cat": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "pen-contract",
+          "asset": "prop.contract",
+          "name": {
+            "th": "สัญญาต่ออายุไตรมาสหน้า",
+            "en": "Next-quarter renewal"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าสุดท้ายมีรอยขีดลบข้อปรับยอดตกออก แล้วเขียนใหม่ด้วยมือว่า 'ช่วยกันแก้ภายใน 90 วัน'",
+            "en": "The penalty clause is crossed out by hand: 'Rebuild together in 90 days'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cat-archive",
+      "name": {
+        "th": "สไลด์ 12 · แมวเฝ้าประตู",
+        "en": "Slide 12 · Watchcat"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สไลด์ถัดมาเป็นแมวส้มจ้องประตูเหมือนรอใครกลับบ้าน โบว์กระซิบว่าหน้าถัดไปคือสไลด์ 14 แล้ว",
+            "en": "Next slide shows an orange cat watching a doorway. Bow whispers that Slide 14 is up next."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(บีบมือตัวเองแน่น) หน้าสุดท้ายแล้วพี่ โบว์ทุ่มทั้งชีวิตลงหน้านี้เลยนะ",
+            "en": "(clenches hands) Final slide. I put my whole soul into this one."
+          },
+          "who": "ally-bow",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบทั้งห้องเลยแฮะ แบบนี้แปลว่าอินไซต์กำลังทำงานครับ!",
+            "en": "Dead silent—means the insight is landing!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              },
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "slide-14"
+      }
+    },
+    {
+      "id": "lobby-rain",
+      "name": {
+        "th": "แสงแดดหลังฝน",
+        "en": "Sun after rain"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "แดดบ่ายลอดผ้าม่านเข้าห้องประชุม คุณกฤตเลื่อนแฟ้มตัวเลขสีแดงมาวางข้างเอกสารของพี่ชัย",
+            "en": "Afternoon sun slips through the blinds. Krit slides his red Q4 sheet beside Chai’s ledger."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "ฝั่งเราลบยี่สิบสองครับ รวมกันแล้วเรามีเรื่องต้องตัดทิ้งเยอะพอๆ กันเลย",
+            "en": "Minus twenty-two on our side. Looks like we both have noise to trim."
+          },
+          "who": "sec-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "right"
+              },
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มโล่งอก) ค่อยยังชั่ว นึกว่าผมตัวแดงอยู่บริษัทเดียว!",
+            "en": "(relieved smile) Thank goodness—thought I was the only red ink in Thailand!"
+          },
+          "who": "acc-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "slide-14"
+      }
+    },
+    {
+      "id": "chai-ledger",
+      "name": {
+        "th": "พักเบรกตัวเลข",
+        "en": "Ledger breath"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ชัยเก็บทิชชู่ตัวเลขใส่กระเป๋าเสื้ออย่างโล่งใจเมื่อเห็นคุณรัชนีไม่ลุกออกจากห้อง",
+            "en": "Chai pockets his napkin numbers with relief as Ratchanee stays seated."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอพักเบรกสิบนาทีนะคะ ดิฉันต้องรับสายด่วนสักครู่ แล้วค่อยมาต่อครึ่งหลังกัน",
+            "en": "Ten-minute break. I have an urgent call, then we’ll resume."
+          },
+          "who": "client-ratchanee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอนหายใจเฮือกใหญ่) รอดตายครึ่งแรกแล้วครับ แต่อีกครึ่งหลังเราจะเอาสไลด์ไหนเปิดดี",
+            "en": "(massive exhale) Survived half one—what deck do we open for half two?"
+          },
+          "who": "acc-chai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตามออกไปหน้าล็อบบี้เลยพี่ โบว์มีแฟลชไดรฟ์สำรองที่มีสไลด์ 14 ซ่อนอยู่!",
+            "en": "Lobby, now! I’ve got the backup USB with Slide 14 hidden on it!"
+          },
+          "who": "ally-bow",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "right"
+              },
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "coffee-break"
+      }
+    },
+    {
+      "id": "tee-applause",
+      "name": {
+        "th": "เสียงปรบมือพี่ตี๋",
+        "en": "Tee’s ovation"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ตี๋ปรบมือไม่หยุดจนคุณกฤตต้องยื่นแก้วน้ำให้ ส่วนคุณรัชนีขอพักสิบนาทีเพื่อออกไปรับสาย",
+            "en": "Tee keeps applauding until Krit hands him water; Ratchanee calls a ten-minute break for a phone call."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงแขนเสื้อคุณ) รีบตามออกมาหน้าล็อบบี้เลยพี่ โบว์มีเรื่องด่วนเรื่องสไลด์ 14!",
+            "en": "(tugs your sleeve) Lobby, now—urgent update on Slide 14!"
+          },
+          "who": "ally-bow",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไปด้วยครับ! ผมกำลังมีไอเดียเพิ่มแมววิเชียรมาศอีกสองตัวในครึ่งหลัง!",
+            "en": "Coming! I’ve got ideas to add two Siamese cats for part two!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "right"
+              },
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ตี๋พอเถอะครับ สงสารฝ่ายบัญชีบ้าง",
+            "en": "Please, Tee. Spare Accounting."
+          },
+          "who": "acc-chai",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "coffee-break"
+      }
+    }
+  ],
+  "genre": "s04-office-startup",
+  "cover": {
+    "who": "client-ratchanee",
+    "backdrop": "backdrop.company-meeting-room"
+  },
+  "endings": [
+    {
+      "id": "thongkham-star",
+      "title": {
+        "th": "พรีเซนเตอร์ค่าตัวปลาทู",
+        "en": "Paid in Mackerel"
+      },
+      "text": {
+        "th": "เดือนต่อมา ป้ายโฆษณาใหม่ทั่วเมืองมีแค่รูปแมวส้มแก่หลับบนลังกระดาษพร้อมคำว่า 'เราไม่ได้สมบูรณ์แบบ แต่เราจริงใจ' ทองคำหายป่วยแล้ว นอนรับค่าตัวเป็นปลาทูต้มไม่เค็มเดือนละสามสิบเข่ง ยอดขายไตรมาสหนึ่งพุ่งขึ้นสี่สิบเปอร์เซ็นต์โดยไม่ต้องแต่งกราฟสักช่อง",
+        "en": "Next month billboards across town feature an old orange cat napping in a cardboard box: 'Not perfect, just honest.' Thongkham recovered and earns thirty baskets of unsalted mackerel a month. Q1 sales climb forty percent without a single fudged bar."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ส่งรูปทองคำนอนทับสัญญาให้ดู) เขาเซ็นชื่อด้วยอุ้งเท้าแล้วค่ะ บอกว่าขอปลาทูเพิ่ม",
+            "en": "(shows a photo of Thongkham napping on the contract) Signed with his paw. Demands extra mackerel."
+          },
+          "who": "client-ratchanee",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "client-ratchanee",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โบว์ไม่โดนไล่ออก แถมได้โบนัสจากรูปแมวส้ม! ชีวิตดีไซเนอร์มันต้องแบบนี้!",
+            "en": "Not fired AND a bonus from cat memes! Designer heaven!"
+          },
+          "who": "ally-bow",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pitch-cat-brand"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "honest-rebuild",
+      "title": {
+        "th": "สไลด์ที่ 14",
+        "en": "Slide 14"
+      },
+      "text": {
+        "th": "ทั้งสองบริษัทกางตัวเลขสีแดงวางข้างกันบนโต๊ะเดียว ไม่มีใครโทษใคร ไม่มีกราฟหลอกตา ภายในเก้าสิบวันทีมคุณกับทีมคุณรัชนีตัดงบฟุ่มเฟือยออกได้ครึ่งหนึ่ง และกลายเป็นพาร์ตเนอร์ที่ไว้ใจกันที่สุดในวงการ",
+        "en": "Both firms lay their red sheets side by side on one table—no blame, no vanity charts. In ninety days both teams cut wasted spend in half and become each other’s most trusted partner."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "นี่เป็นไตรมาสแรกที่ผมอ่านตัวเลขติดลบแล้วมือไม่สั่นเลยครับ",
+            "en": "First quarter I’ve ever read a minus sign without shaking."
+          },
+          "who": "acc-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              },
+              {
+                "who": "client-ratchanee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บสไลด์ 14 ไว้เป็นหน้าแรกของทุกการประชุมปีนี้นะคะ",
+            "en": "Keep Slide 14 as page one of every meeting this year."
+          },
+          "who": "client-ratchanee",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["credit-bow-honest"]
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "meme-agency",
+      "title": {
+        "th": "แผนกแมวส้มแห่งชาติ",
+        "en": "Chief Orange Cat Officer"
+      },
+      "text": {
+        "th": "ข่าวการพรีเซนต์งบการเงินด้วยแมวสิบสี่ตัวรั่วออกไปในวงการ สัปดาห์เดียวมีลูกค้าใหม่เจ็ดเจ้าติดต่อเข้ามาขอดู 'กลยุทธ์ลังกระดาษ' พี่ตี๋พิมพ์นามบัตรใหม่ว่า 'ผู้อำนวยการฝ่ายแมวส้ม' ส่วนโบว์ต้องนั่งวาดแมวใส่กราฟแท่งวันละแปดชั่วโมง",
+        "en": "Word of the fourteen-cat boardroom deck leaks across the industry. Seven new clients book the 'Cardboard-Box Strategy' in one week. Tee prints cards reading 'Chief Orange Cat Officer' while Bow draws cats onto bar charts eight hours a day."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกค้าเจ้าที่แปดเพิ่งโทรมาครับ! ขอสไลด์แมววิเชียรมาศสำหรับงบไตรมาสสอง!",
+            "en": "Client eight just rang! Wants Siamese cats for Q2!"
+          },
+          "who": "gossip-tee",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-tee",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วยด้วย... โบว์อยากกลับไปทำกราฟแท่งธรรมดาแล้ว!",
+            "en": "Help... I miss boring bar charts!"
+          },
+          "who": "ally-bow",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sell-meme-agency"]
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "cardboard-club",
+      "title": {
+        "th": "ชมรมลังกระดาษ",
+        "en": "The Cardboard-Box Pact"
+      },
+      "text": {
+        "th": "คุณรัชนีไม่ยอมให้ลบไฟล์แมว และสั่งให้กฤตทำสไลด์ฝั่งเธอกลับมาเป็นรูปหมาชิบะในประชุมรอบหน้า ทั้งสองทีมแข่งกันพรีเซนต์ข่าวร้ายผ่านสัตว์เลี้ยงจนกลายเป็นธรรมเนียมประจำปี",
+        "en": "Ratchanee refuses to delete the cat deck and orders Krit to present her own next deck in Shiba Inus. Both firms turn quarterly bad-news reviews into an annual pet-meme tradition."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมเตรียมรูปหมาชิบะทำหน้าเสียดายไว้สำหรับยอดเดือนมกราคมแล้วครับ",
+            "en": "Already prepped a regretful Shiba Inu for January figures."
+          },
+          "who": "sec-krit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sec-krit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอร้องครับคุณกฤต ช่วยเว้นหน้าบัญชีไว้ให้ผมสักหน้าเถอะ",
+            "en": "Please, Krit, leave accounting one plain page."
+          },
+          "who": "acc-chai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "acc-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "cat",
+            "min": 4
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "probation-quarter",
+      "title": {
+        "th": "เก้าสิบวันห้ามมีแมว",
+        "en": "Ninety Cat-Free Days"
+      },
+      "text": {
+        "th": "คุณรัชนีให้ต่อสัญญาแบบทดลองงานเก้าสิบวัน พร้อมหมายเหตุตัวใหญ่ท้ายสัญญาว่า 'ห้ามมีรูปสัตว์เลี้ยงในไฟล์พรีเซนต์' โบว์ถูกสั่งเปลี่ยนชื่อไฟล์ทั้งหมดให้เริ่มด้วยวันที่ ส่วนพี่ตี๋เงียบไปสามวันเต็ม",
+        "en": "Ratchanee grants a ninety-day probation with a bold footnote: 'No pets in slide decks.' Bow must rename every file with ISO dates, and Tee stays silent for three full days."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ตั้งชื่อไฟล์ใหม่อย่างหงอยๆ) 2026_12_27_Q4_NoCats_Final...",
+            "en": "(renaming files glumly) 2026_12_27_Q4_NoCats_Final..."
+          },
+          "who": "ally-bow",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ally-bow",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เป็นไรนะโบว์ อย่างน้อยเรายังมีเวลาเก้าสิบวันแก้ตัว",
+            "en": "It’s okay, Bow. Ninety days to earn it back."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.office-meeting"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "แมวส้ม",
+        "en": "orange cat"
+      },
+      {
+        "th": "สไลด์",
+        "en": "slide"
+      },
+      {
+        "th": "ไตรมาส",
+        "en": "quarter"
+      },
+      {
+        "th": "ตัวเลข",
+        "en": "numbers"
+      },
+      {
+        "th": "ลังกระดาษ",
+        "en": "cardboard box"
+      },
+      {
+        "th": "จริงใจ",
+        "en": "honest"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "ไล่ออก",
+        "en": "fired"
+      },
+      {
+        "th": "เจ๊ง",
+        "en": "bankrupt"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "thongkham-star": {
+      "th": "แวะคุยกับคุณรัชนีริมหน้าต่างเรื่องแมวที่บ้าน แล้วเสนอให้ทองคำเป็นพรีเซนเตอร์",
+      "en": "Chat with Ratchanee by the window about her cat, then pitch Thongkham as the star"
+    },
+    "honest-rebuild": {
+      "th": "ยอมรับตัวเลขจริงอย่างตรงไปตรงมาและยกเครดิตให้แผนจริงใจในสไลด์ 14",
+      "en": "Face the real numbers honestly and stand behind Slide 14"
+    },
+    "meme-agency": {
+      "th": "แถผ่านแมวส้มให้สุดทางจนกลายเป็นธุรกิจใหม่",
+      "en": "Ride the cat-meme bluff all the way into a brand-new division"
+    },
+    "cardboard-club": {
+      "th": "ผสมความจริงใจกับมุกแมวส้มจนทั้งห้องยิ้มออก",
+      "en": "Blend honest numbers with cat metaphors until everyone smiles"
+    },
+    "probation-quarter": {
+      "th": "ปล่อยให้ทั้งมุกและตัวเลขไปไม่สุดสักทาง",
+      "en": "Let both the joke and the real numbers fall half-way short"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-condo-secret-cat",
+    "line": {
+      "th": "เลิกงานกลับคอนโด นึกว่าจะได้พักจากเรื่องแมวแล้ว แต่แมวข้างห้องดันส่งเสียงทักทายกลางประชุมนิติบุคคล",
+      "en": "Home at the condo thinking you are done with cats, until a forbidden feline speaks up at the residents’ meeting"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-bow",
+      "ask": {
+        "th": "พรุ่งนี้ลูกค้าวีไอพีบินมาแล้วนะ ซ้อมพรีเซนต์ถึงไหนแล้ว",
+        "en": "VIP client lands tomorrow. How far along is your presentation rehearsal?"
+      },
+      "ideas": [
+        {
+          "th": "ซ้อมหน้ากระจกจนแมวหลับ",
+          "en": "rehearsed at the mirror till the cat slept"
+        },
+        {
+          "th": "จำตัวเลขได้ทุกทศนิยม",
+          "en": "memorized every last decimal"
+        },
+        {
+          "th": "กำลังหาภาพเปิดให้ห้องไม่เครียด",
+          "en": "picking an opener to lighten the room"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

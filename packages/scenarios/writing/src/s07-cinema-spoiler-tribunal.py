@@ -1,0 +1,1065 @@
+from dsl import *
+
+# TRUTH: Midnight gala screening of Thailand's most hyped sci-fi drama. You accidentally let slip in the lobby that you read the leaked last page of the script at Dr. Pimpan's dental clinic—where Director Keng gets his teeth checked. Now superfan Beam and reporter Fai put you on trial live, while Director Keng sits incognito in the room because HE hates his own ending and secretly hopes your invented fake ending is better.
+K, B, F, D, J = (
+    "director-keng",
+    "fan-beam",
+    "reporter-fai",
+    "dr-pimpan",
+    "gossip-auntie-jum",
+)
+
+play(
+    "s07-cinema-spoiler-tribunal",
+    "หน้าสุดท้ายที่ยังไม่อยากฉาย | The Unfilmed Last Page",
+    "เผลอหลุดปากว่ารู้ตอนจบหนังดังกลางรอบปฐมทัศน์ แต่ผู้กำกับนั่งแอบฟังอยู่ในโรงด้วย | You slipped that you know the blockbuster’s ending—and the director is listening in row J",
+    "รอบปฐมทัศน์เที่ยงคืน คุณหลุดปากว่าเคยเห็นบทหน้าสุดท้ายที่คลินิกหมอฟันจนโดนจับขึ้นศาลสปอยล์ แต่ชายใส่หมวกแก๊ปแถวเจคือผู้กำกับตัวจริงที่ยังไม่ชอบตอนจบตัวเอง | Midnight premiere: you slip that you saw the last script page at the dentist, triggering a spoiler trial—while the director listens in row J, hating his own ending.",
+    "laugh",
+    "s07-survival-gameshow",
+    cast=[
+        cast(
+            K,
+            "ผู้กำกับเก่ง จอมหวงพล็อต | Director Keng",
+            "character.shark-founder",
+            "ผู้กำกับร้อยล้าน ใส่หมวกแก๊ปปิดหน้ามานั่งปะปนกับคนดูเพื่อแอบฟังเสียงตอบรับ | Hit director sitting incognito in a baseball cap to gauge the crowd",
+            "เกลียดตอนจบที่นายทุนบังคับแก้จนแทบไม่อยากฉาย รอฟังว่าตอนจบปลอมของคุณจะดีกว่าไหม | Hates the studio-mandated ending and secretly hopes your fake ending beats it",
+        ),
+        cast(
+            B,
+            "บีม แฟนเดนตาย | Beam the Superfan",
+            "avatar.u1-highschool",
+            "แฟนคลับอันดับหนึ่งที่รอภาคต่อมาเจ็ดปี ยอมติดคุกดีกว่าโดนสปอยล์ | Seven-year superfan who guards movie endings like state secrets",
+            "ซื้อตั๋วรอบนี้มาสามใบเพราะชวนเพื่อนแล้วไม่มีใครมาด้วย | Bought three seats after his friends all cancelled",
+        ),
+        cast(
+            F,
+            "ฝ้าย ข่าวบันเทิงด่วน | Reporter Fai",
+            "avatar.f2-cafe",
+            "นักข่าวสายบันเทิงถือไมค์ไลฟ์สด พร้อมตั้งศาลเตี้ยหาคนปล่อยสปอยล์ทันที | Entertainment reporter with a live mic ready to prosecute any leaker",
+            "แอบลุ้นอยากให้เรื่องนี้จบแฮปปี้เพราะเพิ่งอกหักเมื่ออาทิตย์ก่อน | Secretly hoping for a happy ending after a rough breakup last week",
+        ),
+        cast(
+            D,
+            "หมอพิมพ์พรรณ | Dr. Pimpan",
+            "character.head-nurse",
+            "ทันตแพทย์สุดเนี้ยบที่มากับคุณเพราะเป็นหมอฟันประจำตัวผู้กำกับเก่ง | Meticulous dentist attending with you—and Director Keng’s own dentist",
+            "เผลอเก็บบทหน้าสุดท้ายที่เก่งทำหล่นข้างเก้าอี้ทำฟันไว้ในแฟ้มคนไข้ | Accidentally filed Keng’s dropped final script page inside a clinic folder",
+        ),
+        cast(
+            J,
+            "ป้าจุ๋ม ห้องรอคิว | Auntie Jum",
+            "character.market-auntie",
+            "เพื่อนร่วมคลินิกทำฟันที่ตามมาดูรอบเที่ยงคืนด้วยเพราะได้บัตรฟรีแถมป๊อปคอร์น | Dental waiting-room legend along for the midnight premiere and free popcorn",
+            "ไม่เคยดูภาคแรกเลยสักนาทีแต่เชียร์สุดใจทุกฉาก | Never watched part one yet cheers passionately at every scene",
+        ),
+    ],
+    follows=after(
+        "s10-dentist-floss-lie",
+        "ไหมขัดฟันในตำนาน | The Legendary Floss",
+        3,
+        (
+            "thirty-two",
+            "สามสิบสอง | Thirty-Two",
+            [
+                L(
+                    None,
+                    "หลังจากค่ำคืนร้องเพลงหน้าเคาน์เตอร์คลินิก หมอพิมพ์พรรณกับป้าจุ๋มชวนคุณมาดูรอบปฐมทัศน์หนังดังของคนไข้ประจำคลินิก—ก่อนที่คุณจะเผลอทักเรื่องกระดาษบทที่ตกข้างเก้าอี้ทำฟัน | After that karaoke evening at the clinic desk, Dr. Pimpan and Auntie Jum bring you to her VIP patient’s movie premiere—where you blurt out a line from the script left by the dental chair.",
+                    "mood:neon music:playful shot:pan",
+                ),
+            ],
+        ),
+        (
+            "nine-sharp",
+            "สามทุ่มตรง | Nine Sharp",
+            [
+                L(
+                    None,
+                    "หลังจากขัดฟันครบสามทุ่มตรงทุกคืน หมอพิมพ์พรรณมอบบัตรรอบปฐมทัศน์เที่ยงคืนเป็นรางวัลให้คุณกับป้าจุ๋ม แต่มุกเรื่องบทหน้าสุดท้ายในคลินิกดันหลุดปากหน้าไมค์ไลฟ์พอดี | Weeks of punctual 9 PM flossing earned you and Auntie Jum midnight premiere passes from Dr. Pimpan—right until you blurt out a line from the script page left at her clinic.",
+                    "mood:neon music:playful shot:pan",
+                ),
+            ],
+        ),
+        (
+            "amnesty",
+            "นิรโทษกรรมทั้งห้าง | Mall-Wide Amnesty",
+            [
+                L(
+                    None,
+                    "หลังเหตุการณ์นิรโทษกรรมไหมขัดฟันทั้งห้าง คุณ หมอพิมพ์พรรณ และป้าจุ๋มกลายเป็นคนดังที่ได้รับเชิญมารอบปฐมทัศน์หนังไซไฟแห่งปี จนกระทั่งคำว่า 'บทหน้าสุดท้าย' หลุดจากปากคุณ | Following the mall-wide floss amnesty, you, Dr. Pimpan, and Auntie Jum are invited to the year’s biggest premiere—until 'the last page of the script' slips from your lips.",
+                    "mood:neon music:festival shot:pan",
+                ),
+            ],
+        ),
+        (
+            "face-of-floss",
+            "หน้าตาของไหมขัดฟัน | Face of Floss",
+            [
+                L(
+                    None,
+                    "ในฐานะพรีเซนเตอร์ไหมขัดฟันสิบเก้าล้านวิว คุณควงหมอพิมพ์พรรณกับป้าจุ๋มเดินพรมแดงรอบปฐมทัศน์ แต่ดันเผลอพูดถึงตอนจบหนังที่เคยเห็นในคลินิกกลางวงสื่อ | As the nineteen-million-view Face of Floss, you walk the premiere carpet with Dr. Pimpan and Auntie Jum—and accidentally mention the script ending you glimpsed at the clinic.",
+                    "mood:neon music:action shot:pan",
+                ),
+            ],
+        ),
+        (
+            "very-good",
+            "ดีมากค่ะ | Very Good",
+            [
+                L(
+                    None,
+                    "แฟ้มคนไข้ของคุณยังเขียนว่า 'ดีมากค่ะ' หมอพิมพ์พรรณเลยแจกบัตรรอบปฐมทัศน์ให้คุณกับป้าจุ๋มเป็นการขอบคุณ แต่หน้าโรงหนังคุณกลับหลุดปากเรื่องกระดาษบทหน้าสุดท้ายเสียได้ | Your chart still reads 'Very good,' so Dr. Pimpan gifted you and Auntie Jum premiere passes—only for you to mention a stray script page outside the theatre.",
+                    "mood:neon music:mystery shot:pan",
+                ),
+            ],
+        ),
+        [
+            L(
+                None,
+                "รอบปฐมทัศน์เที่ยงคืน โถงโรงหนังแน่นขนัด แค่คำเดียวที่คุณเผลอพูดเรื่องบทหน้าสุดท้ายก็ทำเอาทั้งฮอลล์หันขวับมาจับจ้อง | Midnight premiere. Packed lobby. One stray sentence about seeing the last page of the script freezes the whole crowd.",
+                "mood:neon music:tense shot:pan",
+            ),
+        ],
+    ),
+    meters=[
+        meter(
+            "pitch",
+            "แต่งตอนจบใหม่ | Fake ending magic",
+            -1,
+            6,
+            "laugh",
+            "ขึ้นเมื่อด้นตอนจบปลอมได้สนุกกว่าของจริง | Rises when your invented ending captivates the room",
+        ),
+        meter(
+            "keng",
+            "โดนใจผู้กำกับ | Winning Keng",
+            -1,
+            6,
+            "heart",
+            "ขึ้นเมื่อพูดตรงใจผู้กำกับที่ซ่อนตัวอยู่ | Rises when your ideas strike a chord with the hidden director",
+        ),
+    ],
+    scenes=[
+        scene(
+            "lobby-slip",
+            "หลุดปากหน้าพรมแดง | The red-carpet slip",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "เสียงป๊อปคอร์นเงียบกริบ ไฟกล้องข่าวบันเทิงสาดตรงมาที่คุณ ฝ้ายจ่อไมค์ค้างกลางอากาศ ส่วนบีมกำถังป๊อปคอร์นแน่นเหมือนจะขว้าง | Popcorn crunches halt. Spotlight beams hit your face as Reporter Fai thrusts her live mic forward and superfan Beam white-knuckles his popcorn tub.",
+                    "cut:curtain mood:neon music:tense shot:whip sfx:shutter fx:flash",
+                    card="23:40 น. · โถงโรงหนังรอบปฐมทัศน์ | 11:40 PM · Premiere Lobby",
+                ),
+                L(
+                    F,
+                    "ผู้ชมไลฟ์สี่หมื่นคนได้ยินเต็มสองหูนะคะ! เมื่อกี้คุณพูดว่า 'พระเอกไม่ตายเพราะทำฟันอยู่' ใช่ไหมคะ! | Forty thousand live viewers heard that! Did you just say 'the hero survives at the dentist'?!",
+                    "voice:excited stand:reporter-fai=right",
+                    "shocked-rage",
+                    moves=[
+                        move(
+                            F,
+                            (0, 82, 0, 100, 0, "neutral"),
+                            (0.5, 62, 0, 108, -3, "shocked-rage"),
+                        )
+                    ],
+                ),
+                L(
+                    B,
+                    "(เสียงสั่นแค้นใจ) ผมรอภาคนี้มาเจ็ดปี!! อย่าบอกนะว่าคุณสปอยล์ตอนจบจริงก่อนฉายยี่สิบนาที!! | (voice shaking) Seven years I waited!! Tell me you didn’t just spoil the real ending twenty minutes before curtain!!",
+                    "voice:angry stand:fan-beam=left,reporter-fai=right",
+                    "shocked-rage",
+                ),
+                L(
+                    D,
+                    "(กระซิบสีหน้าซีดนิดๆ) นั่นกระดาษหน้า 118 ที่คนไข้พี่ทำหล่นข้างเก้าอี้ทำฟันเมื่อวันอังคารค่ะ... อย่าพูดเนื้อหาจริงออกไปนะ | (whispers, pale) That was page 118 my patient dropped by the dental chair Tuesday... do NOT quote the real ending.",
+                    "voice:whisper stand:dr-pimpan=far-left",
+                    "facepalm-done",
+                ),
+                L(
+                    J,
+                    "(เคี้ยวป๊อปคอร์นเสียงดัง) โอ๊ย หนังอะไรลูก ป้ายังนึกว่าเรื่องรักสามเส้าแถวตลาดอยู่เลย | (crunching loudly) What film is this? I thought it was a market romance.",
+                    "voice:playful stand:gossip-auntie-jum=far-right",
+                    "roast-laugh",
+                ),
+                L(
+                    None,
+                    "ข้างเสาโรงหนัง ชายใส่หมวกแก๊ปสีดำดึงปีกหมวกลงต่ำแต่เงี่ยหูฟังนิ่งสนิท—ผู้กำกับเก่งยืนอยู่ตรงนั้นเอง | Beside a pillar, a man pulls his black baseball cap low and listens intently—Director Keng himself.",
+                    "shot:closer music:mystery",
+                ),
+            ],
+            ask(
+                "บีมกำลังจะประกาศตั้งศาลสปอยล์ คุณต้องรีบแต่งตอนจบปลอมกลบเกลื่อนก่อนหนังเริ่ม | Beam is launching a spoiler trial. Spin a better fake ending fast.",
+                [
+                    opt(
+                        "fake-space-noodle",
+                        "ไม่ใช่สปอยล์! ฉันแค่เดาเล่นๆ ว่าตอนจบพระเอกเปิดร้านก๋วยเตี๋ยวบนดาวอังคาร! | Not a spoiler! Just guessing the hero opens a noodle shop on Mars!",
+                        R(
+                            B,
+                            "(ชะงักแล้วหรี่ตา) ...เดี๋ยวนะ ทำไมมันฟังดูน่าดูแปลกๆ วะ | (pauses, squinting) ...Wait. Why does that actually sound kinda sick?",
+                            "neutral",
+                        ),
+                        "fork-foyer-noodle",
+                        tone="playful",
+                        pitch=3,
+                    ),
+                    opt(
+                        "fake-time-letter",
+                        "ฉันเดามั่วๆ เองว่าตอนจบพระเอกไม่ได้กู้โลก แต่ย้อนเวลาไปกินข้าวเย็นกับแม่! | Pure guess—he skips saving Earth and travels back to have dinner with his mum!",
+                        R(
+                            K,
+                            "(ชายใส่หมวกแก๊ปข้างเสาชะงักกึก เงยหน้าขึ้นนิดหนึ่งอย่างตกใจ) ...หืม? | (capped man by the pillar freezes, head tilting up) ...Huh?",
+                            "shocked-rage",
+                        ),
+                        "fork-foyer-dinner",
+                        tone="sweet",
+                        keng=3,
+                        pitch=1,
+                    ),
+                    opt(
+                        "blame-dentist-gas",
+                        "เมื่อกี้เพิ่งขูดหินปูนเสร็จ ยาชายังไม่หมดฤทธิ์เลยพูดเพ้อเจ้อไปเรื่อย! | Just left a dental cleaning—numbing gel’s still talking nonsense!",
+                        R(
+                            D,
+                            "(รีบรับมุกทันที) ใช่ค่ะ! คนไข้เพิ่งถอนฟันคุดเมื่อบ่าย ยังเบลออยู่เลยค่ะ! | (instant assist) True! Wisdom tooth this afternoon—total anaesthetic ramble!",
+                            "roast-laugh",
+                        ),
+                        "fork-foyer-noodle",
+                        tone="bluff",
+                        pitch=2,
+                    ),
+                ],
+                to=F,
+                believed=out(
+                    "fork-foyer-dinner",
+                    R(
+                        F,
+                        "อ้อ แค่ทฤษฎีแฟนคลับนะคะ! งั้นเดี๋ยวเข้าไปนั่งรอรอบเที่ยงคืนกันเลยค่ะ! | Oh, just a fan theory! Let’s head inside for midnight curtain!",
+                        "roast-laugh",
+                    ),
+                    pitch=2,
+                ),
+                doubted=out(
+                    "fork-foyer-noodle",
+                    R(
+                        F,
+                        "ฟังดูมีพิรุธหนักกว่าเดิมอีกค่ะ! แฟนคลับขอตามประกบเข้าโรงด้วยเลย! | Even more suspicious! Fans are escorting you inside!",
+                        "shocked-rage",
+                    ),
+                    keng=1,
+                ),
+            ),
+            things=[
+                thing(
+                    "page-118",
+                    "exam-paper",
+                    "กระดาษบทหน้า 118 ที่พับไว้ | Folded script page 118",
+                    "มุมกระดาษมีรอยขีดฆ่าปากกาแดงจากผู้กำกับ: 'นายทุนสั่งให้ระเบิดดาวทิ้งทั้งหมด—ห่วยแตกมาก อยากเขียนใหม่!' | Red director margin note: 'Studio wants the whole planet blown up—terrible, hate this ending!'",
+                    80,
+                    93,
+                    10,
+                    as_="paper",
+                    act="read",
+                ),
+            ],
+        ),
+        scene(
+            "fork-foyer-noodle",
+            "ทฤษฎีหน้าซุ้มตั๋ว | Ticket-booth chatter",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "ข่าวลือเรื่อง 'ก๋วยเตี๋ยวบนดาวอังคาร' แพร่ไปถึงแถวซื้อป๊อปคอร์นอย่างรวดเร็ว แฟนคลับเริ่มเถียงกันจริงจังว่าพระเอกน่าจะขายบะหมี่แห้งหรือน้ำตก | Rumours of 'Mars noodles' race through the popcorn queue as fans seriously debate dry egg noodles versus boat soup.",
+                    "cut:wipe music:playful shot:pan",
+                ),
+                L(
+                    B,
+                    "เดี๋ยวนะครับ! ถ้าพระเอกเปิดร้านก๋วยเตี๋ยวบนดาวอังคาร แปลว่าฉากระเบิดดาวในตัวอย่างเป็นแค่การเปิดเตาแก๊สเหรอ! | Wait! If he opens a Mars noodle shop, was the fireball in the trailer just lighting the wok?!",
+                    "voice:excited stand:fan-beam=left",
+                    "roast-laugh",
+                ),
+                L(
+                    "you",
+                    "เห็นไหม แค่เปลี่ยนมุมมอง หนังไซไฟก็อบอุ่นขึ้นมาทันทีเลย | See? Change the angle and sci-fi gets cozy fast.",
+                    "voice:playful gap:quick",
+                ),
+                L(
+                    F,
+                    "(หัวเราะพลางเดินตาม) เดี๋ยวเข้าไปคุยกันต่อในโรงที่ 1 เลยค่ะ คนดูไลฟ์ติดใจทฤษฎีคุณแล้ว! | (laughs following along) Let’s keep this rolling inside Theatre 1—viewers are hooked!",
+                    "voice:happy stand:reporter-fai=right,fan-beam=left",
+                    "roast-laugh",
+                ),
+            ],
+            go("ticket-queue"),
+        ),
+        scene(
+            "fork-foyer-dinner",
+            "เงาหมวกแก๊ปข้างโปสเตอร์ | Beneath the movie poster",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "ชายใส่หมวกแก๊ปสีดำเดินเฉียดหน้าคุณช้าๆ ใต้โปสเตอร์หนังยักษ์แล้วแกล้งทำปากกาหล่นข้างรองเท้าคุณ | The man in the black cap strolls past beneath the giant poster and lets his pen drop neatly by your shoe.",
+                    "cut:wipe music:quiet shot:closer",
+                ),
+                L(
+                    K,
+                    "(ก้มเก็บปากกาพลางพึมพำเบาๆ) ...ย้อนเวลาไปกินข้าวเย็นกับแม่ ฟังดูมีหัวใจกว่าการระเบิดยานสามลำอีกนะ | (stoops for his pen, murmuring low) ...Travelling back for dinner with Mum has more heart than blowing up three cruisers.",
+                    "voice:soft stand:director-keng=centre",
+                    "neutral",
+                ),
+                L(
+                    "you",
+                    "(ยิ้มมุมปากเบาๆ) ของดีมักไม่ต้องพึ่งซีจีร้อยล้านหรอก | (quiet smile) The best scenes never needed a hundred-million-baht explosion.",
+                    "voice:warm gap:quick",
+                ),
+                L(
+                    D,
+                    "(รีบแตะแขนคุณเบาๆ) เขาเดินเข้าไปรอในโรงแล้วค่ะ รีบตามไปก่อนไฟหรี่นะ | (gently touches your arm) He’s heading into the theatre—let’s follow before lights dim.",
+                    "voice:whisper stand:dr-pimpan=left",
+                    "neutral",
+                ),
+            ],
+            go("ticket-queue"),
+        ),
+        scene(
+            "ticket-queue",
+            "หน้าประตูโรงที่ 1 | Gate to Theatre 1",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "ทุกคนทยอยเดินเข้าโรงที่ 1 แต่บีมลากเก้าอี้พับมาตั้งขวางทางเข้าเป็นศาลเฉพาะกิจ ส่วนชายใส่หมวกแก๊ปแอบเดินตามหลังมาเงียบๆ | Crowds file into Theatre 1, except Beam blocks the foyer with a folding chair tribunal while the capped stranger trails quietly.",
+                    "cut:wipe music:playful shot:pan sfx:door-",
+                ),
+                L(
+                    D,
+                    "(กระซิบข้างหูคุณ) คนใส่หมวกแก๊ปตรงนั้นคือคุณเก่ง ผู้กำกับหนังเรื่องนี้เองค่ะ เมื่อวันอังคารเขามาอุดฟันแล้วบ่นทั้งชั่วโมงว่าเกลียดตอนจบที่ค่ายบังคับแก้ | (whispers in your ear) That cap guy is Director Keng himself. Spent his whole filling complaining about the studio-forced ending.",
+                    "voice:whisper stand:dr-pimpan=left",
+                    "neutral",
+                ),
+                L(
+                    "you",
+                    "(แอบชำเลืองไปทางชายใส่หมวกแก๊ป) มิน่าล่ะ... เขาถึงยังไม่ไล่ฉันออกจากโรง แต่ยืนจดใส่สมุดเล็กๆ แทน | (glances at the capped man) No wonder he didn’t throw me out—he’s taking notes.",
+                    "voice:curious gap:quick",
+                ),
+                L(
+                    J,
+                    "ป้าถือป๊อปคอร์นให้แล้วลูก จัดเต็มเลย เดี๋ยวป้าช่วยปรบมือให้! | Got your popcorn, kid—give ’em a show, I’ll lead the clapping!",
+                    "voice:happy stand:gossip-auntie-jum=right,dr-pimpan=left",
+                    "roast-laugh",
+                ),
+            ],
+            go("row-j-trial"),
+        ),
+        scene(
+            "row-j-trial",
+            "ศาลสปอยล์หน้าจอใหญ่ | Spoiler court before curtain",
+            "cinema",
+            [
+                L(
+                    None,
+                    "ไฟในโรงยังสว่าง หน้าจอขาวใหญ่ยักษ์รอฉายในอีกสิบห้านาที ฝ้ายชวนทั้งโรงทำโพลล์สดว่าตอนจบแบบไหนดีที่สุด ขณะที่เก่งนั่งก้มหน้าแถวเจ | House lights stay up, fifteen minutes to trailers. Fai launches a live crowd poll on the best ending while Keng sits low in row J.",
+                    "cut:wipe mood:neon music:action shot:pan sfx:bell-",
+                    card="23:47 น. · โรงที่ 1 · เหลือ 13 นาทีก่อนฉาย | 11:47 PM · 13m to Curtain",
+                ),
+                L(
+                    B,
+                    "เอาล่ะ! ถ้าคุณไม่ได้สปอยล์จริง งั้นลองเล่าสิว่าฉากหักมุมก่อนจบควรเป็นยังไง! เอาให้ดีกว่าภาคแรกด้วย! | Fine! If you didn’t leak it, pitch the twist before the climax—and beat Part One!",
+                    "voice:loud stand:fan-beam=left",
+                    "shocked-rage",
+                ),
+                L(
+                    F,
+                    "(แพนกล้องไปทั่วโรง) คุณผู้ชมคะ! แถวเจมีพี่ผู้ชายใส่หมวกแก๊ปตั้งใจฟังมากเลยค่ะ ขอฟังเสียงคนดูหน่อยไหมคะ | (pans camera across seats) Folks, this gent in row J is glued to every word!",
+                    "voice:excited stand:reporter-fai=right,fan-beam=left",
+                    "roast-laugh",
+                ),
+                L(
+                    K,
+                    "(กดเสียงต่ำแกล้งเป็นคนดูธรรมดา) ...ผมแค่ชอบฟังไอเดียตอนจบที่ไม่มีระเบิดดาวทิ้งครับ ระเบิดดาวมันซ้ำซากแล้ว | (lowers voice, posing as a random fan) ...Just tired of endings that blow up planets. Feels lazy.",
+                    "voice:deadpan stand:director-keng=centre gap:long",
+                    "neutral",
+                ),
+            ],
+            ask(
+                "ทั้งโรงหนังรอฟังฉากไคลแมกซ์ปลอมของคุณ! เก่งแอบเปิดปากกาเตรียมจดอยู่แถวเจ | The whole theatre waits for your fake climax—and Keng clicks his pen in row J.",
+                [
+                    opt(
+                        "pitch-quiet-goodbye",
+                        "ตอนจบยานไม่ระเบิด แต่ตัวร้ายกับพระเอกนั่งรอรถเมล์รอบสุดท้ายคุยกันจนเข้าใจ! | Zero explosions—hero and villain wait for the last bus together and finally talk!",
+                        R(
+                            K,
+                            "(เผลอตบเข่าดังฉาด) เฮ้ย!! มันเงียบแต่มันกินใจกว่าฉากยิงเลเซอร์ตั้งร้อยเท่า! | (slaps his knee) YES!! Quiet beats laser blasts a hundred times over!",
+                            "roast-laugh",
+                        ),
+                        "fork-aisle",
+                        tone="sweet",
+                        keng=4,
+                        pitch=1,
+                    ),
+                    opt(
+                        "pitch-cat-captain",
+                        "เฉลยว่ากัปตันยานอวกาศที่สั่งการมาตลอดเจ็ดปีคือแมวส้มที่เหยียบคีย์บอร์ด! | The fleet commander for seven years was an orange cat walking across the console!",
+                        R(
+                            J,
+                            "(หัวเราะจนป๊อปคอร์นหก) ป้าชอบอันนี้!! ซื้อตั๋วดูสิบรอบเลยถ้ามีแมวส้ม! | (spills popcorn laughing) Love it!! I’ll buy ten tickets for an orange cat!",
+                            "roast-laugh",
+                        ),
+                        "fork-projection",
+                        tone="playful",
+                        pitch=4,
+                    ),
+                    opt(
+                        "pitch-loop-ticket",
+                        "พระเอกรู้ตัวว่าตัวเองอยู่ในโรงหนังรอบเที่ยงคืน แล้วเดินลงจากจอมาขอกินป๊อปคอร์นคนดู! | The hero realizes he’s in a midnight screening and steps off the screen for popcorn!",
+                        R(
+                            F,
+                            "โอ๊ย เมตาสุดๆ! ยอดแชร์ไลฟ์พุ่งไปหกหมื่นแล้วค่ะ! | Pure meta genius! Live shares just hit sixty thousand!",
+                            "roast-laugh",
+                        ),
+                        "fork-projection",
+                        tone="bold",
+                        pitch=3,
+                        keng=1,
+                    ),
+                ],
+                to=B,
+                believed=out(
+                    "fork-aisle",
+                    R(
+                        B,
+                        "(ตาเป็นประกาย) โห... ถ้าหนังจบแบบคุณเล่า ผมยอมซื้อบัตรดูซ้ำห้ารอบเลย! | (eyes shining) Whoa... if the movie ends like that, I’m watching five times!",
+                        "roast-laugh",
+                    ),
+                    pitch=2,
+                    keng=1,
+                ),
+                doubted=out(
+                    "fork-projection",
+                    R(
+                        B,
+                        "อันนี้เวอร์เกินไป! แต่ขอดูหน้ากระดาษในกระเป๋าคุณหน่อยเถอะ! | Way too wild—still want to check that folded paper in your pocket!",
+                        "shocked-rage",
+                    ),
+                    pitch=1,
+                ),
+            ),
+            things=[
+                thing(
+                    "keng-cap",
+                    "notebook",
+                    "สมุดโน้ตข้างเก้าอี้แถวเจ | Notebook beside row J",
+                    "หน้ากระดาษเต็มไปด้วยตอนจบที่ถูกขีดฆ่า 14 แบบ และมุมล่างเขียนว่า 'ถ้าไม่เชื่อใจตัวเอง หนังเรื่องนี้ก็ไม่ใช่ของเรา' | Fourteen crossed-out endings; bottom corner reads: 'If I don’t trust my own heart, this film isn’t mine'",
+                    18,
+                    93,
+                    10,
+                    act="read",
+                ),
+            ],
+        ),
+        scene(
+            "fork-aisle",
+            "ทางเดินแถวเจ | Beside row J",
+            "cinema",
+            [
+                L(
+                    None,
+                    "ระหว่างฝ้ายหันไปสัมภาษณ์บีม คุณเดินลงทางเดินไปหยุดข้างเก้าอี้แถวเจ เก่งค่อยๆ เงยหน้าขึ้นใต้ปีกหมวกสีดำ | While Fai interviews Beam, you slip beside row J. Keng tilts his black cap up slowly.",
+                    "cut:wipe music:quiet shot:closer",
+                ),
+                L(
+                    K,
+                    "(กระซิบเบาๆ) หมอพิมพ์พรรณบอกแล้วใช่ไหมครับว่าผมคือใคร... ขอบคุณนะที่ไม่หลุดตอนจบห่วยๆ หน้า 118 ออกไป | (whispers softly) Dr. Pimpan told you who I am, didn’t she... Thanks for not reading that awful page 118 aloud.",
+                    "voice:soft stand:director-keng=centre gap:long",
+                    "facepalm-done",
+                ),
+                L(
+                    "you",
+                    "หน้า 118 ที่มีรอยปากกาแดงของคุณเขียนด่าตัวเองน่ะเหรอ ฉันว่าตอนจบที่คนดูจำได้ไม่ใช่ระเบิดใหญ่ที่สุดหรอก | Page 118 with your red pen roasting the explosions? People never remember the biggest boom.",
+                    "voice:warm gap:quick",
+                ),
+                L(
+                    K,
+                    "(ยิ้มเศร้าแล้วล้วงแฟลชไดรฟ์สีเงินจากกระเป๋าเสื้อ) จริงๆ ในกระเป๋าผมมีคัตที่ผมตัดเองไว้เมื่อคืน—จบแบบเงียบๆ ที่ผมชอบที่สุด แต่ไม่กล้าส่งเข้าห้องฉายเพราะกลัวนายทุนด่า | (pulls a silver USB from his pocket) Actually I cut my own ending last night—quiet, honest—and chickened out of sending it to the booth.",
+                    "voice:soft gap:long",
+                    "neutral",
+                ),
+            ],
+            ask(
+                "เหลืออีกเจ็ดนาทีก่อนไฟดับ เก่งถือแฟลชไดรฟ์คัตผู้กำกับไว้ในมือที่สั่นนิดๆ | Seven minutes to curtain. Keng holds his director’s cut USB with slightly trembling fingers.",
+                [
+                    opt(
+                        "run-to-booth",
+                        "ส่งแฟลชไดรฟ์มา! เดี๋ยวฉันกับป้าจุ๋มวิ่งเอาขึ้นห้องฉายให้ทันก่อนหนังเริ่มเอง! | Hand me the USB! Auntie Jum and I will sprint it to the booth before curtain!",
+                        R(
+                            K,
+                            "(ตาโตแล้วหัวเราะออกมาอย่างโล่งใจที่สุดในรอบปี) บ้าไปแล้ว... แต่เอาเลยครับ! ห้องฉายอยู่ชั้นบนขวา! | (laughs with a year’s worth of relief) Completely mad—do it! Booth is upstairs right!",
+                            "roast-laugh",
+                        ),
+                        "booth-stairs",
+                        tone="bold",
+                        keng=4,
+                    ),
+                    opt(
+                        "ask-crowd-first",
+                        "บอกคนดูตอนนี้เลยว่าผู้กำกับอยากฉายคัตลับที่ไม่ระเบิดดาว ให้ทั้งโรงโหวต! | Tell the crowd the director has a secret no-explosion cut and let the room vote!",
+                        R(
+                            K,
+                            "(สูดหายใจลึกแล้วยืนขึ้นถอดหมวก) ...ถึงเวลาสู้เพื่อหนังตัวเองแล้วสินะ | (deep breath, stands and removes his cap) ...Time to fight for my own film.",
+                            "roast-laugh",
+                        ),
+                        "booth-stairs",
+                        tone="honest",
+                        keng=4,
+                        pitch=1,
+                    ),
+                    opt(
+                        "keep-mystery-teaser",
+                        "เก็บคัตนี้ไว้เป็นเอนด์เครดิตลับสิ ให้คนดูที่อยู่จนเพลงจบได้เห็นทั้งสองแบบ! | Slip it in as a secret post-credits reel for everyone who stays!",
+                        R(
+                            K,
+                            "ไอเดียโคตรเฉียบ! นายทุนไม่ว่าแถมแฟนคลับอย่างบีมกรี๊ดลั่นโรงแน่! | Brilliant! Keeps investors calm and blows Beam’s mind!",
+                            "roast-laugh",
+                        ),
+                        "booth-stairs",
+                        tone="sneaky",
+                        pitch=3,
+                        keng=2,
+                    ),
+                ],
+            ),
+            things=[
+                thing(
+                    "silver-usb",
+                    "usb-drive",
+                    "แฟลชไดรฟ์คัตผู้กำกับ | Director’s-cut USB drive",
+                    "ติดสติกเกอร์ลายมือเก่งว่า 'FINAL_REAL_HEART_v9.dcp' | Labelled in Keng’s handwriting: 'FINAL_REAL_HEART_v9.dcp'",
+                    81,
+                    93,
+                    9,
+                    act="touch",
+                ),
+            ],
+        ),
+        scene(
+            "fork-projection",
+            "โต๊ะป๊อปคอร์นหลังโรง | Popcorn counter",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "คุณพาบีมกับฝ้ายออกมาสงบสติที่เคาน์เตอร์ป๊อปคอร์นหน้าทางขึ้นห้องฉาย ป้าจุ๋มรีบเติมเนยให้บีมจนเต็มถัง | You steer Beam and Fai to the popcorn counter beside the booth stairs as Auntie Jum floods Beam’s tub with butter.",
+                    "cut:wipe music:playful shot:pan sfx:bell-",
+                ),
+                L(
+                    B,
+                    "(เคี้ยวป๊อปคอร์นใจเย็นลงเยอะ) เอาจริงนะ... ที่ผมหวงหนังเรื่องนี้มากเพราะภาคแรกผมดูกับพี่ชายก่อนพี่ไปเรียนต่อต่างประเทศ | (munching calmer now) Truth is, I guard this movie because I watched Part One with my brother before he moved abroad.",
+                    "voice:soft stand:fan-beam=left gap:long",
+                    "facepalm-done",
+                ),
+                L(
+                    "you",
+                    "เพราะฉะนั้นนายเลยอยากให้ตอนจบมันสมศักดิ์ศรีความทรงจำนั้น ไม่ใช่แค่ฉากระเบิดสวยๆ ใช่ไหม | So you want an ending worthy of that memory—not just loud explosions.",
+                    "voice:warm gap:quick",
+                ),
+                L(
+                    F,
+                    "(ลดไมค์ลงอย่างเข้าใจ) ...เอาเถอะ ฉันปิดไลฟ์ชั่วคราวให้ก็ได้นะ แต่หน้า 118 ที่ว่านั่น มันจบดีหรือเปล่า | (lowers her mic gently) ...Fine, pausing the stream. Tell me honestly—is page 118 any good?",
+                    "voice:soft stand:reporter-fai=right,fan-beam=left",
+                    "neutral",
+                ),
+            ],
+            ask(
+                "บีมกับฝ้ายลดการ์ดลงแล้ว ทันใดนั้นเก่งเดินถอดหมวกเข้ามาพร้อมแฟลชไดรฟ์สีเงิน | Beam and Fai drop their guard right as Keng walks out unmasked holding a silver USB.",
+                [
+                    opt(
+                        "introduce-keng-honest",
+                        "ถามเจ้าตัวเลยดีกว่า—นี่ผู้กำกับเก่ง เขามีคัตลับที่เขียนด้วยใจอยู่ในมือ! | Ask the maker himself—this is Director Keng, holding his heart-cut USB!",
+                        R(
+                            B,
+                            "(ทำถังป๊อปคอร์นเกือบหล่น) ผะ...ผู้กำกับเก่ง!! ผมดูภาคแรกสิบสี่รอบครับ!! | (nearly drops his popcorn) D-Director Keng!! I watched Part One fourteen times!!",
+                            "shocked-rage",
+                        ),
+                        "lobby-huddle",
+                        tone="honest",
+                        keng=4,
+                    ),
+                    opt(
+                        "pitch-beam-ending",
+                        "เล่าให้เก่งฟังว่าทำไมบีมถึงรักหนังเรื่องนี้—เผื่อผู้กำกับจะกล้าฉายคัตที่ตั้งใจไว้! | Tell Keng why Beam loves this film—give him the courage to screen his real cut!",
+                        R(
+                            K,
+                            "(ยิ้มตาแดงนิดๆ) ...ขอบคุณมากนะบีม นี่แหละเหตุผลที่ผมทำหนังมาเจ็ดปี | (smiling, eyes misting) ...Thank you, Beam. That’s why I spent seven years making it.",
+                            "roast-laugh",
+                        ),
+                        "lobby-huddle",
+                        tone="sweet",
+                        keng=4,
+                        pitch=1,
+                    ),
+                    opt(
+                        "tease-orange-cat",
+                        "แต่ถ้าคัตใหม่ไม่มีแมวส้มเหยียบคีย์บอร์ด ป้าจุ๋มไม่ยอมนะบอกไว้ก่อน! | Warning—if the real cut lacks an orange cat on a keyboard, Auntie Jum riots!",
+                        R(
+                            K,
+                            "(หัวเราะลั่น) ภาคหน้าผมเขียนบทแมวส้มให้ป้าจุ๋มหนึ่งตัวเลยครับ! | (laughs aloud) Writing Auntie Jum an orange-cat cameo in the next film!",
+                            "roast-laugh",
+                        ),
+                        "lobby-huddle",
+                        tone="playful",
+                        pitch=3,
+                        keng=1,
+                    ),
+                ],
+            ),
+            things=[
+                thing(
+                    "three-tickets",
+                    "ticket-stub",
+                    "ตั๋วหนังสามใบในมือบีม | Beam’s three movie tickets",
+                    "ที่นั่ง H10, H11, H12 ซื้อเผื่อเพื่อนสองคนที่ติดธุระนาทีสุดท้าย บนหลังตั๋วเขียนชื่อพี่ชายไว้ | Seats H10–H12 bought for friends who bailed; his brother’s name is scribbled on the back",
+                    18,
+                    93,
+                    9,
+                    as_="paper",
+                    act="look",
+                ),
+            ],
+        ),
+        scene(
+            "booth-stairs",
+            "บันไดห้องฉาย | Stairs to the booth",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "คุณกับป้าจุ๋มวิ่งขึ้นบันไดแคบสู่ห้องฉายหนัง เสียงเครื่องฉายดิจิทัลดังหึ่งๆ เหลือเวลาสี่นาทีก่อนโฆษณาจบ | You and Auntie Jum bound up the narrow stairs toward the humming digital projector—four minutes left in trailers.",
+                    "cut:wipe music:action shot:cuts sfx:steps+",
+                ),
+                L(
+                    J,
+                    "(หอบแต่ยังยิ้มสู้) สมัยสาวๆ ป้าวิ่งขึ้นรถเมล์ไวกว่านี้อีก ส่งแฟลชไดรฟ์ให้ช่างฉายเลยลูก! | (puffing yet grinning) Caught buses faster than this in my twenties—hand the drive to the projectionist!",
+                    "voice:excited stand:gossip-auntie-jum=left",
+                    "roast-laugh",
+                ),
+                L(
+                    D,
+                    "(ตามขึ้นมาพร้อมยื่นกระดาษหน้า 118) เอาหน้า 118 ฉบับเก่าทิ้งถังรีไซเคิลไปเลยค่ะ คืนนี้ให้หนังได้จบอย่างที่คนสร้างตั้งใจ | (arrives holding page 118) Recycle that old page 118—tonight the movie gets the ending its maker meant.",
+                    "voice:warm stand:dr-pimpan=right,gossip-auntie-jum=left",
+                    "roast-laugh",
+                ),
+            ],
+            go("curtain-call"),
+        ),
+        scene(
+            "lobby-huddle",
+            "วงลับหน้าประตูโรง | Huddle by the doors",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "เก่ง บีม ฝ้าย หมอพิมพ์พรรณ และป้าจุ๋มยืนล้อมวงกันหน้าประตูโรง เหลือเวลาสามนาทีก่อนไฟดับ | Keng, Beam, Fai, Dr. Pimpan, and Auntie Jum huddle by the doors—three minutes to dark.",
+                    "cut:wipe music:quiet shot:pan",
+                ),
+                L(
+                    F,
+                    "(ปิดกล้องเก็บไมค์อย่างจริงจัง) คืนนี้ฉันจะไม่สปอยล์สักบรรทัดเดียว แต่จะเขียนรีวิวที่ดีที่สุดในชีวิตให้เลยค่ะคุณเก่ง | (packs her mic away) Zero spoilers from me tonight—just the best review I’ve ever written, Keng.",
+                    "voice:warm stand:reporter-fai=right",
+                    "roast-laugh",
+                ),
+                L(
+                    B,
+                    "ผมขออาสาวิ่งเอาแฟลชไดรฟ์ขึ้นห้องฉายเองครับ! ถือเป็นเกียรติสูงสุดของแฟนคลับ! | Let me sprint the drive to the projection booth! Greatest honour of a fan’s life!",
+                    "voice:excited stand:fan-beam=left,reporter-fai=right",
+                    "roast-laugh",
+                ),
+                L(
+                    K,
+                    "ฝากด้วยนะบีม! แล้วลงมานั่งแถวเจข้างผมได้เลย มีที่ว่างเพียบ | Count on you, Beam! Come sit in row J beside me right after.",
+                    "voice:happy stand:director-keng=centre",
+                    "roast-laugh",
+                ),
+            ],
+            go("curtain-call"),
+        ),
+        scene(
+            "curtain-call",
+            "ไฟหรี่ลงทั้งโรง | House lights dim",
+            "cinema",
+            [
+                L(
+                    None,
+                    "ไฟในโรงหนังค่อยๆ หรี่ดับลง เสียงเครื่องฉายเริ่มฉายโลโก้สตูดิโอ ทุกคนนั่งเรียงกันในแถวเจพร้อมถังป๊อปคอร์น | House lights fade to velvet black. Studio logos bloom onscreen as everyone settles into row J with popcorn.",
+                    "cut:black mood:night music:lullaby shot:pull sfx:bell-",
+                    card="00:00 น. · เริ่มฉายรอบปฐมทัศน์ | 12:00 AM · Curtain Up",
+                ),
+                L(
+                    J,
+                    "(กระซิบเสียงดังไปสามแถว) เอ้า ไหนแมวส้มลูก ทำไมเปิดมาก็มีแต่ดาว! | (stage-whispers across three rows) Where’s the orange cat? All I see are stars!",
+                    "voice:playful stand:gossip-auntie-jum=right",
+                    "roast-laugh",
+                ),
+                L(
+                    D,
+                    "(ส่งทิชชู่ให้ทุกคนล่วงหน้า) ชู่ว ป้าจุ๋ม เดี๋ยวถึงฉากจบจะร้องไห้ไม่ทันนะคะ | (passes tissues down the row) Shh, Jum—save your breath for the ending.",
+                    "voice:whisper stand:dr-pimpan=left,gossip-auntie-jum=right",
+                    "roast-laugh",
+                ),
+                L(
+                    K,
+                    "(นั่งลงข้างคุณในความมืดแล้วกระซิบเบาๆ) ขอบคุณที่กล้าเดินขึ้นบันไดห้องฉายให้ผมนะครับ เงียบไว้เลย ฉากจบจริงกำลังจะเริ่มแล้ว | (settles beside you in the dark, whispering) Thanks for running that booth stair for me. Listen—here comes the real ending.",
+                    "voice:soft stand:director-keng=centre",
+                    "neutral",
+                ),
+                L(
+                    "you",
+                    "(เอนหลังยิ้มเงียบๆ ในความมืด) ฉายให้เต็มที่เลยผู้กำกับ | (leans back smiling in the dark) Roll it, Director.",
+                    "voice:warm gap:quick",
+                ),
+            ],
+            go("climax-glow"),
+        ),
+        scene(
+            "climax-glow",
+            "สิบนาทีสุดท้ายบนจอใหญ่ | Final ten minutes onscreen",
+            "cinema",
+            [
+                L(
+                    None,
+                    "บนจอยักษ์ไม่มีเสียงระเบิดดาวแม้แต่ครั้งเดียว มีเพียงสองตัวละครนั่งข้างกันรอรถเมล์รอบสุดท้ายใต้แสงไฟถนน—ทั้งโรงเงียบกริบจนได้ยินเสียงสูดน้ำมูกของบีม | On the giant screen not a single planet explodes—just two weary rivals waiting for the last bus under amber streetlights. The theatre goes silent save for Beam’s quiet sniffle.",
+                    "cut:black mood:night music:romantic shot:closer",
+                ),
+                L(
+                    B,
+                    "(กระซิบเสียงสั่นในความมืด) ...นี่แหละ หนังที่ผมรอมาเจ็ดปี... | (whispers shakily in the dark) ...This is the film I waited seven years for...",
+                    "voice:shaky stand:fan-beam=left",
+                    "facepalm-done",
+                ),
+                L(
+                    F,
+                    "(หยิบทิชชู่ซับหางตาอย่างไม่ห่วงมาสคาร่า) โอ๊ย ใครบอกฉันจะไม่ร้องไห้ในรอบสื่อ... | (dabs her eyes, mascara forgotten) Who said press reviewers don’t cry...",
+                    "voice:soft stand:reporter-fai=right,fan-beam=left",
+                    "facepalm-done",
+                ),
+                L(
+                    J,
+                    "(ลูบหลังบีมเบาๆ) ซึ้งจนป้าลืมกินป๊อปคอร์นเลยลูกเอ๊ย | (pats Beam’s back softly) So moving I forgot my popcorn.",
+                    "voice:warm stand:gossip-auntie-jum=centre",
+                    "roast-laugh",
+                ),
+                L(
+                    D,
+                    "(กระซิบข้างคุณพลางส่งกระดาษทิชชู่เพิ่มอีกแผ่น) ข้างๆ ป้าจุ๋ม พี่ก็แอบน้ำตาไหลเหมือนกันค่ะ ดีกว่าฉากระเบิดดาวในหน้า 118 ตั้งร้อยเท่า | (whispers passing another tissue) Honestly I teared up beside Jum too—a hundred times better than blowing up a planet on page 118.",
+                    "voice:soft stand:dr-pimpan=far-left",
+                    "roast-laugh",
+                ),
+                L(
+                    K,
+                    "(เช็ดหางตาเงียบๆ ใต้ปีกหมวกในความมืด) ฟังเสียงคนทั้งโรงเงียบกริบแบบนี้สิครับ... ไม่มีใครกดมือถือเลยสักคน | (quietly wipes his eye beneath his cap) Listen to a silent theatre—not a single phone screen glowing.",
+                    "voice:warm stand:director-keng=far-right",
+                    "roast-laugh",
+                ),
+                L(
+                    "you",
+                    "(ยิ้มกว้างในความมืด) เพราะนี่คือหนังของคุณจริงๆ แล้วไงผู้กำกับ | (smiles warmly in the dark) Because tonight it’s finally your film, Director.",
+                    "voice:warm gap:quick",
+                ),
+            ],
+            go("after-credits"),
+        ),
+        scene(
+            "after-credits",
+            "หลังเพลงเครดิตจบ | After the credits roll",
+            "cinema",
+            [
+                L(
+                    None,
+                    "สองชั่วโมงต่อมา ไฟในโรงเปิดสว่าง ไม่มีใครลุกจากเก้าอี้เลยแม้แต่คนเดียว บีมเช็ดน้ำตาเงียบๆ ส่วนฝ้ายถือไมค์รอสัมภาษณ์หลังฉาย | Two hours later, house lights rise. Nobody leaves their seat. Beam quietly wipes his eyes as Fai raises her mic for post-screening reactions.",
+                    "cut:doors mood:clear music:triumph shot:rise sfx:applause+",
+                    card="02:05 น. · หลังจบเครดิต | 2:05 AM · Post-Credits",
+                ),
+                L(
+                    K,
+                    "(เดินขึ้นมาหน้าจอโค้งขอบคุณคนดู แล้วหันมายื่นไมค์ให้คุณ) ตอนจบคืนนี้คงไม่ได้ฉายถ้าไม่มีคุณช่วยเตือนสติ... พูดอะไรกับคนทั้งโรงหน่อยครับ | (bows to the crowd, then extends the mic to you) Tonight’s ending never happens without you. Say a word to the theatre.",
+                    "voice:warm stand:director-keng=centre",
+                    "roast-laugh",
+                ),
+                L(
+                    B,
+                    "(เสียงสั่นอย่างมีความสุข) ไม่เคยเจอตอนจบไหนคุ้มค่าการรอเจ็ดปีเท่านี้มาก่อนเลยครับ! | (beaming through tears) Worth every single day of seven years!",
+                    "voice:happy stand:fan-beam=left,director-keng=centre",
+                    "roast-laugh",
+                ),
+                L(
+                    F,
+                    "ทั้งโรงเงียบกริบเลยค่ะ ขอประโยคปิดคืนนี้แบบห้ามสปอยล์นะคะ! | Whole room’s listening—give us one spoiler-free sign-off!",
+                    "voice:excited stand:reporter-fai=right",
+                    "roast-laugh",
+                ),
+            ],
+            ask(
+                "ไมค์อยู่ในมือคุณ ทั้งโรงและไลฟ์หกหมื่นคนรอฟังคำปิดท้าย | Mic in hand—the whole theatre and sixty thousand live viewers wait.",
+                [
+                    opt(
+                        "credit-the-heart",
+                        "ตอนจบที่ดีที่สุดไม่ใช่ระเบิดที่ดังที่สุด แต่คือตอนจบที่คนสร้างกล้าซื่อสัตย์กับหัวใจ! | The best ending isn’t the loudest boom—it’s the one the filmmaker dared to mean!",
+                        R(
+                            K,
+                            "(น้ำตาคลอก่อนโค้งให้คุณ) ขอบคุณมากครับ... คัตนี้จะเป็นฉบับฉายจริงทั่วประเทศ! | (eyes shining, bows to you) Thank you... this cut goes nationwide!",
+                            "roast-laugh",
+                        ),
+                        "marquee-out",
+                        tone="sweet",
+                        keng=4,
+                        needs=when(keng=(4, None)),
+                    ),
+                    opt(
+                        "no-spoiler-oath",
+                        "ใครออกโรงไปสปอยล์คืนนี้ ขอให้ป๊อปคอร์นติดซอกฟันจนต้องไปหาหมอพิมพ์พรรณ! | Anyone spoiling tonight gets popcorn wedged in their molars till Dr. Pimpan saves them!",
+                        R(
+                            D,
+                            "(ชูนามบัตรคลินิกทันที) คลินิกเปิดเก้าโมงเช้าค่ะ รับเคลียร์ป๊อปคอร์นทุกซี่! | (holds up a clinic card) Clinic opens at nine—popcorn extraction ready!",
+                            "roast-laugh",
+                        ),
+                        "marquee-out",
+                        tone="playful",
+                        pitch=4,
+                    ),
+                    opt(
+                        "pitch-sequel-cat",
+                        "ห้ามสปอยล์เด็ดขาด! แค่ใบ้ว่าภาคหน้าเตรียมพบกับกัปตันแมวส้มได้เลย! | Zero spoilers—just hint that Part Three stars Captain Orange Cat!",
+                        R(
+                            J,
+                            "เย่!! ป้าจองตั๋วแถวหน้าไว้เลยนะลูกเก่ง! | YES!! Save me front row, Keng!",
+                            "roast-laugh",
+                        ),
+                        "marquee-out",
+                        tone="bold",
+                        pitch=4,
+                    ),
+                    opt(
+                        "blurt-page-118",
+                        "สรุปให้เลยนะว่าหน้า 118 เดิมดาวระเบิดหมด—เอ๊ย ลืมไปว่าห้ามพูด! | Anyway, on original page 118 the planet blew—oops, forgot!",
+                        R(
+                            B,
+                            "หยุดนะ!! ห้ามสปอยล์แม้แต่ฉบับที่ไม่ได้ฉาย!! | STOP!! Not even deleted-scene spoilers!!",
+                            "shocked-rage",
+                        ),
+                        "marquee-out",
+                        tone="dodge",
+                        keng=-3,
+                        pitch=-3,
+                    ),
+                ],
+                to=K,
+                believed=out(
+                    "marquee-out",
+                    R(
+                        K,
+                        "เสียงปรบมือดังสนั่นโรงแบบนี้ ผมนอนหลับฝันดีแล้วครับคืนนี้ | With applause like this, I’ll finally sleep easy tonight.",
+                        "roast-laugh",
+                    ),
+                    keng=2,
+                    pitch=2,
+                ),
+                doubted=out(
+                    "marquee-out",
+                    R(
+                        F,
+                        "จบการถ่ายทอดสดรอบปฐมทัศน์แบบวุ่นวายแต่ประทับใจค่ะ! | Wrapping the wildest premiere live stream of the year!",
+                        "roast-laugh",
+                    ),
+                    pitch=1,
+                ),
+            ),
+            things=[
+                thing(
+                    "popcorn-tub",
+                    "lunch-tray",
+                    "ถังป๊อปคอร์นเปล่าแถวเจ | Empty row-J popcorn tub",
+                    "ก้นถังมีกระดาษทิชชู่ซับน้ำตาของบีมกับใบปลิวคลินิกหมอพิมพ์พรรณวางคู่กัน | Holds Beam’s tear-dabbed tissue beside Dr. Pimpan’s clinic flyer",
+                    80,
+                    93,
+                    10,
+                    act="look",
+                ),
+            ],
+        ),
+        scene(
+            "marquee-out",
+            "หน้าโรงหนังตีสอง | Under the 2 AM marquee",
+            "old-cinema-hall",
+            [
+                L(
+                    None,
+                    "ลมดึกตีสองพัดผ่านหน้าป้ายไฟนีออนของโรงหนัง ทุกคนยังยืนคุยกันไม่ยอมกลับ | Cool 2 AM breeze drifts under the neon cinema marquee. Nobody wants to call it a night.",
+                    "cut:wipe mood:night music:chill shot:pull",
+                ),
+                L(
+                    D,
+                    "พรุ่งนี้เช้าคนไข้หมอคงพูดถึงหนังเรื่องนี้ทั้งคลินิกแน่ๆ เลยค่ะ | Every patient in my chair tomorrow will be talking about this movie.",
+                    "voice:warm stand:dr-pimpan=left",
+                    "roast-laugh",
+                ),
+                L(
+                    "you",
+                    "อย่างน้อยคราวหน้าถ้ามีบทตกข้างเก้าอี้ทำฟัน ฉันจะไม่เผลออ่านออกเสียงอีกแล้ว | Next time a script lands by a dental chair, I’ll read it silently.",
+                    "voice:happy gap:quick",
+                ),
+                L(
+                    K,
+                    "(โบกมือให้จากประตูโรง) รอบหน้าผมไปขูดหินปูนเมื่อไหร่ จะเอาบทภาคใหม่ไปให้ช่วยอ่านก่อนใครเลยนะครับ! | (waves from the foyer) Next dental cleaning, I’m letting you read the new draft first!",
+                    "voice:happy stand:director-keng=centre",
+                    "roast-laugh",
+                ),
+                L(
+                    B,
+                    "อย่าลืมเชิญผมกับพี่ชายมารอบปฐมทัศน์ภาคสามด้วยนะครับผู้กำกับ! | Don’t forget tickets for me and my brother at Part Three!",
+                    "voice:excited stand:fan-beam=right,director-keng=centre",
+                    "roast-laugh",
+                ),
+                L(
+                    F,
+                    "(เก็บไมค์ลงกระเป๋าพลางยิ้มสดใส) คืนนี้ฉันไม่แคร์ยอดดราม่าแล้วค่ะ อยากเขียนรีวิวให้คนทั้งประเทศรีบตีตั๋วมาดูฉากป้ายรถเมล์นี้มากกว่า | (packs her mic away smiling) Forget clickbait—I just want the whole country buying tickets for that bus-stop finale.",
+                    "voice:happy stand:reporter-fai=left,director-keng=centre",
+                    "roast-laugh",
+                ),
+                L(
+                    J,
+                    "(กอดถังป๊อปคอร์นเปล่าอย่างภูมิใจ) ป้าขอจองคิวดูรอบบ่ายพรุ่งนี้อีกรอบนะลูก ชอบตอนคุยกันหน้าป้ายรถเมล์มากเลย! | (hugs her empty popcorn tub proudly) Booking tomorrow’s matinee already—loved that bus-stop scene!",
+                    "voice:happy stand:gossip-auntie-jum=far-right",
+                    "roast-laugh",
+                ),
+            ],
+            go("finish"),
+        ),
+    ],
+    endings=[
+        ending(
+            "real-cut-nationwide",
+            "secret",
+            "ฉบับหัวใจของผู้กำกับ | The Heart Cut Nationwide",
+            "กระแสปากต่อปากจากรอบเที่ยงคืนถล่มทลายจนค่ายหนังยอมไฟเขียวฉายคัตผู้กำกับของเก่งทั่วประเทศ หนังทำรายได้ทะลุสามร้อยล้านโดยไม่มีฉากระเบิดดาวสักเฟรม บีมโทรเล่าให้พี่ชายที่ต่างประเทศฟังทั้งน้ำตา และชื่อของคุณกับหมอพิมพ์พรรณขึ้นอยู่ในเครดิตพิเศษท้ายเรื่องว่า 'ผู้ช่วยชีวิตหน้า 118' | Word-of-mouth from midnight explodes until the studio releases Keng’s real cut nationwide. It crosses three hundred million baht without blowing up a single planet. Beam calls his brother abroad in tears, and the credits thank you and Dr. Pimpan as 'Saviours of Page 118.'",
+            "ช่วยเก่งกล้าฉายคัตลับจากหัวใจ และกล่าวปิดท้ายอย่างซื่อสัตย์หลังเครดิตจบ | Help Keng champion his real cut and close the night with an honest tribute",
+            [
+                L(
+                    K,
+                    "(ยื่นแผ่นบทหน้า 118 ฉบับใหม่ที่ใส่กรอบให้) ตอนจบนี้เขียนขึ้นเพราะค่ำคืนแถวเจครับ | (hands you the framed new page 118) Written because of that midnight in row J.",
+                    "mood:clear music:romantic voice:warm shot:closer stand:director-keng=centre fx:stars-",
+                    "roast-laugh",
+                ),
+                L(
+                    B,
+                    "ผมจองดูรอบที่สิบห้าพรุ่งนี้ครับ พี่ชายผมกำลังบินกลับมาดูด้วยกันแล้ว! | Booking screening fifteen tomorrow—my brother’s flying home to watch it with me!",
+                    "voice:happy stand:fan-beam=left",
+                    "roast-laugh",
+                ),
+            ],
+            when(picked=["credit-the-heart"]),
+            "cinema",
+        ),
+        ending(
+            "floss-oath-viral",
+            "good",
+            "คำสาบานห้ามสปอยล์ | The Popcorn-Floss Oath",
+            "คำสาป 'ขอให้ป๊อปคอร์นติดฟันถ้าสปอยล์' กลายเป็นแคมเปญรณรงค์ห้ามสปอยล์ทั่วทุกโรงหนัง ฝ้ายทำคลิปสัมภาษณ์คุณคู่หมอพิมพ์พรรณยอดวิวทะลุห้าล้าน คนดูแห่เข้าโรงแบบไม่โดนสปอยล์แม้แต่บรรทัดเดียว และป้าจุ๋มได้คูปองป๊อปคอร์นฟรีทั้งปี | Your 'popcorn-in-the-molars' curse becomes the official nationwide anti-spoiler campaign. Fai’s interview with you and Dr. Pimpan tops five million views, viewers stay spoiler-free, and Auntie Jum wins free popcorn for a year.",
+            "ปิดฉากด้วยมุกคำสาบานป๊อปคอร์นติดฟันจนทั้งโรงร่วมมือกันเก็บความลับ | Seal the night with the dental anti-spoiler oath",
+            [
+                L(
+                    D,
+                    "โรงหนังขอเอาสโลแกน 'อย่าสปอยล์ เดี๋ยวได้เจอหมอฟัน' ไปขึ้นจอก่อนฉายทุกเรื่องเลยค่ะ! | Theatres want 'No spoilers or meet the dentist' before every screening!",
+                    "mood:clear music:triumph voice:happy shot:pan stand:dr-pimpan=left,reporter-fai=right fx:confetti",
+                    "roast-laugh",
+                ),
+                L(
+                    J,
+                    "ป๊อปคอร์นฟรีทั้งปีของป้าคุ้มกว่าหวยออกอีกนะลูก! | A year of free popcorn beats winning the lottery!",
+                    "voice:excited stand:gossip-auntie-jum=centre",
+                    "roast-laugh",
+                ),
+            ],
+            when(picked=["no-spoiler-oath"]),
+            "old-cinema-hall",
+        ),
+        ending(
+            "orange-cat-sequel",
+            "funny",
+            "กัปตันแมวส้มภาคสาม | Captain Orange Cat, Part 3",
+            "มุกกัปตันแมวส้มเหยียบคีย์บอร์ดฮิตจนแฟนคลับวาดแฟนอาร์ตท่วมโซเชียล เก่งทนกระแสไม่ไหวเลยถ่ายหนังสั้นเอนด์เครดิตห้านาทีเป็นแมวส้มนั่งคุมสะพานเดินเรือจริงๆ ป้าจุ๋มตีตั๋วดูเจ็ดรอบติด และฝ้ายเอาไปพาดหัวข่าวว่า 'ทฤษฎีหน้าโรงที่กลายเป็นเรื่องจริง' | Fan art of Captain Orange Cat floods the internet until Keng actually shoots a five-minute bonus short of an orange cat running the bridge. Auntie Jum sees it seven times straight.",
+            "ด้นมุกกัปตันแมวส้มจนกลายเป็นภาคแยกสุดฮิต | Improvise Captain Orange Cat into an actual fan-favourite spin-off",
+            [
+                L(
+                    J,
+                    "เห็นไหม ป้าบอกแล้วว่าแมวส้มแบกหนังได้ทั้งจักรวาล! | Told you an orange cat could carry the whole franchise!",
+                    "mood:clear music:festival voice:excited shot:rise stand:gossip-auntie-jum=centre fx:confetti",
+                    "roast-laugh",
+                ),
+                L(
+                    K,
+                    "ค่ายหนังเพิ่งอนุมัติงบอาหารเปียกให้นักแสดงนำภาคสามแล้วครับ | Studio just approved the wet-food budget for our Part Three lead.",
+                    "voice:deadpan stand:director-keng=left",
+                    "roast-laugh",
+                ),
+            ],
+            when(picked=["pitch-sequel-cat"]),
+            "old-cinema-hall",
+        ),
+        ending(
+            "master-bluff-critic",
+            "funny",
+            "นักวิจารณ์จอมปั่น | The Master Fake-Spoiler",
+            "ตอนจบปลอมสารพัดสูตรที่คุณด้นสดหน้าโรงสนุกจนคนดูพากันเดามั่วตามไปทั้งประเทศ เก่งยิ้มแก้มปริเพราะไม่มีใครเดาตอนจบจริงถูกสักคน และฝ้ายชวนคุณมาร่วมรายการทายพล็อตหนังทุกคืนวันศุกร์ | Your barrage of invented endings muddies every online theory nationwide. Keng grins ear to ear because nobody guesses the real twist, and Fai books you for her Friday movie-theory show.",
+            "ปั่นตอนจบปลอมได้เนียนจนกลบข่าวหลุดทั้งหมดสนิท | Spin fake endings so entertaining they bury the real leak completely",
+            [
+                L(
+                    F,
+                    "ตั้งแต่คุณปล่อยทฤษฎีร้านก๋วยเตี๋ยวบนดาวอังคาร ไม่มีใครเดาตอนจบจริงถูกอีกเลยค่ะ! | Since your Mars noodle-shop theory, nobody’s guessed a single real plot point!",
+                    "mood:clear music:playful voice:happy shot:pan stand:reporter-fai=left,fan-beam=right",
+                    "roast-laugh",
+                ),
+                L(
+                    B,
+                    "ผมขอเชิญคุณเป็นประธานชมรมทายพล็อตมั่วของเราครับ! | Please chair our Wild Theories Club!",
+                    "voice:excited",
+                    "roast-laugh",
+                ),
+            ],
+            when(pitch=(5, None)),
+            "old-cinema-hall",
+        ),
+        ending(
+            "deleted-spoiler-jail",
+            "bad",
+            "โดนแบนจากชมรมแฟนคลับ | Banned from the Spoiler Club",
+            "คุณดันหลุดปากเล่าตอนจบหน้า 118 ฉบับไม่ได้ฉายกลางไมค์ บีมโกรธจนประกาศแบนคุณออกจากกรุ๊ปแฟนคลับเจ็ดวันเต็ม แต่เก่งแอบหัวเราะแล้วฝากป๊อปคอร์นถังใหญ่มาปลอบใจ บอกว่าอย่างน้อยก็ช่วยยืนยันให้ค่ายเห็นว่าตอนจบเก่านั้นห่วยจริง | Blurting out the scrapped page-118 explosion earns a seven-day ban from Beam’s fan club. Keng still sends a giant tub of consolation popcorn—at least the studio now sees nobody liked that explosion.",
+            "เผลอหลุดสปอยล์หน้า 118 ฉบับเก่ากลางไมค์หลังฉาย | Accidentally blurt the scrapped page-118 ending into the live mic",
+            [
+                L(
+                    B,
+                    "(ติดป้ายห้ามสปอยล์บนหน้าอกคุณ) ครบเจ็ดวันค่อยกลับมาเข้ากลุ่มนะครับ! | (sticks a No Spoilers badge on your shirt) Seven-day timeout—see you next week!",
+                    "mood:night music:sad voice:stern shot:pull stand:fan-beam=centre gap:long",
+                    "facepalm-done",
+                ),
+                L(
+                    "you",
+                    "(กอดถังป๊อปคอร์น) คราวหน้าจะรูดซิปปากแน่นกว่าตอนโดนขูดหินปูนอีก... | (hugs the popcorn tub) Next time I’m zipping my lips tighter than at the dentist...",
+                    "voice:soft gap:long",
+                ),
+            ],
+            None,
+            "old-cinema-hall",
+        ),
+    ],
+    words=words(
+        "สปอยล์,หน้า 118,ผู้กำกับ,ตอนจบ,ป๊อปคอร์น,โรงหนัง",
+        "spoiler,page 118,director,ending,popcorn,cinema",
+        "ห่วย,ขโมย,ด่า,แบน",
+        "terrible,steal,curse,ban",
+    ),
+    leads_to=(
+        "s05-photobomb-small-claims",
+        "ออกจากโรงหนังได้ไม่กี่วัน คลิปกล้องมือถือหนึ่งวินาทีที่ถ่ายติดหน้าคุณตรงฉากหลังดันกลายเป็นคดีศาลแขวง | Days after the premiere, one paused second of phone video with your face in the background lands you in small-claims court",
+    ),
+    cover={"who": K, "backdrop": "backdrop.old-cinema-hall"},
+)

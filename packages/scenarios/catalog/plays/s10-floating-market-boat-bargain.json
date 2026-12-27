@@ -1,0 +1,2323 @@
+{
+  "title": {
+    "th": "ประโยคภาษาไทยในกระดาษพับ",
+    "en": "One Thai Sentence on Folded Paper"
+  },
+  "tagline": {
+    "th": "รับบทล่ามจำเป็นกลางตลาดน้ำ แปลผิดทั้งสองฝั่งจนว่าที่พ่อตาฝรั่งกับป้าเรือพายเข้าใจกันเอง",
+    "en": "Improvising as floating-market interpreter—mistranslating both sides until they understand each other"
+  },
+  "synopsis": {
+    "th": "ตลาดน้ำวันอาทิตย์ คุณเป็นล่ามให้โรเบิร์ตว่าที่พ่อตาฝรั่งกับป้าน้อยเรือสีส้มที่เปิดราคาสามพัน ยิ่งแปลมั่ว ยิ่งเผยประโยคไทยที่โรเบิร์ตซ้อมมาสามสิบปี",
+    "en": "Sunday floating market: interpreting between your partner’s foreign dad Robert and fiery vendor Auntie Noi reveals one Thai apology he practised for thirty years."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "vendor-pa-noi",
+      "name": {
+        "th": "ป้าน้อย เรือพายสีส้ม",
+        "en": "Auntie Noi, Orange Boat"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "แม่ค้าเรือพายเสียงดังใจนักเลงแห่งตลาดน้ำ แกล้งเปิดราคาสามพันบาทเพื่อลองใจแขกต่างชาติ",
+        "en": "Fiery canal vendor in an orange sampan who quotes 3,000 baht to test foreign visitors"
+      },
+      "secret": {
+        "th": "จำหนุ่มวิศวกรต่างชาติเมื่อสามสิบปีก่อนได้ทันทีที่เห็นรอยยิ้ม แต่แกล้งดุเพราะรอฟังคำขอโทษจากปากเขา",
+        "en": "Recognized the young foreign engineer from thirty years ago at first glance—waiting for one honest word"
+      }
+    },
+    {
+      "id": "ally-pete",
+      "name": {
+        "th": "พีท ล่ามจำเป็น",
+        "en": "Backup Translator Pete"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "เพื่อนสายธุรกิจที่พกแอปแปลภาษาบนมือถือซึ่งแปลผิดหนักกว่าคุณเสียอีก",
+        "en": "Business pal wielding a glitchy translation app even more chaotic than your own English"
+      },
+      "secret": {
+        "th": "หวังช่วยคุณทำคะแนนกับว่าที่พ่อตาให้ผ่านด่านไฟเขียว",
+        "en": "Desperate to help you score approval points with your future father-in-law"
+      }
+    },
+    {
+      "id": "gossip-kaew",
+      "name": {
+        "th": "แก้ว น้องสาวแฟน",
+        "en": "Little Sister Kaew"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "น้องสาวคนรู้ใจที่จับตามองคุณทุกคำแปล พร้อมจดคะแนนให้ว่าที่พี่เขย/พี่สะใภ้ตลอดทริป",
+        "en": "Partner’s sharp little sister grading every syllable you translate for her dad"
+      },
+      "secret": {
+        "th": "รู้ว่าพ่อแอบซ้อมเขียนประโยคภาษาไทยใส่กระดาษพับมาตลอดทั้งเที่ยวบิน",
+        "en": "Saw Dad practising one Thai sentence on folded paper across the entire flight"
+      }
+    },
+    {
+      "id": "dad-robert",
+      "name": {
+        "th": "คุณโรเบิร์ต ว่าที่พ่อตา",
+        "en": "Future Father-in-Law Robert"
+      },
+      "portrait": "character.chairman",
+      "about": {
+        "th": "คุณพ่อชาวต่างชาติมาดสุขุมที่ยินดีจ่ายสามพันบาทโดยไม่ต่อราคาสักคำ ทำเอาคุณงงทั้งลำเรือ",
+        "en": "Dignified foreign dad who immediately accepts 3,000 baht without haggling, baffling the whole pier"
+      },
+      "secret": {
+        "th": "เมื่อสามสิบปีก่อนเคยขับเรือยนต์ทำเรือผลไม้ป้าน้อยล่มโดยไม่ได้ตั้งใจ วันนี้กลับมาพร้อมคำขอโทษภาษาไทยหนึ่งประโยค",
+        "en": "Accidentally swamped Auntie Noi’s fruit boat thirty years ago; returned carrying one handwritten Thai apology"
+      }
+    },
+    {
+      "id": "boat-lung-sak",
+      "name": {
+        "th": "ลุงศักดิ์ คนพายเรือข้างๆ",
+        "en": "Boatman Uncle Sak"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ลุงคนพายเรือไม้คลองข้างๆ ที่รู้จักป้าน้อยมาตั้งแต่สมัยสาวๆ และจำเหตุการณ์เรือส้มโอคว่ำได้แม่น",
+        "en": "Veteran canal boatman who remembers the spilled-pomelo incident from thirty years back"
+      },
+      "secret": {
+        "th": "เก็บไม้พายอันเก่าที่มีชื่อป้าน้อยสลักไว้บนเรือมาให้ดูเป็นหลักฐานความทรงจำ",
+        "en": "Still keeps the carved spare paddle from that rainy afternoon thirty years ago"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "spin",
+      "label": {
+        "th": "สกิลล่ามด้นสด",
+        "en": "Wild interpreting"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแปลมั่วทั้งไทยและอังกฤษให้ทั้งสองฝั่งยังยิ้มได้",
+        "en": "Rises as your chaotic two-way mistranslations somehow keep the peace"
+      }
+    },
+    {
+      "id": "peace",
+      "label": {
+        "th": "ส่งสารจากหัวใจ",
+        "en": "Translating the heart"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อวางลูกเล่นล่ามลงและช่วยให้ทั้งสองคนเข้าใจคำขอโทษกันจริง",
+        "en": "Rises when you drop the spin and help Robert and Noi truly understand each other"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "pier-three-k",
+      "name": {
+        "th": "ท่าน้ำเรือพายสีส้ม",
+        "en": "The 3,000-Baht Orange Boat"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าโมงเช้า ตลาดน้ำคึกคักด้วยเรือผลไม้ คุณโรเบิร์ตหยุดหน้าเรือสีส้มของป้าน้อย—ป้าน้อยเงยหน้าเห็นเขาก็ชะงักนิ่ง ก่อนเปิดราคาเสียงดังลั่นว่า 'สามพันบาท!'",
+            "en": "9 AM at the bustling floating market. Robert pauses before Auntie Noi’s orange sampan—Noi freezes staring at his face, then shouts across the canal: 'THREE THOUSAND BAHT!'"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "09:05 น. · ท่าน้ำตลาดน้ำ",
+              "en": "9:05 AM · Floating Market Pier"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้หน้าคุณโรเบิร์ตอย่างดุเดือดแต่แววตาแปลกๆ) เรือลำนี้สำหรับฝรั่งคนนี้สามพันบาทขาดตัว! ไม่ลดแม้แต่บาทเดียว!",
+            "en": "(points fiercely at Robert with strange emotion in her eyes) For THIS gentleman, three thousand baht flat! Not one baht off!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            },
+            "moves": [
+              {
+                "who": "vendor-pa-noi",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 28,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 3,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(คุณโรเบิร์ตไม่ตกใจเลย กลับพยักหน้าอย่างนอบน้อมแล้วพูดภาษาอังกฤษช้าๆ) Ask her if she still sells sweet pomelos... and tell her I gladly pay three thousand.",
+            "en": "(completely calm, nodding with deep respect) Ask her if she still sells sweet pomelos... and tell her I gladly pay three thousand."
+          },
+          "who": "dad-robert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้องสาวแฟนกระซิบจี้สีข้างคุณ) พี่แปลเร็วๆ สิ! ทำไมป้าคิดสามพันแล้วพ่อไม่ต่อราคาเลยล่ะ!",
+            "en": "(prods your ribs whispering) Translate fast! Why is Dad okay paying three thousand?!"
+          },
+          "who": "gossip-kaew",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พีทกดแอปแปลภาษามือถือที่อ่านออกเสียงเพี้ยนลั่นท่า) 'เรือส้มราคาสามพันส้มโอ!' ...เอ๊ย แอปพัง แกแปลเองเลยเพื่อน!",
+            "en": "(Pete’s phone app squawks nonsense) 'Orange boat costs three thousand pomelos!' ...App broke—you translate!"
+          },
+          "who": "ally-pete",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งท่าน้ำรอฟังคำแปลของคุณ! คุณจะแปลระหว่างป้าน้อยกับคุณโรเบิร์ตยังไงดี",
+          "en": "The whole pier waits for your translation. What do you tell both sides?"
+        },
+        "options": [
+          {
+            "id": "mistranslate-sweet",
+            "label": {
+              "th": "แปลมั่วสองทาง: ชมเรือป้าว่าสวยหรู ส่วนฝั่งโรเบิร์ตบอกแค่สามร้อยแถมส้มโอ!",
+              "en": "Twist both ways: praise her royal boat to Noi; tell Robert it’s 300 plus pomelo!"
+            },
+            "next": "fork-wild-translate",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตามองคุณอย่างรู้ทัน) อะไรนะ! ฉันไม่ได้พูดถึงเรือพระราชพิธีสักคำ แล้วสามร้อยมาจากไหน!",
+                "en": "(squints right through you) Royal barge?! Where on earth did three hundred come from?!"
+              },
+              "who": "vendor-pa-noi",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spin": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "translate-pomelo-true",
+            "label": {
+              "th": "แปลตรงๆ ให้ป้าน้อย: 'เขาถามว่าป้ายังขายส้มโอหวานอยู่ไหม และยินดีจ่ายสามพันเต็มราคา'",
+              "en": "Tell Noi straight: 'He asks about your sweet pomelos—and gladly pays 3,000'"
+            },
+            "next": "fork-pomelo-memory",
+            "reply": {
+              "say": {
+                "th": "(ชะงักกึกจนไม้พายแทบหลุดมือ) ...เขายังจำส้มโอเมื่อสามสิบปีก่อนได้เหรอ",
+                "en": "(freezes, paddle nearly slipping) ...He still remembers those pomelos from thirty years ago?"
+              },
+              "who": "vendor-pa-noi",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bargain-boat-tour",
+            "label": {
+              "th": "ต่อรองเนียนๆ: 'ป้าน้อย สามพันนี่รวมพายชมคลองทั้งสายพร้อมส้มโอสิบลูกเลยใช่ไหม!'",
+              "en": "Bargain smoothly: '3,000 covers the whole canal loop plus ten pomelos, right?!'"
+            },
+            "next": "fork-wild-translate",
+            "reply": {
+              "say": {
+                "th": "(ลุงศักดิ์เรือข้างๆ หัวเราะลั่น) ขึ้นเรือเถอะลูก พายไปคุยไปกลางคลองเดี๋ยวก็รู้เรื่องเอง!",
+                "en": "(Uncle Sak laughs from the next boat) Hop aboard—paddle out and the whole story floats up!"
+              },
+              "who": "boat-lung-sak",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3,
+              "peace": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "vendor-pa-noi",
+          "believed": {
+            "next": "fork-pomelo-memory",
+            "reply": {
+              "say": {
+                "th": "ขึ้นเรือมาให้หมดเลย! เดี๋ยวป้าพายพาไปคุยกลางคลองเงียบๆ ตรงโค้งสวนส้มโอ!",
+                "en": "Everyone aboard! Paddling you straight to the quiet pomelo bend!"
+              },
+              "who": "vendor-pa-noi",
+              "pose": "neutral"
+            },
+            "change": {
+              "peace": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-wild-translate",
+            "reply": {
+              "say": {
+                "th": "ล่ามคนนี้แปลมั่วจังเลยนะ! ขึ้นมาบนเรือก่อนเถอะ เดี๋ยวป้าซักเอง!",
+                "en": "Chaotic interpreter! Get in the boat so I can sort this out myself!"
+              },
+              "who": "vendor-pa-noi",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "folded-thai-note",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "กระดาษพับในมือคุณโรเบิร์ต",
+            "en": "Folded paper in Robert’s palm"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กระดาษโน้ตยับเล็กน้อยจากกระเป๋าเสื้อ มีลายมือฝรั่งที่พยายามหัดเขียนภาษาไทยบรรจงหนึ่งประโยค แต่ยังพับปิดไว้",
+            "en": "Creased pocket note with one carefully traced Thai sentence kept folded tight"
+          },
+          "as": "paper",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-wild-translate",
+      "name": {
+        "th": "กลางคลอง · ล่ามสองทิศ",
+        "en": "Mid-Canal · Chaotic Interpreting"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เรือพายสีส้มลอยลำเข้าสู่คลองสวนที่เงียบสงบขึ้น ป้าน้อยจ้ำพายพลางบ่นเรื่องคลื่นเรือยนต์เมื่อสามสิบปีก่อน ส่วนคุณโรเบิร์ตมองต้นส้มโอสองฝั่งด้วยแววตารู้สึกผิด",
+            "en": "The orange sampan glides into a quiet orchard canal. Auntie Noi mutters about a reckless speedboat thirty years back while Robert gazes guiltily at the pomelo trees."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บอกฝรั่งคนนี้ด้วยนะว่าเมื่อสามสิบปีก่อนคลื่นเรือยนต์ทำส้มโอป้าลอยหายไปทั้งลำสามสิบลูก ป้าจำหน้าคนขับได้แม่น!",
+            "en": "Tell him thirty years ago a speedboat wake dumped thirty of my pomelos into the canal—I never forgot that face!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบห้ามคุณแทบไม่ทัน) เฮ้ย ถ้าแปลตรงๆ เดี๋ยวว่าที่พ่อตาโดนป้าเอาไม้พายฟาดตกคลองนะเพื่อน!",
+            "en": "(hisses anxiously) Translate that raw and she’ll paddle your father-in-law into the canal!"
+          },
+          "who": "ally-pete",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบยิ้มแห้งหันไปแปลให้โรเบิร์ต) เอ่อ... She says the pomelos thirty years ago were... uh, very memorable swimmers!",
+            "en": "(sweating, grins at Robert) Uh... she says those pomelos thirty years ago were very memorable swimmers!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "canal-shade"
+      }
+    },
+    {
+      "id": "fork-pomelo-memory",
+      "name": {
+        "th": "เรื่องส้มโอเมื่อสามสิบปีก่อน",
+        "en": "Thirty-year-old pomelos"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าน้อยพายเรือสีส้มช้าลงใต้ร่มมะพร้าวริมคลอง ลุงศักดิ์พายเรือตามมาห่างๆ พร้อมยื่นส้มโอปอกสดใส่จานใบตองส่งข้ามเรือมาให้",
+            "en": "Auntie Noi slows beneath arching coconut palms. Uncle Sak glides alongside passing across fresh peeled pomelo on a banana leaf."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "จำได้ไหมป้าน้อย ฝรั่งคนนี้แหละที่เมื่อสามสิบปีก่อนมาคุมสร้างสะพานคลองนี้ แล้วขับเรือหางยาวทำคลื่นซัดเรือส้มโอป้าล่มทั้งลำ!",
+            "en": "Remember, Noi? Thirty years ago this young bridge engineer swamped your whole pomelo boat with his motor wake!"
+          },
+          "who": "boat-lung-sak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boat-lung-sak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แก้วหันมามองคุณด้วยความเข้าใจ) พ่อเคยเล่าให้หนูฟังตอนเด็กค่ะว่าตอนนั้นพ่อพูดไทยไม่ได้และต้องบินกลับบ้านวันรุ่งขึ้นเลย เลยติดค้างในใจมาตลอดสามสิบปี!",
+            "en": "(Kaew whispers warmly) Dad told us growing up—he spoke zero Thai and had to fly out next morning. Carried that guilt for thirty years!"
+          },
+          "who": "gossip-kaew",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              },
+              {
+                "who": "boat-lung-sak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกระดาษพับในมือคุณโรเบิร์ตอย่างตื้นตัน) มิน่าล่ะ... เขาไม่ได้มาต่อราคาเรือ แต่กลับมาจ่ายหนี้ส้มโอเมื่อสามสิบปีก่อน",
+            "en": "(glances at Robert’s folded note, moved) That’s why he accepted 3,000 without blinking—paying back thirty years of pomelos."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "canal-shade"
+      }
+    },
+    {
+      "id": "canal-shade",
+      "name": {
+        "th": "โค้งสวนส้มโอ",
+        "en": "Under the pomelo bend"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "เรือจอดเทียบท่าน้ำไม้เล็กๆ ใต้ต้นส้มโอที่ออกลูกดกเต็มกิ่ง ลมคลองพัดเย็นสบาย คุณโรเบิร์ตค่อยๆ คลี่กระดาษโน้ตยับๆ ในมือออกมา",
+            "en": "The orange boat nudges a small wooden landing beneath fruit-laden pomelo boughs. Cool canal air stirs as Robert unfolds the creased paper in his hand."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูมือห้ามคุณอย่างสุภาพแล้วมองตาป้าน้อยตรงๆ) Wait... please let me try saying this myself. Even if my tones are terrible.",
+            "en": "(gently raises a hand, meeting Auntie Noi’s eyes directly) Wait... please let me try saying this myself. Even if my tones are terrible."
+          },
+          "who": "dad-robert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดไม้พายวางพาดกราบเรือ นั่งฟังเงียบกริบ) ...เอ้า ว่ามาเลยฝรั่ง ป้าฟังอยู่",
+            "en": "(lays her paddle across the gunwale, listening intently) ...Go on then. I’m listening."
+          },
+          "who": "vendor-pa-noi",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กุมมือคุณเบาๆ อย่างลุ้นสุดใจ) ช่วยพ่อหน่อยนะถ้าเสียงวรรณยุกต์พ่อเพี้ยน!",
+            "en": "(squeezes your wrist softly) Help Dad out if his Thai tones slip!"
+          },
+          "who": "gossip-kaew",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "canal-bridge"
+      }
+    },
+    {
+      "id": "canal-bridge",
+      "name": {
+        "th": "ใต้สะพานไม้เก่า",
+        "en": "Under the Old Wooden Bridge"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนเทียบท่าน้ำ เรือสีส้มลอดใต้สะพานไม้เก่าที่คุณโรเบิร์ตเคยคุมงานก่อสร้างเมื่อสามสิบปีก่อน ลุงศักดิ์ชี้ขึ้นไปบนคานไม้ที่ยังแข็งแรงอยู่จนถึงวันนี้",
+            "en": "Before docking, the orange sampan drifts beneath the old timber bridge Robert engineered thirty years ago. Uncle Sak points up at the sturdy beams still standing."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เงยหน้ามองคานสะพานด้วยแววตาอาวรณ์) That bridge still stands... and I never forgot the fruit boat I swamped right underneath it.",
+            "en": "(gazes up wistfully at the timber beams) That bridge still stands... and I never forgot the fruit boat I swamped right underneath it."
+          },
+          "who": "dad-robert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มพยักหน้าให้ป้าน้อยเบาๆ) สะพานแข็งแรงมาสามสิบปีแล้วป้าน้อย วันนี้ฝรั่งเขากลับมาซ่อมเรื่องส้มโอให้แล้วนะ",
+            "en": "(nods gently toward Noi) His bridge lasted thirty years, Noi—now he’s back to mend the pomelo chapter too."
+          },
+          "who": "boat-lung-sak",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boat-lung-sak",
+                "spot": "left"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มส่งสายตาให้กำลังใจคุณโรเบิร์ต) ไม่ต้องกังวลเรื่องเสียงวรรณยุกต์นะโรเบิร์ต ทุกคนบนเรือพร้อมฟัง",
+            "en": "(offers Robert a reassuring nod) Don’t worry about tones, Robert—everyone aboard is listening."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "thai-sentence"
+      }
+    },
+    {
+      "id": "thai-sentence",
+      "name": {
+        "th": "ประโยคภาษาไทยประโยคเดียว",
+        "en": "One Thai Sentence"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งคลองสวนเงียบลงเหลือเพียงเสียงน้ำกระทบกราบเรือ คุณโรเบิร์ตสูดลมหายใจลึก ก้มมองกระดาษพับที่หัดเขียนมาทั้งเที่ยวบิน แล้วเปล่งเสียงภาษาไทยช้าๆ ทีละพยางค์!",
+            "en": "The orchard canal hushes to water lapping timber. Robert draws a steady breath, studies his folded paper, and speaks Thai slowly syllable by syllable!"
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "card": {
+              "th": "09:30 น. · โค้งสวนส้มโอ",
+              "en": "9:30 AM · Pomelo Bend"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "'ผม... ขอ... โทษ... เรื่อง... ส้ม... โอ... คับ... ป้า...' (เสียงวรรณยุกต์เพี้ยนไปครึ่งประโยคจนฟังเกือบเป็น 'ผมขอทอดเรื่องส้มโหด')",
+            "en": "'Phom... khor... thot... rueang... som... oh... khap... Pa...' (tones slipping so half of it almost sounds like 'I ask to fry fierce oranges!')"
+          },
+          "who": "dad-robert",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนขึ้นเรือยังโม้แก้วอยู่เลยว่า \"{lie}\" แต่เมื่อกี้แปลส้มโอสามร้อยเป็นเรือพระราชพิธีเฉยเลยนะพี่!",
+            "en": "Before boarding you bragged \"{lie}\", yet five minutes ago you turned pomelos into a royal barge!"
+          },
+          "who": "gossip-kaew",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พีทกลั้นขำไม่ไหวจนเรือโคลง) เฮ้ย 'ขอทอดส้มโหด'!! เพื่อนรีบแปลช่วยด่วน!",
+            "en": "(Pete rocks the boat choking back a laugh) 'Fry fierce oranges'!! Interpreter, rescue him!"
+          },
+          "who": "ally-pete",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "centre"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ป้าน้อยนิ่งไปสองวินาที ก่อนมุมปากกระตุกแล้วยิ้มอ่อนโยนทั้งน้ำตาคลอ) ...พูดเพี้ยนขนาดนี้ แต่ป้าฟังออกทุกคำเลยนะ",
+            "en": "(Auntie Noi stills two full beats, then smiles softly with shining eyes) ...Mangled every single tone—and I understood every word."
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าน้อยยิ้มแล้ว! คุณโรเบิร์ตมองคุณอย่างลุ้นระทึกว่าป้าเข้าใจหรือยัง",
+          "en": "Auntie Noi is smiling! Robert looks to you anxiously—did she understand?"
+        },
+        "options": [
+          {
+            "id": "translate-pure-heart",
+            "label": {
+              "th": "แปลตรงใจ: 'She understood every word—and waited thirty years to hear it.'",
+              "en": "Translate warmly: 'She understood every word—and waited thirty years for it.'"
+            },
+            "next": "fork-orchard-tea",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงขึ้นมาทันที ก้มไหว้ป้าน้อยอย่างงดงามที่สุดเท่าที่ทำได้) Thank you... thank you so much!",
+                "en": "(eyes glistening, offers the deepest wai he knows) Thank you... thank you so much!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "joke-fry-orange",
+            "label": {
+              "th": "แปลแซวเบาๆ: 'You asked to fry fierce oranges—and she forgives you anyway!'",
+              "en": "Tease gently: 'You asked to fry fierce oranges—and she forgave you anyway!'"
+            },
+            "next": "fork-laugh-boat",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะลั่นจนเรือสะเทือน) Oh dear! Good thing she reads faces better than tones!",
+                "en": "(bursts out laughing rocking the boat) Oh dear! Thank goodness she reads faces better than tones!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4,
+              "peace": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hand-noi-note",
+            "label": {
+              "th": "ยื่นกระดาษพับที่โรเบิร์ตคัดลายมือภาษาไทยมาทั้งคืนให้ป้าน้อยอ่านเองกับตา!",
+              "en": "Hand Auntie Noi Robert’s handwritten folded note so she can read it herself!"
+            },
+            "next": "fork-orchard-tea",
+            "reply": {
+              "say": {
+                "th": "(ลูบตัวอักษรโย้เย้บนกระดาษอย่างเอ็นดู) คัดสวยกว่าหลานป้าอีกนะเนี่ย!",
+                "en": "(traces the wobbly Thai letters fondly) Neater handwriting than my own grandkids!"
+              },
+              "who": "vendor-pa-noi",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "dad-robert",
+          "believed": {
+            "next": "fork-orchard-tea",
+            "reply": {
+              "say": {
+                "th": "I couldn’t have found the courage without our interpreter. Let’s buy every pomelo she has!",
+                "en": "Couldn’t have done this without you. Buying every pomelo on her boat!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-laugh-boat",
+            "reply": {
+              "say": {
+                "th": "Ha! Ask her if we can share lunch right here under the trees!",
+                "en": "Ha! Ask if we can share lunch right here under the trees!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "carved-paddle",
+          "asset": "prop.shovel",
+          "name": {
+            "th": "ไม้พายเก่าของลุงศักดิ์",
+            "en": "Uncle Sak’s old carved paddle"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้ามไม้สักมีรอยบากปี 2539 วันที่ส้มโอสามสิบลูกเคยลอยเต็มคลองเหมือนเทศกาล",
+            "en": "Teak handle notched '1996'—the afternoon thirty pomelos floated down the canal like lanterns"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-orchard-tea",
+      "name": {
+        "th": "ท่าน้ำสวนส้มโอ",
+        "en": "Pomelo-orchard landing"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าน้อยส่งคืนธนบัตรสองพันเจ็ดร้อยบาทใส่มือคุณโรเบิร์ต เหลือไว้แค่สามร้อยบาทตามราคาจริง แล้วหยิบส้มโอลูกใหญ่ที่สุดในเรือใส่ตักแก้วกับคุณโรเบิร์ต",
+            "en": "Auntie Noi presses 2,700 baht straight back into Robert’s palm—keeping only the real 300-baht fare—and heaps her biggest pomelos onto his lap."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "สามพันบาทป้าแค่แกล้งลองใจเฉยๆ! คิดแค่สามร้อยพอ ที่เหลือเก็บไว้เป็นค่าสินสอดให้หลานเขยคนเก่งนะจ๊ะ!",
+            "en": "Three thousand was just a test! Three hundred flat—save the rest for this clever future in-law!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มแฉ่งหันมาแซวคุณ) ป้าชมว่าเป็นหลานเขยคนเก่งแล้วนะพี่! แปลประโยคนี้ให้พ่อฟังด้วยสิ!",
+            "en": "(grins nudging you) Auntie just approved you! Go on, translate THAT for Dad!"
+          },
+          "who": "gossip-kaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินแปลให้โรเบิร์ต) She says 300 baht only—and these ten pomelos are on the house for an old friend!",
+            "en": "(grins translating) Three hundred baht only—and ten pomelos on the house for an old friend!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าน้อยชวนทุกคนแวะกินก๋วยเตี๋ยวเรือริมคลองก่อนพายกลับท่าใหญ่",
+          "en": "Auntie Noi invites everyone to share canal boat noodles before paddling back."
+        },
+        "options": [
+          {
+            "id": "eat-together-pier",
+            "label": {
+              "th": "ตกลงเลย! นั่งกินก๋วยเตี๋ยวเรือด้วยกัน—ไม่ต้องแปลเยอะ ใช้รอยยิ้มคุยกันพอ!",
+              "en": "Yes! Share boat noodles with Noi, Sak, and Robert—smiles need no translation!"
+            },
+            "next": "canal-return",
+            "reply": {
+              "say": {
+                "th": "Best invitation in thirty years. Lead the way!",
+                "en": "Best invitation in thirty years. Lead the way!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "teach-robert-thanks",
+            "label": {
+              "th": "สอนคำว่า 'ขอบคุณป้าน้อย ส้มโออร่อยมาก' ให้คุณโรเบิร์ตซ้อมพูดชัดๆ อีกรอบ!",
+              "en": "Coach Robert through one crystal-clear 'Thank you Auntie Noi, delicious!'"
+            },
+            "next": "canal-return",
+            "reply": {
+              "say": {
+                "th": "'Khop khun khrap Pa Noi, aroi mak!' — How was that tone?!",
+                "en": "'Khop khun khrap Pa Noi, aroi mak!' — How was that tone?!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "fix-pete-app",
+            "label": {
+              "th": "ฝากพีทปิดแอปแปลภาษาลงถุงกันน้ำไปเลย เดี๋ยวมันแปลก๋วยเตี๋ยวเรือเป็นเรือรบอีก!",
+              "en": "Tell Pete to hide his buggy app before 'boat noodles' becomes 'battleship'!"
+            },
+            "next": "canal-return",
+            "reply": {
+              "say": {
+                "th": "ปิดถาวรแล้วเพื่อน! ให้แกเป็นล่ามมือหนึ่งประจำตระกูลเลย!",
+                "en": "Permanently uninstalled—you’re the official family interpreter!"
+              },
+              "who": "ally-pete",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3,
+              "peace": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pomelo-basket",
+          "asset": "prop.durian",
+          "name": {
+            "th": "ตะกร้าส้มโอหวานสวนป้าน้อย",
+            "en": "Basket of Noi’s sweet pomelos"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลูกใหญ่เนื้อสีชมพูหวานฉ่ำ ป้าน้อยผูกโบฟางสีส้มให้คุณโรเบิร์ตหิ้วกลับโรงแรมด้วย",
+            "en": "Plump pink-flesh pomelos tied neatly with orange twine for Robert to carry home"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-laugh-boat",
+      "name": {
+        "th": "เสียงหัวเราะลั่นคลอง",
+        "en": "Laughter down the canal"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "มุก 'ขอทอดส้มโหด' ทำเอาทั้งเรือสีส้มและเรือลุงศักดิ์หัวเราะกันจนคลองสะเทือน ความอึดอัดตลอดสามสิบปีละลายหายไปในน้ำคลองทันที",
+            "en": "'Fry fierce oranges' sets both boats howling with laughter, dissolving thirty years of tension into the sunlit canal."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ปอกส้มโอส่งให้โรเบิร์ตอีกชิ้น) ไม่ต้องกลัวส้มโหดแล้วฝรั่ง กินได้เลย หวานเจี๊ยบ!",
+            "en": "(passes Robert another juicy slice) Nothing fierce here—sweetest fruit on the canal!"
+          },
+          "who": "boat-lung-sak",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boat-lung-sak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคี้ยวส้มโอแล้วตาโตยิ้มกว้าง) Sweetest fruit in Thailand—and you passed my test with flying colours, kid!",
+            "en": "(chews beaming wide) Sweetest fruit in Thailand—and you passed my test with flying colours!"
+          },
+          "who": "dad-robert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              },
+              {
+                "who": "boat-lung-sak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นเงินทอนสองพันเจ็ดร้อยคืนให้โรเบิร์ต) เอ้า เอาคืนไป สามร้อยพอ ส่วนส้มโอนี่แถมให้เป็นค่าเสียขวัญเมื่อสามสิบปีก่อนนะจ๊ะ!",
+            "en": "(hands back 2,700 baht chuckling) Keep your change—three hundred flat, pomelos on the house!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งลำเรืออารมณ์ดีสุดขีด ป้าน้อยเริ่มกลับหัวเรือพายพาทุกคนไปแวะก๋วยเตี๋ยวเรือเจ้าดัง",
+          "en": "Everyone grinning wide as Auntie Noi turns the prow toward the canal noodle boat."
+        },
+        "options": [
+          {
+            "id": "take-boat-selfie",
+            "label": {
+              "th": "ชวนคุณโรเบิร์ต ป้าน้อย ลุงศักดิ์ แก้ว และพีทถ่ายรูปรวมบนเรือสีส้มเก็บไว้ส่งให้แฟนดู!",
+              "en": "Snap a whole-boat photo with Robert, Noi, Sak, Kaew, and Pete to send your partner!"
+            },
+            "next": "canal-return",
+            "reply": {
+              "say": {
+                "th": "ส่งรูปนี้ให้พี่ดูรับรองกรี๊ดแน่นอน พ่อยิ้มกว้างที่สุดตั้งแต่มาถึงไทยเลย!",
+                "en": "Wait till my sibling sees Dad grinning this wide!"
+              },
+              "who": "gossip-kaew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "order-noodles-all",
+            "label": {
+              "th": "โชว์สกิลล่ามสั่งก๋วยเตี๋ยวเรือให้ครบทั้งห้าคน—รับรองรอบนี้แปลไม่เพี้ยนสักชาม!",
+              "en": "Interpret everyone’s boat-noodle order cleanly—zero mistranslated bowls this time!"
+            },
+            "next": "canal-return",
+            "reply": {
+              "say": {
+                "th": "เอาเส้นเล็กน้ำตกไม่ใส่เผ็ดให้คุณโรเบิร์ตนะเพื่อน อย่าแปลเป็นพริกสิบเม็ดล่ะ!",
+                "en": "Mild broth for Robert—please don’t order ten chillies!"
+              },
+              "who": "ally-pete",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "swap-numbers-noi",
+            "label": {
+              "th": "ขอเบอร์ป้าน้อยไว้ให้แก้ว เผื่อรอบหน้าคุณโรเบิร์ตมาไทยจะได้แวะมาอุดหนุนส้มโออีก!",
+              "en": "Save Auntie Noi’s number for Kaew so Robert can visit her pomelo boat every trip!"
+            },
+            "next": "canal-return",
+            "reply": {
+              "say": {
+                "th": "มาได้เลยจ้า ปีหน้าป้าจะเก็บส้มโอลูกใหญ่ที่สุดไว้รอฝรั่งใจดีเลย!",
+                "en": "Come anytime—saving my biggest pomelos for the kind gentleman!"
+              },
+              "who": "vendor-pa-noi",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pete-phone-app",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือแอปแปลภาษาของพีท",
+            "en": "Pete’s glitchy translator app"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ประวัติการแปลล่าสุดยังคงขึ้นข้อความว่า 'เรือส้มราคาสามพันส้มโอ' ทำเอาแก้วหัวเราะไม่หยุด",
+            "en": "Recent history still displays 'Orange boat costs three thousand pomelos'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "canal-return",
+      "name": {
+        "th": "พายกลับสู่ท่าน้ำใหญ่",
+        "en": "Paddling back to the main pier"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบโมงครึ่ง เรือสีส้มลอยกลับมาเทียบท่าใหญ่ท่ามกลางเสียงพูดคุยร่าเริง คุณโรเบิร์ตกับป้าน้อยคุยกันด้วยภาษามือและรอยยิ้มได้อย่างคล่องแคล่วโดยแทบไม่ต้องพึ่งล่ามแล้ว",
+            "en": "10:30 AM. The orange sampan glides back to the main pier. Robert and Auntie Noi chat effortlessly in hand gestures and laughter, barely needing an interpreter."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบยกนิ้วโป้งให้คุณ) ยินดีด้วยค่ะว่าที่คนในบ้าน! คะแนนจากพ่อเต็มสิบทะลุร้อยไปแล้ว!",
+            "en": "(whispers thumbs-up) Welcome to the family—Dad’s score for you just broke ten out of ten!"
+          },
+          "who": "gossip-kaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีใจด้วยเพื่อน! ตอนแรกฉันนึกว่าเราจะได้ว่ายน้ำกลับฝั่งกันหมดลำแล้ว!",
+            "en": "Congrats pal—thought we were swimming back at minute two!"
+          },
+          "who": "ally-pete",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับเชือกผูกเรือให้ป้าน้อยอย่างคล่องแคล่ว) ถึงแปลผิดไปครึ่งคลอง แต่สุดท้ายหัวใจสองฝั่งก็คุยกันรู้เรื่องจนได้",
+            "en": "(ties the mooring rope cleanly for Noi) Mistranslated half the canal, yet both hearts understood each other anyway."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "noodle-boat-stop"
+      }
+    },
+    {
+      "id": "noodle-boat-stop",
+      "name": {
+        "th": "แวะชามก๋วยเตี๋ยวเรือริมคลอง",
+        "en": "Canal Boat-Noodle Stop"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนขึ้นฝั่ง ป้าน้อยเทียบเรือข้างแพก๋วยเตี๋ยวเรือเจ้าประจำ กลิ่นน้ำซุปหอมฟุ้ง คุณโรเบิร์ตคีบเส้นก๋วยเตี๋ยวอย่างตั้งใจจนป้าน้อยกับลุงศักดิ์ปรบมือเชียร์",
+            "en": "Before disembarking, Auntie Noi pulls up beside her favourite noodle boat. Fragrant broth drifts across the water as Robert masters chopsticks to cheers from Noi and Sak."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ซดน้ำซุปแล้วตาโตยิ้มกว้าง) Incredible! Better than any five-star restaurant—tell her thank you!",
+            "en": "(sips broth wide-eyed) Incredible! Better than any five-star restaurant—tell her thank you!"
+          },
+          "who": "dad-robert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตักลูกชิ้นเพิ่มใส่ชามให้คุณโรเบิร์ตอีกสองลูก) ไม่ต้องแปลหรอก หน้าตาแบบนี้แปลว่าอร่อยจนอยากเบิ้ลแน่นอน!",
+            "en": "(ladles two extra meatballs into Robert’s bowl) No translation needed—that face clearly means seconds!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือชามก๋วยเตี๋ยวหัวเราะ) ตกลงสองคนนี้ไม่ต้องใช้ล่ามแล้ว คุยกันด้วยลูกชิ้นก็เข้าใจกันหมด!",
+            "en": "(laughs over his bowl) Neither of them needs a translator—meatballs speak universal truth!"
+          },
+          "who": "ally-pete",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "pier-farewell"
+      }
+    },
+    {
+      "id": "pier-farewell",
+      "name": {
+        "th": "คำอำลาที่ท่าน้ำตลาดน้ำ",
+        "en": "Farewell at the Floating Market"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนขึ้นฝั่ง ป้าน้อยยื่นถุงส้มโอลูกสวยที่สุดให้คุณโรเบิร์ต พร้อมกระดาษพับที่มีประโยคภาษาไทยใบเดิมที่ป้าน้อยเขียนคำตอบภาษาไทยต่อท้ายไว้ให้",
+            "en": "Before stepping ashore, Auntie Noi hands Robert her finest pomelo along with his folded paper—now bearing her own neat Thai reply underneath."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "10:45 น. · อำลาท่าน้ำตลาดน้ำ",
+              "en": "10:45 AM · Main Pier Farewell"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาหยีให้คุณ) แปลบรรทัดที่ป้าเขียนเพิ่มให้ฝรั่งเขาฟังด้วยนะล่ามคนเก่ง!",
+            "en": "(beams at you) Translate the line I added underneath for him, ace interpreter!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกระดาษพับด้วยแววตาซาบซึ้ง) What did she write underneath my sentence?",
+            "en": "(studies the paper with shining eyes) What did she write underneath my sentence?"
+          },
+          "who": "dad-robert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พายเรือมาจอดเคียงข้างยิ้มให้) แปลให้เพราะๆ เลยนะหลาน ลุงรอฟังอยู่!",
+            "en": "(pulls up beside smiling) Give it a worthy translation, kid!"
+          },
+          "who": "boat-lung-sak",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boat-lung-sak",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลายมือป้าน้อยเขียนว่า 'ป้าไม่เคยโกรธเลยลูก ขอบใจที่กลับมาหานะ' คุณจะแปลประโยคปิดท้ายนี้ให้คุณโรเบิร์ตยังไง",
+          "en": "Auntie Noi wrote: 'Never held a grudge, dear—thank you for coming back.' How do you close the day?"
+        },
+        "options": [
+          {
+            "id": "translate-exact-love",
+            "label": {
+              "th": "แปลอ่อนโยน: 'I was never angry—thank you for coming back after thirty years.'",
+              "en": "Translate faithfully: 'Never angry—thank you for returning after thirty years.'"
+            },
+            "next": "market-stroll",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงก้มไหว้ป้าน้อยแล้วหันมาจับมือคุณแน่น) You have a good heart. My child chose wisely.",
+                "en": "(bows deeply to Noi, then grips your hand warmly) You have a good heart. My child chose wisely."
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "peace",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "translate-pomelo-friend",
+            "label": {
+              "th": "แปลพร้อมยิ้ม: 'All thirty pomelos are forgiven—you’re family at this pier now!'",
+              "en": "Translate smiling: 'All thirty pomelos are forgiven—you’re family at this pier!'"
+            },
+            "next": "market-stroll",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างกอดตะกร้าส้มโอแน่น) Then next year I’m bringing the whole family back to her boat!",
+                "en": "(hugs the pomelo basket beaming) Next year I’m bringing the entire family back aboard!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 3,
+              "spin": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "translate-cheeky-discount",
+            "label": {
+              "th": "แปลปนแซว: 'Forgiven—plus lifetime 90% discount on fierce fried oranges!'",
+              "en": "Translate playfully: 'Forgiven—plus a lifetime discount on fierce fried oranges!'"
+            },
+            "next": "market-stroll",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะลั่นท่าน้ำ) Deal! Remind me to bring a Thai dictionary next time!",
+                "en": "(laughs across the pier) Deal! Packing a Thai tone guide next trip!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "let-pete-app-read",
+            "label": {
+              "th": "ให้แอปมือถือของพีทอ่านแปลให้ฟังเป็นเกียรติ—'ส้มโอจะบินไปดวงจันทร์!' ...เอ๊ย ปิดไม่ทัน!",
+              "en": "Let Pete’s app read the final line—'Pomelos will fly to the moon!' ...Oops, too late!"
+            },
+            "next": "market-stroll",
+            "reply": {
+              "say": {
+                "th": "โอ๊ยพี่พีท!! ลบแอปนี้ทิ้งเดี๋ยวนี้เลย!!",
+                "en": "PETE!! Delete that app right now!!"
+              },
+              "who": "gossip-kaew",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spin": -3,
+              "peace": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "dad-robert",
+          "believed": {
+            "next": "market-stroll",
+            "reply": {
+              "say": {
+                "th": "Thank you, my friend. Let me treat everyone to iced coffee before we head back!",
+                "en": "Thank you, my friend. Iced coffee on me before we head back!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "peace": 2,
+              "spin": 2
+            }
+          },
+          "doubted": {
+            "next": "market-stroll",
+            "reply": {
+              "say": {
+                "th": "Ha, what a morning! Come on, let’s grab mango sticky rice ashore!",
+                "en": "Ha, what a morning! Come grab mango sticky rice ashore!"
+              },
+              "who": "dad-robert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "two-line-note",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "กระดาษโน้ตสองภาษา",
+            "en": "The two-line keepsake note"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "บรรทัดบนคือลายมือโย้เย้ของคุณโรเบิร์ต บรรทัดล่างคือคำให้อภัยของป้าน้อย—สองภาษาที่เชื่อมต่อกันด้วยความจริงใจ",
+            "en": "Robert’s wobbly Thai above, Noi’s warm forgiveness below—two languages bridged by heart"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "market-stroll",
+      "name": {
+        "th": "เดินตลาดน้ำกลับรถ",
+        "en": "Strolling back through the market"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "แดดสายอบอุ่นสาดลงคลองตลาดน้ำ ทุกคนเดินหิ้วถุงส้มโอกับขนมไทยกลับไปที่ลานจอดรถโดยมีเสียงหัวเราะนำหน้าตลอดทาง",
+            "en": "Warm mid-morning sun brightens the canal walkways as everyone strolls back to the car carrying pomelos and Thai sweets."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อแอบกระซิบหนูเมื่อกี้ว่า 'คนนี้ผ่านฉลุยเลยนะลูก' ยินดีด้วยนะคะ!",
+            "en": "Dad just whispered 'This one’s a keeper'—congrats!"
+          },
+          "who": "gossip-kaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต่อไปนี้ถ้าต้องแปลภาษาอีก ฉันจะปล่อยให้แกโชว์เดี่ยวเลยเพื่อน!",
+            "en": "Leaving all future interpreting solely to you, pal!"
+          },
+          "who": "ally-pete",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มหิ้วตะกร้าส้มโอเดินเคียงข้างคุณโรเบิร์ต) เช้านี้เป็นค่าเรือสามร้อยบาทที่คุ้มที่สุดในโลกเลย",
+            "en": "(walks smiling beside Robert with the pomelos) Best three-hundred-baht boat ride on earth."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "car-park-pomelo"
+      }
+    },
+    {
+      "id": "car-park-pomelo",
+      "name": {
+        "th": "กระดาษพับบนเบาะหลัง",
+        "en": "Folded Note on the Back Seat"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ที่ลานจอดรถริมคลอง คุณโรเบิร์ตวางตะกร้าส้มโอไว้บนเบาะหลังอย่างทะนุถนอม แล้วพับกระดาษสองบรรทัดเก็บใส่กระเป๋าเสื้อตรงอกซ้ายเหมือนสมบัติล้ำค่า",
+            "en": "At the canal car park, Robert tucks the pomelo basket safely on the back seat and folds the two-line paper into his breast pocket like treasure."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ตบไหล่คุณเบาๆ อย่างอบอุ่น) Thank you for carrying my clumsy Thai across the water today. Couldn’t ask for better company.",
+            "en": "(pats your shoulder warmly) Thank you for carrying my clumsy Thai across the water today. Couldn’t ask for better company."
+          },
+          "who": "dad-robert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดประตูรถหันมายิ้มกว้างให้คุณ) กลับกรุงเทพฯ เย็นนี้เดี๋ยวหนูเล่าให้พี่ฟังทุกฉากเลย—รวมฉากขอทอดส้มโหดด้วย!",
+            "en": "(opens the car door grinning) Telling my sibling every single moment tonight—especially frying fierce oranges!"
+          },
+          "who": "gossip-kaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "left"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มปิดท้ายรถที่มีกลิ่นหอมส้มโอเต็มคัน) ไว้คราวหน้าฉันจะช่วยสอนภาษาไทยอีกสิบประโยคเลยนะโรเบิร์ต!",
+            "en": "(closes the pomelo-scented trunk grinning) Teaching you ten more Thai sentences next trip, Robert!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "vendor-pa-noi",
+    "backdrop": "backdrop.floating-market"
+  },
+  "endings": [
+    {
+      "id": "father-blessing-note",
+      "title": {
+        "th": "กระดาษสองบรรทัดข้ามสามสิบปี",
+        "en": "Two Lines Across Thirty Years"
+      },
+      "text": {
+        "th": "คุณโรเบิร์ตใส่กรอบกระดาษพับที่มีทั้งลายมือหัดเขียนของตัวเองและคำให้อภัยของป้าน้อยวางไว้บนโต๊ะทำงานที่บ้าน เขาไฟเขียวความรักของคุณกับลูกสาวแบบเต็มร้อย แถมปีถัดมายังพาทั้งครอบครัวกลับมาล่องเรือสีส้มกินส้มโอที่สวนป้าน้อยพร้อมพูดภาษาไทยคล่องขึ้นอีกสิบประโยค",
+        "en": "Robert frames the folded paper holding both his wobbly Thai apology and Auntie Noi’s forgiveness on his desk back home. He gives your relationship his wholehearted blessing, and returns next year speaking ten crisp new Thai phrases aboard Noi’s orange sampan."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูกรอบรูปกระดาษสองบรรทัดพร้อมยิ้มอบอุ่น) Welcome to our family, interpreter. Best day I’ve had in Thailand.",
+            "en": "(holds up the framed note warmly) Welcome to our family, interpreter. Best day I’ve had in Thailand."
+          },
+          "who": "dad-robert",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีหน้ามาอีกนะฝรั่ง ส้มโอป้าหวานรอไว้ให้ทั้งครอบครัวเลย!",
+            "en": "Come back next year—sweetest pomelos waiting for the whole family!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["translate-exact-love"]
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "pomelo-family-pier",
+      "title": {
+        "th": "ครอบครัวใหม่ริมคลอง",
+        "en": "New Family by the Canal"
+      },
+      "text": {
+        "th": "คุณโรเบิร์ตเดินยิ้มกอดตะกร้าส้มโอตลอดทั้งทริป แก้วส่งรูปหมู่บนเรือสีส้มเข้ากรุ๊ปบ้านจนทุกคนปลื้มในความน่ารักของคุณ ป้าน้อยกับลุงศักดิ์กลายเป็นญาติผู้ใหญ่ประจำตลาดน้ำที่คอยโบกมือต้อนรับทุกครั้งที่คุณแวะมาเที่ยว",
+        "en": "Robert beams hugging his pomelo basket all weekend. Kaew shares the orange-boat portrait with the family chat to glowing praise, and Auntie Noi and Uncle Sak wave like beloved relatives every time you return."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ที่บ้านชมกันใหญ่เลยค่ะว่าพี่ใจเย็นและน่ารักกับพ่อมาก!",
+            "en": "Everyone at home can’t stop praising how kind and steady you were with Dad!"
+          },
+          "who": "gossip-kaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              },
+              {
+                "who": "dad-robert",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แวะมาตลาดน้ำเมื่อไหร่ ลุงศักดิ์พายส่งถึงสวนส้มโอฟรีเลยนะหลาน!",
+            "en": "Anytime you visit the market, free rides to the orchard with Uncle Sak!"
+          },
+          "who": "boat-lung-sak",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boat-lung-sak",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["translate-pomelo-friend"]
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "fierce-fried-oranges",
+      "title": {
+        "th": "ตำนานส้มโหดทอดกรอบ",
+        "en": "Legend of Fierce Fried Oranges"
+      },
+      "text": {
+        "th": "ประโยคเสียงวรรณยุกต์เพี้ยน 'ขอทอดส้มโหด' กลายเป็นมุกประจำครอบครัวที่คุณโรเบิร์ตหยิบมาเล่าทุกงานเลี้ยงดินเนอร์ ป้าน้อยถึงขั้นแขวนป้ายขำๆ หน้าเรือสีส้มว่า 'ส้มโหดหวานเจี๊ยบ 300 บาท' ทำเอาทัวร์ต่างชาติแห่มาอุดหนุนไม่ขาดสาย",
+        "en": "Robert’s tone slip 'fierce fried oranges' becomes the family’s favourite dinner-table joke. Auntie Noi even hangs a cheeky sign on her orange boat reading 'Sweet Fierce Oranges — 300 Baht' to booming tourist business."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตั้งแต่ติดป้าย 'ส้มโหดหวานเจี๊ยบ' ขายหมดตั้งแต่สิบโมงทุกอาทิตย์เลยลูกเอ๊ย!",
+            "en": "Ever since hanging the 'Fierce Oranges' sign, I sell out by 10 AM every Sunday!"
+          },
+          "who": "vendor-pa-noi",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "vendor-pa-noi",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "Best marketing slogan I ever mistranslated!",
+            "en": "Best marketing slogan I ever mistranslated!"
+          },
+          "who": "dad-robert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-robert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["translate-cheeky-discount"]
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "improv-interpreter",
+      "title": {
+        "th": "ล่ามด้นสดแห่งคลองตลาดน้ำ",
+        "en": "Improv Canal Interpreter"
+      },
+      "text": {
+        "th": "แม้คุณจะแปลสลับไปสลับมาตลอดคลอง แต่เจตนาดีและอารมณ์ขันของคุณก็พาทั้งสองฝั่งผ่านด่านสามพันบาทไปได้ด้วยรอยยิ้ม พีทประกาศถอดแอปแปลภาษาทิ้งถาวรและยกตำแหน่งล่ามกิตติมศักดิ์ประจำแก๊งให้คุณคนเดียว",
+        "en": "Chaotic as your two-way translations were, warmth and quick humour steered everyone past the 3,000-baht standoff grinning. Pete deletes his translator app forever and crowns you honorary squad interpreter."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "แปลมั่วยังไงให้ว่าที่พ่อตาให้คะแนนเต็มสิบ สอนฉันหน่อยสิเพื่อน!",
+            "en": "How do you mistranslate your way to a ten-out-of-ten from a father-in-law?!"
+          },
+          "who": "ally-pete",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-kaew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เคล็ดลับคือต้องไม่ให้พี่พีทเปิดแอปแปลภาษาเด็ดขาดค่ะ!",
+            "en": "Secret ingredient: keep Pete’s translation app turned off!"
+          },
+          "who": "gossip-kaew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "spin",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "moon-pomelo-glitch",
+      "title": {
+        "th": "ส้มโอบินไปดวงจันทร์",
+        "en": "Pomelos to the Moon"
+      },
+      "text": {
+        "th": "แอปแปลภาษาของพีทดันอ่านบรรทัดซึ้งของป้าน้อยออกเสียงลั่นท่าว่า 'ส้มโอจะบินไปดวงจันทร์!' ทำเอาทั้งท่าน้ำงงไปสองวินาทีก่อนระเบิดเสียงหัวเราะพร้อมกัน คุณต้องรีบช่วยแก้คำแปลใหม่อีกรอบ แต่คุณโรเบิร์ตก็ยังหัวเราะตบไหล่บอกว่าเช้านี้สนุกกว่าทัวร์ไหนที่เคยไป",
+        "en": "Pete’s rogue app reads Noi’s heartfelt reply aloud as 'Pomelos will fly to the moon!' freezing the pier two seconds before everyone cracks up. You scramble to re-translate properly—while Robert laughs that it’s the best tour he’s ever taken."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ก้มหน้ากดลบแอปทิ้งต่อหน้าทุกคน) สัญญาว่าจะไม่ใช้แอปฟรีอีกตลอดชีวิตครับ...",
+            "en": "(uninstalling the app before everyone) Swearing off free translator apps for life..."
+          },
+          "who": "ally-pete",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ally-pete",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มขำส่งส้มโอให้คุณโรเบิร์ต) เดี๋ยวแปลใหม่ให้ช้าๆ นะโรเบิร์ต—ป้าบอกว่าให้อภัยและยินดีต้อนรับเสมอ!",
+            "en": "(grins passing Robert a pomelo) Let me redo that slow—she forgives you and welcomes you back anytime!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.floating-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ตลาดน้ำ",
+        "en": "floating market"
+      },
+      {
+        "th": "ส้มโอ",
+        "en": "pomelo"
+      },
+      {
+        "th": "เรือพาย",
+        "en": "sampan"
+      },
+      {
+        "th": "ล่าม",
+        "en": "interpreter"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "apology"
+      },
+      {
+        "th": "กระดาษพับ",
+        "en": "folded note"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "โง่",
+        "en": "stupid"
+      },
+      {
+        "th": "ไล่",
+        "en": "kick out"
+      },
+      {
+        "th": "เกลียด",
+        "en": "hate"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "father-blessing-note": {
+      "th": "ช่วยแปลคำขอโทษและคำให้อภัยอย่างตรงไปตรงมาจนเชื่อมใจสองฝั่งได้สำเร็จ",
+      "en": "Translate both apology and forgiveness faithfully to bridge thirty silent years"
+    },
+    "pomelo-family-pier": {
+      "th": "เชื่อมมิตรภาพระหว่างคุณโรเบิร์ตกับป้าน้อยจนทุกคนกลายเป็นครอบครัวเดียวกัน",
+      "en": "Unite Robert and Auntie Noi until the whole pier feels like family"
+    },
+    "fierce-fried-oranges": {
+      "th": "เปลี่ยนความเปิ่นเรื่องวรรณยุกต์ให้เป็นเสียงหัวเราะประจำตลาดน้ำ",
+      "en": "Turn the tone slip into the floating market’s happiest inside joke"
+    },
+    "improv-interpreter": {
+      "th": "เอาตัวรอดในบทบาทล่ามจำเป็นด้วยไหวพริบสุดปั่น",
+      "en": "Survive improvised two-way translating with pure charm and comedy"
+    },
+    "moon-pomelo-glitch": {
+      "th": "ปล่อยให้แอปแปลภาษาสุดเพี้ยนของพีทอ่านคำตอบสุดท้ายแทน",
+      "en": "Let Pete’s broken app mangle Auntie Noi’s heartfelt final line"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-sleeper-train-trip-fund",
+    "line": {
+      "th": "กลับจากตลาดน้ำไม่กี่วัน แก๊งเพื่อนก็นัดขึ้นรถไฟตู้นอนอีกครั้ง—แต่ทุกคนดันไล่ตรวจสมุดบัญชีเงินกองกลางทริปทีละสถานี",
+      "en": "Days after the floating market, the gang boards a sleeper train—and audits every single line of the trip fund you’ve been keeping"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-pete",
+      "ask": {
+        "th": "ก่อนมาตลาดน้ำเช้านี้ โม้กับแก้วเรื่องภาษาอังกฤษของตัวเองไว้ว่ายังไง",
+        "en": "Before the floating market this morning, how did you brag to Kaew about your English?"
+      },
+      "ideas": [
+        {
+          "th": "เคยดูซีรีส์ไม่เปิดซับจบสามเรื่อง",
+          "en": "finished three shows without subtitles"
+        },
+        {
+          "th": "แปลเอกสารงานให้เจ้านายทุกวัน",
+          "en": "translate work memos every day"
+        },
+        {
+          "th": "สื่อสารกับฝรั่งได้คล่องด้วยภาษามือ",
+          "en": "fluent in international hand gestures"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

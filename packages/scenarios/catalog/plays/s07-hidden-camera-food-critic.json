@@ -1,0 +1,2432 @@
+{
+  "title": {
+    "th": "ช้อนพลาสติกสามสิบเก้าบาท",
+    "en": "The 39-Baht Plastic Spoon"
+  },
+  "tagline": {
+    "th": "รายการชิมปิดตาซ่อนกล้อง ดันชมข้าวผัดไมโครเวฟสามสิบเก้าบาทว่าฝีมือเชฟมิชลิน",
+    "en": "Blindfolded on hidden-camera TV, you praised 39-baht microwave fried rice as Michelin mastery"
+  },
+  "synopsis": {
+    "th": "รายการชิมปิดตากล้องแอบถ่าย คุณชมข้าวผัดกล่องสามสิบเก้าบาทว่าฝีมือมิชลินต่อหน้าเชฟก้องกับนักวิจารณ์จอมโหด แต่เมื่อเปิดผ้าออก ทุกจานกลับซ่อนความทรงจำของคนในห้องนี้",
+    "en": "Hidden-camera blind tasting: you hailed 39-baht microwave fried rice as Michelin mastery before Chef Krong and Critic Ton. When the blindfold drops, each dish holds a memory."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "chef-krong",
+      "name": {
+        "th": "เชฟก้อง เตาถ่าน",
+        "en": "Chef Krong Charcoal"
+      },
+      "portrait": "character.chef",
+      "about": {
+        "th": "เชฟชื่อดังสายเตาถ่านที่หวงศักดิ์ศรีกระทะเหล็กยิ่งกว่าทองคำ หน้าดุเสียงดังเวลาคนชมอาหารมั่วๆ",
+        "en": "Charcoal-wok legend guarding culinary pride fiercely; fumes when diners praise food blindly"
+      },
+      "secret": {
+        "th": "จริงๆ แอบคิดถึงอาจารย์เก่าที่เคยสอนผัดข้าวผัดกระเทียมสูตรบ้านๆ ก่อนร้านจะหรูจนไล่แกออก",
+        "en": "Secretly misses the humble old cook who taught him garlic fried rice before investors pushed him out"
+      }
+    },
+    {
+      "id": "sous-prae",
+      "name": {
+        "th": "แพร ผู้ช่วยเชฟสายซัพพอร์ต",
+        "en": "Sous-Chef Prae"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "ผู้ช่วยเชฟสาวขยันขันแข็งที่คอยจัดจานชิมปิดตาอย่างประณีตและส่งช้อนพลาสติกซ่อนไว้ข้างถาด",
+        "en": "Tireless sous-chef plating every blind dish—who slipped a plastic spoon beside dish three"
+      },
+      "secret": {
+        "th": "แอบเอาสูตรข้าวผัดสามสิบเก้าบาทของอดีตเชฟที่โดนปลดมาวางในรอบชิมปิดตาเพื่อพิสูจน์ว่ามันอร่อยจริง",
+        "en": "Slipped the dismissed cook’s 39-baht fried-rice recipe into the blind test to prove its worth"
+      }
+    },
+    {
+      "id": "critic-ton",
+      "name": {
+        "th": "ต้น นักวิจารณ์สายโหด",
+        "en": "Critic Ton"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "นักวิจารณ์อาหารปากกรรไกรที่ให้คะแนนเต็มสิบไม่เคยเกินหก ยืนรอหัวเราะคนทายผิดกลางรายการ",
+        "en": "Razor-tongued food critic who rarely scores past six, waiting to mock anyone fooled by microwave rice"
+      },
+      "secret": {
+        "th": "ตอนสมัยเรียนไม่มีเงินเคยกินข้าวผัดกล่องสามสิบเก้าบาทประทังชีวิตทุกคืน",
+        "en": "Survived broke student nights on that exact 39-baht fried rice"
+      }
+    },
+    {
+      "id": "praew-girlfriend",
+      "name": {
+        "th": "แพรว",
+        "en": "Praew"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "คนรู้ใจที่ตามมาเชียร์แถวหน้าหลังจากคืนหมูกระทะโอที จำรสมือคุณกับร้านอร่อยได้แม่นกว่าใคร",
+        "en": "Your partner cheering from row one after the rooftop-mookata night, with an uncanny palate"
+      },
+      "secret": {
+        "th": "รู้ว่าจานที่สองเป็นสูตรหมูกระทะเจ๊หงส์ตั้งแต่ยังไม่เปิดฝาครอบ",
+        "en": "Recognized Jae Hong’s mookata marinade before the cloche even lifted"
+      }
+    },
+    {
+      "id": "owner-jae-hong",
+      "name": {
+        "th": "เจ๊หงส์ เจ้าของร้าน",
+        "en": "Jae Hong the Owner"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "เจ้าของร้านหมูกระทะดาดฟ้าที่ถูกรายการเชิญมาเป็นกรรมการลับพร้อมน้ำจิ้มสูตรเด็ด",
+        "en": "Rooftop-mookata owner invited as secret guest judge with her signature dipping sauce"
+      },
+      "secret": {
+        "th": "รู้จักอดีตเชฟผู้คิดสูตรข้าวผัดสามสิบเก้าบาทเพราะเคยมานั่งกินข้าวด้วยกันหลังร้านปิด",
+        "en": "Knows the dismissed cook personally from late-night suppers after shift"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "palate",
+      "label": {
+        "th": "กู้หน้าลิ้นทองคำ",
+        "en": "Palate save"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่ออธิบายรสชาติจนเชฟกับนักวิจารณ์เถียงไม่ออก",
+        "en": "Rises when your tasting notes stun both chef and critic"
+      }
+    },
+    {
+      "id": "recipe",
+      "label": {
+        "th": "เปิดใจเรื่องสูตร 39 บาท",
+        "en": "Honouring the 39-baht cook"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสืบเจอและปกป้องศักดิ์ศรีของเชฟผู้คิดสูตรข้าวผัด 39 บาท",
+        "en": "Rises when you uncover and defend the dismissed cook’s recipe"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "blindfold-off",
+      "name": {
+        "th": "เปิดผ้าปิดตา · กล่องสามสิบเก้าบาท",
+        "en": "Blindfold Off · 39-Baht Box"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ผ้าปิดตาสีดำเลื่อนพ้นดวงตา ไฟสปอตไลต์เผยให้เห็นจานหมายเลขสามตรงหน้าคุณ—ไม่ใช่จานกระเบื้องฝรั่งเศส แต่เป็นกล่องพลาสติกใสข้าวผัดกระเทียมสามสิบเก้าบาทพร้อมช้อนพลาสติกสีขาว!",
+            "en": "The silk blindfold lifts. Spotlights hit Dish Three—not French porcelain, just a clear 39-baht convenience-store fried-rice tray with a flimsy white plastic spoon!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "rimshot"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "card": {
+              "th": "รอบที่ 1 · เปิดฝาครอบจานที่ 3",
+              "en": "Round 1 · Cloche #3 Lifted"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปรบมือช้าๆ ยิ้มสะใจสุดขีด) ยอดเยี่ยมครับ! เมื่อกี้คุณพูดว่า 'มีกลิ่นกระทะถ่านระดับสามดาวและรสสัมผัสแห่งความรัก'—ให้กับข้าวผัดไมโครเวฟสามสิบเก้าบาท!",
+            "en": "(slow claps gleefully) Bravo! You just praised 'three-star charcoal wok hei and tender artistry'—for a thirty-nine-baht microwave box!"
+          },
+          "who": "critic-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            },
+            "moves": [
+              {
+                "who": "critic-ton",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 62,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(วางตะหลิวดังเคร้ง คิ้วขมวดชนกัน) เดี๋ยวนะครับ! จานของผมคือจานหนึ่งที่เคี่ยวน้ำซุปสิบสองชั่วโมง แต่คุณดันให้คะแนนเต็มกล่องพลาสติกเนี่ยนะ!",
+            "en": "(slams his spatula down, frowning hard) Wait a second! My dish took twelve hours of charcoal reduction, and you gave ten out of ten to plastic?!"
+          },
+          "who": "chef-krong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              },
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ผู้ช่วยเชฟแอบกำช้อนพลาสติกในกระเป๋าผ้ากันเปื้อนแน่น กระซิบเบาๆ) ...แต่จานนั้นมันอร่อยจริงๆ นะคะเชฟ ลองชิมดูสักคำสิคะ",
+            "en": "(clutches a spare plastic spoon in her apron, whispering) ...It really IS good, Chef—just try one spoonful."
+          },
+          "who": "sous-prae",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งหัวเราะกุมท้องแถวหน้าพร้อมเจ๊หงส์) เอาแล้วไง! ลิ้นทองคำของเราโดนกล้องแอบถ่ายเต็มๆ เลย!",
+            "en": "(laughing in row one beside Jae Hong) Oh no—our gourmet critic just walked straight into the trap!"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องสี่ตัวซูมหน้าคุณคู่กล่องข้าวผัดสามสิบเก้าบาท นักวิจารณ์ต้นรอขยี้ซ้ำ!",
+          "en": "Four cameras frame you beside the 39-baht tray. Critic Ton waits for blood!"
+        },
+        "options": [
+          {
+            "id": "defend-39-taste",
+            "label": {
+              "th": "ไม่ถอนคำพูด! สามสิบเก้าบาทก็จริง แต่คนคิดสูตรผัดกระเทียมพริกไทยได้ถึงใจกว่าจานหรูเยอะ!",
+              "en": "I stand by it! Thirty-nine baht or not, whoever built this garlic-pepper rice has soul!"
+            },
+            "next": "fork-taste-truth",
+            "reply": {
+              "say": {
+                "th": "(เงยหน้าขึ้นตาเป็นประกายทันที) ...คุณได้กลิ่นกระเทียมเจียวคั่วอ่อนๆ ในกล่องนั้นจริงๆ ด้วย!",
+                "en": "(looks up, eyes brightening immediately) ...You actually tasted the slow-toasted garlic oil!"
+              },
+              "who": "sous-prae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 3,
+              "palate": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bluff-plastic-terroir",
+            "label": {
+              "th": "ช้อนพลาสติกคือเจตนาทางศิลปะ! มันช่วยคงอุณหภูมิข้าวผัดให้ไม่เย็นชืดเหมือนช้อนเงิน!",
+              "en": "The plastic spoon is pure design—it won’t steal heat from fried rice like cold silver!"
+            },
+            "next": "fork-plastic-spin",
+            "reply": {
+              "say": {
+                "th": "(ชะงักแล้วจดลงสมุดอย่างงงๆ) ...เดี๋ยวนะ การนำความร้อนของพลาสติกต่ำกว่าเงินจริงๆ ด้วย",
+                "en": "(freezes, jotting notes) ...Wait. Plastic thermal conductivity IS lower than silver."
+              },
+              "who": "critic-ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "palate": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "dare-ton-taste",
+            "label": {
+              "th": "หัวเราะเก่งนัก ลองหยิบช้อนพลาสติกมาตักชิมเองคำหนึ่งสิคุณต้น กล้าหรือเปล่า!",
+              "en": "Laughing loud, Ton—grab a plastic spoon and taste one bite yourself! Dare you!"
+            },
+            "next": "fork-taste-truth",
+            "reply": {
+              "say": {
+                "th": "เอาเลยคุณนักวิจารณ์! ถ้าไม่อร่อยเจ๊หงส์จ่ายค่าตัวให้สองเท่าเลย!",
+                "en": "Go on, Critic! If it isn’t delicious, Jae Hong pays double!"
+              },
+              "who": "owner-jae-hong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 2,
+              "palate": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "critic-ton",
+          "believed": {
+            "next": "fork-taste-truth",
+            "reply": {
+              "say": {
+                "th": "(ชะงักมือค้างกลางอากาศก่อนตักชิมคำหนึ่งแล้วนิ่งไปสองวิ) ...เอ๊ะ รสกระเทียมเจียวนี้มันคุ้นแปลกๆ แฮะ",
+                "en": "(freezes mid-chew after one bite) ...Wait. Why do I know this toasted garlic?"
+              },
+              "who": "critic-ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "recipe": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-plastic-spin",
+            "reply": {
+              "say": {
+                "th": "แถเก่งระดับแชมป์โลก! งั้นมาดูรอบสองกันว่าลิ้นคุณจะทายจานต่อไปถูกไหม!",
+                "en": "Olympic-grade bluffing! Let’s see your tongue survive Round Two!"
+              },
+              "who": "critic-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "plastic-spoon",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "กล่องข้าวผัดสามสิบเก้าบาทกับช้อนพลาสติก",
+            "en": "39-baht rice tray and plastic spoon"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ใต้กล่องมีสติกเกอร์เล็กๆ เขียนว่า 'สูตรลุงสิน · ครัวกะดึก 2558' ก่อนชื่อโรงงานจะถูกพิมพ์ทับ",
+            "en": "Tiny batch sticker underneath reads 'Uncle Sin’s Night-Shift Recipe 2015'"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-taste-truth",
+      "name": {
+        "th": "ช้อนที่สองของนักวิจารณ์",
+        "en": "The critic’s second bite"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งสตูดิโอเงียบกริบเมื่อนักวิจารณ์ต้นเผลอตักข้าวผัดกล่องสามสิบเก้าบาทเข้าปากเป็นคำที่สองโดยไม่รู้ตัว เชฟก้องจ้องหน้าต้นเขม็ง",
+            "en": "The studio hushes as Critic Ton absentmindedly scoops a SECOND spoonful of 39-baht fried rice while Chef Krong stares hard."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(วางช้อนพลาสติกลงช้าๆ สีหน้าเคร่งขรึมกว่าปกติ) ...สมัยผมเรียนปีสองแล้วเงินเดือนหมด ผมกินข้าวผัดสูตรนี้แทบทุกคืน รสชาติมันเหมือนเดิมเป๊ะเลย",
+            "en": "(sets the plastic spoon down softly) ...Sophomore year, dead broke, I lived on this exact rice every midnight. Tastes identical."
+          },
+          "who": "critic-ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เจ๊หงส์เบิกตากว้างแล้วเดินเข้ามาดูใต้กล่อง) ตายจริง! นี่มันสูตรลุงสินอดีตพ่อครัวกะดึกร้านเก่าเชฟก้องไม่ใช่เหรอ!",
+            "en": "(Jae Hong widens her eyes inspecting the lid) Hang on—isn’t this Uncle Sin’s recipe, the old night cook from Krong’s first kitchen?!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              },
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองไปทางเชฟก้องที่ยืนนิ่งขึง) ...เชฟก้อง รู้จักลุงสินใช่ไหม",
+            "en": "(looks toward a suddenly motionless Chef Krong) ...Chef Krong, you know Uncle Sin, don’t you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "memory-dishes"
+      }
+    },
+    {
+      "id": "fork-plastic-spin",
+      "name": {
+        "th": "วิทยาศาสตร์ช้อนพลาสติก",
+        "en": "Science of the plastic spoon"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "มุกการนำความร้อนของช้อนพลาสติกทำเอาคนดูทั้งฮอลล์หัวเราะปรบมือลั่น เจ๊หงส์แอบเดินมาสะกิดแขนคุณข้างโต๊ะชิม",
+            "en": "Your thermal-conductivity speech draws huge cheers across the studio as Jae Hong sidles up to nudge your elbow."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบขำๆ) แถจนนักวิจารณ์จดเลกเชอร์ตามได้นี่มีแค่เธอคนเดียวจริงๆ!",
+            "en": "(whispers laughing) Only you could get a feared food critic taking physics notes!"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดเสียงลงชี้ใต้กล่องข้าวผัด) แต่อย่าเพิ่งขำนะลูก เจ๊จำกลิ่นพริกไทยขาวนี้ได้ นี่สูตรลุงสินพ่อครัวเก่าที่โดนบอร์ดร้านเชฟก้องไล่ออกเพราะหาว่าทำอาหารดูบ้านๆ เกินไป",
+            "en": "(lowers voice, pointing at the tray) Joke aside, I know that white pepper—that’s Uncle Sin’s recipe, fired from Krong’s board for cooking 'too humble.'"
+          },
+          "who": "owner-jae-hong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "right"
+              },
+              {
+                "who": "praew-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันไปเห็นผู้ช่วยเชฟแพรกำลังมองเชฟก้องอย่างลุ้นๆ) ...แพรเป็นคนเอากล่องนี้มาวางเองสินะ",
+            "en": "(spots Sous-Chef Prae watching Krong anxiously) ...Prae slipped this dish in on purpose."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "memory-dishes"
+      }
+    },
+    {
+      "id": "memory-dishes",
+      "name": {
+        "th": "จานแห่งความทรงจำ",
+        "en": "Three dishes of memory"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสตูดิโอหรี่ลงเป็นสีทองอุ่น พิธีกรประกาศพักเบรกห้านาทีก่อนรอบตัดสิน จานทั้งสามบนโต๊ะ—ซุปเตาถ่านของเชฟก้อง น้ำจิ้มหมูกระทะเจ๊หงส์ และข้าวผัดกล่องสามสิบเก้าบาท—ส่งกลิ่นหอมผสมกันกลางเวที",
+            "en": "Studio lights warm to amber for a five-minute break. All three dishes—Krong’s charcoal broth, Jae Hong’s mookata dip, and the 39-baht rice—steam together onstage."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนมองกล่องข้าวผัดสามสิบเก้าบาทเงียบๆ ไม่ได้โกรธอีกต่อไป) ...กลิ่นกระเทียมเจียวแบบนี้มีแค่ตาแก่คนเดียวในกรุงเทพฯ ที่ผัดได้",
+            "en": "(stares quietly at the 39-baht box, anger gone) ...Only one stubborn old man in Bangkok toasts garlic like that."
+          },
+          "who": "chef-krong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้าวเข้ามาจับขอบโต๊ะอย่างกล้าๆ กลัวๆ) ขอโทษค่ะเชฟ... แพรเป็นคนแอบสอดข้าวผัดลุงสินเข้ามาเอง ลุงเขาฝากสูตรให้ร้านสะดวกซื้อตอนโดนปลดเพื่อจะได้มีเงินจ่ายค่ารักษาเข่า",
+            "en": "(steps forward, hands gripping the table edge) Sorry Chef... I slipped Uncle Sin’s rice in. After he was let go, he sold the recipe to convenience stores to cover his knee surgery."
+          },
+          "who": "sous-prae",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "centre"
+              },
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนพิงฉากฟังเงียบๆ ก่อนปรับแว่น) ...เดี๋ยวนะครับ รอบตัดสินกำลังจะเริ่มแล้ว เชฟก้องจะเอายังไงกับกล่องสามสิบเก้าบาทนี้ครับ",
+            "en": "(listens quietly by the wing, adjusting his glasses) ...Final round rolls in five. What’s your call on that 39-baht box, Chef?"
+          },
+          "who": "critic-ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cloche-memory"
+      }
+    },
+    {
+      "id": "cloche-memory",
+      "name": {
+        "th": "เบื้องหลังจานหมายเลขสอง",
+        "en": "Dish number two’s story"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนเดินเข้าครัวหลังฉาก เจ๊หงส์ยกฝาครอบจานที่สองขึ้นให้แพรวกับคุณดูใกล้ๆ กลิ่นหมูหมักน้ำผึ้งลอยขึ้นมาเตะจมูกคุ้นเคย",
+            "en": "Before heading backstage, Jae Hong lifts the cloche on Dish Two for you and Praew—the familiar scent of honey-marinated rooftop pork drifts up."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "lullaby",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "จานนี้เจ๊หมักเองกับมือเลยลูก กะให้พวกเธอจำคืนล้างจานร้านเจ๊ได้—แต่ไม่นึกว่าจานสามจะพาเรื่องลุงสินกลับมาด้วย",
+            "en": "Marinated this myself so you’d remember our rooftop kitchen—never dreamed Dish Three would bring Uncle Sin back into the room."
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับมือคุณแน่น) ทุกรสชาติบนโต๊ะวันนี้เป็นเรื่องของคนจริงๆ ทั้งนั้นเลยเนอะ ไปช่วยเชฟก้องกับแพรหลังครัวกันเถอะ",
+            "en": "(squeezes your hand smiling) Every single dish tonight belongs to someone real. Let’s go help Krong and Prae backstage."
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              },
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินนำเข้าประตูครัวหลังฉาก) วันนี้ช้อนพลาสติกสามสิบเก้าบาทต้องได้เฉิดฉายแน่นอน",
+            "en": "(pushes through the kitchen swing door) Tonight that 39-baht plastic spoon gets its moment."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "kitchen-wing"
+      }
+    },
+    {
+      "id": "kitchen-wing",
+      "name": {
+        "th": "หลังครัวสตูดิโอ",
+        "en": "Backstage prep kitchen"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังฉากครัวเตรียมอาหาร เชฟก้องเปิดกล่องข้าวผัดสามสิบเก้าบาทขึ้นมาตักชิมด้วยช้อนพลาสติกเงียบๆ ท่ามกลางเสียงหม้อน้ำซุปที่เดือดปุดๆ",
+            "en": "Backstage in the prep kitchen, Chef Krong quietly lifts a plastic spoonful of the 39-baht fried rice beside simmering stockpots."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "พักเบรก · หลังครัวสตูดิโอ",
+              "en": "Break · Backstage Prep Kitchen"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตาเคี้ยวช้าๆ ก่อนหัวเราะขื่นๆ ออกมา) ...บ้าเอ๊ย ตอนบอร์ดหุ้นส่วนบีบให้ปลดลุงสินเพื่อปั้นร้านขึ้นดาวมิชลิน ผมดันไม่กล้าเถียงสักคำ ทั้งที่ลุงสินเป็นคนสอนผมถือกระทะใบแรก",
+            "en": "(closes eyes chewing slowly, bitter chuckle) ...When investors forced Uncle Sin out to chase stars, I didn’t say a word—even though he taught me how to season my first wok."
+          },
+          "who": "chef-krong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงสินไม่ได้โกรธเชฟเลยนะคะ ลุงฝากแพรบอกด้วยว่า 'เห็นเชฟออกทีวีใส่ชุดขาวแล้วลุงภูมิใจทุกวัน'",
+            "en": "Uncle Sin was never angry, Chef. Told me every time he sees your white coat on TV, he beams with pride."
+          },
+          "who": "sous-prae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "centre"
+              },
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หน้ามาแตะแขนคุณเบาๆ) เหลืออีกสามนาทีเข้ารอบสุดท้ายแล้ว เธอช่วยทำให้สองคนนี้ได้คุยกันกลางรายการได้ไหม",
+            "en": "(touches your sleeve gently) Three minutes to the finale. Can you help bring them back together onstage?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องรอบตัดสินกำลังจะเริ่ม เชฟก้องยังถือช้อนพลาสติกนิ่งอยู่กลางครัว",
+          "en": "Final round rolls in three minutes. Chef Krong still holds the plastic spoon."
+        },
+        "options": [
+          {
+            "id": "cook-with-krong",
+            "label": {
+              "th": "เชฟก้อง! รอบสุดท้ายมาผัดสูตรลุงสินบนเตาถ่านสดๆ แล้วประกาศชื่อลุงกลางรายการเลย!",
+              "en": "Chef Krong! Cook Uncle Sin’s garlic fried rice fresh on charcoal and credit him live!"
+            },
+            "next": "fork-charcoal-wok",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกายเด็ดเดี่ยว ลุกขึ้นผูกผ้ากันเปื้อนแน่นทันที) แพร! ตั้งเตาถ่านไฟแรงสุด เดี๋ยวนี้เลย!",
+                "en": "(eyes blazing, ties his apron tight) Prae! Fire up the charcoal to maximum, NOW!"
+              },
+              "who": "chef-krong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "call-sin-via-hong",
+            "label": {
+              "th": "เจ๊หงส์มีเบอร์ลุงสินใช่ไหม! โทรชวนลุงสินมาดูหรือเปิดโฟนอินให้เชฟก้องขอโทษลุงสดๆ เลย!",
+              "en": "Jae Hong has Uncle Sin’s number! Ring him on speaker so Krong can finally thank him!"
+            },
+            "next": "fork-hong-call",
+            "reply": {
+              "say": {
+                "th": "ร้านลุงอยู่ห่างสตูดิโอแค่สองซอย! เดี๋ยวเจ๊ส่งวินไปรับลุงมาถึงในสิบนาที!",
+                "en": "His stall’s two alleys away! Sending a motorbike taxi to fetch him right now!"
+              },
+              "who": "owner-jae-hong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "challenge-ton-blind",
+            "label": {
+              "th": "สลับบทกัน—จับนักวิจารณ์ต้นปิดตาชิมสามจานบ้าง ดูสิว่าจำข้าวผัดสมัยเรียนได้ไหม!",
+              "en": "Flip the finale—blindfold Critic Ton and test if he recognizes his student-night rice!"
+            },
+            "next": "fork-hong-call",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มมุมปากอย่างท้าทาย) น่าสนใจครับ! ถ้าผมทายไม่ถูก ผมยอมให้คะแนนเต็มสิบครั้งแรกในชีวิตเลย!",
+                "en": "(smirks, intrigued) Accepted! If I miss, I award my first-ever ten out of ten!"
+              },
+              "who": "critic-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "chef-krong",
+          "believed": {
+            "next": "fork-charcoal-wok",
+            "reply": {
+              "say": {
+                "th": "ตกลงครับ! คืนนี้เราจะพิสูจน์ว่าข้าวผัดสามสิบเก้าบาทมีหัวใจยิ่งกว่าอาหารจานละหมื่น!",
+                "en": "Deal! Tonight we prove 39-baht rice holds more heart than ten-thousand-baht plates!"
+              },
+              "who": "chef-krong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-hong-call",
+            "reply": {
+              "say": {
+                "th": "ขอเวลาผมตั้งสติสองนาทีนะครับ เดี๋ยวตามออกไปหน้าเวทีพร้อมกระทะเหล็ก!",
+                "en": "Give me two minutes to steady myself—bringing my iron wok right out!"
+              },
+              "who": "chef-krong",
+              "pose": "neutral"
+            },
+            "change": {
+              "palate": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "krong-wok",
+          "asset": "prop.mookata",
+          "name": {
+            "th": "กระทะเหล็กใบแรกของเชฟก้อง",
+            "en": "Chef Krong’s first iron wok"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ด้ามไม้สลักชื่อย่อ 'ส.' ของลุงสินไว้จางๆ เชฟก้องยังพกมาถ่ายรายการทุกครั้งไม่เคยทิ้ง",
+            "en": "Handle bears a worn carved initial 'S' from Uncle Sin—Krong still brings it to every shoot"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-charcoal-wok",
+      "name": {
+        "th": "ควันกระทะถ่านหลังฉาก",
+        "en": "Smoke of the iron wok"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "เชฟก้องเจียวกระเทียมกลีบเล็กบนเตาถ่านจนกลิ่นหอมตลบหลังครัว แพรเร่งซอยต้นหอมอย่างคล่องแคล่ว ส่วนคุณคอยหยิบพริกไทยขาวคั่วให้ตามจังหวะ",
+            "en": "Chef Krong sizzles minced garlic over blazing charcoal while Prae chops spring onions fast and you hand over toasted white pepper on cue."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นไหมครับ! กระเทียมต้องใช้ไฟกลางคั่วจนเหลืองทองห้ามไหม้ ลุงสินดุผมตั้งสิบครั้งกว่าจะจำได้!",
+            "en": "See?! Medium heat till golden, never burnt—Uncle Sin scolded me ten times till I got it!"
+          },
+          "who": "chef-krong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาแดงอย่างมีความสุข) นี่แหละกลิ่นครัวตอนแพรมาฝึกงานวันแรกเลยค่ะเชฟ!",
+            "en": "(smiling through happy tears) That’s the exact smell from my first day in your kitchen, Chef!"
+          },
+          "who": "sous-prae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "right"
+              },
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตักชิมหนึ่งปลายช้อนพลาสติกแล้วตาโต) เฮ้ย... เหมือนกล่องสามสิบเก้าบาทแต่หอมควันถ่านพุ่งขึ้นจมูกเลย!",
+            "en": "(tests one plastic-spoon tip, eyes widening) Whoa—identical soul to the 39-baht tray, turbocharged with charcoal!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวผัดจานพิเศษเสร็จพอดี เตรียมยกขึ้นเวทีรอบตัดสินพร้อมช้อนพลาสติกหนึ่งคัน",
+          "en": "The special charcoal rice is plated—ready for the finale alongside one plastic spoon."
+        },
+        "options": [
+          {
+            "id": "serve-plastic-spoon",
+            "label": {
+              "th": "เสิร์ฟข้าวผัดจานนี้ในกล่องพลาสติกใสพร้อมช้อนพลาสติกสีขาว ให้สมศักดิ์ศรีสูตร 39 บาท!",
+              "en": "Serve this charcoal fried rice in a plastic tray with a white plastic spoon!"
+            },
+            "next": "plate-walk",
+            "reply": {
+              "say": {
+                "th": "สุดยอดไอเดีย!! ไม่ต้องใช้จานกระเบื้องฝรั่งเศสเลยครับ ยกออกไปแบบนี้แหละ!",
+                "en": "Brilliant!! Ditch the French porcelain—taking it out exactly like this!"
+              },
+              "who": "chef-krong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pair-hong-dip",
+            "label": {
+              "th": "ขอเติมพริกน้ำปลาเจ๊หงส์เคียงข้างไปอีกถ้วย รวมพลังครัวริมทางให้สุดทาง!",
+              "en": "Add a side of Jae Hong’s chilli-fish-sauce for the ultimate street-kitchen alliance!"
+            },
+            "next": "plate-walk",
+            "reply": {
+              "say": {
+                "th": "เอาเลยลูก! ครัวดาดฟ้ากับครัวเตาถ่านจับมือกันรับรองชนะขาด!",
+                "en": "Do it! Rooftop grill and charcoal wok united!"
+              },
+              "who": "owner-jae-hong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 3,
+              "recipe": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "let-prae-carry",
+            "label": {
+              "th": "ให้แพรเป็นคนยกจานนี้ออกไปวางหน้ากล้องในฐานะคนที่รักษาสูตรลุงสินไว้!",
+              "en": "Let Prae carry this dish out onstage—she’s the one who kept Uncle Sin’s recipe alive!"
+            },
+            "next": "plate-walk",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาคลอรับจานด้วยสองมือ) ขอบคุณมากค่ะ... แพรจะไม่ทำให้ลุงสินผิดหวัง!",
+                "en": "(tears shining, cradling the tray) Thank you—I won’t let Uncle Sin down!"
+              },
+              "who": "sous-prae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 4
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "garlic-pan",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "ถ้วยกระเทียมเจียวสีทอง",
+            "en": "Bowl of golden fried garlic"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หอมกรุ่นจนคนทั้งสตูดิโอชะโงกหน้ามาดูจากขอบเวที",
+            "en": "So fragrant half the studio audience cranes their necks from the stage edge"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-hong-call",
+      "name": {
+        "th": "สายด่วนถึงลุงสิน",
+        "en": "Quick call to Uncle Sin"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ๊หงส์กดเปิดลำโพงมือถือ เสียงหัวเราะใจดีของชายชราดังลอดสายมาพร้อมเสียงฉ่าของกระทะเหล็กในร้านเล็กๆ",
+            "en": "Jae Hong puts her phone on speaker. A warm, weathered chuckle echoes over the sizzle of a small street-side wok."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงสิน! ไอ้ก้องมันยืนถือช้อนพลาสติกตาแดงอยู่ตรงหน้าเจ๊แล้วเนี่ย มันอยากคุยกับลุง!",
+            "en": "Uncle Sin! Krong is standing right here misty-eyed holding a plastic spoon—talk to him!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงสั่นเล็กน้อยรับโทรศัพท์) ...ลุงครับ ผมขอโทษนะที่ไม่กล้าปกป้องสูตรลุงวันนั้น แต่วันนี้มีคนชิมปิดตาแล้วบอกว่าเป็นจานที่ดีที่สุดบนโต๊ะเลยครับ",
+            "en": "(voice trembling slightly on the phone) ...Uncle, I’m sorry I didn’t stand up for you back then. Today a blindfolded taster called your rice the finest dish on the table."
+          },
+          "who": "chef-krong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "centre"
+              },
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาแดงกระซิบข้างคุณ) ลุงสินหัวเราะบอกให้เชฟก้องไม่ต้องร้องไห้ เดี๋ยวข้าวผัดเค็มหมด!",
+            "en": "(whispers smiling through tears) Uncle Sin told Krong not to cry into the fried rice or it’ll turn salty!"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือสองนาทีก่อนไฟแดงรอบตัดสินติด เชฟก้องยืดตัวขึ้นอย่างมั่นใจอีกครั้ง",
+          "en": "Two minutes to the final live segment. Chef Krong stands tall again."
+        },
+        "options": [
+          {
+            "id": "blindfold-ton-now",
+            "label": {
+              "th": "จัดเลย! ปิดตานักวิจารณ์ต้นให้ชิมเทียบข้าวผัด 39 บาทกับจานเชฟก้องกลางเวที!",
+              "en": "Roll it! Blindfold Critic Ton for a live face-off between 39-baht rice and Krong’s wok!"
+            },
+            "next": "plate-walk",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มรับผ้าปิดตาสีดำ) แฟร์ครับ! มาดูกันว่าความทรงจำสมัยนักศึกษาจะชนะไหม!",
+                "en": "(takes the black silk blindfold) Fair! Let’s test my student-night memory!"
+              },
+              "who": "critic-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 4,
+              "recipe": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "keep-sin-on-line",
+            "label": {
+              "th": "ให้ลุงสินฟังเสียงถ่ายทอดสดผ่านสายเจ๊หงส์ไปด้วยตอนพวกเราประกาศชื่อเจ้าของสูตรกลางรายการ!",
+              "en": "Keep Uncle Sin on speaker with Jae Hong while we announce his name live onstage!"
+            },
+            "next": "plate-walk",
+            "reply": {
+              "say": {
+                "th": "แบตมือถือเจ๊เต็มร้อยค่ะ ลุงสินจะได้ยินเสียงปรบมือทั้งฮอลล์เลย!",
+                "en": "Phone at 100%—Uncle Sin’s going to hear the whole hall applaud!"
+              },
+              "who": "owner-jae-hong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "plate-for-praew",
+            "label": {
+              "th": "ตักอีกกล่องเผื่อให้แพรวกับเจ๊หงส์ชิมด้วย กองเชียร์แถวหน้าห้ามอด!",
+              "en": "Pack an extra tray for Praew and Jae Hong—front-row cheerleaders eat too!"
+            },
+            "next": "plate-walk",
+            "reply": {
+              "say": {
+                "th": "รู้ใจที่สุดเลย! ตั้งแต่คืนหมูกระทะมาก็หิวทุกทีเวลาได้กลิ่นกระเทียมเจียว!",
+                "en": "You know me best—garlic oil makes me hungry every single time!"
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 2,
+              "recipe": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "hong-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือเจ๊หงส์ที่ต่อสายลุงสิน",
+            "en": "Jae Hong’s phone with Uncle Sin"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หน้าจอขึ้นชื่อ 'ลุงสิน ข้าวผัดกระเทียม' กับเวลาสนทนาที่เดินต่อไม่ยอมวาง",
+            "en": "Caller ID reads 'Uncle Sin Garlic Rice', call timer happily ticking on"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "plate-walk",
+      "name": {
+        "th": "เดินกลับสู่แสงไฟเวที",
+        "en": "Back under studio lights"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "กลิ่นข้าวผัดกระเทียมหอมกรุ่นลอยนำหน้าคุณ แพร และเชฟก้องกลับเข้าสู่สตูดิโอ กล้องทุกตัวหมุนตามถาดจานชิมรอบตัดสิน",
+            "en": "Fresh garlic fried-rice aroma drifts ahead as you, Prae, and Chef Krong walk back onstage under tracking cameras."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูป้ายเชียร์จากแถวหน้า) หอมมาถึงแถวหน้าเลย! รอบนี้ชนะใจคนทั้งห้องแน่!",
+            "en": "(waves from row one) Smells heavenly all the way here—you’ve won the room!"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกล่องข้าวผัดพร้อมช้อนพลาสติกลงกลางโต๊ะอย่างภาคภูมิใจ) จานตัดสินพร้อมแล้วค่ะทุกคน!",
+            "en": "(sets the tray and plastic spoon centre-stage proudly) Final dish served!"
+          },
+          "who": "sous-prae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "right"
+              },
+              {
+                "who": "praew-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มให้เชฟก้องกับแพร) คราวนี้ไม่ต้องปิดตาแล้ว ให้ทั้งประเทศได้เห็นชัดๆ ไปเลย",
+            "en": "(smiles at Krong and Prae) No blindfolds needed—let the whole country see."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "spoon-set"
+      }
+    },
+    {
+      "id": "spoon-set",
+      "name": {
+        "th": "ช้อนพลาสติกกลางสปอตไลต์",
+        "en": "Plastic spoon under lights"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่างไฟสาดแสงลงบนกล่องข้าวผัดสามสิบเก้าบาทและช้อนพลาสติกสีขาวที่วางเด่นกลางโต๊ะ นักวิจารณ์ต้นเดินมาหยิบช้อนด้วยมือที่นิ่งกว่าทุกเทป",
+            "en": "Lighting locks onto the 39-baht tray and white plastic spoon centre-stage. Critic Ton approaches with uncharacteristically gentle hands."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(มองช้อนพลาสติกแล้วอมยิ้มมุมปาก) ผมไม่เคยคิดเลยว่าจะได้ถือช้อนแบบนี้ตัดสินอาหารออกอากาศสดทั่วประเทศ",
+            "en": "(smirks softly at the white spoon) Never pictured myself judging primetime cuisine with a plastic spoon."
+          },
+          "who": "critic-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชิมให้เต็มคำเลยครับคุณต้น นี่คือข้าวผัดที่สร้างผมขึ้นมาเป็นเชฟวันนี้",
+            "en": "Take a proper bite, Ton—that’s the rice that made me a chef."
+          },
+          "who": "chef-krong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              },
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าให้กล้องจากข้างโต๊ะ) เอาเลยลูก ชิมแล้วจะรู้ว่าทำไมลุงสินถึงเป็นตำนาน!",
+            "en": "(nods from the wing) Taste it and see why Uncle Sin’s a legend!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-verdict"
+      }
+    },
+    {
+      "id": "final-verdict",
+      "name": {
+        "th": "คำตัดสินช้อนพลาสติก",
+        "en": "Verdict of the Plastic Spoon"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสปอตไลต์สาดลงกลางโต๊ะชิม นักวิจารณ์ต้นหยิบช้อนพลาสติกสีขาวตักข้าวผัดเข้าปากหนึ่งคำใหญ่ ทั่วทั้งฮอลล์เงียบกริบรอฟังคะแนนตัดสิน",
+            "en": "Spotlights lock onto the tasting table. Critic Ton raises a white plastic spoon for one decisive bite as the studio holds its breath."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "รอบตัดสิน · คะแนนเต็ม 10",
+              "en": "Finale · Out of Ten"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางช้อนพลาสติกลง ชูป้ายคะแนน '10 / 10' เป็นครั้งแรกในชีวิตการทำงาน) ไม่ใช่แค่กลิ่นกระทะ... แต่มันคือรสชาติที่ทำให้คนเหนื่อยๆ อยากมีแรงเดินต่อ",
+            "en": "(sets the spoon down and raises '10 / 10'—his first ever) Not just wok heat... it’s the taste that keeps tired folks going."
+          },
+          "who": "critic-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนเข้ารายการยังบอกคุณแพรวว่าเพิ่งกิน \"{lie}\" มาแท้ๆ ทำไมถึงแยกกลิ่นกระทะออกแม่นขนาดนี้ครับ!",
+            "en": "Before filming you told Praew you ate \"{lie}\"—how on earth did you nail those wok notes?!"
+          },
+          "who": "critic-ton",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างหันไปทางกล้องหลัก) ขอบคุณคุณที่กล้าชมข้าวผัดสามสิบเก้าบาทกลางรายการ... พูดปิดท้ายให้เจ้าของสูตรตัวจริงฟังหน่อยครับ!",
+            "en": "(beams at Camera One) Thank you for standing up for thirty-nine-baht rice... close the show for its true creator!"
+          },
+          "who": "chef-krong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              },
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูมือถือที่ต่อสายลุงสินขึ้นใกล้ไมค์) ลุงสินฟังอยู่จ้า พูดดังๆ เลยลูก!",
+            "en": "(holds Uncle Sin’s live call near the mic) Uncle Sin’s listening—speak loud!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ช้อนพลาสติกสีขาวอยู่ในมือคุณ ทั้งสตูดิโอและลุงสินปลายสายรอฟังคำปิดท้าย",
+          "en": "Plastic spoon in hand—the whole studio and Uncle Sin on the line are listening."
+        },
+        "options": [
+          {
+            "id": "honour-uncle-sin",
+            "label": {
+              "th": "ขอยกสิบเต็มสิบให้ 'ลุงสิน' พ่อครัวกะดึกผู้พิสูจน์ว่าจาน 39 บาทก็ยิ่งใหญ่เท่ามิชลิน!",
+              "en": "This ten out of ten belongs to Uncle Sin—proving 39-baht cooking equals Michelin!"
+            },
+            "next": "after-tasting",
+            "reply": {
+              "say": {
+                "th": "(โค้งคำนับต่ำให้โทรศัพท์ในมือเจ๊หงส์) พรุ่งนี้ผมจะไปรับลุงกลับมาเปิดเมนู 'ข้าวผัดลุงสิน' ที่ร้านเองครับ!",
+                "en": "(bows deeply toward Jae Hong’s phone) Tomorrow I’m bringing Uncle Sin back to put his fried rice on our menu!"
+              },
+              "who": "chef-krong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "recipe",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toast-cheap-food",
+            "label": {
+              "th": "อาหารอร่อยไม่ได้วัดกันที่ราคาจาน แต่วัดกันที่คนกินนึกถึงใครตอนตักเข้าปาก!",
+              "en": "Great food isn’t measured by the bill—it’s measured by who you remember on the first bite!"
+            },
+            "next": "after-tasting",
+            "reply": {
+              "say": {
+                "th": "(ปรบมือให้จากใจจริง) ประโยคนี้ผมขอเอาไปขึ้นปกหนังสือวิจารณ์อาหารเล่มใหม่ของผมเลยครับ!",
+                "en": "(genuinely applauds) Putting that quote straight onto the cover of my next book!"
+              },
+              "who": "critic-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "sell-spoon-theory",
+            "label": {
+              "th": "และอย่าลืมหลักวิทยาศาสตร์—ข้าวผัดจะอร่อยขึ้นอีกสิบเปอร์เซ็นต์ถ้ากินด้วยช้อนพลาสติกสีขาว!",
+              "en": "Never forget the science—fried rice tastes ten percent warmer off a white plastic spoon!"
+            },
+            "next": "after-tasting",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะลั่นปรบมือรัว) เดี๋ยวพรุ่งนี้ร้านหรูทั้งกรุงเทพฯ แห่เปลี่ยนเป็นช้อนพลาสติกหมดแน่!",
+                "en": "(laughs clapping wildly) Tomorrow every fine-dining spot in Bangkok switches to plastic spoons!"
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "admit-blind-guess",
+            "label": {
+              "th": "ความจริงตอนปิดตานึกว่าเป็นข้าวผัดปูราคาห้าร้อย เลยชมเผื่อไว้ก่อนเฉยๆ แฮะๆ",
+              "en": "Truth be told, blindfolded I thought it was 500-baht crab rice so I praised it early, hehe"
+            },
+            "next": "after-tasting",
+            "reply": {
+              "say": {
+                "th": "(ทำป้าย 10/10 เกือบหลุดมือ) ...อ้าว เฮ้ย! กลับมาถอนคะแนนตอนนี้ทันไหมครับเนี่ย!",
+                "en": "(nearly drops his 10/10 sign) ...Hey! Too late to retract my perfect score?!"
+              },
+              "who": "critic-ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "palate": -3,
+              "recipe": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "critic-ton",
+          "believed": {
+            "next": "after-tasting",
+            "reply": {
+              "say": {
+                "th": "ปิดรายการชิมปิดตาด้วยคะแนนเต็มสิบครั้งแรกในประวัติศาสตร์รายการครับ!",
+                "en": "Closing Blind Taste with the very first ten-out-of-ten in show history!"
+              },
+              "who": "critic-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "recipe": 2,
+              "palate": 2
+            }
+          },
+          "doubted": {
+            "next": "after-tasting",
+            "reply": {
+              "say": {
+                "th": "ไม่ว่าจะทายถูกหรือมั่วมา แต่ข้าวผัดจานนี้ชนะใจทั้งสตูดิโอไปแล้วครับ!",
+                "en": "Lucky guess or golden palate, this fried rice just won the whole studio!"
+              },
+              "who": "critic-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "palate": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "ten-card",
+          "asset": "prop.trophy",
+          "name": {
+            "th": "ป้ายคะแนน 10/10 ของต้น",
+            "en": "Critic Ton’s 10/10 paddle"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ป้ายเลขสิบที่ยังใหม่เอี่ยมไม่เคยถูกชูมาก่อนในห้าปี มีรอยลายเซ็นเชฟก้องกับแพรอยู่ข้างหลัง",
+            "en": "Mint-condition '10' paddle untouched for five years, freshly signed by Krong and Prae"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "after-tasting",
+      "name": {
+        "th": "หลังไฟสตูดิโอดับ",
+        "en": "After studio wrap"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสปอตไลต์ดับลง ทุกคนล้อมวงตักข้าวผัดกระเทียมจากกระทะใบโตของเชฟก้องด้วยช้อนพลาสติกสีขาวคนละคันอย่างเอร็ดอร่อย",
+            "en": "Spotlights dim. Everyone clusters round Chef Krong’s giant iron wok with white plastic spoons, tucking into steaming garlic fried rice."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบคุณนะคะที่ช่วยปกป้องสูตรลุงสิน วันนี้แพรดีใจยิ่งกว่าได้เลื่อนขั้นอีกค่ะ!",
+            "en": "Thank you for standing up for Uncle Sin’s recipe—happier today than any promotion!"
+          },
+          "who": "sous-prae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มป้อนข้าวผัดให้คุณหนึ่งช้อน) อร่อยขนาดนี้ คืนนี้ไม่ต้องแอบไปกินโอทีหมูกระทะแล้วเนอะ",
+            "en": "(feeds you a spoonful smiling) This good, we won’t need to sneak out for overtime mookata!"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              },
+              {
+                "who": "sous-prae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้าง) ช้อนพลาสติกสามสิบเก้าบาทคืนนี้... คุ้มกว่ามิชลินสามดาวอีก",
+            "en": "(grins wide) Tonight’s 39-baht plastic spoon... beat three Michelin stars."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "late-supper"
+      }
+    },
+    {
+      "id": "late-supper",
+      "name": {
+        "th": "ข้าวผัดรอบดึกหลังปิดไฟ",
+        "en": "Late-night wok supper"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังทีมงานเก็บกล้องหมดแล้ว เจ๊หงส์ตักพริกน้ำปลาสูตรดาดฟ้ามาวางกลางวง เชฟก้องกับนักวิจารณ์ต้นนั่งกินข้าวผัดกระเทียมจากกล่องพลาสติกข้างกันเหมือนเพื่อนเก่า",
+            "en": "Once cameras pack out, Jae Hong sets rooftop chilli-fish-sauce centre-table. Chef Krong and Critic Ton eat from plastic trays side by side like old pals."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้เชิญทุกคนไปกินข้าวผัดลุงสินเปิดเมนูใหม่ที่ร้านผมฟรีทั้งโต๊ะนะครับ",
+            "en": "Everyone at this table eats free tomorrow when Uncle Sin’s rice hits page one."
+          },
+          "who": "chef-krong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมจองเก้าอี้หน้าครัวไว้เลยครับ ขอช้อนพลาสติกสีขาวเหมือนคืนนี้นะครับเชฟ!",
+            "en": "Claiming the chef’s-counter seat—white plastic spoon mandatory!"
+          },
+          "who": "critic-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              },
+              {
+                "who": "chef-krong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อิ่มใจอิ่มท้องกันครบทุกคน กลับบ้านนอนหลับฝันดีนะลูกๆ!",
+            "en": "Full bellies and full hearts—head home and sleep tight, kids!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "chef-krong",
+    "backdrop": "backdrop.game-show-stage"
+  },
+  "follows": {
+    "story": "s02-rooftop-mookata-overtime-lie",
+    "title": {
+      "th": "โอทีกลิ่นหมูสามชั้น",
+      "en": "Overtime Smells of Pork Belly"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "third-person",
+        "title": {
+          "th": "คนเดียวที่ทำโอทีจริง",
+          "en": "The Only Real Overtime"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากสามคืนที่ล้างจานชดใช้หนี้กับแพรวและเจ๊หงส์จนสนิทกัน รายการชิมปิดตาสุดฮิตก็เชิญพวกคุณทั้งสามคนมาออกเทปพิเศษชิมรสชาติความทรงจำ",
+              "en": "Three nights washing dishes alongside Praew and Jae Hong forged an unlikely bond—and landed all three of you on a hidden-camera blind tasting special."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "foam",
+        "title": {
+          "th": "ติดโอทีของจริง",
+          "en": "Genuine Overtime"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากค่ำคืนฟองน้ำยาล้างจานที่ร้านเจ๊หงส์ คุณ แพรว และเจ๊หงส์ก็ถูกชวนมาออกรายการชิมปิดตาประชันลิ้นทองคำกลางสตูดิโอ",
+              "en": "After that sudsy dish-washing night at Jae Hong’s, you, Praew, and Jae Hong get invited onto a primetime blind-tasting showdown."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "twelve",
+        "title": {
+          "th": "ครบสิบสองคน",
+          "en": "All Twelve Viewers"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คลิปไลฟ์สิบสองคนจากดาดฟ้าหมูกระทะพาคุณ แพรว และเจ๊หงส์มาถึงเวทีรายการชิมปิดตาซ่อนกล้อง—ที่ผ้าปิดตาเพิ่งหลุดออกตรงหน้าข้าวผัดกล่องสามสิบเก้าบาท",
+              "en": "Twelve loyal rooftop livestreamers propelled you, Praew, and Jae Hong straight onto a hidden-camera food-critic stage."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "bus-eight",
+        "title": {
+          "th": "สองชั่วโมงครึ่งมันสั้นไป",
+          "en": "Two and a Half Hours Too Short"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังนั่งรถเมล์สายแปดกลับด้วยกันในคืนนั้น คุณ แพรว และเจ๊หงส์ก็ได้รับบัตรเชิญมาทดสอบลิ้นในรายการชิมปิดตากับเชฟชื่อดัง",
+              "en": "After that late bus-eight ride home, you, Praew, and Jae Hong receive invites to test your palates on a hidden-camera gourmet show."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "second-plate",
+        "title": {
+          "th": "จานใบที่สอง",
+          "en": "The Second Plate"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ตั้งแต่คืนหมูกระทะจานที่สอง คุณกับแพรวก็ตระเวนชิมของอร่อยกับเจ๊หงส์ไม่หยุด จนรายการชิมปิดตาจับตัวมาขึ้นเวทีปะทะเชฟก้อง",
+              "en": "Ever since that second rooftop plate, food hunts with Praew and Jae Hong landed you under studio spotlights facing Chef Krong."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "ไฟสตูดิโอสาดสว่าง ผ้าปิดตากำลังจะถูกเปิดออก—หลังคุณเพิ่งชมข้าวผัดกล่องสามสิบเก้าบาทว่าฝีมือเชฟมิชลินเต็มปากเต็มคำ",
+              "en": "Studio floodlights flare as the blindfold drops—seconds after you hailed 39-baht microwave fried rice as Michelin mastery."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "tense",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "uncle-sin-menu",
+      "title": {
+        "th": "ข้าวผัดลุงสินหน้าแรกของเมนู",
+        "en": "Uncle Sin’s Fried Rice on Page One"
+      },
+      "text": {
+        "th": "สัปดาห์ต่อมา เชฟก้องขับรถไปรับลุงสินกลับมาเปิดเมนูพิเศษ 'ข้าวผัดกระเทียมลุงสิน 39 บาท' ไว้หน้าแรกของร้านหรูโดยเสิร์ฟพร้อมช้อนพลาสติกสีขาววันละร้อยกล่อง แพรได้เลื่อนตำแหน่งเป็นเชฟร่วม นักวิจารณ์ต้นมานั่งจองโต๊ะกินทุกวันศุกร์ และคุณกับแพรวได้บัตรกินฟรีตลอดชีวิตจากทั้งร้านเชฟก้องและร้านเจ๊หงส์",
+        "en": "Next week Chef Krong brings Uncle Sin back to put 'Uncle Sin’s 39-Baht Garlic Fried Rice' on page one of his fine-dining menu—served with a white plastic spoon. Prae becomes co-chef, Critic Ton books a Friday table every week, and you and Praew hold lifetime VIP cards."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนยิ้มข้างแพรหน้าร้านใหม่) คิวข้าวผัดสามสิบเก้าบาทวันนี้ยาวไปถึงปากซอยแล้วครับ ลุงสินยิ้มไม่หุบเลย!",
+            "en": "(beams beside Prae at the door) Queue for 39-baht fried rice stretches to the corner—Uncle Sin hasn’t stopped smiling!"
+          },
+          "who": "chef-krong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "chef-krong",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บช้อนพลาสติกไว้ให้คุณกับคุณแพรวสองคันพิเศษเลยค่ะ!",
+            "en": "Saved two lucky plastic spoons for you and Praew!"
+          },
+          "who": "sous-prae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "sous-prae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["honour-uncle-sin"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "memory-not-price",
+      "title": {
+        "th": "รสชาติที่ไม่ได้วัดด้วยราคา",
+        "en": "Priceless Taste"
+      },
+      "text": {
+        "th": "คำพูดของคุณที่ว่า 'อาหารอร่อยวัดกันที่คนกินนึกถึงใคร' ถูกแชร์ต่อนับแสนครั้ง หนังสือวิจารณ์อาหารเล่มใหม่ของต้นอุทิศบทแรกให้ร้านข้างทางและข้าวผัดสามสิบเก้าบาท เจ๊หงส์ขายหมูกระทะดีขึ้นสองเท่า และเชฟก้องหันมาทำเมนูราคาจับต้องได้ให้คนทั่วไปกินทุกวันอาทิตย์",
+        "en": "Your line about food being measured by memory gets shared hundreds of thousands of times. Ton dedicates his new book’s opening chapter to street cooks, Jae Hong’s tables double, and Krong launches an affordable Sunday menu."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นหนังสือเล่มใหม่ที่พิมพ์ประโยคคุณบนหน้าปก) ขอบคุณที่เตือนให้นักวิจารณ์อย่างผมนึกถึงข้าวผัดตอนปีสองครับ",
+            "en": "(hands you his new book with your quote on the cover) Thanks for reminding a critic of sophomore-year fried rice."
+          },
+          "who": "critic-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "left"
+              },
+              {
+                "who": "chef-krong",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาทิตย์นี้มาซ้ำหมูกระทะดาดฟ้าฟรีทั้งโต๊ะเลยนะทุกคน!",
+            "en": "Free rooftop mookata this Sunday for the whole crew!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-cheap-food"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "plastic-spoon-trend",
+      "title": {
+        "th": "ทฤษฎีช้อนพลาสติกแห่งชาติ",
+        "en": "National Plastic-Spoon Theory"
+      },
+      "text": {
+        "th": "ทฤษฎีการนำความร้อนต่ำของช้อนพลาสติกสีขาวฮิตระเบิดจนร้านอาหารดังทั่วกรุงเทพฯ แห่เสิร์ฟข้าวผัดคู่ช้อนพลาสติกเป็นการล้อเลียนแบบน่ารัก รายการชิมปิดตาเชิญคุณมาเป็นกรรมการประจำซีซันหน้า แพรวทำคอนเทนต์รีวิวช้อนพลาสติกยอดวิวทะลุสี่ล้าน",
+        "en": "Your plastic-spoon thermodynamics gag catches fire across Bangkok eateries serving gourmet fried rice with white plastic spoons. Blind Taste signs you as guest judge next season, and Praew’s spoon-review video hits four million views."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ดูสิ! แม้แต่ร้านสเต๊กห้าดาวยังวางช้อนพลาสติกคู่ส้อมเงินแล้วตอนนี้!",
+            "en": "Look! Even five-star steakhouses are setting plastic spoons beside silver forks!"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมลองวัดอุณหภูมิข้าวผัดด้วยเทอร์โมมิเตอร์แล้ว... มันอุ่นนานกว่าจริงๆ ครับ",
+            "en": "Tested it with a food thermometer... it really DOES stay warmer."
+          },
+          "who": "critic-ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sell-spoon-theory"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "golden-bluff-tongue",
+      "title": {
+        "th": "ลิ้นทองคำสายมั่วระดับโปร",
+        "en": "Pro-Level Golden Palate"
+      },
+      "text": {
+        "th": "คุณเอาตัวรอดจากรายการซ่อนกล้องได้เนียนกริบจนไม่มีใครรู้เลยว่าตอนแรกเกือบหน้าแตก เจ๊หงส์กับแพรวพากันตั้งฉายาให้คุณว่า 'นักชิมไร้พ่าย' และเชฟก้องส่งข้าวผัดกระเทียมสูตรลุงสินมาฝากถึงบ้านทุกสัปดาห์",
+        "en": "You pivot out of the hidden-camera prank so seamlessly nobody suspects you nearly blushed crimson. Jae Hong and Praew dub you the Undefeated Taster, and Chef Krong sends weekly trays of Uncle Sin’s rice."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คราวหน้าถ้ามีรายการซ่อนกล้องชวนไปอีก อย่าลืมชวนเจ๊ไปช่วยกินฟรีนะลูก!",
+            "en": "Next hidden-camera food show, drag me along for the free samples!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              },
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สูตรลุงสินตอนนี้ขายดีจนร้านสะดวกซื้อผลิตไม่ทันแล้วค่ะ!",
+            "en": "Uncle Sin’s 39-baht tray is selling out nationwide now!"
+          },
+          "who": "sous-prae",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "palate",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "lucky-guess-clip",
+      "title": {
+        "th": "คลิปสารภาพว่านึกว่าจานห้าร้อย",
+        "en": "The 500-Baht Confession Clip"
+      },
+      "text": {
+        "th": "พอคุณหลุดปากว่าตอนปิดตานึกว่าเป็นข้าวผัดปูจานละห้าร้อย ทั้งฮอลล์ก็ระเบิดเสียงหัวเราะจนเชฟก้องกับนักวิจารณ์ต้นแทบตกเก้าอี้ คลิปนั้นติดอันดับมีมอาหารแห่งปี—แต่ลุงสินก็ยังได้เครดิตคืนและแพรวก็ยังรักความซื่อตรงสุดเปิ่นของคุณอยู่ดี",
+        "en": "Confessing you thought it was 500-baht crab rice sends Krong and Ton howling off their chairs. The clip becomes Food Meme of the Year—yet Uncle Sin still gets his credit, and Praew adores your goofy honesty."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(กุมขมับหัวเราะทั้งน้ำตา) สิบเต็มสิบครั้งแรกในชีวิตผม... มอบให้คนที่นึกว่ากินข้าวผัดปูห้าร้อย!",
+            "en": "(laughing with head in hands) My first perfect ten... handed to someone picturing 500-baht crab!"
+          },
+          "who": "critic-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "critic-ton",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเจื่อนถือช้อนพลาสติก) อย่างน้อยความอร่อยสามสิบเก้าบาทก็ของจริงร้อยเปอร์เซ็นต์นะ!",
+            "en": "(sheepish grin with plastic spoon) Hey—that 39-baht taste was 100% real!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.game-show-stage"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ข้าวผัด",
+        "en": "fried rice"
+      },
+      {
+        "th": "สามสิบเก้าบาท",
+        "en": "39 baht"
+      },
+      {
+        "th": "ช้อนพลาสติก",
+        "en": "plastic spoon"
+      },
+      {
+        "th": "เตาถ่าน",
+        "en": "charcoal"
+      },
+      {
+        "th": "ลุงสิน",
+        "en": "Uncle Sin"
+      },
+      {
+        "th": "ชิมปิดตา",
+        "en": "blind taste"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ห่วย",
+        "en": "awful"
+      },
+      {
+        "th": "ขยะ",
+        "en": "trash"
+      },
+      {
+        "th": "บูด",
+        "en": "spoiled"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "uncle-sin-menu": {
+      "th": "ช่วยเชฟก้องกับแพรคืนศักดิ์ศรีให้ลุงสินและประกาศชื่อลุงกลางรายการ",
+      "en": "Help Krong and Prae restore Uncle Sin’s honour live onstage"
+    },
+    "memory-not-price": {
+      "th": "ปิดท้ายด้วยมุมมองจริงใจเรื่องคุณค่าของอาหารที่ไม่ได้ขึ้นกับราคา",
+      "en": "Close with an honest tribute to food that tastes of people, not price tags"
+    },
+    "plastic-spoon-trend": {
+      "th": "ยึดมั่นทฤษฎีช้อนพลาสติกจนทั้งวงการอาหารต้องยอมจำนน",
+      "en": "Double down on plastic-spoon science until Bangkok dining plays along"
+    },
+    "golden-bluff-tongue": {
+      "th": "พลิกสถานการณ์กลางรายการซ่อนกล้องด้วยไหวพริบสุดเนียน",
+      "en": "Spin your way out of the blindfold trap with razor-sharp culinary wit"
+    },
+    "lucky-guess-clip": {
+      "th": "เผลอสารภาพกลางเวทีว่าตอนปิดตานึกว่าเป็นข้าวผัดจานละห้าร้อย",
+      "en": "Blurts out onscreen that you thought it was a 500-baht crab dish"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-chopstick-wand-exam",
+    "line": {
+      "th": "วางช้อนพลาสติกลงได้ไม่นาน โชคชะตาก็พาคุณไปสอบวิชาเวทมนตร์ด้วยตะเกียบไม่เท่ากันหนึ่งคู่จากร้านก๋วยเตี๋ยวคุณตา",
+      "en": "Barely putting down the plastic spoon, you walk into a magic exam armed only with Grandpa’s mismatched noodle chopsticks"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "praew-girlfriend",
+      "ask": {
+        "th": "ก่อนเข้ารายการชิมปิดตา เห็นแอบกินอะไรรองท้องอยู่หน้าสตูดิโอ",
+        "en": "Saw you snacking outside the studio before Blind Taste. What was it?"
+      },
+      "ideas": [
+        {
+          "th": "ข้าวผัดกล่องร้านสะดวกซื้อ",
+          "en": "a convenience-store fried-rice box"
+        },
+        {
+          "th": "ลูกอมล้างรสชาติในปาก",
+          "en": "palate-cleansing mints"
+        },
+        {
+          "th": "หมูปิ้งไม้สุดท้ายของกอง",
+          "en": "the crew’s last grilled pork stick"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

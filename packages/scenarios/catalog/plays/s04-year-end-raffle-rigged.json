@@ -1,0 +1,2638 @@
+{
+  "title": {
+    "th": "ฉลากลายมือใคร",
+    "en": "Whose Handwriting on the Ticket"
+  },
+  "tagline": {
+    "th": "จับฉลากปีใหม่แล้วได้ชื่อตัวเองสามปีซ้อน แต่คราวนี้มีคนแอบหย่อนชื่อคุณไว้ทั้งกล่อง",
+    "en": "You drew your own name for the grand prize three years running—and someone stuffed the box for you"
+  },
+  "synopsis": {
+    "th": "คุณรับหน้าที่พิธีกรจับฉลากปีใหม่ ล้วงรางวัลใหญ่สกู๊ตเตอร์ไฟฟ้าขึ้นมา แล้วชื่อบนใบฉลากคือชื่อคุณเป็นปีที่สามติดกัน พอเทกล่องดู กลับเจอฉลากชื่อคุณเกือบสี่สิบใบในลายมือที่ไม่รู้จัก",
+    "en": "As New Year MC you draw the grand-prize scooter—and read your own name a third year straight. Dumping the box reveals nearly forty tickets in an unknown hand."
+  },
+  "mood": "wild",
+  "cast": [
+    {
+      "id": "md-prapai",
+      "name": {
+        "th": "คุณประไพ ฝ่ายจัดงาน",
+        "en": "Khun Prapai, Event Chair"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "เอ็มดีรุ่นใหญ่ผู้จัดงานปีใหม่มาสิบแปดปี ถือคติความยุติธรรมต้องเห็นชัดต่อหน้าทุกคน",
+        "en": "Veteran MD who has run eighteen New Year parties. Insists justice must be seen by all"
+      },
+      "secret": {
+        "th": "ปีแรกกับปีที่สองเธอก็แอบสงสัย แต่ปีนี้เธอตั้งใจจะเปิดกล่องตรวจเอง",
+        "en": "Suspected you years one and two; tonight she came ready to dump the box"
+      }
+    },
+    {
+      "id": "ally-oat",
+      "name": {
+        "th": "โอ๊ต กรรมการจัดงาน",
+        "en": "Oat from Party Committee"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "คนพับฉลากและเปิดดรัมโรล รีบกดซาวด์เอฟเฟกต์ผิดทุกจังหวะเพราะตื่นเต้น",
+        "en": "Ticket folder and drumroll operator. Hits the wrong sound cue whenever nervous"
+      },
+      "secret": {
+        "th": "เผลอทิ้งกล่องฉลากไว้หน้าห้องแม่บ้านยี่สิบนาทีตอนไปขนน้ำแข็ง",
+        "en": "Left the raffle box by the cleaner’s closet for twenty minutes while hauling ice"
+      }
+    },
+    {
+      "id": "gossip-nam",
+      "name": {
+        "th": "น้ำ ฝ่ายจัดซื้อ",
+        "en": "Nam from Procurement"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "ตรวจใบเสร็จละเอียดระดับจุลทรรศน์ พกแว่นขยายมางานเลี้ยงปีใหม่จริงๆ",
+        "en": "Audits receipts under a microscope. Literally brought a magnifier to the New Year party"
+      },
+      "secret": {
+        "th": "อยากได้สกู๊ตเตอร์ไฟฟ้าไปขี่จากปากซอยเข้าบ้านเพราะเดินไกลทุกเช้า",
+        "en": "Desperately wants the scooter for her long walk from the main road every morning"
+      }
+    },
+    {
+      "id": "boss-wanna",
+      "name": {
+        "th": "คุณวันวิสา",
+        "en": "Wanwisa, the director"
+      },
+      "portrait": "character.shark-legal",
+      "about": {
+        "th": "ผู้อำนวยการที่เพิ่งกลับจากทะเล ใส่ชุดราตรีแต่ยังพกรองเท้าแตะไว้ในกระเป๋า",
+        "en": "The director back from the sea. Wearing evening dress with sandals stashed in her bag"
+      },
+      "secret": {
+        "th": "รู้ทันทีว่าลายมือบนฉลากไม่ใช่ลายมือคุณ เพราะเธออ่านลายเซ็นใบลาคุณบ่อยที่สุด",
+        "en": "Knows immediately the handwriting isn’t yours—she reads your leave forms all the time"
+      }
+    },
+    {
+      "id": "boss-anan",
+      "name": {
+        "th": "หัวหน้าอนันต์",
+        "en": "Anan, the boss"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "หัวหน้าใจดีที่ยังเอาต้นไม้พลาสติกมาตั้งบนโต๊ะงานเลี้ยงด้วย",
+        "en": "Kind boss who brought the office plastic plant to the banquet table"
+      },
+      "secret": {
+        "th": "จำปากกาลูกลื่นสีน้ำเงินหัวเล็กของป้าแดงได้จากสมุดเซ็นเวร",
+        "en": "Recognizes Auntie Daeng’s fine blue pen from the cleaning logbook"
+      }
+    },
+    {
+      "id": "cleaner-daeng",
+      "name": {
+        "th": "ป้าแดง แม่บ้านตึก",
+        "en": "Auntie Daeng the Cleaner"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "แม่บ้านเงียบๆ ที่คอยเก็บแก้วและกวาดเศษกระดาษหลังงานเลี้ยงทุกปี",
+        "en": "Quiet cleaner who sweeps confetti and gathers cups after every party"
+      },
+      "secret": {
+        "th": "เป็นคนเขียนฉลากสามสิบแปดใบใส่กล่องเพื่อตอบแทนคืนฝนตกเมื่อสามปีก่อนที่คุณลืมไปแล้ว",
+        "en": "Wrote thirty-eight tickets to repay a rainy night three years ago that you forgot"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "alibi",
+      "label": {
+        "th": "พิสูจน์ความบริสุทธิ์",
+        "en": "Clearing your name"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อหาหลักฐานได้ว่าคุณไม่ได้โกง",
+        "en": "Rises when you prove you did not rig the box"
+      }
+    },
+    {
+      "id": "grace",
+      "label": {
+        "th": "หัวใจของคนเขียน",
+        "en": "Finding the heart"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเข้าใจว่าทำไมใครสักคนอยากให้คุณชนะ",
+        "en": "Rises when you understand why someone wanted you to win"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "third-draw",
+      "name": {
+        "th": "ปีที่สามติดกัน",
+        "en": "Three years running"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "โอ๊ตตีกลองรัว คุณล้วงมือลงกล่องใส คลี่กระดาษสีขาวออกแล้วชะงัก เสียงทั้งห้องเงียบกริบ",
+            "en": "Oat hits the drumroll. You reach into the raffle box, unfold a slip, and freeze. The ballroom goes dead silent."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "card": {
+              "th": "งานเลี้ยงปีใหม่ 21:15 น.",
+              "en": "New Year Banquet, 9:15 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านเสียงแผ่วออกไมค์) ...รางวัลใหญ่สกู๊ตเตอร์ไฟฟ้า ได้แก่... ชื่อฉันเอง",
+            "en": "(softly into the mic) ...Grand prize electric scooter goes to... my own name."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบกดเอฟเฟกต์แต่ดันกดผิดปุ่ม) แปร๋นนน—เอ๊ย โทษครับ กดเสียงแตรผิด!",
+            "en": "(smashes the wrong button) Sad trombone—oops, wrong button!"
+          },
+          "who": "ally-oat",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "trombone"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นชูแว่นขยาย) สามปีซ้อนแล้วนะคะ! ปีแรกหม้อทอด ปีที่สองทีวี ปีนี้สกู๊ตเตอร์! ขอเปิดกล่องตรวจเดี๋ยวนี้ค่ะ!",
+            "en": "(stands up waving a magnifier) Three years straight! Air fryer, TV, now a scooter! Open the box right now!"
+          },
+          "who": "gossip-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "right"
+              },
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินขึ้นเวทีเทกล่องลงบนโต๊ะ) โอ๊ย... ชื่อคุณกองอยู่ตรงนี้สามสิบแปดใบ! เหมือนกันเป๊ะทุกใบเลย!",
+            "en": "(marches onstage and dumps the box) Good heavens... thirty-eight slips with your name! All in the same neat hand!"
+          },
+          "who": "md-prapai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "md-prapai",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "knock"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "md-prapai",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นยืนจากโต๊ะผู้บริหาร มองกองกระดาษนิ่งๆ) เดี๋ยวก่อนนะคะคุณประไพ อย่าเพิ่งตัดสิน ขอฉันดูลายมือบนใบนั้นก่อน",
+            "en": "(rises from the executive table, studying the pile) Hold on, Prapai. Don’t rush judgment—let me see that handwriting first."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "left"
+              },
+              {
+                "who": "md-prapai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกหน้ามาดูด้วย) จริงด้วยครับ ใบนี้เขียนชื่อเล่นกับนามสกุลเต็มยศครบทุกตัวอักษรเลย ขนาดเจ้าตัวยังขี้เกียจเขียนขนาดนี้",
+            "en": "(leans in) True—full first and last name written neatly on every slip. Even they are too lazy to write that nicely."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              },
+              {
+                "who": "md-prapai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กระดาษสามสิบแปดใบเขียนชื่อคุณด้วยปากกาลูกลื่นสีน้ำเงินตัวเล็กเป็นระเบียบ ทั้งห้องจ้องคุณเป็นตาเดียว",
+          "en": "Thirty-eight slips bear your name in neat tiny blue ballpoint. Every eye locks onto you."
+        },
+        "options": [
+          {
+            "id": "show-my-handwriting",
+            "label": {
+              "th": "เทียบลายมือได้เลย! ลายมือฉันอย่างกับไก่เขี่ย ไม่มีทางเขียนสวยขนาดนี้!",
+              "en": "Compare handwriting! Mine looks like chicken scratch—I could never write this neatly!"
+            },
+            "next": "hall-quiet",
+            "reply": {
+              "say": {
+                "th": "(หยิบใบฉลากขึ้นมาส่อง) ยืนยันค่ะ ลายมือคุณอ่านไม่ออกกว่านี้เยอะมาก ใบลาป่วยครั้งก่อนฉันแกะอยู่สิบนาที",
+                "en": "(inspects a slip) Confirmed. Your handwriting is far worse—your last sick note took me ten minutes."
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "forfeit-now",
+            "label": {
+              "th": "ขอสละสิทธิ์จับใหม่เดี๋ยวนี้เลย แต่ขอเวลาสิบนาทีหาว่าใครแกล้งยัดชื่อฉัน!",
+              "en": "Forfeit and redraw right now—just give me ten minutes to find who stuffed it!"
+            },
+            "next": "hall-quiet",
+            "reply": {
+              "say": {
+                "th": "ยุติธรรมดีค่ะ ฉันให้สิบห้านาทีก่อนจับใหม่ ไม่งั้นเรื่องนี้จะค้างคาไปทั้งปี",
+                "en": "Fair. Fifteen minutes before we redraw, or this hangs over everyone all year."
+              },
+              "who": "md-prapai",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2,
+              "grace": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-fanclub",
+            "label": {
+              "th": "บางทีอาจจะมีแฟนคลับลับๆ อยากเห็นฉันขี่สกู๊ตเตอร์ไปซื้อแตงโมปั่นก็ได้นะ",
+              "en": "Maybe I have a secret fan club who want to see me ride a scooter for watermelon shakes"
+            },
+            "next": "oat-booth",
+            "reply": {
+              "say": {
+                "th": "แฟนคลับเขียนด้วยปากการุ่นเดียวกับใบเบิกของออฟฟิศเลยนะคะ! น่าสงสัยมาก!",
+                "en": "A fan club using standard office ballpoints? Highly suspicious!"
+              },
+              "who": "gossip-nam",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "md-prapai",
+          "believed": {
+            "next": "hall-quiet",
+            "reply": {
+              "say": {
+                "th": "ฉันเชื่อว่าคุณคงไม่โง่เขียนชื่อตัวเองตั้งสามสิบแปดใบหรอกค่ะ แต่ต้องหาตัวคนเขียนให้เจอ",
+                "en": "Nobody is silly enough to write their own name thirty-eight times. Find who did."
+              },
+              "who": "md-prapai",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 3
+            }
+          },
+          "doubted": {
+            "next": "oat-booth",
+            "reply": {
+              "say": {
+                "th": "คุณเป็นคนถือกล่องไว้ข้างเวทีนะคะ ถ้าไม่พิสูจน์ให้ชัด ฉันต้องบันทึกเรื่องนี้",
+                "en": "You stood beside the drum all night. Prove it or I log it."
+              },
+              "who": "md-prapai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "alibi": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "blue-ticket",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ฉลากลายมือปริศนา",
+            "en": "Ticket in unknown hand"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กระดาษฉีกจากสมุดบัญชีเก่า เขียนชื่อคุณตัวบรรจง มุมกระดาษมีรอยพับสามทบเหมือนกันหมด และมีกลิ่นแป้งเย็นอ่อนๆ",
+            "en": "Torn from an old notebook, your name written carefully in tiny neat script, folded three times, faint scent of cooling powder"
+          },
+          "as": "paper",
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "ballot-audit",
+      "name": {
+        "th": "กองฉลากสามสิบแปดใบ",
+        "en": "Thirty-eight slips"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างเวที คุณวันวิสา หัวหน้าอนันต์ โอ๊ต และน้ำ มุงดูฉลากสามสิบแปดใบบนโต๊ะกลม",
+            "en": "Offstage, Wanwisa, Anan, Oat, and Nam gather around the pile of thirty-eight slips."
+          },
+          "stage": {
+            "cut": "blinds",
+            "music": "mystery",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(หน้าจ๋อย) ผมสารภาพก็ได้... ตอนสองทุ่มผมวางกล่องไว้หน้าห้องแม่บ้านยี่สิบนาทีเพื่อไปช่วยขนน้ำแข็ง",
+            "en": "(hangs his head) Confessing: at eight I left the box outside the cleaner’s room for twenty minutes to haul ice."
+          },
+          "who": "ally-oat",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อเย็นพี่เพิ่งบอกผมว่า \"{lie}\" ...แล้วพอล้วงกล่องก็เจอชื่อตัวเองสามสิบแปดใบเลยครับ!",
+            "en": "Earlier you told me \"{lie}\"... then you reached in and pulled thirty-eight copies of your own name!"
+          },
+          "who": "ally-oat",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบใบฉลากขึ้นมาเพ่ง) เดี๋ยวนะครับ ลายมือตัวเล็กๆ ม้วนหัวกลมแบบนี้... ผมเคยเห็นในสมุดเซ็นเวรทำความสะอาดชั้นสิบสองครับ",
+            "en": "(squints at a slip) Wait... tiny neat letters with round loops... I’ve seen this hand in the floor-12 cleaning log."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              },
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองไปยังมุมห้องที่ป้าแดงกำลังก้มเก็บเศษริบบิ้นเงียบๆ) ป้าแดงเหรอคะ... ทำไมป้าแดงถึงอยากให้คุณได้สกู๊ตเตอร์ขนาดนั้น",
+            "en": "(glances toward the corner where Auntie Daeng quietly sweeps ribbon) Auntie Daeng? Why would she want you to win so badly?"
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกแว่นขยายส่องรอยหมึกสีน้ำเงินอีกที) ไม่ใช่แค่สามสิบแปดใบนะคะ ดูขอบกระดาษสิ มีคำว่า 'ปีที่ 3' จางๆ ด้วย!",
+            "en": "(raises her magnifier again) Not just thirty-eight slips—look at the corner, faintly pencilled 'Year 3'!"
+          },
+          "who": "gossip-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "left"
+              },
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขมวดคิ้วมองฉลากในมือ) ปีที่ 3... แปลว่าสองปีก่อนก็คนเดียวกันเหรอ",
+            "en": "(frowns at the slip) Year 3... meaning the last two years were the same person?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำจดจ่อจะเดินไปซักป้าแดงทันที ส่วนอนันต์เสนอให้เช็กสมุดเวรกับกล้องวงจรปิดก่อน",
+          "en": "Nam wants to confront Daeng immediately; Anan suggests checking the cleaning log first."
+        },
+        "options": [
+          {
+            "id": "stop-nam-check-log",
+            "label": {
+              "th": "อย่ารุมป้าแกเลย เดี๋ยวฉันไปดูสมุดเซ็นเวรกับหัวหน้าอนันต์ก่อน",
+              "en": "Don’t crowd her. Let me check the cleaning log with Anan first"
+            },
+            "next": "fork-logbook",
+            "reply": {
+              "say": {
+                "th": "ดีครับ ถ้ารีบไปถามกลางห้องจัดเลี้ยง ป้าแดงคงตกใจแย่",
+                "en": "Good call. Questioning her in the ballroom would frighten her."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 3,
+              "alibi": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "talk-daeng-soft",
+            "label": {
+              "th": "ฉันเดินไปช่วยป้าแดงเก็บของหลังห้องเอง คุยกันเงียบๆ สองคน",
+              "en": "I’ll go help Auntie Daeng clear cups backstage and talk quietly"
+            },
+            "next": "fork-backstage",
+            "reply": {
+              "say": {
+                "th": "ดีค่ะ ฉันจะช่วยดึงคุณน้ำไว้ตรงนี้ก่อน สิบนาทีนะคะ",
+                "en": "Good. I’ll keep Nam busy here. Ten minutes."
+              },
+              "who": "boss-wanna",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "check-nam-motive",
+            "label": {
+              "th": "เดี๋ยวนะ น้ำ พกแว่นขยายมางานเลี้ยงทำไม หรือน้ำเองที่อยากได้สกู๊ตเตอร์",
+              "en": "Hold on, Nam—why bring a magnifier to a banquet? Are you eyeing that scooter?"
+            },
+            "next": "fork-logbook",
+            "reply": {
+              "say": {
+                "th": "(หน้าแดง) ก็บ้านฉันอยู่ในซอยลึก! เดินตากแดดทุกเช้า แต่ฉันไม่โกงใครแน่นอนค่ะ!",
+                "en": "(blushes) My lane is two kilometres deep! I walk in the sun daily—but I’d never cheat!"
+              },
+              "who": "gossip-nam",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "alibi": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "nam-glass",
+          "asset": "prop.magnifier",
+          "name": {
+            "th": "แว่นขยายของคุณน้ำ",
+            "en": "Nam’s magnifier"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ส่องดูรอยพับบนฉลากทั้ง 38 ใบ มีรอยนิ้วมือเปื้อนผงซักฟอกอ่อนๆ กับวันที่เขียนจางๆ ที่ขอบหลัง: 'ปีที่ 3'",
+            "en": "Under the lens, faint detergent dust and tiny pencil notes on the back edge: 'Year 3'"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-logbook",
+      "name": {
+        "th": "สมุดเวรชั้นสิบสอง",
+        "en": "The cleaning log"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ในห้องเก็บของข้างห้องคาราโอเกะ หัวหน้าอนันต์เปิดสมุดเซ็นเวรเก่าสามปีก่อน ลายมือตรงกับฉลากทุกตัวอักษร",
+            "en": "In the service alcove by the karaoke room, Anan opens the three-year-old cleaning log. Every loop matches the tickets."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกไปหน้าวันที่ 12 พฤศจิกายน สามปีก่อน) ดูหมายเหตุตรงนี้สิครับ 'ลื่นล้มหน้าล็อบบี้ ยาตกหมด น้องแผนกไอทีช่วยเก็บจนเปียกทั้งตัว แล้วนั่งแท็กซี่ไปซื้อยาใหม่ให้ ไม่ยอมรับเงินคืน'",
+            "en": "(turns to November 12, three years ago) Look at this margin note: 'Slipped in lobby, pills scattered. Young staff got soaked picking up every one and rode by taxi to replace them, refused repayment.'"
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นิ่งไป ค่อยๆ นึกออก) ...คืนฝนตกวันศุกร์ที่ฉันต้องใส่เสื้อเปียกกลับบ้าน... ฉันลืมไปแล้วนะเนี่ย",
+            "en": "(slowly remembers) ...That pouring Friday I rode home soaked... I completely forgot."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณลืม แต่ป้าแดงจดไว้ทุกปีเลยครับ ดูหน้าหลังสิ มีรายชื่อรางวัลที่ป้าลุ้นให้คุณได้ทุกปีเลย",
+            "en": "You forgot. Auntie Daeng kept a note every year. Look at the back page—every prize she wished you would win."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณเพิ่งจำคืนฝนตกนั้นได้ อนันต์ปิดสมุดลงอย่างเบามือ",
+          "en": "That rainy night rushes back. Anan closes the log gently."
+        },
+        "options": [
+          {
+            "id": "go-find-daeng",
+            "label": {
+              "th": "ไปหาป้าแดงกันเถอะ อย่าให้ป้าโดนใครดุเด็ดขาด",
+              "en": "Let’s find Auntie Daeng—nobody is scolding her tonight"
+            },
+            "next": "kitchen-whisper",
+            "reply": {
+              "say": {
+                "th": "ผมเดินไปด้วยครับ เรื่องนี้ต้องจบให้สวยที่สุด",
+                "en": "Right behind you. Let’s end this properly."
+              },
+              "who": "boss-anan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-log-proof",
+            "label": {
+              "th": "พกสมุดเวรไปด้วย เผื่อคุณประไพขอดูหลักฐาน แต่จะขอคุยกับป้าแดงก่อน",
+              "en": "Bring the log in case Prapai demands proof, after I speak with Daeng first"
+            },
+            "next": "kitchen-whisper",
+            "reply": {
+              "say": {
+                "th": "รอบคอบดีครับ ทั้งความจริงทั้งน้ำใจไม่ตกหล่น",
+                "en": "Careful and kind. Both truth and grace covered."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2,
+              "grace": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "take-blame-myself",
+            "label": {
+              "th": "หรือฉันจะยอมรับผิดแทนป้าแกไปเลยดี ป้าจะได้ไม่โดนตำหนิเรื่องงาน",
+              "en": "What if I take the blame myself so her job isn’t put at risk?"
+            },
+            "next": "kitchen-whisper",
+            "reply": {
+              "say": {
+                "th": "ใจหล่อมากครับ แต่คุณประไพกับคุณวันวิสาไม่ได้ใจร้ายขนาดนั้น คุยความจริงเถอะ",
+                "en": "Noble, but Prapai and Wanwisa aren’t cruel. Try the truth first."
+              },
+              "who": "boss-anan",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cleaning-log",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเซ็นเวรสามปีก่อน",
+            "en": "Three-year-old logbook"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้านหลังสมุดเขียนว่า: 'ปีแรกได้หม้อทอดขอให้กินของร้อน ปีสองได้ทีวีขอให้หายเหงา ปีสามขอให้ได้รถขี่กลับบ้านไม่ต้องตากฝน'",
+            "en": "Back page: 'Year 1 fryer for hot meals. Year 2 TV so you aren’t lonely. Year 3 a ride home out of the rain.'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-whisper",
+      "name": {
+        "th": "หน้าห้องเก็บแก้ว",
+        "en": "Outside the pantry"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับหัวหน้าอนันต์เดินเลาะหลังม่านมาเจอป้าแดงกำลังพับถุงพลาสติกเงียบๆ อยู่ข้างรถเข็นทำความสะอาด",
+            "en": "You and Anan slip behind the curtain to find Auntie Daeng quietly folding bags beside her cleaning cart."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักมือเมื่อเห็นสมุดเวรในมืออนันต์) คุณ... ป้าขอโทษนะ ป้าแค่อยากให้คุณได้สกู๊ตเตอร์ขี่กลับบ้าน ไม่ต้องเปียกฝนเหมือนคืนนั้น",
+            "en": "(freezes at sight of the logbook) I’m sorry... I only wanted you riding home dry, never soaked like that night."
+          },
+          "who": "cleaner-daeng",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "cleaner-daeng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าแดงไม่ต้องขอโทษเลย ฉันจำคืนฝนตกนั้นได้แล้ว และขอบคุณที่ป้าจำกันได้มาตั้งสามปี",
+            "en": "Don’t apologize, Auntie Daeng. I remember that rainy night—and thank you for remembering me for three years."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาหยี) แต่ปีหน้าไม่ต้องเขียนสามสิบแปดใบแล้วนะครับป้า เขียนใบเดียวพอ เดี๋ยวผมช่วยลุ้น",
+            "en": "(smiles warmly) Next year just write one slip, Auntie—not thirty-eight. I’ll cheer with you."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "left"
+              },
+              {
+                "who": "cleaner-daeng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "daeng-talk"
+      }
+    },
+    {
+      "id": "fork-backstage",
+      "name": {
+        "th": "หลังม่านเก็บแก้ว",
+        "en": "Behind the curtain"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังฉากห้องคาราโอเกะ ป้าแดงกำลังพับถุงพลาสติกอย่างเงียบๆ มือเธอชะงักเมื่อเห็นคุณถือฉลากสีขาวเดินเข้ามา",
+            "en": "Behind the karaoke curtain, Auntie Daeng folds plastic bags quietly. Her hands freeze when she sees the white slip in yours."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบเช็ดมือกับผ้ากันเปื้อน เสียงสั่น) คุณ... ป้าขอโทษนะ ป้าแค่เขียนใส่ไปไม่กี่ใบเอง ไม่นึกว่าจะเทกล่องออกมาดู ป้าไม่ให้คุณเดือดร้อนนะ เดี๋ยวป้าเดินไปบอกคุณประไพเอง",
+            "en": "(wipes hands on apron, voice shaking) I’m sorry... I only meant to slip a few in. Never thought they’d dump the box. Don’t get in trouble—I’ll go tell Khun Prapai myself."
+          },
+          "who": "cleaner-daeng",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "cleaner-daeng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวก่อนป้าแดง ไม่ต้องไปไหน... ทำไมป้าถึงเขียนชื่อฉันตั้งสามปีล่ะ",
+            "en": "Wait, Auntie Daeng, stay... why did you put my name in for three years?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินๆ น้ำตาคลอ) คุณจำไม่ได้เหรอ คืนฝนตกสามปีก่อนที่ป้าล้มหน้าล็อบบี้ ยาความดันป้ากลิ้งเต็มพื้น ทุกคนเดินข้ามหมด มีแต่คุณที่นั่งตากเสื้อเปียกช่วยเก็บทุกเม็ด แล้วนั่งรถไปซื้อใหม่ให้ป้า",
+            "en": "(shy smile, eyes brimming) Don’t you remember? Rainy night three years back—I fell in the lobby, blood-pressure pills everywhere. Everyone walked past. You sat in a wet shirt picking up every pill and rode with me to replace them."
+          },
+          "who": "cleaner-daeng",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าแดงก้มมองถุงยาในกระเป๋าผ้ากันเปื้อน กลัวว่าจะทำให้คุณเสียชื่อเสียง",
+          "en": "Daeng stares at her apron pocket, terrified she ruined your night."
+        },
+        "options": [
+          {
+            "id": "hug-memory",
+            "label": {
+              "th": "ฉันจำได้แล้วป้า... แต่วันนี้ป้าห้ามโทษตัวเองนะ ขอบคุณที่จำกันได้มาตั้งสามปี",
+              "en": "I remember now... don’t blame yourself tonight. Thank you for remembering for three years"
+            },
+            "next": "pantry-tea",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาไหลพราก ยิ้มกว้าง) ป้าแค่อยากเห็นคุณได้ขี่รถดีๆ กลับบ้าน ไม่ต้องเดินตากฝนอีก",
+                "en": "(tears spilling, beaming) I just wanted you riding home dry, never walking in the rain again."
+              },
+              "who": "cleaner-daeng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-how-many",
+            "label": {
+              "th": "ว่าแต่ปีแรกกับปีที่สอง ป้าก็แอบหย่อนให้ด้วยใช่ไหมเนี่ย",
+              "en": "Wait—did you stuff the box years one and two as well?"
+            },
+            "next": "pantry-tea",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเขิน) ปีแรกใส่สิบใบ ปีสองใส่ยี่สิบ ปีนี้กลัวไม่โดนเลยใส่สามสิบแปดใบจ้ะ",
+                "en": "(sheepish laugh) Ten in year one, twenty in year two—this year I panicked and wrote thirty-eight."
+              },
+              "who": "cleaner-daeng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 2,
+              "alibi": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "plan-gentle-truth",
+            "label": {
+              "th": "ไม่ต้องกลัวนะ เดี๋ยวเราไปคุยกับคุณประไพด้วยกัน ไม่มีใครว่าป้าแน่นอน",
+              "en": "Don’t worry. We’ll talk to Prapai together—nobody’s scolding you"
+            },
+            "next": "pantry-tea",
+            "reply": {
+              "say": {
+                "th": "ป้าขอเก็บขวดให้เรียบร้อยก่อนนะ จะได้ไม่เสียมารยาท",
+                "en": "Let me tidy these bottles first so I look proper."
+              },
+              "who": "cleaner-daeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2,
+              "grace": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "apron-pen",
+          "asset": "prop.pill-bottle",
+          "name": {
+            "th": "ปากกาน้ำเงินกับตลับยา",
+            "en": "Blue pen and pill case"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ปากกาลูกลื่นหัวเล็กเสียบคู่ตลับยาความดัน มีใบเสร็จร้านยาเมื่อสามปีก่อนพับเก็บไว้ข้างใน",
+            "en": "Fine blue pen clipped to a pill case holding a folded three-year-old pharmacy receipt"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "pantry-tea",
+      "name": {
+        "th": "น้ำอุ่นหลังเวที",
+        "en": "Warm tea backstage"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรินน้ำอุ่นให้ป้าแดงหนึ่งแก้ว เธอกอดแก้วไว้ด้วยมือที่ยังอุ่นจากงานกวาดถู",
+            "en": "You pour Auntie Daeng a warm cup of tea. She wraps both hands around it."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนคุณช่วยเก็บยาคืนนั้น ป้าไม่มีเงินทอนให้คุณเลย คุณบอกว่าไม่เป็นไร ขอแค่ป้ากินยาครบก็พอ ป้าจำคำนั้นทุกวัน",
+            "en": "That night you refused the taxi money and said just take your pills on time. I remembered every day."
+          },
+          "who": "cleaner-daeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cleaner-daeng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเบาๆ) แล้วกินยาครบทุกวันหรือเปล่าล่ะป้า",
+            "en": "(smiles softly) And have you been taking them on time?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครบทุกเม็ดจ้ะ หมอยังชมเลยว่าความดันป้าดีขึ้นเยอะ",
+            "en": "Every single one, dear. Doctor says my pressure is great now."
+          },
+          "who": "cleaner-daeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "daeng-talk"
+      }
+    },
+    {
+      "id": "daeng-talk",
+      "name": {
+        "th": "สกู๊ตเตอร์ไฟฟ้าคันเดียว",
+        "en": "One electric scooter"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณวันวิสากับคุณประไพเดินเข้ามาหลังฉากเงียบๆ ได้ยินเรื่องคืนฝนตกครบทุกคำ",
+            "en": "Wanwisa and Prapai step quietly behind the curtain, having caught every word of the rainy night."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนนิ่งไปนาน ก่อนถอนหายใจยิ้มๆ) สิบแปดปีที่ฉันจัดงานปีใหม่มา ไม่เคยเจอคดีโกงฉลากที่ฟังแล้วอยากร้องไห้แบบนี้เลยค่ะ",
+            "en": "(stands still a long beat, then exhales with a smile) Eighteen years of New Year raffles, and I’ve never heard a rigging case that made me want to cry."
+          },
+          "who": "md-prapai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "md-prapai",
+                "spot": "left"
+              },
+              {
+                "who": "cleaner-daeng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดอกทำหน้าดุแต่ตามีรอยยิ้ม) กฎคือกฎค่ะ จับใหม่ต้องจับใหม่... แต่ฉันขอถามนิดนึง ทำไมป้าแดงไม่มีชื่อในกล่องฉลากเลยคะ",
+            "en": "(folds arms sternly, eyes smiling) Rules are rules—we must redraw. One question first: why wasn’t Auntie Daeng’s own name in the box?"
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเป็นแม่บ้านจ้างช่วงจ้ะ ไม่ใช่พนักงานประจำ ป้าแค่มาช่วยกวาดก็ดีใจแล้ว",
+            "en": "I’m outsourced cleaning staff, dear. Not on the company list. Happy just to sweep up."
+          },
+          "who": "cleaner-daeng",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้าวเข้ามาข้างป้าแดง) แต่ทุกเช้าที่พวกเรามาถึง โต๊ะสะอาด กาแฟพร้อม น้ำแข็งเต็ม ล้วนฝีมือป้าแดงกับทีมแม่บ้านนะครับ",
+            "en": "(steps beside Daeng) Yet every morning our desks are clean and coffee ready because of Auntie Daeng and her team."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "left"
+              },
+              {
+                "who": "cleaner-daeng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แอบโผล่หน้ามาจากหลังม่าน) ผมเตรียมกระดาษฉลากใหม่ไว้ครบแล้วครับ ถ้าเพิ่มชื่อพี่ๆ แม่บ้านด้วย ใช้เวลาสองนาทีเสร็จ!",
+            "en": "(peeks through the curtain) Blank slips ready! Adding the cleaning team takes two minutes flat!"
+          },
+          "who": "ally-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห้องจัดเลี้ยงข้างนอกเริ่มนับถอยหลังสิบห้านาที คุณประไพหันมาถามความเห็นคุณในฐานะพิธีกร",
+          "en": "Out in the ballroom the fifteen-minute timer winds down. Prapai asks your call as MC."
+        },
+        "options": [
+          {
+            "id": "put-daeng-in-box",
+            "label": {
+              "th": "จับใหม่แบบยุติธรรม แต่ขอใส่ชื่อป้าแดงและพี่ๆ แม่บ้าน รปภ. ลงกล่องด้วย!",
+              "en": "Redraw fairly—and add Auntie Daeng plus all cleaners and guards to the box!"
+            },
+            "next": "ticket-pocket",
+            "reply": {
+              "say": {
+                "th": "(ดีดนิ้ว) อนุมัติเดี๋ยวนี้เลยค่ะ! งบโบนัสผู้อำนวยการฉันสมทบสกู๊ตเตอร์อีกคันด้วย!",
+                "en": "(snaps fingers) Approved on the spot! My director budget adds a second scooter too!"
+              },
+              "who": "boss-wanna",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 4,
+              "alibi": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "give-nam-chance",
+            "label": {
+              "th": "เอาฉลากซ้ำออกให้หมด เหลือคนละใบ แล้วให้น้ำเป็นคนจับรางวัลเอง!",
+              "en": "Clear duplicates, leave one per person, and let Nam draw the winner!"
+            },
+            "next": "exit-rain",
+            "reply": {
+              "say": {
+                "th": "โปร่งใสที่สุดในประวัติศาสตร์บริษัทค่ะ โอ๊ต เตรียมดรัมโรลรอบใหม่!",
+                "en": "Most transparent draw in company history. Oat, queue a fresh drumroll!"
+              },
+              "who": "md-prapai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "protect-daeng-story",
+            "label": {
+              "th": "อย่าประกาศชื่อป้าแดง บอกข้างนอกแค่ว่าเครื่องพิมพ์ค้าง แล้วจับใหม่เงียบๆ",
+              "en": "Don’t name Daeng—tell everyone the printer jammed duplicates and redraw"
+            },
+            "next": "ticket-pocket",
+            "reply": {
+              "say": {
+                "th": "(บีบมือคุณแน่น) ขอบใจนะลูก... ขอบใจจริงๆ",
+                "en": "(squeezes your hand tightly) Thank you, dear... truly."
+              },
+              "who": "cleaner-daeng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 3,
+              "alibi": 1
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "md-prapai",
+          "believed": {
+            "next": "ticket-pocket",
+            "reply": {
+              "say": {
+                "th": "ฉันภูมิใจที่ให้คุณถือไมค์คืนนี้นะคะ ขึ้นเวทีกันเถอะ",
+                "en": "Proud I handed you the mic tonight. Back onstage."
+              },
+              "who": "md-prapai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 2,
+              "grace": 2
+            }
+          },
+          "doubted": {
+            "next": "exit-rain",
+            "reply": {
+              "say": {
+                "th": "ตกลงค่ะ แต่คราวนี้ให้ฝ่ายจัดซื้อตรวจกล่องต่อหน้าทุกคนก่อนจับนะคะ",
+                "en": "Agreed—and Procurement inspects the box live first."
+              },
+              "who": "md-prapai",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "redraw-stage",
+      "name": {
+        "th": "จับใหม่ต่อหน้าทุกคน",
+        "en": "The live redraw"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเวทีเปิดสว่าง น้ำส่องแว่นขยายตรวจกล่องฉลากใหม่ทุกใบต่อหน้าคนทั้งห้อง โอ๊ตเตรียมกดปุ่มซาวด์ด้วยมือสั่นๆ",
+            "en": "Stage lights blaze. Nam inspects every slip in the fresh box with her magnifier as Oat hovers over the soundboard."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "21:35 น. · จับรางวัลใหญ่รอบใหม่",
+              "en": "9:35 PM · Fresh Grand Draw"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรวจสอบแล้วค่ะ! หนึ่งคนหนึ่งใบ ไม่มีซ้ำ ไม่มีลายมือแอบแฝง! จับได้ค่ะ!",
+            "en": "Audited! One ticket per person, zero duplicates! Ready to draw!"
+          },
+          "who": "gossip-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับไมค์อีกตัว) และปีนี้บริษัทขอเพิ่มชื่อพี่ๆ แม่บ้านกับรปภ. ที่ดูแลตึกเรามาตลอดปีลงกล่องด้วยค่ะ",
+            "en": "(smiles into a second mic) And tonight we’re adding the cleaners and guards who care for our building all year."
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-nam",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เชิญล้วงเลยครับ! รอบนี้ผมกดปุ่มแตรถูกอันแน่นอน!",
+            "en": "Reach in! I promise I’ll hit the fanfare button this time!"
+          },
+          "who": "ally-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างให้คนทั้งห้อง) เอาล่ะค่ะ รอบนี้โปร่งใสที่สุดในประวัติศาสตร์สิบแปดปี ใครพร้อมลุ้นแล้วปรบมือดังๆ ค่ะ!",
+            "en": "(beams at the ballroom) Most transparent draw in eighteen years. Let’s hear a hand!"
+          },
+          "who": "md-prapai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "md-prapai",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูต้นไม้พลาสติกขึ้นเชียร์จากโต๊ะหน้า) ลุ้นยิ่งกว่าบอลศิษย์เก่าอีกครับ!",
+            "en": "(lifts the plastic plant from the front table) Tenser than alumni football!"
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มให้คุณ) ไม่ว่าจะจับได้ชื่อใคร คืนนี้บริษัทเราชนะตั้งแต่เปิดกล่องแล้วค่ะ",
+            "en": "(smiles at you) Whoever’s name comes out, this company already won the moment we opened that box."
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "right"
+              },
+              {
+                "who": "boss-anan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดหายใจลึกก่อนยื่นมือลงกล่องใส) โอเค... คราวนี้ขอให้ได้ชื่อใครก็ได้ที่ไม่ใช่ฉัน!",
+            "en": "(takes a deep breath reaching into the clear box) Okay... anybody’s name except mine!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือคุณอยู่ในกล่องฉลากใหม่ เหลืออีกเสี้ยววินาทีก่อนเปิดชื่อผู้ชนะตัวจริง",
+          "en": "Your hand reaches into the fresh drum. One heartbeat before the real winner."
+        },
+        "options": [
+          {
+            "id": "let-daeng-draw",
+            "label": {
+              "th": "ขอเชิญป้าแดงขึ้นมาเป็นคนจับรางวัลใหญ่คืนนี้แทนฉันได้ไหม!",
+              "en": "Invite Auntie Daeng onstage to draw tonight’s grand prize instead of me!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เดินขึ้นมาอย่างเขินๆ ท่ามกลางเสียงปรบมือ) ป้าจับจริงนะ... อ้าว ได้ชื่อคุณน้ำ ฝ่ายจัดซื้อจ้ะ!",
+                "en": "(walks up shyly to thunderous applause) Reaching in... oh! It’s Khun Nam from Procurement!"
+              },
+              "who": "cleaner-daeng",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "draw-cleanly",
+            "label": {
+              "th": "ล้วงขึ้นมาหนึ่งใบแล้วโชว์กล้องชัดๆ ให้ทั้งห้องอ่านพร้อมกัน!",
+              "en": "Pull one slip and hold it straight to the camera for everyone to read!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "บนจอยักษ์ขึ้นลายมือชัดเจน โอ๊ตกดเสียงแตรฟันแฟร์ถูกปุ่มจนได้!",
+                "en": "Clear handwriting fills the screen. Oat nails the fanfare button at last!"
+              }
+            },
+            "change": {
+              "alibi": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "keep-ticket-souvenir",
+            "label": {
+              "th": "ขอเก็บฉลากลายมือป้าแดงหนึ่งใบไว้ในกระเป๋าตังค์ก่อนจับใหม่",
+              "en": "Tuck one of Auntie Daeng’s handwritten slips into your wallet before drawing"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มพยักหน้า) ใบนั้นมีค่ากว่าสกู๊ตเตอร์อีกครับ",
+                "en": "(nods with a smile) Worth more than any scooter."
+              },
+              "who": "boss-anan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 3,
+              "alibi": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "step-off-quiet",
+            "label": {
+              "th": "วางไมค์ลงเงียบๆ ให้คุณประไพจับใหม่แทน แล้วเดินลงเวที",
+              "en": "Set the mic down quietly so Prapai can redraw, and step offstage"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(รับไมค์เงียบๆ) ขอบคุณที่สละสิทธิ์ค่ะ จับใหม่กันเลย",
+                "en": "(takes the mic quietly) Thank you for stepping aside. Redrawing now."
+              },
+              "who": "md-prapai",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": -4,
+              "alibi": -4
+            },
+            "tone": "silent"
+          }
+        ],
+        "say": {
+          "to": "gossip-nam",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "รอบนี้ยุติธรรมร้อยเปอร์เซ็นต์ค่ะ! ขอโทษที่เมื่อกี้สงสัยคุณแรงไปหน่อยนะคะ",
+                "en": "One hundred percent fair! Sorry I came in so hot earlier."
+              },
+              "who": "gossip-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวขอส่องแว่นขยายใบนี้ด้วยนะคะ... โอเค ผ่านค่ะ!",
+                "en": "Let me put the magnifier on this one too... okay, certified!"
+              },
+              "who": "gossip-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "fresh-box",
+          "asset": "prop.ballot-box",
+          "name": {
+            "th": "กล่องฉลากใสใบใหม่",
+            "en": "Fresh clear ballot box"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "คราวนี้มีชื่อครบทุกแผนก รวมทั้งแม่บ้านและรปภ. เขียนด้วยปากกาหลากสี",
+            "en": "Every department represented now, cleaners and guards included, in every colour of ink"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "hall-quiet",
+      "name": {
+        "th": "มุมโต๊ะอาหาร",
+        "en": "Banquet table"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ลงจากเวทีมาพักตรงโต๊ะกลม บนโต๊ะมีต้นไม้พลาสติกของหัวหน้าอนันต์ผูกโบว์ปีใหม่วางอยู่ เสียงซุบซิบจากโต๊ะข้างๆ ลอยมาเป็นระยะ",
+            "en": "Stepping offstage to a round table, you spot Anan’s plastic plant wearing a New Year bow. Whispers ripple from nearby tables."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ใจเย็นๆ ครับ ผมช่วยดูลายมือให้ เอาฉลากมากางข้างเวทีกัน สามสิบแปดใบนี้เขียนตั้งใจเกินกว่าคนโกงทั่วไปครับ",
+            "en": "Stay calm. Let’s lay those slips out offstage. Thirty-eight neat slips—too careful for a regular cheat."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแก้วน้ำส้มตามมา) ลายมือนี้ฉันคุ้นตาค่ะ เหมือนเคยเห็นบนป้ายหน้าห้องแม่บ้าน",
+            "en": "(walks over with orange juice) I recognize this hand—seen it on notes outside the cleaning closet."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "right"
+              },
+              {
+                "who": "boss-anan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเป็นคนในห้องแม่บ้านจริง ทำไมเขาต้องอยากให้ฉันได้รางวัลใหญ่ขนาดนี้",
+            "en": "If it’s someone from cleaning, why on earth would they want me to win?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไปดูฉลากทั้งสามสิบแปดใบให้ชัดก่อนค่ะ เผื่อมีคำตอบซ่อนอยู่",
+            "en": "Let’s inspect all thirty-eight slips closely first. The answer may be right on them."
+          },
+          "who": "boss-wanna",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ballot-audit"
+      }
+    },
+    {
+      "id": "oat-booth",
+      "name": {
+        "th": "โต๊ะซาวด์ของโอ๊ต",
+        "en": "Oat’s soundboard"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างโต๊ะซาวด์ โอ๊ตกำลังแปะโพสต์อิตสีแดงไว้บนปุ่มแตรเศร้าว่า 'ห้ามกด' เหงื่อซึมเต็มหน้าผาก",
+            "en": "At the soundboard, Oat slaps a red note over the sad trombone: 'DO NOT PRESS', sweating bullets."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ครับ ผมนึกอะไรออกแล้วเรื่องกล่องฉลากตอนสองทุ่ม มาตรงโต๊ะข้างเวทีด่วนเลย!",
+            "en": "Wait—I just remembered something about the raffle box at eight! Come offstage!"
+          },
+          "who": "ally-oat",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินตามมาพร้อมแว่นขยาย) ไม่ต้องหนีเลยนะคะ ทั้งพิธีกรทั้งคนเปิดซาวด์ ฉันขอฟังด้วยค่ะ!",
+            "en": "(marches up with her magnifier) Don’t run—MC and sound guy, I’m listening too!"
+          },
+          "who": "gossip-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "right"
+              },
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ballot-audit"
+      }
+    },
+    {
+      "id": "exit-rain",
+      "name": {
+        "th": "ลมหนาวหน้าห้อง",
+        "en": "Cool air outside"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนกลับขึ้นเวที ลมหนาวปลายปีพัดผ่านประตูโรงแรม โอ๊ตรีบวิ่งถือกล่องฉลากใสใบใหม่มาส่ง",
+            "en": "Before returning onstage, winter air drifts through the doors as Oat jogs up with a brand-new clear box."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนชื่อใหม่ครบทุกแผนกแล้วครับ รอบนี้ผมเฝ้ากล่องไม่ห่างแม้แต่วินาทีเดียว!",
+            "en": "Fresh names for every team—I didn’t take my eyes off this box for one second!"
+          },
+          "who": "ally-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเอาชื่อป้าแดงกับทีมแม่บ้านใส่เพิ่มตามที่คุณวันวิสาอนุมัติแล้วนะครับ ทุกใบพับเท่ากันเป๊ะ",
+            "en": "Added Auntie Daeng and the cleaning crew per Wanwisa’s sign-off—every slip folded identically."
+          },
+          "who": "boss-anan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "right"
+              },
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "scooter-check"
+      }
+    },
+    {
+      "id": "ticket-pocket",
+      "name": {
+        "th": "ใบฉลากในกระเป๋า",
+        "en": "Ticket in pocket"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณพับฉลากลายมือป้าแดงเก็บหนึ่งใบ กระดาษแผ่นเล็กในกระเป๋าเสื้อยังอุ่นอยู่ ป้าแดงยืนจัดผ้าปูโต๊ะอยู่ไกลๆ",
+            "en": "You fold one of Daeng’s neat blue-ink slips into your pocket. It feels warm as Daeng straightens tablecloths nearby."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับไมค์) พร้อมขึ้นเวทีรอบสองไหมคะ พิธีกร คราวนี้ทั้งห้องจะได้เห็นของจริง",
+            "en": "(smiles with a mic) Ready for round two, MC? Let’s show the room how it’s done."
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมแล้ว แต่ขอเปลี่ยนลำดับนิดนึงนะ คืนนี้คนจับรางวัลไม่ควรเป็นฉันคนเดียว",
+            "en": "Ready—with one small tweak. I shouldn’t be the only one drawing tonight."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "scooter-check"
+      }
+    },
+    {
+      "id": "scooter-check",
+      "name": {
+        "th": "สกู๊ตเตอร์ข้างเวที",
+        "en": "Scooter by the stage"
+      },
+      "backdrop": "backdrop.hotel-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างบันไดเวที สกู๊ตเตอร์ไฟฟ้าคันสีขาวผูกโบว์แดงจอดรอเจ้าของ โอ๊ตเช็ดแฮนด์จนเงาวับ",
+            "en": "By the stage steps, the white electric scooter waits under a red bow as Oat polishes the handlebars."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลูบแฮนด์เบาๆ อย่างเผลอตัว ก่อนรีบชักมือกลับ) มะ...ไม่ได้อยากได้ขนาดนั้นหรอกค่ะ แค่ตรวจคุณภาพสินค้าตามหน้าที่จัดซื้อ!",
+            "en": "(strokes the grip absentmindedly, then snatches her hand back) N-not that I want it! Just Procurement quality inspection!"
+          },
+          "who": "gossip-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ) เอาล่ะค่ะ ครบสิบห้านาทีแล้ว ขึ้นเวทีจับใหม่ต่อหน้าทุกคนได้เลย!",
+            "en": "(chuckles) Fifteen minutes up. Back onstage for the redraw!"
+          },
+          "who": "md-prapai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "md-prapai",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินผ่านหลังเวทีพร้อมไม้กวาด ยิ้มให้คุณเบาๆ) สู้ๆ นะลูก คืนนี้คุณเป็นพิธีกรเก่งที่สุดเลย",
+            "en": "(passes backstage with her broom, smiling softly) Go on, dear. You’re the best MC tonight."
+          },
+          "who": "cleaner-daeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cleaner-daeng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตอบ) ป้าแดง อย่าเพิ่งไปไหนนะ ยืนดูอยู่ตรงข้างเวทีนี่แหละ",
+            "en": "(smiles back) Don’t leave yet, Auntie Daeng. Stay right by the wing and watch."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "redraw-stage"
+      }
+    }
+  ],
+  "genre": "s04-office-startup",
+  "cover": {
+    "who": "md-prapai",
+    "backdrop": "backdrop.hotel-lobby"
+  },
+  "follows": {
+    "story": "s04-wfh-beach-boss-same-flight",
+    "title": {
+      "th": "ทำงานจากหาด",
+      "en": "Working from the Beach"
+    },
+    "part": 5,
+    "openings": [
+      {
+        "ending": "next-week",
+        "title": {
+          "th": "อาทิตย์หน้า",
+          "en": "Next Week"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "กลับจากทะเลพร้อมรองเท้าแตะเปื้อนทราย คุณวันวิสาประกาศตัดตารางงานเลี้ยงปีใหม่เหลือแค่วงข้าวกับจับฉลาก รางวัลใหญ่มีชิ้นเดียวคือสกู๊ตเตอร์ไฟฟ้า",
+              "en": "Back from the sea with sandy sandals, Wanwisa trimmed the New Year party down to dinner and one raffle. Grand prize: a single electric scooter."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "same-sunset",
+        "title": {
+          "th": "ออฟฟิศริมหาด",
+          "en": "The Office on the Beach"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากทริปทะเลของทั้งบริษัท งบงานปีใหม่เลยเหลือพอแค่ห้องจัดเลี้ยงโรงแรมกับสกู๊ตเตอร์ไฟฟ้าหนึ่งคัน และทุกคนลงมติให้คุณเป็นพิธีกรอีกปี",
+              "en": "After the whole firm’s beach trip, the New Year budget stretched only to a ballroom and one electric scooter. Everyone voted you MC again."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "chairman-shower",
+        "title": {
+          "th": "ท่านประธานก็อาบน้ำ",
+          "en": "The Chairman’s in the Shower"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ท่านประธานบริจาคสกู๊ตเตอร์ไฟฟ้าเป็นรางวัลใหญ่แลกกับการที่ไม่มีใครพูดถึงกางเกงลายสับปะรดอีก แล้วส่งไมค์พิธีกรใส่มือคุณ",
+              "en": "The chairman donated an electric scooter so nobody would mention his pineapple trunks again, and handed you the MC mic."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "hat-overboard",
+        "title": {
+          "th": "หุ่นไล่กาดีเด่น",
+          "en": "Scarecrow of the Year"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณวันวิสากลับมาทำงานพร้อมรอยยิ้มแปลกใหม่และหมวกใบใหญ่ที่แขวนไว้หลังเก้าอี้ คืนงานปีใหม่เธอให้คุณเป็นพิธีกรจับรางวัลใหญ่",
+              "en": "Wanwisa returned with a new smile and a giant hat hung on her chair. At the New Year banquet she put you onstage to draw the grand prize."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "efficient-rest",
+        "title": {
+          "th": "พักผ่อนเสร็จสิ้น",
+          "en": "Holiday Completed"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ทุกคนกลับมานั่งโต๊ะเดิมหลังพักร้อนสั้นๆ งานปีใหม่จัดอย่างเรียบง่ายในโรงแรม และคุณก็ขึ้นเวทีจับฉลากเป็นปีที่สามติดต่อกัน",
+              "en": "Everyone returned to their desks after the brief break. The New Year party is modest, and you take the raffle mic for a third year running."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "quiet",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "งานเลี้ยงปีใหม่บริษัท ห้องจัดเลี้ยงเต็มไปด้วยเสียงหัวเราะ คุณถือไมค์ล้วงกล่องรางวัลใหญ่เป็นปีที่สามติดกัน",
+              "en": "Company New Year banquet. The ballroom buzzes as you reach into the grand-prize drum for the third year running."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "thirty-eighth-ticket",
+      "title": {
+        "th": "ใบที่สามสิบแปด",
+        "en": "Ticket Thirty-Eight"
+      },
+      "text": {
+        "th": "คืนนั้นคุณไม่ได้สกู๊ตเตอร์ คุณน้ำได้ไปขี่เข้าซอย ส่วนคุณวันวิสาจับอีกคันให้ป้าแดงจนป้าแดงตกใจต้องให้หัวหน้าอนันต์สอนขี่ในลานจอดรถ คุณเก็บฉลากลายมือป้าแดงหนึ่งใบไว้หลังบัตรพนักงาน เช้าวันจันทร์ป้าแดงเดินมาวางขนมกล้วยร้อนๆ บนโต๊ะคุณ 'อันนี้ไม่ต้องจับฉลากนะลูก ป้าให้เลย'",
+        "en": "Nam wins the scooter for her deep lane, and Wanwisa’s bonus scooter goes to Auntie Daeng, whom Anan coaches around the car park. You tuck one of Daeng’s handwritten tickets behind your staff badge. Monday morning she sets warm banana cake on your desk: 'No raffle for this one, dear. Just yours.'"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ขี่ง่ายกว่าไม้ถูพื้นอีกนะลูก เดี๋ยวป้าแวะซื้อน้ำเต้าหู้มาฝากทุกเช้าเลย",
+            "en": "Steers easier than a mop, dear! I’ll bring you warm soy milk every morning."
+          },
+          "who": "cleaner-daeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "cleaner-daeng",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มถือรองเท้าแตะ) บริษัทเรามีเรื่องดีๆ เยอะกว่าที่ฉันเคยเห็นจากห้องผู้บริหารนะคะ",
+            "en": "(smiles holding her sandals) This company has far more good in it than I ever saw from the corner office."
+          },
+          "who": "boss-wanna",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-wanna",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["put-daeng-in-box", "keep-ticket-souvenir"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "everyone-in-the-box",
+      "title": {
+        "th": "กล่องที่มีชื่อทุกคน",
+        "en": "A Box With Every Name"
+      },
+      "text": {
+        "th": "ตั้งแต่วันนั้น งานปีใหม่บริษัทเปลี่ยนกฎใหม่ข้อเดียว ใครทำงานใต้หลังคาเดียวกันมีสิทธิ์ลุ้นรางวัลเท่ากันหมด ป้าแดงขึ้นมาจับรางวัลให้คุณน้ำทั้งน้ำตาแห่งความดีใจ แล้วทั้งห้องลุกขึ้นปรบมือให้ป้าแดงนานกว่าตอนแจกโบนัสเสียอีก",
+        "en": "From that night on, the New Year raffle keeps one rule: everyone under the same roof gets a ticket. Daeng draws Nam’s name onstage, and the ballroom applauds Auntie Daeng longer than it ever applauded the bonus speech."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กอดสกู๊ตเตอร์แน่น) ขอบคุณป้าแดงนะคะ! พรุ่งนี้เช้าฉันไม่ต้องเดินตากแดดแล้ว!",
+            "en": "(hugs the scooter) Thank you, Auntie Daeng! No more walking in the sun tomorrow!"
+          },
+          "who": "gossip-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "left"
+              },
+              {
+                "who": "cleaner-daeng",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีหน้าคุณเป็นพิธีกรอีกปีนะคะ แต่ห้ามจับได้ชื่อตัวเองแล้วนะ!",
+            "en": "You’re MC again next year—just stop drawing your own name!"
+          },
+          "who": "md-prapai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "md-prapai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["let-daeng-draw"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "nam-auditor",
+      "title": {
+        "th": "ผู้ตรวจฉลากแห่งชาติ",
+        "en": "Certified Ballot Auditor"
+      },
+      "text": {
+        "th": "การจับใหม่ผ่านไปอย่างขาวสะอาดจนคุณน้ำประทับใจ เธอออกใบรับรองความโปร่งใสติดตราจัดซื้อให้คุณ แถมคุณยังดันจับได้รางวัลปลอบใจเป็นหม้อหุงข้าวอีกใบจนทั้งห้องหัวเราะลั่นว่าดวงคุณแข็งจริงไม่พึ่งใคร",
+        "en": "The redraw is so spotless that Nam issues you a stamped Procurement Integrity Certificate. Then you genuinely draw yourself a consolation rice cooker anyway, convincing the whole room your luck needs no help."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ส่องแว่นขยายดูใบหม้อหุงข้าว) ...ลายมือโอ๊ตครับ เอ๊ย ลายมือโอ๊ตค่ะ แปลว่าคุณดวงแข็งจริง ยอมแพ้เลย!",
+            "en": "(checks the rice-cooker slip under her lens) ...Oat’s handwriting. Your luck really is supernatural. I surrender!"
+          },
+          "who": "gossip-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-nam",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เย่! คราวนี้ผมกดแตรฟันแฟร์ถูกปุ่มด้วย!",
+            "en": "Yes! And I nailed the fanfare button!"
+          },
+          "who": "ally-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "fanfare"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["draw-cleanly"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "printer-jam-legend",
+      "title": {
+        "th": "คดีเครื่องพิมพ์ค้าง",
+        "en": "The Printer-Jam Legend"
+      },
+      "text": {
+        "th": "คุณปิดบังเรื่องป้าแดงไว้เนียนกริบ ทั้งบริษัทเชื่อว่าเครื่องพิมพ์ค้างจนพิมพ์ชื่อคุณออกมาสามสิบแปดใบ โอ๊ตโดนส่งไปอบรมการใช้เครื่องพิมพ์ใหม่ ส่วนคุณกับป้าแดงมีรหัสลับยิ้มให้กันหน้าลิฟต์ทุกเช้า",
+        "en": "You cover smoothly for Daeng. The whole firm blames a jammed office printer, Oat gets sent to printer-maintenance training, and you and Daeng share a quiet smile by the lift every morning."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "แต่ผมเขียนมือทุกใบนะพี่... ช่างเถอะ เพื่อป้าแดงผมยอมไปอบรมเครื่องพิมพ์ก็ได้!",
+            "en": "Wait, I wrote them by hand... oh well, for Auntie Daeng I’ll take printer class!"
+          },
+          "who": "ally-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-oat",
+                "spot": "left"
+              },
+              {
+                "who": "cleaner-daeng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวป้าซักเสื้อเชิ้ตรีดเรียบให้ทั้งคู่เลยนะลูก",
+            "en": "I’ll press both your shirts crisp as thanks!"
+          },
+          "who": "cleaner-daeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["protect-daeng-story"]
+      },
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "awkward-scooter",
+      "title": {
+        "th": "สกู๊ตเตอร์ที่ไม่มีใครกล้าขี่",
+        "en": "The Untouched Scooter"
+      },
+      "text": {
+        "th": "จับใหม่เสร็จแบบเงียบๆ คุณประไพยิ้มสุภาพแต่วางไมค์ลงเร็วกว่าทุกปี ป้าแดงก้มหน้ากวาดเศษริบบิ้นโดยไม่เงยหน้าขึ้นมองใคร ไม่มีใครรู้เรื่องคืนฝนตกเมื่อสามปีก่อน และไม่มีใครถามว่าทำไมในกล่องถึงมีฉลากสามสิบแปดใบ",
+        "en": "The redraw finishes in polite silence. Prapai sets the mic down early. Daeng sweeps ribbons without lifting her eyes. Nobody learns of the rainy night three years ago, or why thirty-eight slips bore your name."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(เดินมาตบไหล่เบาๆ) พรุ่งนี้เช้าลองแวะไปสวัสดีป้าแดงหน้าห้องเก็บของดูนะครับ ป้าแกคงดีใจ",
+            "en": "(pats your shoulder softly) Say hello to Auntie Daeng by the utility room tomorrow. It’ll mean a lot."
+          },
+          "who": "boss-anan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "boss-anan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พรุ่งนี้จะซื้อขนมไปฝากป้าแต่เช้าเลย",
+            "en": "...I’ll bring her breakfast first thing tomorrow."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.hotel-lobby"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ฉลาก",
+        "en": "ticket"
+      },
+      {
+        "th": "สกู๊ตเตอร์",
+        "en": "scooter"
+      },
+      {
+        "th": "ลายมือ",
+        "en": "handwriting"
+      },
+      {
+        "th": "ฝนตก",
+        "en": "rain"
+      },
+      {
+        "th": "ป้าแดง",
+        "en": "Auntie Daeng"
+      },
+      {
+        "th": "จับใหม่",
+        "en": "redraw"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "โกง",
+        "en": "rig"
+      },
+      {
+        "th": "ไล่ออก",
+        "en": "fired"
+      },
+      {
+        "th": "ติดคุก",
+        "en": "prison"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "thirty-eighth-ticket": {
+      "th": "เก็บฉลากลายมือป้าแดงไว้เป็นที่ระลึก หลังเพิ่มชื่อพี่ๆ แม่บ้านลงกล่อง",
+      "en": "Keep one of Daeng’s handwritten slips after adding the cleaners to the raffle"
+    },
+    "everyone-in-the-box": {
+      "th": "ให้ป้าแดงขึ้นเวทีและเปิดกล่องฉลากให้ทุกคนในตึกมีส่วนร่วม",
+      "en": "Bring Daeng onstage and include every worker in the building"
+    },
+    "nam-auditor": {
+      "th": "พิสูจน์ความบริสุทธิ์อย่างขาวสะอาดต่อหน้าฝ่ายจัดซื้อ",
+      "en": "Clear your name completely under Procurement’s microscope"
+    },
+    "printer-jam-legend": {
+      "th": "ช่วยปิดเรื่องให้ป้าแดงอย่างแนบเนียนด้วยมุกเครื่องพิมพ์ค้าง",
+      "en": "Cover gently for Daeng with the printer-jam story"
+    },
+    "awkward-scooter": {
+      "th": "จบการจับฉลากไปโดยไม่ได้เชื่อมความเข้าใจระหว่างห้องกับป้าแดง",
+      "en": "Finish the redraw without bridging the story behind the tickets"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-karaoke-bill-escape",
+    "line": {
+      "th": "งานเลี้ยงบริษัทจบแล้ว แต่เพื่อนกลุ่มเก่าชวนไปต่อร้านคาราโอเกะ จนเหลือคุณคนเดียวกับบิลหนึ่งหมื่นสองบนโต๊ะ",
+      "en": "The company banquet ends, and old friends drag you to karaoke—until you are left alone with the bill"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-oat",
+      "ask": {
+        "th": "คืนนี้งานปีใหม่แล้ว เตรียมมุกพิธีกรไว้กี่มุกครับ",
+        "en": "New Year banquet tonight. How many MC jokes did you prep?"
+      },
+      "ideas": [
+        {
+          "th": "ด้นสดตามหน้างานล้วนๆ",
+          "en": "pure live improvisation"
+        },
+        {
+          "th": "เตรียมไว้แต่คำว่าสวัสดีปีใหม่",
+          "en": "only prepared Happy New Year"
+        },
+        {
+          "th": "ภาวนาไม่ให้จับได้ชื่อตัวเอง",
+          "en": "praying I do not draw my own name"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

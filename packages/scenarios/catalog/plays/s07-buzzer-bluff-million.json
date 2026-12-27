@@ -1,0 +1,2397 @@
+{
+  "title": {
+    "th": "ปุ่มไฟล้านบาทกับคนข้างบ้าน",
+    "en": "The Million-Baht Buzzer"
+  },
+  "tagline": {
+    "th": "ตบปุ่มไฟไวเกินเหตุก่อนฟังโจทย์จบ แต่ยิ่งถามไป ทุกข้อดันเป็นเรื่องชีวิตคุณเอง",
+    "en": "You slapped the buzzer before the question ended—and every question turns out to be about your own life"
+  },
+  "synopsis": {
+    "th": "รอบชิงเกมโชว์ตอบคำถามชิงหนึ่งล้านบาท คุณเผลอตบปุ่มไฟสีแดงไวเกินเหตุตอนหัวโล่งสนิท แต่พอพิธีกรแทนอ่านคำถามต่อ ทุกข้อกลับเจาะลึกเรื่องวัยเด็กของคุณอย่างน่าขนลุก ราวกับเขานั่งอยู่บ้านข้างๆ มาทั้งชีวิต",
+    "en": "In the million-baht quiz finale, you slam the red buzzer with a blank brain. Yet every question MC Tan reads gets uncannily specific about your own childhood—as if he lived right next door."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "mc-tan",
+      "name": {
+        "th": "พิธีกรแทน สายฟ้าแลบ",
+        "en": "MC Tan Lightning"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "พิธีกรควิซโชว์ชื่อดัง สูทวิบวับ พูดไวไฟแลบ แต่แววตาเหมือนรู้จักคุณมานานกว่าที่บอก",
+        "en": "Flashy quizmaster in a sequined suit. Speaks at lightning speed, yet looks at you like an old friend"
+      },
+      "secret": {
+        "th": "คือเด็กข้างบ้านที่ย้ายออกกะทันหันเมื่อสิบปีก่อนโดยยังไม่ได้คืนหนังสือการ์ตูนเล่ม 7 ให้คุณ",
+        "en": "Was your shy childhood neighbor who moved away suddenly ten years ago still holding your comic volume 7"
+      }
+    },
+    {
+      "id": "cheer-mook",
+      "name": {
+        "th": "มุก กองเชียร์หน้าเวที",
+        "en": "Mook the Front-Row Pal"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "เพื่อนซี้ที่แบกป้ายไฟมาเชียร์แถวหน้า ส่งภาษามือมั่วซั่วทุกข้อ",
+        "en": "Your best friend waving an LED sign in row one, feeding wildly unhelpful hand signals"
+      },
+      "secret": {
+        "th": "แอบสมัครรายการนี้ให้คุณเองเพราะเห็นคุณชอบตะโกนตอบทีวีอยู่ที่บ้าน",
+        "en": "Signed you up for the show because you always yell answers at the TV"
+      }
+    },
+    {
+      "id": "prof-somchai",
+      "name": {
+        "th": "ดร.สมชาย จอมเช็กแฟกต์",
+        "en": "Dr. Somchai Fact-Check"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "กรรมการตรวจสอบความถูกต้อง นั่งหลังโต๊ะกระจกพร้อมหนังสืออ้างอิงสามตั้ง",
+        "en": "Fact-check judge behind three stacks of encyclopaedias"
+      },
+      "secret": {
+        "th": "งงหนักมากเพราะคำถามชุดสำรองวันนี้ไม่มีอยู่ในตำราเล่มไหนเลย",
+        "en": "Completely baffled because tonight’s backup cards match zero textbooks"
+      }
+    },
+    {
+      "id": "stage-nina",
+      "name": {
+        "th": "นีน่า ผู้กำกับเวที",
+        "en": "Stage Director Nina"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ถือหูฟังและคลิปรันคิว เฝ้าดูจังหวะไฟปุ่มแดงทุกเสี้ยววินาที",
+        "en": "Headset-wearing stage director tracking every millisecond of the buzzers"
+      },
+      "secret": {
+        "th": "เห็นพิธีกรแทนแอบสลับซองคำถามก่อนขึ้นเวทีห้านาที",
+        "en": "Saw MC Tan quietly swap the question envelope five minutes before air"
+      }
+    },
+    {
+      "id": "rival-boss",
+      "name": {
+        "th": "บอส แชมป์เก่าห้าสมัย",
+        "en": "Boss, Five-Time Champ"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "คู่แข่งฝั่งตรงข้าม ท่องสารานุกรมมาหกพันหน้า แต่กำลังอึ้งกับโจทย์วันนี้",
+        "en": "Rival champion who memorized six thousand pages of trivia and is now utterly lost"
+      },
+      "secret": {
+        "th": "ไม่เข้าใจว่าทำไมคำถามรอบชิงถึงถามเรื่องรองเท้าแตะข้างซ้ายหายหน้าซอยเจ็ด",
+        "en": "Cannot fathom why a million-baht final asks about a missing sandal in Soi 7"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "bluff",
+      "label": {
+        "th": "มั่วให้มีหลักการ",
+        "en": "Confident bluff"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแถคำตอบมั่วๆ จนกรรมการเคลิ้ม",
+        "en": "Rises when you bluff with total conviction"
+      }
+    },
+    {
+      "id": "memory",
+      "label": {
+        "th": "จำคนข้างบ้านได้",
+        "en": "Remembering Tan"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อปะติดปะต่อคำใบ้จนจำได้ว่าแทนคือใคร",
+        "en": "Rises when you piece together who Tan really is"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "early-buzz",
+      "name": {
+        "th": "ปุ่มไฟดังก่อนโจทย์จบ",
+        "en": "Buzzed too soon"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสปอตไลต์สาดลงโพเดียม ปุ่มไฟสีแดงตรงหน้าคุณสว่างจ้าพร้อมเสียงออดดังลั่นทั้งฮอลล์—ทั้งที่พิธีกรแทนเพิ่งอ่านโจทย์ไปแค่สี่คำ",
+            "en": "Spotlights hit your podium. Your red buzzer erupts across the hall—four words into the question."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "card": {
+              "th": "รอบชิงหนึ่งล้านบาท · ข้อที่ 1",
+              "en": "Million-Baht Final · Q1"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดอ่านการ์ด แล้วยิ้มกริ่มเหมือนรอจังหวะนี้มานาน) โอ้โห! ไวกว่าความเร็วแสงครับ! 'ในซอยเจ็ดตอนเย็น...' เชิญตอบเลยครับ ห้าวินาที!",
+            "en": "(lowers card with a knowing grin) Faster than light! 'In Soi Seven at dusk...' Five seconds—answer!"
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "mc-tan",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 20,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ฝั่งตรงข้ามชะงักตาโต) เดี๋ยวนะครับ 'ซอยเจ็ด' อะไร?! สารานุกรมหน้าไหนมีซอยเจ็ด?!",
+            "en": "(across the stage, stunned) Hold on—'Soi Seven'?! What encyclopaedia has Soi Seven?!"
+          },
+          "who": "rival-boss",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "right"
+              },
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แถวหน้าโบกป้ายไฟรัวๆ ทำปากพะงาบๆ) หมา! หมาลายจุด! บ้านรั้วฟ้า!",
+            "en": "(front row waving LED sign, mouthing wildly) Dog! Spotted dog! Blue gate!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกหนังสืออ้างอิงมือเป็นระวิง) ผมหาคำว่าซอยเจ็ดในดัชนีไม่เจอเลยครับคุณแทน...",
+            "en": "(flipping encyclopaedias frantically) 'Soi Seven' isn’t in my index at all, Tan..."
+          },
+          "who": "prof-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นาฬิกานับถอยหลัง ห้า สี่ สาม... หัวคุณเพิ่งเอะใจว่า 'ซอยเจ็ด' คือซอยบ้านตัวเองตอนเด็ก!",
+          "en": "Five, four, three... Wait—Soi Seven was YOUR childhood alley!"
+        },
+        "options": [
+          {
+            "id": "answer-dog",
+            "label": {
+              "th": "เจ้าด่างคาบรองเท้าแตะข้างซ้ายไปซ่อนใต้ต้นมะม่วงบ้านรั้วสีฟ้า!",
+              "en": "Spotted Dog stole my left flip-flop under the mango tree by the blue gate!"
+            },
+            "next": "hall-cheer",
+            "reply": {
+              "say": {
+                "th": "(กดเสียงถูกดังลั่น ฮอลล์ระเบิดเสียงปรบมือ) ถูกต้องครับ!! ตรงเผงแม้กระทั่งข้างซ้าย!",
+                "en": "(slams the chime; the hall erupts) CORRECT!! Even down to the left foot!"
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bluff-traffic",
+            "label": {
+              "th": "ในซอยเจ็ดตอนเย็น รถติดเพราะป้าขายลูกชิ้นจอดขวางหัวซอยตามหลักเศรษฐศาสตร์เมือง!",
+              "en": "At dusk in Soi 7, traffic stalls at the meatball cart per urban-economics law!"
+            },
+            "next": "hall-cheer",
+            "reply": {
+              "say": {
+                "th": "(ดันแว่นพยักหน้าขรึม) อืม... ฟังดูมีเหตุผลทางผังเมืองนะครับ อนุโลมให้ผ่าน!",
+                "en": "(pushes glasses up, impressed) Sound urban-planning logic. Point awarded!"
+              },
+              "who": "prof-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "bluff": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "ask-how-know",
+            "label": {
+              "th": "เดี๋ยวนะ คุณแทนรู้เรื่องซอยเจ็ดตอนเย็นได้ยังไง?!",
+              "en": "Wait a second—how do YOU know about Soi 7 at dusk?!"
+            },
+            "next": "hall-cheer",
+            "reply": {
+              "say": {
+                "th": "(ขยิบตาให้กล้อง) พิธีกรต้องทำการบ้านหนักครับ! ไปข้อสองเลย!",
+                "en": "(winks at camera) Good hosts do their homework! On to Question Two!"
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 2,
+              "bluff": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mc-tan",
+          "believed": {
+            "next": "hall-cheer",
+            "reply": {
+              "say": {
+                "th": "ติ๊งต้อง!! รับไปสองแสนแรกแบบงงทั้งสตูดิโอครับ!",
+                "en": "Ding-ding!! First two hundred thousand, baffling the whole studio!"
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 2,
+              "bluff": 1
+            }
+          },
+          "doubted": {
+            "next": "hall-cheer",
+            "reply": {
+              "say": {
+                "th": "ใกล้เคียงมากครับ! ดร.สมชายให้ครึ่งคะแนน ไปลุ้นข้อสองกันต่อ!",
+                "en": "So close! Half-credit from Dr. Somchai—on to Question Two!"
+              },
+              "who": "mc-tan",
+              "pose": "neutral"
+            },
+            "change": {
+              "bluff": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "red-buzzer",
+          "asset": "prop.buzzer",
+          "name": {
+            "th": "ปุ่มไฟสีแดงบนโพเดียม",
+            "en": "Glowing red buzzer"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ขอบปุ่มไฟมีสติกเกอร์เล็กๆ รูปการ์ตูนหุ่นยนต์ติดซ่อนไว้ เหมือนสติกเกอร์แถมขนมสมัยประถม",
+            "en": "Tucked along the rim is a tiny vintage robot sticker from a primary-school snack pack"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "q2-comic",
+      "name": {
+        "th": "ข้อที่ 2 · หนังสือการ์ตูนเล่ม 7",
+        "en": "Question 2 · Comic Volume 7"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเวทีเปลี่ยนเป็นสีน้ำเงิน บอสแชมป์เก่าเหงื่อแตกพลั่กเพราะความรู้หกพันหน้าเริ่มไร้ประโยชน์ พิธีกรแทนหยิบการ์ดใบที่สองขึ้นมา",
+            "en": "Stage lights turn blue. Five-time champ Boss sweats as six thousand pages of trivia prove useless. Tan draws Card Two."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "correct"
+              }
+            ],
+            "card": {
+              "th": "ข้อที่ 2 · มูลค่า 400,000 บาท",
+              "en": "Question 2 · 400,000 Baht"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อที่สองครับ! หนังสือการ์ตูนหุ่นยนต์เล่มที่เจ็ด ซึ่งมีรอยน้ำแดงหกตรงหน้าสี่สิบสอง ใครยืมไปแล้วไม่เคยเอามาคืนเป็นเวลาสิบปีเต็ม!",
+            "en": "Question Two! Robot-hero comic volume 7, red soda stain on page forty-two—who borrowed it and never returned it for ten whole years?"
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แถมทีมงานสืบมาด้วยนะครับว่าเมื่อคืนมีคนอ้างกับแม่ว่า \"{lie}\" จนมือไวขนาดนี้!",
+            "en": "Our crew even heard someone told their mum \"{lie}\" while training that fast hand!"
+          },
+          "who": "mc-tan",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดปุ่มไฟอย่างบ้าคลั่ง) ดร.สมชายครับ!! นี่มันรายการควิซหรือรายการตามหาของหาย?!",
+            "en": "(slams his buzzer frantically) Dr. Somchai!! Is this a quiz show or Lost & Found?!"
+          },
+          "who": "rival-boss",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "right"
+              },
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เกาหัวหยิบการ์ดสำรองมาส่อง) ข้างหลังการ์ดเขียนคำตอบไว้ว่า 'เด็กใส่แว่นบ้านติดกันที่ย้ายไปขอนแก่น' ...นี่คือแฟกต์อะไรครับเนี่ย",
+            "en": "(scratches his head reading the answer card) Back says 'bespectacled kid next door who moved to Khon Kaen'... what field of science is this?"
+          },
+          "who": "prof-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภาพเด็กข้างบ้านใส่แว่นที่เคยปีนรั้วมาขอยืมการ์ตูนแวบเข้ามาในหัวคุณ!",
+          "en": "A memory flashes: the quiet kid next door climbing the fence to borrow comics!"
+        },
+        "options": [
+          {
+            "id": "call-him-ton",
+            "label": {
+              "th": "ไอ้ต้น! เด็กข้างบ้านที่แม่ย้ายงานไปขอนแก่นกระทันหันก่อนปิดเทอมใหญ่!",
+              "en": "Little Ton! The kid next door whose mum transferred to Khon Kaen right before summer!"
+            },
+            "next": "fork-mook-tip",
+            "reply": {
+              "say": {
+                "th": "(นิ่งค้างไปหนึ่งวินาที ยิ้มอ่อนโยนจนลืมเสียงพิธีกร) ...จำได้ด้วยเหรอ ถูกต้องครับ!",
+                "en": "(freezes a second, studio voice dropping into quiet warmth) ...You still remember? Correct."
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bluff-library",
+            "label": {
+              "th": "ตามสถิติห้องสมุดแห่งชาติ หนังสือเล่ม 7 หายบ่อยที่สุดเพราะเป็นเล่มรวมร่างหุ่นยนต์!",
+              "en": "Per National Library stats, volume 7 vanishes most because that’s when the mecha combines!"
+            },
+            "next": "fork-somchai-index",
+            "reply": {
+              "say": {
+                "th": "อันนั้นผมเถียงไม่ได้จริงๆ เล่ม 7 แม่งโคตรมันส์!",
+                "en": "Can’t even argue—volume 7 really was peak!"
+              },
+              "who": "rival-boss",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "tease-stain",
+            "label": {
+              "th": "น้ำแดงหน้าสี่สิบสองฉันไม่ได้ทำหก คนยืมนั่นแหละที่ทำหกแล้วกลัวฉันดุเลยหนีไป!",
+              "en": "I didn’t spill that soda on page 42—the borrower spilled it and fled!"
+            },
+            "next": "fork-mook-tip",
+            "reply": {
+              "say": {
+                "th": "(หน้าแดงจนไฟสตูดิโอยังกลบไม่มิด) คะ...คือวันนั้นมันตกใจเสียงฟ้าร้องจริงๆ ครับ!",
+                "en": "(blushes right through stage makeup) I-it was thunder! I jumped!"
+              },
+              "who": "mc-tan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "memory": 3,
+              "bluff": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mc-tan",
+          "believed": {
+            "next": "fork-mook-tip",
+            "reply": {
+              "say": {
+                "th": "(อมยิ้มจนแทบกลั้นไม่อยู่) สี่แสนบาทเข้ากระเป๋าครับ! พักโฆษณาสักครู่ก่อนข้อชี้ชะตา!",
+                "en": "(barely holding back a grin) Four hundred thousand! Short break before the decider!"
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-somchai-index",
+            "reply": {
+              "say": {
+                "th": "ผมยังหาที่มาของเล่ม 7 ไม่เจอ แต่พิธีกรยืนยันว่าถูกครับ! พักโฆษณาก่อน!",
+                "en": "Still can’t cite volume 7, yet the host certifies it! Commercial break!"
+              },
+              "who": "prof-somchai",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "bluff": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "judge-stack",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "แฟ้มคำถามของ ดร.สมชาย",
+            "en": "Dr. Somchai’s question sheet"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "โจทย์เดิมเรื่องประวัติศาสตร์โรมันถูกขีดฆ่า แล้วแปะโพสต์อิตลายมือแทนเขียนว่า 'ขอโทษครับอาจารย์ คืนนี้ขอถามเรื่องสำคัญหน่อย'",
+            "en": "Roman history questions crossed out, sticky note from Tan: 'Sorry Prof, need to ask something important tonight'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "backstage-break",
+      "name": {
+        "th": "พักเบรกหลังเวที",
+        "en": "Commercial break backstage"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ตัดเข้าโฆษณาก่อนข้อสุดท้ายหนึ่งล้านบาท นีน่าผู้กำกับเวทีเดินถือแก้วน้ำมาหามุกกับคุณข้างฉาก",
+            "en": "Ad break before the million-baht final question. Director Nina brings water to you and Mook in the wing."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "พักโฆษณา · ก่อนข้อสุดท้าย 1,000,000 บาท",
+              "en": "Ad Break · Before the 1M Question"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) พี่แทนแอบสลับซองคำถามก่อนขึ้นเวทีห้านาทีค่ะ ฉันเกือบสั่งคัตแล้ว แต่เห็นแววตาพี่เขาจริงจังมาก",
+            "en": "(whispers) Tan swapped the envelope five minutes before air. I nearly cut the feed, except he looked dead serious."
+          },
+          "who": "stage-nina",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "stage-nina",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เขย่าไหล่คุณตื่นเต้น) เดี๋ยวนะ! พิธีกรแทนคนดังคือ 'ไอ้ต้น' ข้างบ้านตอนป.หกจริงเหรอ! นี่มันพล็อตซีรีส์ชัดๆ!",
+            "en": "(shakes your shoulder) Hold on! Celebrity MC Tan is Little Ton from next door?! This is a TV drama!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "right"
+              },
+              {
+                "who": "stage-nina",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินกอดอกเข้ามาด้วยหน้าเครียดจัด) ขอคุยด้วยหน่อยครับ! ตกลงรายการนี้ล็อกสคริปต์ให้คุณหรือเปล่า ทำไมมีแต่เรื่องซอยเจ็ด!",
+            "en": "(marches up scowling) Talk to me! Is this rigged for you? Why is every question about Soi 7?!"
+          },
+          "who": "rival-boss",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บอสกำลังจะไปฟ้อง ดร.สมชาย ส่วนคุณเห็นแทนยืนเปิดกระเป๋าสูทหยิบหนังสือเก่าๆ ออกมาคนเดียวอีกฝั่ง",
+          "en": "Boss is about to complain to Dr. Somchai, while across the wing Tan pulls an old comic from his suit bag."
+        },
+        "options": [
+          {
+            "id": "walk-to-tan",
+            "label": {
+              "th": "ฝากมุกคุยกับบอสก่อน แล้วเดินไปหาแทนตรงหลังฉากเงียบๆ",
+              "en": "Leave Mook to calm Boss and walk quietly over to Tan"
+            },
+            "next": "fork-tan",
+            "reply": {
+              "say": {
+                "th": "ไว้ใจได้เลย! เดี๋ยวฉันชวนบอสแข่งท่องชื่อจังหวัดเจ็ดสิบเจ็ดจังหวัดถ่วงเวลาให้!",
+                "en": "On it! I’ll challenge Boss to name all 77 provinces backwards!"
+              },
+              "who": "cheer-mook",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "calm-boss-fair",
+            "label": {
+              "th": "คุยกับบอสตรงๆ เลยว่าข้อสุดท้ายขอให้ใช้คำถามกลางของ ดร.สมชาย แข่งกันแฟร์ๆ!",
+              "en": "Tell Boss straight: ask Dr. Somchai to use a fair general question for the final!"
+            },
+            "next": "fork-boss",
+            "reply": {
+              "say": {
+                "th": "(ชะงักแล้วพยักหน้าอย่างให้เกียรติ) พูดแบบนี้ค่อยสมเป็นคู่ชิงหน่อยครับ ตกลง!",
+                "en": "(pauses, nodding with respect) Now that’s a worthy finalist. Deal!"
+              },
+              "who": "rival-boss",
+              "pose": "neutral"
+            },
+            "change": {
+              "bluff": 2,
+              "memory": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "tease-boss-soi",
+            "label": {
+              "th": "ใครจะไปล็อกได้ ก็ฉันท่องประวัติศาสตร์ซอยเจ็ดมาสิบปี นายพลาดเองที่ไม่อ่าน!",
+              "en": "How is it rigged? I studied Soi 7 history for ten years—your fault for skipping it!"
+            },
+            "next": "fork-boss",
+            "reply": {
+              "say": {
+                "th": "(ขมวดคิ้วจริงจัง) ...ซอยเจ็ดมีหนังสือประวัติศาสตร์ด้วยเหรอครับ ชื่อสำนักพิมพ์อะไร!",
+                "en": "(frowns dead serious) ...There’s a Soi 7 history book? Which publisher?!"
+              },
+              "who": "rival-boss",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bluff": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tan-comic",
+          "asset": "prop.diary",
+          "name": {
+            "th": "หนังสือการ์ตูนหุ่นยนต์เล่ม 7",
+            "en": "Robot comic volume 7"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ห่อปกพลาสติกใสอย่างดี ด้านในหน้าสี่สิบสองมีรอยน้ำแดงจางๆ กับกระดาษโน้ตเขียนไว้ว่า 'ขอโทษที่ไม่ได้บอกลา'",
+            "en": "Wrapped neatly in plastic. Faint soda stain on page 42 beside a note: 'Sorry I never said goodbye'"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fork-tan",
+      "name": {
+        "th": "เล่ม 7 ที่ห่อปกใส",
+        "en": "Wrapped in plastic"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังฉากมืดสลัว แทนถอดสูทวิบวับพาดเก้าอี้ เหลือแค่เสื้อเชิ้ตธรรมดา ดูเหมือนเด็กข้างบ้านเมื่อสิบปีก่อนขึ้นมาทันที",
+            "en": "In the dim wing, Tan hangs up his sequined jacket. In a plain shirt, he suddenly looks just like the boy next door."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นหนังสือการ์ตูนห่อปกใสให้) โทษทีนะที่ป่วนรายการ... เช้าวันนั้นพ่อต้องขนของออกตอนตีสี่ บ้านแกยังปิดไฟอยู่เลย ฉันไม่กล้ากดกริ่ง",
+            "en": "(holds out the plastic-wrapped comic) Sorry for hijacking the quiz... Dad loaded the truck at four AM. Your house was dark and I didn’t dare ring the bell."
+          },
+          "who": "mc-tan",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับหนังสือมาลูบปกใสเบาๆ) ห่อปกไว้ดีขนาดนี้... แล้วหน้าสี่สิบสองยังอยู่ครบไหม",
+            "en": "(strokes the neat plastic cover) You kept it this clean... is page forty-two still there?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ) อยู่ครบ รอยน้ำแดงก็ยังอยู่ครบ พอเห็นชื่อแกในใบสมัครเมื่อเช้า ฉันนึกไม่ออกว่าจะทักยังไงดี เลยแอบเขียนการ์ดสองข้อแรกเองเลย",
+            "en": "(laughs softly) Still there, soda stain and all. Saw your name on the roster this morning, panicked on how to say hi, and wrote the first two cards."
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นีน่าส่งสัญญาณเหลือหนึ่งนาทีก่อนข้อสุดท้ายหนึ่งล้านบาท",
+          "en": "Nina signals one minute to the million-baht final."
+        },
+        "options": [
+          {
+            "id": "fair-final-together",
+            "label": {
+              "th": "คืนเล่ม 7 มาก็คุ้มกว่าหนึ่งล้านแล้ว ข้อสุดท้ายให้ ดร.สมชายเลือกโจทย์แฟร์ๆ ให้บอสด้วยนะ",
+              "en": "Getting volume 7 back beats a million. Let Somchai pick a fair final for Boss too"
+            },
+            "next": "alley-memory",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างเหมือนตอนสิบสอง) ตกลง! และหลังจบรายการ ไปกินก๋วยเตี๋ยวปากซอยเจ็ดกันนะ ฉันเลี้ยงเอง",
+                "en": "(grins like a twelve-year-old) Deal! And after wrap, noodles at Soi 7—my treat."
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "ask-hint-q3",
+            "label": {
+              "th": "แล้วข้อสุดท้ายยังเป็นเรื่องซอยเจ็ดอยู่ไหม บอกมาเลยนะพิธีกร!",
+              "en": "Is the final question still Soi 7? Spill it, host!"
+            },
+            "next": "alley-memory",
+            "reply": {
+              "say": {
+                "th": "ไม่แล้ว! ถ้าถามอีกข้อ ดร.สมชายคงเอาสารานุกรมทุ่มฉันแน่ แต่ฉันเชียร์แกสุดใจเลยนะ",
+                "en": "Nope! One more Soi 7 question and Somchai throws an encyclopaedia at me. Still rooting for you!"
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2,
+              "memory": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "borrow-note",
+            "label": {
+              "th": "งั้นฉันเก็บโน้ตในหน้าสี่สิบสองไว้ แล้วให้เล่ม 7 แทนยืมต่ออีกสิบปี",
+              "en": "Keep the note from page 42 and lend Tan volume 7 for ten more years"
+            },
+            "next": "alley-memory",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงนิดๆ) รอบนี้จะไม่หายไปไหนแล้ว สัญญาเลย",
+                "en": "(eyes misting) Won’t vanish this time. Promise."
+              },
+              "who": "mc-tan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 4
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fork-boss",
+      "name": {
+        "th": "โต๊ะกรรมการหลังฉาก",
+        "en": "At the judge’s desk"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ดร.สมชายกำลังเปิดซองคำถามข้อสุดท้ายที่เป็นซองปิดผนึกสีทอง บอสยืนกอดอกดูอยู่ข้างๆ",
+            "en": "Dr. Somchai breaks the gold seal on the genuine final envelope as Boss watches closely."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสุดท้ายนี้เป็นซองมาตรฐานจากกองบรรณาธิการครับ ไม่มีซอยเจ็ด ไม่มีหมาลายจุดแน่นอน!",
+            "en": "Official sealed envelope from the editors. Zero Soi 7, zero spotted dogs!"
+          },
+          "who": "prof-somchai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              },
+              {
+                "who": "rival-boss",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้าพอใจ) ดีครับ! แต่พูดก็พูดนะ ผมอิจฉาคุณนิดนึงที่มีพิธีกรดังแอบเขียนคำถามให้ขนาดนี้ เขาเป็นเพื่อนเก่าคุณใช่ไหม",
+            "en": "(nods satisfied) Good! Though honestly, I’m a bit envious a famous host remembers you like that. Old friend?"
+          },
+          "who": "rival-boss",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือการ์ตูนเล่ม 7 ผ่านหน้าโต๊ะ) อ้าว พี่แทนฝากเล่มนี้ไว้ให้คุณค่ะ บอกว่า 'คืนช้าไปสิบปี ขอโทษนะ'",
+            "en": "(passes holding comic volume 7) Oh—Tan asked me to hand you this. Said 'Ten years late, sorry.'"
+          },
+          "who": "stage-nina",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "stage-nina",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณถือเล่ม 7 อยู่ในมือ พร้อมเข้าสู่ข้อสุดท้ายที่แฟร์ร้อยเปอร์เซ็นต์",
+          "en": "Volume 7 in hand, heading into a completely fair final question."
+        },
+        "options": [
+          {
+            "id": "nod-to-tan",
+            "label": {
+              "th": "หันไปชูเล่ม 7 ให้แทนจากไกลๆ แล้วพร้อมลุยข้อสุดท้ายกับบอส",
+              "en": "Hold volume 7 up across the wing to Tan, ready to face Boss fair and square"
+            },
+            "next": "buzzer-check",
+            "reply": {
+              "say": {
+                "th": "มาครับ! ข้อสุดท้ายวัดกันด้วยสมองล้วนๆ!",
+                "en": "Let’s go! Pure trivia for the million!"
+              },
+              "who": "rival-boss",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 3,
+              "bluff": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "psych-boss",
+            "label": {
+              "th": "ขอบคุณนะบอส แต่อย่าประมาทล่ะ ความไวปุ่มไฟฉันยังไม่ได้เอาจริงเลย!",
+              "en": "Thanks Boss—just watch out, my buzzer hand hasn’t even warmed up!"
+            },
+            "next": "buzzer-check",
+            "reply": {
+              "say": {
+                "th": "(ยืดนิ้วมือกร๊อบแกร๊บ) ใครไวกว่าได้ไปเลยครับหนึ่งล้าน!",
+                "en": "(cracks knuckles) Fastest hand takes the million!"
+              },
+              "who": "rival-boss",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-mook-lucky",
+            "label": {
+              "th": "ฝากมุกถือเล่ม 7 ไว้ก่อน เดี๋ยวขอขึ้นไปกดปุ่มสู้ตาย!",
+              "en": "Hand volume 7 to Mook for luck and march back to the podium!"
+            },
+            "next": "buzzer-check",
+            "reply": {
+              "say": {
+                "th": "สู้ตายแก! ได้ล้านแล้วแบ่งค่าป้ายไฟให้ฉันด้วย!",
+                "en": "Crush it! Split my LED-sign expenses when you win!"
+              },
+              "who": "cheer-mook",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2,
+              "memory": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3-prep",
+      "name": {
+        "th": "กลับขึ้นโพเดียม",
+        "en": "Back at the podium"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟทั้งฮอลล์หรี่ลงเหลือแค่ลำแสงสองลำส่องลงบนปุ่มไฟสีแดงของคุณกับบอส แทนใส่สูทกลับขึ้นเวทีพร้อมรอยยิ้มใหม่ที่ดูสบายใจกว่าเดิมเยอะ",
+            "en": "The hall dims to two beams on the red buzzers. Tan returns in his sequined jacket, smiling easier than all night."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "ข้อตัดสิน · มูลค่า 1,000,000 บาท",
+              "en": "Final Question · 1,000,000 Baht"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาล่ะครับ! ข้อตัดสินหนึ่งล้านบาท ซองปิดผนึกจาก ดร.สมชายโดยตรง! วางมือบนปุ่มไฟครับ!",
+            "en": "Here we go! One million baht, sealed directly by Dr. Somchai! Hands over buzzers!"
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระแอม) คำถามมาตรฐานครับ: ดาวเคราะห์ดวงใดในระบบสุริยะที่หมุนรอบตัวเองตามเข็มนาฬิกาต่างจากโลก—",
+            "en": "(clears throat) Standard question: which planet in our solar system rotates clockwise, opposite to Earth—"
+          },
+          "who": "prof-somchai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือคุณกับมือบอสขยับพร้อมกัน แต่คุณตบปุ่มไฟสีแดงดังปังก่อนครึ่งเสี้ยววินาที!",
+            "en": "Both hands lunge, and yours slaps the red buzzer half a blink first!"
+          },
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปุ่มไฟของคุณสว่างจ้าทั้งฮอลล์ ทั้งห้องเงียบกริบ คุณจำได้หรือกำลังจะมั่วอย่างมีหลักการ?!",
+          "en": "Your buzzer blazes across the silent hall. Do you know it, or do you bluff like a pro?!"
+        },
+        "options": [
+          {
+            "id": "answer-venus",
+            "label": {
+              "th": "ดาวศุกร์! หมุนสวนทางกับชาวบ้าน เหมือนคนข้างบ้านที่หายไปสิบปีแล้วกลับมาทางทีวี!",
+              "en": "Venus! Spinning backwards—just like a neighbor who disappears ten years and returns on TV!"
+            },
+            "next": "final-chime",
+            "reply": {
+              "say": {
+                "th": "(ตาโตแล้วทุบโต๊ะ) ถูกต้องครับ!! ดาวศุกร์!! ชัดเจน ไร้ข้อกังขา หนึ่งล้านบาทครับ!!",
+                "en": "(eyes wide, slaps desk) CORRECT!! Venus!! Undeniable—ONE MILLION BAHT!!"
+              },
+              "who": "prof-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "memory",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "answer-venus-plain",
+            "label": {
+              "th": "ดาวศุกร์! หมุนตามเข็มนาฬิกา พระอาทิตย์ขึ้นทางทิศตะวันตก!",
+              "en": "Venus! Rotates clockwise—the sun rises in the west!"
+            },
+            "next": "final-chime",
+            "reply": {
+              "say": {
+                "th": "ถูกต้องครับ!! แม่นยำทุกข้อมูล หนึ่งล้านบาทเป็นของคุณ!!",
+                "en": "Correct!! Textbook precision—one million baht is yours!!"
+              },
+              "who": "prof-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "memory": 2,
+              "bluff": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bluff-pluto",
+            "label": {
+              "th": "ดาวพฤหัส—เอ๊ย ดาวยูเรนัสที่กลิ้งตะแคงข้างมาตลอดชีวิตเพราะมันอินดี้!",
+              "en": "Jupiter—no, Uranus, rolling sideways its whole life out of sheer indie spirit!"
+            },
+            "next": "final-chime",
+            "reply": {
+              "say": {
+                "th": "(เปิดตำราดูอย่างเคร่งเครียด) อืม... ยูเรนัสเอียง 98 องศา ถือว่าหมุนย้อนเหมือนกัน! อนุโลมถูกทางเทคนิคครับ!",
+                "en": "(checks textbook) Hmm... Uranus tilts 98 degrees—technically retrograde! Point stands!"
+              },
+              "who": "prof-somchai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bluff": 4
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "blank-brain",
+            "label": {
+              "th": "เอ่อ... ดาวเสาร์! เพราะมีวงแหวนบังเลยหมุนผิดด้าน!",
+              "en": "Uh... Saturn! The rings got in the way so it spun backwards!"
+            },
+            "next": "final-chime",
+            "reply": {
+              "say": {
+                "th": "(กดปุ่มรีบาวด์ทันที) ดาวศุกร์ครับ ดร.สมชาย!",
+                "en": "(slams rebound buzzer) Venus, Dr. Somchai!"
+              },
+              "who": "rival-boss",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": -3,
+              "memory": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "prof-somchai",
+          "believed": {
+            "next": "final-chime",
+            "reply": {
+              "say": {
+                "th": "คำอธิบายของคุณเป๊ะกว่าตำราผมอีกครับ ยินดีด้วย!",
+                "en": "Sharper than my own textbook. Congratulations!"
+              },
+              "who": "prof-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2,
+              "memory": 2
+            }
+          },
+          "doubted": {
+            "next": "final-chime",
+            "reply": {
+              "say": {
+                "th": "คำตอบผิดครับ แต่การตบปุ่มไฟของคุณไวที่สุดในรอบห้าปีของรายการนี้!",
+                "en": "Wrong answer—yet the fastest buzzer hand in five years of this show!"
+              },
+              "who": "prof-somchai",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "bluff": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "mook-sign",
+          "asset": "prop.megaphone",
+          "name": {
+            "th": "ป้ายไฟกับโทรโข่งของมุก",
+            "en": "Mook’s LED sign and megaphone"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ป้ายไฟเขียนว่า 'กดก่อนคิดทีหลัง!' ด้านหลังมุกจดคำว่า 'ดาวศุกร์' ไว้ตั้งแต่ตอนอ่านติวบนรถเมล์",
+            "en": "Sign reads 'Buzz first, think later!'—on the back Mook scribbled 'Venus' during the bus ride"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "hall-cheer",
+      "name": {
+        "th": "เสียงเชียร์แถวหน้า",
+        "en": "Front-row cheers"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "มุกโบกป้ายไฟจนแทบหลุดมือ คนดูทั้งฮอลล์ส่งเสียงลุ้นข้อสอง ไฟสปอตไลต์สาดผ่านปุ่มไฟสีแดงที่ยังอุ่นอยู่",
+            "en": "Mook waves her LED sign wildly as the crowd roars for Question Two and spotlights sweep the warm red buzzer."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไวมากแก! กดปุ่มไฟเหมือนตอนแย่งกดบัตรคอนเสิร์ตเลย! แต่เดี๋ยวนะ... พิธีกรแทนมองแกแปลกๆ ตั้งแต่ตอนซ้อมแล้วนะ",
+            "en": "Lightning reflexes! Just like grabbing concert tickets! Wait—Tan has been eyeing you weirdly since rehearsal."
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หรี่ตามองพิธีกรที่ยืนจัดสูทกลางเวที) ...แววตาเขาคุ้นเหมือนเคยเห็นที่ไหนมาก่อน",
+            "en": "(squints at the host straightening his suit) ...Those eyes look weirdly familiar."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เตรียมเข้าข้อสองในห้าวินาทีค่ะ ไฟเปลี่ยนสีได้เลย!",
+            "en": "Five seconds to Question Two—cue blue lights!"
+          },
+          "who": "stage-nina",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "stage-nina",
+                "spot": "right"
+              },
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(บ่นเบาๆ จากโพเดียมฝั่งตรงข้าม) ซอยเจ็ดอยู่จังหวัดไหนวะเนี่ย ทำไมผมจำไม่ได้!",
+            "en": "(mutters from the opposite podium) What province is Soi 7 even in?!"
+          },
+          "who": "rival-boss",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "q2-comic"
+      }
+    },
+    {
+      "id": "fork-mook-tip",
+      "name": {
+        "th": "ซุบซิบแถวหน้า",
+        "en": "Front-row whisper"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงเพลงพักโฆษณาดังขึ้น มุกวิ่งปรี่มาเกาะขอบเวทีพร้อมโบกป้ายไฟใส่หน้าคุณอย่างตื่นเต้น",
+            "en": "Commercial music kicks in. Mook rushes the stage edge, waving her glowing sign excitedly."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้ย!! ตกลงพี่แทนคือเด็กใส่แว่นบ้านรั้วฟ้าจริงดิ! ตอนนั้นแกยังบ่นอยู่เลยว่าเล่ม 7 หาย!",
+            "en": "Wait!! Celebrity Tan really is the kid from the blue-gate house?! You complained about losing volume 7 for years!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงเบาๆ หน่อยมุก ไมค์บนอกยังติดอยู่เดี๋ยวห้องคอนโทรลได้ยินหมด!",
+            "en": "Keep it down, Mook—my lapel mic’s still clipped on!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินมาปิดสวิตช์ไมค์ให้พลางยิ้มมุมปาก) ปิดให้แล้วค่ะ คุยกันให้เต็มที่เลย อีกสองนาทีค่อยไปหลังฉากนะ",
+            "en": "(clicks off your mic pack with a knowing grin) Muted now. Take a breath—backstage in two minutes."
+          },
+          "who": "stage-nina",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "stage-nina",
+                "spot": "right"
+              },
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "stage-breath"
+      },
+      "things": [
+        {
+          "id": "alley-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปถ่ายเก่าในกระเป๋ามุก",
+            "en": "Old photo in Mook’s tote"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รูปงานวันเด็กหน้าซอยเจ็ด มีเด็กสองคนถือการ์ตูนหุ่นยนต์กับหมาลายจุดนั่งยิ้มอยู่ตรงกลาง",
+            "en": "Children’s Day photo in Soi 7: two kids holding robot comics with Spotted Dog grinning between them"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-somchai-index",
+      "name": {
+        "th": "กองสารานุกรมสะเทือน",
+        "en": "Shaken encyclopaedias"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ดร.สมชายก้มหน้าพลิกดัชนีหนังสืออ้างอิงสามตั้งด้วยสีหน้าเหมือนโลกวิชาการเพิ่งถล่ม",
+            "en": "Dr. Somchai flips desperately through three encyclopaedia towers as if academia just collapsed."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผมจบปริญญาเอกด้านประวัติศาสตร์ แต่คืนนี้ต้องมาตรวจสอบรอยน้ำแดงบนหน้าสี่สิบสองของการ์ตูนหุ่นยนต์...",
+            "en": "A PhD in history, reduced to verifying a red soda stain on page 42 of a robot comic..."
+          },
+          "who": "prof-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกหน้ามาดูด้วยความข้องใจ) อาจารย์ครับ ข้อสุดท้ายต้องเป็นซองปิดผนึกนะครับ ไม่งั้นผมแพ้ซอยเจ็ดแน่!",
+            "en": "(leans in grimly) Professor, the final MUST be the sealed envelope or Soi 7 ruins my streak!"
+          },
+          "who": "rival-boss",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "right"
+              },
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับรองครับคุณบอส ซองสีทองอยู่ในมือผมแล้ว ไม่มีใครสลับได้แน่นอน",
+            "en": "Guaranteed, Boss. Gold envelope stays in my grip."
+          },
+          "who": "prof-somchai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "stage-breath"
+      },
+      "things": [
+        {
+          "id": "gold-seal",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองคำถามปิดผนึกสีทอง",
+            "en": "Gold-sealed final envelope"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ซองหนาสีทองประทับตรากองบรรณาธิการ เขียนหน้าซองว่า 'ข้อตัดสิน 1,000,000 บาท · ห้ามเปิดก่อนเวลา'",
+            "en": "Thick gold editorial envelope stamped '1,000,000 Baht Final · Do Not Open Early'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "stage-breath",
+      "name": {
+        "th": "ไฟเวทีเปลี่ยนสี",
+        "en": "Shifting stage lights"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างรอตัดโฆษณา บอสถอนหายใจยาวพลางเปิดสมุดโน้ตดูซ้ำอย่างงุนงง ส่วนทีมงานทยอยเติมน้ำให้ผู้เข้าแข่งขัน",
+            "en": "Before commercial roll, Boss sighs over his trivia notebook while crew bring water to the podiums."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["cuts"]
+          }
+        },
+        {
+          "say": {
+            "th": "ผมท่องรายชื่อกษัตริย์ยุโรปมาสามร้อยพระองค์ แต่มาแพ้หมาลายจุดซอยเจ็ดเนี่ยนะ...",
+            "en": "Three hundred European monarchs memorized, defeated by a spotted dog in Soi 7..."
+          },
+          "who": "rival-boss",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาจริงนะบอส ฉันเองก็เพิ่งจำได้เมื่อกี้เหมือนกันว่าซอยเจ็ดคือซอยบ้านตัวเอง!",
+            "en": "Honestly Boss, I only just realized Soi 7 was my own alley!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พักโฆษณาสองนาทีครับคุณผู้ชม! กลับมาลุ้นหนึ่งล้านบาทกันต่อ!",
+            "en": "Two-minute break, folks! Back for the million right after this!"
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "backstage-break"
+      }
+    },
+    {
+      "id": "buzzer-check",
+      "name": {
+        "th": "เทสต์ปุ่มไฟ",
+        "en": "Buzzer check"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "นีน่าเดินมาเช็กปุ่มไฟสีแดงทั้งสองโพเดียมให้แน่ใจว่าไม่มีใครได้เปรียบ แสงไฟสตูดิโอเริ่มหรี่ลงทีละดวง",
+            "en": "Nina tests both red buzzers to guarantee a fair final as studio lights dim one by one."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ปุ่มไฟปกติทั้งสองฝั่งค่ะ พร้อมเข้าข้อตัดสินแล้วนะ อย่าเผลอกดก่อนฟังโจทย์จบล่ะคราวนี้",
+            "en": "Both buzzers clean. Ready for the decider—maybe let him finish the sentence this time."
+          },
+          "who": "stage-nina",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "stage-nina",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วอร์มนิ้วมือเบาๆ) สัญญาว่าจะฟังให้จบอย่างน้อยครึ่งประโยค!",
+            "en": "(flexes fingers) Promise I’ll wait at least half a sentence!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนจากแถวหน้า) สู้นะแก! อย่าลืมทริกที่อ่านบนรถเมล์!",
+            "en": "(shouts from row one) Go! Remember the bus notes!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "q3-prep"
+      }
+    },
+    {
+      "id": "alley-memory",
+      "name": {
+        "th": "ซอยเจ็ดในความทรงจำ",
+        "en": "Soi 7 remembered"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงไฟสีทองสะท้อนปกพลาสติกใสของหนังสือการ์ตูนเล่ม 7 ในมือคุณ รอยน้ำแดงจางๆ ยังอยู่ตรงมุมเดิมไม่เปลี่ยน",
+            "en": "Golden stage light catches the clear plastic cover of comic volume 7 in your hands, faint soda stain untouched."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกับตัวเองเบาๆ) สิบปีแล้วยังห่อปกให้อย่างดีเลยนะต้น ทีนี้มาลุ้นล้านบาทแบบแฟร์ๆ กัน",
+            "en": "(smiles quietly) Ten years and he kept it wrapped clean. Now let’s win this million fair."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกจากข้างเวที) พร้อมแล้วเพื่อนรัก! สัญญาเลยถ้าได้ล้านจะพาไปเลี้ยงก๋วยเตี๋ยวทั้งซอย!",
+            "en": "(peeks from the wing) Ready, bestie! Win a million and we treat the whole alley to noodles!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงผ่านลำโพงเวที) เข้าประจำโพเดียมได้เลยครับ ข้อสุดท้ายมาแล้ว!",
+            "en": "(over the PA) Back to your podiums—final question coming up!"
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "q3-prep"
+      }
+    },
+    {
+      "id": "final-chime",
+      "name": {
+        "th": "เสียงกระดิ่งปิดรอบชิง",
+        "en": "Final bell"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงไฟทั้งฮอลล์สว่างวาบขึ้นพร้อมกัน นีน่าชูสัญญาณปิดเทป มุกกระโดดกอดป้ายไฟอยู่แถวหน้า",
+            "en": "House lights flood the studio at once. Nina signals wrap while Mook leaps clutching her LED sign."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดแว่นเช็ดเบาๆ) เป็นเทปที่เหนื่อยใจแต่สนุกที่สุดในรอบสิบปีของผมเลยครับ",
+            "en": "(wipes his glasses) Most exhausting and entertaining episode of my ten years here."
+          },
+          "who": "prof-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดฉากรอบชิงที่มันส์ที่สุดของปีครับ! มาดูบทสรุปคืนนี้กัน!",
+            "en": "That wraps the wildest final of the year! Let’s see how the night ends!"
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระโดดขึ้นมาเกาะขอบเวที) ไม่ว่าจะจบยังไงคืนนี้เราไปกินก๋วยเตี๋ยวกันต่อนะแก!",
+            "en": "(leaps to the stage edge) However this ends, noodles right after!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              },
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตบมือให้ทั้งยิ้ม) เป็นแมตช์ที่เดาทางไม่ได้ที่สุดตั้งแต่ผมแข่งมาเลยครับ",
+            "en": "(applauding with a grin) Most unpredictable match of my five-season streak."
+          },
+          "who": "rival-boss",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-boss",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "mc-tan",
+    "backdrop": "backdrop.game-show-stage"
+  },
+  "endings": [
+    {
+      "id": "soi-seven-noodles",
+      "title": {
+        "th": "ก๋วยเตี๋ยวปากซอยเจ็ด",
+        "en": "Noodles at Soi 7"
+      },
+      "text": {
+        "th": "โปรยกระดาษสีทองตกลงเต็มเวที คุณคว้าหนึ่งล้านบาทด้วยคำตอบที่แฟร์ที่สุด บอสจับมือยอมรับอย่างลูกผู้ชาย เที่ยงคืนวันนั้นคุณ แทน และมุกนั่งกินก๋วยเตี๋ยวร้านเดิมปากซอยเจ็ด วางหนังสือการ์ตูนเล่ม 7 ไว้กลางโต๊ะ แทนเปิดหน้าสี่สิบสองแล้วสารภาพว่าที่บ้านเขาเพิ่งซื้อเจ้าด่างรุ่นหลานมาเลี้ยงอีกตัว",
+        "en": "Gold confetti rains over the stage as you win a clean million. Boss shakes your hand with full respect. At midnight you, Tan, and Mook eat noodles at the old Soi 7 stall with comic volume 7 between the bowls—and Tan confesses he just adopted a spotted puppy."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(วางชามก๋วยเตี๋ยวลง) ทีนี้ไม่ต้องออกรายการทีวีเพื่อทักกันแล้วนะ บ้านใหม่ฉันอยู่ห่างจากแกแค่สามป้ายรถเมล์",
+            "en": "(sets down a noodle bowl) No need for primetime TV to say hi now—my new place is three bus stops away."
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวๆ จ่ายค่าก๋วยเตี๋ยวก่อนได้ไหม ฉันหิวตั้งแต่ตอนถือป้ายไฟแล้ว!",
+            "en": "Hold on, can we order seconds? Holding that LED sign burned calories!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["answer-venus"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "clean-million",
+      "title": {
+        "th": "หนึ่งล้านบาทเต็มมือ",
+        "en": "Clean Million"
+      },
+      "text": {
+        "th": "คุณตอบดาวศุกร์ได้แม่นเป๊ะท่ามกลางเสียงเฮสนั่นฮอลล์ ดร.สมชายมอบเช็คหนึ่งล้านบาทให้ด้วยตัวเอง หลังจบรายการแทนคืนการ์ตูนเล่ม 7 พร้อมเลี้ยงฉลองทั้งทีม และบอสขอแลกเบอร์ไว้ชวนคุณไปซ้อมควิซรอบหน้า",
+        "en": "You nail Venus as the studio erupts. Dr. Somchai hands over the million-baht cheque himself. After wrap Tan returns volume 7 over celebratory dinner, and Boss asks for your number as a trivia sparring partner."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ภูมิใจในตัวคุณมากครับ แม้สองข้อแรกจะทำให้ผมต้องไปหาซื้อแผนที่ซอยเจ็ดก็เถอะ",
+            "en": "Proud of you—even if the first two questions forced me to look up Soi 7."
+          },
+          "who": "prof-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "left"
+              },
+              {
+                "who": "mc-tan",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซีซันหน้าขอรีแมตช์นะครับ คราวนี้ผมจะไม่แพ้ปุ่มไฟคุณแน่",
+            "en": "Rematch next season—I’m training my buzzer hand."
+          },
+          "who": "rival-boss",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["answer-venus-plain"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "uranus-technical",
+      "title": {
+        "th": "ถูกแบบเทคนิคอล",
+        "en": "Technically Correct"
+      },
+      "text": {
+        "th": "คำตอบ 'ดาวยูเรนัสกลิ้งตะแคงข้างเพราะมันอินดี้' ทำให้ ดร.สมชายต้องเปิดตำราดาราศาสตร์สี่เล่มก่อนยอมยกคะแนนให้แบบงงๆ คลิปคุณแถกลางเวทีควิซโชว์มียอดวิวแปดล้าน แถมหอดูดาวชวนคุณไปเป็นพรีเซนเตอร์งานดูดาวประจำปี",
+        "en": "Answering 'Uranus rolls sideways out of indie spirit' sends Dr. Somchai through four astronomy volumes before conceding a technicality. The clip hits eight million views and the planetarium books you for Star Night."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าสิบแปดองศาก็คือหมุนย้อน... ผมเกลียดที่จะยอมรับ แต่คุณถูกทางเทคนิคครับ",
+            "en": "Ninety-eight degrees is technically retrograde... I hate to admit it, you win."
+          },
+          "who": "prof-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "prof-somchai",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อนฉันมั่วจนได้หนึ่งล้าน! จารึกไว้ในประวัติศาสตร์วงการเกมโชว์!",
+            "en": "My friend bluffed a million baht! Put it in the hall of fame!"
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bluff-pluto"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "fastest-hand",
+      "title": {
+        "th": "มือไวอันดับหนึ่งแห่งปี",
+        "en": "Fastest Hand of the Year"
+      },
+      "text": {
+        "th": "ถึงจะพลาดเงินล้านให้บอสไปแบบเฉียดฉิว แต่จังหวะตบปุ่มไฟก่อนโจทย์จบของคุณฮิตระเบิดจนรายการเชิญไปเป็นโค้ชสอนกดปุ่มไฟให้ผู้เข้าแข่งขันซีซันหน้า ส่วนแทนยังคงพาคุณกับมุกไปกินก๋วยเตี๋ยวซอยเจ็ดพร้อมคืนเล่ม 7 อยู่ดี",
+        "en": "Boss edges out the million on the rebound, yet your pre-question buzzer slap goes so viral the show hires you as buzzer coach. Tan still treats you and Mook to Soi 7 noodles and returns volume 7."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่ได้หนึ่งล้านไม่เป็นไรนะ อย่างน้อยก็ได้การ์ตูนเล่ม 7 คืนแถมเพื่อนเก่าหนึ่งคน",
+            "en": "No million, sure—at least you got volume 7 and one old neighbor back."
+          },
+          "who": "mc-tan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mc-tan",
+                "spot": "left"
+              },
+              {
+                "who": "cheer-mook",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบ่งเงินรางวัลเลี้ยงข้าวเย็นนี้ให้ครับ ถือว่าค่าขวัญเสียจากข้อซอยเจ็ด!",
+            "en": "Dinner’s on my prize money—call it trauma pay for the Soi 7 round!"
+          },
+          "who": "rival-boss",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "bluff",
+            "min": 4
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "saturn-rings",
+      "title": {
+        "th": "ดาวเสาร์กับเสียงออดเศร้า",
+        "en": "Saturn and the Sad Buzzer"
+      },
+      "text": {
+        "th": "เสียงออดตอบผิดดังลั่น บอสกดรีบาวด์ตอบดาวศุกร์คว้าหนึ่งล้านบาทไปครอง มุกตบไหล่ปลอบคุณหน้าเวที คุณเดินลงมาพร้อมของปลอบใจเป็นหม้อหุงข้าวและหนังสือการ์ตูนเล่ม 7 ที่แทนแอบวางไว้บนโต๊ะแต่งหน้าพร้อมโน้ตว่า 'ไว้เจอกันที่ปากซอยนะ'",
+        "en": "The wrong-answer horn blares as Boss snatches the rebound with Venus. Mook pats your shoulder. You leave with a consolation rice cooker—and comic volume 7 waiting on the dressing table with a note: 'See you by the alley.'"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่างน้อยเราก็ได้หม้อหุงข้าวกลับหอนะแก แถมได้รู้ด้วยว่าเพื่อนเก่าแกกลายเป็นดาราไปแล้ว",
+            "en": "Hey, free rice cooker—plus you found out your old neighbor got famous."
+          },
+          "who": "cheer-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "cheer-mook",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดหน้าสี่สิบสองดูรอยน้ำแดงแล้วยิ้ม) ...คราวหน้าต้องไปทวงก๋วยเตี๋ยวจากมันให้ได้",
+            "en": "(opens page 42 to the soda stain, smiling) ...Next time I’m making him buy noodles."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.news-studio"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ปุ่มไฟ",
+        "en": "buzzer"
+      },
+      {
+        "th": "ซอยเจ็ด",
+        "en": "Soi 7"
+      },
+      {
+        "th": "การ์ตูน",
+        "en": "comic"
+      },
+      {
+        "th": "ดาวศุกร์",
+        "en": "Venus"
+      },
+      {
+        "th": "ข้างบ้าน",
+        "en": "neighbor"
+      },
+      {
+        "th": "หนึ่งล้าน",
+        "en": "million"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "ล็อกผล",
+        "en": "rigged"
+      },
+      {
+        "th": "โง่",
+        "en": "stupid"
+      },
+      {
+        "th": "ขี้แพ้",
+        "en": "loser"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "soi-seven-noodles": {
+      "th": "คุยกับแทนหลังเวที ขอให้ข้อสุดท้ายแฟร์สำหรับบอส แล้วตอบคำถามดาวศุกร์ให้เป๊ะ",
+      "en": "Meet Tan backstage, insist on a fair final for Boss, and nail the Venus question"
+    },
+    "clean-million": {
+      "th": "ตอบคำถามข้อสุดท้ายได้ถูกต้องด้วยตัวเอง",
+      "en": "Answer the final sealed question right on your own"
+    },
+    "uranus-technical": {
+      "th": "แถคำตอบข้อสุดท้ายด้วยความมั่นใจจนกรรมการต้องยอมแพ้",
+      "en": "Bluff the final astronomy question so smoothly the judge concedes on a technicality"
+    },
+    "fastest-hand": {
+      "th": "ไวกว่าความคิดแต่ยังเอาตัวรอดด้วยไหวพริบจนจบรายการ",
+      "en": "Stay quick-witted through the quiz even without taking the cheque"
+    },
+    "saturn-rings": {
+      "th": "ตอบพลาดข้อสุดท้ายจนบอสกดรีบาวด์คว้าเงินล้านไป",
+      "en": "Miss the final question and lose the million on Boss’s rebound"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-interview-receptionist-ceo",
+    "line": {
+      "th": "ลงจากเวทีเกมโชว์ได้ไม่กี่วัน ถึงคิวสัมภาษณ์งานจริงที่บริษัทลิฟต์ ปัญหาคือคุณเดินไปคุยเล่นกับทุกคนในตึกโดยไม่รู้เลยว่าใครคือประธาน",
+      "en": "Days after the quiz stage comes a real job interview—where every stranger you chatted with in the lift turns out to be on the panel"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "cheer-mook",
+      "ask": {
+        "th": "เมื่อคืนซ้อมกดปุ่มไฟกับหมอนจนดึก บอกแม่ว่าทำอะไรอยู่",
+        "en": "Practising buzzer slaps on a pillow at midnight—what did you tell your mum?"
+      },
+      "ideas": [
+        {
+          "th": "ตบยุงในห้องนอน",
+          "en": "swatting bedroom mosquitoes"
+        },
+        {
+          "th": "ซ้อมตีกลองวงดนตรี",
+          "en": "rehearsing drum solos"
+        },
+        {
+          "th": "นวดหมอนให้ฟูขึ้น",
+          "en": "fluffing the pillow"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}
