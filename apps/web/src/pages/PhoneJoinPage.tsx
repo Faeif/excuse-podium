@@ -272,18 +272,27 @@ export function PhoneJoinPage() {
     isApartRef.current = isApart
   }, [isApart])
 
+  const uiLocale = normalizeLocale(i18n.language)
+
   const snapshot = useMemo(
     () =>
       fakeMode
-        ? buildFakeRoomSnapshot(
-            roomCode,
-            stageId,
-            fakePhase === 'RECORD' || fakePhase === 'LIVE' ? 'PREP' : fakePhase,
-          )
+        ? {
+            ...buildFakeRoomSnapshot(
+              roomCode,
+              stageId,
+              fakePhase === 'RECORD' || fakePhase === 'LIVE' ? 'PREP' : fakePhase,
+            ),
+            locale: uiLocale,
+          }
         : playerToken
           ? liveStream.snapshot
           : null,
-    [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot, playerToken],
+    [fakeMode, roomCode, stageId, fakePhase, uiLocale, liveStream.snapshot, playerToken],
+  )
+  const displaySnapshot = useMemo(
+    () => (snapshot ? { ...snapshot, locale: uiLocale } : null),
+    [snapshot, uiLocale],
   )
 
   const phonePlayer = fakeMode
@@ -315,9 +324,9 @@ export function PhoneJoinPage() {
   const activePhase: FakeDisplayPhase = fakeMode
     ? fakePhase
     : (snapshot?.phase ?? (directLiveMode ? 'LIVE' : 'LOBBY'))
-  const stageView = stageViewFor(snapshot ?? { stageId, locale: normalizeLocale(i18n.language) })
-  const situation = snapshot ? situationText(snapshot) : undefined
-  const twist = snapshot ? twistText(snapshot) : undefined
+  const stageView = stageViewFor(displaySnapshot ?? { stageId, locale: uiLocale })
+  const situation = displaySnapshot ? situationText(displaySnapshot) : undefined
+  const twist = displaySnapshot ? twistText(displaySnapshot) : undefined
   const order = snapshot ? speakingOrder(snapshot) : null
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null

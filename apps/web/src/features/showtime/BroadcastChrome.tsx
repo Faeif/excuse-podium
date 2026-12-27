@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { Card } from '../../ui/Card.tsx'
+import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 
 const AVATAR_POOL: readonly AssetId[] = [
@@ -148,6 +149,7 @@ export function StageShell({
         </div>
 
         <div className="flex items-center gap-2.5">
+          <LanguageSwitcher compact />
           {stageTitle && (
             <Pill tone="ink" className="border-cream/60 bg-ink/80 px-4 py-1.5 text-label">
               {stageTitle}

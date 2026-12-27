@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { play } from '../sfx/sfx.ts'
 import { closeMicrophone, openMicrophone } from '../sfx/speakers.ts'
+import { AudioLevelMeter, WordCueCard } from '../ui/index.ts'
 import { createCaptureMeter } from './captureMeter.ts'
 import {
   getAudioFileExtension,
@@ -94,6 +95,7 @@ export function DefendantRecorder({
   const [mode, setMode] = useState<RecorderMode>(resumeAsText ? 'typing' : 'prep')
   const [secondsLeft, setSecondsLeft] = useState(maxSeconds)
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
+  const [micLevel, setMicLevel] = useState(0)
   const [transcript, setTranscript] = useState('')
   const [typedText, setTypedText] = useState('')
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -325,20 +327,21 @@ export function DefendantRecorder({
 
       recorder.start(250)
       onCaptureStartRef.current?.()
-      if (onLevelRef.current) {
-        try {
-          meterRef.current = createCaptureMeter(stream)
-        } catch {
-          meterRef.current = null
-        }
+      try {
+        meterRef.current = createCaptureMeter(stream)
+      } catch {
+        meterRef.current = null
       }
       let lastSampleAt = 0
       timerRef.current = setInterval(() => {
         const now = Date.now()
-        if (now - lastSampleAt >= RECORDING_LEVEL_INTERVAL_MS) {
-          const level = meterRef.current?.read()
-          if (level !== undefined && level !== null) onLevelRef.current?.(level)
-          lastSampleAt = now
+        const level = meterRef.current?.read()
+        if (level !== undefined && level !== null) {
+          setMicLevel(level)
+          if (now - lastSampleAt >= RECORDING_LEVEL_INTERVAL_MS) {
+            onLevelRef.current?.(level)
+            lastSampleAt = now
+          }
         }
         setElapsedSeconds((now - startedAtRef.current) / 1000)
         setSecondsLeft(secondsUntilStop())
@@ -410,18 +413,29 @@ export function DefendantRecorder({
               ? t('voice.recorder.badge.typing')
               : t('voice.recorder.badge.ready')
 
+  const isRecording = mode === 'recording'
+  const isUrgent = isRecording && secondsLeft <= 5
+  const timeFraction = Math.max(0, Math.min(1, secondsLeft / Math.max(1, maxSeconds)))
+
   return (
     <section
       aria-label={t('voice.recorder.sectionAria')}
-      className="mx-auto flex w-full max-w-md flex-col gap-3 rounded-card border-3 border-ink bg-ink-soft p-4 text-cream shadow-stage"
+      className={`mx-auto flex w-full max-w-md flex-col gap-3.5 rounded-card border-3 bg-ink-soft p-4 text-cream transition-colors duration-fast ${
+        isRecording
+          ? 'border-onair shadow-offset-onair'
+          : mode === 'submitted'
+            ? 'border-saved shadow-offset-saved'
+            : 'border-ink shadow-offset-marquee'
+      }`}
     >
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <p className="font-display text-caption tracking-wide text-marquee">
+      {/* Broadcast Console Header */}
+      <header className="flex items-start justify-between gap-2.5">
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-caption font-bold tracking-wide text-marquee">
             {t('voice.recorder.seatHeader', { seat, displayName })}
           </p>
-          <h2 className="font-display text-title font-extrabold text-cream">
-            {mode === 'recording'
+          <h2 className="font-display text-heading leading-tight font-black italic text-cream">
+            {isRecording
               ? t('voice.recorder.titleRecording')
               : mode === 'waiting-ready'
                 ? t('voice.recorder.titleWaiting')
@@ -429,31 +443,40 @@ export function DefendantRecorder({
           </h2>
         </div>
         <span
-          className={`rounded-pill border-2 border-ink px-3 py-1 font-display text-caption font-bold ${
-            mode === 'recording'
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-pill border-2 border-ink px-3 py-1 font-display text-caption font-extrabold ${
+            isRecording
               ? 'bg-onair text-cream'
               : mode === 'submitted'
                 ? 'bg-saved text-ink'
                 : 'bg-marquee text-ink'
           }`}
         >
-          {statusBadge}
+          {isRecording && (
+            <span className="relative flex size-2" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping rounded-pill bg-cream/80 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2 rounded-pill bg-cream" />
+            </span>
+          )}
+          <span>{statusBadge}</span>
         </span>
       </header>
 
+      {/* Crisp Cream Cue Card — instantly readable under 15s pressure */}
       {situation && (
-        <div className="rounded-md border-2 border-ink bg-ink p-3">
-          <p className="font-display text-micro font-bold text-marquee">
+        <div className="flex flex-col gap-2 rounded-card border-3 border-ink bg-cream p-3.5 text-ink shadow-stage">
+          <p className="font-display text-caption font-bold text-muted-on-cream">
             {t('voice.recorder.promptLabel')}
           </p>
-          <p className="mt-1 text-small text-cream">{keepThaiWords(situation)}</p>
+          <p className="font-display text-lead leading-snug font-black text-ink">
+            {keepThaiWords(situation)}
+          </p>
           {twist && (
-            <p className="mt-1 text-small font-bold text-marquee">
-              {t('twist.line', { ns: 'cards', text: twist })}
+            <p className="rounded-md border-l-4 border-onair bg-onair/10 px-2.5 py-1.5 font-display text-small font-bold text-onair">
+              {t('twist.line', { ns: 'cards', text: keepThaiWords(twist) })}
             </p>
           )}
           {challenge && (
-            <p className="mt-2 rounded-sm bg-chaos px-2 py-1 font-display text-micro font-bold text-ink">
+            <p className="rounded-md border-2 border-ink bg-marquee px-2.5 py-1.5 font-display text-caption font-extrabold text-ink">
               {t('voice.recorder.challengeLine', {
                 title: challenge.title,
                 rule: challenge.rule,
@@ -464,52 +487,43 @@ export function DefendantRecorder({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2">
-        <div
-          className={`rounded-md border-2 p-3 transition-colors ${
-            matchedMust.length > 0
-              ? 'border-saved bg-saved text-ink'
-              : 'border-ink bg-ink text-cream'
-          }`}
-        >
-          <p className="font-display text-micro font-bold">
-            {matchedMust.length > 0 ? t('voice.recorder.mustDone') : t('voice.recorder.mustTodo')}
-          </p>
-          <p className="mt-1 text-small font-semibold">
-            {mustWords.length > 0 ? mustWords.join(' · ') : t('voice.recorder.mustEmpty')}
-          </p>
-        </div>
-        <div
-          className={`rounded-md border-2 p-3 transition-colors ${
-            hitBanned.length > 0
-              ? 'border-onair bg-onair text-cream'
-              : 'border-ink bg-ink text-cream'
-          }`}
-        >
-          <p className="font-display text-micro font-bold">
-            {t(hitBanned.length > 0 ? 'voice.recorder.bannedHit' : 'voice.recorder.bannedSafe', {
-              points: bannedPoints,
-            })}
-          </p>
-          <p className="mt-1 text-small font-semibold">
-            {bannedWords.length > 0 ? bannedWords.join(' · ') : t('voice.recorder.bannedEmpty')}
-          </p>
-        </div>
+      {/* Mini Sabotage Playing Cards — Green = MUST SAY, Red = BANNED */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <WordCueCard
+          tone="saved"
+          header={
+            matchedMust.length > 0 ? t('voice.recorder.mustDone') : t('voice.recorder.mustTodo')
+          }
+          content={mustWords.length > 0 ? mustWords.join(' · ') : t('voice.recorder.mustEmpty')}
+          triggered={matchedMust.length > 0}
+          showCheckmark
+        />
+        <WordCueCard
+          tone="onair"
+          header={t(
+            hitBanned.length > 0 ? 'voice.recorder.bannedHit' : 'voice.recorder.bannedSafe',
+            { points: bannedPoints },
+          )}
+          content={
+            bannedWords.length > 0 ? bannedWords.join(' · ') : t('voice.recorder.bannedEmpty')
+          }
+          triggered={hitBanned.length > 0}
+        />
       </div>
 
       {mode === 'prep' && (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2.5 pt-1">
           <button
             type="button"
             onClick={handleReadyTap}
-            className="w-full rounded-pill border-3 border-ink bg-saved px-4 py-3 font-display text-lead font-extrabold text-ink shadow-offset-marquee transition-transform duration-fast ease-pop active:translate-x-press active:translate-y-press active:shadow-none"
+            className="w-full cursor-pointer rounded-pill border-3 border-ink bg-saved px-4 py-3.5 font-display text-title font-black text-ink shadow-offset-marquee transition-transform duration-fast ease-pop hover:-translate-y-0.5 active:translate-x-press active:translate-y-press active:shadow-none"
           >
             {t('voice.recorder.readyCta', { ready: readyCount, total: totalDefendants })}
           </button>
           <button
             type="button"
             onClick={() => setMode('typing')}
-            className="w-full rounded-pill border-2 border-muted bg-ink px-4 py-2 text-small text-cream-dim"
+            className="min-h-11 w-full cursor-pointer rounded-pill border-2 border-cream/25 bg-ink/80 px-4 py-2 font-body text-small font-semibold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
           >
             {t('voice.recorder.switchToTypeHint')}
           </button>
@@ -517,7 +531,7 @@ export function DefendantRecorder({
       )}
 
       {mode === 'waiting-ready' && (
-        <div className="rounded-md border-2 border-saved bg-ink p-4 text-center">
+        <div className="rounded-card border-2 border-saved bg-ink p-4 text-center">
           <p className="font-display text-lead font-extrabold text-saved">
             {t('voice.recorder.waitingCount', { ready: readyCount, total: totalDefendants })}
           </p>
@@ -528,49 +542,89 @@ export function DefendantRecorder({
       )}
 
       {mode === 'connecting' && (
-        <div className="rounded-md border-2 border-marquee bg-ink p-4 text-center">
-          <p className="font-display text-label font-bold text-marquee">
+        <div className="rounded-card border-2 border-marquee bg-ink p-4 text-center">
+          <p className="font-display text-lead font-bold text-marquee">
             {t('voice.recorder.connectingMic')}
           </p>
         </div>
       )}
 
-      {mode === 'recording' && (
+      {isRecording && (
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between rounded-md border-2 border-ink bg-ink px-4 py-2">
-            <span className="font-display text-caption text-cream-dim">
-              {t('voice.recorder.timeLeft')}
-            </span>
-            <span
-              className={`font-display text-hero font-black tabular-nums ${
-                secondsLeft <= 5 ? 'animate-pulse text-onair' : 'text-marquee'
-              }`}
+          {/* Live ON-AIR Mic Equalizer + Countdown Console */}
+          <div
+            className={`flex flex-col gap-2.5 rounded-card border-2 bg-ink p-3.5 transition-colors ${
+              isUrgent ? 'border-onair' : 'border-marquee/60'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <AudioLevelMeter level={micLevel} urgent={isUrgent} />
+                <span className="font-body text-micro font-semibold text-cream-dim">
+                  {t('voice.recorder.badge.recording')}
+                </span>
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="font-display text-caption font-bold text-cream-dim">
+                  {t('voice.recorder.timeLeft')}
+                </span>
+                <span
+                  className={`font-display text-hero leading-none font-black tabular-nums ${
+                    isUrgent
+                      ? 'animate-pulse text-onair motion-reduce:animate-none'
+                      : 'text-marquee'
+                  }`}
+                >
+                  {secondsLeft}
+                </span>
+              </div>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="h-2.5 w-full overflow-hidden rounded-pill bg-cream/15"
             >
-              {secondsLeft}
-            </span>
+              <div
+                style={{ transform: `scaleX(${timeFraction})` }}
+                className={`h-full origin-left rounded-pill transition-transform duration-300 ease-linear motion-reduce:transition-none ${
+                  isUrgent ? 'bg-onair' : 'bg-marquee'
+                }`}
+              />
+            </div>
           </div>
+
+          {/* Primary Submit CTA */}
           <button
             type="button"
             onClick={stopRecording}
             disabled={elapsedSeconds < 2}
-            className="w-full rounded-pill border-3 border-ink bg-onair px-4 py-3 font-display text-lead font-extrabold text-cream shadow-offset-marquee disabled:opacity-60"
+            className={`w-full cursor-pointer rounded-pill border-3 border-ink px-4 py-3.5 font-display text-title font-black transition-transform duration-fast ease-pop active:translate-x-press active:translate-y-press active:shadow-none disabled:cursor-not-allowed disabled:opacity-60 ${
+              elapsedSeconds < 2
+                ? 'bg-onair text-cream shadow-stage'
+                : 'bg-marquee text-ink shadow-offset-onair hover:-translate-y-0.5'
+            }`}
           >
             {elapsedSeconds < 2
               ? t('voice.recorder.minDurationGuard')
               : t('voice.recorder.submitExcuse')}
           </button>
-          <div className="min-h-20 rounded-md border-2 border-marquee bg-ink p-3">
-            <p className="text-body text-cream">
-              {transcript || t('voice.recorder.listeningPlaceholder')}
+
+          {/* Live Transcript Subtitle Bubble */}
+          <div className="min-h-16 rounded-card border-2 border-cream/20 bg-ink/85 px-3.5 py-2.5">
+            <p className="font-body text-body leading-snug text-cream">
+              {transcript || (
+                <span className="text-cream-dim">{t('voice.recorder.listeningPlaceholder')}</span>
+              )}
             </p>
           </div>
+
           <button
             type="button"
             onClick={() => {
               cleanupCapture()
               setMode('typing')
             }}
-            className="text-center text-caption text-cream-dim underline"
+            className="mx-auto min-h-11 cursor-pointer rounded-pill border-2 border-cream/20 bg-ink/60 px-4 py-1.5 font-body text-caption font-semibold text-cream-dim transition-colors hover:border-marquee hover:text-cream"
           >
             {t('voice.recorder.micFailedSwitchType')}
           </button>
@@ -578,8 +632,8 @@ export function DefendantRecorder({
       )}
 
       {mode === 'mic-blocked' && (
-        <div className="flex flex-col gap-3 rounded-md border-2 border-onair bg-ink p-3">
-          <p className="font-display text-label font-bold text-onair">
+        <div className="flex flex-col gap-3 rounded-card border-2 border-onair bg-ink p-3.5">
+          <p className="font-display text-lead font-bold text-onair">
             {t('voice.recorder.micBlockedTitle')}
           </p>
           <p className="text-small text-cream-dim">{errorMsg}</p>
@@ -587,14 +641,14 @@ export function DefendantRecorder({
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="flex-1 rounded-pill border-2 border-ink bg-marquee px-3 py-2 font-display text-label font-bold text-ink"
+              className="min-h-11 flex-1 cursor-pointer rounded-pill border-2 border-ink bg-marquee px-3 py-2.5 font-display text-label font-extrabold text-ink"
             >
               {t('voice.recorder.retryMic')}
             </button>
             <button
               type="button"
               onClick={() => setMode('typing')}
-              className="flex-1 rounded-pill border-2 border-ink bg-saved px-3 py-2 font-display text-label font-bold text-ink"
+              className="min-h-11 flex-1 cursor-pointer rounded-pill border-2 border-ink bg-saved px-3 py-2.5 font-display text-label font-extrabold text-ink"
             >
               {t('voice.recorder.typeInstead')}
             </button>
@@ -609,16 +663,16 @@ export function DefendantRecorder({
             onChange={(e) => setTypedText(e.target.value.slice(0, MAX_TYPING_CHARS))}
             placeholder={t('voice.recorder.typePlaceholder')}
             rows={3}
-            className="w-full rounded-md border-2 border-marquee bg-ink p-3 text-body text-cream placeholder:text-muted focus:outline-none"
+            className="w-full rounded-card border-3 border-ink bg-paper p-3.5 font-body text-body font-semibold text-ink placeholder:font-normal placeholder:text-muted-on-cream focus:border-marquee focus:outline-none"
           />
-          <div className="flex items-center justify-between text-micro text-cream-dim">
-            <span>
+          <div className="flex items-center justify-between text-caption text-cream-dim">
+            <span className="tabular-nums">
               {t('common.charsCount', { count: typedText.length, max: MAX_TYPING_CHARS })}
             </span>
             <button
               type="button"
               onClick={() => setMode('prep')}
-              className="underline hover:text-cream"
+              className="min-h-11 cursor-pointer rounded-pill border border-cream/25 px-3 py-1 font-semibold hover:border-marquee hover:text-cream"
             >
               {t('voice.recorder.backToMic')}
             </button>
@@ -627,7 +681,7 @@ export function DefendantRecorder({
             type="button"
             disabled={!typedText.trim()}
             onClick={submitTyped}
-            className="w-full rounded-pill border-3 border-ink bg-marquee px-4 py-3 font-display text-lead font-extrabold text-ink shadow-offset-onair disabled:opacity-50"
+            className="w-full cursor-pointer rounded-pill border-3 border-ink bg-marquee px-4 py-3.5 font-display text-title font-black text-ink shadow-offset-onair transition-transform duration-fast ease-pop hover:-translate-y-0.5 active:translate-x-press active:translate-y-press active:shadow-none disabled:opacity-50"
           >
             {t('voice.recorder.submitExcuse')}
           </button>
@@ -635,10 +689,14 @@ export function DefendantRecorder({
       )}
 
       {mode === 'submitted' && (
-        <div className="flex flex-col gap-2 rounded-md border-2 border-saved bg-ink p-4">
-          <p className="font-display text-lead font-extrabold text-saved">{submittedLabel}</p>
-          <p className="rounded-sm bg-ink-soft p-2 text-small text-cream">“{submittedQuote}”</p>
-          <p className="text-caption text-cream-dim">{t('voice.recorder.submittedLookUpHint')}</p>
+        <div className="flex flex-col gap-2.5 rounded-card border-3 border-ink bg-saved p-4 text-ink shadow-offset-marquee">
+          <p className="font-display text-title font-black">{submittedLabel}</p>
+          <p className="rounded-md border-2 border-ink bg-paper px-3 py-2 font-body text-body font-bold text-ink">
+            “{submittedQuote}”
+          </p>
+          <p className="font-body text-small font-semibold text-ink/80">
+            {t('voice.recorder.submittedLookUpHint')}
+          </p>
         </div>
       )}
     </section>
