@@ -33,5 +33,23 @@
       "resting my eyes"
     ],
     "banned": ["overslept", "asleep", "gossip", "deleted", "crash", "sorry"]
-  }
+  },
+  "twists": [
+    {
+      "id": "office-t1",
+      "text": "HR just projected the lobby keycard log — your badge scanned two minutes ago!"
+    },
+    {
+      "id": "office-t2",
+      "text": "The meeting notes bot just emailed your whispered gossip to the whole company!"
+    },
+    {
+      "id": "office-t3",
+      "text": "The VIP client just asked if that snoring on Zoom was part of the demo!"
+    },
+    {
+      "id": "office-t4",
+      "text": "IT just walked in holding the audit log with your username in giant letters!"
+    }
+  ]
 }

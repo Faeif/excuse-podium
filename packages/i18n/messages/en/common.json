@@ -7,8 +7,16 @@
     "episodes": "Episodes",
     "create": "Create",
     "settings": "Settings",
+    "joinRoom": "Join room",
     "hostProfileAlt": "Host profile",
     "primaryLabel": "Primary Navigation"
+  },
+  "joinModal": {
+    "title": "Join a friend's room",
+    "hint": "Enter the 4-letter code or paste the invite link your friend sent",
+    "placeholder": "e.g. R327 or paste invite link",
+    "invalid": "Could not find a 4-letter room code. Check the code or link and try again.",
+    "createDuo": "Start a 2-player room"
   },
   "roles": {
     "defendant": "Defendant",
@@ -364,7 +372,14 @@
       "creatingLiveCta": "Creating room...",
       "createError": "Could not create the room. Please try again.",
       "modePartyHint": "Same room: watch the big screen, play on phones",
-      "modeOnlineHint": "No big screen needed. One phone or computer each is enough."
+      "modeOnlineHint": "No big screen needed. One phone or computer each is enough.",
+      "presetsLabel": "One-tap room presets",
+      "presetDuo": "Duo (2 players)",
+      "presetDuoHint": "Fast 1v1 on separate screens",
+      "presetGroup": "Friends (3–6)",
+      "presetGroupHint": "Everyone plays on their own device",
+      "presetBig": "Big screen party (3–20+)",
+      "presetBigHint": "TV / projector with live jury chaos"
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",
@@ -440,7 +455,12 @@
       "forYou": "For you",
       "forYouHint": "A new mix every day",
       "friends": "Play with friends",
-      "friendsHint": "Everyone on their own screen, or together around a big one",
+      "friendsHint": "Play 2-player duo, online with friends, or gather around one big screen",
+      "duoQuick": "2-Player Duo",
+      "groupQuick": "Play with friends",
+      "openRoomsQuick": "Open rooms",
+      "friendsCatalog": "Or pick any story from the library (every one works with friends)",
+      "hostThisStory": "Host this story →",
       "playNow": "Play now →",
       "shuffle": "Another one",
       "goOn": "Pick up where you left off",

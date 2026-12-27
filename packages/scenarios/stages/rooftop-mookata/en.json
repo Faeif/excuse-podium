@@ -34,5 +34,23 @@
       "strong wind"
     ],
     "banned": ["like", "love", "partner", "forgot", "corner shop", "wrong person"]
-  }
+  },
+  "twists": [
+    {
+      "id": "rooftop-t1",
+      "text": "Palm just accidentally hit play at full volume on the secret clip from 5 minutes ago!"
+    },
+    {
+      "id": "rooftop-t2",
+      "text": "The waiter cheered, 'Welcome back! You were here with someone else yesterday too!'"
+    },
+    {
+      "id": "rooftop-t3",
+      "text": "A chat notification from 'Backup #2' just lit up your phone face-up on the table!"
+    },
+    {
+      "id": "rooftop-t4",
+      "text": "A corner-shop receipt with a 3-minute-old timestamp just fluttered right in front of Mind!"
+    }
+  ]
 }

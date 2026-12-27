@@ -2,10 +2,12 @@ import type { Player } from './player.ts'
 import { compareScores, type RoomSnapshot } from './room.ts'
 
 const SPEAKER_GOALS = ['beat', 'crown', 'sink', 'close'] as const
+/** In a 1v1 duel, asking a player to crown their opponent or sink them is broken/redundant. */
+const DUO_SPEAKER_GOALS = ['beat', 'close'] as const
 /** Somebody who does not speak has nobody to outscore. */
 const WATCHER_GOALS = ['crown', 'sink', 'close'] as const
-/** Points between first and second that still feel like a photo finish. */
-export const CLOSE_FINISH_POINTS = 90
+/** Points between first and second (on the 0-100 scale) that still feel like a photo finish. */
+export const CLOSE_FINISH_POINTS = 8
 
 export type SecretGoal =
   { kind: 'close' } | { kind: Exclude<(typeof SPEAKER_GOALS)[number], 'close'>; target: Player }
@@ -29,7 +31,12 @@ export function secretGoalOf(room: GoalRoom, playerId: string): SecretGoal | nul
   const speakers = room.players.filter(({ role }) => role === 'defendant')
   if (!me || me.role === 'host' || speakers.length < 2) return null
   const seed = [room.code, room.situationId, room.twistId, playerId].join(':')
-  const kinds = me.role === 'defendant' ? SPEAKER_GOALS : WATCHER_GOALS
+  const kinds =
+    me.role === 'defendant'
+      ? speakers.length === 2
+        ? DUO_SPEAKER_GOALS
+        : SPEAKER_GOALS
+      : WATCHER_GOALS
   const kind = kinds[hashOf(seed) % kinds.length] ?? 'close'
   if (kind === 'close') return { kind }
   const [target] = speakers

@@ -52,12 +52,17 @@ export const CastPersona = z
   .strict()
 export type CastPersona = z.infer<typeof CastPersona>
 
+export const TwistPrompt = z.object({ id: Slug, text: cleanSingleLineText(1, 120) }).strict()
+export type TwistPrompt = z.infer<typeof TwistPrompt>
+
 export const StageContent = z.object({
   title: Text,
   tagline: Text,
   cast: z.record(Slug, z.object({ name: Text, criterion: Text })),
   situations: z.record(Slug, Text),
   words: z.object({ must: z.array(Text).min(1), banned: z.array(Text).min(1) }),
+  /** Stage-specific evidence twists so medieval or dorm scenes never get anachronistic twists. */
+  twists: z.array(TwistPrompt).min(1).optional(),
 })
 export type StageContent = z.infer<typeof StageContent>
 
@@ -66,9 +71,6 @@ export const ChallengePrompt = z
   .object({ id: Slug, category: ChallengeCategory, title: Text, rule: Text })
   .strict()
 export type ChallengePrompt = z.infer<typeof ChallengePrompt>
-
-export const TwistPrompt = z.object({ id: Slug, text: cleanSingleLineText(1, 120) }).strict()
-export type TwistPrompt = z.infer<typeof TwistPrompt>
 
 export const DeckContent = z
   .object({

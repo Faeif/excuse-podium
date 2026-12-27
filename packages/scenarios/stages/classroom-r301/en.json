@@ -27,5 +27,23 @@
   "words": {
     "must": ["flash drive", "Proxmox", "virus", "misunderstanding", "feature", "backup"],
     "banned": ["forgot", "sorry", "broken", "wrong button", "late", "copied"]
-  }
+  },
+  "twists": [
+    {
+      "id": "r301-t1",
+      "text": "The professor just pulled up the Git log on the projector — last edit: 3 minutes ago!"
+    },
+    {
+      "id": "r301-t2",
+      "text": "A teammate just raised their hand and snitched that you were gaming at 4 a.m."
+    },
+    {
+      "id": "r301-t3",
+      "text": "The lab Wi-Fi just reconnected, and the \"lost\" file popped up right in the group chat!"
+    },
+    {
+      "id": "r301-t4",
+      "text": "The janitor walked in holding a bubble tea receipt with your name from the exact minute class started"
+    }
+  ]
 }

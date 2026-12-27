@@ -14,7 +14,7 @@ import {
 import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'wouter'
+import { Link, useLocation, useSearch } from 'wouter'
 import { stagesIn, stageViewFor } from '../../content.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
@@ -126,6 +126,86 @@ function ModeCards({
   )
 }
 
+const DUO_PACING: RoomPacing = {
+  sabotage: 15,
+  prep: 20,
+  record: 15,
+  sabotagePerJuror: 1,
+  sabotagePerDefendant: 2,
+}
+
+type RoomPresetId = 'duo' | 'group' | 'party'
+
+function RoomPresets({
+  modes,
+  active,
+  onApply,
+}: {
+  modes: readonly RoomPlayMode[]
+  active: RoomPresetId | null
+  onApply: (preset: RoomPresetId) => void
+}) {
+  const { t } = useTranslation()
+  const allPresets: readonly {
+    id: RoomPresetId
+    label: string
+    hint: string
+    mode: RoomPlayMode
+  }[] = [
+    {
+      id: 'duo',
+      label: t('pages.roomSetup.presetDuo'),
+      hint: t('pages.roomSetup.presetDuoHint'),
+      mode: 'online',
+    },
+    {
+      id: 'group',
+      label: t('pages.roomSetup.presetGroup'),
+      hint: t('pages.roomSetup.presetGroupHint'),
+      mode: 'online',
+    },
+    {
+      id: 'party',
+      label: t('pages.roomSetup.presetBig'),
+      hint: t('pages.roomSetup.presetBigHint'),
+      mode: 'party',
+    },
+  ]
+  const items = allPresets.filter((item) => modes.includes(item.mode))
+
+  if (items.length <= 1) return null
+  return (
+    <fieldset className="flex flex-col gap-2">
+      <legend className="font-display text-caption font-bold text-cream-dim">
+        {t('pages.roomSetup.presetsLabel')}
+      </legend>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {items.map((item) => {
+          const isChosen = active === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={isChosen}
+              onClick={() => onApply(item.id)}
+              className={`min-h-14 cursor-pointer rounded-card border-2 px-3 py-2.5 text-left transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
+                isChosen
+                  ? 'border-ink bg-marquee text-ink shadow-offset-onair'
+                  : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
+              }`}
+            >
+              <span className="block font-display text-label font-black">{item.label}</span>
+              <span className={`block text-micro ${isChosen ? 'text-ink/80' : 'text-cream-dim'}`}>
+                {item.hint}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
+
 export function RoomSetup({
   initialStage,
   createdEpisode,
@@ -139,25 +219,57 @@ export function RoomSetup({
 }) {
   const { t, i18n } = useTranslation()
   const [, navigate] = useLocation()
+  const search = useSearch()
+  const initialPreset = new URLSearchParams(search).get('preset') as RoomPresetId | null
   const [stageId, setStage] = useState(initialStage)
   const [locale, setLocale] = useState(
     createdEpisode?.text.locale ?? normalizeLocale(i18n.language),
   )
   const { modes: allModes, configError } = usePlayModes()
   const modes = ROOM_MODES.filter((mode) => allModes.includes(mode))
-  const [selectedMode, setMode] = useState<RoomPlayMode>('online')
+  const [selectedMode, setMode] = useState<RoomPlayMode>(
+    initialPreset === 'party' ? 'party' : 'online',
+  )
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [chosenOrder, setTurnOrder] = useState<TurnOrder>()
   const isApart = mode === 'online'
   const turnOrder = chosenOrder ?? (isApart ? 'together' : defaultTurnOrder)
   const [door, setDoor] = useState<RoomDoor>({
-    maxPeople: OWN_SCREEN_SPEAKERS,
+    maxPeople: initialPreset === 'duo' ? 2 : OWN_SCREEN_SPEAKERS,
     isListed: false,
     isLocked: false,
   })
   const [scoring, setScoring] = useState<RoomScoring>()
-  const [pacing, setPacing] = useState<RoomPacing>()
+  const [pacing, setPacing] = useState<RoomPacing | undefined>(
+    initialPreset === 'duo' ? DUO_PACING : undefined,
+  )
+  const activePreset: RoomPresetId | null =
+    mode === 'party'
+      ? 'party'
+      : mode === 'online' && door.maxPeople === 2
+        ? 'duo'
+        : mode === 'online'
+          ? 'group'
+          : null
+
+  const applyPreset = (preset: RoomPresetId) => {
+    if (preset === 'duo') {
+      setMode('online')
+      setDoor((before) => ({ ...before, maxPeople: 2 }))
+      setTurnOrder('together')
+      setPacing(DUO_PACING)
+    } else if (preset === 'group') {
+      setMode('online')
+      setDoor((before) => ({ ...before, maxPeople: OWN_SCREEN_SPEAKERS }))
+      setTurnOrder('together')
+      setPacing(undefined)
+    } else {
+      setMode('party')
+      setTurnOrder('oneByOne')
+      setPacing(undefined)
+    }
+  }
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -212,6 +324,7 @@ export function RoomSetup({
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-1 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1">
+          <RoomPresets modes={modes} active={activePreset} onApply={applyPreset} />
           {modes.length > 1 && <ModeCards modes={modes} selected={mode} select={setMode} />}
           <div className="overflow-hidden rounded-card border-2 border-cream/20 bg-ink-soft">
             {isApart && (
