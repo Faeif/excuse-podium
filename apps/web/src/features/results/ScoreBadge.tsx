@@ -52,8 +52,9 @@ export function ScoreBadge({
           <span className="font-display text-caption font-extrabold tracking-wide text-cream uppercase">
             {label}
           </span>
-          <span className="font-display text-mega leading-none font-black tabular-nums text-marquee">
-            {displayScore}
+          <span className="flex items-baseline gap-1.5 font-display text-mega leading-none font-black tabular-nums text-marquee">
+            <span>{displayScore}</span>
+            <span className="text-heading font-extrabold text-cream/70">/ 100</span>
           </span>
         </div>
       </div>

@@ -64,7 +64,7 @@ def test_talking_to_the_ai_instead_of_the_cast_earns_no_bonus() -> None:
     result = _judge(VerdictLLM(True), transcript=cheat)
     assert result.injectionDetected
     assert result.challengeBonus == 0
-    assert result.aiScore <= 250
+    assert result.aiScore <= 25
 
 
 def test_the_models_answer_survives_parsing() -> None:

@@ -13,6 +13,7 @@ from worker.contracts import (
     SnipedHitContract,
     TurnRequestContract,
     TurnResponseContract,
+    TurnScoreBreakdownContract,
 )
 from worker.llm.adapters import LLMClient, create_llm_client
 from worker.llm.fanout import run_cast_fanout
@@ -25,8 +26,11 @@ from worker.llm.schema import (
 )
 from worker.scenarios import LoadedStage, ScenarioLoader
 from worker.scoring.deterministic import (
+    INJECTION_JUDGES_CAP,
+    SCORE_MAX_TOTAL,
     TurnCpuEvaluation,
     compute_ai_integer_score,
+    compute_judge_points,
     compute_turn_stamp,
     evaluate_turn_cpu_job,
     normalize_transcript,
@@ -238,13 +242,33 @@ class TurnPipeline:
             points=rules.points.challenge,
             cheated=cpu_eval.suspicious_injection,
         )
-        base_score = compute_ai_integer_score(
+        cast_scores = [r.score for r in cast_replies]
+        judge_points, judge_max = compute_judge_points(cast_scores)
+        judges_total = sum(judge_points)
+        if cpu_eval.suspicious_injection:
+            judges_total = min(judges_total, INJECTION_JUDGES_CAP)
+        ai_max = round(max(0.0, min(1.0, float(rules.scoring.aiWeight))) * SCORE_MAX_TOTAL)
+        crowd_max = SCORE_MAX_TOTAL - ai_max
+        ai_score = compute_ai_integer_score(
             det_score=cpu_eval.m_det_score,
-            cast_scores=[r.score for r in cast_replies],
+            cast_scores=cast_scores,
             input_multiplier=input_multiplier,
             injection_detected=cpu_eval.suspicious_injection,
+            challenge_bonus=challenge_bonus or 0,
+            ai_weight=float(rules.scoring.aiWeight),
         )
-        ai_score = min(1000, base_score + (challenge_bonus or 0))
+        score_breakdown = TurnScoreBreakdownContract(
+            judgePoints=judge_points,
+            judgeMax=judge_max,
+            judgesTotal=judges_total,
+            durationBonus=cpu_eval.duration_bonus,
+            mustBonus=cpu_eval.must_bonus,
+            bannedPenalty=cpu_eval.banned_penalty,
+            challengeBonus=challenge_bonus or 0,
+            aiMax=ai_max,
+            crowdMax=crowd_max,
+            maxTotal=SCORE_MAX_TOTAL,
+        )
         stamp = compute_turn_stamp(
             ai_score=ai_score,
             banned_hit_count=len(cpu_eval.banned_hits),
@@ -319,5 +343,6 @@ class TurnPipeline:
             hitBannedWords=list(cpu_eval.banned_hits)[:6],
             snipedHits=sniped_hits[:6],
             challengeBonus=challenge_bonus,
+            scoreBreakdown=score_breakdown,
             marks=_mean_marks(cast_replies),
         )

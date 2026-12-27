@@ -15,7 +15,7 @@
     "waitForHost": "รอโฮสต์เริ่มรอบใหม่",
     "wonRunoff": "ชนะโหวตชี้ขาด {{votes}} เสียง",
     "scorePoints": "{{score}} คะแนน",
-    "aiSplit": "กรรมการ {{ai}} × {{aiShare}}% + โหวต {{crowd}} × {{crowdShare}}%",
+    "aiSplit": "รอบแก้ตัว {{ai}} + โหวตผู้ชม +{{crowd}} (เต็ม {{max}})",
     "emptyScores": "จบรอบแล้ว! เริ่มรอบใหม่หรือเปลี่ยนตอนได้เลย",
     "playAgain": "เล่นอีกรอบ",
     "changeStage": "เปลี่ยนตอน",

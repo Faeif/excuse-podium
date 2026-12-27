@@ -95,10 +95,9 @@ if hasJury then
   local cap = tonumber(redis.call('HGET', tallyKey, 'cap')) or 0
   -- Without a single vote there is no crowd to ask, so the judges' points stand alone.
   if saved + cap > 0 then
-    score.crowdScore = math.floor((saved + prior / 2) / (saved + cap + prior) * 1000 + 0.5)
-    score.totalScore = math.floor(
-      aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5
-    )
+    local crowdMax = math.floor(scoring.crowdWeight * 100 + 0.5)
+    score.crowdScore = math.floor((saved + prior / 2) / (saved + cap + prior) * crowdMax + 0.5)
+    score.totalScore = math.min(100, aiScore + score.crowdScore)
   end
 end
 -- Hosted Redis turns {} into [] and drops nulls when it re-encodes JSON, so only the scores are

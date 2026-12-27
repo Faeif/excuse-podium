@@ -18,6 +18,9 @@ export const RoomScoring = z
   .strict()
 export type RoomScoring = z.infer<typeof RoomScoring>
 
+export const SCORE_MAX_TOTAL = 100
+export const JUDGES_MAX_TOTAL = 60
+
 export const STANDARD_SCORING: RoomScoring = {
   voteShare: 15,
   banned: 'normal',
@@ -26,8 +29,19 @@ export const STANDARD_SCORING: RoomScoring = {
   tie: 'close',
 }
 
-const BANNED_POINTS = { light: -1, normal: -3, heavy: -5 } as const
-const RUNOFF_GAP = { never: 0, close: 30, often: 100 } as const
+const BANNED_POINTS = { light: -3, normal: -5, heavy: -10 } as const
+const RUNOFF_GAP = { never: 0, close: 3, often: 10 } as const
+
+/** Converts a judge's 0..10 raw rating into integer points on the 60-point judge pool (20 each for 3 judges). */
+export function judgePointScale(judgeCount: number): number {
+  return Math.round(JUDGES_MAX_TOTAL / Math.max(1, judgeCount))
+}
+
+export function judgeScoreToPoints(score0to10: number, judgeCount: number): number {
+  const cap = judgePointScale(judgeCount)
+  const clamped = Math.max(0, Math.min(10, score0to10))
+  return Math.max(0, Math.min(cap, Math.round((clamped / 10) * cap)))
+}
 
 export function withRoomScoring(rules: GameRules, choice: RoomScoring): GameRules {
   const { points, scoring } = rules

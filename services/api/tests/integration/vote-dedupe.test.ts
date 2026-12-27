@@ -175,12 +175,12 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
     const judged = (playerId: string, aiScore: number) => ({
       playerId,
       aiScore,
-      crowdScore: 500,
-      totalScore: Math.round(aiScore * 0.85 + 75),
+      crowdScore: 8,
+      totalScore: Math.min(100, aiScore + 8),
       mysteryHidden: false,
       titles: [],
     })
-    const scores = [judged('def-1', 700), judged('def-2', 690)]
+    const scores = [judged('def-1', 70), judged('def-2', 69)]
     await store.createRoom(makeRoom(code, 'SHOWTIME', scores))
     const vote = (playerId: string, seat: number, target: number, choice: string) =>
       app.request(`/api/rooms/${code}/vote`, {
@@ -198,7 +198,7 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
       json.replace(/"(seq|serverNow)":\d+/g, '').replace(/"scores":\[.*?\}\]/, '')
     expect(rest(String(await redis.get(roomStateKey(code))))).toBe(rest(stored))
     const showtime = await store.getSnapshot(code)
-    expect(showtime?.scores[0]).toMatchObject({ aiScore: 700, crowdScore: 600, totalScore: 685 })
+    expect(showtime?.scores[0]).toMatchObject({ aiScore: 70, crowdScore: 9, totalScore: 79 })
     expect(showtime?.scores[1]).toEqual(scores[1])
 
     await redis.set(
@@ -217,17 +217,17 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
     const scores = [
       {
         playerId: 'def-1',
-        aiScore: 700,
-        crowdScore: 700,
-        totalScore: 700,
+        aiScore: 70,
+        crowdScore: 0,
+        totalScore: 70,
         mysteryHidden: false,
         titles: [],
       },
       {
         playerId: 'def-2',
-        aiScore: 685,
-        crowdScore: 685,
-        totalScore: 685,
+        aiScore: 68,
+        crowdScore: 0,
+        totalScore: 68,
         mysteryHidden: false,
         titles: [],
       },
@@ -282,11 +282,11 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
     await new Promise((r) => setTimeout(r, 80))
     expect(receivedEvents.some((f) => f.includes('event: vote.updated'))).toBe(true)
 
-    // Runoff trigger check using rules.scoring.runoffGap (30) -> gap is 15 -> needsRunoff = true
+    // Runoff trigger check using rules.scoring.runoffGap (3) -> gap is 2 -> needsRunoff = true
     const decision = computeRunoffDecision(
       [
-        { seat: 1, score: 700 },
-        { seat: 2, score: 685 },
+        { seat: 1, score: 70 },
+        { seat: 2, score: 68 },
       ],
       rules.scoring.runoffGap,
     )

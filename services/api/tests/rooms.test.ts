@@ -331,7 +331,7 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(response.status).toBe(201)
     const { snapshot } = (await response.json()) as { snapshot: RoomSnapshot }
     expect(snapshot.rules.scoring).toMatchObject({ aiWeight: 0.2, crowdWeight: 0.8, runoffGap: 0 })
-    expect(snapshot.rules.points).toMatchObject({ banned: -5, challenge: 200 })
+    expect(snapshot.rules.points).toMatchObject({ banned: -10, challenge: 20 })
 
     for (const bad of [
       { ...choice, voteShare: 101 },

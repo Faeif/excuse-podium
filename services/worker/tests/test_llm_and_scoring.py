@@ -266,7 +266,10 @@ def test_deterministic_scoring_handles_cf_bypass_aliases_compounds_and_duration_
     assert res.must_hits == ("Proxmox",)
     assert res.banned_hits == ()
     assert not res.suspicious_injection
-    assert res.m_det_score == 9.0
+    assert res.duration_bonus == 5
+    assert res.must_bonus == 5
+    assert res.banned_penalty == 0
+    assert res.m_det_score == 10.0
 
     # Soft hyphen (Cf) cannot bypass injection or banned-word detection
     cf_inj = score_deterministic(
@@ -276,11 +279,10 @@ def test_deterministic_scoring_handles_cf_bypass_aliases_compounds_and_duration_
         duration_seconds=5.0,
     )
     assert cf_inj.suspicious_injection is True
-    assert cf_inj.m_det_score == 3.0
 
-    # NaN and >16s durations are penalized (-2.0)
-    assert score_deterministic("ok", [], [], float("nan")).m_det_score == 3.0
-    assert score_deterministic("ok", [], [], 25.0).m_det_score == 3.0
+    # NaN and >16s durations earn 0 duration bonus (no hidden penalty or base score)
+    assert score_deterministic("ok", [], [], float("nan")).m_det_score == 0.0
+    assert score_deterministic("ok", [], [], 25.0).m_det_score == 0.0
     assert normalize_transcript("น\u0e4d\u0e32") == "นำ"
 
 

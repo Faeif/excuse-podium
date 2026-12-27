@@ -653,8 +653,9 @@ if score and phase == 'RUNOFF' then
 elseif score then
   local scoring = snapshot.rules.scoring
   local prior = scoring.crowdPriorVotes
-  score.crowdScore = math.floor((savedCount + prior / 2) / (savedCount + capCount + prior) * 1000 + 0.5)
-  score.totalScore = math.floor(score.aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5)
+  local crowdMax = math.floor(scoring.crowdWeight * 100 + 0.5)
+  score.crowdScore = math.floor((savedCount + prior / 2) / (savedCount + capCount + prior) * crowdMax + 0.5)
+  score.totalScore = math.min(100, score.aiScore + score.crowdScore)
 end
 local stateJson = stampRoom(raw, seq, nowMs)
 if score then stateJson = setField(stateJson, 'scores', '%b[]', encodeScores(snapshot.scores)) end
