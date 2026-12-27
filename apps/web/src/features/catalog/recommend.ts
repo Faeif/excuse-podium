@@ -28,33 +28,44 @@ export function stockShelf(
   saveOf: (id: string) => SoloSave,
   seed: number,
 ): Shelf {
-  const shelf = items.map((item) => ({ item, save: saveOf(item.id) }))
-  const played = shelf.filter(({ save }) => save.turn || save.endings.length > 0)
-  const pull = (season: string) =>
-    Math.min(MAX_SEASON_PULL, played.filter(({ item }) => item.seasonId === season).length)
-  const weight = (item: CatalogSummaryItem) =>
-    1 +
-    (item.flagship ? 2 : 0) +
-    (played.length === 0 && item.difficulty <= EASY ? 2 : 0) +
-    pull(item.seasonId)
+  const unfinished: CatalogSummaryItem[] = []
+  const unplayed: CatalogSummaryItem[] = []
+  const seasonPlays = new Map<string, number>()
+  let playedCount = 0
 
-  const drawn = shelf
-    .filter((entry) => !played.includes(entry))
-    .map(({ item }) => ({
-      item,
-      luck: seededRandom(seed, item.episodeNumber) ** (1 / weight(item)),
-    }))
+  // Single O(N) partition and season affinity tally; avoids O(N^2) includes/filter scans.
+  for (const item of items) {
+    const save = saveOf(item.id)
+    if (save.turn || save.endings.length > 0) {
+      playedCount += 1
+      seasonPlays.set(item.seasonId, (seasonPlays.get(item.seasonId) ?? 0) + 1)
+      if (save.turn) unfinished.push(item)
+    } else {
+      unplayed.push(item)
+    }
+  }
+
+  const isNewcomer = playedCount === 0
+  const drawn = unplayed
+    .map((item) => {
+      const pull = Math.min(MAX_SEASON_PULL, seasonPlays.get(item.seasonId) ?? 0)
+      const weight =
+        1 + (item.flagship ? 2 : 0) + (isNewcomer && item.difficulty <= EASY ? 2 : 0) + pull
+      return {
+        item,
+        luck: seededRandom(seed, item.episodeNumber) ** (1 / weight),
+      }
+    })
     .sort((a, b) => b.luck - a.luck)
-    .map(({ item }) => item)
 
   const turnOf = new Map<string, number>()
-  const inTurns = drawn.map((item) => {
+  const inTurns = drawn.map(({ item }) => {
     const turn = turnOf.get(item.seasonId) ?? 0
     turnOf.set(item.seasonId, turn + 1)
     return { item, turn }
   })
   return {
-    unfinished: played.filter(({ save }) => save.turn).map(({ item }) => item),
+    unfinished,
     fresh: inTurns.sort((a, b) => a.turn - b.turn).map(({ item }) => item),
   }
 }

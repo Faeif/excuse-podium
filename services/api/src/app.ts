@@ -3,6 +3,7 @@ import { loadClipRules, loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
+import type { DailyCaps } from './adapters/dailyCaps.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
 import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { storyProgress } from './adapters/storyProgress.ts'
@@ -65,6 +66,7 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   chatPurse?: ChatPurse
+  dailyCaps?: DailyCaps
   /** Where people's own pictures are kept. The bucket, unless a test brings its own. */
   files?: FileStore
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
@@ -252,6 +254,7 @@ export function createApp(deps: AppDeps) {
     getUserId,
     created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
     progress,
+    dailyCaps: deps.dailyCaps,
   })
   registerStoryExtrasRoutes(app, {
     env: deps.env,

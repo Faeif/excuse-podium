@@ -4,6 +4,7 @@ export const ApiErrorCode = z.enum([
   'BAD_REQUEST',
   'UNAUTHORIZED',
   'FORBIDDEN',
+  'WRONG_PASSWORD',
   'CSRF_ORIGIN_MISMATCH',
   'NOT_FOUND',
   'ROOM_NOT_FOUND',

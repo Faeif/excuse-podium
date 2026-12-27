@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { Locale, type SoloTurnResponse } from '@ep/contracts'
+import { fillPast, Locale, type SoloTurnResponse } from '@ep/contracts'
 import type { SoloStory, StoryVoices } from '@ep/scenarios'
 import { z } from 'zod'
 import { SONIOX_TTS_REST_URL } from './liveTalk.ts'
@@ -103,20 +103,37 @@ export function thinkAloud(
   return signSpokenLine({ text, voice: speaker.voice, locale, written: true }, secret, nowMs)
 }
 
-/** The lines the story itself brings, which are worth keeping once spoken. */
-export const writtenLines = (story: SoloStory) =>
-  new Set([
+const writtenLinesCache = new WeakMap<SoloStory, ReadonlySet<string>>()
+
+/** The lines the story itself brings (every branch, deal, opening and default fallback), cached O(1) per story. */
+export function writtenLines(story: SoloStory): ReadonlySet<string> {
+  const cached = writtenLinesCache.get(story)
+  if (cached) return cached
+  const raw: string[] = [
     ...(story.follows?.openings.flatMap(({ lines }) => lines.map(({ say }) => say)) ?? []),
     ...story.nodes.flatMap((node) => {
       if (node.kind === 'scene') return node.lines.map(({ say }) => say)
       const question = questionAt(node)
       if (!question) return []
-      const { options, say } = question
-      return [...options, ...(say ? [say.believed, say.doubted] : [])].flatMap(
-        ({ reply }) => reply?.say ?? [],
-      )
+      const { options, say, deals = [], prompt } = question
+      return [
+        ...(prompt ? [prompt] : []),
+        ...[...options, ...deals, ...(say ? [say.believed, say.doubted] : [])].flatMap(
+          ({ reply }) => reply?.say ?? [],
+        ),
+      ]
     }),
-  ])
+  ]
+  const kept = new Set<string>()
+  for (const line of raw) {
+    kept.add(line)
+    // Also cache the default fallback when a player has no personal past; personalized substitutions stay uncached.
+    const fallback = fillPast(line)
+    if (fallback !== line) kept.add(fallback)
+  }
+  writtenLinesCache.set(story, kept)
+  return kept
+}
 
 /** Where lines of a cloned voice are kept, so that they go when the voice does. */
 export const clonedVoiceShelf = (voice: string) => `cloned/${voice}/`
@@ -138,8 +155,15 @@ function isWholeLine(sound: Buffer, text: string): boolean {
 export function keepWholeLine(
   text: string,
   save: (sound: Uint8Array<ArrayBuffer>) => Promise<void>,
+  onSettled?: (sound: Uint8Array<ArrayBuffer> | null) => void,
 ) {
   const heard: Uint8Array[] = []
+  let settled = false
+  const settle = (value: Uint8Array<ArrayBuffer> | null) => {
+    if (settled) return
+    settled = true
+    onSettled?.(value)
+  }
   return new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controller) {
       heard.push(chunk)
@@ -147,7 +171,13 @@ export function keepWholeLine(
     },
     async flush() {
       const sound = Buffer.concat(heard)
-      if (sound.length % 2 === 0 && isWholeLine(sound, text)) await save(new Uint8Array(sound))
+      if (sound.length % 2 === 0 && isWholeLine(sound, text)) {
+        const whole = new Uint8Array(sound)
+        settle(whole)
+        await save(whole)
+      } else {
+        settle(null)
+      }
     },
   })
 }

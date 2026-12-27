@@ -108,7 +108,7 @@ const RANKED = `SELECT l.slug,l.version,l.author_id,p.plays,h.hearts,t.as_of,
     FROM story_hearts WHERE slug=l.slug AND created_at<=t.as_of) h
   WHERE l.state='listed' AND l.decided_at<=t.as_of`
 
-const PAGE = `SELECT r.slug,r.plays,r.hearts,r.score::text AS score,v.story,
+const PAGE = `SELECT r.slug,r.version,r.plays,r.hearts,r.score::text AS score,v.story,
     to_char(r.as_of AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS as_of,
     CASE WHEN c.id IS NOT NULL
       THEN json_build_object('id',c.id,'name',c.name,'face',c.face,'frame',c.frame) END AS creator
@@ -144,12 +144,27 @@ export async function listedStories(
   }
 }
 
-type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'hearts' | 'creator'> & { story: unknown }
+type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'hearts' | 'creator'> & {
+  version: number
+  story: unknown
+}
+type StaticCard = Omit<ListedStory, 'plays' | 'hearts' | 'creator'>
 
-function toCard({ slug, plays, hearts, creator, story: kept }: ListedRow): ListedStory {
+/** Published (slug, version) rows are immutable, so compiled card metadata is cached O(1). */
+const CARD_CACHE_LIMIT = 512
+const cardCache = new Map<string, StaticCard>()
+
+function staticCardOf(slug: string, version: number, kept: unknown): StaticCard {
+  const key = `${slug}:${version}`
+  const hit = cardCache.get(key)
+  if (hit) {
+    cardCache.delete(key)
+    cardCache.set(key, hit)
+    return hit
+  }
   const story = CreatedStory.parse(kept)
   const { locale, title, tagline, mood, adult, genre } = story
-  return {
+  const card: StaticCard = {
     slug,
     locale,
     title,
@@ -160,6 +175,18 @@ function toCard({ slug, plays, hearts, creator, story: kept }: ListedRow): Liste
     adult: adult ?? false,
     party: partyStory(slug, story) !== null,
     genre: genre ?? null,
+  }
+  if (cardCache.size >= CARD_CACHE_LIMIT) {
+    const oldest = cardCache.keys().next().value
+    if (oldest) cardCache.delete(oldest)
+  }
+  cardCache.set(key, card)
+  return card
+}
+
+function toCard({ slug, version, plays, hearts, creator, story: kept }: ListedRow): ListedStory {
+  return {
+    ...staticCardOf(slug, version, kept),
     creator,
     plays,
     hearts,

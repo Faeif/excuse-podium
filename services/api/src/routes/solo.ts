@@ -32,6 +32,7 @@ import {
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
+import { DAILY_CAP_LIMITS, type DailyCaps, localDailyCaps } from '../adapters/dailyCaps.ts'
 import { createFileStore } from '../adapters/fileStore.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
 import { whisperTo } from '../domain/soloAside.ts'
@@ -65,11 +66,8 @@ const MINUTE_MS = 60_000
 /** These cap what one player, and everyone together, can spend. */
 const AI_REPLIES_PER_VISITOR = 20
 const AI_REPLIES_IN_TOTAL = 200
-const DAY_MS = 24 * 60 * MINUTE_MS
 const MIC_STARTS_PER_VISITOR = 20
-const MIC_STARTS_PER_DAY = 2000
 const SPOKEN_LINES_PER_VISITOR = 60
-const SPOKEN_LINES_PER_DAY = 6000
 /** Opening a story over and over must not fill the count of plays. */
 const COUNTED_PLAYS_PER_VISITOR = 20
 /** Time to connect and to hear the last words, on top of the speaking time. */
@@ -154,20 +152,20 @@ interface SoloRouteDeps {
   created?: CreatedStorySource | undefined
   progress?: StoryProgressStore | undefined
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
+  dailyCaps?: DailyCaps | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
 export function registerSoloRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, logger, fetchFn, created, getUserId, progress }: SoloRouteDeps,
+  { env, logger, fetchFn, created, getUserId, progress, dailyCaps }: SoloRouteDeps,
 ): void {
   const visitorLimiter = new SlidingWindowLimiter(AI_REPLIES_PER_VISITOR, MINUTE_MS)
   const totalLimiter = new SlidingWindowLimiter(AI_REPLIES_IN_TOTAL, MINUTE_MS)
   const visitorMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_VISITOR, MINUTE_MS)
-  const totalMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_DAY, DAY_MS)
   const visitorVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_VISITOR, MINUTE_MS)
   const playLimiter = new SlidingWindowLimiter(COUNTED_PLAYS_PER_VISITOR, MINUTE_MS)
-  const totalVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_DAY, DAY_MS)
+  const caps = dailyCaps ?? localDailyCaps(DAILY_CAP_LIMITS)
   /** The host never tells us when a player hangs up, so their next line is what stops the last. */
   const speakingTo = new Map<string, AbortController>()
   const takeOver = (listener: string) => {
@@ -182,6 +180,8 @@ export function registerSoloRoutes(
   const voiceStore = env.STORY_VOICE_BUCKET
     ? createFileStore(env.STORY_VOICE_BUCKET, fetchFn)
     : undefined
+  /** Coalesces concurrent misses for the same scripted line so a classroom does not hammer TTS. */
+  const inFlightVoices = new Map<string, Promise<Uint8Array<ArrayBuffer> | null>>()
   const voiceKey = env.VOICE_MODE === 'soniox' ? env.SONIOX_API_KEY : undefined
   const limitTo = (maxSize: number) =>
     bodyLimit({
@@ -463,7 +463,7 @@ export function registerSoloRoutes(
     if (!request.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, version } = request.data
     const { story, locale } = await findStory(c.req.raw, c.req.param('id'), asked, version)
-    if (!visitorMicLimiter.allow(player) || !totalMicLimiter.allow('all')) {
+    if (!visitorMicLimiter.allow(player) || !(await caps.allow('mic'))) {
       throw new AppError(429, 'RATE_LIMITED')
     }
     const { speakSeconds, pauseMs } = loadSoloRules()
@@ -521,21 +521,101 @@ export function registerSoloRoutes(
       })
     const shelf = line.written ? voiceStore : undefined
     const file = spokenLineFile(line)
+    const joinFlight = async (pending: Promise<Uint8Array<ArrayBuffer> | null>) => {
+      const shared = await raceWithAbort(pending, hangUp)
+      if (hangUp.aborted) return c.body(null, 204)
+      return shared ? reply(streamOfBytes(shared)) : null
+    }
+
+    if (shelf) {
+      const early = inFlightVoices.get(file)
+      if (early) {
+        const joined = await joinFlight(early)
+        if (joined) return joined
+      }
+    }
+
     const kept = await shelf?.read(file).catch(warn('story_voice_read_failed'))
     if (kept) return reply(kept)
 
-    // Counted per account: a whole classroom shares one address.
-    const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw)
-    if (!visitorVoiceLimiter.allow(player) || !totalVoiceLimiter.allow('all')) {
-      throw new AppError(429, 'RATE_LIMITED')
+    let finishFlight: ((sound: Uint8Array<ArrayBuffer> | null) => void) | undefined
+    if (shelf) {
+      // Check and claim leader slot synchronously (zero awaits between get and set) to prevent races.
+      const pending = inFlightVoices.get(file)
+      if (pending) {
+        const joined = await joinFlight(pending)
+        if (joined) return joined
+      }
+      if (!inFlightVoices.has(file)) {
+        let resolveFlight!: (sound: Uint8Array<ArrayBuffer> | null) => void
+        const flight = new Promise<Uint8Array<ArrayBuffer> | null>((resolve) => {
+          resolveFlight = resolve
+        })
+        const safetyTimer = setTimeout(() => resolveFlight(null), SPEAK_TIMEOUT_MS + 1000)
+        safetyTimer.unref()
+        const onLeaderAbort = () => resolveFlight(null)
+        hangUp.addEventListener('abort', onLeaderAbort, { once: true })
+        inFlightVoices.set(file, flight)
+        void flight.finally(() => {
+          clearTimeout(safetyTimer)
+          hangUp.removeEventListener('abort', onLeaderAbort)
+          if (inFlightVoices.get(file) === flight) inFlightVoices.delete(file)
+        })
+        finishFlight = resolveFlight
+      }
     }
-    const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))
-    if (hangUp.aborted) return c.body(null, 204)
-    if (!sound) throw new AppError(502, 'INTERNAL_ERROR')
+
+    let sound: ReadableStream<Uint8Array> | null
+    try {
+      // Counted per account: a whole classroom shares one address.
+      const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw)
+      if (!visitorVoiceLimiter.allow(player) || !(await caps.allow('voice'))) {
+        throw new AppError(429, 'RATE_LIMITED')
+      }
+      sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))
+    } catch (error) {
+      finishFlight?.(null)
+      throw error
+    }
+    if (hangUp.aborted) {
+      finishFlight?.(null)
+      return c.body(null, 204)
+    }
+    if (!sound) {
+      finishFlight?.(null)
+      throw new AppError(502, 'INTERNAL_ERROR')
+    }
     if (!shelf) return reply(sound)
     const save = async (whole: Uint8Array<ArrayBuffer>) => {
       await shelf.save(file, whole).catch(warn('story_voice_save_failed'))
     }
-    return reply(sound.pipeThrough(keepWholeLine(line.text, save)))
+    return reply(sound.pipeThrough(keepWholeLine(line.text, save, finishFlight)))
+  })
+}
+
+function streamOfBytes(bytes: Uint8Array<ArrayBuffer>): ReadableStream<Uint8Array> {
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(bytes)
+      controller.close()
+    },
+  })
+}
+
+function raceWithAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<T | null> {
+  if (signal.aborted) return Promise.resolve(null)
+  return new Promise<T | null>((resolve) => {
+    const onAbort = () => resolve(null)
+    signal.addEventListener('abort', onAbort, { once: true })
+    void promise.then(
+      (value) => {
+        signal.removeEventListener('abort', onAbort)
+        resolve(value)
+      },
+      () => {
+        signal.removeEventListener('abort', onAbort)
+        resolve(null)
+      },
+    )
   })
 }
