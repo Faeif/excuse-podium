@@ -1,5 +1,10 @@
 import { RoomCode, Slug } from '@ep/contracts'
 import type { Hono } from 'hono'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import { type DmHistoryStore, InMemoryDmHistoryStore } from '../adapters/dmHistory.ts'
 import { COIN_COSTS, type WalletStore } from '../domain/billing.ts'
 import {
@@ -21,7 +26,7 @@ import {
   synthesizeWhisperVoiceNote,
 } from '../domain/liveTalk.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
+import type { SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 
@@ -35,6 +40,7 @@ export type LiveTalkRouteDeps = {
   fetchFn?: typeof fetch
   tokenLimiter?: SlidingWindowLimiter
   dmLimiter?: SlidingWindowLimiter
+  rateLimiter?: RateLimiterStore | undefined
   isPlayerRevoked?: (roomCode: string, playerId: string) => Promise<boolean> | boolean
   resolveSceneContext?: (
     roomCode: string,
@@ -75,8 +81,7 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
   const dmHistoryStore: DmHistoryStore = deps.dmHistoryStore ?? new InMemoryDmHistoryStore()
   const liveMeterLeases: LiveMeterLeaseStore =
     deps.liveMeterLeases ?? new InMemoryLiveMeterLeaseStore()
-  const tokenLimiter = deps.tokenLimiter ?? new SlidingWindowLimiter(15, 60_000)
-  const dmLimiter = deps.dmLimiter ?? new SlidingWindowLimiter(25, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
   const resolveWalletUserId = async (req: Request, playerId: string): Promise<string> => {
     if (deps.getAuthUserId) {
       const authUser = await deps.getAuthUserId(req).catch(() => null)
@@ -109,8 +114,18 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       deps.env.ROOM_TOKEN_SECRET,
       deps.isPlayerRevoked,
     )
-    if (!tokenLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
+    if (deps.tokenLimiter) {
+      if (!deps.tokenLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+      }
+    } else {
+      await enforceLimit(
+        rateLimiter,
+        'livekit-token',
+        `${claims.roomCode}:${claims.playerId}`,
+        15,
+        60_000,
+      )
     }
 
     const rawBody = await c.req.json().catch(() => null)
@@ -183,8 +198,18 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
     if (claims.role !== 'defendant' && claims.role !== 'host') {
       throw new AppError(403, 'FORBIDDEN')
     }
-    if (!dmLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
+    if (deps.dmLimiter) {
+      if (!deps.dmLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+      }
+    } else {
+      await enforceLimit(
+        rateLimiter,
+        'room-dm',
+        `${claims.roomCode}:${claims.playerId}`,
+        25,
+        60_000,
+      )
     }
     if (!dispatchDmTurn) {
       throw new AppError(503, 'INTERNAL_ERROR')
@@ -314,8 +339,18 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
     if (claims.role !== 'defendant' && claims.role !== 'host') {
       throw new AppError(403, 'FORBIDDEN')
     }
-    if (!dmLimiter.allow(`${claims.roomCode}:${claims.playerId}:vn`)) {
-      throw new AppError(429, 'RATE_LIMITED')
+    if (deps.dmLimiter) {
+      if (!deps.dmLimiter.allow(`${claims.roomCode}:${claims.playerId}:vn`)) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+      }
+    } else {
+      await enforceLimit(
+        rateLimiter,
+        'room-dm-vn',
+        `${claims.roomCode}:${claims.playerId}`,
+        25,
+        60_000,
+      )
     }
 
     const rawBody = await c.req.json().catch(() => null)

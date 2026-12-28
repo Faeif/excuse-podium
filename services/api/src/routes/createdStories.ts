@@ -21,13 +21,18 @@ import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { relist } from '../adapters/storyListings.ts'
 import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
 import { findClonedVoices, voicesFor } from '../domain/clonedVoices.ts'
 import { findClips } from '../domain/ownClips.ts'
 import { findOwn } from '../domain/ownPictures.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
+import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
 import { requireAdult } from './age.ts'
@@ -312,13 +317,26 @@ type Deps = Pick<AccountRouteDeps, 'pool' | 'getAuthUserId'> & {
   whyNot: (story: CreatedStory, requestId: string) => Promise<string | null>
   /** Checks the pictures somebody brought themselves, and says who drew them. */
   clearPictures: (user: string, story: CreatedStory, requestId: string) => Promise<string[]>
+  rateLimiter?: RateLimiterStore | undefined
+  publicReadBulkhead?: Bulkhead | undefined
 }
 
 export function registerCreatedStoryRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getAuthUserId, createEnabled, limitsOf, whyNot, clearPictures }: Deps,
+  {
+    pool,
+    getAuthUserId,
+    createEnabled,
+    limitsOf,
+    whyNot,
+    clearPictures,
+    rateLimiter: providedLimiter,
+    publicReadBulkhead,
+  }: Deps,
 ): void {
-  const publishLimiter = new SlidingWindowLimiter(PUBLISHES_PER_HOUR, HOUR_MS)
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
+  const runPublic = <T>(fn: () => Promise<T>) =>
+    publicReadBulkhead ? publicReadBulkhead.run(fn) : fn()
   async function creatorOf(c: Context) {
     const user = await getAuthUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
@@ -415,7 +433,7 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
       user,
     }))
     if (isOut) return c.json(saved)
-    if (!publishLimiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(rateLimiter, 'story-publish', user, PUBLISHES_PER_HOUR, HOUR_MS)
     if (saved.draft.adult && pool) await requireAdult(pool, user)
     // Asked in between two transactions, so a slow AI never keeps a connection busy.
     const why = await whyNot(saved.draft, c.get('requestId'))
@@ -426,7 +444,9 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
   app.get('/api/shared-stories/:slug', async (c) => {
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     const slug = z.uuid().safeParse(c.req.param('slug'))
-    const published = slug.success ? await findPublishedStory(pool, slug.data) : null
+    const published = slug.success
+      ? await runPublic(() => findPublishedStory(pool, slug.data))
+      : null
     if (!slug.success || !published) throw new AppError(404, 'NOT_FOUND')
     return c.json(toPoster(slug.data, published.story, published.artists))
   })

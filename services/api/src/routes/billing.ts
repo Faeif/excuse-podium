@@ -2,6 +2,12 @@ import type { Locale } from '@ep/contracts'
 import type { Hono } from 'hono'
 import english from '../../../../packages/i18n/messages/en/common.json' with { type: 'json' }
 import thai from '../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+  rateLimitHeaders,
+} from '../adapters/distributedLimits.ts'
 import { createCheckout, endMemberships, openMembershipPage } from '../adapters/stripe.ts'
 import {
   BillingCurrency,
@@ -29,7 +35,7 @@ import { LIVEKIT_METER_LEASE_TTL_SECONDS, type LiveMeterLeaseStore } from '../do
 import { isStepUp } from '../domain/plan.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { getPublicStageLore } from '../domain/stageLore.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
+import type { SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 
@@ -41,6 +47,7 @@ export type BillingRouteDeps = {
   fetchFn?: typeof fetch
   checkoutLimiter?: SlidingWindowLimiter
   spendLimiter?: SlidingWindowLimiter
+  rateLimiter?: RateLimiterStore | undefined
 }
 
 /** A month, and a day in which the next payment can arrive. */
@@ -74,9 +81,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   deps: BillingRouteDeps,
 ) {
   const walletStore = deps.walletStore ?? new InMemoryWalletStore()
-  const checkoutLimiter = deps.checkoutLimiter ?? new SlidingWindowLimiter(10, 60_000)
-  const spendLimiter = deps.spendLimiter ?? new SlidingWindowLimiter(60, 60_000)
-  const promoLimiter = new SlidingWindowLimiter(6, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.get('/api/stages/:stageId/lore', (c) => {
     const stageId = c.req.param('stageId')
@@ -149,7 +154,10 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   app.post('/api/billing/redeem-code', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!promoLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    const promoVerdict = await rateLimiter.consume('billing-promo', userId, 6, 60_000)
+    if (!promoVerdict.allowed) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(promoVerdict))
+    }
 
     const rawBody = await c.req.json().catch(() => null)
     const parsed = RedeemPromoRequestSchema.safeParse(rawBody)
@@ -171,7 +179,12 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   app.post('/api/billing/spend', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!spendLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (deps.spendLimiter) {
+      if (!deps.spendLimiter.allow(userId))
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+    } else {
+      await enforceLimit(rateLimiter, 'billing-spend', userId, 60, 60_000)
+    }
 
     const rawBody = await c.req.json().catch(() => null)
     const parsed = SpendCoinsRequestSchema.safeParse(rawBody)
@@ -210,7 +223,12 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   app.post('/api/billing/checkout', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!checkoutLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (deps.checkoutLimiter) {
+      if (!deps.checkoutLimiter.allow(userId))
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+    } else {
+      await enforceLimit(rateLimiter, 'billing-checkout', userId, 10, 60_000)
+    }
     if (!deps.env.STRIPE_SECRET_KEY) throw new AppError(503, 'INTERNAL_ERROR')
 
     const rawBody = await c.req.json().catch(() => null)
@@ -254,7 +272,12 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   app.post('/api/billing/membership', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!checkoutLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (deps.checkoutLimiter) {
+      if (!deps.checkoutLimiter.allow(userId))
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+    } else {
+      await enforceLimit(rateLimiter, 'billing-checkout', userId, 10, 60_000)
+    }
     if (!deps.env.STRIPE_SECRET_KEY) throw new AppError(503, 'INTERNAL_ERROR')
     const url = await openMembershipPage(
       { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn },

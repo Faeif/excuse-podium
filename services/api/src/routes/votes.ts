@@ -10,9 +10,13 @@ import {
   VoteStatusResponse,
 } from '@ep/contracts'
 import type { Hono } from 'hono'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { RedisRoomStore, RoomPubSubHub } from '../adapters/pubsub.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { HostSession } from './sse.ts'
 
@@ -22,6 +26,7 @@ export type VoteRouteDeps = {
   roomTokenSecret: string
   getHostSession: (req: Request) => Promise<HostSession | null>
   reactShedThreshold?: number
+  rateLimiter?: RateLimiterStore | undefined
 }
 
 function parseRoomCode(raw: string): string {
@@ -58,17 +63,12 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
   app: Hono<E>,
   deps: VoteRouteDeps,
 ): void {
-  const predictLimiter = new SlidingWindowLimiter(10, 60_000)
-  const voteLimiter = new SlidingWindowLimiter(30, 60_000)
-  const reactLimiter = new SlidingWindowLimiter(12, 3_000)
-  const statusLimiter = new SlidingWindowLimiter(40, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.post('/api/rooms/:code/predict', async (c) => {
     const roomCode = parseRoomCode(c.req.param('code'))
     const claims = requireJuryClaims(roomCode, c.req.header('authorization'), deps.roomTokenSecret)
-    if (!predictLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'room-predict', `${roomCode}:${claims.playerId}`, 10, 60_000)
     const parsed = PredictRequest.safeParse(await readJsonBody(c.req.raw))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const snapshot = await deps.store.getSnapshot(roomCode)
@@ -105,9 +105,7 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
   app.post('/api/rooms/:code/vote', async (c) => {
     const roomCode = parseRoomCode(c.req.param('code'))
     const claims = requireJuryClaims(roomCode, c.req.header('authorization'), deps.roomTokenSecret)
-    if (!voteLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'room-vote', `${roomCode}:${claims.playerId}`, 30, 60_000)
     const parsed = VoteRequest.safeParse(await readJsonBody(c.req.raw))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const snapshot = await deps.store.getSnapshot(roomCode)
@@ -164,9 +162,7 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const limiterKey = `${roomCode}:${claims.playerId}`
     for (let i = 0; i < parsed.data.count; i++) {
-      if (!reactLimiter.allow(limiterKey)) {
-        throw new AppError(429, 'RATE_LIMITED')
-      }
+      await enforceLimit(rateLimiter, 'room-react', limiterKey, 12, 3_000)
     }
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
@@ -228,9 +224,7 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
       limiterKey = `host:${host.userId}`
     }
 
-    if (!statusLimiter.allow(`${roomCode}:${limiterKey}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'room-vote-status', `${roomCode}:${limiterKey}`, 40, 60_000)
     const status = await deps.store.getVoteStatus(roomCode, viewerPlayerId)
     if (!status) throw new AppError(404, 'ROOM_NOT_FOUND')
     return c.json(VoteStatusResponse.parse(status))

@@ -7,6 +7,11 @@ import {
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import {
   formatSseFrame,
@@ -14,6 +19,7 @@ import {
   type RoomPubSubHub,
   type SseSubscriber,
 } from '../adapters/pubsub.ts'
+import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { applyHostPhaseAction, type HostPhaseAction, markDefendantReady } from '../domain/fsm.ts'
 import { followStory, type StoryMaps } from '../domain/roomStory.ts'
 import {
@@ -22,8 +28,8 @@ import {
   verifyPlayerToken,
 } from '../domain/roomToken.ts'
 import { roomSituationIds, roomTwistIds } from '../domain/situations.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
+import { createSseSlotTracker, type SseSlotTracker } from '../lib/sseSlots.ts'
 import { challengeOptions, loadGameDecks } from './cards.ts'
 
 export type HostSession = { userId: string }
@@ -36,6 +42,11 @@ export type RoomRealtimeDeps = {
   onResultsReached?: (snapshot: RoomSnapshot, hostUserId: string) => Promise<void> | void
   pingIntervalMs?: number
   maxConnectionsPerIp?: number
+  maxConnectionsPerActor?: number
+  maxConnectionsPerInstance?: number
+  sseSlots?: SseSlotTracker | undefined
+  rateLimiter?: RateLimiterStore | undefined
+  ipOptions?: ClientIpOptions | undefined
   storyMaps?: StoryMaps
   openRooms?: OpenRoomIndex
 }
@@ -54,6 +65,8 @@ const PhaseActionBody = z.discriminatedUnion('kind', [
 
 const IDEM_KEY_RE = /^[a-zA-Z0-9._:-]{1,64}$/
 const DEFAULT_MAX_SSE_PER_IP = 120
+const DEFAULT_MAX_SSE_PER_ACTOR = 4
+const DEFAULT_MAX_SSE_PER_INSTANCE = 180
 
 function parseIdempotencyKey(raw: string | undefined): string | null {
   const trimmed = raw?.trim()
@@ -87,11 +100,6 @@ function extractStreamToken(req: Request): string | null {
   if (bearer) return bearer
   const url = new URL(req.url)
   return url.searchParams.get('token')?.trim() || null
-}
-
-function extractClientIp(req: Request): string {
-  const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  return forwarded || req.headers.get('x-real-ip')?.trim() || 'local'
 }
 
 /** With the host gone, any speaker may start the next round, so nobody is left waiting. */
@@ -221,8 +229,10 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
 ): void {
   const pingMs = deps.pingIntervalMs ?? 15_000
   const maxPerIp = deps.maxConnectionsPerIp ?? DEFAULT_MAX_SSE_PER_IP
-  const readyLimiter = new SlidingWindowLimiter(12, 60_000)
-  const sseCountByIp = new Map<string, number>()
+  const maxPerActor = deps.maxConnectionsPerActor ?? DEFAULT_MAX_SSE_PER_ACTOR
+  const maxPerInstance = deps.maxConnectionsPerInstance ?? DEFAULT_MAX_SSE_PER_INSTANCE
+  const sseSlots = deps.sseSlots ?? createSseSlotTracker(maxPerInstance)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
   const encoder = new TextEncoder()
   // Only ids are read here, and both languages share them.
   const challengeDeck = loadGameDecks().th
@@ -248,14 +258,20 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
     }
     const isAbandoned = watchReader(deps.openRooms, c.req.query('stream'))
 
-    const ip = extractClientIp(c.req.raw)
-    const activeForIp = sseCountByIp.get(ip) ?? 0
-    if (activeForIp >= maxPerIp) {
-      throw new AppError(429, 'RATE_LIMITED')
+    const ip = extractClientIp(c.req.raw, deps.ipOptions)
+    const actorKey = `${code}:${subscriberPlayerId}`
+    const slot = sseSlots.tryAcquire({ ip, maxPerIp, actorKey, maxPerActor })
+    if (!slot.ok) {
+      if (slot.reason === 'instance_cap') {
+        c.header('Retry-After', '5')
+        return c.json({ error: 'LOAD_SHEDDED' }, 503)
+      }
+      throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '5' })
     }
-    sseCountByIp.set(ip, activeForIp + 1)
 
-    let cleanup = () => {}
+    let cleanup = () => {
+      slot.release()
+    }
     const stream = new ReadableStream<Uint8Array>(
       {
         async start(controller) {
@@ -298,9 +314,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
             closed = true
             c.req.raw.signal.removeEventListener('abort', cleanup)
             if (pingTimer) clearInterval(pingTimer)
-            const cur = sseCountByIp.get(ip) ?? 1
-            if (cur <= 1) sseCountByIp.delete(ip)
-            else sseCountByIp.set(ip, cur - 1)
+            slot.release()
             void deps.hub.unsubscribe(code, subscriber)
             try {
               controller.close()
@@ -426,9 +440,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
     const claims = await authenticatePlayer(token, code, deps)
     if (!claims) throw new AppError(401, 'UNAUTHORIZED')
     if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
-    if (!readyLimiter.allow(`${code}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'room-ready', `${code}:${claims.playerId}`, 12, 60_000)
 
     const idemKey = parseIdempotencyKey(c.req.header('x-idempotency-key'))
     const committed = await commitWithRetry(

@@ -26,6 +26,7 @@ import {
 import { listedStories } from '../adapters/storyListings.ts'
 import type { WalletStore } from '../domain/billing.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
+import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
 import { isAdult } from './age.ts'
 
@@ -36,6 +37,7 @@ interface Deps {
   pool: Pool
   getUserId: (req: Request) => Promise<string | null>
   walletStore?: WalletStore | undefined
+  publicReadBulkhead?: Bulkhead | undefined
 }
 
 const uuidOf = (c: Context, name: string) => {
@@ -53,11 +55,13 @@ const localeOf = (c: Context) => {
 /** The people behind the stories, and what others think of their work. */
 export function registerCreatorRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getUserId, walletStore }: Deps,
+  { pool, getUserId, walletStore, publicReadBulkhead }: Deps,
 ): void {
   const rules = loadCommunityRules()
   const penNames = loadPenNames()
   const gift = walletStore ? rules.gift.price : null
+  const runPublic = <T>(fn: () => Promise<T>) =>
+    publicReadBulkhead ? publicReadBulkhead.run(fn) : fn()
   const signedIn = async (c: Context) => {
     const user = await getUserId(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
@@ -77,25 +81,32 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   app.get('/api/creators', async (c) => {
     c.header('Cache-Control', FOR_A_MINUTE)
     const locale = localeOf(c)
-    const [players, ours] = await Promise.all([
-      rankCreators(pool, locale, rules),
-      rankPenNames(pool, penNames, locale),
-    ])
-    return c.json([...players, ...ours].slice(0, rules.creatorsShown))
+    // Sequential inside 1 bulkhead slot so 3 concurrent requests never claim >3 of pg.Pool(max=5).
+    const combined = await runPublic(async () => {
+      const players = await rankCreators(pool, locale, rules)
+      const ours = await rankPenNames(pool, penNames, locale)
+      return [...players, ...ours].slice(0, rules.creatorsShown)
+    })
+    return c.json(combined)
   })
   app.get('/api/creators/:id', async (c) => {
     const creator = uuidOf(c, 'id')
     const user = await getUserId(c.req.raw)
+    const locale = localeOf(c)
     const pen = penNames.find(({ id }) => id === creator)
     if (pen) {
-      const page = await readPenName(pool, pen, localeOf(c), user)
+      const page = await runPublic(() => readPenName(pool, pen, locale, user))
       return c.json({ ...page, gift: null, stories: [] })
     }
-    const page = await readCreator(pool, creator, user)
-    const withAdult = await isAdult(pool, user)
-    const wanted = { locale: localeOf(c), after: null, withAdult, sort: 'new', creator } as const
-    const { stories } = await listedStories(pool, wanted, rules.ranking)
-    return c.json({ ...page, gift, stories })
+    return c.json(
+      await runPublic(async () => {
+        const page = await readCreator(pool, creator, user)
+        const withAdult = await isAdult(pool, user)
+        const wanted = { locale, after: null, withAdult, sort: 'new', creator } as const
+        const { stories } = await listedStories(pool, wanted, rules.ranking)
+        return { ...page, gift, stories }
+      }),
+    )
   })
   app.on(['PUT', 'DELETE'], '/api/creators/:id/follow', async (c) => {
     const creator = uuidOf(c, 'id')
@@ -124,7 +135,9 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   })
 
   app.get('/api/shared-stories/:slug/standing', async (c) => {
-    const standing = await readStanding(pool, uuidOf(c, 'slug'), await getUserId(c.req.raw))
+    const slug = uuidOf(c, 'slug')
+    const user = await getUserId(c.req.raw)
+    const standing = await runPublic(() => readStanding(pool, slug, user))
     return c.json({ ...standing, gift })
   })
   app.on(['PUT', 'DELETE'], '/api/shared-stories/:slug/heart', async (c) => {
@@ -138,7 +151,8 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
     const story = c.req.param('id')
     const pen = penNameOf(penNames, story)
     const user = await getUserId(c.req.raw)
-    return c.json(await readCatalogStanding(pool, pen, story, localeOf(c), user))
+    const locale = localeOf(c)
+    return c.json(await runPublic(() => readCatalogStanding(pool, pen, story, locale, user)))
   })
   app.on(['PUT', 'DELETE'], '/api/catalog/:id/heart', async (c) => {
     const story = c.req.param('id') as string
@@ -148,6 +162,6 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   })
   app.get('/api/popular-stories', async (c) => {
     c.header('Cache-Control', FOR_A_MINUTE)
-    return c.json(await popularStories(pool, rules.popular))
+    return c.json(await runPublic(() => popularStories(pool, rules.popular)))
   })
 }

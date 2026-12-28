@@ -1,12 +1,16 @@
 import { RoomCode } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { OpenRoomIndex } from '../adapters/openRooms.ts'
+import { extractClientIp } from '../domain/clientIp.ts'
 import { comeBack, depart } from '../domain/departure.ts'
 import { extractBearerToken } from '../domain/roomToken.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
-import { extractClientIp } from './rooms.ts'
 import { authenticatePlayer, isRoomHost, type RoomRealtimeDeps } from './sse.ts'
 
 /** A classroom behind one address, four times a minute each. */
@@ -19,13 +23,19 @@ const StillHere = z.object({ streamId: z.uuid() }).strict()
  */
 export function registerStillHereRoute<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  deps: RoomRealtimeDeps & { openRooms: OpenRoomIndex },
+  deps: RoomRealtimeDeps & { openRooms: OpenRoomIndex; rateLimiter?: RateLimiterStore | undefined },
 ): void {
   const { store, openRooms } = deps
-  const beats = new SlidingWindowLimiter(BEATS_PER_MINUTE, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.post('/api/rooms/:code/here', async (c) => {
-    if (!beats.allow(extractClientIp(c.req.raw))) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(
+      rateLimiter,
+      'room-here',
+      extractClientIp(c.req.raw, deps.ipOptions),
+      BEATS_PER_MINUTE,
+      60_000,
+    )
     const code = RoomCode.safeParse(c.req.param('code').toUpperCase()).data
     const body = StillHere.safeParse(await c.req.json().catch(() => null))
     if (!code || !body.success) throw new AppError(400, 'BAD_REQUEST')

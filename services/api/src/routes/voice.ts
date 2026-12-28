@@ -1,11 +1,16 @@
 import { RoomCode } from '@ep/contracts'
 import type { Hono } from 'hono'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import {
   createAudioUploadPlan,
   listAvailableVoices,
   mintSonioxTempKey,
-  SlidingWindowLimiter,
+  type SlidingWindowLimiter,
   SttTokenRequest,
   UploadUrlRequest,
 } from '../domain/voice.ts'
@@ -17,6 +22,7 @@ export type VoiceRouteDeps = {
   fetchFn?: typeof fetch
   sttLimiter?: SlidingWindowLimiter
   uploadLimiter?: SlidingWindowLimiter
+  rateLimiter?: RateLimiterStore | undefined
   isPlayerRevoked?: (roomCode: string, playerId: string) => Promise<boolean> | boolean
 }
 
@@ -64,8 +70,7 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
   app: Hono<T>,
   deps: VoiceRouteDeps,
 ) {
-  const sttLimiter = deps.sttLimiter ?? new SlidingWindowLimiter(6, 60_000)
-  const uploadLimiter = deps.uploadLimiter ?? new SlidingWindowLimiter(10, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.get('/api/voices', async (c) => {
     const genderRaw = c.req.query('gender')
@@ -88,8 +93,18 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
       deps.env.ROOM_TOKEN_SECRET,
       deps.isPlayerRevoked,
     )
-    if (!sttLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
+    if (deps.sttLimiter) {
+      if (!deps.sttLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+      }
+    } else {
+      await enforceLimit(
+        rateLimiter,
+        'room-stt',
+        `${claims.roomCode}:${claims.playerId}`,
+        6,
+        60_000,
+      )
     }
 
     const rawBody = await parseJsonObjectOrEmpty(c.req.raw, true)
@@ -123,8 +138,18 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
       deps.env.ROOM_TOKEN_SECRET,
       deps.isPlayerRevoked,
     )
-    if (!uploadLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
+    if (deps.uploadLimiter) {
+      if (!deps.uploadLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+      }
+    } else {
+      await enforceLimit(
+        rateLimiter,
+        'room-upload-url',
+        `${claims.roomCode}:${claims.playerId}`,
+        10,
+        60_000,
+      )
     }
 
     const rawBody = await parseJsonObjectOrEmpty(c.req.raw, false)

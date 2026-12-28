@@ -15,15 +15,20 @@ import {
   TwistPickResponse,
 } from '@ep/contracts'
 import type { Hono } from 'hono'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { roomTwistIds } from '../domain/situations.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
 type CardRouteDeps = {
   store: RedisRoomStore
   roomTokenSecret: string
+  rateLimiter?: RateLimiterStore | undefined
 }
 
 const IDEM_KEY_RE = /^[a-zA-Z0-9._:-]{1,32}$/
@@ -71,10 +76,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
   deps: CardRouteDeps,
 ): void {
   const decks = loadGameDecks()
-  const sabotageLimiter = new SlidingWindowLimiter(60, 60_000)
-  const challengeOptionsLimiter = new SlidingWindowLimiter(20, 60_000)
-  const challengePickLimiter = new SlidingWindowLimiter(20, 60_000)
-  const twistPickLimiter = new SlidingWindowLimiter(20, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.post('/api/rooms/:code/sabotage', async (c) => {
     const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
@@ -83,9 +85,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const token = extractBearerToken(c.req.header('authorization'))
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
-    if (!sabotageLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'room-sabotage', `${roomCode}:${claims.playerId}`, 60, 60_000)
     const idempotencyKey = c.req.header('x-idempotency-key')?.trim()
     if (!idempotencyKey || !IDEM_KEY_RE.test(idempotencyKey)) {
       throw new AppError(400, 'BAD_REQUEST')
@@ -142,9 +142,13 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
     if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
-    if (!challengeOptionsLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(
+      rateLimiter,
+      'room-challenge-opts',
+      `${roomCode}:${claims.playerId}`,
+      20,
+      60_000,
+    )
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
@@ -183,9 +187,13 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
     if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
-    if (!challengePickLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(
+      rateLimiter,
+      'room-challenge-pick',
+      `${roomCode}:${claims.playerId}`,
+      20,
+      60_000,
+    )
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
@@ -290,9 +298,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const token = extractBearerToken(c.req.header('authorization'))
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
-    if (!twistPickLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'room-twist-pick', `${roomCode}:${claims.playerId}`, 20, 60_000)
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
