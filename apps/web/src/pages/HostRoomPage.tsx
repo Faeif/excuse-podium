@@ -12,7 +12,7 @@ import { RoomStage } from '../features/showtime/RoomStage.tsx'
 import { useDirector, useRoomShow } from '../features/showtime/useRoomShow.ts'
 import {
   buildFakeRoomSnapshot,
-  buildFakeTurnResult,
+  buildFakeTurnResults,
   FAKE_PHASE_ORDER,
   type FakeDisplayPhase,
   isFakeRoomEnabled,
@@ -35,10 +35,19 @@ export function HostRoomPage() {
   const [fakePhase, setFakePhase] = useState<FakeDisplayPhase>(
     FAKE_PHASE_ORDER.includes(initialFakePhase) ? initialFakePhase : 'LOBBY',
   )
+  const [fakeTurnIdx, setFakeTurnIdx] = useState(0)
+
+  const handleSetFakePhase = useCallback((phase: FakeDisplayPhase) => {
+    setFakePhase(phase)
+    setFakeTurnIdx(0)
+  }, [])
 
   useEffect(() => {
     const requestedPhase = new URLSearchParams(search).get('phase') as FakeDisplayPhase | null
-    if (requestedPhase && FAKE_PHASE_ORDER.includes(requestedPhase)) setFakePhase(requestedPhase)
+    if (requestedPhase && FAKE_PHASE_ORDER.includes(requestedPhase)) {
+      setFakePhase(requestedPhase)
+      setFakeTurnIdx(0)
+    }
   }, [search])
 
   const { state: liveStream } = useRoomStream({
@@ -71,21 +80,35 @@ export function HostRoomPage() {
   const stageView = stageViewFor(displaySnapshot ?? { stageId, locale: uiLocale })
   usePreloadExpressions(stageView?.spec)
   const activeSeat = snapshot?.activeDefendantSeat ?? null
+  const fakeTurns = useMemo(
+    () => (fakeMode ? buildFakeTurnResults(roomCode, stageView?.spec.id) : []),
+    [fakeMode, roomCode, stageView?.spec.id],
+  )
   const turnResult = useMemo(() => {
-    if (fakeMode) return buildFakeTurnResult(roomCode, stageView?.spec.id)
+    if (fakeMode) return fakeTurns[fakeTurnIdx] ?? fakeTurns[0]
     if (activeSeat !== null) return liveStream.turnResultsBySeat[activeSeat]
     return liveStream.lastTurnResult
   }, [
     activeSeat,
     fakeMode,
+    fakeTurnIdx,
+    fakeTurns,
     liveStream.lastTurnResult,
     liveStream.turnResultsBySeat,
-    roomCode,
-    stageView?.spec.id,
   ])
 
-  const turnResultsBySeat =
-    fakeMode && turnResult ? { [turnResult.seat]: turnResult } : liveStream.turnResultsBySeat
+  const turnResultsBySeat = useMemo(() => {
+    if (!fakeMode) return liveStream.turnResultsBySeat
+    return Object.fromEntries(fakeTurns.map((turn) => [turn.seat, turn]))
+  }, [fakeMode, fakeTurns, liveStream.turnResultsBySeat])
+
+  const handleFakeNextTurn = useCallback(() => {
+    if (fakeTurnIdx + 1 < fakeTurns.length) {
+      setFakeTurnIdx((idx) => idx + 1)
+      return
+    }
+    handleSetFakePhase('RESULTS')
+  }, [fakeTurnIdx, fakeTurns.length, handleSetFakePhase])
 
   const [commentsHidden, setCommentsHidden] = useState(false)
 
@@ -200,7 +223,8 @@ export function HostRoomPage() {
             },
           }}
           fakeMode={fakeMode}
-          onFakePhase={setFakePhase}
+          onFakePhase={handleSetFakePhase}
+          onFakeNext={handleFakeNextTurn}
         />
 
         {!commentsHidden && <CommentFeed comments={liveStream.comments} />}
@@ -230,7 +254,7 @@ export function HostRoomPage() {
           <PhaseSwitcher
             label={t('pages.hostRoom.phaseSwitcherAria')}
             phase={fakePhase}
-            onPick={setFakePhase}
+            onPick={handleSetFakePhase}
           />
         )}
       </div>

@@ -113,9 +113,9 @@ export function buildFakeRoomSnapshot(
       },
       {
         playerId: 'def-2',
-        aiScore: 58,
+        aiScore: 46,
         crowdScore: 9,
-        totalScore: 67,
+        totalScore: 55,
         mysteryHidden: true,
         titles: [],
       },
@@ -203,6 +203,84 @@ export function buildFakeTurnResult(roomCode = 'R327', stageId = 'classroom-r301
       maxTotal: 100,
     },
   }
+}
+
+/** Two-defendant sequence used in preview mode so reviewers can watch PASS -> next defendant -> CAP -> RESULTS. */
+export function buildFakeTurnResults(
+  roomCode = 'R327',
+  stageId = 'classroom-r301',
+): TurnResponse[] {
+  const view = FAKE_STAGES.find((s) => s.spec.id === stageId) ?? FAKE_STAGES[0]
+  const cast = view?.spec.cast ?? []
+  const leadId = cast[0]?.id ?? 'ajarn-pae'
+  const sideAId = cast[1]?.id ?? 'captain-joke'
+  const sideBId = cast[2]?.id ?? 'gossip-queen'
+
+  const second: TurnResponse = {
+    turnId: 'fake_turn_02',
+    roomCode,
+    seat: 2,
+    transcript: 'หนูไม่ได้ลืมส่งนะคะ แค่แฟลชไดรฟ์มันงอนเลยเดินไปพักผ่อนในกระเป๋าเพื่อนค่ะ!',
+    replies: [
+      {
+        castId: leadId,
+        line: 'หลุดคำว่าลืมตั้งแต่ประโยคแรกเลยนะครับคุณมายด์!',
+        score: 5.5,
+        scoreDelta: -10,
+        pose: 'facepalm-done',
+        provider: 'mock',
+        fallback: false,
+      },
+      {
+        castId: sideAId,
+        line: 'แฟลชไดรฟ์มีสิทธิ์งอนด้วยเหรอครับเนี่ย ขำจนท้องแข็งแล้ว!',
+        score: 7.0,
+        scoreDelta: 4,
+        pose: 'roast-laugh',
+        provider: 'mock',
+        fallback: false,
+      },
+      {
+        castId: sideBId,
+        line: 'พล็อตเรื่องดีแต่หลักฐานพังยับ เอาไปเลยป้าย CAP! จ้าแม่!',
+        score: 8.0,
+        scoreDelta: 8,
+        pose: 'shocked-rage',
+        provider: 'mock',
+        fallback: false,
+      },
+    ],
+    leadTtsAudioKey: null,
+    detScore: 5,
+    inputMultiplier: 1.0,
+    aiScore: 46,
+    stamp: 'cap',
+    injectionDetected: false,
+    matchedMustWords: ['แฟลชไดรฟ์'],
+    hitBannedWords: ['ลืม'],
+    snipedHits: [
+      {
+        word: 'ลืม',
+        thrownByPlayerId: 'jury-1',
+        bonusPoints: 20,
+      },
+    ],
+    challengeBonus: 0,
+    scoreBreakdown: {
+      judgePoints: [11, 14, 16],
+      judgeMax: 20,
+      judgesTotal: 41,
+      durationBonus: 5,
+      mustBonus: 5,
+      bannedPenalty: -5,
+      challengeBonus: 0,
+      aiMax: 85,
+      crowdMax: 15,
+      maxTotal: 100,
+    },
+  }
+
+  return [buildFakeTurnResult(roomCode, stageId), second]
 }
 
 export function buildFakeLiveDemoPayload(stageId = 'rooftop-mookata') {
