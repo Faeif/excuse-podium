@@ -1,12 +1,14 @@
 import { type CatalogSummaryItem, wordsOf } from '@ep/contracts'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { prefetchRoute } from '../../app/prefetch.ts'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
 import { PosterLink } from '../../ui/PosterLink.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { CreatorFace } from '../creators/CreatorFace.tsx'
 import { penNameOfStory, useByline } from '../creators/penNames.ts'
 import { readSoloSave } from '../solo/soloSave.ts'
+import { prefetchCatalogEpisode } from './catalogApi.ts'
 
 interface PosterCardProps {
   item: CatalogSummaryItem
@@ -21,10 +23,15 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
   const by = useByline(item.id)
   const pen = penNameOfStory(item.id)
   const [found] = useState(() => readSoloSave(item.id).endings.length)
+  const onIntent = useCallback(() => {
+    prefetchRoute(`/stories/${item.id}`)
+    prefetchCatalogEpisode(item.id)
+  }, [item.id])
 
   return (
     <PosterLink
       href={`/stories/${item.id}`}
+      onIntent={onIntent}
       title={pickLocale(i18n.language, item.titleTh, item.titleEn)}
       hook={pickLocale(i18n.language, item.hookTh, item.hookEn)}
       backdrop={item.primaryBackdropId}

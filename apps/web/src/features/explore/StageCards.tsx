@@ -1,13 +1,9 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { type StageView, stagesIn } from '../../content.ts'
 import { useByline } from '../creators/penNames.ts'
 import { castPortrait } from '../episodes/EpisodeCast.tsx'
-
-const MotionLink = motion.create(Link)
-const LIFT = { rest: { y: 0 }, lift: { y: -6 } }
 
 /** The places made for a room full of friends, one `li` each. */
 export function StageCards() {
@@ -24,20 +20,16 @@ function StageCard({ stage: { spec, text } }: { stage: StageView }) {
   const by = useByline(spec.id)
   const backdrop = spec.backdrop as AssetId
   return (
-    <MotionLink
+    <Link
       href={`/episodes/${spec.id}`}
-      initial="rest"
-      animate="rest"
-      whileHover="lift"
-      whileFocus="lift"
-      variants={LIFT}
-      className="group relative isolate flex aspect-video flex-col justify-end overflow-hidden rounded-card border-2 border-cream/15 p-4 transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
+      className="group relative isolate flex aspect-video flex-col justify-end overflow-hidden rounded-card border-2 border-cream/15 p-4 transition duration-200 ease-out hover:-translate-y-1.5 hover:border-marquee focus-visible:-translate-y-1.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream motion-reduce:transition-none"
     >
       {hasAsset(backdrop) && (
         <img
           src={assetUrl(backdrop, 768)}
           alt=""
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 -z-20 size-full object-cover"
         />
       )}
@@ -52,6 +44,7 @@ function StageCard({ stage: { spec, text } }: { stage: StageView }) {
                 src={picture}
                 alt=""
                 loading="lazy"
+                decoding="async"
                 className="h-[88%] w-1/2 object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
               />
             )
@@ -65,6 +58,6 @@ function StageCard({ stage: { spec, text } }: { stage: StageView }) {
       <p className="text-caption text-cream-dim">
         {t('episodes.situations', { ns: 'entry', count: spec.situations.length })}
       </p>
-    </MotionLink>
+    </Link>
   )
 }
