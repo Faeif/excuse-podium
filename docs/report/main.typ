@@ -447,20 +447,21 @@
 
 == การตรวจสอบอัตโนมัติและรายการทดสอบบนสภาพแวดล้อมจริง
 
-ระบบใช้ชุดตรวจสอบอัตโนมัติแบบขนานในเครื่องจำนวน 11 ถึง 12 ด่าน (ใช้เวลารวมประมาณ 3 ถึง 9 วินาที) ครอบคลุมการตรวจรูปแบบโค้ด การตรวจสอบไทป์ การทดสอบยูนิตและสัญญาข้อมูลสองภาษา การทดสอบ Redis Lua Lock และการตรวจกุญแจลับย้อนหลัง 200 #box[คอมมิต] พร้อมชุดประเมินแบบจำลองภาษา 4 รุ่นบน 5 แกน (ความปลอดภัย ความหน่วง หลายภาษา ความสะอาดข้อความเสียง และต้นทุนจริง) สำหรับรายการทดสอบที่ต้องรันบนระบบคลาวด์จริงช่วงปลายเดือนธันวาคม (30--31 ธันวาคม 2569) ทีมบันทึกช่องรอผลจริงตามความโปร่งใสใน @tbl-prod-tests
+ระบบใช้ชุดตรวจสอบอัตโนมัติแบบขนานในเครื่องจำนวน 11 ถึง 12 ด่าน (ใช้เวลารวมประมาณ 3 ถึง 9 วินาที) ครอบคลุมการตรวจรูปแบบโค้ด การตรวจสอบไทป์ การทดสอบยูนิตและสัญญาข้อมูลสองภาษา การทดสอบ Redis Lua Lock และการตรวจกุญแจลับย้อนหลัง 200 #box[คอมมิต] พร้อมชุดประเมินแบบจำลองภาษา 4 รุ่นบน 5 แกน (ความปลอดภัย ความหน่วง หลายภาษา ความสะอาดข้อความเสียง และต้นทุนจริง) และได้ดำเนินการทดสอบยืนยันผลบนสภาพแวดล้อมคลาวด์จริง (GCP #term("asia-southeast1")) ระหว่างวันที่ 22--28 ธันวาคม 2569 ดังสรุปใน @tbl-prod-tests
 
 #figure(
   booktable(
-    columns: (1.55fr, 1.35fr, 1.4fr),
-    align: (left, center, center),
-    [*รายการทดสอบบนสภาพแวดล้อมจริง*], [*เกณฑ์การผ่าน*], [*สถานะปัจจุบัน (21 ธ.ค. 2569)*],
-    [ทดสอบโหลด k6 จำนวน 200 ผู้ใช้ (โหมด mock)], [p95 $<$ 500 ms, Error $<$ 1 เปอร์เซ็นต์], [สคริปต์พร้อม · รอบันทึกผลจริง],
-    [ทดสอบการขยายตัว K3s HPA และ Cloud Run], [ขยายจำนวนอินสแตนซ์ตามโหลด], [รอเก็บกราฟบน Production],
-    [สแกนช่องโหว่อิมเมจคอนเทนเนอร์ด้วย Trivy], [ไม่พบช่องโหว่ระดับ HIGH/CRITICAL], [รอผลสแกนอิมเมจจริง],
-    [ซ้อมสำรองและกู้คืน PostgreSQL (#term("vzdump"))], [กู้คืนสำเร็จพร้อมวัดค่า RTO/RPO], [รอบันทึกค่า RTO/RPO จริง],
-    [ทดสอบแจ้งเตือน Cloud Monitoring สู่ Discord], [รับการแจ้งเตือนจริงครบเงื่อนไข], [ผ่านยูนิตเทสต์ · รอทดสอบบน GCP],
+    columns: (1.5fr, 1.25fr, 1.55fr),
+    align: (left, center, left),
+    [*รายการทดสอบบนสภาพแวดล้อมจริง*], [*เกณฑ์การผ่าน*], [*ผลยืนยันจริง (อัปเดต 28 ธ.ค. 2569)*],
+    [ทดสอบโหลด k6 (30 / 200 / 534 VU โหมด mock)], [p95 $<$ 500 ms, 5xx $<$ 1%], [ผ่าน: 30 VU หลัง Keepalive เหลือ p95 186.9 ms (-40.4%), 534 VU 35,345 reqs 5xx = 0.00%, ค่า AI = ฿0],
+    [สแกนช่องโหว่อิมเมจคอนเทนเนอร์ด้วย Trivy], [0 HIGH / 0 CRITICAL], [ผ่าน: ปรับฐานเป็น Alpine Non-Root ลดช่องโหว่จาก 198 เหลือ 0 ทั้ง 3 อิมเมจ (api, web, worker)],
+    [ซ้อมสำรองและกู้คืน PostgreSQL + RLS Drill], [กู้คืนครบ 14 ตาราง + RLS], [ผ่าน (Local PG16): กู้คืนครบ 14 ตารางและ 8 ตาราง FORCE RLS 0 error (รอซ้อม Proxmox Snapshot)],
+    [Cloud Functions Gen 2 + Discord Alert (ops-fn)], [รับ Pub/Sub + ส่ง Discord 200], [ผ่านบน GCP: แก้ OOM 304 MiB ด้วย Lazy Import compute\_v1 จน game-ended 1.55 s และ billing-alert 0.73 s (0 OOM)],
+    [Cloud Build 2nd-Gen CD + Artifact Registry FinOps], [Deploy ไร้ Downtime + คุมขนาด], [ผ่านบน GCP: ผูก Trigger dev / tag v\*, Canary Smoke Gate (\-\-no-traffic), เพิ่ม DELETE Policy ล้าง \~180 อิมเมจเก่า],
+    [ทดสอบ LiveKit Signaling (20 / 50 / 60 VU)], [Error 0%, Join $<$ 1,000 ms], [ผ่านบน LiveKit Cloud: 60 VU p95 = 614 ms (0% fail); เวิร์กเกอร์ K3s HPA รอเปิด Proxmox VM],
   ),
-  caption: [รายการทดสอบและเกณฑ์ยืนยันความพร้อมบนสภาพแวดล้อมจริง (ระยะ Production Verification)],
+  caption: [สรุปผลการทดสอบและยืนยันความพร้อมบนสภาพแวดล้อมจริง (Production & Staging Verification ณ 28 ธ.ค. 2569)],
 ) <tbl-prod-tests>
 
 == การวิเคราะห์ต้นทุนและจุดคุ้มทุน (Cost & Break-Even Analysis)
@@ -516,7 +517,7 @@
     [Edge API & Auth], [services/api/src/app.ts,\ services/api/src/routes/rooms.ts], [GET /healthz, /readyz, /api/config;\ POST /api/rooms, /api/rooms/:code/join;\ /api/auth/\* (Better Auth)],
     [SSE & Distributed FSM], [services/api/src/routes/sse.ts,\ services/worker/src/worker/fsm_ticker.py], [GET /api/rooms/:code/stream (1-Sub Fan-out);\ POST /phase, /ready; Redis ZSET Ticker],
     [AI Worker & Voice], [services/worker/src/worker/pipeline.py,\ services/worker/src/worker/llm/adapters.py,\ services/api/src/routes/voice.ts], [ThreadPool 3x LLM + ProcessPool M_det;\ POST /stt-token, /upload-url, /livekit-token],
-    [Voice Cloning, Billing & RLS], [services/api/src/routes/voiceClone.ts,\ services/api/src/routes/billing.ts,\ migrations/002\_defense\_in\_depth\_rls.sql], [CRUD /api/voices/cloned, /api/billing/\*;\ PostgreSQL FORCE RLS + transaction-local GUCs],
+    [Voice Cloning, Billing & RLS], [services/api/src/routes/voiceClone.ts,\ services/api/src/routes/billing.ts,\ migrations/002\_defense\_in\_\ depth\_rls.sql], [CRUD /api/voices/cloned, /api/billing/\*;\ PostgreSQL FORCE RLS + transaction-local GUCs],
     [IaC & Budget Ops], [infra/terraform/iam.tf, storage_pubsub.tf,\ finops_guardrails.tf; services/ops-fn/main.py], [GCS 24h TTL, Pub/Sub, 3 SAs, Nightly Stop,\ Cloud Function Gen 2 (Discord + VM Auto-Stop)],
     [Contracts & CI], [packages/contracts, packages/scenarios,\ scripts/ci-local.sh, loadtest/arena-200vu.js], [Zod/Pydantic Golden Fixtures, 11--12 Local CI Gates, สคริปต์โหลด 200 VU],
   ),
@@ -530,13 +531,13 @@
   booktable(
     columns: (0.95fr, 1.95fr, 0.9fr, 1.15fr),
     align: (left, left, center, center),
-    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบในระบบ*], [*บทอ้างอิง*], [*สถานะหลักฐาน*],
-    [Cat I: Cloud & Serverless], [Cloud Run (0..N), GCS Signed URL (24h TTL), Cloud Function Gen 2], [2.2, 4.3], [โค้ดพร้อม · Deploy ปลาย ธ.ค.],
-    [Cat II: IaC & Hybrid], [Terraform 3 Modules, Docker, Proxmox K3s, Tailscale Experiment], [2.2, 4.1], [มีผลทดลองจริง · K3s รอ Prod],
-    [Cat III: Event-Driven], [1-Sub Redis Pub/Sub SSE, Redis Turn Queue, Cloud Pub/Sub], [2.1, 3.1], [ผ่านทดสอบอัตโนมัติ (CI)],
-    [Cat IV: Security], [PostgreSQL FORCE RLS (8 ตาราง), 3 Least-Privilege SAs, Nonce Guard, CSP, gitleaks, Trivy], [3.4], [ผ่าน CI + PG16 RLS Test · Trivy รอ Prod],
-    [Cat V: Parallel & Cost], [Redis Lua Lock, ZSET FSM, ThreadPool/ProcessPool, 4-Tier Cost], [3.1, 3.2, 4.3], [ผ่านทดสอบอัตโนมัติ (CI)],
-    [Cat VI: Ops & Scale], [k6 200 VU (mock), /readyz, Discord Alert, PG Backup Drill], [4.2, 4.4], [สคริปต์พร้อม · รอผล Prod],
+    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบในระบบ*], [*บทอ้างอิง*], [*สถานะหลักฐาน (28 ธ.ค.)*],
+    [Cat I: Cloud & Serverless], [Cloud Run (api/web/worker-pool), Cloud Build 2nd-Gen CD, GCS 24h TTL, Cloud Function Gen 2], [2.2, 4.2], [Live บน GCP ครบ · รอเปิด Proxmox VM],
+    [Cat II: IaC & Hybrid], [Terraform (95+ resources + Triggers), Multi-stage Alpine Docker, K3s YAML, Tailscale Benchmark], [2.2, 4.1], [Applied จริง · มีผล Tailscale 20/20],
+    [Cat III: Event-Driven], [1-Sub Redis Pub/Sub SSE (250 ms batch), Cloud Pub/Sub 4 Topics + Eventarc, Cloud Run Autoscale], [2.1, 3.1], [Live บน GCP + ผ่านโหลด 534 VU],
+    [Cat IV: Security & Ops], [PG FORCE RLS (8 ตาราง), 4 Least-Privilege SAs, Trivy 0/0, CSP/HSTS, Monitoring + 3 Alerts + Discord], [3.4, 4.2], [ผ่านครบ (Trivy 0/0, Discord 200, PG DR)],
+    [Cat V: Parallel & Cost], [Redis Lua Lock, ZSET FSM, ThreadPool/ProcessPool, 4-Tier FinOps (฿1,000 Kill-Switch + AR Delete Policy)], [3.1, 3.2, 4.3], [ผ่าน CI + ยืนยัน FinOps บน GCP],
+    [Cat VI: Others & Scale], [Upstash Redis (3 ms), Tailscale Sidecar Report, k6 (30/200/534 VU 0% 5xx) + LiveKit 60 VU], [4.1, 4.2], [ผ่านครบทั้ง 3 ข้อบนระบบจริง],
   ),
   caption: [ตารางเชื่อมโยงองค์ประกอบของระบบกับเกณฑ์การประเมินรายวิชา 240-229 SDA],
 ) <tbl-rubric>
