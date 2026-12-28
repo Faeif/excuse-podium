@@ -33,8 +33,9 @@ USER 101
 
 ENV PORT=8080
 ENV API_UPSTREAM=http://127.0.0.1:3001
-# Restrict envsubst to parsed upstream vars and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
-ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|PORT)$"
+ENV INTERNAL_PROXY_SECRET=""
+# Restrict envsubst to parsed upstream vars, proxy secret, and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
+ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|INTERNAL_PROXY_SECRET|PORT)$"
 
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 
@@ -94,6 +95,13 @@ case "$API_UPSTREAM_SNI" in
     ;;
 esac
 
+case "${INTERNAL_PROXY_SECRET:-}" in
+  *[!A-Za-z0-9._-]*)
+    echo "ERROR: INTERNAL_PROXY_SECRET must contain only [A-Za-z0-9._-]" >&2
+    exit 1
+    ;;
+esac
+
 export API_UPSTREAM_SCHEME API_UPSTREAM_HOST API_UPSTREAM_SNI
 EOF
 
@@ -116,6 +124,12 @@ map $http_x_forwarded_for $ep_visitor_ip {
   "~(?<ep_last_hop>[^,\s]+)\s*$"  $ep_last_hop;
 }
 
+# Edge burst protection at Nginx before requests hit Node.js (classroom NAT-safe: 40 req/s + 120 burst per IP).
+limit_req_zone $ep_visitor_ip zone=ep_api_burst:10m rate=40r/s;
+limit_conn_zone $ep_visitor_ip zone=ep_sse_conn:10m;
+limit_req_status 429;
+limit_conn_status 429;
+
 server {
   listen ${PORT};
   server_name _;
@@ -131,8 +145,39 @@ server {
   add_header Permissions-Policy "microphone=(self)" always;
   add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
 
-  location /api/ {
-    # Allow up to 16 MB so Soniox Voice Cloning audio uploads (max 15 MB) succeed cleanly
+  error_page 429 = @rate_limited;
+
+  location @rate_limited {
+    add_header Retry-After 5 always;
+    add_header Content-Type application/json always;
+    return 429 '{"error":"RATE_LIMITED"}';
+  }
+
+  location ~ ^/api/(rooms|watch)/[^/]+/stream$ {
+    limit_req zone=ep_api_burst burst=40 nodelay;
+    limit_conn ep_sse_conn 120;
+    client_max_body_size 64k;
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $ep_visitor_ip;
+    proxy_set_header X-EP-Proxy-Secret "${INTERNAL_PROXY_SECRET}";
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+  }
+
+  location ~ ^/api/(voices/clone|library/pictures/[^/]+/(?!style$)[^/]+)$ {
+    limit_req zone=ep_api_burst burst=40 nodelay;
+    # Allow up to 16 MB only on media upload routes (Soniox Voice Cloning max 15 MB, library pictures max 12 MB).
     client_max_body_size 16m;
     proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
@@ -145,14 +190,16 @@ server {
     proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Real-IP $ep_visitor_ip;
+    proxy_set_header X-EP-Proxy-Secret "${INTERNAL_PROXY_SECRET}";
     proxy_buffering off;
     proxy_cache off;
-    proxy_read_timeout 3600s;
-    proxy_send_timeout 3600s;
+    proxy_read_timeout 120s;
+    proxy_send_timeout 120s;
   }
 
-  # Tells AI apps where to sign in.
-  location /.well-known/ {
+  location /api/ {
+    limit_req zone=ep_api_burst burst=120 nodelay;
+    client_max_body_size 1m;
     proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
@@ -160,6 +207,32 @@ server {
     proxy_ssl_name ${API_UPSTREAM_SNI};
     proxy_ssl_session_reuse on;
     proxy_set_header Host ${API_UPSTREAM_SNI};
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $ep_visitor_ip;
+    proxy_set_header X-EP-Proxy-Secret "${INTERNAL_PROXY_SECRET}";
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 120s;
+    proxy_send_timeout 120s;
+  }
+
+  # Tells AI apps where to sign in.
+  location /.well-known/ {
+    limit_req zone=ep_api_burst burst=40 nodelay;
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_ssl_server_name on;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $ep_visitor_ip;
+    proxy_set_header X-EP-Proxy-Secret "${INTERNAL_PROXY_SECRET}";
   }
 
   location = /healthz {

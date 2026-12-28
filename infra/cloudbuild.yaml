@@ -157,6 +157,9 @@ steps:
         if has_secret "GCS_AUDIO_BUCKET" && has_secret "GCS_SIGNER_EMAIL" && has_secret "GCS_SIGNER_PRIVATE_KEY"; then
           SECRETS="$${SECRETS},GCS_AUDIO_BUCKET=GCS_AUDIO_BUCKET:latest,GCS_SIGNER_EMAIL=GCS_SIGNER_EMAIL:latest,GCS_SIGNER_PRIVATE_KEY=GCS_SIGNER_PRIVATE_KEY:latest"
         fi
+        if has_secret "INTERNAL_PROXY_SECRET"; then
+          SECRETS="$${SECRETS},INTERNAL_PROXY_SECRET=INTERNAL_PROXY_SECRET:latest"
+        fi
         gcloud run deploy "${_API_SERVICE}" \
           --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}" \
           --region="${_REGION}" \
@@ -185,6 +188,10 @@ steps:
       - -c
       - |
         API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)')
+        WEB_SECRETS_ARGS=()
+        if gcloud secrets versions describe latest --secret="INTERNAL_PROXY_SECRET" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'; then
+          WEB_SECRETS_ARGS=(--update-secrets="INTERNAL_PROXY_SECRET=INTERNAL_PROXY_SECRET:latest")
+        fi
         gcloud run deploy "${_WEB_SERVICE}" \
           --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}" \
           --region="${_REGION}" \
@@ -199,7 +206,8 @@ steps:
           --timeout=3600 \
           --min-instances="${_MIN_INSTANCES}" \
           --max-instances="${_MAX_INSTANCES}" \
-          --update-env-vars="API_UPSTREAM=$${API_URL}"
+          --update-env-vars="API_UPSTREAM=$${API_URL}" \
+          $${WEB_SECRETS_ARGS[@]+"$${WEB_SECRETS_ARGS[@]}"}
         WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)')
         gcloud run services update "${_API_SERVICE}" \
           --region="${_REGION}" \
