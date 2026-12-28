@@ -366,7 +366,9 @@ export function PhoneJoinPage() {
   // Full-bleed Live Talk + In-Game Secret Phone DM
   if (activePhase === 'LIVE') {
     const lead = stageView?.spec.cast[0]
-    const leadAsset = lead ? (`${lead.asset}.neutral` as AssetId) : null
+    const leadPose = lead ? `${lead.asset}.neutral` : null
+    const leadAsset: AssetId | null =
+      leadPose && hasAsset(leadPose) ? leadPose : lead && hasAsset(lead.asset) ? lead.asset : null
 
     return (
       <div className="relative flex min-h-dvh flex-col">
@@ -375,7 +377,7 @@ export function PhoneJoinPage() {
           beatLabel={demoPayload.beatLabel}
           backgroundUrl={bgUrl}
           characterName={demoPayload.leadCharacterName}
-          characterPortraitUrl={leadAsset && hasAsset(leadAsset) ? assetUrl(leadAsset, 768) : null}
+          characterPortraitUrl={leadAsset ? assetUrl(leadAsset, 768) : null}
           characterLine={fakeMode ? demoPayload.characterLine : liveSession.characterLine}
           playerName={savedPlayerName || null}
           liveTranscript={fakeMode ? '' : liveSession.liveTranscript}
