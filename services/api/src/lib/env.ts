@@ -48,6 +48,7 @@ const RawEnv = z
     VOICE_MODE: z.enum(['mock', 'soniox']).default('mock'),
     SONIOX_API_KEY: z.string().trim().optional(),
     GCS_AUDIO_BUCKET: z.string().trim().optional(),
+    GCS_TTS_BUCKET: z.string().trim().optional(),
     GCS_SIGNER_EMAIL: z.string().trim().optional(),
     GCS_SIGNER_PRIVATE_KEY: z.string().trim().optional(),
     STORY_VOICE_BUCKET: z.string().trim().optional(),

@@ -27,12 +27,15 @@ from worker.llm.adapters import create_llm_client
 from worker.pipeline import TurnPipeline
 from worker.room_memory import RoomMemory
 from worker.spend import BeforeRequest, cap_daily_spend, load_spend_limits, paid_client
+from worker.storage import GcsAudioUploader, WorkerHeartbeat
 from worker.stt import STT_REQUEST_TIMEOUT_S, SonioxClipTranscriber
 from worker.tts import create_tts_client
 
 logger = logging.getLogger("worker.consumer")
 
 DEFAULT_QUEUE_KEY = "ep:turns:queue"
+DEFAULT_STREAM_KEY = "ep:turns:stream"
+DEFAULT_STREAM_GROUP = "ep-workers"
 DEFAULT_DLQ_KEY = "ep:turns:dlq"
 RESULT_TTL_SECONDS = 3600
 LOCK_TTL_SECONDS = 30
@@ -355,11 +358,18 @@ class RedisTurnConsumer:
         _, raw_payload = popped
         return self.process_raw_payload(raw_payload)
 
-    def run_forever(self, block_timeout_s: int = 5, max_backoff_s: float = 5.0) -> None:
+    def run_forever(
+        self,
+        block_timeout_s: int = 5,
+        max_backoff_s: float = 5.0,
+        *,
+        concurrency: int = TURNS_AT_ONCE,
+    ) -> None:
         """Judges several rooms side by side, so one room never waits for another's verdict."""
+        workers = max(1, concurrency)
         helpers = [
             threading.Thread(target=self._take_turns, args=(block_timeout_s, max_backoff_s))
-            for _ in range(TURNS_AT_ONCE - 1)
+            for _ in range(workers - 1)
         ]
         for helper in helpers:
             helper.start()
@@ -414,7 +424,13 @@ def run_worker() -> None:
     redis_binary = _connect(redis_url, decode_responses=False)
     # Apart, so that a command in the middle of a game never waits as long as an idle worker does.
     waiting_client = _connect(redis_url, decode_responses=True, timeout_s=LONGEST_SLEEP_S + 5)
-    uploader = RedisAudioUploader(redis_binary)
+    redis_uploader = RedisAudioUploader(redis_binary)
+    uploader = (
+        GcsAudioUploader(settings.gcs_audio_bucket, fallback=redis_uploader)
+        if settings.gcs_audio_bucket
+        else redis_uploader
+    )
+    heartbeat = WorkerHeartbeat(redis_client, worker_id=settings.worker_id)
     count_cost = cap_daily_spend(redis_client, load_spend_limits())
     with TurnPipeline(
         settings=settings,
@@ -445,13 +461,20 @@ def run_worker() -> None:
             args=(ticker, clock_stop),
             name="game-clock",
         )
+        heartbeat.start()
         clock.start()
         try:
-            consumer.run_forever(block_timeout_s=LONGEST_SLEEP_S)
+            consumer.run_forever(
+                block_timeout_s=LONGEST_SLEEP_S,
+                concurrency=settings.worker_max_concurrency,
+            )
         finally:
             clock_stop.set()
+            heartbeat.stop()
             consumer.stop()
             clock.join()
+            if isinstance(uploader, GcsAudioUploader):
+                uploader.close()
             redis_client.close()
             redis_binary.close()
             waiting_client.close()
@@ -465,3 +488,52 @@ def enqueue_turn_request(
 ) -> int:
     """Helper used by API/tests to push a validated TurnRequest onto the Redis queue."""
     return int(redis_client.rpush(queue_key, json.dumps(req.model_dump(), ensure_ascii=False)))
+
+
+def enqueue_turn_stream(
+    redis_client: redis.Redis,
+    req: TurnRequestContract,
+    *,
+    stream_key: str = DEFAULT_STREAM_KEY,
+    maxlen: int = 10_000,
+) -> str:
+    """Append a validated TurnRequest to a durable Redis Stream for at-least-once consumption."""
+    entry_id = redis_client.xadd(
+        stream_key,
+        {"payload": json.dumps(req.model_dump(), ensure_ascii=False)},
+        maxlen=maxlen,
+        approximate=True,
+    )
+    return entry_id.decode("utf-8") if isinstance(entry_id, bytes) else str(entry_id)
+
+
+def claim_stale_stream_turns(
+    redis_client: redis.Redis,
+    consumer_name: str,
+    *,
+    stream_key: str = DEFAULT_STREAM_KEY,
+    group_name: str = DEFAULT_STREAM_GROUP,
+    min_idle_ms: int = 30_000,
+    count: int = 10,
+) -> list[tuple[str, str]]:
+    """Reclaim unacknowledged turns left behind by a crashed worker via XAUTOCLAIM."""
+    result: Any = redis_client.xautoclaim(
+        stream_key,
+        group_name,
+        consumer_name,
+        min_idle_time=min_idle_ms,
+        start_id="0-0",
+        count=count,
+    )
+    messages = result[1] if isinstance(result, (list, tuple)) and len(result) >= 2 else []
+    reclaimed: list[tuple[str, str]] = []
+    for entry_id, fields in messages:
+        if not isinstance(fields, dict):
+            continue
+        raw = fields.get("payload") or fields.get(b"payload")
+        if raw is None:
+            continue
+        eid = entry_id.decode("utf-8") if isinstance(entry_id, bytes) else str(entry_id)
+        payload = raw.decode("utf-8") if isinstance(raw, bytes) else str(raw)
+        reclaimed.append((eid, payload))
+    return reclaimed

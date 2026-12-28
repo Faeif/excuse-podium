@@ -26,7 +26,7 @@ import {
   type PushGuardStore,
   WebPushDispatcher,
 } from './adapters/webPush.ts'
-import { createOrderBook } from './domain/appOrders.ts'
+import { createOrderBook, type OrderResultStore } from './domain/appOrders.ts'
 import { type ClientIpOptions, extractClientIp } from './domain/clientIp.ts'
 import { forgetVoice } from './domain/clonedVoices.ts'
 import { createDrawer } from './domain/drawer.ts'
@@ -89,6 +89,8 @@ export type AppDeps = {
   pool?: import('pg').Pool
   checkPostgres: () => Promise<ProbeResult>
   checkRedis: () => Promise<ProbeResult>
+  checkWorkerHeartbeat?: () => Promise<number | null>
+  orderResultStore?: OrderResultStore
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   chatPurse?: ChatPurse
@@ -262,7 +264,13 @@ export function createApp(deps: AppDeps) {
   let readyCached: { expiresAt: number; report: ReadinessReport } | null = null
   let readyInFlight: Promise<ReadinessReport> | null = null
   const computeReadiness = async (): Promise<ReadinessReport> => {
-    const [postgres, redis] = await Promise.all([deps.checkPostgres(), deps.checkRedis()])
+    const [postgres, redis, workerHeartbeatAgeSec] = await Promise.all([
+      deps.checkPostgres(),
+      deps.checkRedis(),
+      deps.checkWorkerHeartbeat
+        ? deps.checkWorkerHeartbeat().catch(() => null)
+        : Promise.resolve(undefined),
+    ])
     return buildReadinessReport({
       postgres,
       redis,
@@ -270,6 +278,7 @@ export function createApp(deps: AppDeps) {
       voiceMode: deps.env.VOICE_MODE,
       flags: deps.env.flags,
       googleAuthEnabled: deps.env.googleAuthEnabled,
+      ...(workerHeartbeatAgeSec !== undefined && { workerHeartbeatAgeSec }),
     })
   }
 
@@ -521,7 +530,11 @@ export function createApp(deps: AppDeps) {
       auth: deps.connector.auth,
       pool: deps.pool,
       limitsOf,
-      making: workshop && till && { workshop, orders: createOrderBook(createTill(till)) },
+      making: workshop &&
+        till && {
+          workshop,
+          orders: createOrderBook(createTill(till), undefined, deps.orderResultStore),
+        },
       getAuthUserId: getUserId,
       rateLimiter,
       logger: deps.logger,
@@ -599,10 +612,13 @@ export function createApp(deps: AppDeps) {
             fetchFn: deps.fetchFn ?? fetch,
           }
         : undefined
+    const ttsBucket = env.GCS_TTS_BUCKET ?? env.GCS_AUDIO_BUCKET
+    const ttsFileStore = ttsBucket ? createFileStore(ttsBucket, deps.fetchFn ?? fetch) : undefined
     registerRecordingRoutes(app, {
       ...deps.roomRealtime,
       rateLimiter,
       localUploadsEnabled: !gcsUpload,
+      ttsFileStore,
       gcsUpload,
     })
     registerRecordingLevelRoute(app, { ...deps.roomRealtime, rateLimiter })

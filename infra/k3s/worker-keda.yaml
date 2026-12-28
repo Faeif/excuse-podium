@@ -1,0 +1,48 @@
+# KEDA Queue-Depth Autoscaler for Excuse Podium Python Worker (replaces CPU-only HPA trap).
+# Worker turns are ~95% I/O-bound (waiting on LLM/TTS), so CPU stays ~10-15% even under heavy
+# queue backlog. Scaling on Redis queue/stream depth scales pods 1..12 before turns miss the 15s window.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: ep-worker-keda
+  labels:
+    app: ep-worker
+spec:
+  scaleTargetRef:
+    name: ep-worker
+  pollingInterval: 10
+  cooldownPeriod: 60
+  minReplicaCount: 1
+  maxReplicaCount: 12
+  fallback:
+    failureThreshold: 3
+    replicas: 2
+  triggers:
+    - type: redis-streams
+      metadata:
+        stream: ep:turns:stream
+        consumerGroup: ep-workers
+        pendingEntriesCount: "8"
+        activationPendingEntriesCount: "1"
+      authenticationRef:
+        name: ep-worker-redis-trigger-auth
+    - type: redis
+      metadata:
+        listName: ep:turns:queue
+        listLength: "8"
+        activationListLength: "1"
+      authenticationRef:
+        name: ep-worker-redis-trigger-auth
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: ep-worker-redis-trigger-auth
+spec:
+  secretTargetRef:
+    - parameter: address
+      name: ep-worker-secrets
+      key: REDIS_HOST_PORT
+    - parameter: password
+      name: ep-worker-secrets
+      key: REDIS_PASSWORD
