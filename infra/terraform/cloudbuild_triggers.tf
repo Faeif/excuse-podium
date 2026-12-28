@@ -5,10 +5,9 @@
 resource "google_cloudbuild_trigger" "staging_dev" {
   project         = var.project_id
   location        = var.region
-  name            = "ep-cd-staging-dev"
-  description     = "Auto-deploy Staging (ep-web-stg, ep-api-stg, ep-worker-stg) on push to dev with pre-traffic canary smoke gate"
-  service_account = "projects/${var.project_id}/serviceAccounts/${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
-  filename        = "infra/cloudbuild.yaml"
+  name        = "ep-cd-staging-dev"
+  description = "Auto-deploy Staging (ep-web-stg, ep-api-stg, ep-worker-stg) on push to dev with pre-traffic canary smoke gate"
+  filename    = "infra/cloudbuild.yaml"
   ignored_files   = ["docs/**", "**/*.md", "loadtest/**"]
 
   repository_event_config {
@@ -42,10 +41,9 @@ resource "google_cloudbuild_trigger" "staging_dev" {
 resource "google_cloudbuild_trigger" "production_tag" {
   project         = var.project_id
   location        = var.region
-  name            = "ep-cd-production-tag"
-  description     = "Controlled Production CD (ep-web, ep-api) on semver release tag vX.Y.Z* with pre-traffic canary smoke gate"
-  service_account = "projects/${var.project_id}/serviceAccounts/${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
-  filename        = "infra/cloudbuild.yaml"
+  name        = "ep-cd-production-tag"
+  description = "Controlled Production CD (ep-web, ep-api) on semver release tag vX.Y.Z* with pre-traffic canary smoke gate"
+  filename    = "infra/cloudbuild.yaml"
 
   repository_event_config {
     repository = "projects/${var.project_id}/locations/${var.region}/connections/${var.cloudbuild_github_connection}/repositories/${var.cloudbuild_github_repo}"

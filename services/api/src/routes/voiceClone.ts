@@ -6,6 +6,7 @@ import {
   InMemoryRateLimiterStore,
   type RateLimiterStore,
 } from '../adapters/distributedLimits.ts'
+import type { WebPushDispatcher } from '../adapters/webPush.ts'
 import { COIN_COSTS, InMemoryWalletStore, type WalletStore } from '../domain/billing.ts'
 import { forgetVoice, type VoiceKeeper } from '../domain/clonedVoices.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
@@ -35,6 +36,27 @@ export type VoiceCloneRouteDeps = {
   previewLimiter?: SlidingWindowLimiter
   rateLimiter?: RateLimiterStore | undefined
   refreshCooldownMs?: number
+  push?: WebPushDispatcher
+}
+
+function notifyVoiceReady(
+  push: WebPushDispatcher | undefined,
+  userId: string,
+  voiceId: string,
+  voiceName: string,
+): void {
+  if (!push || userId.startsWith('player:')) return
+  push.enqueue({
+    userId,
+    category: 'voice_ready',
+    urgent: true,
+    dedupeKey: `voice-ready:${voiceId}`,
+    topic: `vc_${voiceId.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'ready'}`,
+    ttlSeconds: 3600,
+    tag: `voice-ready-${voiceId}`,
+    url: '/settings?tab=audio',
+    event: { kind: 'voice_ready', voiceName: voiceName.slice(0, 48) },
+  })
 }
 
 async function resolveActorUserId(
@@ -119,7 +141,10 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
               live.status,
               live.errorMessage,
             )
-            if (live.status === 'ready') resetVoiceListCache()
+            if (live.status === 'ready') {
+              resetVoiceListCache()
+              notifyVoiceReady(deps.push, userId, rec.voiceId, rec.name)
+            }
             return updated ?? rec
           }
         }
@@ -369,7 +394,10 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
           live.status,
           live.errorMessage,
         )
-        if (live.status === 'ready') resetVoiceListCache()
+        if (live.status === 'ready') {
+          resetVoiceListCache()
+          notifyVoiceReady(deps.push, userId, voiceId, record.name)
+        }
         return c.json({ voice: updated ?? record })
       }
     }

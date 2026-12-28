@@ -19,6 +19,7 @@ import {
   reportStory,
   reviewQueue,
 } from '../adapters/storyListings.ts'
+import type { WebPushDispatcher } from '../adapters/webPush.ts'
 import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
@@ -49,6 +50,7 @@ interface Deps {
   rateLimiter?: RateLimiterStore | undefined
   publicReadBulkhead?: Bulkhead | undefined
   ipOptions?: ClientIpOptions | undefined
+  push?: WebPushDispatcher
 }
 
 async function parsed<T>(c: Context, shape: z.ZodType<T>): Promise<T> {
@@ -74,6 +76,7 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
     rateLimiter: providedLimiter,
     publicReadBulkhead,
     ipOptions,
+    push,
   }: Deps,
 ): void {
   const { ranking } = loadCommunityRules()
@@ -106,7 +109,7 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
     await withUserScope(pool, reporter, (db) => reportStory(db, slug, reporter, report))
     return c.body(null, 204)
   })
-  registerReviewing(app, { pool, getUserId, reviewers })
+  registerReviewing(app, { pool, getUserId, reviewers, push })
 }
 
 function registerCreatorSide<E extends { Variables: { requestId: string } }>(
@@ -129,7 +132,7 @@ function registerCreatorSide<E extends { Variables: { requestId: string } }>(
 
 function registerReviewing<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getUserId, reviewers }: Omit<Deps, 'secret'>,
+  { pool, getUserId, reviewers, push }: Omit<Deps, 'secret'>,
 ): void {
   /** Anyone else learns nothing, not even that this exists. */
   const reviewerOf = async (c: Context) => {
@@ -146,6 +149,32 @@ function registerReviewing<E extends { Variables: { requestId: string } }>(
     const slug = uuid(c.req.param('slug'))
     const decision = await parsed(c, ReviewDecision)
     await withUserScope(pool, reviewer, (db) => decide(db, reviewer, slug, decision))
+    if (push && decision.decision !== 'keep') {
+      const meta = await pool
+        .query<{ id: string; author_id: string; title: string }>(
+          'SELECT id, author_id, title FROM created_stories WHERE share_slug = $1 LIMIT 1',
+          [slug],
+        )
+        .catch(() => ({ rows: [] }))
+      const story = meta.rows[0]
+      if (story?.author_id) {
+        const approved = decision.decision === 'list'
+        push.enqueue({
+          userId: story.author_id,
+          category: 'story_review',
+          urgent: false,
+          dedupeKey: `story-review:${slug}:${decision.version}:${decision.decision}`,
+          topic: `rev_${slug.replace(/-/g, '').slice(0, 24)}`,
+          ttlSeconds: 86_400,
+          tag: `story-review-${story.id}`,
+          url: approved ? `/s/${slug}` : `/create/${story.id}`,
+          event: {
+            kind: approved ? 'story_review_approved' : 'story_review_changes',
+            storyTitle: story.title.slice(0, 64),
+          },
+        })
+      }
+    }
     return c.body(null, 204)
   })
 }

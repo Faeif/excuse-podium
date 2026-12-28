@@ -1,0 +1,56 @@
+{
+  "id": "/",
+  "name": "Excuse Podium",
+  "short_name": "Excuse Podium",
+  "description": "เกมปาร์ตี้และเรื่องสั้นแก้ตัวสุดฮา เล่นเดี่ยวหรือเล่นกับเพื่อนได้ทันที",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#14110F",
+  "background_color": "#14110F",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/files/brand/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/files/brand/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/files/brand/pwa/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "เลือกตอนเล่นเดี่ยว",
+      "short_name": "เล่นเดี่ยว",
+      "url": "/episodes?source=shortcut",
+      "icons": [{ "src": "/files/brand/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "สร้างเรื่องของคุณเอง",
+      "short_name": "สร้างเรื่อง",
+      "url": "/create?source=shortcut",
+      "icons": [{ "src": "/files/brand/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "กล่องข้อความตัวละคร",
+      "short_name": "กล่องข้อความ",
+      "url": "/inbox?source=shortcut",
+      "icons": [{ "src": "/files/brand/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -31,6 +31,7 @@ import {
   resolveStoryForExtras,
 } from '../adapters/storyExtras.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
+import type { WebPushDispatcher } from '../adapters/webPush.ts'
 import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
@@ -55,6 +56,7 @@ export interface StoryExtrasDeps {
   ipOptions?: ClientIpOptions | undefined
   rateLimiter?: RateLimiterStore | undefined
   publicReadBulkhead?: Bulkhead | undefined
+  push?: WebPushDispatcher | undefined
 }
 
 export function registerStoryExtrasRoutes(
@@ -69,6 +71,7 @@ export function registerStoryExtrasRoutes(
     ipOptions,
     rateLimiter: providedLimiter,
     publicReadBulkhead,
+    push,
   }: StoryExtrasDeps,
 ): void {
   const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
@@ -215,6 +218,19 @@ export function registerStoryExtrasRoutes(
       reply: replyText.slice(0, 320),
       believed,
     })
+    if (push && loaded.creatorId && loaded.creatorId !== user) {
+      push.enqueue({
+        userId: loaded.creatorId,
+        category: 'challenge_reply',
+        urgent: false,
+        dedupeKey: `challenge-reply:${saved.id}`,
+        topic: `ch_${id.data.replace(/-/g, '').slice(0, 24)}`,
+        ttlSeconds: 86_400,
+        tag: `challenge-${id.data}`,
+        url: `/challenge/${id.data}`,
+        event: { kind: 'challenge_reply', responderName: responderName.slice(0, 48) },
+      })
+    }
     const refreshed = await loadChallenge(pool, id.data)
     return c.json({ reply: saved, challenge: ChallengeView.parse(refreshed?.view ?? view) }, 201)
   })

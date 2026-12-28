@@ -164,6 +164,7 @@ interface SoloRouteDeps {
   userQuotas?: UserDailyQuotaStore | undefined
   rateLimiter?: RateLimiterStore | undefined
   ipOptions?: ClientIpOptions | undefined
+  onActivePlay?: ((userId: string) => void) | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
@@ -181,6 +182,7 @@ export function registerSoloRoutes(
     userQuotas,
     rateLimiter: providedLimiter,
     ipOptions,
+    onActivePlay,
   }: SoloRouteDeps,
 ): void {
   const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
@@ -367,6 +369,7 @@ export function registerSoloRoutes(
   app.post('/api/solo/:id', limitBody, async (c) => {
     const storyId = c.req.param('id')
     const user = await getUserId?.(c.req.raw)
+    if (user) onActivePlay?.(user)
     const isFullGuest = GUEST_STORIES.includes(storyId)
     const isGuestPreview = !user && !isFullGuest
     const player = user ?? extractClientIp(c.req.raw, ipOptions)

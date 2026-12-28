@@ -87,7 +87,7 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/stages/:stageId/lore', 'public_read'),
   policy('GET', '/api/voices', 'public_read'),
 
-  // Account, plan, age, connections
+  // Account, plan, age, connections & web push
   policy('GET', '/api/account/summary', 'auth_read'),
   policy('DELETE', '/api/account/data', 'expensive'),
   policy('GET', '/api/plan', 'auth_read'),
@@ -96,6 +96,12 @@ export const ROUTE_POLICIES: readonly RoutePolicy[] = [
   policy('GET', '/api/connections', 'auth_read'),
   policy('PUT', '/api/connections/coins', 'write'),
   policy('DELETE', '/api/connections/:id', 'write'),
+  policy('GET', '/api/push/vapid-key', 'public_read'),
+  policy('GET', '/api/push/status', 'auth_read'),
+  policy('POST', '/api/push/subscribe', 'write'),
+  policy('DELETE', '/api/push/subscribe', 'write'),
+  policy('PUT', '/api/push/prefs', 'write'),
+  policy('POST', '/api/internal/push/dispatch', 'webhook'),
 
   // Billing & wallet
   policy('GET', '/api/billing/catalog', 'public_read'),

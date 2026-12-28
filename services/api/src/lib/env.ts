@@ -58,6 +58,11 @@ const RawEnv = z
       .transform((ids) => ids.split('+').filter(Boolean)),
     GCP_PROJECT_ID: z.string().trim().optional(),
     PUBSUB_GAME_ENDED_TOPIC: z.string().trim().default('game-ended'),
+    PUBSUB_PUSH_TOPIC: z.string().trim().default('push-notifications'),
+    VAPID_PUBLIC_KEY: z.string().trim().optional(),
+    VAPID_PRIVATE_KEY: z.string().trim().optional(),
+    VAPID_SUBJECT: z.string().trim().optional(),
+    PUSH_DISPATCH_SECRET: z.string().trim().min(16).optional(),
     LIVEKIT_URL: z.string().trim().optional(),
     LIVEKIT_API_KEY: z.string().trim().optional(),
     LIVEKIT_API_SECRET: z.string().trim().optional(),
@@ -124,6 +129,30 @@ const RawEnv = z
         code: 'custom',
         path: ['LIVEKIT_URL'],
         message: 'LIVEKIT_URL must start with ws:// or wss://',
+      })
+    }
+    const vapidParts = [
+      Boolean(data.VAPID_PUBLIC_KEY),
+      Boolean(data.VAPID_PRIVATE_KEY),
+      Boolean(data.VAPID_SUBJECT),
+    ]
+    const vapidCount = vapidParts.filter(Boolean).length
+    if (vapidCount > 0 && vapidCount < 3) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['VAPID_PUBLIC_KEY'],
+        message: 'VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, and VAPID_SUBJECT must all be set together',
+      })
+    }
+    if (
+      data.VAPID_SUBJECT &&
+      !data.VAPID_SUBJECT.startsWith('mailto:') &&
+      !data.VAPID_SUBJECT.startsWith('https://')
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['VAPID_SUBJECT'],
+        message: 'VAPID_SUBJECT must start with mailto: or https://',
       })
     }
     if (data.NODE_ENV === 'production') {
