@@ -24,6 +24,11 @@ import {
   listApps,
   noteDeed,
 } from '../adapters/connections.ts'
+import {
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+  rateLimitHeaders,
+} from '../adapters/distributedLimits.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import type { OrderBook } from '../domain/appOrders.ts'
 import {
@@ -36,7 +41,6 @@ import {
 import { makerFor, type Workshop } from '../domain/making.ts'
 import { listOwnThings } from '../domain/ownPictures.ts'
 import { shelfWith } from '../domain/pictureLibrary.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { type AuthInstance, connectorUrl } from '../lib/auth.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -55,6 +59,7 @@ export interface ConnectorRouteDeps {
   /** Nothing when nothing can be drawn or filmed here. */
   making?: { workshop: Workshop; orders: OrderBook } | undefined
   getAuthUserId: (req: Request) => Promise<string | null>
+  rateLimiter?: RateLimiterStore | undefined
   logger?: Pick<Logger, 'error'>
 }
 
@@ -170,12 +175,21 @@ const refusal = (status: number, error: string, headers: Record<string, string> 
 
 export function registerConnectorRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, auth, pool, limitsOf, making, getAuthUserId, logger }: ConnectorRouteDeps,
+  {
+    env,
+    auth,
+    pool,
+    limitsOf,
+    making,
+    getAuthUserId,
+    rateLimiter: providedLimiter,
+    logger,
+  }: ConnectorRouteDeps,
 ): void {
   const skills = loadSkills()
   const { connector: instructions } = loadStoryChatRules()
   const blank = { th: thai.blank, en: english.blank }
-  const limiter = new SlidingWindowLimiter(CALLS_PER_MINUTE, MINUTE_MS)
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
   const url = connectorUrl(env)
   const signInAgain = `Bearer error="invalid_token", resource_metadata="${env.BETTER_AUTH_URL}/.well-known/oauth-protected-resource/api/mcp"`
 
@@ -203,7 +217,8 @@ export function registerConnectorRoutes(
       const [user, clientId] = [String(sub), String(azp)]
       if (!(await isStillConnected(pool, user, clientId)))
         return refusal(401, 'disconnected', { 'WWW-Authenticate': signInAgain })
-      if (!limiter.allow(user)) return refusal(429, 'too many calls', { 'Retry-After': '60' })
+      const verdict = await rateLimiter.consume('mcp-connector', user, CALLS_PER_MINUTE, MINUTE_MS)
+      if (!verdict.allowed) return refusal(429, 'too many calls', rateLimitHeaders(verdict))
       const authInfo: AuthInfo = {
         token: '',
         clientId,

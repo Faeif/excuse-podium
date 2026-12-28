@@ -2,9 +2,7 @@ import { matchesLiveWord, type SoloTurnResponse } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../ui/Button.tsx'
-import { TextArea } from '../../ui/Field.tsx'
-import { Sticker } from '../../ui/Sticker.tsx'
+import { Button, SpeechComposer, Sticker, TextArea, WordChipGroup } from '../../ui/index.ts'
 import { canDictate } from './dictation.ts'
 import { dropFirstWords, readFirstWords } from './firstWords.ts'
 import { Starters } from './Starters.tsx'
@@ -63,24 +61,47 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
   }, [handsFree])
 
   return (
-    <form
+    <SpeechComposer
       onSubmit={(event) => {
         event.preventDefault()
         if (ready) answer(text.trim(), false)
       }}
-      className="flex w-full flex-col gap-2"
-    >
-      <WordHints id={words} say={say} text={text} />
-      <div className="flex items-end gap-1.5 sm:gap-2">
-        <div className="relative min-w-0 flex-1">
+      hints={
+        (say.must.length > 0 || say.banned.length > 0) && (
+          <div
+            id={words}
+            className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-3 sm:gap-y-1.5"
+          >
+            <WordChipGroup
+              label={t('bonusWords')}
+              tone="saved"
+              items={say.must.map(({ word, used }) => ({
+                word,
+                state: used ? 'used' : matchesLiveWord(text, word) ? 'matched' : 'idle',
+              }))}
+            />
+            <WordChipGroup
+              label={t('bannedWords')}
+              tone="onair"
+              items={say.banned.map((word) => ({
+                word,
+                state: matchesLiveWord(text, word) ? 'matched' : 'idle',
+              }))}
+            />
+          </div>
+        )
+      }
+      input={
+        <>
           <TextArea
             ref={field}
+            tone="paper"
             rows={1}
             value={text}
             maxLength={say.maxChars}
             readOnly={micBusy}
             aria-label={t('placeholder', { name: say.to })}
-            aria-describedby={words}
+            aria-describedby={say.must.length > 0 || say.banned.length > 0 ? words : undefined}
             placeholder={
               mic.status === 'on' ? begin || t('mic.listening') : t('placeholder', { name: say.to })
             }
@@ -90,7 +111,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
               event.preventDefault()
               event.currentTarget.form?.requestSubmit()
             }}
-            className={`field-sizing-content max-h-28 min-h-13 resize-none text-lead ${isUnsaid ? 'pr-13' : ''}`}
+            className={`field-sizing-content max-h-24 min-h-11 resize-none px-3 ${isUnsaid ? 'pr-12' : ''}`}
           />
           {isUnsaid && !micBusy && (
             <Starters
@@ -103,8 +124,10 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
               }}
             />
           )}
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        </>
+      }
+      actions={
+        <>
           {hasMic && (
             <MicButton
               mic={mic}
@@ -116,48 +139,17 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
           )}
           <Button
             type="submit"
-            variant={ready ? 'danger' : 'secondary'}
+            variant="primary"
             size="md"
             disabled={!ready}
             className="shrink-0 px-3 sm:px-5"
           >
             {t('send')}
           </Button>
-        </div>
-      </div>
-      {problem && (
-        <p role="alert" className="text-small text-cream">
-          {t(`mic.${problem}`)}
-        </p>
-      )}
-    </form>
-  )
-}
-
-function WordHints({ id, say, text }: { id: string; say: Say; text: string }) {
-  const { t } = useTranslation('solo')
-  return (
-    <div id={id} className="flex flex-col gap-0.5 text-small md:flex-row md:gap-4">
-      {say.must.length > 0 && (
-        <p className="overflow-x-auto whitespace-nowrap text-cream">
-          <strong className="font-display text-saved">{t('bonusWords')}</strong>{' '}
-          {say.must.map(({ word, used }) => (
-            <span
-              key={word}
-              className={`mr-1 inline-block rounded-md px-1.5 ${used ? 'text-muted line-through' : matchesLiveWord(text, word) ? 'bg-saved text-ink' : 'bg-ink-soft'}`}
-            >
-              {word}
-            </span>
-          ))}
-        </p>
-      )}
-      {say.banned.length > 0 && (
-        <p className="overflow-x-auto whitespace-nowrap text-cream-dim">
-          <strong className="font-display text-onair">{t('bannedWords')}</strong>{' '}
-          {say.banned.join(' · ')}
-        </p>
-      )}
-    </div>
+        </>
+      }
+      error={problem ? t(`mic.${problem}`) : undefined}
+    />
   )
 }
 

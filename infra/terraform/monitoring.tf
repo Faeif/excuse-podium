@@ -78,6 +78,25 @@ resource "google_monitoring_dashboard" "excuse_podium" {
             }]
           }
         },
+        {
+          title = "Cloud Run Rate-Limited (429) & Load-Shedded (503) Requests"
+          xyChart = {
+            dataSets = [{
+              timeSeriesQuery = {
+                timeSeriesFilter = {
+                  filter = "metric.type=\"run.googleapis.com/request_count\" AND resource.type=\"cloud_run_revision\" AND (metric.label.response_code=\"429\" OR metric.label.response_code=\"503\")"
+                  aggregation = {
+                    alignmentPeriod    = "60s"
+                    perSeriesAligner   = "ALIGN_SUM"
+                    crossSeriesReducer = "REDUCE_SUM"
+                    groupByFields      = ["resource.label.service_name", "metric.label.response_code"]
+                  }
+                }
+              }
+              plotType = "STACKED_BAR"
+            }]
+          }
+        },
       ]
     }
   })
@@ -132,6 +151,34 @@ resource "google_monitoring_alert_policy" "cloud_run_p95_latency" {
         alignment_period     = "60s"
         per_series_aligner   = "ALIGN_DELTA"
         cross_series_reducer = "REDUCE_PERCENTILE_95"
+        group_by_fields      = ["resource.label.service_name"]
+      }
+      trigger {
+        count = 1
+      }
+    }
+  }
+
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_monitoring_alert_policy" "cloud_run_429_abuse" {
+  project               = var.project_id
+  display_name          = "Excuse Podium — Rate-Limit (429) Abuse Spike"
+  combiner              = "OR"
+  notification_channels = local.alert_channel_names
+
+  conditions {
+    display_name = "Cloud Run 429 responses > 100 / min"
+    condition_threshold {
+      filter          = "metric.type=\"run.googleapis.com/request_count\" AND resource.type=\"cloud_run_revision\" AND metric.label.response_code=\"429\""
+      duration        = "60s"
+      comparison      = "COMPARISON_GT"
+      threshold_value = 100
+      aggregations {
+        alignment_period     = "60s"
+        per_series_aligner   = "ALIGN_SUM"
+        cross_series_reducer = "REDUCE_SUM"
         group_by_fields      = ["resource.label.service_name"]
       }
       trigger {

@@ -7,6 +7,11 @@ import {
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import {
   isValidMediaKey,
@@ -21,7 +26,6 @@ import {
   buildGcsV4SignedUrl,
   createAudioUploadPlan,
   MAX_AUDIO_CLIP_BYTES,
-  SlidingWindowLimiter,
   UploadUrlRequest,
 } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
@@ -89,6 +93,7 @@ function buildTurnRequestForRecording(input: {
 type RecordingRouteDeps = {
   store: RedisRoomStore
   roomTokenSecret: string
+  rateLimiter?: RateLimiterStore | undefined
   getHostSession?: (req: Request) => Promise<HostSession | null>
   localUploadsEnabled?: boolean
   gcsUpload?: {
@@ -112,9 +117,7 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
   app: Hono<E>,
   deps: RecordingRouteDeps,
 ): void {
-  const uploadPlanLimiter = new SlidingWindowLimiter(15, 60_000)
-  const uploadPutLimiter = new SlidingWindowLimiter(15, 60_000)
-  const statusLimiter = new SlidingWindowLimiter(20, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   const localClaims = (code: string, authorization: string | undefined) => {
     const parsed = RoomCode.safeParse(code.toUpperCase())
@@ -129,9 +132,13 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
 
   app.post('/api/rooms/:code/recording-upload', async (c) => {
     const claims = localClaims(c.req.param('code'), c.req.header('authorization'))
-    if (!uploadPlanLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(
+      rateLimiter,
+      'rec-upload-plan',
+      `${claims.roomCode}:${claims.playerId}`,
+      15,
+      60_000,
+    )
     const key = c.req.header('x-idempotency-key')
     if (!key || !/^[a-zA-Z0-9._:-]{1,32}$/.test(key)) throw new AppError(400, 'BAD_REQUEST')
     let raw: unknown
@@ -191,9 +198,13 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
   app.put('/api/rooms/:code/recording-upload/:id', async (c) => {
     const claims = localClaims(c.req.param('code'), c.req.header('authorization'))
     if (!deps.localUploadsEnabled) throw new AppError(503, 'INTERNAL_ERROR')
-    if (!uploadPutLimiter.allow(`${claims.roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(
+      rateLimiter,
+      'rec-upload-put',
+      `${claims.roomCode}:${claims.playerId}`,
+      15,
+      60_000,
+    )
     if (await deps.store.isPlayerKicked(claims.roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
@@ -239,9 +250,7 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode.data) throw new AppError(401, 'INVALID_ROOM_TOKEN')
     if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
-    if (!statusLimiter.allow(`${roomCode.data}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'rec-status', `${roomCode.data}:${claims.playerId}`, 20, 60_000)
     if (await deps.store.isPlayerKicked(roomCode.data, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }

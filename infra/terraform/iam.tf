@@ -46,6 +46,7 @@ locals {
     "LIVEKIT_URL",
     "LIVEKIT_API_KEY",
     "LIVEKIT_API_SECRET",
+    "INTERNAL_PROXY_SECRET",
   ])
 
   worker_secret_ids = toset([
@@ -168,6 +169,13 @@ resource "google_secret_manager_secret_iam_member" "worker_secrets" {
   secret_id = google_secret_manager_secret.app_secrets[each.value].secret_id
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.worker.email}"
+}
+
+resource "google_secret_manager_secret_iam_member" "web_proxy_secret" {
+  project   = var.project_id
+  secret_id = google_secret_manager_secret.app_secrets["INTERNAL_PROXY_SECRET"].secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.web.email}"
 }
 
 resource "google_secret_manager_secret_iam_member" "ops_fn_discord_secret" {

@@ -34,9 +34,15 @@ import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { DAILY_CAP_LIMITS, type DailyCaps, localDailyCaps } from '../adapters/dailyCaps.ts'
 import type { UserDailyQuotaStore } from '../adapters/dailyQuotas.ts'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import { createFileStore } from '../adapters/fileStore.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
 import { COIN_COSTS, FREE_SOLO_AI_TURNS_PER_DAY, type WalletStore } from '../domain/billing.ts'
+import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { whisperTo } from '../domain/soloAside.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { gossip } from '../domain/soloGroup.ts'
@@ -55,12 +61,11 @@ import {
   writtenLines,
 } from '../domain/soloVoice.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
-import { mintSonioxTempKey, SlidingWindowLimiter } from '../domain/voice.ts'
+import { mintSonioxTempKey } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 import type { CreatedStorySource } from './createdStories.ts'
-import { extractClientIp } from './rooms.ts'
 
 const MAX_BODY_BYTES = 48 * 1024
 const MAX_TRY_BYTES = 1_000_000
@@ -157,6 +162,9 @@ interface SoloRouteDeps {
   dailyCaps?: DailyCaps | undefined
   walletStore?: WalletStore | undefined
   userQuotas?: UserDailyQuotaStore | undefined
+  rateLimiter?: RateLimiterStore | undefined
+  ipOptions?: ClientIpOptions | undefined
+  onActivePlay?: ((userId: string) => void) | undefined
 }
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
@@ -172,13 +180,12 @@ export function registerSoloRoutes(
     dailyCaps,
     walletStore,
     userQuotas,
+    rateLimiter: providedLimiter,
+    ipOptions,
+    onActivePlay,
   }: SoloRouteDeps,
 ): void {
-  const visitorLimiter = new SlidingWindowLimiter(AI_REPLIES_PER_VISITOR, MINUTE_MS)
-  const totalLimiter = new SlidingWindowLimiter(AI_REPLIES_IN_TOTAL, MINUTE_MS)
-  const visitorMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_VISITOR, MINUTE_MS)
-  const visitorVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_VISITOR, MINUTE_MS)
-  const playLimiter = new SlidingWindowLimiter(COUNTED_PLAYS_PER_VISITOR, MINUTE_MS)
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
   const caps = dailyCaps ?? localDailyCaps(DAILY_CAP_LIMITS)
   /** The host never tells us when a player hangs up, so their next line is what stops the last. */
   const speakingTo = new Map<string, AbortController>()
@@ -271,7 +278,7 @@ export function registerSoloRoutes(
   async function playerOf(req: Request, id: string | undefined): Promise<string> {
     const user = await getUserId?.(req)
     if (user) return user
-    if (id && GUEST_STORIES.includes(id)) return extractClientIp(req)
+    if (id && GUEST_STORIES.includes(id)) return extractClientIp(req, ipOptions)
     throw new AppError(401, 'UNAUTHORIZED')
   }
 
@@ -285,8 +292,20 @@ export function registerSoloRoutes(
       isAuthenticated = false,
     ): Ask =>
     async (heard) => {
-      const allowed = visitorLimiter.allow(player) && totalLimiter.allow('all')
-      if (!allowed) return null
+      const visitor = await rateLimiter.consume(
+        'solo-ai',
+        player,
+        AI_REPLIES_PER_VISITOR,
+        MINUTE_MS,
+      )
+      if (!visitor.allowed) return null
+      const total = await rateLimiter.consume(
+        'solo-ai-total',
+        'all',
+        AI_REPLIES_IN_TOTAL,
+        MINUTE_MS,
+      )
+      if (!total.allowed) return null
       if (isAuthenticated && walletStore && userQuotas) {
         const wallet = await walletStore.getOrInitWallet(player)
         const hasUnlimitedPass =
@@ -350,9 +369,10 @@ export function registerSoloRoutes(
   app.post('/api/solo/:id', limitBody, async (c) => {
     const storyId = c.req.param('id')
     const user = await getUserId?.(c.req.raw)
+    if (user) onActivePlay?.(user)
     const isFullGuest = GUEST_STORIES.includes(storyId)
     const isGuestPreview = !user && !isFullGuest
-    const player = user ?? extractClientIp(c.req.raw)
+    const player = user ?? extractClientIp(c.req.raw, ipOptions)
     const turn = SoloTurnRequest.safeParse(await c.req.json().catch(() => null))
     if (!turn.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, move } = turn.data
@@ -392,7 +412,11 @@ export function registerSoloRoutes(
       const beats = voiceKey ? voiceBeats(played.beats, speakers, kept) : played.beats
       const thinking = voiceKey && thinkingOf(played, story, speakers)
       const isStart = move.kind === 'start'
-      const isCounted = !isDraft && created && (!isStart || playLimiter.allow(player))
+      const playAllowed =
+        !isStart ||
+        (await rateLimiter.consume('solo-play', player, COUNTED_PLAYS_PER_VISITOR, MINUTE_MS))
+          .allowed
+      const isCounted = !isDraft && created && playAllowed
       const play = isStart ? randomUUID() : move.state.play
       if (isCounted && play) {
         const turn = { play, slug: storyId, version, isStart, at: played.state.nodeId }
@@ -456,9 +480,8 @@ export function registerSoloRoutes(
     if (!asked.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: wanted, state } = asked.data
     const { story, locale, voices } = await findStory(c.req.raw, id, wanted, state.version)
-    if (!visitorLimiter.allow(player) || !totalLimiter.allow('all')) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
+    await enforceLimit(rateLimiter, 'solo-ai', player, AI_REPLIES_PER_VISITOR, MINUTE_MS)
+    await enforceLimit(rateLimiter, 'solo-ai-total', 'all', AI_REPLIES_IN_TOTAL, MINUTE_MS)
     const onFailure = (reason: string) =>
       logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_chat_failed')
     try {
@@ -500,8 +523,9 @@ export function registerSoloRoutes(
     if (!request.success) throw new AppError(400, 'BAD_REQUEST')
     const { locale: asked, version } = request.data
     const { story, locale } = await findStory(c.req.raw, c.req.param('id'), asked, version)
-    if (!visitorMicLimiter.allow(player) || !(await caps.allow('mic'))) {
-      throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(rateLimiter, 'solo-mic', player, MIC_STARTS_PER_VISITOR, MINUTE_MS)
+    if (!(await caps.allow('mic'))) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
     }
     const { speakSeconds, pauseMs } = loadSoloRules()
     const { tempApiKey, sttConfig } = await mintSonioxTempKey({
@@ -605,9 +629,10 @@ export function registerSoloRoutes(
     let sound: ReadableStream<Uint8Array> | null
     try {
       // Counted per account: a whole classroom shares one address.
-      const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw)
-      if (!visitorVoiceLimiter.allow(player) || !(await caps.allow('voice'))) {
-        throw new AppError(429, 'RATE_LIMITED')
+      const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw, ipOptions)
+      await enforceLimit(rateLimiter, 'solo-voice', player, SPOKEN_LINES_PER_VISITOR, MINUTE_MS)
+      if (!(await caps.allow('voice'))) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
       }
       sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))
     } catch (error) {

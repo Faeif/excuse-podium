@@ -103,6 +103,7 @@ export async function buildTrophyShelf(
 
 interface ChallengeRow {
   id: string
+  creator_id: string | null
   story_id: string
   version: number | null
   locale: Locale
@@ -193,7 +194,12 @@ export async function insertChallenge(
 export async function loadChallenge(
   pool: Pool,
   id: string,
-): Promise<{ view: ChallengeView; nodeId: string; listenerId: string } | null> {
+): Promise<{
+  view: ChallengeView
+  nodeId: string
+  listenerId: string
+  creatorId: string | null
+} | null> {
   const { rows } = await pool.query<ChallengeRow>('SELECT * FROM story_challenges WHERE id=$1', [
     id,
   ])
@@ -211,6 +217,7 @@ export async function loadChallenge(
     view: toChallengeView(row, replies.rows),
     nodeId: row.node_id,
     listenerId: row.listener_id,
+    creatorId: row.creator_id,
   }
 }
 

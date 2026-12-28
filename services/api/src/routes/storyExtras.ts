@@ -16,6 +16,11 @@ import { bodyLimit } from 'hono/body-limit'
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import {
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+  rateLimitHeaders,
+} from '../adapters/distributedLimits.ts'
+import {
   appendCharacterExchange,
   buildTrophyShelf,
   insertChallenge,
@@ -26,15 +31,16 @@ import {
   resolveStoryForExtras,
 } from '../adapters/storyExtras.ts'
 import type { StoryProgressStore } from '../adapters/storyProgress.ts'
+import type { WebPushDispatcher } from '../adapters/webPush.ts'
+import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { judgeExcuse } from '../domain/soloPlay.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
+import type { Bulkhead } from '../lib/bulkhead.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
-import { extractClientIp } from './rooms.ts'
 
 const MAX_BODY_BYTES = 16 * 1024
 const MINUTE_MS = 60_000
@@ -47,15 +53,30 @@ export interface StoryExtrasDeps {
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
   fetchFn?: typeof fetch | undefined
   logger?: Pick<Logger, 'warn'> | undefined
+  ipOptions?: ClientIpOptions | undefined
+  rateLimiter?: RateLimiterStore | undefined
+  publicReadBulkhead?: Bulkhead | undefined
+  push?: WebPushDispatcher | undefined
 }
 
 export function registerStoryExtrasRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, pool, progress, getUserId, fetchFn, logger }: StoryExtrasDeps,
+  {
+    env,
+    pool,
+    progress,
+    getUserId,
+    fetchFn,
+    logger,
+    ipOptions,
+    rateLimiter: providedLimiter,
+    publicReadBulkhead,
+    push,
+  }: StoryExtrasDeps,
 ): void {
-  const challengeCreateLimiter = new SlidingWindowLimiter(20, HOUR_MS)
-  const challengeAnswerLimiter = new SlidingWindowLimiter(12, MINUTE_MS)
-  const inboxReplyLimiter = new SlidingWindowLimiter(15, MINUTE_MS)
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
+  const runPublic = <T>(fn: () => Promise<T>) =>
+    publicReadBulkhead ? publicReadBulkhead.run(fn) : fn()
   const limitBody = bodyLimit({
     maxSize: MAX_BODY_BYTES,
     onError: () => {
@@ -74,8 +95,11 @@ export function registerStoryExtrasRoutes(
   app.post('/api/challenges', limitBody, async (c) => {
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     const user = await getUserId?.(c.req.raw)
-    const actor = user ?? extractClientIp(c.req.raw)
-    if (!challengeCreateLimiter.allow(actor)) throw new AppError(429, 'RATE_LIMITED')
+    const actor = user ?? extractClientIp(c.req.raw, ipOptions)
+    const verdict = await rateLimiter.consume('challenge-create', actor, 20, HOUR_MS)
+    if (!verdict.allowed) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
+    }
 
     const parsed = CreateChallengeRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
@@ -109,7 +133,7 @@ export function registerStoryExtrasRoutes(
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     const id = z.uuid().safeParse(c.req.param('id'))
     if (!id.success) throw new AppError(404, 'NOT_FOUND')
-    const loaded = await loadChallenge(pool, id.data)
+    const loaded = await runPublic(() => loadChallenge(pool, id.data))
     if (!loaded) throw new AppError(404, 'NOT_FOUND')
     return c.json(ChallengeView.parse(loaded.view))
   })
@@ -119,8 +143,11 @@ export function registerStoryExtrasRoutes(
     const id = z.uuid().safeParse(c.req.param('id'))
     if (!id.success) throw new AppError(404, 'NOT_FOUND')
     const user = await getUserId?.(c.req.raw)
-    const actor = user ?? extractClientIp(c.req.raw)
-    if (!challengeAnswerLimiter.allow(actor)) throw new AppError(429, 'RATE_LIMITED')
+    const actor = user ?? extractClientIp(c.req.raw, ipOptions)
+    const verdict = await rateLimiter.consume('challenge-answer', actor, 12, MINUTE_MS)
+    if (!verdict.allowed) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
+    }
 
     const parsed = ChallengeReplyRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
@@ -191,6 +218,19 @@ export function registerStoryExtrasRoutes(
       reply: replyText.slice(0, 320),
       believed,
     })
+    if (push && loaded.creatorId && loaded.creatorId !== user) {
+      push.enqueue({
+        userId: loaded.creatorId,
+        category: 'challenge_reply',
+        urgent: false,
+        dedupeKey: `challenge-reply:${saved.id}`,
+        topic: `ch_${id.data.replace(/-/g, '').slice(0, 24)}`,
+        ttlSeconds: 86_400,
+        tag: `challenge-${id.data}`,
+        url: `/challenge/${id.data}`,
+        event: { kind: 'challenge_reply', responderName: responderName.slice(0, 48) },
+      })
+    }
     const refreshed = await loadChallenge(pool, id.data)
     return c.json({ reply: saved, challenge: ChallengeView.parse(refreshed?.view ?? view) }, 201)
   })
@@ -209,7 +249,10 @@ export function registerStoryExtrasRoutes(
     const user = await getUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
     if (!pool || !progress) throw new AppError(503, 'INTERNAL_ERROR')
-    if (!inboxReplyLimiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+    const verdict = await rateLimiter.consume('inbox-reply', user, 15, MINUTE_MS)
+    if (!verdict.allowed) {
+      throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
+    }
 
     const slug = Slug.safeParse(c.req.param('storyId'))
     if (!slug.success) throw new AppError(404, 'NOT_FOUND')
@@ -272,6 +315,6 @@ export function registerStoryExtrasRoutes(
 
   app.get('/api/weekly-prompt', async (c) => {
     const locale = Locale.catch('th').parse(c.req.query('locale'))
-    return c.json(WeeklyPromptView.parse(await loadWeeklyPromptView(pool, locale)))
+    return c.json(WeeklyPromptView.parse(await runPublic(() => loadWeeklyPromptView(pool, locale))))
   })
 }

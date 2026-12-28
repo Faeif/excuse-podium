@@ -24,8 +24,15 @@ import {
 } from '@ep/contracts'
 import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
+import type { ClientIpOptions } from '../domain/clientIp.ts'
+import { extractClientIp } from '../domain/clientIp.ts'
 import { prepareDisplayName } from '../domain/displayName.ts'
 import { isFull, withFreedSeats } from '../domain/roomPeople.ts'
 import { openStory, type StoryMaps } from '../domain/roomStory.ts'
@@ -35,7 +42,6 @@ import {
   signPlayerToken,
   verifyPlayerToken,
 } from '../domain/roomToken.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { HostSession } from './sse.ts'
 
@@ -51,6 +57,8 @@ export type RoomRouteDeps = {
   findEpisode?: (shareSlug: string) => Promise<CustomEpisode | null>
   findStory?: (slug: string) => Promise<PartyStory | null>
   storyMaps?: StoryMaps
+  rateLimiter?: RateLimiterStore | undefined
+  ipOptions?: ClientIpOptions | undefined
 }
 
 const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
@@ -106,16 +114,7 @@ function doorOf({ mode, maxPeople, isListed }: CreateRoomRequest): RoomDoor | un
   return { maxPeople: maxPeople ?? standard, isListed: isListed ?? false, isLocked: false }
 }
 
-export function extractClientIp(req: Request): string {
-  const realIp = req.headers.get('x-real-ip')?.trim()
-  if (realIp) return realIp
-  // Behind GCP HTTP(S) LB, client-supplied XFF values are prepended; the rightmost hop is LB-appended.
-  const hops = (req.headers.get('x-forwarded-for') ?? '')
-    .split(',')
-    .map((part) => part.trim())
-    .filter(Boolean)
-  return hops.at(-1) || 'local'
-}
+export { extractClientIp }
 
 function parseRoomCodeParam(raw: string): string {
   const parsed = RoomCode.safeParse(raw.toUpperCase())
@@ -216,22 +215,13 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
 ): void {
   const rules = deps.defaultRules ?? loadDefaultRules()
   const maxPlayers = Math.min(64, Math.max(2, deps.maxPlayersPerRoom ?? DEFAULT_MAX_PLAYERS))
-  const createLimiter = new SlidingWindowLimiter(
-    deps.createRateLimitPerMin ?? DEFAULT_CREATE_LIMIT_PER_MIN,
-    60_000,
-  )
-  const lookupLimiter = new SlidingWindowLimiter(
-    deps.joinRateLimitPerMin ?? DEFAULT_JOIN_LIMIT_PER_MIN,
-    60_000,
-  )
-  const joinLimiter = new SlidingWindowLimiter(
-    deps.joinRateLimitPerMin ?? DEFAULT_JOIN_LIMIT_PER_MIN,
-    60_000,
-  )
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
+  const createLimit = deps.createRateLimitPerMin ?? DEFAULT_CREATE_LIMIT_PER_MIN
+  const joinLimit = deps.joinRateLimitPerMin ?? DEFAULT_JOIN_LIMIT_PER_MIN
 
   app.post('/api/rooms', async (c) => {
-    const ip = extractClientIp(c.req.raw)
-    if (!createLimiter.allow(ip)) throw new AppError(429, 'RATE_LIMITED')
+    const ip = extractClientIp(c.req.raw, deps.ipOptions)
+    await enforceLimit(rateLimiter, 'room-create', ip, createLimit, 60_000)
 
     const hostSession = await deps.getHostSession(c.req.raw)
     if (!hostSession) throw new AppError(401, 'UNAUTHORIZED')
@@ -284,7 +274,13 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
   })
 
   app.get('/api/rooms/:code', async (c) => {
-    if (!lookupLimiter.allow(extractClientIp(c.req.raw))) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(
+      rateLimiter,
+      'room-lookup',
+      extractClientIp(c.req.raw, deps.ipOptions),
+      joinLimit,
+      60_000,
+    )
     const snapshot = await deps.store.getSnapshot(parseRoomCodeParam(c.req.param('code')))
     if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
     if (snapshot.phase === 'CLOSED') throw new AppError(409, 'INVALID_PHASE')
@@ -292,8 +288,8 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
   })
 
   app.post('/api/rooms/:code/join', async (c) => {
-    const ip = extractClientIp(c.req.raw)
-    if (!joinLimiter.allow(ip)) throw new AppError(429, 'RATE_LIMITED')
+    const ip = extractClientIp(c.req.raw, deps.ipOptions)
+    await enforceLimit(rateLimiter, 'room-join', ip, joinLimit, 60_000)
 
     const code = parseRoomCodeParam(c.req.param('code'))
     const bearer = extractBearerToken(c.req.header('authorization'))

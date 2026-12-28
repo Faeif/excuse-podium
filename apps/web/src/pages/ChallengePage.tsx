@@ -3,6 +3,7 @@ import type { ChallengeView } from '@ep/contracts'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import { ContextualPushPrompt } from '../components/ContextualPushPrompt.tsx'
 import { answerChallenge, fetchChallenge } from '../features/solo/extrasApi.ts'
 import { readSavedPlayerName, savePlayerName } from '../lib/storyFormat.ts'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
@@ -218,6 +219,8 @@ export function ChallengePage() {
             </Link>
           </div>
         </form>
+
+        <ContextualPushPrompt kind="challenge" />
 
         <section className="flex flex-col gap-3">
           <h2 className="font-display text-heading font-black text-cream">

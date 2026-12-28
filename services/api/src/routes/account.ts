@@ -1,13 +1,17 @@
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
+import {
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+  rateLimitHeaders,
+} from '../adapters/distributedLimits.ts'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
 import { hashNormalizedMailbox } from '../domain/billing.ts'
 import { removeFilm } from '../domain/ownClips.ts'
 import { readPictureRow, removeFiles } from '../domain/ownPictures.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import { isPassword } from '../lib/passwordHash.ts'
 
@@ -27,6 +31,9 @@ export type AccountRouteDeps = {
   files?: FileStore
   /** Deletes a cloned voice wherever it is kept outside the database. */
   forgetVoice?: (voiceId: string) => Promise<void>
+  /** Evicts Redis-cached sessions for this user so deleted accounts cannot keep using tokens. */
+  revokeUserSessions?: (userId: string) => Promise<void>
+  rateLimiter?: RateLimiterStore | undefined
   getAuthUserId?: (req: Request) => Promise<string | null>
 }
 
@@ -191,6 +198,9 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.character_messages')) {
       await client.query('DELETE FROM character_messages WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.push_subscriptions')) {
+      await client.query('DELETE FROM push_subscriptions WHERE user_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.story_challenges')) {
       await client.query('UPDATE story_challenges SET creator_id = NULL WHERE creator_id = $1', [
         userId,
@@ -307,7 +317,7 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
   app: Hono<E>,
   deps: AccountRouteDeps,
 ): void {
-  const deleteAttempts = new SlidingWindowLimiter(DELETE_ATTEMPTS_PER_USER, DELETE_WINDOW_MS)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
 
   app.get('/api/account/summary', async (c) => {
     const userId = deps.getAuthUserId ? await deps.getAuthUserId(c.req.raw) : null
@@ -335,7 +345,15 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     const password = await readDeletePassword(c.req.raw)
     const credentialHash = await findCredentialPasswordHash(deps.pool, userId)
     if (credentialHash) {
-      if (!deleteAttempts.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+      const verdict = await rateLimiter.consume(
+        'account-delete',
+        userId,
+        DELETE_ATTEMPTS_PER_USER,
+        DELETE_WINDOW_MS,
+      )
+      if (!verdict.allowed) {
+        throw new AppError(429, 'RATE_LIMITED', undefined, rateLimitHeaders(verdict))
+      }
       if (!password || !(await isPassword({ hash: credentialHash, password }))) {
         throw new AppError(403, 'WRONG_PASSWORD')
       }
@@ -345,6 +363,7 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     if (deps.stripe) await endMemberships(deps.stripe, userId)
     if (deps.files) await removeAllPictures(deps.pool, deps.files, userId)
     if (deps.forgetVoice) await forgetAllVoices(deps.pool, deps.forgetVoice, userId)
+    if (deps.revokeUserSessions) await deps.revokeUserSessions(userId)
     const deletedCounts = await deleteAllUserAccountData(deps.pool, userId, deps.grantSecret)
     return c.json({ deleted: true, deletedCounts })
   })

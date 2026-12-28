@@ -5,7 +5,13 @@ import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
 import { useMoment } from '../../stage/effects/moments.ts'
-import { Button } from '../../ui/Button.tsx'
+import {
+  Button,
+  ChoiceDock,
+  PromptRibbon,
+  type ToneChoiceAccent,
+  ToneChoiceCard,
+} from '../../ui/index.ts'
 import { Deals } from './Deals.tsx'
 import { Earshot, type Whispering } from './Earshot.tsx'
 import { EvidenceRow } from './EvidenceRow.tsx'
@@ -17,18 +23,18 @@ import type { PlayedStory } from './soloApi.ts'
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
 type Talk = NonNullable<NonNullable<Answer['say']>['talk']>
 
-const TONE: Record<AnswerTone, { edge: string; text: string }> = {
-  sweet: { edge: 'border-t-drama', text: 'text-drama' },
-  playful: { edge: 'border-t-chaos', text: 'text-chaos' },
-  risky: { edge: 'border-t-onair', text: 'text-onair' },
-  bold: { edge: 'border-t-saved', text: 'text-saved' },
-  honest: { edge: 'border-t-saved', text: 'text-saved' },
-  kind: { edge: 'border-t-drama', text: 'text-drama' },
-  dodge: { edge: 'border-t-logic', text: 'text-logic' },
-  blame: { edge: 'border-t-onair', text: 'text-onair' },
-  bluff: { edge: 'border-t-marquee', text: 'text-marquee' },
-  sneaky: { edge: 'border-t-logic', text: 'text-logic' },
-  silent: { edge: 'border-t-cream', text: 'text-cream-dim' },
+const TONE_ACCENT: Record<AnswerTone, ToneChoiceAccent> = {
+  sweet: 'drama',
+  playful: 'chaos',
+  risky: 'onair',
+  bold: 'saved',
+  honest: 'saved',
+  kind: 'drama',
+  dodge: 'logic',
+  blame: 'onair',
+  bluff: 'marquee',
+  sneaky: 'logic',
+  silent: 'ink',
 }
 
 interface SoloAnswerProps {
@@ -78,35 +84,50 @@ export function SoloAnswer({
   const perform = useMoment()
   const [picked, setPicked] = useState<number>()
   return (
-    <section
-      aria-label={prompt}
-      className="relative z-20 flex w-full max-w-5xl flex-col gap-2 rounded-card bg-ink/85 p-3"
-    >
-      <div className="flex items-center justify-between gap-3">
-        <p className="font-display text-label font-bold text-marquee">
+    <ChoiceDock
+      ariaLabel={prompt}
+      header={
+        <PromptRibbon
+          trailing={
+            (say?.talk || map) && (
+              <>
+                {say?.talk && <Needle talk={say.talk} name={say.to} />}
+                {map && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="whitespace-nowrap"
+                    disabled={sending}
+                    onClick={onMap}
+                  >
+                    {t('map.go')}
+                  </Button>
+                )}
+              </>
+            )
+          }
+        >
           {sending && say ? (
             <SuspenseLine name={say.to} others={near.map(({ name }) => name)} />
           ) : (
-            prompt
+            keepThaiWords(prompt)
           )}
-        </p>
-        {say?.talk && <Needle talk={say.talk} name={say.to} />}
-        {map && (
-          <Button
-            size="sm"
-            variant="secondary"
-            className="whitespace-nowrap"
-            disabled={sending}
-            onClick={onMap}
-          >
-            {t('map.go')}
-          </Button>
-        )}
-      </div>
-      {!sending && <Earshot near={near} whispering={whispering} />}
-      {deals && <Deals deals={deals} isBusy={sending} onDeal={onDeal} />}
-      <ul data-options className="grid auto-cols-fr gap-2 empty:hidden md:grid-flow-col">
-        {options.map(({ index, label, tone, missing, stirs = [] }) => {
+        </PromptRibbon>
+      }
+      meta={
+        (!sending || deals) && (
+          <div className="flex flex-wrap items-center gap-2">
+            {!sending && <Earshot near={near} whispering={whispering} />}
+            {deals && <Deals deals={deals} isBusy={sending} onDeal={onDeal} />}
+          </div>
+        )
+      }
+    >
+      <ul
+        data-options
+        className="grid auto-cols-fr gap-1 empty:hidden sm:gap-1.5 md:grid-flow-col md:gap-2"
+      >
+        {options.map(({ index, label, tone, missing, stirs = [] }, listIdx) => {
           const isLocked = missing?.some((id) => evidence.every((thing) => thing.id !== id))
           return (
             <motion.li
@@ -115,8 +136,13 @@ export function SoloAnswer({
               animate={{ y: 0, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 380, damping: 26, delay: index * 0.05 }}
             >
-              <button
-                type="button"
+              <ToneChoiceCard
+                indexLabel={listIdx + 1}
+                badge={tone ? t(`tone.${tone}`) : undefined}
+                accent={tone ? TONE_ACCENT[tone] : 'marquee'}
+                locked={isLocked}
+                selected={sending && picked === index}
+                shiverOnHover={tone === 'risky'}
                 disabled={sending}
                 onClick={() => {
                   if (isLocked) {
@@ -127,24 +153,18 @@ export function SoloAnswer({
                   setPicked(index)
                   onPick(index)
                 }}
-                className={`flex size-full min-h-11 cursor-pointer items-baseline gap-2 rounded-md border-2 border-t-4 border-cream/20 bg-ink-soft px-3 py-1.5 text-left text-label text-cream transition-[translate,border-color] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream active:translate-y-0.5 disabled:pointer-events-none motion-reduce:transition-none md:flex-col md:gap-0.5 ${tone ? TONE[tone].edge : ''} ${tone === 'risky' ? 'motion-safe:hover:animate-shiver' : ''} ${sending && picked === index ? 'scale-105 border-marquee motion-safe:animate-glow' : 'disabled:opacity-40'}`}
+                footer={
+                  !isLocked ? <Stirs moved={stirs.flatMap((at) => meters[at] ?? [])} /> : undefined
+                }
               >
-                {!isLocked && tone && (
-                  <span
-                    className={`shrink-0 font-display text-caption font-bold ${TONE[tone].text}`}
-                  >
-                    {t(`tone.${tone}`)}
-                  </span>
-                )}
                 {isLocked ? (
-                  <span className="text-cream-dim">
+                  <>
                     <span aria-hidden="true">🔒</span> {t('search.locked')}
-                  </span>
+                  </>
                 ) : (
                   keepThaiWords(label)
                 )}
-                {!isLocked && <Stirs moved={stirs.flatMap((at) => meters[at] ?? [])} />}
-              </button>
+              </ToneChoiceCard>
             </motion.li>
           )
         })}
@@ -173,7 +193,7 @@ export function SoloAnswer({
           {...talking}
         />
       )}
-    </section>
+    </ChoiceDock>
   )
 }
 
@@ -183,8 +203,13 @@ function Stirs({ moved }: { moved: readonly ShownMeter[] }) {
   if (moved.length === 0) return null
   const names = moved.map(({ label }) => label).join(', ')
   return (
-    <span className="ml-auto shrink-0 md:mt-auto" title={t('meter.stirs', { names })}>
-      <span aria-hidden="true">{moved.map(lookOf).join(' ')}</span>
+    <span
+      className="inline-flex shrink-0 items-center gap-1 rounded-pill border-2 border-ink bg-cream-warm px-1.5 py-0.5 text-caption"
+      title={t('meter.stirs', { names })}
+    >
+      <span aria-hidden="true" className="leading-none">
+        {moved.map(lookOf).join(' ')}
+      </span>
       <span className="sr-only">{t('meter.stirs', { names })}</span>
     </span>
   )

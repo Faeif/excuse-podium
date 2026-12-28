@@ -1,12 +1,16 @@
 import { DoorChange, OpenRooms, ROOM_PEOPLE, RoomCode } from '@ep/contracts'
 import type { Hono } from 'hono'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
+import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { changeRoom, depart } from '../domain/departure.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
-import { extractClientIp } from './rooms.ts'
 import type { HostSession } from './sse.ts'
 
 const LISTS_PER_MINUTE = 60
@@ -17,6 +21,8 @@ export type RoomDoorDeps = {
   openRooms: OpenRoomIndex
   roomTokenSecret: string
   getHostSession: (req: Request) => Promise<HostSession | null>
+  rateLimiter?: RateLimiterStore | undefined
+  ipOptions?: ClientIpOptions | undefined
 }
 
 function codeOf(raw: string): string {
@@ -28,13 +34,25 @@ function codeOf(raw: string): string {
 /** Finding a room among strangers, who may come in, and walking out again. */
 export function registerRoomDoorRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { store, openRooms, roomTokenSecret, getHostSession }: RoomDoorDeps,
+  {
+    store,
+    openRooms,
+    roomTokenSecret,
+    getHostSession,
+    rateLimiter: providedLimiter,
+    ipOptions,
+  }: RoomDoorDeps,
 ): void {
-  const lists = new SlidingWindowLimiter(LISTS_PER_MINUTE, 60_000)
-  const changes = new SlidingWindowLimiter(CHANGES_PER_MINUTE, 60_000)
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
 
   app.get('/api/open-rooms', async (c) => {
-    if (!lists.allow(extractClientIp(c.req.raw))) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(
+      rateLimiter,
+      'open-rooms-list',
+      extractClientIp(c.req.raw, ipOptions),
+      LISTS_PER_MINUTE,
+      60_000,
+    )
     return c.json(OpenRooms.parse({ rooms: await openRooms.list() }))
   })
 
@@ -42,7 +60,7 @@ export function registerRoomDoorRoutes<E extends { Variables: { requestId: strin
     const code = codeOf(c.req.param('code'))
     const host = await getHostSession(c.req.raw)
     if (!host) throw new AppError(401, 'UNAUTHORIZED')
-    if (!changes.allow(host.userId)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(rateLimiter, 'room-door', host.userId, CHANGES_PER_MINUTE, 60_000)
     const wanted = DoorChange.safeParse(await c.req.json().catch(() => null))
     if (!wanted.success) throw new AppError(400, 'BAD_REQUEST')
     const saved = await changeRoom(store, code, (snapshot, stamp) => {

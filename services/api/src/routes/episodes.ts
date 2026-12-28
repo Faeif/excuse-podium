@@ -6,6 +6,7 @@ import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
+import type { Bulkhead } from '../lib/bulkhead.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
 import { findPartyStory } from './createdStories.ts'
@@ -182,9 +183,11 @@ function mutations<E extends { Variables: { requestId: string } }>(app: Hono<E>,
 }
 export function registerEpisodeRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  deps: AccountRouteDeps & { createEnabled?: boolean },
+  deps: AccountRouteDeps & { createEnabled?: boolean; publicReadBulkhead?: Bulkhead | undefined },
 ) {
   const scoped = authenticated(deps)
+  const runPublic = <T>(fn: () => Promise<T>) =>
+    deps.publicReadBulkhead ? deps.publicReadBulkhead.run(fn) : fn()
   mutations(app, scoped)
   app.get('/api/episodes', async (c) =>
     c.json(await scoped(c.req.raw, (db, user) => library(db, user, c.req.query('before')))),
@@ -213,12 +216,17 @@ export function registerEpisodeRoutes<E extends { Variables: { requestId: string
     if (!slug.success) throw new AppError(404, 'NOT_FOUND')
     const story = catalogRoomEpisode(slug.data, Locale.catch('th').parse(c.req.query('locale')))
     if (story) return c.json(story.episode)
-    if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
-    const made = await findPartyStory(deps.pool, slug.data)
-    if (made) return c.json(made.episode)
-    const shared = SharedEpisode.safeParse(await findPublishedEpisode(deps.pool, slug.data))
-    if (!shared.success) throw new AppError(404, 'NOT_FOUND')
-    return c.json(shared.data)
+    const { pool } = deps
+    if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+    return c.json(
+      await runPublic(async () => {
+        const made = await findPartyStory(pool, slug.data)
+        if (made) return made.episode
+        const shared = SharedEpisode.safeParse(await findPublishedEpisode(pool, slug.data))
+        if (!shared.success) throw new AppError(404, 'NOT_FOUND')
+        return shared.data
+      }),
+    )
   })
   app.get('/api/episodes/:id', async (c) =>
     c.json(

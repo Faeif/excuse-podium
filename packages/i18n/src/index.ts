@@ -5,6 +5,7 @@ import enEntry from '../messages/en/entry.json' with { type: 'json' }
 import enHost from '../messages/en/host.json' with { type: 'json' }
 import enLibrary from '../messages/en/library.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
+import enNotifications from '../messages/en/notifications.json' with { type: 'json' }
 import enPhone from '../messages/en/phone.json' with { type: 'json' }
 import enSettings from '../messages/en/settings.json' with { type: 'json' }
 import enSolo from '../messages/en/solo.json' with { type: 'json' }
@@ -16,6 +17,7 @@ import thEntry from '../messages/th/entry.json' with { type: 'json' }
 import thHost from '../messages/th/host.json' with { type: 'json' }
 import thLibrary from '../messages/th/library.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
+import thNotifications from '../messages/th/notifications.json' with { type: 'json' }
 import thPhone from '../messages/th/phone.json' with { type: 'json' }
 import thSettings from '../messages/th/settings.json' with { type: 'json' }
 import thSolo from '../messages/th/solo.json' with { type: 'json' }
@@ -44,6 +46,7 @@ type Messages = {
   solo: typeof thSolo
   studio: typeof thStudio
   library: typeof thLibrary
+  notifications: typeof thNotifications
   phone: typeof thPhone
 }
 
@@ -60,6 +63,7 @@ export const resources: Record<SupportedLocale, Messages> = {
     solo: thSolo,
     studio: thStudio,
     library: thLibrary,
+    notifications: thNotifications,
     phone: thPhone,
   },
   en: {
@@ -73,6 +77,7 @@ export const resources: Record<SupportedLocale, Messages> = {
     solo: enSolo,
     studio: enStudio,
     library: enLibrary,
+    notifications: enNotifications,
     phone: enPhone,
   },
 }

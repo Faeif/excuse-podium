@@ -3,20 +3,25 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadSpendLimits, loadStoryChatRules } from '@ep/scenarios'
 import { serve } from '@hono/node-server'
+import { redisAuthStorage, revokeCachedUserSessions } from './adapters/authStorage.ts'
 import { chatPurse } from './adapters/chatPurse.ts'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
 import { DAILY_CAP_LIMITS, redisDailyCaps } from './adapters/dailyCaps.ts'
 import { redisUserDailyQuotas } from './adapters/dailyQuotas.ts'
 import { capDailySpend } from './adapters/dailySpend.ts'
+import { redisConcurrencyLocks, redisRateLimiterStore } from './adapters/distributedLimits.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
+import { redisDmQuotaStore } from './adapters/dmQuota.ts'
 import { redisLiveMeterLeases } from './adapters/liveMeterLease.ts'
 import { OpenRoomIndex } from './adapters/openRooms.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
+import { PostgresPushSubscriptionStore } from './adapters/pushSubscriptions.ts'
 import { redisRateLimits } from './adapters/rateLimits.ts'
 import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
 import { SoloWatchHub } from './adapters/soloWatch.ts'
 import { PostgresWalletStore } from './adapters/wallet.ts'
+import { createRedisPushGuardStore } from './adapters/webPush.ts'
 import { createApp } from './app.ts'
 import { createAuth } from './lib/auth.ts'
 import { parseApiEnv } from './lib/env.ts'
@@ -45,7 +50,11 @@ const soloWatchHub = new SoloWatchHub({ publisher: redis, subscriber: redisSub, 
 const walletStore = new PostgresWalletStore(pool, { grantSecret: env.BETTER_AUTH_SECRET })
 const dmHistoryStore = new PostgresDmHistoryStore(pool)
 const clonedVoiceStore = new PostgresClonedVoiceStore(pool)
-const auth = createAuth(pool, env, { limits: redisRateLimits(redis) })
+const pushStore = new PostgresPushSubscriptionStore(pool)
+const auth = createAuth(pool, env, {
+  limits: redisRateLimits(redis),
+  secondaryStorage: redisAuthStorage(redis, logger),
+})
 
 walletStore.ensureSchema().catch((err) => {
   logger.warn({ err }, 'wallet schema init deferred until first request')
@@ -56,6 +65,9 @@ dmHistoryStore.ensureSchema().catch((err) => {
 clonedVoiceStore.ensureSchema().catch((err) => {
   logger.warn({ err }, 'cloned voices schema init deferred until first request')
 })
+pushStore.ensureSchema().catch((err) => {
+  logger.warn({ err }, 'push subscriptions schema init deferred until first request')
+})
 
 const getAuthUserId = async (req: Request): Promise<string | null> => {
   const session = await auth.api.getSession({ headers: req.headers })
@@ -65,6 +77,8 @@ const getAuthUserId = async (req: Request): Promise<string | null> => {
 const storyChatRules = loadStoryChatRules()
 const liveMeterLeases = redisLiveMeterLeases(redis, logger)
 const userQuotas = redisUserDailyQuotas(redis, { logger })
+const rateLimiter = redisRateLimiterStore(redis, { logger })
+const concurrencyLocks = redisConcurrencyLocks(redis, { logger })
 
 const app = createApp({
   env,
@@ -73,17 +87,24 @@ const app = createApp({
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
-  fetchFn: capDailySpend(redis, loadSpendLimits()),
+  fetchFn: capDailySpend(redis, loadSpendLimits(), fetch, undefined, logger),
   chatPurse: chatPurse(redis, storyChatRules.dailyUsd, undefined, storyChatRules.paidDailyUsd),
   dailyCaps: redisDailyCaps(redis, DAILY_CAP_LIMITS, { logger }),
   userQuotas,
   liveMeterLeases,
+  rateLimiter,
+  concurrencyLocks,
   billing: {
     walletStore,
     getAuthUserId,
   },
+  account: {
+    revokeUserSessions: (userId) => revokeCachedUserSessions(redis, userId, logger),
+  },
   connector: { auth },
   soloWatchHub,
+  pushStore,
+  pushGuards: createRedisPushGuardStore(redis),
   voiceClone: {
     clonedVoiceStore,
     walletStore,
@@ -91,6 +112,7 @@ const app = createApp({
   },
   liveTalk: {
     isPlayerRevoked: (code, playerId) => roomStore.isPlayerKicked(code, playerId),
+    dmQuotaStore: redisDmQuotaStore(redis, { logger }),
     dmHistoryStore,
     walletStore,
     getAuthUserId,
@@ -146,7 +168,7 @@ const shutdown = async (signal: string) => {
     new Promise<void>((r) => setTimeout(r, SHUTDOWN_TIMEOUT_MS + 200)),
   ])
   clearTimeout(forceTimer)
-  await Promise.allSettled([pool.end(), redis.quit()])
+  await Promise.allSettled([pool.end(), redis.quit(), redisSub.quit()])
   process.exit(0)
 }
 

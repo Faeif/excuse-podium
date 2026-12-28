@@ -61,9 +61,9 @@ if ! git merge-base --is-ancestor "origin/$base" "$sha"; then
   merged_preview=1
 fi
 
-# Run browser E2E only when web, packages, or services changed (fast path for pure docs/config PRs)
+# Run browser E2E only when web, packages, or API changed (skip for pure docs/config/ops-fn/worker PRs)
 run_e2e=0
-if printf '%s\n' "$changed" | grep -qE '^(apps/web/|packages/|services/)'; then
+if printf '%s\n' "$changed" | grep -qE '^(apps/web/|packages/|services/api/)'; then
   run_e2e=1
 fi
 
