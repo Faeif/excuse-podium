@@ -1,10 +1,15 @@
 import { randomUUID } from 'node:crypto'
 import type { Hono } from 'hono'
 import { type ClonedVoiceStore, InMemoryClonedVoiceStore } from '../adapters/clonedVoices.ts'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import { COIN_COSTS, InMemoryWalletStore, type WalletStore } from '../domain/billing.ts'
 import { forgetVoice, type VoiceKeeper } from '../domain/clonedVoices.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
-import { resetVoiceListCache, SlidingWindowLimiter } from '../domain/voice.ts'
+import { resetVoiceListCache, type SlidingWindowLimiter } from '../domain/voice.ts'
 import {
   createSonioxClonedVoice,
   fetchSonioxClonedVoice,
@@ -28,6 +33,8 @@ export type VoiceCloneRouteDeps = {
   fetchFn?: typeof fetch
   cloneLimiter?: SlidingWindowLimiter
   previewLimiter?: SlidingWindowLimiter
+  rateLimiter?: RateLimiterStore | undefined
+  refreshCooldownMs?: number
 }
 
 async function resolveActorUserId(
@@ -57,8 +64,29 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
 ) {
   const walletStore = deps.walletStore ?? new InMemoryWalletStore()
   const clonedVoiceStore = deps.clonedVoiceStore ?? new InMemoryClonedVoiceStore()
-  const cloneLimiter = deps.cloneLimiter ?? new SlidingWindowLimiter(6, 60_000)
-  const previewLimiter = deps.previewLimiter ?? new SlidingWindowLimiter(15, 60_000)
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
+  const refreshCooldownMs = deps.refreshCooldownMs ?? 10_000
+  const lastRefreshedAt = new Map<string, number>()
+
+  const shouldRefreshVoice = (voiceId: string): boolean => {
+    if (refreshCooldownMs <= 0) return true
+    const now = Date.now()
+    const prev = lastRefreshedAt.get(voiceId) ?? 0
+    if (now - prev < refreshCooldownMs) return false
+    if (lastRefreshedAt.size > 2_000) {
+      for (const [k, ts] of lastRefreshedAt) {
+        if (now - ts >= refreshCooldownMs) lastRefreshedAt.delete(k)
+      }
+      if (lastRefreshedAt.size > 2_000) {
+        const oldest = lastRefreshedAt.keys().next().value
+        if (oldest !== undefined) lastRefreshedAt.delete(oldest)
+      }
+    }
+    lastRefreshedAt.set(voiceId, now)
+    return true
+  }
+
+  const MAX_CLONE_MULTIPART_BYTES = MAX_VOICE_CLONE_BYTES + 256 * 1024
 
   app.get('/api/voices/cloned', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
@@ -76,7 +104,8 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
         if (
           configured &&
           deps.env.SONIOX_API_KEY &&
-          (rec.status === 'processing' || rec.status === 'not_computed')
+          (rec.status === 'processing' || rec.status === 'not_computed') &&
+          shouldRefreshVoice(rec.voiceId)
         ) {
           const live = await fetchSonioxClonedVoice({
             sonioxApiKey: deps.env.SONIOX_API_KEY,
@@ -112,13 +141,41 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
   app.post('/api/voices/clone', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!cloneLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (deps.cloneLimiter) {
+      if (!deps.cloneLimiter.allow(userId))
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+    } else {
+      await enforceLimit(rateLimiter, 'voice-clone', userId, 6, 60_000)
+    }
 
     if (!isVoiceCloneConfigured(deps.env) || !deps.env.SONIOX_API_KEY) {
       return c.json({ error: 'VOICE_CLONE_UNAVAILABLE' }, 503)
     }
 
-    const formData = await c.req.formData().catch(() => null)
+    const declaredLength = Number(c.req.header('content-length'))
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_CLONE_MULTIPART_BYTES) {
+      return c.json({ error: 'AUDIO_TOO_LARGE' }, 413)
+    }
+    const reader = c.req.raw.body?.getReader()
+    if (!reader) throw new AppError(400, 'BAD_REQUEST')
+    const chunks: Uint8Array[] = []
+    let received = 0
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      received += value.byteLength
+      if (received > MAX_CLONE_MULTIPART_BYTES) {
+        await reader.cancel()
+        return c.json({ error: 'AUDIO_TOO_LARGE' }, 413)
+      }
+      chunks.push(value)
+    }
+    const boundedReq = new Request(c.req.raw.url, {
+      method: c.req.raw.method,
+      headers: c.req.raw.headers,
+      body: Buffer.concat(chunks),
+    })
+    const formData = await boundedReq.formData().catch(() => null)
     if (!formData) throw new AppError(400, 'BAD_REQUEST')
 
     const rawName = formData.get('name')
@@ -297,7 +354,8 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
     if (
       isVoiceCloneConfigured(deps.env) &&
       deps.env.SONIOX_API_KEY &&
-      (record.status === 'processing' || record.status === 'not_computed')
+      (record.status === 'processing' || record.status === 'not_computed') &&
+      shouldRefreshVoice(voiceId)
     ) {
       const live = await fetchSonioxClonedVoice({
         sonioxApiKey: deps.env.SONIOX_API_KEY,
@@ -322,7 +380,12 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
   app.post('/api/voices/cloned/:voiceId/preview', async (c) => {
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
-    if (!previewLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (deps.previewLimiter) {
+      if (!deps.previewLimiter.allow(userId))
+        throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '60' })
+    } else {
+      await enforceLimit(rateLimiter, 'voice-preview', userId, 15, 60_000)
+    }
 
     if (!isVoiceCloneConfigured(deps.env) || !deps.env.SONIOX_API_KEY) {
       return c.json({ error: 'VOICE_CLONE_UNAVAILABLE' }, 503)

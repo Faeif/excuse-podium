@@ -15,9 +15,13 @@ import {
   StyleChoice,
 } from '@ep/contracts'
 import type { Context, Hono } from 'hono'
-import { bodyLimit } from 'hono/body-limit'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
+import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { filmOf, findClips, publicFilmOf, removeFilm } from '../domain/ownClips.ts'
@@ -31,7 +35,6 @@ import {
 } from '../domain/ownPictures.ts'
 import { readPicture } from '../domain/pictureFile.ts'
 import { COUNT_PICTURES, findPicture, keepPicture, setStyle } from '../domain/pictureKeeping.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
 const MAX_PICTURE_BYTES = 12_000_000
@@ -50,6 +53,7 @@ interface Deps {
   files: FileStore | undefined
   getAuthUserId: ((req: Request) => Promise<string | null>) | undefined
   limitsOf: (user: string) => Promise<PlanLimits>
+  rateLimiter?: RateLimiterStore | undefined
 }
 
 const uuid = (input: unknown) => {
@@ -120,9 +124,9 @@ async function addMade(
 
 export function registerLibraryRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, files, getAuthUserId, limitsOf }: Deps,
+  { pool, files, getAuthUserId, limitsOf, rateLimiter: providedLimiter }: Deps,
 ): void {
-  const uploads = new SlidingWindowLimiter(UPLOADS_PER_HOUR, HOUR_MS)
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
   async function owner(c: Context) {
     const user = await getAuthUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
@@ -142,7 +146,7 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     const key = uuid(c.req.header('X-Idempotency-Key'))
     const parsed = NewPicture.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    if (!uploads.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(rateLimiter, 'library-upload', user, UPLOADS_PER_HOUR, HOUR_MS)
     const { kind, name, artist } = parsed.data
     const data: PictureData = {
       artist,
@@ -172,29 +176,39 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     return c.body(null, 204)
   })
 
-  app.put(
-    '/api/library/pictures/:id/:pose',
-    bodyLimit({
-      maxSize: MAX_PICTURE_BYTES,
-      onError: () => {
+  app.put('/api/library/pictures/:id/:pose', async (c) => {
+    const { user, files, run } = await owner(c)
+    const id = uuid(c.req.param('id'))
+    const pose = CastPose.safeParse(c.req.param('pose'))
+    if (!pose.success) throw new AppError(400, 'BAD_REQUEST')
+    await enforceLimit(rateLimiter, 'library-upload', user, UPLOADS_PER_HOUR, HOUR_MS)
+    const { kind } = await run((db) => findPicture(db, user, id))
+    if (kind === 'place' && pose.data !== 'neutral') throw new AppError(400, 'BAD_REQUEST')
+
+    const declaredSize = Number(c.req.header('content-length'))
+    if (Number.isFinite(declaredSize) && declaredSize > MAX_PICTURE_BYTES) {
+      throw new AppError(413, 'BAD_REQUEST')
+    }
+    const reader = c.req.raw.body?.getReader()
+    if (!reader) throw new AppError(400, 'BAD_REQUEST')
+    const chunks: Uint8Array[] = []
+    let size = 0
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      size += value.byteLength
+      if (size > MAX_PICTURE_BYTES) {
+        await reader.cancel()
         throw new AppError(413, 'BAD_REQUEST')
-      },
-    }),
-    async (c) => {
-      const { user, files, run } = await owner(c)
-      const id = uuid(c.req.param('id'))
-      const pose = CastPose.safeParse(c.req.param('pose'))
-      if (!pose.success) throw new AppError(400, 'BAD_REQUEST')
-      if (!uploads.allow(user)) throw new AppError(429, 'RATE_LIMITED')
-      const { kind } = await run((db) => findPicture(db, user, id))
-      if (kind === 'place' && pose.data !== 'neutral') throw new AppError(400, 'BAD_REQUEST')
-      const drawn = await readPicture(new Uint8Array(await c.req.arrayBuffer()), kind)
-      if (!drawn) throw new AppError(422, 'BAD_REQUEST')
-      const { pictures } = await limitsOf(user)
-      await keepPicture({ files, run }, user, { id, pose: pose.data, drawn, limit: pictures })
-      return c.body(null, 204)
-    },
-  )
+      }
+      chunks.push(value)
+    }
+    const drawn = await readPicture(new Uint8Array(Buffer.concat(chunks)), kind)
+    if (!drawn) throw new AppError(422, 'BAD_REQUEST')
+    const { pictures } = await limitsOf(user)
+    await keepPicture({ files, run }, user, { id, pose: pose.data, drawn, limit: pictures })
+    return c.body(null, 204)
+  })
 
   app.delete('/api/library/pictures/:id', async (c) => {
     const { user, files, run } = await owner(c)

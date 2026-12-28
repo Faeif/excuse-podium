@@ -7,27 +7,37 @@ import {
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import {
+  enforceLimit,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
+import {
   formatWatchSseFrame,
   type SoloWatchHub,
   signWatchToken,
   verifyWatchToken,
   type WatchSubscriber,
 } from '../adapters/soloWatch.ts'
+import { type ClientIpOptions, extractClientIp } from '../domain/clientIp.ts'
 import { extractBearerToken } from '../domain/roomToken.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
-import { extractClientIp } from './rooms.ts'
+import { createSseSlotTracker, type SseSlotTracker } from '../lib/sseSlots.ts'
 
 const MAX_BODY_BYTES = 16 * 1024
 const MINUTE_MS = 60_000
 const DEFAULT_PING_MS = 15_000
 const MAX_WATCH_SSE_PER_IP = 40
+const DEFAULT_MAX_WATCH_SSE_INSTANCE = 180
 
 export interface SoloWatchRouteDeps {
   hub: SoloWatchHub
   secret: string
   pingIntervalMs?: number
+  maxConnectionsPerInstance?: number
+  sseSlots?: SseSlotTracker | undefined
+  rateLimiter?: RateLimiterStore | undefined
+  ipOptions?: ClientIpOptions | undefined
 }
 
 function parseWatchCode(raw: string): string {
@@ -38,12 +48,18 @@ function parseWatchCode(raw: string): string {
 
 export function registerSoloWatchRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { hub, secret, pingIntervalMs = DEFAULT_PING_MS }: SoloWatchRouteDeps,
+  {
+    hub,
+    secret,
+    pingIntervalMs = DEFAULT_PING_MS,
+    maxConnectionsPerInstance = DEFAULT_MAX_WATCH_SSE_INSTANCE,
+    sseSlots: providedSseSlots,
+    rateLimiter: providedLimiter,
+    ipOptions,
+  }: SoloWatchRouteDeps,
 ): void {
-  const createLimiter = new SlidingWindowLimiter(15, MINUTE_MS)
-  const syncLimiter = new SlidingWindowLimiter(120, MINUTE_MS)
-  const heckleLimiter = new SlidingWindowLimiter(6, MINUTE_MS)
-  const sseByIp = new Map<string, number>()
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
+  const sseSlots = providedSseSlots ?? createSseSlotTracker(maxConnectionsPerInstance)
   const encoder = new TextEncoder()
   const limitBody = bodyLimit({
     maxSize: MAX_BODY_BYTES,
@@ -53,8 +69,8 @@ export function registerSoloWatchRoutes<E extends { Variables: { requestId: stri
   })
 
   app.post('/api/watch', limitBody, async (c) => {
-    const ip = extractClientIp(c.req.raw)
-    if (!createLimiter.allow(ip)) throw new AppError(429, 'RATE_LIMITED')
+    const ip = extractClientIp(c.req.raw, ipOptions)
+    await enforceLimit(rateLimiter, 'watch-create', ip, 15, MINUTE_MS)
     const parsed = SoloWatchSyncRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const state = await hub.create(parsed.data)
@@ -68,7 +84,7 @@ export function registerSoloWatchRoutes<E extends { Variables: { requestId: stri
     if (!token || !verifyWatchToken(token, code, secret)) {
       throw new AppError(401, 'UNAUTHORIZED')
     }
-    if (!syncLimiter.allow(code)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(rateLimiter, 'watch-sync', code, 120, MINUTE_MS)
     const parsed = SoloWatchSyncRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const updated = await hub.sync(code, parsed.data)
@@ -78,8 +94,8 @@ export function registerSoloWatchRoutes<E extends { Variables: { requestId: stri
 
   app.post('/api/watch/:code/heckle', limitBody, async (c) => {
     const code = parseWatchCode(c.req.param('code'))
-    const ip = extractClientIp(c.req.raw)
-    if (!heckleLimiter.allow(`${code}:${ip}`)) throw new AppError(429, 'RATE_LIMITED')
+    const ip = extractClientIp(c.req.raw, ipOptions)
+    await enforceLimit(rateLimiter, 'watch-heckle', `${code}:${ip}`, 6, MINUTE_MS)
     const parsed = SoloWatchHeckleRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     if (checkSafeText(`${parsed.data.name}\n${parsed.data.text}`)) {
@@ -97,12 +113,19 @@ export function registerSoloWatchRoutes<E extends { Variables: { requestId: stri
 
     const role = c.req.query('role')
     const countAsViewer = role !== 'host'
-    const ip = extractClientIp(c.req.raw)
-    const active = sseByIp.get(ip) ?? 0
-    if (active >= MAX_WATCH_SSE_PER_IP) throw new AppError(429, 'RATE_LIMITED')
-    sseByIp.set(ip, active + 1)
+    const ip = extractClientIp(c.req.raw, ipOptions)
+    const slot = sseSlots.tryAcquire({ ip, maxPerIp: MAX_WATCH_SSE_PER_IP })
+    if (!slot.ok) {
+      if (slot.reason === 'instance_cap') {
+        c.header('Retry-After', '5')
+        return c.json({ error: 'LOAD_SHEDDED' }, 503)
+      }
+      throw new AppError(429, 'RATE_LIMITED', undefined, { 'Retry-After': '5' })
+    }
 
-    let cleanup = () => {}
+    let cleanup = () => {
+      slot.release()
+    }
     const stream = new ReadableStream<Uint8Array>(
       {
         async start(controller) {
@@ -139,9 +162,7 @@ export function registerSoloWatchRoutes<E extends { Variables: { requestId: stri
             closed = true
             c.req.raw.signal.removeEventListener('abort', cleanup)
             if (pingTimer) clearInterval(pingTimer)
-            const cur = sseByIp.get(ip) ?? 1
-            if (cur <= 1) sseByIp.delete(ip)
-            else sseByIp.set(ip, cur - 1)
+            slot.release()
             void hub.unsubscribe(code, sub, countAsViewer)
             try {
               controller.close()

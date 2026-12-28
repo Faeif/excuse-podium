@@ -5,8 +5,14 @@ import type { Context } from 'hono'
 import { stream } from 'hono/streaming'
 import { z } from 'zod'
 import type { ChatPurse } from '../adapters/chatPurse.ts'
+import {
+  type ConcurrencyLockStore,
+  enforceLimit,
+  InMemoryConcurrencyLockStore,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import type { WalletStore } from '../domain/billing.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
 const HOUR_MS = 60 * 60_000
@@ -25,6 +31,8 @@ export interface OrderDeps {
     getOrInitWallet?: WalletStore['getOrInitWallet']
   }
   getAuthUserId: (req: Request) => Promise<string | null>
+  concurrencyLocks?: ConcurrencyLockStore | undefined
+  rateLimiter?: RateLimiterStore | undefined
 }
 
 interface OrderKind<Job extends { user: string }> {
@@ -72,19 +80,21 @@ export function createTill({ purse, walletStore }: Pick<OrderDeps, 'purse' | 'wa
 
 /** Takes an order for something the AI makes in half a minute, and only charges for what turned out. */
 export function takeOrders<Job extends { user: string }>(
-  { getAuthUserId, ...paying }: OrderDeps,
+  { getAuthUserId, concurrencyLocks, rateLimiter: providedLimiter, ...paying }: OrderDeps,
   { spentOn, perHour, prepare, coinsFor, make }: OrderKind<Job>,
 ) {
   const hold = createTill(paying)
-  const limiter = new SlidingWindowLimiter(perHour, HOUR_MS)
-  const busy = new Set<string>()
+  const rateLimiter = providedLimiter ?? new InMemoryRateLimiterStore()
+  const locks = concurrencyLocks ?? new InMemoryConcurrencyLockStore()
+  const lockScope = `paid-order:${spentOn}`
+  const lockTtlMs = spentOn === 'clip' ? 300_000 : 120_000
 
-  async function answer(c: Context, user: string) {
+  async function answer(c: Context, user: string, lockToken: string) {
     const key = z.uuid().safeParse(c.req.header('X-Idempotency-Key'))
     if (!key.success) throw new AppError(400, 'BAD_REQUEST')
     const job = await prepare(user, key.data, await c.req.json().catch(() => null))
     if (!('user' in job)) {
-      busy.delete(user)
+      await locks.release(lockScope, user, lockToken)
       return c.json(job)
     }
     const settle = await hold({ user, spentOn, coins: coinsFor(job) })
@@ -95,9 +105,9 @@ export function takeOrders<Job extends { user: string }>(
       // Goes on when somebody leaves the page: what was made is then in their library.
       const result = await make(job)
         .then(settle)
-        .finally(() => {
+        .finally(async () => {
           clearInterval(heartbeat)
-          busy.delete(user)
+          await locks.release(lockScope, user, lockToken)
         })
       await out.write(JSON.stringify(result))
     })
@@ -106,13 +116,13 @@ export function takeOrders<Job extends { user: string }>(
   return async (c: Context) => {
     const user = await getAuthUserId(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
-    if (busy.has(user)) throw new AppError(409, 'INVALID_PHASE')
-    if (!limiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
-    busy.add(user)
+    await enforceLimit(rateLimiter, `paid-order:${spentOn}`, user, perHour, HOUR_MS)
+    const lockToken = await locks.acquire(lockScope, user, lockTtlMs)
+    if (!lockToken) throw new AppError(409, 'INVALID_PHASE')
     try {
-      return await answer(c, user)
+      return await answer(c, user, lockToken)
     } catch (error) {
-      busy.delete(user)
+      await locks.release(lockScope, user, lockToken)
       throw error
     }
   }

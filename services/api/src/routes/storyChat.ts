@@ -6,6 +6,13 @@ import { bodyLimit } from 'hono/body-limit'
 import { stream } from 'hono/streaming'
 import type { Pool } from 'pg'
 import type { ChatPurse } from '../adapters/chatPurse.ts'
+import {
+  type ConcurrencyLockStore,
+  enforceLimit,
+  InMemoryConcurrencyLockStore,
+  InMemoryRateLimiterStore,
+  type RateLimiterStore,
+} from '../adapters/distributedLimits.ts'
 import { modelList, type PricedModel } from '../adapters/openRouterChat.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import type { WalletStore } from '../domain/billing.ts'
@@ -13,7 +20,6 @@ import type { Workshop } from '../domain/making.ts'
 import { listOwnThings } from '../domain/ownPictures.ts'
 import { shelfWith } from '../domain/pictureLibrary.ts'
 import { chatAboutStory, type StoryChatResult } from '../domain/storyChat.ts'
-import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { type ApiEnv, chatKey } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
@@ -36,6 +42,9 @@ export interface StoryChatRouteDeps {
       })
     | undefined
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
+  /** Distributed per-user lock so one account cannot run concurrent streams across instances. */
+  concurrencyLocks?: ConcurrencyLockStore | undefined
+  rateLimiter?: RateLimiterStore | undefined
   /** Nothing when nothing can be drawn or filmed here. */
   workshop?: Workshop | undefined
 }
@@ -52,8 +61,9 @@ export function registerStoryChatRoutes(
   const prompt = loadStoryChatPrompt()
   const skills = loadSkills()
   const models = modelList(fetchFn)
-  const limiter = new SlidingWindowLimiter(rules.messagesPerHour, HOUR_MS)
-  const busy = new Set<string>()
+  const rateLimiter = deps.rateLimiter ?? new InMemoryRateLimiterStore()
+  const locks = deps.concurrencyLocks ?? new InMemoryConcurrencyLockStore()
+  const lockTtlMs = prompt.timeoutMs + 15_000
   const inCoins = (usd: number) => Math.ceil(usd / rules.usdPerCoin)
   const isOpen = env.flags.createMode === 'on' && chatKey(env) !== undefined
 
@@ -113,12 +123,12 @@ export function registerStoryChatRoutes(
     const wanted = request.model ?? rules.defaultModel
     const model = (await models().catch(() => [])).find(({ id }) => id === wanted)
     if (!model) throw new AppError(request.model ? 400 : 503, 'BAD_REQUEST')
-    if (busy.has(user)) throw new AppError(409, 'INVALID_PHASE')
-    if (!limiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+    await enforceLimit(rateLimiter, 'story-chat', user, rules.messagesPerHour, HOUR_MS)
+    const lockToken = await locks.acquire('story-chat', user, lockTtlMs)
+    if (!lockToken) throw new AppError(409, 'INVALID_PHASE')
 
     const { min, max, default: usual } = rules.budgetCoins
     const wish = Math.min(max, Math.max(min, request.budget ?? usual))
-    busy.add(user)
     c.header('Content-Type', 'application/x-ndjson; charset=utf-8')
     c.header('Cache-Control', 'no-store')
     c.header('X-Accel-Buffering', 'no')
@@ -184,7 +194,7 @@ export function registerStoryChatRoutes(
       } finally {
         if (held > 0) await walletStore.settleAiCoins(user, holdKey, used)
         clearInterval(heartbeat)
-        busy.delete(user)
+        await locks.release('story-chat', user, lockToken)
       }
     })
   })
