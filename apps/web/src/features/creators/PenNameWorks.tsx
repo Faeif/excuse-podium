@@ -1,3 +1,4 @@
+import { hasAsset } from '@ep/assets'
 import type { PenName } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { stagesIn } from '../../content.ts'
@@ -29,7 +30,10 @@ export function PenNameWorks({ pen: { stories } }: { pen: PenName }) {
                 title={text.title}
                 hook={text.tagline}
                 backdrop={spec.backdrop}
-                portrait={`${spec.cast[0]?.asset}.neutral`}
+                portrait={(() => {
+                  const asset = spec.cast[0]?.asset ?? ''
+                  return hasAsset(`${asset}.neutral`) ? `${asset}.neutral` : asset
+                })()}
               />
             </li>
           ))}

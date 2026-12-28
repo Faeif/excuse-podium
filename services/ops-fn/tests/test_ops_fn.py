@@ -163,3 +163,17 @@ def test_game_ended_blocks_mentions_and_rejects_invalid_payload() -> None:
 
     with pytest.raises(ValidationError):
         handle_game_ended(encode({"room_code": "X"}), discord_webhook_url=None)
+
+
+def test_entrypoint_does_not_eagerly_import_compute_v1() -> None:
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    sys.modules.pop("google.cloud.compute_v1", None)
+    main_path = Path(__file__).resolve().parents[1] / "main.py"
+    spec = importlib.util.spec_from_file_location("ops_fn_main_lazy_check", main_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert "google.cloud.compute_v1" not in sys.modules

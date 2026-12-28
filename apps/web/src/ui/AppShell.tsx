@@ -5,6 +5,7 @@ import { createContext, type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import { setAppLocale } from '../app/i18n.ts'
+import { prefetchRoute } from '../app/prefetch.ts'
 import { BillingModals } from '../components/BillingModals.tsx'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
 import { loginPath } from '../features/entry/returnPath.ts'
@@ -93,6 +94,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
+                    onPointerEnter={() => prefetchRoute(item.href)}
+                    onFocus={() => prefetchRoute(item.href)}
                     className={`relative inline-flex min-h-11 items-center rounded-pill px-4 font-display text-label font-bold whitespace-nowrap transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
                       active ? 'text-ink' : 'text-cream-dim hover:text-cream'
                     }`}

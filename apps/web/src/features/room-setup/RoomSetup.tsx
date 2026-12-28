@@ -33,7 +33,7 @@ import { usePlayModes } from './usePlayModes.ts'
 type RoomPlayMode = Exclude<PlayMode, 'solo'>
 const ROOM_MODES: readonly RoomPlayMode[] = ['online', 'party']
 const NOTICE = 'rounded-md border-2 border-marquee bg-ink p-3 font-display text-label font-bold'
-type SubmitState = 'idle' | 'pending' | 'auth' | 'quota' | 'rateLimit' | 'failed' | 'unknown'
+type SubmitState = 'idle' | 'pending' | 'auth' | 'rateLimit' | 'failed' | 'unknown'
 
 type Choice<T extends string> = { value: T; label: string }
 function SettingRow<T extends string>({
@@ -411,19 +411,6 @@ export function RoomSetup({
                 className={buttonClass('primary')}
               >
                 {t('home.signIn', { ns: 'entry' })}
-              </Link>
-            </div>
-          )}
-          {status === 'quota' && (
-            <div
-              role="alert"
-              className={`${NOTICE} flex flex-wrap items-center justify-between gap-3`}
-            >
-              <p className="font-display text-label font-bold">
-                {t('setup.quota', { ns: 'entry' })}
-              </p>
-              <Link href="/settings?tab=plan" className={buttonClass('primary')}>
-                {t('setup.quotaCta', { ns: 'entry' })}
               </Link>
             </div>
           )}

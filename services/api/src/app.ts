@@ -305,6 +305,7 @@ export function createApp(deps: AppDeps) {
   })
   registerAccountRoutes(app, {
     pool: deps.pool,
+    grantSecret: deps.env.BETTER_AUTH_SECRET,
     stripe: deps.env.STRIPE_SECRET_KEY
       ? { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn }
       : undefined,
@@ -344,8 +345,6 @@ export function createApp(deps: AppDeps) {
     }
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
-      walletStore,
-      userQuotas: deps.userQuotas,
       ...(pool && {
         findEpisode: (slug: string) => findPublishedEpisode(pool, slug),
         findStory: (slug: string) => findPartyStory(pool, slug),

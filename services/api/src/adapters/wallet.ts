@@ -14,6 +14,7 @@ import {
   getBangkokDateKey,
   getPreviousBangkokDateKey,
   getVipTier,
+  hashNormalizedMailbox,
   holdFor,
   isAnonymousWalletUser,
   LOST_HOLD_MS,
@@ -176,10 +177,12 @@ END $$;
 
 export class PostgresWalletStore implements WalletStore {
   private readonly pool: Pool
+  private readonly grantSecret: string | undefined
   private schemaReady: Promise<void> | null = null
 
-  constructor(pool: Pool) {
+  constructor(pool: Pool, opts?: { grantSecret?: string | undefined }) {
     this.pool = pool
+    this.grantSecret = opts?.grantSecret
   }
 
   ensureSchema(): Promise<void> {
@@ -208,33 +211,41 @@ export class PostgresWalletStore implements WalletStore {
     return this.schemaReady
   }
 
+  /**
+   * Checks whether this user's normalized email hash already claimed one-time free grants in an
+   * earlier account (prevents delete-and-resignup coin farming without storing raw email PII).
+   */
+  private async claimFreeGrantByEmail(client: PoolClient, userId: string): Promise<boolean> {
+    if (!this.grantSecret) return true
+    const hasTables = await client
+      .query<{ u: string | null; g: string | null }>(
+        `SELECT to_regclass('public."user"') AS u, to_regclass('public.claimed_free_grants') AS g`,
+      )
+      .catch(() => null)
+    if (!hasTables?.rows[0]?.u || !hasTables.rows[0].g) return true
+    const userRes = await client
+      .query<{ email: string }>('SELECT email FROM "user" WHERE id = $1 LIMIT 1', [userId])
+      .catch(() => null)
+    const email = userRes?.rows[0]?.email
+    if (!email) return true
+    const emailHash = hashNormalizedMailbox(email, this.grantSecret)
+    const claimed = await client
+      .query(
+        `INSERT INTO claimed_free_grants (email_hash) VALUES ($1) ON CONFLICT (email_hash) DO NOTHING RETURNING email_hash`,
+        [emailHash],
+      )
+      .catch(() => null)
+    // Fail-open only if the table/permission isn't present; if row already existed, rowCount === 0 -> deny free grants!
+    if (!claimed) return true
+    return Boolean(claimed.rowCount && claimed.rowCount > 0)
+  }
+
   private async ensureLockedAccount(
     client: PoolClient,
     userId: string,
     now: Date,
   ): Promise<AccountRow> {
-    const isAnon = isAnonymousWalletUser(userId)
-    const initialPromo = isAnon ? 0 : WELCOME_PROMO_COINS
-    const initialTrial = isAnon ? 0 : AI_TRIAL_COINS
-    const expiresAt =
-      initialPromo > 0 ? new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000) : null
-    const inserted = await client.query<{ user_id: string }>(
-      `INSERT INTO wallet_accounts (user_id, paid_balance, promo_balance, ai_trial_balance, promo_expires_at, updated_at)
-       VALUES ($1, 0, $2, $3, $4, $5)
-       ON CONFLICT (user_id) DO NOTHING
-       RETURNING user_id`,
-      [userId, initialPromo, initialTrial, expiresAt, now],
-    )
-    if (inserted.rowCount && inserted.rowCount > 0 && initialPromo > 0) {
-      await client.query(
-        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
-         VALUES ($1, 0, $2, 'welcome_trial', $3, NULL, $4)
-         ON CONFLICT (idempotency_key) DO NOTHING`,
-        [userId, initialPromo, `welcome:${userId}`, now],
-      )
-    }
-
-    const res = await client.query<AccountRow>(
+    const existingRes = await client.query<AccountRow>(
       `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
               first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until,
               last_pass_daily_date, lifetime_vip_points, vip_level, vip_active_until,
@@ -244,7 +255,42 @@ export class PostgresWalletStore implements WalletStore {
        FOR UPDATE`,
       [userId],
     )
-    const row = res.rows[0]
+    let row = existingRes.rows[0]
+    if (!row) {
+      const isAnon = isAnonymousWalletUser(userId)
+      const allowFreeGrants = !isAnon && (await this.claimFreeGrantByEmail(client, userId))
+      const initialPromo = allowFreeGrants ? WELCOME_PROMO_COINS : 0
+      const initialTrial = allowFreeGrants ? AI_TRIAL_COINS : 0
+      const firstTopupClaimed = !isAnon && !allowFreeGrants
+      const expiresAt =
+        initialPromo > 0 ? new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000) : null
+      const inserted = await client.query<{ user_id: string }>(
+        `INSERT INTO wallet_accounts (user_id, paid_balance, promo_balance, ai_trial_balance, promo_expires_at, first_topup_claimed, updated_at)
+         VALUES ($1, 0, $2, $3, $4, $5, $6)
+         ON CONFLICT (user_id) DO NOTHING
+         RETURNING user_id`,
+        [userId, initialPromo, initialTrial, expiresAt, firstTopupClaimed, now],
+      )
+      if (inserted.rowCount && inserted.rowCount > 0 && initialPromo > 0) {
+        await client.query(
+          `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+           VALUES ($1, 0, $2, 'welcome_trial', $3, NULL, $4)
+           ON CONFLICT (idempotency_key) DO NOTHING`,
+          [userId, initialPromo, `welcome:${userId}`, now],
+        )
+      }
+      const res = await client.query<AccountRow>(
+        `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
+                first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until,
+                last_pass_daily_date, lifetime_vip_points, vip_level, vip_active_until,
+                free_voice_clones_remaining, ai_trial_balance, creator_active_until
+         FROM wallet_accounts
+         WHERE user_id = $1
+         FOR UPDATE`,
+        [userId],
+      )
+      row = res.rows[0]
+    }
     if (!row) throw new Error(`Failed locking wallet account for ${userId}`)
 
     if (row.promo_balance > 0 && row.promo_expires_at && row.promo_expires_at <= now) {
@@ -656,7 +702,13 @@ export class PostgresWalletStore implements WalletStore {
   ): Promise<{ applied: boolean; wallet: WalletSnapshot }> {
     return this.withUserTx(input.userId, async (client) => {
       const row = await this.ensureLockedAccount(client, input.userId, now)
-      const paidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
+      const rawPaidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
+      const paidDelta =
+        input.markFirstTopupClaimed &&
+        row.first_topup_claimed &&
+        input.firstTopupBaseCoins !== undefined
+          ? Math.min(rawPaidDelta, Math.max(0, Math.floor(input.firstTopupBaseCoins)))
+          : rawPaidDelta
       const promoDelta = Math.max(0, Math.floor(input.promoDelta ?? 0))
       const grant = applyPromoGrant({
         currentPromo: row.promo_balance,

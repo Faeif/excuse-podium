@@ -158,7 +158,16 @@ resource "google_artifact_registry_repository" "containers" {
   format        = "DOCKER"
   description   = "Container images for Excuse Podium API, Web, and Worker"
 
-  # FinOps Layer 3: keep only the 5 newest tags so storage stays within the 0.5 GB free tier
+  # FinOps Layer 3: GCP AR KEEP policies only exempt versions from a paired DELETE policy.
+  # Delete versions older than 3 days while always keeping the 5 newest versions per package.
+  cleanup_policies {
+    id     = "delete-stale-images"
+    action = "DELETE"
+    condition {
+      older_than = "259200s"
+    }
+  }
+
   cleanup_policies {
     id     = "keep-recent-images"
     action = "KEEP"

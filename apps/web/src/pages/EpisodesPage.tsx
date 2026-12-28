@@ -1,5 +1,5 @@
 import { type CatalogListResponse, StoryMood } from '@ep/contracts'
-import { useMemo, useState } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
@@ -39,6 +39,11 @@ export function EpisodesPage() {
   const wanted = params.get('q') ?? ''
   const mood = StoryMood.safeParse(params.get('mood')).data
   const face = params.get('with')
+  // Defer heavy poster-grid swaps so clicking a genre pill or typing search responds in <16ms.
+  const deferredGenre = useDeferredValue(genre)
+  const deferredWanted = useDeferredValue(wanted)
+  const deferredMood = useDeferredValue(mood)
+  const deferredFace = useDeferredValue(face)
   const isFront = genre === FOR_YOU && !wanted && !face
   useKeepPlace(catalog !== null)
   return (
@@ -67,11 +72,17 @@ export function EpisodesPage() {
               <Button onClick={retry}>{t('retry', { ns: 'solo' })}</Button>
             </div>
           )}
-          {genre === WITH_FRIENDS && !wanted ? (
+          {deferredGenre === WITH_FRIENDS && !deferredWanted ? (
             <FriendsHub catalog={catalog} />
           ) : (
             catalog && (
-              <Stories catalog={catalog} genre={genre} wanted={wanted} mood={mood} face={face} />
+              <Stories
+                catalog={catalog}
+                genre={deferredGenre}
+                wanted={deferredWanted}
+                mood={deferredMood}
+                face={deferredFace}
+              />
             )
           )}
           {/* These come from elsewhere, so they are there without the catalogue too. */}

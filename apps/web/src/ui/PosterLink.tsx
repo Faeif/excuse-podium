@@ -1,10 +1,7 @@
 import { assetUrl, hasAsset } from '@ep/assets'
-import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Link } from 'wouter'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
-
-const MotionLink = motion.create(Link)
 
 interface PosterLinkProps {
   href: string
@@ -18,6 +15,8 @@ interface PosterLinkProps {
   by?: string | null
   /** Their face, next to the name. */
   face?: ReactNode
+  /** Optional intent-based prefetch when user hovers or focuses the poster. */
+  onIntent?: (() => void) | undefined
   /** What lies over the picture. */
   children?: ReactNode
 }
@@ -32,19 +31,15 @@ export function PosterLink({
   line,
   by,
   face,
+  onIntent,
   children,
 }: PosterLinkProps) {
   return (
-    <MotionLink
+    <Link
       href={href}
-      initial="rest"
-      animate="rest"
-      whileHover="lift"
-      whileFocus="lift"
-      whileTap="lift"
-      variants={{ rest: { y: 0 }, lift: { y: -6 } }}
-      transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-      className="group flex flex-col gap-2 rounded-card focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
+      className="group flex flex-col gap-2 rounded-card transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream active:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors group-hover:border-marquee">
         {hasAsset(backdrop) && (
@@ -52,26 +47,26 @@ export function PosterLink({
             src={assetUrl(backdrop, 512)}
             alt=""
             loading="lazy"
+            decoding="async"
             className="absolute inset-0 size-full object-cover brightness-75"
           />
         )}
         {hasAsset(portrait) && (
-          <motion.img
+          <img
             src={assetUrl(portrait, 512)}
             alt=""
             loading="lazy"
-            variants={{ rest: { scale: 1 }, lift: { scale: 1.06 } }}
-            className="absolute inset-x-0 bottom-0 mx-auto h-[88%] origin-bottom object-contain"
+            decoding="async"
+            className="absolute inset-x-0 bottom-0 mx-auto h-[88%] origin-bottom object-contain transition-transform duration-200 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transition-none"
           />
         )}
         {line && (
-          <motion.span
+          <span
             aria-hidden="true"
-            variants={{ rest: { opacity: 0, scale: 0.6 }, lift: { opacity: 1, scale: 1 } }}
-            className="absolute inset-x-2 top-2 z-10 line-clamp-4 origin-bottom rounded-md border-2 border-ink bg-cream px-2 py-1.5 font-display text-caption font-bold text-ink"
+            className="pointer-events-none absolute inset-x-2 top-2 z-10 line-clamp-4 origin-bottom scale-75 rounded-md border-2 border-ink bg-cream px-2 py-1.5 font-display text-caption font-bold text-ink opacity-0 transition duration-200 ease-out group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
           >
             {keepThaiWords(line)}
-          </motion.span>
+          </span>
         )}
         {children}
       </div>
@@ -87,6 +82,6 @@ export function PosterLink({
       <p className="line-clamp-2 text-caption text-cream-dim max-sm:hidden">
         {keepThaiWords(hook)}
       </p>
-    </MotionLink>
+    </Link>
   )
 }

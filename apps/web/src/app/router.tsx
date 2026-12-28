@@ -1,46 +1,43 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Redirect, Route, Switch } from 'wouter'
 import { HomePage } from '../features/entry/HomePage.tsx'
 import { AppShell } from '../ui/AppShell.tsx'
 import { BrandLogo } from '../ui/BrandLogo.tsx'
 import { lazyPage } from './lazyPage.ts'
+import {
+  CasePage,
+  ChallengePage,
+  CommunityPage,
+  ConnectPage,
+  CreatePage,
+  CreatorPage,
+  DraftPlayPage,
+  EpisodeDetailPage,
+  EpisodesPage,
+  HostRoomPage,
+  InboxPage,
+  LibraryPage,
+  LoginPage,
+  MadeStoryPage,
+  MyEpisodesPage,
+  NotFoundPage,
+  OpenRoomsPage,
+  PhoneJoinPage,
+  PrivacyPage,
+  ReviewPage,
+  RoomSetupPage,
+  SettingsPage,
+  SharedEpisodePage,
+  SoloPlayPage,
+  SoloWatchPage,
+  StoryDetailPage,
+  StudioPage,
+  SwipePage,
+  TermsPage,
+  TrophiesPage,
+  warmPrimaryRoutes,
+} from './prefetch.ts'
 
-const DraftPlayPage = lazyPage('DraftPlayPage', () => import('../pages/DraftPlayPage.tsx'))
-const MadeStoryPage = lazyPage('MadeStoryPage', () => import('../pages/MadeStoryPage.tsx'))
-const StudioPage = lazyPage('StudioPage', () => import('../pages/StudioPage.tsx'))
-const CommunityPage = lazyPage('CommunityPage', () => import('../pages/CommunityPage.tsx'))
-const ReviewPage = lazyPage('ReviewPage', () => import('../pages/ReviewPage.tsx'))
-const ConnectPage = lazyPage('ConnectPage', () => import('../pages/ConnectPage.tsx'))
-const CreatorPage = lazyPage('CreatorPage', () => import('../pages/CreatorPage.tsx'))
-const SwipePage = lazyPage('SwipePage', () => import('../pages/SwipePage.tsx'))
-const CreatePage = lazyPage('CreatePage', () => import('../pages/CreatePage.tsx'))
-const EpisodeDetailPage = lazyPage(
-  'EpisodeDetailPage',
-  () => import('../pages/EpisodeDetailPage.tsx'),
-)
-const EpisodesPage = lazyPage('EpisodesPage', () => import('../pages/EpisodesPage.tsx'))
-const MyEpisodesPage = lazyPage('MyEpisodesPage', () => import('../pages/MyEpisodesPage.tsx'))
-const OpenRoomsPage = lazyPage('OpenRoomsPage', () => import('../pages/OpenRoomsPage.tsx'))
-const HostRoomPage = lazyPage('HostRoomPage', () => import('../pages/HostRoomPage.tsx'))
-const LibraryPage = lazyPage('LibraryPage', () => import('../pages/LibraryPage.tsx'))
-const LoginPage = lazyPage('LoginPage', () => import('../features/entry/LoginPage.tsx'))
-const NotFoundPage = lazyPage('NotFoundPage', () => import('../pages/NotFoundPage.tsx'))
-const PhoneJoinPage = lazyPage('PhoneJoinPage', () => import('../pages/PhoneJoinPage.tsx'))
-const PrivacyPage = lazyPage('PrivacyPage', () => import('../pages/PrivacyPage.tsx'))
-const RoomSetupPage = lazyPage('RoomSetupPage', () => import('../pages/RoomSetupPage.tsx'))
-const SettingsPage = lazyPage('SettingsPage', () => import('../pages/SettingsPage.tsx'))
-const TermsPage = lazyPage('TermsPage', () => import('../pages/TermsPage.tsx'))
-const SharedEpisodePage = lazyPage(
-  'SharedEpisodePage',
-  () => import('../pages/SharedEpisodePage.tsx'),
-)
-const StoryDetailPage = lazyPage('StoryDetailPage', () => import('../pages/StoryDetailPage.tsx'))
-const CasePage = lazyPage('CasePage', () => import('../pages/CasePage.tsx'))
-const SoloPlayPage = lazyPage('SoloPlayPage', () => import('../pages/SoloPlayPage.tsx'))
-const TrophiesPage = lazyPage('TrophiesPage', () => import('../pages/TrophiesPage.tsx'))
-const InboxPage = lazyPage('InboxPage', () => import('../pages/InboxPage.tsx'))
-const ChallengePage = lazyPage('ChallengePage', () => import('../pages/ChallengePage.tsx'))
-const SoloWatchPage = lazyPage('SoloWatchPage', () => import('../pages/SoloWatchPage.tsx'))
 const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
   : null
@@ -53,9 +50,24 @@ const PageOnItsWay = () => (
 )
 
 /** A page somebody opens starts at its top. Going back stays with the browser. */
-window.addEventListener('pushState', () => window.scrollTo(0, 0))
+if (typeof window !== 'undefined') {
+  window.addEventListener('pushState', () => window.scrollTo(0, 0))
+}
 
 export function AppRouter() {
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(warmPrimaryRoutes, { timeout: 2_500 })
+      return () => win.cancelIdleCallback?.(id)
+    }
+    const timer = window.setTimeout(warmPrimaryRoutes, 1_200)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <AppShell>
       <Suspense fallback={<PageOnItsWay />}>

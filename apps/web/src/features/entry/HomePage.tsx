@@ -53,6 +53,8 @@ export function HomePage() {
         <img
           src={assetUrl('backdrop.game-show-stage', 1536)}
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 -z-10 h-[60dvh] w-full object-cover object-top lg:h-full"
         />
         <div className="absolute inset-0 -z-10 h-[60dvh] bg-gradient-to-b from-ink/60 via-ink/50 to-ink lg:h-full lg:bg-gradient-to-r lg:from-ink/70 lg:via-ink/40 lg:to-ink/90" />
@@ -169,6 +171,8 @@ function HeroCast() {
           alt=""
           width={512}
           height={512}
+          fetchPriority="high"
+          decoding="async"
           initial={{ y: '40%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ ...ENTRANCE, delay: index * 0.08 }}

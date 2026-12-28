@@ -47,9 +47,12 @@ export function useNear(onNear: () => void, isOn: boolean, length = 0) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: length is the reason to look again
   useEffect(() => {
     if (!isOn || !element.current) return
-    const watcher = new IntersectionObserver(([entry]) => entry?.isIntersecting && onNear(), {
-      rootMargin: AHEAD,
-    })
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) onNear()
+      },
+      { rootMargin: AHEAD },
+    )
     watcher.observe(element.current)
     return () => watcher.disconnect()
   }, [onNear, isOn, length])

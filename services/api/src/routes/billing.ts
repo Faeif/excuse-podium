@@ -12,7 +12,6 @@ import {
   costForSpendAction,
   DAILY_CHECKIN_COINS,
   DAY7_STREAK_BONUS_COINS,
-  FREE_ROOMS_PER_DAY,
   FREE_SOLO_AI_TURNS_PER_DAY,
   getCoinPack,
   InMemoryWalletStore,
@@ -52,15 +51,21 @@ function nameOf(pack: CoinPackSpec, locale: Locale): string {
   return `Excuse Podium · ${packName[pack.id]} · ${packCoins.replace('{{coins}}', String(pack.coins))}`
 }
 
+async function resolveAuthOnlyUserId(
+  req: Request,
+  getAuthUserId?: (req: Request) => Promise<string | null>,
+): Promise<string | null> {
+  if (!getAuthUserId) return null
+  return getAuthUserId(req).catch(() => null)
+}
+
 async function resolveActorUserId(
   req: Request,
   env: ApiEnv,
   getAuthUserId?: (req: Request) => Promise<string | null>,
 ): Promise<string | null> {
-  if (getAuthUserId) {
-    const authUser = await getAuthUserId(req).catch(() => null)
-    if (authUser) return authUser
-  }
+  const authUser = await resolveAuthOnlyUserId(req, getAuthUserId)
+  if (authUser) return authUser
   const bearer = extractBearerToken(req.headers.get('authorization') ?? undefined)
   if (bearer) {
     const claims = verifyPlayerToken(bearer, env.ROOM_TOKEN_SECRET)
@@ -96,7 +101,6 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
       costs: COIN_COSTS,
       promoCap: MAX_PROMO_BALANCE,
       dailyFreeQuotas: {
-        hostRooms: FREE_ROOMS_PER_DAY,
         soloAiTurns: FREE_SOLO_AI_TURNS_PER_DAY,
       },
       checkin: { dailyCoins: DAILY_CHECKIN_COINS, day7BonusCoins: DAY7_STREAK_BONUS_COINS },
@@ -133,21 +137,21 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   })
 
   app.post('/api/billing/daily-checkin', async (c) => {
-    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    const userId = await resolveAuthOnlyUserId(c.req.raw, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     const result = await walletStore.claimDailyCheckin(userId)
     return c.json(result)
   })
 
   app.post('/api/billing/pass-daily', async (c) => {
-    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    const userId = await resolveAuthOnlyUserId(c.req.raw, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     const result = await walletStore.claimPassDaily(userId)
     return c.json(result)
   })
 
   app.post('/api/billing/redeem-code', async (c) => {
-    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    const userId = await resolveAuthOnlyUserId(c.req.raw, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!promoLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
 
@@ -208,7 +212,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   })
 
   app.post('/api/billing/checkout', async (c) => {
-    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    const userId = await resolveAuthOnlyUserId(c.req.raw, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!checkoutLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
     if (!deps.env.STRIPE_SECRET_KEY) throw new AppError(503, 'INTERNAL_ERROR')
@@ -252,7 +256,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   })
 
   app.post('/api/billing/membership', async (c) => {
-    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    const userId = await resolveAuthOnlyUserId(c.req.raw, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!checkoutLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
     if (!deps.env.STRIPE_SECRET_KEY) throw new AppError(503, 'INTERNAL_ERROR')
@@ -308,7 +312,8 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
       const isPaid =
         pack.mode === 'subscription'
           ? event.type === 'invoice.paid'
-          : event.type === 'checkout.session.completed' && obj?.payment_status !== 'unpaid'
+          : (event.type === 'checkout.session.completed' && obj?.payment_status === 'paid') ||
+            event.type === 'checkout.session.async_payment_succeeded'
       if (isPaid) {
         const result = await walletStore.creditCoins({
           userId,
@@ -317,6 +322,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
           idempotencyKey: `stripe:${event.id}`,
           refId: obj?.id ?? event.id,
           markFirstTopupClaimed: pack.firstTimeOnly,
+          ...(pack.firstTimeOnly && { firstTopupBaseCoins: pack.baseCoins }),
           ...(pack.id === 'pass_99' && { extendPassDays: PAID_DAYS }),
           ...(pack.id === 'creator_299' && { extendCreatorDays: PAID_DAYS }),
           vipPointsDelta: pack.vipPoints,

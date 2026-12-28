@@ -200,11 +200,13 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
           402,
         )
       }
+      if (spend.alreadyProcessed) {
+        return c.json({ error: 'INVALID_PHASE', wallet: spend.wallet }, 409)
+      }
       spentCoins = effectiveCost
       activeWallet = spend.wallet
-      const debitEntry = spend.wallet.recentLedger[0]
-      refundPaid = debitEntry ? Math.max(0, -debitEntry.deltaPaid) : 0
-      refundPromo = debitEntry ? Math.max(0, -debitEntry.deltaPromo) : effectiveCost - refundPaid
+      refundPaid = spend.spentPaid ?? 0
+      refundPromo = spend.spentPromo ?? 0
     }
 
     const audioBytes = new Uint8Array(await rawFile.arrayBuffer())
@@ -253,6 +255,7 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
           userId,
           paidDelta: refundPaid,
           promoDelta: refundPromo,
+          isRefund: true,
           reason: 'voice_clone_refund',
           idempotencyKey: `refund:${idempotencyKey}`,
           refId: parsedMeta.data.name,

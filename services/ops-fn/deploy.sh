@@ -53,7 +53,7 @@ run_cmd gcloud functions deploy ep-ops-billing-alert \
   --no-allow-unauthenticated \
   --min-instances=0 \
   --max-instances=2 \
-  --memory=256Mi \
+  --memory=512Mi \
   --timeout=120s \
   --set-build-env-vars="BUILD_REV=${BUILD_REV}" \
   --set-env-vars="GCP_PROJECT_ID=${GCP_PROJECT},GCP_ZONE=${GCP_ZONE},PROXMOX_VM=${PROXMOX_VM}" \
