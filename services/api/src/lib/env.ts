@@ -70,6 +70,10 @@ const RawEnv = z
     STRIPE_PUBLISHABLE_KEY: z.string().trim().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().trim().optional(),
     MAX_SSE_PER_IP: z.coerce.number().int().min(1).max(2000).default(120),
+    MAX_SSE_PER_ACTOR: z.coerce.number().int().min(1).max(64).default(4),
+    MAX_SSE_PER_INSTANCE: z.coerce.number().int().min(1).max(2000).default(180),
+    PUBLIC_DB_BULKHEAD: z.coerce.number().int().min(1).max(50).default(3),
+    INTERNAL_PROXY_SECRET: z.string().trim().min(16).optional(),
     SSE_VOTE_COALESCE_MS: z.coerce.number().int().min(0).max(2000).default(250),
     SSE_SHED_REACT_THRESHOLD: z.coerce.number().int().min(1).max(5000).default(400),
   })

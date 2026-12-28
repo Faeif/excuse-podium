@@ -5,6 +5,7 @@ import { CONNECTOR_SCOPES, EMAIL_CODE_LENGTH, MIN_PASSWORD_LENGTH } from '@ep/co
 import { betterAuth } from 'better-auth'
 import { emailOTP, jwt } from 'better-auth/plugins'
 import type { Pool } from 'pg'
+import type { AuthSecondaryStorage } from '../adapters/authStorage.ts'
 import type { RateLimitStorage } from '../adapters/rateLimits.ts'
 import { type SignUpLookups, signUpLookups } from '../domain/signUpRules.ts'
 import { checkBefore, tellAfter } from './authChecks.ts'
@@ -70,12 +71,14 @@ export interface AuthParts {
   lookups?: SignUpLookups
   /** Counts requests for all servers together. Without it each server counts its own. */
   limits?: RateLimitStorage
+  /** Redis session cache so authenticated requests skip Postgres session lookups. */
+  secondaryStorage?: AuthSecondaryStorage
 }
 
 export function createAuth(
   pool: Pool,
   env: ApiEnv,
-  { lookups = signUpLookups, limits }: AuthParts = {},
+  { lookups = signUpLookups, limits, secondaryStorage }: AuthParts = {},
 ) {
   const isProd = env.NODE_ENV === 'production'
   // Off until a sender has been set up.
@@ -92,6 +95,8 @@ export function createAuth(
 
   return betterAuth({
     database: pool,
+    ...(secondaryStorage && { secondaryStorage }),
+    ...(secondaryStorage && { session: { storeSessionInDatabase: true } }),
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
     trustedOrigins: [...new Set([env.APP_ORIGIN, env.BETTER_AUTH_URL])],
@@ -110,7 +115,8 @@ export function createAuth(
       useSecureCookies: isProd,
       trustedProxyHeaders: isProd,
       ipAddress: {
-        ipAddressHeaders: ['x-forwarded-for'],
+        // Prefer x-ep-client-ip (stripped & stamped by app.ts from verified extractClientIp).
+        ipAddressHeaders: ['x-ep-client-ip', 'x-forwarded-for'],
         ...(isProd
           ? {
               // Official GCP HTTP(S) Load Balancer & internal proxy CIDRs
