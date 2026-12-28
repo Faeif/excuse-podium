@@ -18,10 +18,10 @@ export function ChoiceDock({ ariaLabel, header, meta, children, className = '' }
   return (
     <section
       aria-label={ariaLabel}
-      className={`relative z-20 flex w-full max-w-5xl flex-col gap-2.5 px-1 pb-1 ${className}`}
+      className={`relative z-20 flex w-full max-w-5xl flex-col gap-1 px-1 sm:gap-2 ${className}`}
     >
       {(header || meta) && (
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1">
           {header}
           {meta}
         </div>
@@ -44,14 +44,14 @@ export interface PromptRibbonProps {
  */
 export function PromptRibbon({ children, trailing, className = '' }: PromptRibbonProps) {
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      <div className="inline-flex max-w-full -skew-x-6 items-center rounded-sm border-3 border-ink bg-marquee px-3.5 py-1 text-ink shadow-offset-onair">
+    <div className={`flex flex-wrap items-center gap-1 sm:gap-2 ${className}`}>
+      <div className="inline-flex max-w-full -skew-x-6 items-center rounded-sm border-2 border-ink bg-marquee px-2 py-0.5 text-ink shadow-offset-onair sm:border-3 sm:px-3.5 sm:py-1">
         <p className="skew-x-6 font-display text-small leading-tight font-extrabold sm:text-label">
           {children}
         </p>
       </div>
       {trailing && (
-        <div className="flex shrink-0 items-center gap-2 rounded-pill border-2 border-ink bg-ink px-3 py-1 text-cream shadow-note">
+        <div className="flex shrink-0 items-center gap-1.5 rounded-pill border-2 border-ink bg-ink px-2 py-0 text-cream shadow-note sm:gap-2 sm:px-3 sm:py-1">
           {trailing}
         </div>
       )}

@@ -68,7 +68,10 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
       }}
       hints={
         (say.must.length > 0 || say.banned.length > 0) && (
-          <div id={words} className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <div
+            id={words}
+            className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-3 sm:gap-y-1.5"
+          >
             <WordChipGroup
               label={t('bonusWords')}
               tone="saved"
@@ -108,7 +111,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
               event.preventDefault()
               event.currentTarget.form?.requestSubmit()
             }}
-            className={`field-sizing-content max-h-24 min-h-12 resize-none px-3.5 ${isUnsaid ? 'pr-12' : ''}`}
+            className={`field-sizing-content max-h-24 min-h-11 resize-none px-3 ${isUnsaid ? 'pr-12' : ''}`}
           />
           {isUnsaid && !micBusy && (
             <Starters

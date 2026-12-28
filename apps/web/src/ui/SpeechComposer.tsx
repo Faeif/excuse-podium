@@ -28,7 +28,7 @@ export function SpeechComposer({
   return (
     <form
       onSubmit={onSubmit}
-      className={`relative flex w-full flex-col gap-2 overflow-visible rounded-card border-3 border-ink bg-cream-warm px-3 py-2 text-ink shadow-stage ${className}`}
+      className={`relative flex w-full flex-col gap-1 overflow-visible rounded-card border-2 border-ink bg-cream-warm px-2 py-1 text-ink shadow-stage sm:gap-1.5 sm:border-3 sm:px-3 sm:py-1.5 ${className}`}
     >
       <span
         aria-hidden="true"
@@ -83,16 +83,16 @@ export function WordChipGroup({ label, tone, items, className = '' }: WordChipGr
   if (items.length === 0) return null
   const styles = GROUP_STYLE[tone]
   return (
-    <div className={`flex flex-wrap items-center gap-1 text-micro ${className}`}>
+    <div className={`flex flex-wrap items-center gap-0.5 text-micro sm:gap-1 ${className}`}>
       <span
-        className={`inline-flex shrink-0 -skew-x-6 items-center rounded-sm border-2 border-ink px-2 py-0.5 font-display text-micro leading-none font-black ${styles.label}`}
+        className={`inline-flex shrink-0 -skew-x-6 items-center rounded-sm border border-ink px-1.5 py-0 font-display text-micro leading-tight font-black sm:border-2 sm:px-2 sm:py-0.5 sm:leading-none ${styles.label}`}
       >
         <span className="skew-x-6">{label}</span>
       </span>
       {items.map(({ word, state = 'idle' }) => (
         <span
           key={word}
-          className={`inline-flex items-center rounded-pill border-2 px-2 py-0.5 font-body text-micro leading-tight font-bold transition-colors duration-fast ${styles[state]}`}
+          className={`inline-flex items-center rounded-pill border px-1.5 py-0 font-body text-micro leading-tight font-bold transition-colors duration-fast sm:border-2 sm:px-2 sm:py-0.5 ${styles[state]}`}
         >
           {word}
         </span>

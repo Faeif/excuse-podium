@@ -94,7 +94,7 @@ export function ToneChoiceCard({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className={`group relative flex size-full min-h-11 cursor-pointer flex-col justify-between gap-1.5 overflow-hidden rounded-card border-3 py-2.5 pr-3 pl-4 text-left transition-[translate,scale,box-shadow,background-color,border-color] duration-fast ease-pop focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marquee active:translate-x-press active:translate-y-press active:shadow-none disabled:pointer-events-none motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none ${
+      className={`group relative flex size-full min-h-10 cursor-pointer flex-row items-center justify-between gap-2 overflow-hidden rounded-card border-2 py-1 pr-2 pl-3 text-left transition-[translate,scale,box-shadow,background-color,border-color] duration-fast ease-pop focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marquee active:translate-x-press active:translate-y-press active:shadow-none disabled:pointer-events-none motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none sm:min-h-11 sm:border-3 md:flex-col md:items-stretch md:gap-1.5 md:py-2 md:pr-3 md:pl-4 ${
         locked
           ? 'border-dashed border-cream/40 bg-ink-soft/90 text-cream-dim shadow-note hover:border-marquee hover:text-cream'
           : selected
@@ -118,9 +118,9 @@ export function ToneChoiceCard({
         />
       )}
 
-      {/* Compact comic header: keycap index + tone pill + optional meter chip */}
+      {/* Compact comic header: keycap index + tone pill + optional meter chip (inline on phone to preserve 0px viewport overflow) */}
       {!locked && (indexLabel !== undefined || badge || footer) && (
-        <span className="relative flex w-full items-center justify-between gap-2">
+        <span className="relative flex shrink-0 items-center justify-between gap-1.5 md:w-full md:gap-2">
           <span className="flex items-center gap-1.5">
             {indexLabel !== undefined && (
               <span
@@ -132,24 +132,29 @@ export function ToneChoiceCard({
             )}
             {badge && (
               <span
-                className={`inline-flex items-center rounded-pill border-2 border-ink px-2 py-0.5 font-display text-micro leading-none font-black ${styles.pill}`}
+                className={`hidden items-center rounded-pill border-2 border-ink px-2 py-0.5 font-display text-micro leading-none font-black md:inline-flex ${styles.pill}`}
               >
                 {badge}
               </span>
             )}
           </span>
-          {footer && <span className="flex shrink-0 items-center gap-1">{footer}</span>}
+          {footer && <span className="hidden shrink-0 items-center gap-1 md:flex">{footer}</span>}
         </span>
       )}
 
       {/* Full-width high-contrast choice text */}
       <span
-        className={`relative font-body text-small leading-snug font-bold sm:text-label ${
+        className={`relative min-w-0 flex-1 font-body text-small leading-snug font-bold sm:text-label md:flex-none ${
           locked ? 'text-cream-dim' : 'text-ink'
         }`}
       >
         {children}
       </span>
+
+      {/* Compact mobile-only trailing meter/badge slot so single-row cards keep full information */}
+      {!locked && footer && (
+        <span className="relative flex shrink-0 items-center gap-1 md:hidden">{footer}</span>
+      )}
     </button>
   )
 }

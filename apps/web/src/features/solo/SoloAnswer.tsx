@@ -123,7 +123,10 @@ export function SoloAnswer({
         )
       }
     >
-      <ul data-options className="grid auto-cols-fr gap-2.5 empty:hidden md:grid-flow-col">
+      <ul
+        data-options
+        className="grid auto-cols-fr gap-1 empty:hidden sm:gap-1.5 md:grid-flow-col md:gap-2"
+      >
         {options.map(({ index, label, tone, missing, stirs = [] }, listIdx) => {
           const isLocked = missing?.some((id) => evidence.every((thing) => thing.id !== id))
           return (
