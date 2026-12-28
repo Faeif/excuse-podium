@@ -55,6 +55,22 @@ export function setAppLocale(locale: SupportedLocale): void {
     } catch {
       // Ignore storage write errors
     }
+    // Keep subscribed device's push notification language in sync without extra calls for unsubscribed visitors.
+    if ('serviceWorker' in navigator && 'PushManager' in window) {
+      void navigator.serviceWorker
+        .getRegistration('/')
+        .then((reg) => reg?.pushManager.getSubscription())
+        .then((sub) => {
+          if (!sub) return
+          return fetch('/api/push/prefs', {
+            method: 'PUT',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ locale: next }),
+          })
+        })
+        .catch(() => {})
+    }
   }
 }
 

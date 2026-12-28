@@ -7,6 +7,7 @@ import { Link, useLocation, useSearch } from 'wouter'
 import { setAppLocale } from '../app/i18n.ts'
 import { BillingModals } from '../components/BillingModals.tsx'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
+import { PwaBanners } from '../components/PwaBanners.tsx'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
 import { useLiveTalkEnabled } from '../features/room-setup/useLiveTalkEnabled.ts'
@@ -202,6 +203,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {showNav && <PhoneBottomNav />}
         {showNav && <BillingModals billing={billing} onSignIn={() => navigate(signInPath)} />}
         {showNav && <JoinRoomModal open={joinOpen} onClose={() => setJoinOpen(false)} />}
+        <PwaBanners />
       </div>
     </InsideAppShell.Provider>
   )

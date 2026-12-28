@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
+import { ContextualPushPrompt } from '../components/ContextualPushPrompt.tsx'
 import { ConnectedApps } from '../features/connections/ConnectedApps.tsx'
 import { PlanAndCoins } from '../features/plan/PlanAndCoins.tsx'
+import { InstallAppCard } from '../features/settings/InstallAppCard.tsx'
 import { ProfileCard } from '../features/settings/ProfileCard.tsx'
+import { PushSettingsCard } from '../features/settings/PushSettingsCard.tsx'
 import { updatePreferences, usePreferences } from '../features/settings/preferencesStore.ts'
 import { SecurityCard } from '../features/settings/SecurityCard.tsx'
 import { readSettingsTab, SettingsNav } from '../features/settings/SettingsNav.tsx'
@@ -142,6 +145,7 @@ export function SettingsPage() {
                 </div>
               </Card>
               <VoiceCloneStudio />
+              <ContextualPushPrompt kind="voice" />
             </>
           )}
 
@@ -153,6 +157,7 @@ export function SettingsPage() {
                 </h2>
                 <ProfileCard />
               </Card>
+              <PushSettingsCard />
               {session?.user && <SecurityCard />}
             </>
           )}
@@ -162,6 +167,7 @@ export function SettingsPage() {
 
           {tab === 'display' && (
             <div className="flex flex-col gap-4">
+              <InstallAppCard />
               <Card variant="stage" className="flex flex-col gap-5 p-6">
                 <h2 className="font-display text-title font-extrabold text-cream">
                   {t('lang.label')}
