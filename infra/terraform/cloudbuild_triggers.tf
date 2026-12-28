@@ -44,7 +44,7 @@ resource "google_cloudbuild_trigger" "staging_dev" {
   }
 
   substitutions = {
-    _TAG                   = "stg-$SHORT_SHA"
+    _TAG                   = "stg"
     _API_SERVICE           = "ep-api-stg"
     _WEB_SERVICE           = "ep-web-stg"
     _WORKER_POOL           = "ep-worker-stg"
@@ -80,7 +80,7 @@ resource "google_cloudbuild_trigger" "production_tag" {
   }
 
   substitutions = {
-    _TAG                   = "prod-$SHORT_SHA"
+    _TAG                   = "prod"
     _API_SERVICE           = "ep-api"
     _WEB_SERVICE           = "ep-web"
     _WORKER_POOL           = ""
