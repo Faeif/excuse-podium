@@ -1,6 +1,7 @@
 import { normalizeLocale, type resources, SOURCE_LOCALE, type SupportedLocale } from '@ep/i18n'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import thCommon from '../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
 
 const LOCALE_STORAGE_KEY = 'ep.locale.v1'
 
@@ -67,7 +68,9 @@ async function ensureLocaleLoaded(locale: SupportedLocale): Promise<void> {
 const initialLocale = resolveInitialLocale()
 
 const initPromise = i18n.use(initReactI18next).init({
-  resources: {},
+  resources: {
+    th: { common: thCommon },
+  },
   lng: initialLocale,
   fallbackLng: SOURCE_LOCALE,
   defaultNS: 'common',

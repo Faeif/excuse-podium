@@ -1,5 +1,4 @@
 import cards from '../../../../../packages/i18n/messages/th/cards.json' with { type: 'json' }
-import common from '../../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
 import create from '../../../../../packages/i18n/messages/th/create.json' with { type: 'json' }
 import entry from '../../../../../packages/i18n/messages/th/entry.json' with { type: 'json' }
 import host from '../../../../../packages/i18n/messages/th/host.json' with { type: 'json' }
@@ -14,7 +13,6 @@ import solo from '../../../../../packages/i18n/messages/th/solo.json' with { typ
 import studio from '../../../../../packages/i18n/messages/th/studio.json' with { type: 'json' }
 
 export default {
-  common,
   lobby,
   cards,
   entry,
