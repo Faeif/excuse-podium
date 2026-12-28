@@ -48,6 +48,7 @@ export type RoomStageProps = {
   host?: StageHost | undefined
   fakeMode?: boolean
   onFakePhase?: ((phase: FakeDisplayPhase) => void) | undefined
+  onFakeNext?: (() => void) | undefined
 }
 
 /** Everything a room sees on stage, from the opening to the winner, on whatever screen shows it. */
@@ -66,6 +67,7 @@ export function RoomStage({
   host,
   fakeMode = false,
   onFakePhase,
+  onFakeNext,
 }: RoomStageProps) {
   const { t } = useTranslation()
   const { t: tCards } = useTranslation('cards')
@@ -169,7 +171,7 @@ export function RoomStage({
                 }
               })}
               reactions={liveStream.reactions}
-              onNext={fakeMode ? () => onFakePhase?.('RESULTS') : host?.skip}
+              onNext={fakeMode ? (onFakeNext ?? (() => onFakePhase?.('RESULTS'))) : host?.skip}
             />
           )}
           {!snapshot?.recordingWindow && !fakeMode && !turnResult && (

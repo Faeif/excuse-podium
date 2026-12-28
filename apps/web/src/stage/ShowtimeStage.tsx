@@ -133,8 +133,10 @@ const JUDGE_SPEAK_MS = 2_200
 const PADDLE_POPUP_MS = 1_200
 /** Beat after the score paddle docks before auto-advancing to the next judge. */
 const JUDGE_AFTER_DOCK_MS = 1_500
+/** Pause after the final judge's paddle docks so every score settles before the grand verdict stamp slams. */
+const VERDICT_DELAY_AFTER_DOCK_MS = 1_200
 /** How long the grand full-screen verdict stamp holds on screen before advancing to the next defendant or results. */
-const VERDICT_HOLD_MS = 2_400
+const VERDICT_HOLD_MS = 4_500
 
 const JUDGE_SPOTS = ['left', 'centre', 'right'] as const
 
@@ -290,7 +292,22 @@ export function ShowtimeStage({
 
   const paddleExpanded = judgeStage === 'popup'
   const paddleDocked = judgeStage === 'docked'
-  const verdictRevealed = phase === 'verdict' && !hasMoreJudges && paddleDocked
+  const allJudgesDocked = phase === 'verdict' && !hasMoreJudges && paddleDocked
+
+  // Give the last judge's score paddle time to land and settle before slamming the grand verdict stamp.
+  const finaleKey = allJudgesDocked ? `${turnKey}:finale` : ''
+  const [verdictReadyKey, setVerdictReadyKey] = useState('')
+  const verdictRevealed =
+    Boolean(finaleKey) && (Boolean(reducedMotion) || verdictReadyKey === finaleKey)
+
+  useEffect(() => {
+    if (!finaleKey || reducedMotion) return
+    const timer = window.setTimeout(
+      () => setVerdictReadyKey(finaleKey),
+      VERDICT_DELAY_AFTER_DOCK_MS,
+    )
+    return () => window.clearTimeout(timer)
+  }, [finaleKey, reducedMotion])
 
   // Grand verdict finale: slam full-screen stamp with SFX & recoil shake, hold on screen, then auto-advance.
   const stampRevealKey = verdictRevealed ? `${turnKey}:stamp` : ''
@@ -588,7 +605,7 @@ export function ShowtimeStage({
               <div
                 key={reply.castId}
                 className={`absolute transition-opacity duration-fast ${slot.posClass} ${
-                  isCurrent || verdictRevealed ? 'opacity-100' : 'opacity-85'
+                  isCurrent || allJudgesDocked ? 'opacity-100' : 'opacity-85'
                 }`}
               >
                 <ScorePaddle
@@ -696,7 +713,7 @@ export function ShowtimeStage({
                 : t('stage.showtime.excuseBy', { defendantName })}
             </span>
 
-            {verdictRevealed && (
+            {allJudgesDocked && (
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <ScoreReceipt items={receiptItems} />
                 {result.challengeBonus === 0 && (

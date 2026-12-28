@@ -57,7 +57,8 @@ test('live host renders ShowtimeStage when a real turn.scored SSE event arrives'
     await page.screenshot({ path: `${process.env.SHOT_DIR}/beat-excuse.png` })
 
   await expect(stage.getByText('ไม่เชื่อ!')).toBeVisible()
-  await expect(stage.getByText('600 / 1000')).toBeVisible()
+  // 3 judges (~14.7s) + finale paddle settle (1.2s) + score count-up exceed the 15s default expect timeout.
+  await expect(stage.getByText('600 / 1000')).toBeVisible({ timeout: 25_000 })
   if (process.env.SHOT_DIR) {
     await page.waitForTimeout(2500)
     await page.screenshot({ path: `${process.env.SHOT_DIR}/beat-verdict.png` })
