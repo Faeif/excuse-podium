@@ -83,6 +83,7 @@ function RailLink({
           src={assetUrl(picture, 128)}
           alt=""
           loading="lazy"
+          decoding="async"
           className="size-8 shrink-0 rounded-pill border-2 border-ink object-cover"
         />
       )}

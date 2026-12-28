@@ -123,6 +123,10 @@ server {
   index index.html;
 
   gzip on;
+  gzip_vary on;
+  gzip_proxied any;
+  gzip_comp_level 5;
+  gzip_min_length 512;
   gzip_types text/plain text/css application/javascript application/json image/svg+xml;
 
   add_header X-Content-Type-Options "nosniff" always;
@@ -192,8 +196,8 @@ server {
   }
 
   location ~ ^/(files|audio)/ {
-    expires 7d;
-    add_header Cache-Control "public" always;
+    expires 30d;
+    add_header Cache-Control "public, max-age=2592000, stale-while-revalidate=86400" always;
     add_header X-Content-Type-Options "nosniff" always;
     try_files $uri =404;
   }
