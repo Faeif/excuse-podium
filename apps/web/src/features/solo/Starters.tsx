@@ -25,7 +25,7 @@ export function Starters({ current, disabled, onPick }: StartersProps) {
           play('tap')
           setOpen(!isOpen)
         }}
-        className="absolute inset-y-0 right-1 my-auto grid size-11 cursor-pointer place-items-center rounded-pill text-lead hover:bg-ink-soft focus-visible:outline-3 focus-visible:outline-cream aria-expanded:bg-marquee"
+        className="absolute inset-y-0 right-1 my-auto grid size-11 cursor-pointer place-items-center rounded-pill text-lead transition-colors hover:bg-marquee/40 focus-visible:outline-3 focus-visible:outline-ink aria-expanded:bg-marquee"
       >
         <span aria-hidden="true">💡</span>
       </button>

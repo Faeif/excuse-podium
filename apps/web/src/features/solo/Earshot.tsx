@@ -34,8 +34,10 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
   const canWhisper =
     next.kind === 'answer' && next.say !== undefined && !pact && !without?.includes('witness')
   return (
-    <div data-earshot className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-cream">
-      <span className="text-cream-dim">{t('near.hears')}</span>
+    <div data-earshot className="flex flex-wrap items-center gap-1.5 text-caption text-cream">
+      <span className="rounded-pill border-2 border-ink bg-ink px-2.5 py-0.5 font-display text-micro font-bold text-marquee shadow-note">
+        {t('near.hears')}
+      </span>
       {near.map((one, index) =>
         canWhisper ? (
           <motion.button
@@ -49,16 +51,19 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
               playSound({ id: 'plop' })
               setPerson(one)
             }}
-            className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-dashed border-cream/40 py-0.5 pr-3 pl-1 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
+            className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-dashed border-ink bg-cream-warm py-0.5 pr-2.5 pl-1 text-ink shadow-offset-marquee transition-[translate,background-color] duration-fast hover:-translate-y-0.5 hover:bg-marquee focus-visible:outline-3 focus-visible:outline-marquee"
           >
-            <Face name={one.name} portrait={one.portrait} size="size-8" />
-            <span className="max-w-32 truncate">{one.name}</span>
+            <Face name={one.name} portrait={one.portrait} size="size-7" />
+            <span className="max-w-36 truncate font-bold">{one.name}</span>
             <BetMark bet={state.bets?.[one.id]} />
           </motion.button>
         ) : (
-          <span key={one.id} className="flex items-center gap-1.5">
-            <Face name={one.name} portrait={one.portrait} size="size-7" />
-            <span className="max-w-32 truncate">{one.name}</span>
+          <span
+            key={one.id}
+            className="flex items-center gap-1.5 rounded-pill border-2 border-ink bg-cream py-0.5 pr-2.5 pl-1 text-ink shadow-note"
+          >
+            <Face name={one.name} portrait={one.portrait} size="size-6" />
+            <span className="max-w-36 truncate font-bold">{one.name}</span>
             <BetMark bet={state.bets?.[one.id]} />
           </span>
         ),
