@@ -56,18 +56,21 @@ const auth = createAuth(pool, env, {
   secondaryStorage: redisAuthStorage(redis, logger),
 })
 
-walletStore.ensureSchema().catch((err) => {
-  logger.warn({ err }, 'wallet schema init deferred until first request')
-})
-dmHistoryStore.ensureSchema().catch((err) => {
-  logger.warn({ err }, 'dm history schema init deferred until first request')
-})
-clonedVoiceStore.ensureSchema().catch((err) => {
-  logger.warn({ err }, 'cloned voices schema init deferred until first request')
-})
-pushStore.ensureSchema().catch((err) => {
-  logger.warn({ err }, 'push subscriptions schema init deferred until first request')
-})
+// Production schemas are owned by `migrations/*.sql`; skip boot-time DDL locks on Cloud Run cold starts.
+if (env.NODE_ENV !== 'production') {
+  walletStore.ensureSchema().catch((err) => {
+    logger.warn({ err }, 'wallet schema init deferred until first request')
+  })
+  dmHistoryStore.ensureSchema().catch((err) => {
+    logger.warn({ err }, 'dm history schema init deferred until first request')
+  })
+  clonedVoiceStore.ensureSchema().catch((err) => {
+    logger.warn({ err }, 'cloned voices schema init deferred until first request')
+  })
+  pushStore.ensureSchema().catch((err) => {
+    logger.warn({ err }, 'push subscriptions schema init deferred until first request')
+  })
+}
 
 const getAuthUserId = async (req: Request): Promise<string | null> => {
   const session = await auth.api.getSession({ headers: req.headers })

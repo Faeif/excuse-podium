@@ -30,8 +30,10 @@ import {
   verifyStripeWebhookSignature,
   type WalletStore,
 } from '../domain/billing.ts'
+import { extractClientRegion } from '../domain/clientIp.ts'
 import { LIVEKIT_METER_LEASE_TTL_SECONDS, type LiveMeterLeaseStore } from '../domain/liveTalk.ts'
 import { isStepUp } from '../domain/plan.ts'
+import { resolveDefaultCurrencyForRegion, resolvePricingTier } from '../domain/pppPricing.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { getPublicStageLore } from '../domain/stageLore.ts'
 import type { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -94,14 +96,23 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   })
 
   app.get('/api/billing/catalog', async (c) => {
-    const currencyParsed = BillingCurrency.safeParse(c.req.query('currency') ?? 'thb')
-    const currency = currencyParsed.success ? currencyParsed.data : 'thb'
+    const detectedRegion = extractClientRegion(c.req.raw, {
+      proxySecret: deps.env.INTERNAL_PROXY_SECRET,
+      isProd: deps.env.NODE_ENV === 'production',
+    })
+    const pricingTier = resolvePricingTier(detectedRegion)
+    const queryCurrency = c.req.query('currency')
+    const defaultCurrency = detectedRegion ? resolveDefaultCurrencyForRegion(detectedRegion) : 'thb'
+    const currencyParsed = BillingCurrency.safeParse(queryCurrency ?? defaultCurrency)
+    const currency = currencyParsed.success ? currencyParsed.data : defaultCurrency
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     const wallet = userId ? await walletStore.getOrInitWallet(userId) : null
     const stripeConfigured = Boolean(deps.env.STRIPE_SECRET_KEY)
 
     return c.json({
       currency,
+      detectedRegion,
+      pricingTier,
       stripeConfigured,
       costs: COIN_COSTS,
       promoCap: MAX_PROMO_BALANCE,

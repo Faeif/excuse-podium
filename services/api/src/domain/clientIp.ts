@@ -46,3 +46,20 @@ export function extractClientIp(req: Request, opts?: ClientIpOptions): string {
 
   return hops.at(-1) ?? 'local'
 }
+
+const ISO_COUNTRY_RE = /^[A-Z]{2}$/
+
+/**
+ * Extracts a 2-letter ISO country code from GCP Cloud LB (`X-Client-Region`) or Cloudflare (`CF-IPCountry`).
+ * Trusts edge headers only when proxy secret matches (or in non-prod) so clients cannot spoof PPP regions.
+ */
+export function extractClientRegion(req: Request, opts?: ClientIpOptions): string | null {
+  const secret = opts?.proxySecret
+  const canTrustEdgeHeader = secret ? isVerifiedProxy(req, secret) : !opts?.isProd
+  if (!canTrustEdgeHeader) return null
+
+  const raw = req.headers.get('x-client-region') ?? req.headers.get('cf-ipcountry')
+  const normalized = raw?.trim().toUpperCase()
+  if (!normalized || normalized === 'XX' || normalized === 'T1') return null
+  return ISO_COUNTRY_RE.test(normalized) ? normalized : null
+}
