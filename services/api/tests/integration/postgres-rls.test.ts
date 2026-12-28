@@ -117,7 +117,7 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
     appUrl.password = appPassword
     // Pool(max: 1) proves transaction-local set_config(..., true) never leaks across pooled connection reuse
     rlsPool = new Pool({ connectionString: appUrl.toString(), max: 1 })
-  })
+  }, 30_000)
 
   afterAll(async () => {
     await rlsPool?.end()
