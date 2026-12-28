@@ -24,7 +24,24 @@ describe('StageSpec', () => {
 describe('GameRules', () => {
   test('rejects score weights that do not sum to 1', () => {
     const shape = GameRules.shape.scoring
-    expect(shape.safeParse({ aiWeight: 0.85, crowdWeight: 0.15, runoffGap: 3 }).success).toBe(true)
-    expect(shape.safeParse({ aiWeight: 0.9, crowdWeight: 0.15, runoffGap: 3 }).success).toBe(false)
+    const mult = { voice: 1.0, text: 0.9, choice: 0.6 }
+    expect(
+      shape.safeParse({
+        aiWeight: 0.85,
+        crowdWeight: 0.15,
+        crowdPriorVotes: 4,
+        runoffGap: 30,
+        inputMultipliers: mult,
+      }).success,
+    ).toBe(true)
+    expect(
+      shape.safeParse({
+        aiWeight: 0.9,
+        crowdWeight: 0.15,
+        crowdPriorVotes: 4,
+        runoffGap: 30,
+        inputMultipliers: mult,
+      }).success,
+    ).toBe(false)
   })
 })

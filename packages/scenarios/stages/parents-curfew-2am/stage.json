@@ -1,0 +1,38 @@
+{
+  "id": "parents-curfew-2am",
+  "backdrop": "backdrop.parents-living-room",
+  "cast": [
+    {
+      "id": "mom-fbi",
+      "role": "lead",
+      "asset": "character.market-auntie"
+    },
+    {
+      "id": "dad-stone",
+      "role": "bubble",
+      "asset": "character.charm-uncle"
+    },
+    {
+      "id": "snitch-nong",
+      "role": "bubble",
+      "asset": "character.glasses-guy"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "parents-curfew-2am",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "parents-curfew-2am",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "id": "ghost-room-404",
+  "genre": "ghost",
+  "title": "ผีหอมาทวงค่าไฟ",
+  "hook": "ผีประจำห้องโผล่มาทวงค่าไฟที่คุณค้างไว้สามเดือน",
+  "premise": "เจเช่าห้องสี่ศูนย์สี่เพราะถูกผิดปกติ ค้างค่าไฟมาสามเดือน คืนนี้ไฟดับตอนตีสาม แล้วมีเสียงผู้หญิงถามอย่างสุภาพว่าทำไมยังไม่จ่าย",
+  "you": {
+    "name": "เจ",
+    "role": "นักศึกษาที่เช่าห้องเพราะมันถูก",
+    "goal": "ผ่านสามคืนนี้ไปให้ได้โดยไม่ต้องย้ายออก"
+  },
+  "cast": [
+    {
+      "id": "ploy",
+      "name": "พลอย",
+      "relation": "ผีประจำห้อง",
+      "want": "อยากให้มีคนจำชื่อเธอได้",
+      "secret": "ไม่รู้ว่าตัวเองตายแล้ว",
+      "bond": 0,
+      "portrait": "character.gen-2f2e50"
+    },
+    {
+      "id": "lung",
+      "name": "ลุงดำ",
+      "relation": "ยามกะดึก",
+      "want": "อยากเกษียณแบบไม่มีเรื่องค้างใจ",
+      "secret": "เป็นคนปิดข่าวเรื่องห้องนี้",
+      "bond": 0,
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral"
+    }
+  ],
+  "places": [
+    {
+      "id": "dorm",
+      "name": "ห้อง 404",
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "hall",
+      "name": "ทางเดินหอ",
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    },
+    {
+      "id": "shrine",
+      "name": "ศาลหลังหอ",
+      "backdrop": "backdrop.temple-courtyard"
+    }
+  ],
+  "clues": [
+    {
+      "id": "bill",
+      "text": "บิลค่าไฟเมื่อสิบปีก่อน ชื่อผู้เช่าคือพลอย"
+    },
+    {
+      "id": "news",
+      "text": "ข่าวเก่าในลิ้นชักลุงดำ ไฟฟ้าลัดวงจร ห้อง 404"
+    }
+  ],
+  "start": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "say": "ตีสามสิบสามนาที ไฟดับ"
+        },
+        {
+          "who": "ploy",
+          "say": "ขอโทษที่รบกวนนะคะ ค่าไฟเดือนนี้ใครเป็นคนจ่าย"
+        },
+        {
+          "say": "เธอยืนอยู่บนเพดาน"
+        }
+      ],
+      "next": "n1-say"
+    },
+    {
+      "id": "n1-say",
+      "kind": "speak",
+      "to": "ploy",
+      "prompt": "อธิบายเรื่องค่าไฟให้คนที่ยืนอยู่บนเพดานเข้าใจ",
+      "believed": {
+        "effect": {
+          "bond": {
+            "ploy": 2
+          }
+        },
+        "next": "n1-ok"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "ploy": -2
+          }
+        },
+        "next": "n1-no"
+      }
+    },
+    {
+      "id": "n1-ok",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "who": "ploy",
+          "say": "เข้าใจค่ะ พลอยก็เคยเงินไม่พอเหมือนกัน"
+        },
+        {
+          "say": "ไฟติดขึ้นมาเอง สว่างกว่าเดิม"
+        }
+      ],
+      "next": "day1"
+    },
+    {
+      "id": "n1-no",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "who": "ploy",
+          "say": "ข้ออ้างนี้คนก่อนใช้ไปแล้วค่ะ",
+          "pose": "shocked-rage"
+        },
+        {
+          "say": "ผ้าห่มถูกดึงออกช้าๆ จนถึงเช้า"
+        }
+      ],
+      "next": "day1"
+    },
+    {
+      "id": "day1",
+      "kind": "choice",
+      "prompt": "เช้าวันที่สอง ก่อนจะมืดอีกครั้ง",
+      "options": [
+        {
+          "label": "ค้นตู้จดหมายเก่า",
+          "effect": {
+            "clue": "bill"
+          },
+          "next": "mail"
+        },
+        {
+          "label": "ซื้อกาแฟไปนั่งคุยกับลุงดำ",
+          "effect": {
+            "bond": {
+              "lung": 2
+            }
+          },
+          "next": "lung-talk"
+        },
+        {
+          "label": "แปะยันต์ทั้งห้อง",
+          "effect": {
+            "bond": {
+              "ploy": -2
+            },
+            "flag": "talisman"
+          },
+          "next": "talisman"
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "say": "ซองเหลืองกรอบ บิลค่าไฟเมื่อสิบปีก่อน ชื่อผู้เช่าคือพลอย ยอดค้างสามเดือน"
+        },
+        {
+          "say": "เท่ากับของเจพอดี"
+        }
+      ],
+      "next": "n2"
+    },
+    {
+      "id": "talisman",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "say": "ยันต์สี่สิบแผ่น ห้องดูเหมือนร้านก๋วยเตี๋ยวเปิดใหม่"
+        }
+      ],
+      "next": "n2"
+    },
+    {
+      "id": "lung-talk",
+      "kind": "speak",
+      "to": "lung",
+      "prompt": "ทำให้ลุงดำยอมเล่าเรื่องห้อง 404 โดยไม่บอกว่าเห็นอะไร",
+      "believed": {
+        "effect": {
+          "bond": {
+            "lung": 2
+          },
+          "clue": "news"
+        },
+        "next": "lung-tells"
+      },
+      "doubted": {
+        "next": "lung-quiet"
+      }
+    },
+    {
+      "id": "lung-tells",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "lung",
+          "say": "สิบปีก่อนไฟลัดวงจร เด็กคนนั้นนอนหลับอยู่ ไม่รู้ตัวเลย"
+        },
+        {
+          "who": "lung",
+          "say": "เจ้าของหอให้ลุงเงียบ ลุงก็เงียบมาสิบปี"
+        }
+      ],
+      "next": "n2"
+    },
+    {
+      "id": "lung-quiet",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "lung",
+          "say": "ห้องนั้นลมมันแรง ปิดหน้าต่างดีๆ ก็แล้วกัน"
+        }
+      ],
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "say": "คืนที่สอง ตีสามสิบสามนาที"
+        },
+        {
+          "who": "ploy",
+          "say": "วันนี้พลอยรอเพื่อนมารับ แต่เพื่อนไม่มาสักที แปลกไหมคะ"
+        }
+      ],
+      "next": "n2-pick"
+    },
+    {
+      "id": "n2-pick",
+      "kind": "choice",
+      "prompt": "เธอนั่งลงข้างเตียง",
+      "options": [
+        {
+          "label": "ชวนกินมาม่าด้วยกัน",
+          "effect": {
+            "bond": {
+              "ploy": 3
+            }
+          },
+          "next": "noodles"
+        },
+        {
+          "label": "วางบิลเก่าให้เธอดู",
+          "needs": {
+            "clue": "bill"
+          },
+          "next": "old-bill"
+        },
+        {
+          "label": "ถามว่าเธอจำวันที่ได้ไหม",
+          "needs": {
+            "clue": "news"
+          },
+          "next": "date"
+        },
+        {
+          "label": "วิ่งหนีไปนอนป้อมยาม",
+          "effect": {
+            "bond": {
+              "ploy": -3,
+              "lung": 1
+            }
+          },
+          "next": "booth"
+        }
+      ]
+    },
+    {
+      "id": "noodles",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "who": "ploy",
+          "say": "รสต้มยำเปลี่ยนซองใหม่แล้วเหรอ พลอยไม่เคยเห็นเลย",
+          "pose": "roast-laugh"
+        },
+        {
+          "say": "ซองนี้เปลี่ยนมาแปดปีแล้ว"
+        }
+      ],
+      "next": "n3"
+    },
+    {
+      "id": "old-bill",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "who": "ploy",
+          "say": "ชื่อพลอยนี่ แต่กระดาษทำไมมันเก่าขนาดนี้"
+        },
+        {
+          "say": "ไฟกะพริบตามจังหวะที่เธอหายใจ แล้วเธอก็นึกได้ว่าเธอไม่ได้หายใจ"
+        }
+      ],
+      "effect": {
+        "bond": {
+          "ploy": 1
+        },
+        "flag": "knows"
+      },
+      "next": "n3"
+    },
+    {
+      "id": "date",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "who": "ploy",
+          "say": "จำได้สิ วันศุกร์ พรุ่งนี้มีสอบ"
+        },
+        {
+          "say": "เธอบอกปีที่ผ่านมาแล้วสิบปี"
+        }
+      ],
+      "next": "n3"
+    },
+    {
+      "id": "booth",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "lung",
+          "say": "วิ่งมาคนที่เก้าแล้ว นอนนี่แหละ"
+        },
+        {
+          "say": "บนโต๊ะลุงมีหมอนสำรองเก้าใบ"
+        }
+      ],
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "kind": "scene",
+      "place": "dorm",
+      "lines": [
+        {
+          "say": "คืนสุดท้าย น้ำจากก๊อกหยุดไหล ทุกอย่างในหอเงียบพร้อมกัน"
+        },
+        {
+          "who": "ploy",
+          "say": "พลอยขอถามตรงๆ นะ พลอยเป็นอะไรไปแล้วใช่ไหม"
+        }
+      ],
+      "next": "n3-pick"
+    },
+    {
+      "id": "n3-pick",
+      "kind": "choice",
+      "prompt": "เธอรอคำตอบ",
+      "options": [
+        {
+          "label": "บอกความจริงกับเธอ",
+          "needs": {
+            "clue": "news"
+          },
+          "next": "truth"
+        },
+        {
+          "label": "ค่อยๆ พูดจากบิลใบนั้น",
+          "needs": {
+            "flag": "knows"
+          },
+          "next": "truth"
+        },
+        {
+          "label": "โกหกว่าทุกอย่างปกติดี",
+          "next": "white-lie"
+        },
+        {
+          "label": "ถามว่าอยากหารค่าไฟไหม",
+          "next": "g-roommate"
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "kind": "speak",
+      "to": "ploy",
+      "prompt": "บอกพลอยให้เธอรู้ โดยที่เธอไม่ต้องกลัว",
+      "believed": {
+        "next": "g-farewell"
+      },
+      "doubted": {
+        "next": "end-denial"
+      }
+    },
+    {
+      "id": "g-farewell",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "lung",
+              "min": 3
+            }
+          },
+          "next": "end-name"
+        }
+      ],
+      "otherwise": "end-light"
+    },
+    {
+      "id": "white-lie",
+      "kind": "speak",
+      "to": "ploy",
+      "prompt": "โกหกให้ผีสบายใจ ให้แนบเนียนที่สุด",
+      "believed": {
+        "next": "end-exam"
+      },
+      "doubted": {
+        "next": "g-angry"
+      }
+    },
+    {
+      "id": "g-angry",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "talisman"
+          },
+          "next": "end-noodle-shop"
+        }
+      ],
+      "otherwise": "end-dark"
+    },
+    {
+      "id": "g-roommate",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "ploy",
+              "min": 3
+            }
+          },
+          "next": "end-roommate"
+        }
+      ],
+      "otherwise": "end-dark"
+    },
+    {
+      "id": "end-name",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ชื่อบนป้ายหน้าห้อง",
+      "text": "ลุงดำติดป้ายชื่อพลอยไว้หน้าห้อง คืนนั้นไฟทั้งหอสว่างหนึ่งวินาที แล้วไม่ดับอีกเลย"
+    },
+    {
+      "id": "end-light",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ปิดไฟให้ด้วย",
+      "text": "พลอยยิ้มแล้วหายไป เช้ามาบิลค่าไฟถูกจ่ายแล้วทั้งสามเดือน ลงชื่อผู้จ่ายว่า พ."
+    },
+    {
+      "id": "end-roommate",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "หารสอง",
+      "text": "พลอยอยู่ต่อ เธอไม่ใช้ไฟ เจเลยได้ห้องครึ่งราคาและคนปลุกไปสอบตรงเวลาทุกวัน"
+    },
+    {
+      "id": "end-exam",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ติวถึงเช้า",
+      "text": "พลอยเชื่อว่าพรุ่งนี้มีสอบ เจเลยต้องช่วยติวแคลคูลัสให้ผีทุกคืนจนเรียนจบ"
+    },
+    {
+      "id": "end-noodle-shop",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ร้านก๋วยเตี๋ยวผีสิง",
+      "text": "คนเดินผ่านเห็นยันต์เต็มห้องเลยเข้ามาสั่งเส้นเล็กน้ำ พลอยรับออร์เดอร์ ขายดีมาก"
+    },
+    {
+      "id": "end-denial",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ใครกันแน่ที่ตายแล้ว",
+      "text": "พลอยไม่เชื่อ เธอบอกว่าเจต่างหากที่เป็นผี เพราะไม่มีใครในหอทักเจมาสามเดือน เจเริ่มไม่แน่ใจ"
+    },
+    {
+      "id": "end-dark",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "ตีสามสิบสามนาที",
+      "text": "เจย้ายออกตอนเช้า คืนนั้นคนเช่าใหม่ได้ยินเสียงถามอย่างสุภาพว่า ค่าไฟของคนก่อน ใครจะจ่ายคะ"
+    }
+  ]
+}

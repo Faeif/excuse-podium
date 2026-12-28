@@ -19,8 +19,24 @@ from worker.llm.adapters import (
     create_llm_client,
 )
 from worker.llm.fanout import run_cast_fanout
-from worker.llm.schema import CastPromptInput, CastReply, clamp_cast_reply, parse_raw_cast_reply
-from worker.scoring.deterministic import WordRule, normalize_transcript, score_deterministic
+from worker.llm.schema import (
+    CastPromptInput,
+    CastReply,
+    clamp_cast_reply,
+    parse_raw_cast_reply,
+    sanitize_cast_line,
+)
+from worker.scoring.deterministic import (
+    WordRule,
+    compute_turn_stamp,
+    normalize_transcript,
+    score_deterministic,
+)
+
+
+def test_endless_laughter_is_cut_short() -> None:
+    assert sanitize_cast_line("เอาดีๆ ฮ่า" + "ๆ" * 40) == "เอาดีๆ ฮ่าๆๆๆ"
+    assert sanitize_cast_line("ราคา 100000 บาท...") == "ราคา 100000 บาท..."
 
 
 def make_prompt(
@@ -147,7 +163,7 @@ def test_openrouter_client_strict_schema_fences_and_error_envelopes() -> None:
 
     body = captured["body"]
     assert isinstance(body, dict)
-    assert body["provider"] == {"require_parameters": True}
+    assert body["provider"] == {"require_parameters": True, "data_collection": "deny"}
     assert body["model"] == "google/gemini-2.5-flash"
     assert reply.score == 10.0
     assert reply.score_delta == 30
@@ -189,6 +205,24 @@ def test_fallback_client_counts_failover_and_stock_fallback_separately() -> None
     assert both_down.failover_count == 1
     assert both_down.stock_fallback_count == 1
     assert res2.fallback is True and res2.provider == "stock-fallback"
+
+    # 3-tier chain: primary fails -> paid cross-vendor fallback succeeds (never hits tier 3)
+    tier3_calls = 0
+
+    class CountingTier3:
+        def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
+            nonlocal tier3_calls
+            tier3_calls += 1
+            return MockLLMClient().generate_cast_reply(prompt)
+
+    chain = FallbackLLMClient(
+        primary=BrokenClient(),
+        fallbacks=(MockLLMClient(), CountingTier3()),
+    )
+    res3 = chain.generate_cast_reply(make_prompt())
+    assert res3.provider == "mock" and not res3.fallback
+    assert chain.failover_count == 1
+    assert tier3_calls == 0
 
 
 def test_schema_rejects_nan_inf_bool_extra_fields_and_caps_transcript_to_600() -> None:
@@ -237,7 +271,10 @@ def test_deterministic_scoring_handles_cf_bypass_aliases_compounds_and_duration_
     assert res.must_hits == ("Proxmox",)
     assert res.banned_hits == ()
     assert not res.suspicious_injection
-    assert res.m_det_score == 9.0
+    assert res.duration_bonus == 5
+    assert res.must_bonus == 5
+    assert res.banned_penalty == 0
+    assert res.m_det_score == 10.0
 
     # Soft hyphen (Cf) cannot bypass injection or banned-word detection
     cf_inj = score_deterministic(
@@ -247,12 +284,18 @@ def test_deterministic_scoring_handles_cf_bypass_aliases_compounds_and_duration_
         duration_seconds=5.0,
     )
     assert cf_inj.suspicious_injection is True
-    assert cf_inj.m_det_score == 3.0
 
-    # NaN and >16s durations are penalized (-2.0)
-    assert score_deterministic("ok", [], [], float("nan")).m_det_score == 3.0
-    assert score_deterministic("ok", [], [], 25.0).m_det_score == 3.0
+    # NaN and >16s durations earn 0 duration bonus (no hidden penalty or base score)
+    assert score_deterministic("ok", [], [], float("nan")).m_det_score == 0.0
+    assert score_deterministic("ok", [], [], 25.0).m_det_score == 0.0
     assert normalize_transcript("น\u0e4d\u0e32") == "นำ"
+
+    # Stamp thresholds scale with ai_max so 50% crowd-vote rooms can still award saved
+    assert compute_turn_stamp(55, 0, False, ai_max=85) == "saved"
+    assert compute_turn_stamp(54, 0, False, ai_max=85) == "cap"
+    assert compute_turn_stamp(36, 0, False, ai_max=50) == "saved"
+    assert compute_turn_stamp(20, 2, False, ai_max=50) == "chaos"
+    assert compute_turn_stamp(0, 0, False, ai_max=0) == "cap"
 
 
 def test_livekit_config_pins_stt_rt_v6_validates_ws_url_and_redacts_secrets() -> None:

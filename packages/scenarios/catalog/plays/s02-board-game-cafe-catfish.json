@@ -1,0 +1,2852 @@
+{
+  "title": {
+    "th": "ถอยหลังสามช่อง",
+    "en": "Go Back Three Spaces"
+  },
+  "tagline": {
+    "th": "ใครพูดไม่จริง เดินถอยหลัง",
+    "en": "Whoever isn’t telling the truth goes back"
+  },
+  "synopsis": {
+    "th": "เพื่อนเขียนไว้ว่าคุณวิ่งมาราธอน ทำอาหารฝรั่งเศส พูดได้สี่ภาษา เดตแรกคือเกมกระดานที่จับคนพูดไม่จริง และคุณหอบตั้งแต่บันไดหน้าร้าน",
+    "en": "Your best friend wrote that you run marathons, cook French food and speak four languages. The first date is a board game that catches people out. You are winded by the front steps."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "fahsai-date",
+      "name": {
+        "th": "ฟ้าใส",
+        "en": "Fahsai"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "นักวิเคราะห์ข้อมูล ใส่สูทคล้องบัตรพนักงานมาเดต จับได้เมื่อไหร่จะพูดว่า \"น่าสนใจนะ\"",
+        "en": "A data analyst. Has come to a date in a suit and an office lanyard. Says “Interesting” whenever she catches you out"
+      },
+      "secret": {
+        "th": "วันอังคารบ่ายสองว่าง และหวังว่าคุณจะไม่ถามว่าทำไม",
+        "en": "Is free at two on a Tuesday, and hopes you won’t ask why"
+      }
+    },
+    {
+      "id": "bew-bestfriend",
+      "name": {
+        "th": "บิว",
+        "en": "Bew"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "เพื่อนสนิท คนเขียนประวัติให้คุณ ถือว่าความจริงคือฉบับร่าง",
+        "en": "Your best friend, who wrote you up. Regards the truth as a first draft"
+      },
+      "secret": {
+        "th": "เขียนข้อความให้คุณสองอาทิตย์เต็ม ยกเว้นข้อความเดียว",
+        "en": "Wrote two whole weeks of your messages. All but one"
+      }
+    },
+    {
+      "id": "p-joe-owner",
+      "name": {
+        "th": "พี่โจ้",
+        "en": "Brother Joe"
+      },
+      "portrait": "character.gen-98bcc0",
+      "about": {
+        "th": "เจ้าของร้านเกม พี่ชายฟ้าใส พูดทุกเรื่องเป็นกติกา",
+        "en": "Owns the game café. Fahsai’s big brother. Puts everything he says in the form of a rule"
+      },
+      "secret": {
+        "th": "ทำลูกเต๋าไว้ลูกหนึ่ง ให้คนคนเดียว",
+        "en": "Once made a die, for one person only"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "ahead",
+      "label": {
+        "th": "เดินหน้า",
+        "en": "Spaces forward"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่อบอกว่าตัวจริงเป็นยังไง ลงเมื่อโม้ต่อ",
+        "en": "Rises when you say who you are, falls when you keep bragging"
+      }
+    },
+    {
+      "id": "fun",
+      "label": {
+        "th": "ฟ้าใสหัวเราะ",
+        "en": "Fahsai laughs"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแถน่ารักจนโกรธไม่ลง",
+        "en": "Rises when your excuse is too sweet to be angry at"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "start",
+      "name": {
+        "th": "ช่องเริ่มต้น",
+        "en": "Square one"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "กติกามีข้อเดียว ใครพูดไม่จริง ถอยหลังสามช่อง",
+            "en": "There is one rule. Whoever isn’t telling the truth goes back three spaces."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "p-joe-owner",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "วันอังคาร · 14:00 น.",
+              "en": "Tuesday · 2:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าร้านมีบันไดสามขั้น คุณขึ้นมาได้แล้ว ตอนนี้กำลังเกาะตู้เกมอยู่",
+            "en": "There are three steps up to the café. You have climbed them. You are now holding on to a shelf."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาราธอนเหรอคะ",
+            "en": "You’re the marathon runner?"
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...วอร์ม... อยู่",
+            "en": "...Just... warming up."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น่าสนใจนะ",
+            "en": "Interesting."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอใส่สูท คล้องบัตรพนักงาน วันนี้วันอังคาร บ่ายสองโมง หลังชั้นเกมมีคนกระแอมว่า \"ลุยเลย\"",
+            "en": "She is wearing a suit, and an office lanyard. It is two o’clock on a Tuesday. Behind the shelf somebody clears his throat in a way that sounds like “go for it”."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5800
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฟ้าใสเลื่อนเก้าอี้ให้ มองนาฬิกาจับชีพจรบนข้อมือคุณ มันขึ้นว่า 158",
+          "en": "Fahsai pulls out a chair for you. She is looking at the pulse meter on your wrist. It says 158."
+        },
+        "options": [
+          {
+            "id": "because-you",
+            "label": {
+              "th": "มันเต้นเพราะเธอต่างหาก",
+              "en": "That’s not the stairs. That’s you"
+            },
+            "next": "french",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจนะ... บันไดเก็บข้อมูลมาก่อนฉันสามขั้น",
+                "en": "Interesting... The stairs got there three steps before me."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "altitude",
+            "label": {
+              "th": "ร้านนี้อยู่สูงจากน้ำทะเลเท่าไหร่",
+              "en": "How far above sea level are we?"
+            },
+            "next": "french",
+            "reply": {
+              "say": {
+                "th": "หนึ่งเมตรห้าสิบ... ถอยหลังสามช่องครับ",
+                "en": "One and a half metres... Go back three spaces."
+              },
+              "who": "p-joe-owner"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "three-steps",
+            "label": {
+              "th": "จริงๆ คือสามขั้นนั้นชันมาก",
+              "en": "All right. Those three steps are steep"
+            },
+            "next": "french",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มครั้งแรก) จดไว้เป็นข้อมูลที่เชื่อถือได้ข้อแรก",
+                "en": "(smiles, for the first time) I’ll put that down as my first reliable figure."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "fahsai-date",
+          "believed": {
+            "next": "french",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจนะ... นาฬิกายังไม่เชื่อ แต่ฉันเชื่อ",
+                "en": "Interesting... Your watch isn’t convinced. I am."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            }
+          },
+          "doubted": {
+            "next": "french",
+            "reply": {
+              "say": {
+                "th": "ถอยหลังสามช่องครับ... ออกไปนอกร้านเลย แล้วขึ้นบันไดมาใหม่",
+                "en": "Back three spaces... That’s out of the door. You’ll have to do the steps again."
+              },
+              "who": "p-joe-owner"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "chat-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ฟ้าใส",
+                  "en": "Fahsai"
+                },
+                "portrait": "cast.office-meeting.hr-head.neutral",
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "สวัสดียามเย็น เพิ่งกลับจากวิ่ง 21 กม. กำลังเคี่ยวซอสแบร์แนซอยู่",
+                      "en": "Good evening. I have just returned from a 21-km run and am reducing a Béarnaise"
+                    },
+                    "at": "19:02"
+                  },
+                  {
+                    "text": {
+                      "th": "น่าสนใจนะ",
+                      "en": "Interesting"
+                    },
+                    "at": "19:03"
+                  },
+                  {
+                    "text": {
+                      "th": "ฉันกลัววิ่งเข้าเป็นคนสุดท้าย",
+                      "en": "I’m afraid of coming in last"
+                    },
+                    "at": "01:58"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ถ้าเธอเข้าคนสุดท้าย ฉันจะรออยุ่ที่เส้นชัย",
+                      "en": "If you come last, I’ll wiat at the finish"
+                    },
+                    "at": "02:04"
+                  },
+                  {
+                    "text": {
+                      "th": "อังคารนี้บ่ายสอง ว่างไหม",
+                      "en": "Are you free on Tuesday at two?"
+                    },
+                    "at": "02:05"
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "บิว",
+                  "en": "Bew"
+                },
+                "portrait": "avatar.u2-sleepy",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ฉันอยู่หลังชั้นเกมนะ ถ้าติดตรงไหนไอสองที",
+                      "en": "I’m behind the shelf. If you’re stuck, cough twice"
+                    },
+                    "at": "13:58"
+                  },
+                  {
+                    "text": {
+                      "th": "เมื่อคืนฉันหลับไปตอนสี่ทุ่ม แกพิมพ์อะไรเองหรือเปล่า",
+                      "en": "I was asleep by ten that night. Did you write something YOURSELF?"
+                    },
+                    "at": "13:59"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "french",
+      "name": {
+        "th": "การ์ดใบแรก: ครัว",
+        "en": "First card: the kitchen"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(ทอย) หก (จั่วการ์ด) \"เล่าวิธีทำอาหารจานเก่งของคุณ ทีละขั้น\"",
+            "en": "(rolls) Six. (draws a card) “Describe how you make your best dish, step by step.”"
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณทำเป็นอย่างเดียว คือบะหมี่กึ่งสำเร็จรูป คุณไอสองที",
+            "en": "You can make one thing. It is instant noodles. You cough twice."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากหลังชั้น) ...ใส่... เนย... แล้วก็... เนย...",
+            "en": "(from behind the shelf) ...Add... butter... And then... butter..."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นเกมพูดได้ด้วยเหรอพี่โจ้",
+            "en": "Joe, does your shelf talk?"
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นนั้นมีเกมครอบครัวครับ เสียงดังหน่อย",
+            "en": "That’s where I keep the family games. They get noisy."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "stand": [
+              {
+                "who": "p-joe-owner",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฟ้าใสกางสมุด ปากกาพร้อม เธอจะจดสูตรจริงๆ",
+          "en": "Fahsai opens a notebook. Her pen is ready. She really means to write the recipe down."
+        },
+        "options": [
+          {
+            "id": "noodles-french",
+            "label": {
+              "th": "ต้มน้ำ ใส่เส้น รอสามนาที เรียกว่า \"อัลเดนเต้ เดอ ซอง\"",
+              "en": "Boil water. Add noodles. Three minutes. We call it “al dente de packet”"
+            },
+            "next": "languages",
+            "reply": {
+              "say": {
+                "th": "ใส่ไข่ก่อนหรือหลังคะ... อันนี้ถามจริง",
+                "en": "Does the egg go in before or after?... I’m asking seriously."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "butter-butter",
+            "label": {
+              "th": "เนย แล้วก็เนย จากนั้นพูดกับมันเป็นภาษาฝรั่งเศส",
+              "en": "Butter, then butter. Then you talk to it in French"
+            },
+            "next": "languages",
+            "reply": {
+              "say": {
+                "th": "แล้วเนยตอบว่าไง",
+                "en": "And what does the butter say?"
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cannot-cook",
+            "label": {
+              "th": "ทำไม่เป็น แต่ล้างจานเก่งมาก",
+              "en": "I can’t cook. But I’m very good at washing up"
+            },
+            "next": "languages",
+            "reply": {
+              "say": {
+                "th": "(วางปากกา) ...ข้อมูลข้อที่สอง",
+                "en": "(puts down her pen) ...That’s number two."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "fahsai-date",
+          "believed": {
+            "next": "languages",
+            "reply": {
+              "say": {
+                "th": "จดหมดแล้ว... ถ้าทำตามแล้วบ้านไหม้ ฉันรู้ว่าต้องไปหาใคร",
+                "en": "I’ve written it all down... If my kitchen burns down I’ll know whom to see."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            }
+          },
+          "doubted": {
+            "next": "languages",
+            "reply": {
+              "say": {
+                "th": "ถอยหลังสามช่องครับ... ตอนนี้คุณอยู่ก่อนจุดเริ่มต้น",
+                "en": "Back three spaces... You are now somewhere before the start."
+              },
+              "who": "p-joe-owner"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "rule-sheet",
+          "asset": "prop.scroll",
+          "name": {
+            "th": "ใบกติกา",
+            "en": "The sheet of rules"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เขียนด้วยลายมือ ไม่มีชื่อบริษัท ไม่มีราคา มุมล่างเขียนว่า \"ฉบับที่ 41\" กับรอยแก้วกาแฟหลายวงซ้อนกัน",
+            "en": "Written by hand. No maker, and no price. At the bottom: “Version 41”, and a great many coffee rings"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "name": {
+        "th": "การ์ดใบที่สอง: สี่ภาษา",
+        "en": "Second card: four languages"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(ทอย) หก",
+            "en": "(rolls) Six."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกแล้วเหรอ",
+            "en": "Again?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันดวงดีน่ะ (มองพี่โจ้แวบหนึ่ง) \"พูดว่า ยินดีที่ได้รู้จัก สี่ภาษา\"",
+            "en": "I’m lucky. (a quick look at Joe) “Say ‘pleased to meet you’ in four languages.”"
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายกระดาษค่อยๆ โผล่ขึ้นมาเหนือชั้นเกม ลายมือบิว \"ภาษาที่ 1 = ไทย (ได้อยู่แล้ว)\"",
+            "en": "A sheet of paper rises slowly above the shelf. It is in Bew’s handwriting: “Language 1 = Thai (you know this one)”."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "music": "playful",
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "แผ่นที่สอง \"ภาษาที่ 2 = อังกฤษ\" แผ่นที่สาม \"ภาษาที่ 3 = ใต้\" แผ่นที่สี่ \"ภาษาที่ 4 = หมา\"",
+            "en": "The second sheet: “2 = English”. The third: “3 = English, louder”. The fourth: “4 = Dog”."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฟ้าใสหันหลังให้ชั้นเกมพอดี หรือเธอตั้งใจ",
+          "en": "Fahsai happens to have her back to the shelf. Or perhaps she means to."
+        },
+        "options": [
+          {
+            "id": "do-dog",
+            "label": {
+              "th": "โฮ่ง (ด้วยความเคารพอย่างสูง)",
+              "en": "Woof (with the deepest respect)"
+            },
+            "next": "her-card",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนต้องวางลูกเต๋า) สำเนียงดีมาก! เจ้าของภาษาเลย!",
+                "en": "(laughs so hard she has to put down the die) Your accent’s perfect! Like a native!"
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-language",
+            "label": {
+              "th": "ฉันพูดได้ภาษาเดียว แต่ฟังเก่ง",
+              "en": "I only speak one. But I’m a good listener"
+            },
+            "next": "her-card",
+            "reply": {
+              "say": {
+                "th": "...ภาษานั้นคนพูดไม่ค่อยเป็นกันแล้วนะ",
+                "en": "...Hardly anyone knows that one any more."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-shelf",
+            "label": {
+              "th": "ขอตัวไปคุยกับชั้นเกมแป๊บ",
+              "en": "Excuse me. I need a word with that shelf"
+            },
+            "next": "behind-shelf",
+            "reply": {
+              "say": {
+                "th": "ถอยหลังสามช่อง... ก็ถึงชั้นนั้นพอดีครับ",
+                "en": "Three spaces back... takes you exactly that far."
+              },
+              "who": "p-joe-owner"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "behind-shelf",
+      "name": {
+        "th": "ถอยหลังสามช่อง: หลังชั้นเกม",
+        "en": "Back three: behind the shelf"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "เป็นไงๆ เธอรักแกหรือยัง",
+            "en": "Well? Well? Does she love you yet?"
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "bew-bestfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกเขียนว่าฉันพูดได้สี่ภาษา",
+            "en": "You wrote that I speak four languages."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่คือการตลาด! ถ้าฉันเขียนว่า \"กลัวผีเสื้อ นอนน้ำลายไหล\" ใครจะมา",
+            "en": "That’s marketing! If I’d put “scared of butterflies, dribbles at night”, who’d have come?"
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันแค่อยากให้มีคนมาเจอแก... พอเขาเจอแล้ว เขาก็จะรู้เอง ว่าแกดีกว่าที่ฉันเขียน",
+            "en": "I just wanted somebody to come and meet you... Once they’d met you they’d see. You’re better than what I wrote."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีเรื่องนึงนะ ข้อความที่เธอตอบเร็วที่สุด... ฉันไม่ได้เขียน",
+            "en": "One thing, though. The message she answered fastest... I didn’t write it."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผ่านช่องระหว่างกล่องเกม คุณเห็นฟ้าใสนั่งยิ้มให้สมุดจด",
+          "en": "Through a gap between the boxes you can see Fahsai. She is smiling at her notebook."
+        },
+        "options": [
+          {
+            "id": "go-home-bew",
+            "label": {
+              "th": "พอแล้วบิว ต่อจากนี้ฉันพูดเอง",
+              "en": "That’s enough, Bew. I’ll do my own talking from here"
+            },
+            "next": "her-card",
+            "reply": {
+              "say": {
+                "th": "...โตแล้วสินะ (ยังไม่กลับบ้าน)",
+                "en": "...You’ve grown up. (does not go home)"
+              },
+              "who": "bew-bestfriend"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "better-than",
+            "label": {
+              "th": "พูดอีกทีซิ ที่ว่าฉันดีกว่าที่แกเขียน",
+              "en": "Say that again. The bit about being better"
+            },
+            "next": "her-card",
+            "reply": {
+              "say": {
+                "th": "ไม่ เดี๋ยวแกไปวิ่งมาราธอนจริง",
+                "en": "No. You’d go and run a real marathon."
+              },
+              "who": "bew-bestfriend"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "butterflies",
+            "label": {
+              "th": "ผีเสื้อมันไม่มีทิศทางการบินที่แน่นอน!",
+              "en": "Butterflies have no fixed flight path!"
+            },
+            "next": "her-card",
+            "reply": {
+              "say": {
+                "th": "(จากอีกฝั่งของชั้น) ...จดแล้วค่ะ",
+                "en": "(from the other side of the shelf) ...I’ve got that down."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "her-card",
+      "name": {
+        "th": "การ์ดของเธอ",
+        "en": "Her card"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ถึงตาเธอตอบบ้าง คุณจั่วการ์ดให้ \"วันนี้ที่ทำงานเป็นยังไง\"",
+            "en": "Now it is her turn to answer. You draw a card for her. “How was work today?”"
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "mystery",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ยุ่งมากเลย ประชุมเช้าสองรอบ หัวหน้าชมสไลด์ เดี๋ยวสี่โมงมีสายจากสิงคโปร์",
+            "en": "Terribly busy. Two meetings this morning. The boss loved my slides. There’s a call from Singapore at four."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "who": "bew-bestfriend",
+          "say": {
+            "th": "ก่อนเข้าร้านยังเถียงอยู่เลยว่า \"{lie}\" ตอนนี้การ์ดเกมจ้องจับผิดทั้งโต๊ะแล้ว!",
+            "en": "Outside you insisted \"{lie}\", and now the board game catches every bluff!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอตอบเร็วมาก คล่องมาก เหมือนพูดประโยคนี้มาหลายครั้งแล้ว",
+            "en": "It comes very quickly, and very smoothly, as if she had said it many times."
+          },
+          "stage": {
+            "music": "quiet",
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่โจ้ยืนอยู่ตรงนั้น เขาเป็นคนเดียวที่ประกาศโทษได้ เขาก้มหน้าเช็ดแก้วใบเดิม",
+            "en": "Joe is standing right there. It is his job to call out the penalties. He looks down, and goes on polishing the same glass."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "p-joe-owner",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตาคุณแล้ว! \"พิสูจน์คำพูดของตัวเองหนึ่งข้อ\"... (มองออกไปข้างร้าน) ข้างๆ นี่มีฟิตเนสนะ",
+            "en": "Your turn! “Prove one thing you’ve said about yourself”... (looks out of the window) There’s a gym next door, you know."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "tense",
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลังชั้นเกมมีเสียงคนทำกล่องหล่นทั้งแถว",
+          "en": "Behind the shelf somebody drops a whole row of boxes."
+        },
+        "options": [
+          {
+            "id": "bring-it",
+            "label": {
+              "th": "ได้เลย แต่ฉันลืมเอาขามา",
+              "en": "Fine. But I’ve left my legs at home"
+            },
+            "next": "treadmill",
+            "reply": {
+              "say": {
+                "th": "ที่นั่นมีให้ยืม",
+                "en": "They lend them out."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "run-together",
+            "label": {
+              "th": "เธอวิ่งด้วยสิ เธอก็เขียนไว้เหมือนกันว่าวิ่ง",
+              "en": "Then run with me. You wrote that you run, too"
+            },
+            "next": "treadmill",
+            "reply": {
+              "say": {
+                "th": "...ใช่ ฉันเขียนไว้ (ยิ้มค้าง)",
+                "en": "...Yes. So I did. (the smile stays where it is)"
+              },
+              "who": "fahsai-date",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "singapore-four",
+            "label": {
+              "th": "ไปทันสายสิงคโปร์นะ เดี๋ยวฉันเตือนให้",
+              "en": "We’ll be back for your Singapore call. I’ll remind you"
+            },
+            "next": "treadmill",
+            "reply": {
+              "say": {
+                "th": "...ไม่มีใครเคยเตือนฉันเรื่องนั้นเลย",
+                "en": "...Nobody’s ever reminded me about that before."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stamp-card",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "บัตรสะสมแก้วกาแฟ",
+            "en": "A coffee loyalty card"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ชื่อฟ้าใส ประทับตราทุกวันจันทร์ถึงศุกร์ เวลา 08:10 เหมือนกันหมด ครบสิบแก้วไปสิบเจ็ดใบแล้ว ช่อง \"ฟรี\" ไม่เคยถูกใช้",
+            "en": "Fahsai’s. Stamped every weekday, always at 08:10. This is the seventeenth card. She has never claimed the free one"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "treadmill",
+      "name": {
+        "th": "พิสูจน์: ลู่วิ่ง",
+        "en": "Proof: the treadmill"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ลู่วิ่งสองเครื่อง ข้างกัน เธอกดเพซห้า คุณก็ต้องกดเพซห้า ไม่มีใครรู้ว่าเพซห้าแปลว่าอะไร",
+            "en": "Two treadmills, side by side. She presses “pace 5”. So you have to press “pace 5”. Neither of you knows what it means."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "ms": 5800
+          }
+        },
+        {
+          "say": {
+            "th": "ปกติ... ฉันวิ่ง... เร็วกว่านี้",
+            "en": "Normally... I go... faster than this."
+          },
+          "who": "fahsai-date",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "sound": "gasp",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉัน... ก็... เหมือน...",
+            "en": "So... do... I..."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วินาทีที่ห้าสิบ ฟ้าใสไหลไปข้างหลังช้าๆ อย่างมีศักดิ์ศรี ยังแกว่งแขนอยู่",
+            "en": "At fifty seconds Fahsai begins to slide backwards, slowly, with great dignity, still swinging her arms."
+          },
+          "stage": {
+            "shots": ["sway"],
+            "music": "playful",
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "fahsai-date",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.9,
+                    "x": 60,
+                    "y": -20,
+                    "size": 60
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตุ้บ แล้วก็ตุ้บ",
+            "en": "Thud. And then another thud."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "strong"
+              }
+            ],
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "back-right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "นาฬิกาของคุณสั่น \"ยินดีด้วย วันนี้คุณเดินครบ 312 ก้าว สถิติใหม่ประจำปี\"",
+            "en": "Your watch buzzes. “Congratulations! 312 steps today. That is your best this year.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณสองคนนอนมองเพดานฟิตเนสอยู่ข้างกัน ไม่มีใครหายใจพอจะพูดก่อน",
+          "en": "The two of you lie side by side, looking at the ceiling of the gym. Neither has enough breath to go first."
+        },
+        "options": [
+          {
+            "id": "you-neither",
+            "label": {
+              "th": "เธอก็... ไม่ได้... วิ่ง... ใช่ไหม",
+              "en": "You don’t... run... either... do you"
+            },
+            "next": "gym-floor",
+            "reply": {
+              "say": {
+                "th": "ฉันเคย... วิ่งตามรถเมล์... ครั้งนึง... ไม่ทัน",
+                "en": "I once... ran for a bus... I missed it."
+              },
+              "who": "fahsai-date",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "call-ambulance",
+            "label": {
+              "th": "บอกบิว... ว่าฉันรักมัน... แต่จะฟ้อง",
+              "en": "Tell Bew... I love him... and I’m going to sue"
+            },
+            "next": "gym-floor",
+            "reply": {
+              "say": {
+                "th": "ชั้นเกม... ชื่อบิวเหรอ",
+                "en": "The shelf’s... called Bew?"
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "nice-ceiling",
+            "label": {
+              "th": "เพดานสวยดี... อยู่ตรงนี้ก่อนก็ได้",
+              "en": "Nice ceiling... Let’s just stay here a while"
+            },
+            "next": "gym-floor",
+            "reply": {
+              "say": {
+                "th": "อืม... ไม่ต้องรีบไปไหน (เงียบ) ดีจัง",
+                "en": "Mm... Nowhere to rush off to. (pause) That’s nice."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gym-floor",
+      "name": {
+        "th": "พื้นฟิตเนส",
+        "en": "On the gym floor"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันสมัครวิ่งคู่ไปแล้วนะ วันอาทิตย์ ห้ากิโล กะให้คุณลาก",
+            "en": "I’ve already entered us both. Sunday. Five kilometres. I was counting on you to pull me."
+          },
+          "who": "fahsai-date",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันก็กะให้เธอลาก",
+            "en": "I was counting on YOU."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะ จนเจ็บซี่โครง) เราสองคนเป็นข้อมูลที่แย่มาก",
+            "en": "(laughs until her ribs hurt) We are terrible data, the two of us."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วมือถือของเธอก็เตือนขึ้นมา 16:00 \"สิงคโปร์\" เธอหยุดหัวเราะทันที เหมือนมีคนปิดสวิตช์",
+            "en": "Then her phone reminds her: 16:00, “Singapore”. She stops laughing, as if somebody had thrown a switch."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "music": "tense",
+            "shots": ["whip"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "16:00 น.",
+              "en": "4:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะ ฉันต้อง... งานน่ะ (ลุกขึ้น จัดบัตรพนักงานให้ตรง)",
+            "en": "I’m so sorry, I have to... It’s work. (gets up, and straightens her lanyard)"
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถอยไปสามก้าว ชี้มือถือ ทำปากว่า \"ห้านาที\"",
+          "en": "She walks backwards, three steps, points at the phone, and mouths: “Five minutes.”"
+        },
+        "options": [
+          {
+            "id": "ask-joe",
+            "label": {
+              "th": "กลับไปรอที่ร้าน ช่วยพี่โจ้เก็บกระดาน",
+              "en": "Wait at the café, and help Joe with the board"
+            },
+            "next": "counter",
+            "reply": {
+              "say": {
+                "th": "พี่โจ้เห็นคุณเดินเข้ามาคนเดียว ก็หยิบแก้วมาเพิ่มอีกใบ ไม่ถามอะไร",
+                "en": "Joe sees you come in alone. He takes down another glass, and asks nothing."
+              }
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-bew",
+            "label": {
+              "th": "ไปตามหาบิว ถามว่าเขียนอะไรถึงเธอไปบ้าง",
+              "en": "Find Bew, and ask what he’s been writing to her"
+            },
+            "next": "two-writers",
+            "reply": {
+              "say": {
+                "th": "บิวอยู่ใต้กองกล่องเกมครอบครัว ยังพิมพ์อยู่",
+                "en": "Bew is under a heap of family games. He is still typing."
+              }
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "run-form",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ใบสมัครวิ่งคู่",
+            "en": "The entry form for the run"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ชื่อทีม \"เจอกันที่เส้นชัย\" ช่องเวลาที่คาดว่าจะใช้ เธอเขียน 25 นาที ขีดฆ่า เขียน 1 ชั่วโมง ขีดฆ่า แล้วเขียนว่า \"ถึงก็พอ\"",
+            "en": "Team name: “See You at the Finish”. Expected time: she has put 25 minutes, crossed it out, put 1 hour, crossed that out, and written “We’ll get there”"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "name": {
+        "th": "พี่โจ้กับลูกเต๋า",
+        "en": "Joe and the die"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ถามได้หนึ่งข้อครับ กติกาบ้าน",
+            "en": "You may ask one question. House rules."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "p-joe-owner",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมฟ้าใสทอยได้หกตลอด",
+            "en": "Why does Fahsai always roll a six?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...(วางผ้า) ผมทำเองครับ ถ่วงตะกั่ว ใช้เวลาสามคืน",
+            "en": "...(puts down the cloth) I made it. There’s lead in it. It took me three nights."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อแปดเดือนก่อน น้องผมมานั่งโต๊ะสี่ ตอนแปดโมงเช้า วันจันทร์ แล้วบอกว่า \"วันนี้ทำงานนอกสถานที่\"",
+            "en": "Eight months ago my sister came in and sat down at table four. It was a Monday, eight in the morning. “I’m working off-site today,” she said."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "ms": 6200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่รู้จะพูดอะไร... ก็เลยอยากให้มีอะไรสักอย่าง ที่เธอชนะทุกวัน",
+            "en": "I didn’t know what to say to her... So I wanted there to be one thing she could win. Every day."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "music": "sad",
+            "ms": 5800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่โจ้หยิบแก้วใบเดิมขึ้นมาเช็ด มันใสมากแล้ว",
+          "en": "Joe takes up the same glass again. It could not be any cleaner."
+        },
+        "options": [
+          {
+            "id": "not-ask-her",
+            "label": {
+              "th": "พี่ไม่เคยถามเธอเลยเหรอ",
+              "en": "You’ve never asked her?"
+            },
+            "next": "black-screen",
+            "reply": {
+              "say": {
+                "th": "กติกาข้อสอง อย่าพลิกการ์ดของคนอื่น",
+                "en": "Rule two. Never turn over somebody else’s card."
+              },
+              "who": "p-joe-owner"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "does-she-know",
+            "label": {
+              "th": "เธอรู้ไหมว่ามันถ่วง",
+              "en": "Does she know it’s loaded?"
+            },
+            "next": "black-screen",
+            "reply": {
+              "say": {
+                "th": "ไม่รู้หรอกครับ... (นิ่ง) ผมว่านะ",
+                "en": "Oh, no... (pause) I don’t think so."
+              },
+              "who": "p-joe-owner"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "worst-rule",
+            "label": {
+              "th": "กติกาพี่ห่วยมาก แต่พี่เป็นพี่ที่ดี",
+              "en": "Your rules are awful. You’re a good brother"
+            },
+            "next": "black-screen",
+            "reply": {
+              "say": {
+                "th": "(เช็ดแก้วแรงขึ้น) ...ถอยหลังสามช่องครับ",
+                "en": "(polishes harder) ...Back three spaces."
+              },
+              "who": "p-joe-owner"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-writers",
+      "name": {
+        "th": "ข้อความตีสอง",
+        "en": "The message at two in the morning"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันไล่อ่านให้แล้ว สองร้อยสิบสี่ข้อความ ของฉันสองร้อยสิบสาม สะกดถูกหมด",
+            "en": "I’ve been through them. Two hundred and fourteen messages. Two hundred and thirteen are mine. Not one spelling mistake."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "bew-bestfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วมีอันนึง ตีสองสี่นาที \"ฉันจะรออยุ่ที่เส้นชัย\" อยู่ สระอุ",
+            "en": "And then there’s this. Four minutes past two. “I’ll WIAT at the finish.” W, I, A."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นแกหลับไปแล้ว เธอพิมพ์มาว่ากลัวเข้าคนสุดท้าย ฉันก็เลย...",
+            "en": "You’d gone to sleep. She wrote that she was afraid of coming last. So I just..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอตอบภายในหนึ่งนาที ของฉันน่ะ อันที่เร็วสุดสามชั่วโมง",
+            "en": "She answered in one minute. My best time is three hours."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเขียนให้แกเป็นคนอื่นมาสองอาทิตย์ ...ขอโทษนะเว้ย",
+            "en": "For two weeks I wrote you into somebody else... Sorry, mate."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "ms": 4800,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บิวยื่นมือถือคืนให้คุณ เหมือนคืนกุญแจบ้าน",
+          "en": "Bew hands the phone back to you, as if it were the key to your house."
+        },
+        "options": [
+          {
+            "id": "still-hired",
+            "label": {
+              "th": "แกยังเป็นนักการตลาดของฉันอยู่นะ",
+              "en": "You’re still in charge of my marketing"
+            },
+            "next": "black-screen",
+            "reply": {
+              "say": {
+                "th": "งั้นลบเรื่องผีเสื้อออกไหม... ไม่ เก็บไว้",
+                "en": "Shall I cut the butterflies?... No. They stay."
+              },
+              "who": "bew-bestfriend"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "learn-spell",
+            "label": {
+              "th": "ต่อจากนี้ฉันจะสะกดผิดเอง",
+              "en": "From now on I’ll make my own mistakes"
+            },
+            "next": "black-screen",
+            "reply": {
+              "say": {
+                "th": "(ซับตา) ผิดได้สวยมากเพื่อน",
+                "en": "(wipes an eye) And beautiful ones, too."
+              },
+              "who": "bew-bestfriend"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "she-afraid",
+            "label": {
+              "th": "บิว... คนที่วิ่งมาราธอนจริง ไม่น่ากลัวเข้าคนสุดท้าย",
+              "en": "Bew... Somebody who really ran wouldn’t be so afraid of coming last"
+            },
+            "next": "black-screen",
+            "reply": {
+              "say": {
+                "th": "...แล้วเธอกลัวอะไร",
+                "en": "...Then what is she afraid of?"
+              },
+              "who": "bew-bestfriend"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-screen",
+      "name": {
+        "th": "นอกหน้าต่าง",
+        "en": "Outside the window"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ฟ้าใสนั่งอยู่บนบันไดสามขั้นหน้าร้าน มือถือแนบหู คุณได้ยินผ่านกระจก",
+            "en": "Fahsai is sitting on the three steps outside, with the phone to her ear. You can hear her through the glass."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "far-right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ค่ะ... ค่ะ ตัวเลขไตรมาสสามดีขึ้นมากค่ะ... ขอบคุณค่ะ ทีมเก่งค่ะ",
+            "en": "Yes... Yes, third quarter’s much better... Thank you. It’s the team, really."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แสงเย็นส่องจอมือถือเธอพอดี จอดำ ไม่มีสาย ไม่เคยมี",
+            "en": "The evening sun falls on her phone. The screen is black. There is no call. There never was."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["drop"],
+            "music": "sad",
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่ะ... พรุ่งนี้เจอกันที่ออฟฟิศค่ะ",
+            "en": "Yes... See you at the office tomorrow."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยังไม่หันมา มือคุณมีมือถืออยู่ ประตูอยู่ห่างไปสามก้าว",
+          "en": "She has not turned round. Your phone is in your hand. The door is three steps away."
+        },
+        "options": [
+          {
+            "id": "text-her",
+            "label": {
+              "th": "ส่งข้อความหาเธอ \"ฉันยังรออยุ่นะ\"",
+              "en": "Text her: “I’m still wiating”"
+            },
+            "next": "new-hello",
+            "reply": {
+              "say": {
+                "th": "ติ๊ง มือถือดังข้างหูเธอ กลางประโยค เธอนิ่งไป แล้วค่อยๆ ลดมือลง",
+                "en": "Ding. It goes off against her ear, in the middle of a sentence. She sits quite still. Then, slowly, she lowers her hand."
+              }
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-on-step",
+            "label": {
+              "th": "ออกไปนั่งข้างๆ ไม่พูดอะไร",
+              "en": "Go out, and sit down beside her. Say nothing"
+            },
+            "next": "new-hello",
+            "reply": {
+              "say": {
+                "th": "...สิงคโปร์วางไปแล้ว",
+                "en": "...Singapore’s hung up."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "knock-window",
+            "label": {
+              "th": "เคาะกระจก ชูป้ายของบิว \"ภาษาที่ 4\"",
+              "en": "Knock on the glass, and hold up Bew’s sheet: “4 = Dog”"
+            },
+            "next": "new-hello",
+            "reply": {
+              "say": {
+                "th": "(มองป้าย ปากสั่น แล้วเห่าเบาๆ หนึ่งที)",
+                "en": "(looks at the sheet; her lip trembles; one very small bark)"
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "dead-lanyard",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "บัตรพนักงานของฟ้าใส",
+            "en": "Fahsai’s office pass"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เธอถอดวางไว้บนโต๊ะสี่ก่อนออกไป บัตรหมดอายุไปแปดเดือนแล้ว สายคล้องซักใหม่ รีดเรียบ",
+            "en": "She took it off before she went out. It ran out eight months ago. The ribbon has been washed, and ironed"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "new-hello",
+      "name": {
+        "th": "การ์ดใบสุดท้าย",
+        "en": "The last card"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ในแชตของเรามีสองคนนะ ฉันรู้ตั้งแต่วันที่สาม",
+            "en": "There are two people in our chat, you know. I saw it on the third day."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนนึงสะกดถูกทุกคำ",
+            "en": "One of them never makes a spelling mistake."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันมาเจออีกคน",
+            "en": "I came to meet the other one."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 4800,
+            "music": "romantic",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอพลิกการ์ดใบสุดท้าย วางตรงหน้าคุณ \"แนะนำตัวใหม่\"",
+            "en": "She turns over the last card, and lays it in front of you. “Introduce yourself again.”"
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีเสียงกระแอมจากหลังชั้นเกม ไม่มีป้าย เธอรอคุณ คนที่สะกดผิด",
+          "en": "No cough from behind the shelf. No sheets of paper. She is waiting for you, the one who can’t spell."
+        },
+        "options": [
+          {
+            "id": "real-me",
+            "label": {
+              "th": "ฉันกลัวผีเสื้อ ต้มบะหมี่เป็น เดินวันละสามร้อยก้าว ยินดีที่ได้รู้จัก",
+              "en": "I fear butterflies. I can boil noodles. I walk 300 steps a day. Pleased to meet you"
+            },
+            "next": "her-truth",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจนะ (คราวนี้หมายความตามนั้นจริงๆ)",
+                "en": "Interesting. (this time she means exactly that)"
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "waits-finish",
+            "label": {
+              "th": "ฉันเป็นคนที่รออยู่ตรงเส้นชัย อยู่ ไม้เอกสระอู เช็กแล้ว",
+              "en": "I’m the one who waits at the finish. W-A-I-T. I’ve checked"
+            },
+            "next": "her-truth",
+            "reply": {
+              "say": {
+                "th": "(ยิ้ม แต่ตาแดง) ...น่าเสียดาย ฉันชอบแบบผิดมากกว่า",
+                "en": "(smiles, with red eyes) ...What a pity. I preferred it wrong."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "still-marathon",
+            "label": {
+              "th": "ก็... นักวิ่งมาราธอนไง วันนี้แค่ขาไม่ดี",
+              "en": "Well... I run marathons. My leg’s just bad today"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจนะ (เก็บการ์ดเข้ากล่อง)",
+                "en": "Interesting. (puts the card back in its box)"
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "fahsai-date",
+          "believed": {
+            "next": "her-truth",
+            "reply": {
+              "say": {
+                "th": "ยินดีที่ได้รู้จักค่ะ... ฉันรอคนนี้มาสองอาทิตย์",
+                "en": "Pleased to meet you... I’ve been waiting two weeks for this one."
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ahead": 2
+            }
+          },
+          "doubted": {
+            "next": "her-truth",
+            "reply": {
+              "say": {
+                "th": "ยังมีคำของชั้นเกมปนอยู่นิดนึงนะ... ไม่เป็นไร ฉันก็ยังไม่ได้พูดความจริงเหมือนกัน",
+                "en": "There’s still a bit of shelf in that... Never mind. I haven’t told you the truth yet, either."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "her-truth",
+      "name": {
+        "th": "ตาของฟ้าใส",
+        "en": "Fahsai’s turn"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันไม่มีออฟฟิศ",
+            "en": "I haven’t got an office."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาปิดทั้งแผนก แปดเดือนแล้ว ฉันยังแต่งตัวออกจากบ้านทุกเช้า แม่ยังห่อข้าวให้อยู่เลย",
+            "en": "They closed the whole department, eight months ago. I still get dressed and leave home every morning. Mum still packs my lunch."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันวิเคราะห์ข้อมูลเป็นอาชีพ... แต่หาไม่เจอว่าตัวเองผิดพลาดตรงไหน",
+            "en": "I find what’s gone wrong, for a living... And I can’t find what I did wrong."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้ผิดตรงไหนเลย",
+            "en": "Nothing. You did nothing wrong."
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "stand": [
+              {
+                "who": "p-joe-owner",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่โจ้... พี่รู้เหรอ",
+            "en": "Joe... You knew?"
+          },
+          "who": "fahsai-date",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนบ้าอะไรจะทำงานนอกสถานที่ร้อยเจ็ดสิบวัน",
+            "en": "Who works off-site for a hundred and seventy days?"
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นฉันบอกบ้าง... ฉันรู้ว่าลูกเต๋ามันออกหกตลอด รู้ตั้งแต่วันแรก",
+            "en": "Then I’ll tell you something... I know the die only shows sixes. I’ve known since the first day."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "ms": 5600,
+            "voice": {
+              "sound": "laugh",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่พี่ดูมีความสุขมาก ทุกครั้งที่ฉันชนะ",
+            "en": "But you looked so happy, every time I won."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่โจ้เช็ดแก้วไม่ได้แล้ว เขาเอาผ้าเช็ดหน้าตัวเอง ลูกเต๋าอยู่กลางโต๊ะ",
+          "en": "Joe has given up on the glass, and is wiping his own face with the cloth. The die lies in the middle of the table."
+        },
+        "options": [
+          {
+            "id": "roll-normal",
+            "label": {
+              "th": "หยิบลูกเต๋าธรรมดามา \"ลองลูกนี้บ้างไหม ฉันเล่นด้วย\"",
+              "en": "Fetch an ordinary die. “Shall we try this one? I’ll play, too”"
+            },
+            "next": "table-four",
+            "reply": {
+              "say": {
+                "th": "(ทอย) ...สอง (หัวเราะ) สอง! ฉันไม่เคยได้สองเลย!",
+                "en": "(rolls) ...Two. (laughs) A TWO! I’ve never had a two!"
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hug-joe",
+            "label": {
+              "th": "พี่โจ้ ถอยหลังสามช่อง ไปกอดน้อง",
+              "en": "Joe. Three spaces, that way. Hug your sister"
+            },
+            "next": "table-four",
+            "reply": {
+              "say": {
+                "th": "นั่นมันเดินหน้าครับ",
+                "en": "That’s forwards."
+              },
+              "who": "p-joe-owner"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "lunch-today",
+            "label": {
+              "th": "แล้วข้าวที่แม่ห่อมาวันนี้ มีอะไรบ้าง",
+              "en": "What did your mum pack for you today?"
+            },
+            "next": "table-four",
+            "reply": {
+              "say": {
+                "th": "ไข่เจียว... เยอะเกินไปทุกวันเลย เหมือนห่อเผื่อใครอีกคน",
+                "en": "An omelette... She always makes too much. As if there were somebody else to feed."
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-four",
+      "name": {
+        "th": "โต๊ะสี่",
+        "en": "Table four"
+      },
+      "backdrop": "backdrop.board-game-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หกโมงเย็น สี่คน ไข่เจียวหนึ่งกล่อง บิวออกมาจากหลังชั้นเกมแล้ว ไม่มีใครทักว่าเขาอยู่ตรงนั้นมาสี่ชั่วโมง",
+            "en": "Six o’clock. Four people, and one box of omelette. Bew has come out from behind the shelf. Nobody mentions that he has been there for four hours."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 6400,
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              },
+              {
+                "who": "bew-bestfriend",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "18:00 น.",
+              "en": "6:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ววันอาทิตย์ ห้ากิโล จะเอายังไง ฉันเขียนใบลาป่วยให้ได้นะ สวยเลย",
+            "en": "So what about Sunday? The five kilometres? I could write you both a sick note. A beautiful one."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้แปดโมง... ฉันก็ไม่รู้ว่าจะใส่สูทไปไหน",
+            "en": "And tomorrow at eight... I don’t know what I’m to put my suit on for."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอพลิกลูกเต๋าไปมา บนโต๊ะมีการ์ดเปล่าปึกหนึ่ง ปากกาหนึ่งด้าม กับรอยแก้วกาแฟแปดเดือน",
+            "en": "She turns the die over and over. On the table there are a pack of blank cards, a pen, and eight months of coffee rings."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนหันมาที่คุณ ถึงตาคุณทอย",
+          "en": "They all turn to you. It is your roll."
+        },
+        "options": [
+          {
+            "id": "who-made",
+            "label": {
+              "th": "ฟ้าใส... เกมนี้ฉันหาซื้อได้ที่ไหน",
+              "en": "Fahsai... Where can I buy this game?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...มันยังไม่... คือมันแค่... ฉบับที่สี่สิบเอ็ดเอง",
+                "en": "...It isn’t... I mean, it’s only... It’s only version forty-one."
+              },
+              "who": "fahsai-date",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["rule-sheet"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "walk-sunday",
+            "label": {
+              "th": "วันอาทิตย์ไปกัน เดินก็ได้ ใครถึงก่อนรอ",
+              "en": "Let’s go on Sunday. We’ll walk. Whoever gets there first waits"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "แล้วถ้าไม่มีใครถึงก่อนล่ะ",
+                "en": "And what if nobody gets there first?"
+              },
+              "who": "fahsai-date",
+              "pose": "neutral"
+            },
+            "change": {
+              "ahead": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bew-resume",
+            "label": {
+              "th": "บิว เขียนใบสมัครงานให้ฟ้าใสหน่อย",
+              "en": "Bew, write Fahsai a job application"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หักนิ้วดังกร๊อบ) ...ฉันเกิดมาเพื่อสิ่งนี้",
+                "en": "(cracks his knuckles) ...I was born for this."
+              },
+              "who": "bew-bestfriend"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "colleague",
+            "label": {
+              "th": "พรุ่งนี้แปดโมงสิบ ฉันมาด้วย เราเป็นออฟฟิศกัน",
+              "en": "Ten past eight tomorrow. I’ll be here. We’ll be an office"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ใครเป็นหัวหน้า",
+                "en": "...Who’s the boss?"
+              },
+              "who": "fahsai-date",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fun": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "fahsai-date",
+    "backdrop": "backdrop.board-game-cafe"
+  },
+  "endings": [
+    {
+      "id": "version-one",
+      "title": {
+        "th": "ฉบับที่หนึ่ง",
+        "en": "First Edition"
+      },
+      "text": {
+        "th": "พี่โจ้เดินไปหลังเคาน์เตอร์ ยกกล่องออกมาวาง กล่องพิมพ์สี มีชื่อเกม มีชื่อเธอตัวใหญ่ \"ผมแอบส่งพิมพ์ฉบับที่สี่สิบไปแล้วครับ ห้าสิบกล่อง ขายหมดเมื่อวันเสาร์ ผมไม่รู้จะบอกยังไง เพราะผมไม่ควรรู้\"",
+        "en": "Joe goes behind the counter and comes back with a box. It is printed in colour. It has the name of the game on it, and hers, in large letters. “I had version forty printed. Fifty boxes. They sold out on Saturday. I didn’t know how to tell you, because I wasn’t supposed to know.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "แปดเดือน... ฉันนึกว่าฉันไม่ได้ทำอะไรเลย",
+            "en": "Eight months... I thought I hadn’t done anything at all."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "triumph",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["who-made"]
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "two-strangers",
+      "title": {
+        "th": "ถอยหลังจนสุดกระดาน",
+        "en": "All the Way Back"
+      },
+      "text": {
+        "th": "เธอจับมือคุณอย่างสุภาพ แล้วบอกว่ามีประชุมเช้า พี่โจ้ไม่ได้สั่งให้ใครถอยหลัง คุณสองคนเดินถอยกันเอง คืนนั้นตีสองสี่นาที คุณพิมพ์ถึงเธอหนึ่งประโยค สะกดถูกทุกคำ เธอไม่ตอบ",
+        "en": "She shakes hands, very politely, and says that she has an early meeting. Nobody has to tell anybody to go back. You both do it by yourselves. That night, at four minutes past two, you write her a sentence. Every word is spelled right. She doesn’t answer."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะสี่ครับ... แปดโมงสิบเหมือนเดิม (วางลูกเต๋าให้เธอ แล้วเดินไปเช็ดแก้ว)",
+            "en": "Table four... Ten past eight, as usual. (sets down the die for her, and goes to polish a glass)"
+          },
+          "who": "p-joe-owner",
+          "stage": {
+            "mood": "dawn",
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "p-joe-owner",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["still-marathon"]
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "after-closing",
+      "title": {
+        "th": "เส้นชัยปิดแล้ว",
+        "en": "After the Finish Has Closed"
+      },
+      "text": {
+        "th": "ห้ากิโล สองชั่วโมงสิบเอ็ดนาที รถเก็บกรวยขับตามหลังคุณมาอย่างใจเย็น ซุ้มเส้นชัยถูกพับไปแล้ว บิวเลยยืนถือกระดาษแผ่นหนึ่ง \"เส้นชัย\" คุณหยุดก่อนถึงหนึ่งก้าว ให้เธอเข้าก่อน เธอก็หยุดเหมือนกัน",
+        "en": "Five kilometres: two hours and eleven minutes. The van that collects the cones follows you patiently all the way. The arch has already been taken down, so Bew stands there with a sheet of paper that says FINISH. You stop one step short, to let her go first. So does she."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนสุดท้ายพร้อมกันสองคน... น่าสนใจนะ",
+            "en": "Two people, both last... Interesting."
+          },
+          "who": "fahsai-date",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "near"
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["walk-sunday"]
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "nearly-astronaut",
+      "title": {
+        "th": "เกือบเป็นนักบินอวกาศ",
+        "en": "Nearly an Astronaut"
+      },
+      "text": {
+        "th": "บิวเขียนทั้งคืน บริษัทสิบเอ็ดแห่งโทรมาภายในเที่ยง สองแห่งเป็นศูนย์อวกาศ ฟ้าใสโทรกลับทีละที่ แก้ให้ตรงความจริงทุกบรรทัด เหลืออยู่ที่เดียวที่ยังอยากเจอเธอ เธอใส่สูทตัวเดิมไป คราวนี้มีที่ไปจริงๆ",
+        "en": "Bew writes all night. By noon eleven companies have called; two of them are space agencies. Fahsai rings them back, one after another, and corrects every line. In the end only one still wants to see her. She puts on the same suit. This time she has somewhere to go in it."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตรงช่อง \"สัตว์เลี้ยง\" ฉันใส่ว่าโลมา... อันนั้นเธอไม่ได้แก้นะ",
+            "en": "Under “pets” I put “dolphin”... She left that one in."
+          },
+          "who": "bew-bestfriend",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "bew-bestfriend",
+                "spot": "centre"
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "tone": "whisper",
+              "sound": "giggle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bew-resume"]
+      },
+      "backdrop": "backdrop.board-game-cafe"
+    },
+    {
+      "id": "small-office",
+      "title": {
+        "th": "ออฟฟิศที่เล็กที่สุด",
+        "en": "The Smallest Office"
+      },
+      "text": {
+        "th": "แปดโมงสิบ โต๊ะสี่ คุณมาพร้อมแล็ปท็อปกับเนกไทที่ผูกไม่เป็น เธอเปิดประชุมวาระแรก \"ใครจะบอกแม่\" วาระที่สอง \"ข้าวกล่อง\" เที่ยงนั้นคุณนั่งข้างเธอ ตอนเธอโทรหาแม่ คราวนี้หน้าจอสว่าง มีคนรับสายจริงๆ",
+        "en": "Ten past eight, table four. You arrive with a laptop, and a tie you can’t tie. She opens the meeting. Item one: who’s going to tell Mum? Item two: lunch. At noon you sit beside her while she makes the call. This time the screen is lit. This time somebody picks up."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่... หนูมีเรื่องจะเล่า... ค่ะ กินข้าวแล้วค่ะ... อร่อยค่ะ",
+            "en": "Mum... There’s something I have to tell you... Yes, I’ve eaten... Yes. It was lovely."
+          },
+          "who": "fahsai-date",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "fahsai-date",
+                "spot": "right"
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.board-game-cafe"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "มาราธอน",
+        "en": "marathon"
+      },
+      {
+        "th": "ลูกเต๋า",
+        "en": "dice"
+      },
+      {
+        "th": "ลู่วิ่ง",
+        "en": "treadmill"
+      },
+      {
+        "th": "ฝรั่งเศส",
+        "en": "French"
+      },
+      {
+        "th": "เพซ",
+        "en": "pace"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โปรไฟล์",
+        "en": "profile"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "เหนื่อย",
+        "en": "tired"
+      },
+      {
+        "th": "แอป",
+        "en": "app"
+      },
+      {
+        "th": "ขี้เกียจ",
+        "en": "lazy"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "version-one": {
+      "th": "กติกาเขียนด้วยลายมือ รอยแก้วซ้อนกันแปดเดือน ใครนั่งอยู่ตรงนั้น",
+      "en": "Rules written by hand, and eight months of coffee rings. Who has been sitting there?"
+    },
+    "two-strangers": {
+      "th": "ยืนยันว่าเป็นคนที่ชั้นเกมเขียนให้",
+      "en": "Insist on being the person the shelf wrote"
+    },
+    "after-closing": {
+      "th": "ไม่ต้องวิ่งก็ถึง แค่ช้าหน่อย",
+      "en": "You can get there without running. It only takes longer"
+    },
+    "nearly-astronaut": {
+      "th": "คนที่เขียนเกินจริงเก่งที่สุด นั่งอยู่ข้างๆ คุณ",
+      "en": "The best exaggerator you know is sitting next to you"
+    },
+    "small-office": {
+      "th": "แปดโมงสิบ ไม่ควรมีใครต้องนั่งคนเดียว",
+      "en": "Nobody should have to be there alone at ten past eight"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-gym-bubble-tea-bust",
+    "line": {
+      "th": "ฟิตเนสข้างร้านโทรมา คุณเซ็นสมัครรายปีไปตอนนอนอยู่บนพื้น เทรนเนอร์รออยู่ และเขาได้ยินเสียงดูดไข่มุก",
+      "en": "The gym rings. You signed up for a year while lying on its floor. The trainer is waiting, and he can hear somebody sucking up tapioca pearls"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "bew-bestfriend",
+      "ask": {
+        "th": "รูปโปรไฟล์ในแอปนั่นแต่งไปกี่ชั้น ตอบเพื่อนมาตรงๆ",
+        "en": "Be honest—how many filters went into that profile photo?"
+      },
+      "ideas": [
+        {
+          "th": "แสงคาเฟ่มันสวยเองตามธรรมชาติ",
+          "en": "just natural café lighting"
+        },
+        {
+          "th": "กล้องหน้ามันเบลอเพราะไอน้ำกาแฟ",
+          "en": "coffee steam blurred the lens"
+        },
+        {
+          "th": "รูปนั้นถ่ายตั้งแต่ตอนผอมกว่านี้สองโล",
+          "en": "taken two kilos ago"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

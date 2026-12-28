@@ -23,8 +23,12 @@
         }
       ],
       "activeDefendantSeat": null,
+      "readyPlayerIds": [],
+      "sabotageRound": 0,
+      "believabilityPole": 0,
       "sabotageCards": [],
       "scores": [],
+      "episodeRun": null,
       "rules": {
         "defendantsPerRound": 3,
         "seconds": {
@@ -40,6 +44,7 @@
           "mustSay": 3,
           "banned": -3,
           "challenge": 5,
+          "snipeBonus": 200,
           "predictCorrect": 300,
           "juryTop": [300, 200, 100]
         },
@@ -55,7 +60,13 @@
         "scoring": {
           "aiWeight": 0.85,
           "crowdWeight": 0.15,
-          "runoffGap": 3
+          "crowdPriorVotes": 4,
+          "runoffGap": 30,
+          "inputMultipliers": {
+            "voice": 1.0,
+            "text": 0.9,
+            "choice": 0.6
+          }
         }
       }
     }
@@ -66,7 +77,10 @@
     "seq": 2,
     "serverNow": 1797768005000,
     "phase": "PREP",
+    "situationId": "s3",
+    "twistId": "t02",
     "phaseEndsAt": 1797768035000,
+    "sabotageRound": 0,
     "activeDefendantSeat": 1
   },
   {
@@ -91,9 +105,17 @@
     "reason": "disconnect"
   },
   {
-    "type": "card.thrown",
+    "type": "player.ready",
     "roomCode": "R327",
     "seq": 5,
+    "serverNow": 1797768007500,
+    "playerId": "p_def1",
+    "readyPlayerIds": ["p_def1"]
+  },
+  {
+    "type": "card.thrown",
+    "roomCode": "R327",
+    "seq": 6,
     "serverNow": 1797768008000,
     "card": {
       "id": "card_1",
@@ -107,7 +129,7 @@
   {
     "type": "challenge.picked",
     "roomCode": "R327",
-    "seq": 6,
+    "seq": 7,
     "serverNow": 1797768009000,
     "seat": 1,
     "challengeId": "speak-fast",
@@ -116,7 +138,7 @@
   {
     "type": "turn.scored",
     "roomCode": "R327",
-    "seq": 7,
+    "seq": 8,
     "serverNow": 1797768025000,
     "result": {
       "turnId": "turn_001",
@@ -154,16 +176,19 @@
       ],
       "leadTtsAudioKey": null,
       "detScore": 3,
-      "aiScore": 60.0,
+      "inputMultiplier": 1.0,
+      "aiScore": 600,
+      "stamp": "saved",
       "injectionDetected": false,
       "matchedMustWords": ["Wi-Fi"],
-      "hitBannedWords": []
+      "hitBannedWords": [],
+      "snipedHits": []
     }
   },
   {
     "type": "vote.updated",
     "roomCode": "R327",
-    "seq": 8,
+    "seq": 9,
     "serverNow": 1797768030000,
     "seat": 1,
     "capCount": 14,
@@ -172,16 +197,61 @@
   {
     "type": "reaction.burst",
     "roomCode": "R327",
-    "seq": 9,
+    "seq": 10,
     "serverNow": 1797768031000,
     "stickerId": "sticker.cap",
-    "count": 8
+    "count": 8,
+    "poleDelta": -12
+  },
+  {
+    "type": "episode.blockChanged",
+    "roomCode": "R327",
+    "seq": 11,
+    "serverNow": 1797768090000,
+    "episodeRun": {
+      "episodeId": "rooftop-confession",
+      "currentBlockId": "narrator-2",
+      "currentBlockKind": "narrator",
+      "visitedBlockIds": ["scene-1", "narrator-2"],
+      "carryOver": {
+        "meters": { "heart": 20 },
+        "items": ["ชานมไข่มุก"],
+        "memoryQuotes": ["แบงค์บอกว่าไฟดับทั้งตึก"],
+        "secretsUnlocked": []
+      },
+      "unlockedEndingId": null
+    }
   },
   {
     "type": "room.closed",
     "roomCode": "R327",
-    "seq": 10,
+    "seq": 12,
     "serverNow": 1797768100000,
     "reason": "finished"
+  },
+  {
+    "type": "recording.level",
+    "roomCode": "R327",
+    "seq": 48,
+    "serverNow": 1797768000123,
+    "recordingId": 3,
+    "seat": 1,
+    "levels": [8, 25, 97]
+  },
+  {
+    "type": "recording.status",
+    "roomCode": "R327",
+    "seq": 49,
+    "serverNow": 1797768000188,
+    "seat": 1,
+    "status": "uploaded"
+  },
+  {
+    "type": "comment.posted",
+    "roomCode": "R327",
+    "seq": 50,
+    "serverNow": 1797768000200,
+    "displayName": "ปาล์ม",
+    "text": "โคตรแถเลย 555"
   }
 ]

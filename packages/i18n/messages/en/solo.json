@@ -1,0 +1,522 @@
+{
+  "play": "Play solo",
+  "resume": "Continue where you left off",
+  "startOver": "Start over",
+  "withFriends": "Play with friends",
+  "howTo": [
+    "Talk to the characters, out loud or by typing, or tap one of the answers",
+    "Get a meter to its flag and you're safe",
+    "There are several endings, so replay and try another way"
+  ],
+  "found": "{{found}}/{{total}} endings found",
+  "endingFound": "Found",
+  "act": "Scene {{now}}/{{total}}",
+  "leave": "Leave",
+  "next": "Next",
+  "you": "You",
+  "loading": "Setting the scene…",
+  "missing": "This story can't be played solo yet",
+  "failed": "Couldn't open the scene",
+  "retry": "Try again",
+  "browse": "Pick another story",
+  "sendFailed": "Your answer didn't go through. Tap again.",
+  "tone": {
+    "sweet": "Sweet",
+    "playful": "Cheeky",
+    "risky": "Risky",
+    "bold": "Bold",
+    "honest": "Honest",
+    "kind": "Kind",
+    "dodge": "Dodge",
+    "blame": "Blame",
+    "bluff": "Bluff",
+    "sneaky": "Sneaky",
+    "silent": "Silent"
+  },
+  "bonusWords": "Bonus words:",
+  "bannedWords": "Don't say:",
+  "placeholder": "Talk to {{name}}…",
+  "mic": {
+    "start": "Speak",
+    "opening": "Opening the mic…",
+    "stop": "Done talking ({{left}})",
+    "finishing": "Catching your last words…",
+    "failed": "The mic won't open. You can type instead.",
+    "silent": "Didn't hear anything. Try again, or type.",
+    "listening": "Listening…"
+  },
+  "send": "Say it",
+  "talk": {
+    "leaning": "How convinced {{name}} is",
+    "left": "{{left}} tries left",
+    "last": "Last try!"
+  },
+  "believed": "Convinced!",
+  "believedWord": "Convinced! “{{word}}” helped",
+  "doubted": {
+    "banned-word": "Not buying it! You said “{{word}}”",
+    "too-short": "Not buying it! Too short",
+    "no-word": "Not buying it! Try a bonus word",
+    "not-convincing": "Not buying it!"
+  },
+  "ending": {
+    "good": "Saved!",
+    "funny": "Saved, somehow",
+    "bad": "Busted!",
+    "secret": "Secret ending!"
+  },
+  "newEnding": "New ending!",
+  "again": "Play again",
+  "seeEndings": "See all endings",
+  "upNext": "Next: {{title}}",
+  "draft": {
+    "finished": "Finished! You can publish it now",
+    "back": "Back to editing"
+  },
+  "pace": {
+    "back": "Earlier lines",
+    "pause": "Stop auto-play",
+    "resume": "Auto-play",
+    "skip": "Skip ahead",
+    "speed": "Text speed",
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast",
+    "instant": "All at once",
+    "auto": "Go to the next line by itself",
+    "autoHint": "Waits until the line has been spoken or you've had time to read it, and always stops for your answer",
+    "effects": "Stage effects",
+    "effect": {
+      "full": "Full",
+      "light": "Light",
+      "off": "None"
+    }
+  },
+  "crowd": {
+    "label": "The crowd in this story",
+    "laughs": ["LOL", "ha ha", "LMAO", "hahaha"],
+    "comments": [
+      "no way",
+      "who believes this",
+      "LOOOOL",
+      "smooth liar",
+      "I believe you",
+      "one more!!",
+      "you're doomed",
+      "that poker face",
+      "somebody stop this",
+      "sus"
+    ]
+  },
+  "remix": "Make this story mine",
+  "clipLoading": "Opening the clip…",
+  "clipSkip": "Skip the clip",
+  "adults": "This story is for ages 18 and up",
+  "adultsAsk": "Confirm your age",
+  "search": {
+    "title": "Search {{place}}",
+    "something": "Something is here",
+    "count": "Found {{found}}/{{total}}",
+    "all": "Found everything {{total}}/{{total}}",
+    "back": "Back to the story",
+    "how": "Tap whatever looks odd. Swipe to look around.",
+    "howDark": "It is dark. Drag the torch around to find what looks odd.",
+    "hint": "Give me a hint",
+    "keep": "Put it in the bag",
+    "open": "Search the place ({{count}})",
+    "again": "Look around again",
+    "locked": "Something in this place has to be found first",
+    "show": "Show {{name}}:",
+    "tooDark": "Too dark to see anything. Find some light first",
+    "call": "Call {{name}}",
+    "advice": "Try the spot that is blinking",
+    "lookAround": "Look for a way out",
+    "goOn": "Keep looking"
+  },
+  "memory": {
+    "noted": "{{name}} will remember:",
+    "told": "Told {{name}}",
+    "knows": "Remembers {{count}} of your claims",
+    "knowsNothing": "Knows nothing about you yet"
+  },
+  "name": {
+    "label": "What should characters call you?",
+    "placeholder": "Such as Mint",
+    "hint": "A nickname is enough. You can also play without one."
+  },
+  "phone": {
+    "mine": "My phone",
+    "of": "{{name}}'s phone",
+    "back": "Back",
+    "putAway": "Put the phone away",
+    "battery": "3% battery left",
+    "enterCode": "Enter the 4 digit code",
+    "wrongCode": "Wrong code, try again",
+    "typed": "{{count}} digits entered",
+    "erase": "Erase",
+    "sent": "Owner of the phone",
+    "noClaims": "Nobody remembers anything you said yet. Talk to somebody.",
+    "app": {
+      "chats": "FibChat",
+      "photos": "Oops Pics",
+      "calls": "Telepathy",
+      "notes": "Do Not Forget"
+    },
+    "call": {
+      "in": "Answered",
+      "out": "Outgoing",
+      "missed": "Missed"
+    },
+    "my": {
+      "chats": "FibChat",
+      "map": "Lost Again",
+      "claims": "Lie Log",
+      "me": "Me"
+    },
+    "photo": "Picture: {{name}}",
+    "write": "Text {{name}}",
+    "sendText": "Send",
+    "typing": "{{name}} is typing",
+    "read": "Read, no reply",
+    "chatFailed": "Not sent, bad signal. Try again.",
+    "left": "Battery for {{count}} more messages in this scene",
+    "empty": "Not enough battery. Go on with the story, then text again.",
+    "attach": "Attach an exhibit",
+    "sayHi": "Never texted",
+    "allPhotos": "Back to all photos",
+    "onePhoto": "A photo on the phone",
+    "youSaid": "You told {{name}}",
+    "goal": "Right now",
+    "emptyBag": "Nothing yet",
+    "group": "The betting circle",
+    "groupQuiet": "No bets yet"
+  },
+  "cases": {
+    "heading": "Case Files",
+    "hint": "Search rooms, read phones, text the suspects, then name the culprit",
+    "badge": "Detective case",
+    "back": "Back to episodes",
+    "loading": "Opening the case file",
+    "failed": "Could not open the case file. Try again.",
+    "endings": "{{total}} endings, {{found}} found",
+    "fromThis": "Make it my own case",
+    "others": "Other cases"
+  },
+  "bag": {
+    "title": "Bag",
+    "hint": "Tap to look closely, use something, or show it to somebody",
+    "empty": "Still empty. Search the room, or ask people for things",
+    "tool": "Tool",
+    "got": "You got something!",
+    "howTo": "How to use it",
+    "use": "Use it around here",
+    "show": "Show {{name}}",
+    "back": "Put it in the bag"
+  },
+  "tool": {
+    "belt": "Your tools",
+    "nothing": "Nothing happens. Try something else",
+    "more": "There seems to be more to it than the eye can see",
+    "none": "You have no tool for this yet. Find, swap or borrow one",
+    "try": "Use {{name}}",
+    "lookCloser": "Take a closer look",
+    "light": "Move the light through the dark and tap what turns up",
+    "uv": "Move the purple light over things. Hidden marks will glow",
+    "look": "Move it over small things and tap to see them up close",
+    "dust": "Tap something people have touched to look for fingerprints",
+    "open": "Tap something locked to try it",
+    "force": "Tap something stuck and force it open",
+    "listen": "Tap something that may hold a sound",
+    "spirit": "Look for a spot that is colder than it should be, and tap"
+  },
+  "map": {
+    "title": "Map",
+    "go": "Go somewhere else",
+    "here": "You are here",
+    "closed": "Not open yet",
+    "new": "New"
+  },
+  "deal": {
+    "title": "What people would trade",
+    "take": "Take {{gives}} from {{name}}",
+    "give": "Give {{name}} {{wants}}",
+    "swap": "Swap with {{name}}",
+    "buy": "Buy {{gives}}",
+    "talk": "{{name}} has {{gives}}",
+    "askFor": "Try asking for it",
+    "missing": "You need: {{what}}",
+    "costs": "Costs {{amount}} {{label}}",
+    "gave": "Gave away {{name}}",
+    "got": "Got {{name}}"
+  },
+  "verb": {
+    "look": "Look",
+    "read": "Read",
+    "listen": "Listen",
+    "smell": "Smell",
+    "touch": "Touch",
+    "open": "Open",
+    "watch": "Watch",
+    "dig": "Dig",
+    "door": "Door",
+    "on": "Turn on",
+    "off": "Turn off"
+  },
+  "tune": {
+    "open": "Settings",
+    "muted": "Muted",
+    "title": "Sound and pace",
+    "sound": "Sound on"
+  },
+  "meter": {
+    "left": "{{left}} to the flag",
+    "low": "{{left}} to the flag",
+    "reached": "At the flag ✓",
+    "justReached": "You reached the flag! Hold it until the end",
+    "goals": "Get the meters to their flags",
+    "stirs": "Affects {{names}}"
+  },
+  "waiting": {
+    "alone": [
+      "{{name}} tilts their head and looks at you a little too long",
+      "{{name}} is counting how often you blink",
+      "{{name}} opens their mouth, closes it, opens it again",
+      "It is so quiet that everybody hears you swallow",
+      "{{name}} repeats your words in their head, slowly"
+    ],
+    "watched": [
+      "{{other}} holds their breath and watches {{name}}",
+      "{{other}} glances at you and quickly looks away",
+      "{{name}} looks at {{other}} before answering"
+    ]
+  },
+  "near": {
+    "hears": "Also listening",
+    "tap": "Tap to ask for backup",
+    "pull": "Ask {{name}} to back you up",
+    "arranged": "{{name}} knows what you asked",
+    "title": "A word with {{name}}",
+    "explain": "Ask {{name}} to confirm your story. If they like how you ask, they back you up. If not, they tell on you in front of everybody.",
+    "write": "Whisper to {{name}}",
+    "example": "Say we were together, lunch is on me",
+    "whisper": "Whisper",
+    "waiting": "{{name}} looks left and right…",
+    "ignored": "{{name}} pretends not to hear. Try again, or just go and answer.",
+    "wonder": "Will {{name}} really help? You are about to find out.",
+    "back": "Back to answer"
+  },
+  "bets": {
+    "for": "For you",
+    "against": "Not buying it",
+    "survives": "Gets away with it",
+    "falls": "Gets caught"
+  },
+  "yesterday": {
+    "when": "Yesterday",
+    "title": "Before it all began, {{name}} asked you something",
+    "write": "What do you tell them?",
+    "send": "Send your excuse",
+    "ideas": "No idea? Try one of these",
+    "seen": "{{name}} has read it, and has doubts",
+    "warn": "Remember what you said. It will come back to you.",
+    "begin": "Raise the curtain",
+    "letter": "From {{name}}"
+  },
+  "share": {
+    "title": "A picture to share",
+    "open": "Make a picture",
+    "line": "Make a picture of what {{name}} said",
+    "drawing": "Drawing…",
+    "failed": "That did not work. Close this and try again.",
+    "send": "Share",
+    "save": "Save picture",
+    "invite": "Talk your way out of it at"
+  },
+  "curtainCall": "Curtain call",
+  "door": {
+    "locked": "Locked. It takes a key",
+    "unlock": "Use {{name}}",
+    "go": "Go in",
+    "later": "Hear this out first, then go"
+  },
+  "teller": "Som the cat",
+  "locked": "Finish the part before this one first, then it opens.",
+  "recap": {
+    "before": "Previously",
+    "ended": "Last time ended with",
+    "said": "You said",
+    "begin": "Begin part {{part}}"
+  },
+  "parts": {
+    "heading": "All parts of this story",
+    "number": "Part {{number}}",
+    "done": "Finished",
+    "locked": "Not open yet",
+    "first": "Finish \"{{title}}\" first, then this part opens.",
+    "goFirst": "Play the part before",
+    "see": "See the part before",
+    "play": "Play part {{part}}: {{title}}",
+    "nextStory": "Next story"
+  },
+  "starters": {
+    "heading": "Stuck? Begin like this",
+    "ways": {
+      "story": {
+        "name": "Tell a story",
+        "begin": [
+          "It all started when",
+          "You will not believe it, but just now",
+          "Let me begin at the beginning:"
+        ]
+      },
+      "half": {
+        "name": "Half confess",
+        "begin": ["Fine, I admit that", "It is true that", "I only did one small thing:"]
+      },
+      "blame": {
+        "name": "Blame someone",
+        "begin": [
+          "The one you should ask is",
+          "If anyone is to blame, it is",
+          "It was not me, it was"
+        ]
+      },
+      "back": {
+        "name": "Ask back",
+        "begin": [
+          "Before you say anything, tell me why",
+          "And why does nobody ask how",
+          "What would you have done if"
+        ]
+      },
+      "beg": {
+        "name": "Ask for mercy",
+        "begin": [
+          "Give me one more chance, because",
+          "I was afraid to say it because",
+          "Have a heart, you see,"
+        ]
+      },
+      "deny": {
+        "name": "Deny it",
+        "begin": [
+          "That is impossible, because back then",
+          "You have it all wrong. What really happened is",
+          "I did not do it, and I can prove it:"
+        ]
+      },
+      "witness": {
+        "name": "Call a witness",
+        "begin": ["Somebody saw that", "Ask anyone here, they all know that", "My star witness is"]
+      },
+      "change": {
+        "name": "Change the subject",
+        "begin": [
+          "Wait, did you just hear that",
+          "That reminds me that",
+          "Never mind that. What worries me more is"
+        ]
+      }
+    }
+  },
+  "keepsake": {
+    "badge": "New keepsake",
+    "nav": "Trophy shelf",
+    "title": "Trophy Shelf",
+    "subtitle": "Every ending you reach adds a keepsake here, from built-in and player-made stories alike.",
+    "count": "{{count}} collected",
+    "empty": "No keepsakes yet. Finish any story to earn your first one.",
+    "emptyCta": "Browse stories",
+    "signIn": "Sign in to collect and view your trophy shelf.",
+    "signInCta": "Sign in",
+    "viewShelf": "Open trophy shelf",
+    "playAgain": "Play again",
+    "creatorStory": "Player story"
+  },
+  "challenge": {
+    "dare": "Challenge a friend",
+    "creating": "Creating challenge link…",
+    "copied": "Challenge link copied!",
+    "openLink": "Open challenge",
+    "failed": "Could not create the challenge. Try again.",
+    "heading": "{{name}}'s challenge",
+    "sub": "Answer the exact same prompt and see who talks their way out better.",
+    "promptLabel": "The prompt",
+    "challengerSaid": "{{name}} said",
+    "characterReplied": "{{name}} replied",
+    "yourTurn": "Your turn — can you beat that excuse?",
+    "nameLabel": "Your name",
+    "namePlaceholder": "e.g. Alex",
+    "answerLabel": "Your excuse",
+    "answerPlaceholder": "Type your best excuse…",
+    "submit": "Send your excuse",
+    "submitting": "Waiting for the character's verdict…",
+    "replyFailed": "Could not send your reply. Try again.",
+    "repliesHeading": "Friends who tried ({{count}})",
+    "noReplies": "Nobody has taken the dare yet — be the first!",
+    "playFull": "Play the full story",
+    "copyLink": "Copy challenge link",
+    "believed": "Believed!",
+    "doubted": "Busted!",
+    "missing": "This challenge could not be found."
+  },
+  "preview": {
+    "badge": "Free 1st-scene preview",
+    "heading": "Hooked? Sign in free to keep playing",
+    "body": "Your progress is saved right here. Sign in or create a free account to continue from this scene.",
+    "signIn": "Sign in free to continue",
+    "replay": "Try again",
+    "shareLink": "Share free preview link",
+    "linkCopied": "Preview link copied!"
+  },
+  "inbox": {
+    "nav": "Character chat",
+    "title": "Messages from Characters",
+    "subtitle": "Characters from stories you finished drop in to follow up. Reply anytime.",
+    "empty": "No messages yet. Finish any story and its cast will message you here.",
+    "emptyCta": "Browse stories",
+    "signIn": "Sign in to read messages from your stories.",
+    "signInCta": "Sign in",
+    "fromStory": "From {{title}} · {{ending}}",
+    "replyPlaceholder": "Reply to {{name}}…",
+    "send": "Send",
+    "sending": "Typing back…",
+    "failed": "Message could not be sent. Try again.",
+    "playStory": "Replay this story"
+  },
+  "weekly": {
+    "badge": "Weekly writing prompt",
+    "ends": "Week ends {{date}}",
+    "writeCta": "Write for this week's prompt",
+    "rankHeading": "Top entries by real plays this week",
+    "empty": "No stories submitted for this week's prompt yet — be the first!",
+    "plays": "{{count}} plays",
+    "hearts": "{{count}} hearts",
+    "playCta": "Play"
+  },
+  "watch": {
+    "invite": "Let friends watch",
+    "live": "Live · {{count}} watching",
+    "copied": "Watch link copied!",
+    "stop": "Stop sharing",
+    "pageTitle": "Live Solo Watch",
+    "watching": "Watching {{name}} play {{title}}",
+    "viewers": "{{count}} watching live",
+    "waiting": "Connecting to live stage…",
+    "ended": "Ending reached: {{title}}",
+    "missing": "This watch room was not found or has ended.",
+    "back": "Browse stories",
+    "namePlaceholder": "Your nickname",
+    "hecklePlaceholder": "Send a live heckle (max 60 chars)…",
+    "sendHeckle": "Send",
+    "rateLimited": "Too fast — wait a moment before heckling again.",
+    "feedHeading": "Crowd heckles",
+    "noHeckles": "Quiet crowd so far — fire the first heckle!",
+    "stamps": {
+      "cap": "CAP!",
+      "lol": "LMAO",
+      "sus": "SUS!",
+      "cheer": "SAVE IT!"
+    }
+  }
+}

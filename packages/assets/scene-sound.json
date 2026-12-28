@@ -1,0 +1,758 @@
+{
+  "themes": {
+    "playful": {
+      "bpm": 112,
+      "wave": "triangle",
+      "chords": [[60, 64, 67], [65, 69, 72], [62, 65, 69], [67, 71, 74]],
+      "pluck": "0.1.2.1.0.12.1..",
+      "bass": "0...0.0.0...0...",
+      "beat": "k..h..k.k..h...."
+    },
+    "tense": {
+      "bpm": 96,
+      "wave": "triangle",
+      "chords": [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]],
+      "pluck": "0.....0.....2.1.",
+      "bass": "0.000.000.000.00",
+      "beat": "k...k...k...k.h."
+    },
+    "romantic": {
+      "bpm": 76,
+      "wave": "sine",
+      "chords": [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]],
+      "pluck": "0.1.2.3.2.1.2...",
+      "bass": "0.......0.......",
+      "beat": "................"
+    },
+    "spooky": {
+      "bpm": 66,
+      "wave": "sine",
+      "chords": [[57, 60, 63], [58, 61, 64], [57, 60, 63], [53, 57, 60]],
+      "pluck": "0.....2.....1...",
+      "bass": "0...............",
+      "beat": "k..............."
+    },
+    "epic": {
+      "bpm": 90,
+      "wave": "triangle",
+      "chords": [[62, 65, 69], [58, 62, 65], [65, 69, 72], [60, 64, 67]],
+      "pluck": "0..1..2.0..1..2.",
+      "bass": "0..00.0.0..00.0.",
+      "beat": "k...h...k.k.h..."
+    },
+    "chill": {
+      "bpm": 82,
+      "wave": "sine",
+      "chords": [[65, 69, 72, 76], [64, 67, 71, 74], [62, 65, 69, 72], [67, 71, 74, 77]],
+      "pluck": "0...2.3...1...2.",
+      "bass": "0.....0.0.......",
+      "beat": "k...h..k..k.h..."
+    },
+    "sad": {
+      "bpm": 62,
+      "wave": "sine",
+      "chords": [[57, 60, 64, 69], [53, 57, 60, 65], [60, 64, 67, 72], [55, 59, 62, 67]],
+      "pluck": "3...2...1.......",
+      "bass": "0...............",
+      "beat": "................"
+    },
+    "mystery": {
+      "bpm": 88,
+      "wave": "triangle",
+      "chords": [[57, 60, 63], [57, 60, 64], [56, 59, 63], [55, 58, 62]],
+      "pluck": "0..2..1...0..1..",
+      "bass": "0.......0.....0.",
+      "beat": "....h.......h..."
+    },
+    "action": {
+      "bpm": 138,
+      "wave": "sawtooth",
+      "chords": [[57, 60, 64], [57, 60, 64], [53, 57, 60], [55, 59, 62]],
+      "pluck": "0.0.2.0.1.0.2.1.",
+      "bass": "00.00.0.00.00.0.",
+      "beat": "k.h.k.h.k.h.kkh."
+    },
+    "triumph": {
+      "bpm": 104,
+      "wave": "triangle",
+      "chords": [[60, 64, 67], [65, 69, 72], [67, 71, 74], [60, 64, 67]],
+      "pluck": "0.12..2.0.12..1.",
+      "bass": "0...0...0...0.0.",
+      "beat": "k...h...k.k.h..."
+    },
+    "festival": {
+      "bpm": 126,
+      "wave": "square",
+      "chords": [[62, 66, 69], [67, 71, 74], [69, 73, 76], [62, 66, 69]],
+      "pluck": "0.2.1.2.0.2.1.21",
+      "bass": "0...0...0...0...",
+      "beat": "k.hhk.h.k.hhk.h."
+    },
+    "lullaby": {
+      "bpm": 70,
+      "wave": "sine",
+      "chords": [[65, 69, 72], [60, 64, 67], [62, 65, 69], [60, 64, 67]],
+      "pluck": "2...1.0.1.......",
+      "bass": "0...............",
+      "beat": "................"
+    },
+    "jazz": {
+      "bpm": 98,
+      "wave": "triangle",
+      "chords": [[62, 65, 69, 72], [67, 71, 74, 77], [60, 64, 67, 71], [57, 60, 64, 67]],
+      "pluck": "0..2.1..3..2.1..",
+      "bass": "0...0..00...0..0",
+      "beat": "k..h..h.k..h..h."
+    },
+    "detective": {
+      "bpm": 92,
+      "wave": "triangle",
+      "chords": [[57, 60, 64, 67], [53, 57, 60, 64], [56, 59, 62, 65], [52, 56, 59, 64]],
+      "pluck": "0...1..20...3..1",
+      "bass": "0.0...0.0.0...0.",
+      "beat": "k...h..hk...h..."
+    },
+    "dreamy": {
+      "bpm": 74,
+      "wave": "sine",
+      "chords": [[60, 64, 67, 71], [65, 69, 72, 76], [62, 65, 69, 72], [67, 71, 74, 77]],
+      "pluck": "0.2.3.1.2.3.1...",
+      "bass": "0.......0.......",
+      "beat": "........h......."
+    },
+    "chase": {
+      "bpm": 146,
+      "wave": "sawtooth",
+      "chords": [[57, 60, 64], [58, 62, 65], [55, 59, 62], [52, 56, 59]],
+      "pluck": "0010201000201021",
+      "bass": "0.00.00.0.00.00.",
+      "beat": "khhkkhhkkhhkkkhk"
+    }
+  },
+  "air": {
+    "crowd": [
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 480,
+        "q": 0.8,
+        "gain": 1,
+        "cycles": 5,
+        "depth": 0.4
+      },
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 1300,
+        "q": 1.2,
+        "gain": 0.5,
+        "cycles": 17,
+        "depth": 0.7
+      }
+    ],
+    "arena": [
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 600,
+        "q": 0.6,
+        "gain": 1,
+        "cycles": 3,
+        "depth": 0.6
+      },
+      {
+        "source": "noise",
+        "filter": "highpass",
+        "hz": 2500,
+        "q": 0.7,
+        "gain": 0.25,
+        "cycles": 7,
+        "depth": 0.8
+      }
+    ],
+    "night": [
+      {
+        "source": "noise",
+        "filter": "lowpass",
+        "hz": 250,
+        "q": 0.7,
+        "gain": 0.5,
+        "cycles": 1,
+        "depth": 0.3
+      },
+      {
+        "source": "tone",
+        "hz": 4300,
+        "gain": 0.05,
+        "cycles": 240,
+        "depth": 1
+      },
+      {
+        "source": "tone",
+        "hz": 3700,
+        "gain": 0.03,
+        "cycles": 204,
+        "depth": 1
+      }
+    ],
+    "rain": [
+      {
+        "source": "noise",
+        "filter": "highpass",
+        "hz": 1800,
+        "q": 0.5,
+        "gain": 0.6,
+        "cycles": 2,
+        "depth": 0.2
+      },
+      {
+        "source": "noise",
+        "filter": "lowpass",
+        "hz": 420,
+        "q": 0.7,
+        "gain": 0.7,
+        "cycles": 1,
+        "depth": 0.3
+      }
+    ],
+    "water": [
+      {
+        "source": "noise",
+        "filter": "lowpass",
+        "hz": 500,
+        "q": 0.7,
+        "gain": 1,
+        "cycles": 2,
+        "depth": 0.8
+      },
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 1300,
+        "q": 0.9,
+        "gain": 0.3,
+        "cycles": 3,
+        "depth": 0.8
+      }
+    ],
+    "sizzle": [
+      {
+        "source": "noise",
+        "filter": "highpass",
+        "hz": 4200,
+        "q": 0.7,
+        "gain": 0.5,
+        "cycles": 29,
+        "depth": 0.4
+      },
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 520,
+        "q": 0.8,
+        "gain": 0.5,
+        "cycles": 5,
+        "depth": 0.4
+      }
+    ],
+    "room": [
+      {
+        "source": "noise",
+        "filter": "lowpass",
+        "hz": 180,
+        "q": 0.7,
+        "gain": 1,
+        "cycles": 1,
+        "depth": 0.15
+      },
+      {
+        "source": "tone",
+        "hz": 100,
+        "gain": 0.04,
+        "cycles": 1,
+        "depth": 0.2
+      }
+    ],
+    "engine": [
+      {
+        "source": "noise",
+        "filter": "lowpass",
+        "hz": 130,
+        "q": 1,
+        "gain": 1,
+        "cycles": 18,
+        "depth": 0.5
+      },
+      {
+        "source": "tone",
+        "hz": 62,
+        "gain": 0.12,
+        "cycles": 6,
+        "depth": 0.3
+      }
+    ],
+    "wind": [
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 420,
+        "q": 1.4,
+        "gain": 1,
+        "cycles": 2,
+        "depth": 0.7
+      },
+      {
+        "source": "noise",
+        "filter": "bandpass",
+        "hz": 900,
+        "q": 2,
+        "gain": 0.3,
+        "cycles": 3,
+        "depth": 0.9
+      }
+    ],
+    "eerie": [
+      {
+        "source": "noise",
+        "filter": "lowpass",
+        "hz": 160,
+        "q": 0.7,
+        "gain": 0.7,
+        "cycles": 1,
+        "depth": 0.6
+      },
+      {
+        "source": "tone",
+        "hz": 55,
+        "gain": 0.1,
+        "cycles": 2,
+        "depth": 0.6
+      },
+      {
+        "source": "tone",
+        "hz": 58.2,
+        "gain": 0.08,
+        "cycles": 3,
+        "depth": 0.6
+      }
+    ]
+  },
+  "places": {
+    "backdrop.abandoned-funfair": {
+      "theme": "spooky",
+      "air": "wind"
+    },
+    "backdrop.abandoned-hospital": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.airport-gate": {
+      "theme": "tense",
+      "air": "engine"
+    },
+    "backdrop.antique-shop": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.attic": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.ayutthaya-palace": {
+      "theme": "epic",
+      "air": "crowd"
+    },
+    "backdrop.banana-grove": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.bank-vault": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.basement-parking": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.beach-sunset": {
+      "theme": "romantic",
+      "air": "water"
+    },
+    "backdrop.board-game-cafe": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.campsite": {
+      "theme": "chill",
+      "air": "night"
+    },
+    "backdrop.canteen": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.cctv-room": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.ceo-office": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.cinema": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.classroom-r301": {
+      "theme": "playful",
+      "air": "room"
+    },
+    "backdrop.company-meeting-room": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.concert-stage": {
+      "theme": "playful",
+      "air": "arena"
+    },
+    "backdrop.condo-elevator-lobby": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.convenience-store-2am": {
+      "theme": "playful",
+      "air": "room"
+    },
+    "backdrop.courtroom": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.courtroom-lab": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.crime-scene-room": {
+      "theme": "tense",
+      "air": "night"
+    },
+    "backdrop.cruise-deck": {
+      "theme": "romantic",
+      "air": "water"
+    },
+    "backdrop.cyber-bangkok": {
+      "theme": "tense",
+      "air": "rain"
+    },
+    "backdrop.dental-clinic": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.dorm-kitchen": {
+      "theme": "playful",
+      "air": "sizzle"
+    },
+    "backdrop.dorm-laundry": {
+      "theme": "playful",
+      "air": "engine"
+    },
+    "backdrop.dorm-lobby": {
+      "theme": "tense",
+      "air": "night"
+    },
+    "backdrop.dorm-night": {
+      "theme": "chill",
+      "air": "night"
+    },
+    "backdrop.dorm-rooftop-tanks": {
+      "theme": "chill",
+      "air": "wind"
+    },
+    "backdrop.elevator-inside": {
+      "theme": "tense",
+      "air": "engine"
+    },
+    "backdrop.evidence-room": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.exam-hall": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.fantasy-tavern": {
+      "theme": "epic",
+      "air": "crowd"
+    },
+    "backdrop.fantasy-throne": {
+      "theme": "epic",
+      "air": "wind"
+    },
+    "backdrop.floating-market": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.flooded-street": {
+      "theme": "playful",
+      "air": "water"
+    },
+    "backdrop.game-show-stage": {
+      "theme": "playful",
+      "air": "arena"
+    },
+    "backdrop.graduation-hall": {
+      "theme": "romantic",
+      "air": "crowd"
+    },
+    "backdrop.gym": {
+      "theme": "playful",
+      "air": "room"
+    },
+    "backdrop.haunted-school": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.hospital-ward": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.hotel-lobby": {
+      "theme": "romantic",
+      "air": "crowd"
+    },
+    "backdrop.internet-cafe": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.interrogation-room": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.island-villa": {
+      "theme": "tense",
+      "air": "rain"
+    },
+    "backdrop.jewellery-shop": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.job-interview": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.karaoke": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.khaosan-night": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.laundromat": {
+      "theme": "playful",
+      "air": "engine"
+    },
+    "backdrop.library": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.loy-krathong-river": {
+      "theme": "romantic",
+      "air": "water"
+    },
+    "backdrop.mall-food-court": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.mansion-hall": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.misty-mountain-cafe": {
+      "theme": "chill",
+      "air": "wind"
+    },
+    "backdrop.misty-pier": {
+      "theme": "spooky",
+      "air": "water"
+    },
+    "backdrop.moto-taxi-alley": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.mountain-cabin": {
+      "theme": "chill",
+      "air": "wind"
+    },
+    "backdrop.muay-thai-ring": {
+      "theme": "epic",
+      "air": "arena"
+    },
+    "backdrop.museum-gallery": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.news-studio": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.night-market": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.night-train": {
+      "theme": "tense",
+      "air": "engine"
+    },
+    "backdrop.noir-detective-office": {
+      "theme": "spooky",
+      "air": "rain"
+    },
+    "backdrop.nurse-room": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.office-meeting": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.old-cinema-hall": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.parents-living-room": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.pharmacy": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.police-station": {
+      "theme": "tense",
+      "air": "crowd"
+    },
+    "backdrop.principal-office": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.radio-studio": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.rainy-bus-stop": {
+      "theme": "romantic",
+      "air": "rain"
+    },
+    "backdrop.rainy-cafe": {
+      "theme": "romantic",
+      "air": "rain"
+    },
+    "backdrop.rainy-dorm-corridor": {
+      "theme": "spooky",
+      "air": "rain"
+    },
+    "backdrop.rice-field-sunset": {
+      "theme": "romantic",
+      "air": "wind"
+    },
+    "backdrop.rooftop-bar": {
+      "theme": "romantic",
+      "air": "crowd"
+    },
+    "backdrop.rooftop-building-5": {
+      "theme": "epic",
+      "air": "wind"
+    },
+    "backdrop.rooftop-mookata": {
+      "theme": "playful",
+      "air": "sizzle"
+    },
+    "backdrop.school-football-field": {
+      "theme": "playful",
+      "air": "arena"
+    },
+    "backdrop.science-lab": {
+      "theme": "playful",
+      "air": "room"
+    },
+    "backdrop.hidden-study": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.skytrain-platform": {
+      "theme": "tense",
+      "air": "engine"
+    },
+    "backdrop.sleeper-train": {
+      "theme": "chill",
+      "air": "engine"
+    },
+    "backdrop.songkran": {
+      "theme": "playful",
+      "air": "water"
+    },
+    "backdrop.space-station-garden": {
+      "theme": "epic",
+      "air": "engine"
+    },
+    "backdrop.spaceship-bridge": {
+      "theme": "epic",
+      "air": "engine"
+    },
+    "backdrop.stairwell-night": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.startup-stage": {
+      "theme": "epic",
+      "air": "arena"
+    },
+    "backdrop.swimming-pool-night": {
+      "theme": "chill",
+      "air": "water"
+    },
+    "backdrop.talk-show-set": {
+      "theme": "playful",
+      "air": "arena"
+    },
+    "backdrop.temple-courtyard": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.temple-fair": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.temple-night": {
+      "theme": "chill",
+      "air": "night"
+    },
+    "backdrop.thai-wooden-house": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.underwater-hall": {
+      "theme": "epic",
+      "air": "water"
+    },
+    "backdrop.wedding": {
+      "theme": "romantic",
+      "air": "crowd"
+    },
+    "backdrop.night-market-alley": {
+      "theme": "playful",
+      "air": "crowd"
+    },
+    "backdrop.desert-island-camp": {
+      "theme": "chill",
+      "air": "water"
+    },
+    "backdrop.live-news-studio": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.cinema-screening": {
+      "theme": "dreamy",
+      "air": "room"
+    }
+  }
+}

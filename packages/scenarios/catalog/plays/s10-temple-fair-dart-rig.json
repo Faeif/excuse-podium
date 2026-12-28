@@ -1,0 +1,3213 @@
+{
+  "title": {
+    "th": "ซุ้มปาลูกโป่ง ที่ไม่มีวันแตก",
+    "en": "The Balloons That Never Pop"
+  },
+  "tagline": {
+    "th": "คุณเฝ้าซุ้มที่ลูกดอกทู่ทุกดอก และลูกค้าคนแรกคือปลัด",
+    "en": "You mind a stall where every dart is blunt, and your first customer is the deputy"
+  },
+  "synopsis": {
+    "th": "น้าแจ๋วฝากซุ้มปาลูกโป่งไว้หนึ่งคืน ปลัดอำเภอปาโดนสิบครั้ง ไม่แตกสักลูก คุณเพิ่งรู้ว่าลูกดอกทู่ทุกดอก และหลวงพี่เพิ่งประกาศประกวด \"ซุ้มซื่อสัตย์ที่สุด\"",
+    "en": "You mind Auntie Jaew’s dart stall for one night. The district deputy hits ten balloons, and not one pops. Every dart is blunt. Then the monk announces a contest: the most honest stall of the fair."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "officer-somchai",
+      "name": {
+        "th": "ปลัดสมชาย",
+        "en": "Deputy Somchai"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "ปลัดอำเภอ ตรวจความยุติธรรมทุกซุ้ม พูดเหมือนอ่านหนังสือราชการ ปาลูกดอกแม่นมาก",
+        "en": "The district deputy. Inspects every stall for fairness, talks like an official letter, and has a very good aim"
+      },
+      "secret": {
+        "th": "ลางานปีละวันเดียว คือวันนี้",
+        "en": "Takes one day off a year. This one"
+      }
+    },
+    {
+      "id": "ally-somjeed",
+      "name": {
+        "th": "ส้มจี๊ด หลานน้าแจ๋ว",
+        "en": "Somjeed, Jaew’s niece"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "แมวนักสืบหลานน้าแจ๋ว รู้ความลับทุกซุ้ม ขายความลับทีละครึ่งเรื่อง",
+        "en": "Cat, detective and niece. Knows every stall’s secret, and sells them by halves"
+      },
+      "secret": {
+        "th": "รู้ว่าลูกดอกทู่ แต่ไม่รู้ว่าทำไม และมันกวนใจมาก",
+        "en": "Knows that the darts are blunt, but not why, and it is driving her mad"
+      }
+    },
+    {
+      "id": "gossip-mind",
+      "name": {
+        "th": "มายด์ ลูกชิ้นซุ้มข้างๆ",
+        "en": "Mind, the meatballs next door"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "แม่ค้าลูกชิ้น คู่แข่งตลอดกาลของน้าแจ๋ว ปากร้าย ไม้ลูกชิ้นแหลมมาก",
+        "en": "Sells meatballs. Jaew’s rival for ever. Has a sharp tongue, and sharper skewers"
+      },
+      "secret": {
+        "th": "มีเด็กคนหนึ่งมานั่งกินลูกชิ้นหลังร้านเธอปีละคืน เธอไม่เคยคิดเงิน",
+        "en": "Once a year a child sits behind her stall and eats meatballs. She has never charged her"
+      }
+    },
+    {
+      "id": "monk-pi-tum",
+      "name": {
+        "th": "หลวงพี่ตุ้ม",
+        "en": "Brother Tum"
+      },
+      "portrait": "character.monk",
+      "about": {
+        "th": "พระหนุ่มผู้ดูแลเครื่องเสียง ไม่เคยดุใคร แค่ถามคำถามเดียวแล้วยิ้มรอ",
+        "en": "A young monk who looks after the loudspeakers. Never scolds. Asks one question, smiles and waits"
+      },
+      "secret": {
+        "th": "คิดเรื่องประกวดซุ้มซื่อสัตย์ขึ้นมาเมื่อห้านาทีก่อน",
+        "en": "Thought of the honesty contest five minutes ago"
+      }
+    },
+    {
+      "id": "gossip-uncle-kom",
+      "name": {
+        "th": "ลุงคม สายมู",
+        "en": "Uncle Kom"
+      },
+      "portrait": "character.charm-uncle",
+      "about": {
+        "th": "เชื่อหมดใจ จดเลขลงฝ่ามือ เล่าทุกอย่างในกลุ่มไลน์หมู่บ้าน",
+        "en": "Believes with his whole heart. Writes numbers on his palm, and tells the village chat everything"
+      },
+      "secret": {
+        "th": "คิดว่าลูกโป่งที่ไม่แตกคือลูกโป่งศักดิ์สิทธิ์",
+        "en": "Thinks that balloons which never pop must be holy"
+      }
+    },
+    {
+      "id": "pim",
+      "name": {
+        "th": "พิม อายุสิบสอง",
+        "en": "Pim, twelve"
+      },
+      "portrait": "character.gen-2f2e50",
+      "about": {
+        "th": "เด็กหน้าบึ้งหลังร้านลูกชิ้น ถามราคาทุกอย่าง ไม่ซื้ออะไรเลย",
+        "en": "A sulky girl behind the meatball stall. Asks the price of everything, and buys nothing"
+      },
+      "secret": {
+        "th": "มีตั๋วชิงช้าสวรรค์สองใบ เก็บไว้หกปีแล้ว",
+        "en": "Has two tickets for the big wheel. She has had them for six years"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "rig",
+      "label": {
+        "th": "จับโกง",
+        "en": "They smell a cheat"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อแก้ตัวเรื่องลูกดอกแล้วยิ่งน่าสงสัย",
+        "en": "Rises when your excuses for the darts make it worse"
+      }
+    },
+    {
+      "id": "why",
+      "label": {
+        "th": "ทำไมถึงทู่",
+        "en": "Why they are blunt"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อถามว่าใครอยากได้อะไรจริงๆ",
+        "en": "Rises when you ask what somebody really wants"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ten",
+      "name": {
+        "th": "สิบดอก สิบลูก",
+        "en": "Ten darts, ten balloons"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "กฎสามข้อ หนึ่ง ยิ้ม สอง ถ้าใครถาม ลูกดอกเป็น \"รุ่นคลาสสิก\" สาม ห้ามแตะหมีตัวใหญ่ อย่าถามฉันว่าทำไม ฉันก็อยากรู้",
+            "en": "Three rules. One: smile. Two: if anybody asks, the darts are “vintage”. Three: never touch the big bear. Don’t ask me why. I’d love to know."
+          },
+          "who": "ally-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "ally-somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            },
+            "card": {
+              "th": "งานวัด หนึ่งทุ่มตรง",
+              "en": "The temple fair, 7 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางแบงก์ร้อย เรียบเป๊ะ) สิบดอกครับ",
+            "en": "(lays down a hundred-baht note, perfectly flat) Ten darts, please."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป๊อก ป๊อก ป๊อก โดนกลางลูกโป่งทุกดอก ลูกโป่งบุ๋มลงไปนิดหนึ่ง แล้วเด้งลูกดอกคืนมาอย่างสุภาพ",
+            "en": "Bonk. Bonk. Bonk. Every dart hits a balloon in the middle. Each balloon gives a little, and politely hands the dart back."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "plop"
+              }
+            ],
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บลูกดอกขึ้นมา ส่องไฟ) ...สิบต่อศูนย์ครับ ในทางสถิติ น่าสนใจ",
+            "en": "(picks up a dart, and holds it to the light) ...Ten to nil. Statistically, that is interesting."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "tense",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปลายลูกดอกกลมเหมือนเม็ดถั่ว ปลัดเงยหน้ามองคุณ",
+          "en": "The point is as round as a pea. The deputy looks up at you."
+        },
+        "options": [
+          {
+            "id": "vintage",
+            "label": {
+              "th": "รุ่นคลาสสิก สมัยก่อนเขาไม่ค่อยรีบแตกกัน",
+              "en": "It’s vintage. In those days balloons took their time"
+            },
+            "next": "kom",
+            "reply": {
+              "say": {
+                "th": "(จด) \"ลูกโป่ง ไม่รีบ\"",
+                "en": "(writes it down) “Balloons: unhurried.”"
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "strong-balloon",
+            "label": {
+              "th": "ลูกโป่งบ้านเราแข็งแรง กินข้าวเหนียว",
+              "en": "Our balloons are tough. They’re raised on sticky rice"
+            },
+            "next": "kom",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าจริงจัง) สามมื้อ",
+                "en": "(nods gravely) Three times a day."
+              },
+              "who": "ally-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rig": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-minding",
+            "label": {
+              "th": "ฉันแค่มาเฝ้าแทน เพิ่งเห็นเหมือนกัน",
+              "en": "I’m only minding it. I’ve just noticed, too"
+            },
+            "next": "kom",
+            "reply": {
+              "say": {
+                "th": "(ลดแว่นลง) ...ปีที่เจ็ดแล้วครับ คุณเป็นคนแรกที่ไม่แก้ตัว อีกสิบดอก",
+                "en": "(lowers his glasses) ...I’ve been coming for seven years. You’re the first not to make excuses. Ten more, please."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bear",
+          "asset": "prop.teddy",
+          "name": {
+            "th": "หมีตัวใหญ่",
+            "en": "The big bear"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 16,
+          "note": {
+            "th": "หมีสูงเมตรครึ่ง ป้ายราคาซีดไปแล้ว ที่เท้าเขียนด้วยดินสอว่า \"จองแล้ว\"",
+            "en": "It is a metre and a half tall. The price tag has faded. Under its foot somebody has written in pencil: “Reserved”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "kom",
+      "name": {
+        "th": "ลูกโป่งศักดิ์สิทธิ์",
+        "en": "The holy balloons"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "(คุกเข่าหน้าซุ้ม พนมมือ) โอ้โห... ปาไม่แตก! ของขลัง!",
+            "en": "(on his knees before the stall, hands together) Oh, my... They can’t be popped! They’re blessed!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกโป่งสีแดงโดนสามที ไม่แตก สีเขียวโดนสอง ไม่แตก สาม-สอง! (เขียนลงแขน)",
+            "en": "Red was hit three times, and held. Green was hit twice, and held. Thirty-two! (writes it on his arm)"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในห้านาที มีคนมาไหว้ลูกโป่งยี่สิบสองคน มีคนวางน้ำแดงให้หนึ่งขวด ลูกโป่งสีฟ้าได้พวงมาลัย",
+            "en": "Within five minutes twenty-two people have come to pray to the balloons. Somebody has left a bottle of red soda. The blue one has been given a garland."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "petals",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงคมยื่นธูปให้คุณ",
+          "en": "Uncle Kom hands you a stick of incense."
+        },
+        "options": [
+          {
+            "id": "holy-yes",
+            "label": {
+              "th": "(รับธูป) ขอได้ข้อเดียว ห้ามเกาลูกโป่ง",
+              "en": "(takes it) One wish each. And no scratching the balloons"
+            },
+            "next": "mind",
+            "reply": {
+              "say": {
+                "th": "(พิมพ์ในกลุ่มหมู่บ้าน) \"ปลุกเสกโดยเด็กเฝ้าซุ้ม\" ส่งแล้ว!",
+                "en": "(types to the village chat) “Blessed by the stall-keeper”. Sent!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "holy-no",
+            "label": {
+              "th": "ลุง ลูกโป่งธรรมดา ลูกดอกมันทู่",
+              "en": "Uncle, the balloons are ordinary. The darts are blunt"
+            },
+            "next": "mind",
+            "reply": {
+              "say": {
+                "th": "(ลดมือลง) ...ใครทำให้มันทู่ล่ะ ของทู่เองมันไม่กลมขนาดนี้นะ",
+                "en": "(lowers his hands) ...Who made them so? Things don’t wear down as round as that by themselves."
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "ask-years",
+            "label": {
+              "th": "ลุงมางานวัดทุกปี เคยเห็นใครชนะไหม",
+              "en": "You come every year. Have you ever seen anybody win?"
+            },
+            "next": "mind",
+            "reply": {
+              "say": {
+                "th": "ไม่เคย แต่เห็นน้าแจ๋วแอบเอาหมีตัวเล็กให้เด็กปีละตัว คืนเดียวกันทุกปี คืนนี้แหละ",
+                "en": "Never. But once a year I’ve seen Jaew slip a child a small bear. Always on the same night. This one."
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mind",
+      "name": {
+        "th": "ซุ้มข้างๆ แหลมกว่า",
+        "en": "The stall next door is sharper"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ไง ซุ้มไม่แตก ไม้ลูกชิ้นฉันยังแหลมกว่าลูกดอกพวกเธออีก",
+            "en": "Well, well. The stall that never pops. My skewers are sharper than your darts."
+          },
+          "who": "gossip-mind",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลวงพี่กำลังจะประกาศประกวดซุ้มซื่อสัตย์ เธอไม่รอดหรอก (เลื่อนไม้แหลมมาหนึ่งไม้) ...เว้นแต่จะมีตัวช่วย",
+            "en": "The monk’s about to announce a contest, for the most honest stall. You’re finished. (pushes a skewer towards you) ...Unless you had a little help."
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "tense",
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังร้านเธอมีเด็กผู้หญิงคนหนึ่งนั่งบนลังน้ำแข็ง กินลูกชิ้นไม้ที่สี่ ตาจ้องอยู่ที่ซุ้มคุณ ไม่กะพริบ",
+            "en": "Behind her stall a girl is sitting on an ice box, eating her fourth stick of meatballs. Her eyes are on your stall. She does not blink."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม้ลูกชิ้นแหลมเปี๊ยบ วาวอยู่ใต้หลอดไฟ",
+          "en": "The skewer gleams under the lamp."
+        },
+        "options": [
+          {
+            "id": "who-girl",
+            "label": {
+              "th": "เด็กคนนั้นใคร",
+              "en": "Who’s that girl?"
+            },
+            "next": "customers",
+            "reply": {
+              "say": {
+                "th": "(เบาเสียงลงทันที) ...ลูกค้าประจำ ปีละคืน อย่าไปยุ่งกับเขา",
+                "en": "(at once more quietly) ...A regular. One night a year. Leave her be."
+              },
+              "who": "gossip-mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "why-help",
+            "label": {
+              "th": "เกลียดน้าแจ๋วไม่ใช่เหรอ ช่วยทำไม",
+              "en": "I thought you hated Jaew. Why help?"
+            },
+            "next": "customers",
+            "reply": {
+              "say": {
+                "th": "ฉันเกลียดเขา คนอื่นห้ามเกลียด",
+                "en": "I do. Nobody else is allowed to."
+              },
+              "who": "gossip-mind",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "why": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "no-need",
+            "label": {
+              "th": "ซุ้มเราชนะด้วยรอยยิ้ม",
+              "en": "We win with a smile"
+            },
+            "next": "customers",
+            "reply": {
+              "say": {
+                "th": "(มองคุณยิ้ม) ...เอาไม้ไปเถอะ",
+                "en": "(looks at your smile) ...Take the skewer."
+              },
+              "who": "gossip-mind",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "rig": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "gossip-mind",
+          "believed": {
+            "next": "customers",
+            "reply": {
+              "say": {
+                "th": "(ห่อลูกชิ้นให้คุณหนึ่งไม้) ...ถ้าเด็กนั่นเดินไปหา อย่าให้เขาปานะ เขาไม่ชอบซุ้มนั้น",
+                "en": "(wraps up a stick for you) ...If that girl comes over, don’t make her throw. She doesn’t like your stall."
+              },
+              "who": "gossip-mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3
+            }
+          },
+          "doubted": {
+            "next": "customers",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนน้าแจ๋วไม่มีผิด แปลว่าปิดอะไรอยู่",
+                "en": "You sound just like Jaew. So you’re hiding something."
+              },
+              "who": "gossip-mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 2
+            }
+          }
+        }
+      },
+      "deals": [
+        {
+          "id": "skewer-deal",
+          "who": "gossip-mind",
+          "reply": {
+            "say": {
+              "th": "อย่าบอกใครว่าได้จากฉัน บอกว่าขโมยมา ฉันจะได้ดูดี",
+              "en": "Don’t say that I gave it to you. Say you stole it. It’ll look better."
+            },
+            "who": "gossip-mind",
+            "pose": "roast-laugh"
+          },
+          "gives": "skewer",
+          "change": {
+            "rig": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "name": {
+        "th": "ลูกค้ามาทีละคน",
+        "en": "One customer after another"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "คู่เดตแรก ฝ่ายหนึ่งปาพลาดสิบดอก อีกฝ่ายหัวเราะจนต้องจับแขนกัน คุณยายวัยแปดสิบปาโดนเก้า แล้วขอเบอร์ลูกโป่ง",
+            "en": "A couple on a first date. One of them misses ten times. The other laughs so much that they have to hold on to each other. A lady of eighty hits nine, and asks for the balloon’s telephone number."
+          },
+          "stage": {
+            "cut": "page",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "plop"
+              }
+            ],
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครชนะ แต่ไม่มีใครเดินหน้าบึ้งออกไปสักคน น้าแจ๋วเตรียมลูกอมไว้หนึ่งโหล ป้ายเขียนว่า \"รางวัลคนพยายาม\"",
+            "en": "Nobody wins. But nobody goes away cross. Jaew has left a jar of sweets, with a label: “For trying”."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "chill",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบสองคน ไม่มีใครแตกสักลูก (เลียอุ้งเท้า) เป็นร้านเดียวในงานที่คนแพ้แล้วต่อแถวใหม่",
+            "en": "Twelve customers, and not one pop. (licks a paw) It’s the only stall where people lose, and go back to the end of the queue."
+          },
+          "who": "ally-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่สิบสามในแถวคือปลัด เขาถือกระดาษแผ่นหนึ่ง พับสี่ทบ",
+            "en": "The thirteenth in the queue is the deputy. He has a sheet of paper, folded in four."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "music": "tense",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณยายกลับมาอีกแล้ว เธออยากได้ลูกอม ไม่ใช่หมี",
+          "en": "The old lady is back again. It’s the sweets she wants, not a bear."
+        },
+        "options": [
+          {
+            "id": "sweet-two",
+            "label": {
+              "th": "(ให้ลูกอมสองเม็ด) รางวัลคนพยายามมาก",
+              "en": "(gives her two) For trying very hard"
+            },
+            "next": "form",
+            "reply": {
+              "say": {
+                "th": "เธอจับแก้มคุณ \"ร้านนี้โกงได้น่ารักที่สุดในงาน\"",
+                "en": "She pats your cheek. “This is the nicest swindle at the fair.”"
+              }
+            },
+            "change": {
+              "why": 1,
+              "rig": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "close-early",
+            "label": {
+              "th": "(กระซิบ) ปิดร้านหนีก่อนถึงปลัดดีไหม",
+              "en": "(whispers) Shall we close before we get to him?"
+            },
+            "next": "form",
+            "reply": {
+              "say": {
+                "th": "เขาเป็นคนออกใบอนุญาตปิดร้าน",
+                "en": "He’s the one who signs the permit to close."
+              },
+              "who": "ally-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "dodge"
+          },
+          {
+            "id": "why-happy",
+            "label": {
+              "th": "ทำไมคนแพ้ถึงยิ้ม",
+              "en": "Why are the losers smiling?"
+            },
+            "next": "form",
+            "reply": {
+              "say": {
+                "th": "เพราะไม่มีใครเจ็บมั้ง ...เอ๊ะ (หูกระดิก)",
+                "en": "Because nobody gets hurt, I suppose. ...Hang on. (her ears twitch)"
+              },
+              "who": "ally-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sweets",
+          "asset": "prop.chocolate-box",
+          "name": {
+            "th": "ลูกอมรางวัลคนพยายาม",
+            "en": "Sweets for trying"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รสมะขาม ดมแล้วน้ำลายไหล ก้นโหลมีรูปถ่ายโพลารอยด์ เด็กห้าขวบมือพันผ้า ยิ้มแป้น กอดหมีตัวเล็กตัวที่หนึ่ง",
+            "en": "Tamarind. The smell makes your mouth water. At the bottom of the jar is a snapshot: a girl of five with a bandaged hand and a huge smile, hugging a small bear"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "name": {
+        "th": "แบบฟอร์ม 27",
+        "en": "Form 27"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "(วางกระดาษแผ่นหนึ่ง) แบบฟอร์ม 27 การตรวจอุปกรณ์ปลายแหลม ขอทดสอบกับกระดาษครับ",
+            "en": "(puts down a sheet of paper) Form 27: inspection of pointed equipment. I shall test one on the paper."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขากดลูกดอกลงบนกระดาษสุดแรง กระดาษไม่ขาด แต่โต๊ะบุ๋ม",
+            "en": "He presses the dart down with all his might. The paper does not tear. The table has a dent."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "stamp"
+              }
+            ],
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "bang",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "who": "gossip-mind",
+          "say": {
+            "th": "หน้าร้านยังอ้างเสียงใสว่า \"{lie}\" แต่ตอนนี้ปลัดยื่นแบบฟอร์ม 27 มาตรวจสอบถึงซุ้มแล้ว!",
+            "en": "At the booth you claimed \"{lie}\", and now the deputy pulled out inspection Form 27!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้โกรธครับ ผมแค่อยากรู้ว่า... (หยุด มองหมีตัวใหญ่) ผมต้องปาอีกกี่ปี",
+            "en": "I’m not angry. I would only like to know... (stops, and looks at the big bear) How many more years I have to throw."
+          },
+          "who": "officer-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ช่อง \"คำชี้แจงของผู้ดูแลซุ้ม\" ว่างอยู่ เขายื่นปากกาให้",
+          "en": "“Explanation by the stall-keeper” is blank. He holds out the pen."
+        },
+        "options": [
+          {
+            "id": "safety",
+            "label": {
+              "th": "ทู่เพื่อความปลอดภัย",
+              "en": "They’re blunt for safety"
+            },
+            "next": "girl",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนาน) ...ความปลอดภัยของใครครับ",
+                "en": "(after a long silence) ...Whose?"
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3,
+              "rig": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "bear-who",
+            "label": {
+              "th": "หมีตัวนั้น อยากได้ไปให้ใคร",
+              "en": "Who’s the bear for?"
+            },
+            "next": "girl",
+            "reply": {
+              "say": {
+                "th": "ช่องนั้นไม่มีในแบบฟอร์มครับ ...ลูกสาว เจอกันปีละคืน",
+                "en": "There is no box for that. ...My daughter. I see her one night a year."
+              },
+              "who": "officer-somchai",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "why": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "blame-wind",
+            "label": {
+              "th": "ลมวัดแรง ลูกดอกมันตกใจ",
+              "en": "It’s the wind. It startles the darts"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ในซุ้มไม่มีลมครับ",
+                "en": "There is no wind in here."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "officer-somchai",
+          "believed": {
+            "next": "girl",
+            "reply": {
+              "say": {
+                "th": "(พับแบบฟอร์ม) ...ผมจะยังไม่ยื่นครับ ขออีกสิบดอก",
+                "en": "(folds the form up) ...I shan’t hand it in yet. Ten more darts, please."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 2
+            }
+          },
+          "doubted": {
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "คำชี้แจงนี้ขัดกับโต๊ะครับ ผมจะกลับมาพร้อมไม้บรรทัด",
+                "en": "Your explanation contradicts the table. I shall return with a ruler."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "under",
+      "name": {
+        "th": "ใต้เคาน์เตอร์",
+        "en": "Under the counter"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "(มุดลงไปครึ่งตัว) น้าแจ๋วไม่เคยให้ดูตรงนี้ ...เจอแล้ว! ตะไบ! หลักฐานมัดตัว!",
+            "en": "(with half of her under the counter) Auntie never lets me look down here. ...Got it! A file! That proves it!"
+          },
+          "who": "ally-somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "ally-somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตะไบเก่าพันด้ามด้วยพลาสเตอร์เด็ก ลายกระต่าย ข้างกันมีกล่องลูกดอกแหลมกริบหนึ่งกล่อง ฝากล่องปิดด้วยเทปเจ็ดชั้น",
+            "en": "The handle of the old file is wrapped in a child’s plaster, with rabbits on it. Next to it is a box of darts, as sharp as needles. It has been taped shut, seven layers thick."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขามีของแหลมอยู่แล้ว ...แต่เลือกนั่งตะไบทีละดอกเนี่ยนะ",
+            "en": "So she had sharp ones. ...And she sat down and filed the others round, one by one?"
+          },
+          "who": "ally-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนโกงไม่พันด้ามตะไบด้วยพลาสเตอร์กระต่าย",
+          "en": "Cheats do not use plasters with rabbits."
+        },
+        "options": [
+          {
+            "id": "call-jaew",
+            "label": {
+              "th": "โทรหาน้าแจ๋วเลย",
+              "en": "Let’s ring her"
+            },
+            "next": "girl",
+            "reply": {
+              "say": {
+                "th": "(ฟังสาย) ...เขาบอกว่า \"ถ้าปลัดถาม บอกว่าฉันโกง\" แล้ววางเลย",
+                "en": "(listens) ...She says: “If the deputy asks, tell him I cheat.” Then she hung up."
+              },
+              "who": "ally-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "use-sharp",
+            "label": {
+              "th": "เอากล่องแหลมมาใช้เลยไหม",
+              "en": "Why not use the sharp ones?"
+            },
+            "next": "girl",
+            "reply": {
+              "say": {
+                "th": "(มองเทปเจ็ดชั้น) ...คนเราไม่พันเทปเจ็ดชั้นเล่นๆ หรอก",
+                "en": "(looks at the tape) ...Nobody uses seven layers for fun."
+              },
+              "who": "ally-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 1,
+              "why": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "hide-file",
+            "label": {
+              "th": "(ซ่อนตะไบในหมี) ไม่เห็น ไม่รู้",
+              "en": "(hides the file in a bear) Never saw it"
+            },
+            "next": "girl",
+            "reply": {
+              "say": {
+                "th": "หมีครางแกร๊กเลย",
+                "en": "The bear clanked."
+              },
+              "who": "ally-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดบัญชีน้าแจ๋ว",
+            "en": "Jaew’s account book"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าเดียวกันทุกปี \"หมีเล็ก 1 ตัว ให้ลูกปลัด บอกว่าพ่อปาได้\" เจ็ดปี เจ็ดบรรทัด บรรทัดแรกมีต่อ \"เด็กเย็บสามเข็ม พ่อยังไม่รู้ว่าดอกของใคร อย่าให้รู้\"",
+            "en": "The same line each year: “1 small bear, for the deputy’s girl. Told her Dad won it.” Seven years. The first goes on: “Three stitches. He doesn’t know whose dart it was. He mustn’t”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "girl",
+      "name": {
+        "th": "เด็กที่ไม่ปา",
+        "en": "The girl who will not throw"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ปาครั้งละเท่าไหร่",
+            "en": "How much is a throw?"
+          },
+          "who": "pim",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "pim",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอไม่มองลูกโป่งเลย เธอมองพื้นตรงหน้าซุ้ม ตรงที่มีคนยืนประจำ",
+            "en": "She does not look at the balloons. She looks at the ground in front of your stall, where somebody always stands."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบบาท อยากลองไหม",
+            "en": "Ten baht. Do you want a go?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปล่า จะจ้างให้ปิดร้าน (วางเหรียญเป็นตั้ง) เท่าไหร่เขาถึงจะเลิกปา",
+            "en": "No. I want to pay you to close. (puts down a stack of coins) How much, so that he stops?"
+          },
+          "who": "pim",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนฝ่ามือเธอมีรอยแผลเป็นเล็กๆ รูปพระจันทร์เสี้ยว",
+            "en": "There is a small scar on her palm, shaped like a new moon."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "idea",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหรียญทั้งหมดสามสิบเจ็ดบาท",
+          "en": "It comes to thirty-seven baht."
+        },
+        "options": [
+          {
+            "id": "who-is-he",
+            "label": {
+              "th": "\"เขา\" คือใคร",
+              "en": "Who’s “he”?"
+            },
+            "next": "loud",
+            "reply": {
+              "say": {
+                "th": "พ่อ (เตะลังน้ำแข็ง) มาหาปีละคืน แล้วก็ยืนตรงนั้นทั้งคืน",
+                "en": "My dad. (kicks a crate) I come once a year. And he stands there all night."
+              },
+              "who": "pim",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "why": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "he-wants",
+            "label": {
+              "th": "เขาอยากได้หมีให้เธอนะ",
+              "en": "He’s trying to win you the bear"
+            },
+            "next": "loud",
+            "reply": {
+              "say": {
+                "th": "หนูอายุสิบสองแล้ว! ...ที่บ้านมีหมีเจ็ดตัว ชื่อ \"พ่อหนึ่ง\" ถึง \"พ่อเจ็ด\" ไม่มีตัวไหนพูดสักคำ",
+                "en": "I’m TWELVE! ...I’ve got seven at home. They’re called Dad One to Dad Seven. They don’t talk much."
+              },
+              "who": "pim",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "scar",
+            "label": {
+              "th": "มือไปโดนอะไรมา",
+              "en": "What happened to your hand?"
+            },
+            "next": "loud",
+            "reply": {
+              "say": {
+                "th": "ตอนห้าขวบ วิ่งเก็บลูกโป่ง ลูกดอกเด้งมาโดน น้าแจ๋วบอกทุกคนว่ามีดตกใส่ ให้หนูช่วยปิดด้วย",
+                "en": "I was five. I ran for a balloon, and a dart bounced. Auntie Jaew told everybody that it was a knife. She asked me to keep it quiet."
+              },
+              "who": "pim",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["book"]
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "take-money",
+            "label": {
+              "th": "(ดันเหรียญคืน) ซุ้มนี้ไม่รับเหรียญเด็ก",
+              "en": "(pushes the coins back) We don’t take children’s money"
+            },
+            "next": "loud",
+            "reply": {
+              "say": {
+                "th": "งั้นซุ้มนี้ก็ซื่อสัตย์นะ ...นิดนึง",
+                "en": "So you’re honest, then. ...A bit."
+              },
+              "who": "pim",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loud",
+      "name": {
+        "th": "ประกาศจากลำโพง",
+        "en": "From the loudspeaker"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "(ทุกลำโพงในวัด) เจริญพร อีกครึ่งชั่วโมง ประกวดซุ้มซื่อสัตย์ที่สุด บนเวทีลูกทุ่ง ซุ้มแรก... ซุ้มปาลูกโป่งจ้ะ",
+            "en": "(from every loudspeaker) Good evening. In half an hour we’ll choose the most honest stall, on the main stage. First of all... the dart stall."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "chime"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "calm",
+              "through": "radio",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกโป่งศักดิ์สิทธิ์ขึ้นเวที!! (ถ่ายรูปแขนตัวเอง)",
+            "en": "The holy balloons are going on stage! (takes a photo of his arm)"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "gossip-uncle-kom",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 108,
+                    "y": 6,
+                    "size": 82
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 78,
+                    "y": 9,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.7,
+                    "x": 73,
+                    "y": 6,
+                    "size": 94
+                  },
+                  {
+                    "at": 1,
+                    "x": 75,
+                    "y": 6,
+                    "size": 90
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ซุ้มยิงปืนรีบเปลี่ยนเป้า ซุ้มสอยดาวรีบใส่รางวัลเพิ่ม ซุ้มตักปลารีบเปลี่ยนที่ตักกระดาษ ทั้งงานวัดซื่อสัตย์ขึ้นสามเท่าในสิบวินาที",
+            "en": "The shooting gallery straightens its rifles. The lucky dip puts some prizes in. The goldfish stall changes its paper nets. In ten seconds the entire fair has grown three times more honest."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณมีเวลาสามสิบนาที ลูกดอกทู่สี่สิบดอก และลูกโป่งใส่พวงมาลัยหนึ่งลูก",
+          "en": "You have half an hour, forty blunt darts, and a balloon with a garland."
+        },
+        "options": [
+          {
+            "id": "to-monk",
+            "label": {
+              "th": "ไปคุยกับหลวงพี่ก่อน",
+              "en": "I’ll go and see the monk"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "ระวังนะ เขาถามคำถามเดียว แล้วคนก็สารภาพหมดเลย",
+                "en": "Be careful. He asks one question, and people confess everything."
+              },
+              "who": "ally-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "to-wheel",
+            "label": {
+              "th": "พิมหายไปไหนแล้ว",
+              "en": "Where has Pim gone?"
+            },
+            "next": "wheel",
+            "reply": {
+              "say": {
+                "th": "(ดมกลิ่น) ลูกชิ้นไม้ที่ห้า ...ทางชิงช้าสวรรค์",
+                "en": "(sniffs the air) Fifth stick of meatballs. ...Over by the big wheel."
+              },
+              "who": "ally-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "rehearse",
+            "label": {
+              "th": "ซ้อมยิ้ม",
+              "en": "I’ll practise my smile"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "ซ้อมคำแก้ตัวดีกว่า",
+                "en": "Practise your excuses."
+              },
+              "who": "ally-somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "monk",
+      "name": {
+        "th": "หลังตู้ลำโพง",
+        "en": "Behind the loudspeakers"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "(ม้วนสายไฟ ไม่หันมา) ลูกดอกทู่ มาคุยเรื่องนั้นใช่ไหมจ๊ะ",
+            "en": "(coiling a cable, without turning round) It’s about the blunt darts, isn’t it?"
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลวงพี่รู้อยู่แล้ว แล้วเรียกเราขึ้นเวทีทำไม",
+            "en": "You knew. Then why call us up on stage?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวทีเป็นที่เดียวในงาน ที่คนพูดแล้วคนอีกฝั่งวัดได้ยินจ้ะ",
+            "en": "The stage is the only place here where you can be heard on the other side of the temple."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คำถามเดียวจ้ะ ...ถ้าลูกโป่งแตกตั้งแต่ดอกแรก ปลัดเขาจะไปไหนต่อ",
+            "en": "Only one question. ...If the very first balloon had popped, where would the deputy have gone then?"
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลวงพี่ยิ้ม แล้วรอ เขารอเก่งมาก",
+          "en": "He smiles, and waits. He is very good at it."
+        },
+        "options": [
+          {
+            "id": "to-her",
+            "label": {
+              "th": "...ก็ต้องไปหาลูกเขา โดยไม่มีข้ออ้าง",
+              "en": "...To his daughter. With nothing to hide behind"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า) คนเราปาลูกโป่งกันคนละแบบจ้ะ",
+                "en": "(nods) We’ve all got our own way of throwing darts."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 5
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "home",
+            "label": {
+              "th": "กลับบ้านมั้ง",
+              "en": "Home, I suppose"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "บ้านเขามีเก้าอี้ตัวเดียวจ้ะ",
+                "en": "There’s only one chair in it."
+              },
+              "who": "monk-pi-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 2
+            },
+            "tone": "dodge"
+          },
+          {
+            "id": "confess",
+            "label": {
+              "th": "ฉันโกหกลูกค้าไปสิบสองคนแล้ว",
+              "en": "I’ve lied to twelve customers so far"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "สิบสามจ้ะ ลุงคมเอาธูปมาให้อาตมาด้วย",
+                "en": "Thirteen. Uncle Kom has brought me incense, too."
+              },
+              "who": "monk-pi-tum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rig": 1,
+              "why": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheel",
+      "name": {
+        "th": "ใต้ชิงช้าสวรรค์",
+        "en": "Under the big wheel"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "พิมนั่งอยู่ตรงรั้ว ในมือมีตั๋วชิงช้าสวรรค์สองใบ เก่าจนตัวหนังสือเกือบหาย วันที่บนตั๋วคือหกปีก่อน",
+            "en": "Pim is sitting on the fence. She has two tickets for the wheel in her hand. They are so old that you can hardly read them. The date on them is six years ago."
+          },
+          "stage": {
+            "cut": "iris",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "pim",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่หันมา) ปีแรกที่มา น้าแจ๋วยื่นหมีให้ บอกว่าพ่อปาได้ตอนหนูไม่ทันมอง ...หนูมองอยู่ตลอดเลย",
+            "en": "(without turning round) That first year Auntie Jaew gave me a bear. She said Dad had won it when I wasn’t looking. ...I never stopped looking."
+          },
+          "who": "pim",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซื้อไว้ตอนหกขวบ บอกตัวเองว่าถ้าเขาปาเสร็จ จะชวน",
+            "en": "I bought them when I was six. I said to myself: when he’s finished throwing, I’ll ask him."
+          },
+          "who": "pim",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "sad",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังไม่เสร็จเลย",
+            "en": "...He’s still not finished."
+          },
+          "who": "pim",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชิงช้าสวรรค์หมุนช้าๆ เบาะคู่ว่างผ่านไปทีละเบาะ รถเที่ยวสุดท้ายของเธอออกห้าทุ่มสี่สิบ",
+          "en": "The wheel turns slowly. One empty seat for two goes by, and another. Her last bus is at 11:40."
+        },
+        "options": [
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "ทำไมไม่บอกเขาตรงๆ",
+              "en": "Why don’t you just tell him?"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "เขาตั้งใจมากเลย เห็นไหม ...ถ้าบอกว่าไม่อยากได้หมี เจ็ดปีของเขาก็หายไปเลยสิ",
+                "en": "Look how hard he’s trying. ...If I said that I never wanted the bear, he’d have wasted seven years."
+              },
+              "who": "pim",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "why": 5
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "still-valid",
+            "label": {
+              "th": "(ดูตั๋ว) ยังใช้ได้นะ ไม่ได้เขียนวันหมดอายุ",
+              "en": "(looks at the tickets) They’re still good. There’s no end date on them"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "(รีบเก็บใส่กระเป๋า) ...จริงเหรอ",
+                "en": "(quickly puts them away) ...Really?"
+              },
+              "who": "pim",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ride-me",
+            "label": {
+              "th": "ฉันนั่งด้วยก็ได้",
+              "en": "I could go with you"
+            },
+            "next": "third",
+            "reply": {
+              "say": {
+                "th": "(มองคุณหัวจรดเท้า) ไม่เอา",
+                "en": "(looks you up and down) No."
+              },
+              "who": "pim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "why": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tickets",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วสองใบ",
+            "en": "The two tickets"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ด้านหลังเขียนด้วยสีเทียน \"พ่อ\" กับ \"หนู\" ตัว ห หันผิดข้าง",
+            "en": "On the backs it says in crayon “DAD” and “ME”. One of the letters is the wrong way round"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "name": {
+        "th": "ดอกที่หนึ่งร้อยสี่สิบ",
+        "en": "Dart number one hundred and forty"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ปลัดสมชายยังยืนอยู่ที่เดิม ถอดแว่น พับแขนเสื้อ ข้างเท้าเขามีรอยรองเท้าคู่หนึ่ง ลึกลงไปในพื้น เจ็ดปี จุดเดียวกัน",
+            "en": "The deputy still stands in the same place, his glasses off and his sleeves rolled up. There are two dents in the ground, where his shoes go. Seven years, on the same spot."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "sad",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีแรก ผมสัญญากับลูกไว้ว่าจะเอาหมีตัวใหญ่ให้ แล้วผมก็... ไม่ได้รักษาสัญญาอะไรกับเขาอีกหลายเรื่อง",
+            "en": "That first year I promised my daughter the big bear. And after that... there were a good many promises I didn’t keep."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรื่องนี้เหลืออยู่เรื่องเดียวที่ผมยังทำได้ครับ",
+            "en": "This is the only one I still can."
+          },
+          "who": "officer-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาวางแบงก์ร้อยใบสุดท้าย เรียบเป๊ะเหมือนใบแรก",
+          "en": "He lays down his last hundred. It is as flat as the first."
+        },
+        "options": [
+          {
+            "id": "ask-her-want",
+            "label": {
+              "th": "เคยถามลูกไหม ว่ายังอยากได้หมีอยู่หรือเปล่า",
+              "en": "Have you ever asked her if she still wants it?"
+            },
+            "next": "sauce",
+            "reply": {
+              "say": {
+                "th": "(มือที่ถือลูกดอกค้าง) ...ไม่มีในแบบฟอร์มครับ",
+                "en": "(the dart stops in mid-air) ...There’s no box for that on the form."
+              },
+              "who": "officer-somchai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "why": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "refund",
+            "label": {
+              "th": "(เลื่อนแบงก์คืน) รอบนี้ฟรี",
+              "en": "(slides the note back) This one’s on the house"
+            },
+            "next": "sauce",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ครับ ถ้าได้มาฟรี ก็ไม่ใช่สัญญา",
+                "en": "No. If it’s free, it isn’t a promise."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "aim-left",
+            "label": {
+              "th": "เล็งซ้ายหน่อย ลูกนั้นอ่อนแอ",
+              "en": "Aim left. That one looks weak"
+            },
+            "next": "sauce",
+            "reply": {
+              "say": {
+                "th": "(ป๊อก) ...ไม่อ่อนแอครับ",
+                "en": "(bonk) ...It isn’t."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "bluff"
+          }
+        ],
+        "say": {
+          "to": "officer-somchai",
+          "believed": {
+            "next": "sauce",
+            "reply": {
+              "say": {
+                "th": "(วางลูกดอกลงหนึ่งดอก แค่ดอกเดียว) ...เขาอยู่แถวนี้ไหมครับ",
+                "en": "(puts down a dart, but only one) ...Is she somewhere near?"
+              },
+              "who": "officer-somchai",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "why": 4
+            }
+          },
+          "doubted": {
+            "next": "sauce",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ แต่ผมไม่มีเวลาคุย เหลืออีกเก้าดอก",
+                "en": "Thank you. But I haven’t time to talk. I’ve got nine left."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sauce",
+      "name": {
+        "th": "เด็กสิบสองชอบกินอะไร",
+        "en": "What do twelve-year-olds eat?"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "(ที่ร้านลูกชิ้น) ขอโทษครับ เด็กสิบสองขวบ... ชอบกินอะไรครับ",
+            "en": "(at the meatball stall) Excuse me. What do girls of twelve... like to eat?"
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองลังน้ำแข็งข้างหลัง ที่มีรองเท้าผ้าใบคู่เล็กโผล่ออกมา) ...ลูกชิ้นเอ็น ไม่เอาน้ำจิ้ม ห้าไม้",
+            "en": "(glances at the ice box behind her; two small sneakers are sticking out) ...Beef tendon balls. No sauce. Five sticks."
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ละเอียดจังครับ (จด) \"ไม่เอาน้ำจิ้ม\" ...ปีที่แล้วผมซื้อน้ำจิ้มไปให้เขาสองถุง",
+            "en": "That’s very exact. (writes) “No sauce.” ...Last year I bought her two bags of it."
+          },
+          "who": "officer-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังลังน้ำแข็ง มีคนกลั้นหัวเราะ หรือกลั้นอย่างอื่น ฟังไม่ออก",
+            "en": "Behind the ice box somebody is holding back a laugh, or something else. You can’t tell."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห่างกันแค่ลังน้ำแข็งหนึ่งใบ",
+          "en": "There is only an ice box between them."
+        },
+        "options": [
+          {
+            "id": "cough",
+            "label": {
+              "th": "(ไอ) แค่กๆ ลังนั่นสวยดีนะ ปลัด",
+              "en": "(coughs) Nice ice box, that, isn’t it?"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "ลังถูกต้องตามมาตรฐานครับ (เดินกลับไปที่ซุ้ม)",
+                "en": "It meets the standard. (goes back to your stall)"
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "why": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-order",
+            "label": {
+              "th": "(รับห่อลูกชิ้น) เดี๋ยวฉันเอาไปให้เขาเอง หรือปลัดจะเอาไปเอง",
+              "en": "(takes the parcel) Shall I give it to her? Or will you?"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "(ยื่นมือมา แล้วหดกลับ) ...ให้หมีก่อนดีกว่าครับ ผมจะได้มีอะไรพูด",
+                "en": "(reaches out, and draws back) ...I’d better have the bear first. Then I’ll have something to say."
+              },
+              "who": "officer-somchai",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "why": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "buy-one",
+            "label": {
+              "th": "ฉันเอาไม้นึง น้ำจิ้มเยอะๆ",
+              "en": "One for me. Lots of sauce"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "ของเธอคิดเงิน",
+                "en": "You pay."
+              },
+              "who": "gossip-mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "icebox",
+          "asset": "prop.fridge",
+          "name": {
+            "th": "ลังน้ำแข็ง",
+            "en": "The ice box"
+          },
+          "x": 79,
+          "y": 90,
+          "size": 16,
+          "note": {
+            "th": "แนบหูฟัง ได้ยินเสียงเคี้ยวลูกชิ้นช้าลงเรื่อยๆ แล้วหยุด ตอนที่เขาพูดว่า \"น้ำจิ้มสองถุง\"",
+            "en": "You put your ear to it. Somebody is chewing, more and more slowly. At “two bags of it” the chewing stops"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "backstage",
+      "name": {
+        "th": "ข้างเวทีลูกทุ่ง",
+        "en": "Beside the stage"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) แผนเอ ยิ้ม แผนบี ฉันแกล้งเป็นลม แผนซี เผาซุ้ม",
+            "en": "(whispers) Plan A: smile. Plan B: I faint. Plan C: we burn the stall down."
+          },
+          "who": "ally-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            },
+            "card": {
+              "th": "สามทุ่มครึ่ง",
+              "en": "9:30 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนเวทีมีแผงลูกโป่งห้าสิบลูก ไฟส่องสว่างจ้า คนดูสี่ร้อย ปลัดนั่งแถวหน้าในฐานะกรรมการ พิมนั่งหลังสุด บนลังน้ำแข็ง",
+            "en": "On the stage are fifty balloons under bright lights. Four hundred people are watching. The deputy sits in the front row, as judge. Pim sits right at the back, on her ice box."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "beams",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นหน้าเข้ามา) ถ้าน้าแจ๋วแพ้ ใครจะให้ฉันด่าทุกปีล่ะ ...สู้ๆ",
+            "en": "(pokes her head in) If Jaew loses, who will I shout at next year? ...Good luck."
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือหนึ่งนาที",
+          "en": "One minute to go."
+        },
+        "options": [
+          {
+            "id": "give-book",
+            "label": {
+              "th": "(ลงไปหาปลัด ยื่นสมุดของน้าแจ๋วให้) อ่านหน้านี้ ก่อนฉันขึ้น",
+              "en": "(goes down to the deputy with Jaew’s account book) Read this page before I go on"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(อ่าน ถอดแว่น อ่านอีกรอบ) ...ดอกของผม",
+                "en": "(reads, takes his glasses off, and reads it again) ...It was my dart."
+              },
+              "who": "officer-somchai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "why": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["book"]
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "breathe",
+            "label": {
+              "th": "(หายใจลึก) แผนเอ",
+              "en": "(takes a deep breath) Plan A"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "นั่นมันหน้ากลัว ไม่ใช่หน้ายิ้ม",
+                "en": "That’s not a smile. That’s fear."
+              },
+              "who": "ally-somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "plan-c",
+            "label": {
+              "th": "แผนซีต้องใช้ไม้ขีดกี่ก้าน",
+              "en": "How many matches do we need for plan C?"
+            },
+            "next": "stage",
+            "reply": {
+              "say": {
+                "th": "(ยื่นให้หนึ่งกล่อง) ...เธอพูดเล่นใช่ไหม",
+                "en": "(hands you a box) ...You are joking, aren’t you?"
+              },
+              "who": "ally-somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "rig": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage",
+      "name": {
+        "th": "ซุ้มซื่อสัตย์ที่สุด",
+        "en": "The most honest stall"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอเชิญสาธิตจ้ะ ปาหนึ่งดอก ให้แตกหนึ่งลูก",
+            "en": "Please show us. One dart, one balloon."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "epic",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป๊อก ลูกดอกเด้งกลับมา กลิ้งไปหยุดที่ปลายรองเท้าปลัด สี่ร้อยคนกลั้นหายใจ ลูกโป่งที่ใส่พวงมาลัยแกว่งเบาๆ",
+            "en": "Bonk. The dart bounces off, rolls away and stops at the tip of the deputy’s shoe. Four hundred people hold their breath. The balloon with the garland sways a little."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "plop"
+              }
+            ],
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบลูกดอกขึ้น เดินขึ้นเวที) ...ขอผมปาอีกหนึ่งดอกครับ ดอกสุดท้าย",
+            "en": "(picks it up, and comes up on the stage) ...Let me have one more throw. The last."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังสุดของลาน พิมลุกขึ้นยืน มองนาฬิกา แล้วก็นั่งลง",
+            "en": "At the very back Pim gets up, looks at the clock, and sits down again."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลูกดอกอยู่ในมือเขา ไมค์อยู่ในมือคุณ",
+          "en": "He has the dart. You have the microphone."
+        },
+        "options": [
+          {
+            "id": "tell-tickets",
+            "label": {
+              "th": "ปลัด เธอไม่เคยอยากได้หมี เธอมีตั๋วสองใบ เก็บไว้หกปี ใบนึงเขียนว่า \"พ่อ\"",
+              "en": "She never wanted the bear. She’s had two tickets for six years. One says “Dad”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ลูกดอกหลุดจากมือ) ...",
+                "en": "(the dart falls out of his hand) ..."
+              },
+              "who": "officer-somchai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "why": 5
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "why",
+                  "min": 1
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "say-blunt",
+            "label": {
+              "th": "(ออกไมค์) ลูกดอกซุ้มนี้ทู่ทุกดอก ไม่มีใครเคยชนะ คืนเงินทุกคน",
+              "en": "(into the mic) Our darts are all blunt. Nobody has ever won. You can have your money back"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สี่ร้อยคนเงียบ แล้วเด็กคนหนึ่งตะโกนว่า \"รู้อยู่แล้ว! สนุกดี!\"",
+                "en": "Four hundred people are silent. Then a small boy shouts: “We KNOW! It’s fun!”"
+              }
+            },
+            "change": {
+              "rig": -2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "pop-it",
+            "label": {
+              "th": "(แอบจิ้มลูกโป่งด้วยไม้ลูกชิ้น ตอนเขาปา)",
+              "en": "(as he throws, pokes a balloon from behind with the skewer)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ปัง!",
+                "en": "BANG!"
+              }
+            },
+            "change": {
+              "rig": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "rig",
+                  "min": 1
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "one-more",
+            "label": {
+              "th": "เอาเลย อีกดอก",
+              "en": "Go on. One more"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณครับ (ป๊อก) อีกดอกครับ",
+                "en": "...Thank you. (bonk) One more, please."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "rig": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "items": [
+    {
+      "id": "skewer",
+      "asset": "prop.tweezers",
+      "name": {
+        "th": "ไม้ลูกชิ้นของมายด์",
+        "en": "Mind’s skewer"
+      },
+      "note": {
+        "th": "แหลมกว่าลูกดอกทุกดอกในซุ้ม และยังมีกลิ่นน้ำจิ้ม",
+        "en": "Sharper than any dart in your stall. It still smells of chilli sauce"
+      }
+    }
+  ],
+  "cover": {
+    "who": "officer-somchai",
+    "backdrop": "backdrop.temple-fair"
+  },
+  "follows": {
+    "story": "s06-temple-monk-fake-medium",
+    "title": {
+      "th": "ร่างทรงจำเป็นกับหลวงพี่สายไอที",
+      "en": "The Accidental Medium"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "number-118",
+        "title": {
+          "th": "คิวที่ 118",
+          "en": "Number 118"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งปีผ่านไป งานวัดกลับมา ร้านกล้วยทอดของป้าน้อยแจกคิวที่ 118 ฟรีทุกคืน สองถุง ใส่งาถุงหนึ่ง ป้าจำปาเป็นคนหยิบใส่ถุง คุณอยู่ซุ้มข้างๆ",
+              "en": "A year has passed, and the fair is back. Every night number 118 gets its bananas for free, two bags, one with sesame. Champa fills them herself. You are two stalls along."
+            },
+            "stage": {
+              "mood": "night",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "two-mats",
+        "title": {
+          "th": "กรมทรัพย์สินหาย",
+          "en": "The Department of Lost Things"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งปีผ่านไป คุณหาของหายให้คนทั้งตำบลจนไม่เหลืออะไรหาย คืนนี้เลยว่าง น้าแจ๋วจึงฝากซุ้มไว้ \"มีอย่างเดียวที่หาไม่เจอ\" เธอว่า \"คือคนชนะ\"",
+              "en": "A year has passed. You have found everything the district ever lost, so tonight you are free. That is how Jaew came to leave you her stall. “There’s one thing nobody has found here yet,” she said. “A winner.”"
+            },
+            "stage": {
+              "mood": "night",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "no-medium",
+        "title": {
+          "th": "ไม่ใช่ร่างทรง",
+          "en": "Not a Medium"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งปีผ่านไป คุณกับป้าจำปายังกินแกงส้มด้วยกันทุกวันพระ คืนนี้เธอดันหลังคุณเบาๆ \"ไปช่วยน้าแจ๋วเฝ้าซุ้มหน่อย ฟังเก่งแบบเธอ เหมาะ\"",
+              "en": "A year has passed. You and Champa still share a sour curry on every holy day. Tonight she gave you a gentle push. “Go and mind Jaew’s stall for her. You’re a good listener. It’ll suit you.”"
+            },
+            "stage": {
+              "mood": "night",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "channel-seven",
+        "title": {
+          "th": "ช่องเจ็ดเปิดทิ้งไว้",
+          "en": "Channel Seven Stays On"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งปีผ่านไป คุณทำเสียงงานวัดได้เองแล้วเกือบทุกสาย คืนนี้หลวงพี่ขอทำแทนหนึ่งคืน ให้คุณไปเฝ้าซุ้มน้าแจ๋ว หูข้างขวาคุณได้ยินใครกระแอม เหมือนเห็นด้วย",
+              "en": "A year has passed. You can plug in nearly every cable on your own. Tonight Brother Tum is taking over, so that you can mind Jaew’s stall. Somebody clears his throat in your right ear, as if he agreed."
+            },
+            "stage": {
+              "mood": "night",
+              "music": "mystery",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "swept",
+        "title": {
+          "th": "กวาดลานวัด",
+          "en": "Sweeping the Courtyard"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งปีผ่านไป คุณกวาดลานวัดครบเดือนนานแล้ว แต่ยังมากวาดอยู่ ข้างป้าจำปา ไม่มีใครสั่ง คืนนี้น้าแจ๋วเดินมาบอกว่า \"คนทำผิดแล้วไม่หนี นี่แหละที่ฉันหาอยู่\" แล้วยื่นกุญแจซุ้มให้",
+              "en": "A year has passed. Your month of sweeping is long over, but you still do it, next to Champa. Tonight Jaew walked up to you. “Somebody who did wrong and didn’t run. That’s who I need.” And she gave you the key to her stall."
+            },
+            "stage": {
+              "mood": "night",
+              "music": "quiet",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "น้าแจ๋วเจ้าของซุ้มปาลูกโป่งมีธุระด่วนคืนนี้ เธอฝากซุ้มไว้กับคุณ ให้กุญแจหนึ่งดอก แล้วพูดแค่ว่า \"ยิ้มเข้าไว้\"",
+              "en": "Jaew, who owns the dart stall, is called away tonight. She leaves it to you, with a key and two words of advice: “Keep smiling.”"
+            },
+            "stage": {
+              "mood": "night",
+              "music": "festival",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "two-tickets",
+      "title": {
+        "th": "ตั๋วสองใบ",
+        "en": "Two Tickets"
+      },
+      "text": {
+        "th": "เขาเดินลงจากเวที ผ่านคนสี่ร้อยคน ไปหยุดหน้าลังน้ำแข็ง ไม่รู้จะเอามือไว้ตรงไหน เธอยื่นตั๋วให้ใบหนึ่งโดยไม่มองหน้า คนคุมชิงช้าสวรรค์ดูวันที่ ดูเด็ก ดูพ่อ แล้วฉีกตั๋วให้เหมือนเพิ่งซื้อเมื่อกี้ เบาะคู่ลอยขึ้นไป ไม่มีหมีสักตัว",
+        "en": "He walks down from the stage, past four hundred people, and stops before the ice box. He does not know where to put his hands. Without looking at him she holds out a ticket. The man at the wheel reads the date, looks at them both, and tears it as if it were new."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(บนสุดของวง) ...สูงดีเนอะ",
+            "en": "(at the very top) ...It’s high, isn’t it?"
+          },
+          "who": "pim",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "romantic",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "pim",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อกลัวความสูงครับ",
+            "en": "I’m afraid of heights."
+          },
+          "who": "officer-somchai",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับมือเขา ข้างที่มีแผลเป็น) หนูรู้ ...อีกรอบไหม",
+            "en": "(takes his hand, with the one that has the scar) I know. ...Shall we go round again?"
+          },
+          "who": "pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["hand"],
+            "music": "romantic",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["tell-tickets"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "three-stitches",
+      "title": {
+        "th": "สามเข็ม",
+        "en": "Three Stitches"
+      },
+      "text": {
+        "th": "ปลัดเดินไปหาลูก แบมือออก เธอแบมือตาม พระจันทร์เสี้ยวเล็กๆ \"ดอกของพ่อเอง\" เขาพูด เธอบอกว่า \"รู้ตั้งแต่ห้าขวบแล้ว\" แบบฟอร์ม 27 ของคืนนั้นกรอกไว้บรรทัดเดียว ซุ้มนี้ไม่ได้โกง ซุ้มนี้รักษาความลับให้คนอื่นมาเจ็ดปี",
+        "en": "He goes to his daughter and holds out his hand. She holds out hers, with the little new moon on it. “It was my dart,” he says. “I’ve known since I was five,” says she. That night’s Form 27 has only one line: this stall did not cheat. It kept somebody’s secret for seven years."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกไม่โกรธเหรอ",
+            "en": "You weren’t angry?"
+          },
+          "who": "officer-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โกรธสิ โกรธที่ไม่ยอมมานั่งกินลูกชิ้นด้วยกัน",
+            "en": "Of course I was. Because you never came and had meatballs with me."
+          },
+          "who": "pim",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางมาสองไม้ แล้วรีบหันหลังให้) ...ไม่คิดเงิน ควันเข้าตา",
+            "en": "(puts down two sticks, and quickly turns away) ...On the house. It’s the smoke in my eyes."
+          },
+          "who": "gossip-mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["give-book"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "never-pops",
+      "title": {
+        "th": "ซุ้มปาไม่แตก",
+        "en": "The Stall That Never Pops"
+      },
+      "text": {
+        "th": "ไม่มีใครมาขอเงินคืน มีแต่คนต่อแถวเพิ่ม หลวงพี่ให้ถ้วยรางวัลซุ้มซื่อสัตย์ที่สุด ปีถัดมาป้ายซุ้มเขียนใหม่ว่า \"รับรองไม่แตก\" ปลัดปาไปสามดอก หัวเราะออกมา แล้วหันไปถามเด็กบนลังน้ำแข็งว่า \"ลูกหิวไหม\" เป็นคำถามแรกในรอบเจ็ดปีที่ไม่มีในแบบฟอร์ม",
+        "en": "Nobody asks for their money back. The queue only grows. The monk hands you the cup. Next year the sign says: “Guaranteed not to pop”. The deputy throws three darts, and laughs. Then he turns to the girl on the ice box. “Are you hungry?” In seven years it is his first question that isn’t on a form."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูแขนที่เต็มไปด้วยเลข) ซื่อสัตย์ที่สุด! แปลว่าเลขก็จริง!",
+            "en": "(holds up an arm full of numbers) The most honest stall! So the numbers must be true!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้าแจ๋วส่งข้อความมา \"ใครให้พูดความจริง! ...ขายดีไหม\"",
+            "en": "A message from Auntie: “Who told you to tell the truth?! ...Are we busy?”"
+          },
+          "who": "ally-somjeed",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ต่อแถว) สิบดอก ...ให้พ่อถือลูกชิ้นไว้ก่อน",
+            "en": "(joins the queue) Ten, please. ...Dad can hold the meatballs."
+          },
+          "who": "pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["pull"],
+            "music": "chill",
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["say-blunt"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "bang",
+      "title": {
+        "th": "ปัง",
+        "en": "Bang"
+      },
+      "text": {
+        "th": "ลูกแรกแตก ลูกข้างๆ ตกใจแตกตาม แล้วก็ห้าสิบลูกรวด ลุงคมหมอบลงกราบ ปลัดได้หมีตัวใหญ่ในที่สุด มันใหญ่เกินไปสำหรับรถเมล์ ใหญ่เกินไปสำหรับทุกอย่าง เขากับลูกเลยต้องช่วยกันแบก คนละแขน เดินรอบงานวัดทั้งคืน เพราะไม่มีที่ไหนให้วาง",
+        "en": "The first balloon pops. The one next to it dies of fright, and then all fifty go. Uncle Kom throws himself on the ground. At last the deputy gets the big bear. It is too big for the bus, and for everything else. So he and his daughter carry it round the fair all night, one arm each: there is nowhere to put it down."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "หนักอะ! พ่อจับดีๆ สิ!",
+            "en": "It’s HEAVY! Hold it properly, Dad!"
+          },
+          "who": "pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อจับอยู่ครับ! ...ไปทางไหนต่อดี",
+            "en": "I am holding it! ...Where shall we go next?"
+          },
+          "who": "officer-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองปลายไม้ที่หายไป มองคุณ) ...ฉันไม่เห็นอะไรทั้งนั้น คิดค่าไม้หนึ่งบาท",
+            "en": "(looks for her skewer, and then at you) ...I didn’t see a thing. That’s one baht for the stick."
+          },
+          "who": "gossip-mind",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-mind",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pop-it"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "eleven-forty",
+      "title": {
+        "th": "ห้าทุ่มสี่สิบ",
+        "en": "11:40"
+      },
+      "text": {
+        "th": "เขาปาจนไฟงานวัดดับทีละดวง ดอกที่สองร้อยสิบ ลูกโป่งลูกหนึ่งแฟบลงเอง ไม่ได้แตก แค่หมดลม คุณยื่นหมีให้ เขาอุ้มมันวิ่งไปที่ลังน้ำแข็ง บนลังมีไม้ลูกชิ้นห้าไม้เรียงกัน กับตั๋วใบหนึ่งทับไว้ด้วยเหรียญ รถเที่ยวสุดท้ายออกไปแล้ว",
+        "en": "He throws until the lights of the fair go out, one by one. At dart two hundred and ten a balloon goes flat. It has not popped. It has only run out of air. You give him the bear. He runs with it to the ice box. On it are five skewers in a row, and a ticket under a coin. The last bus has gone."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(พลิกตั๋ว อ่านคำเดียวที่เขียนด้วยสีเทียน) ...",
+            "en": "(turns the ticket over, and reads the one word in crayon) ..."
+          },
+          "who": "officer-somchai",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดลำโพงตัวสุดท้าย) ปีหน้าเธอมาคืนเดิมจ้ะ ...แต่คืนนี้โทรศัพท์ก็ยังใช้ได้นะ",
+            "en": "(switches off the last loudspeaker) She’ll come on the same night next year. ...But telephones work tonight, too."
+          },
+          "who": "monk-pi-tum",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "monk-pi-tum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดโทรศัพท์ มือสั่น) ...พิม พ่อเองครับ ปาเสร็จแล้ว",
+            "en": "(dials with a trembling hand) ...Pim? It’s Dad. I’ve finished."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.temple-fair"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ลูกโป่ง",
+        "en": "balloon"
+      },
+      {
+        "th": "ลูกดอก",
+        "en": "dart"
+      },
+      {
+        "th": "ทู่",
+        "en": "blunt"
+      },
+      {
+        "th": "หมี",
+        "en": "bear"
+      },
+      {
+        "th": "ชิงช้าสวรรค์",
+        "en": "big wheel"
+      },
+      {
+        "th": "ลูกชิ้น",
+        "en": "meatball"
+      }
+    ],
+    "banned": [
+      {
+        "th": "เงินรางวัล",
+        "en": "cash prize"
+      },
+      {
+        "th": "ตำรวจ",
+        "en": "police"
+      },
+      {
+        "th": "ภาษี",
+        "en": "tax"
+      },
+      {
+        "th": "ถ่ายทอดสด",
+        "en": "livestream"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "two-tickets": {
+      "th": "ไปดูให้เห็นว่าเธอถืออะไรอยู่ในมือ",
+      "en": "Go and see what she is holding in her hand"
+    },
+    "three-stitches": {
+      "th": "อ่านสมุดบัญชีใต้เคาน์เตอร์ แล้วให้คนที่ควรอ่าน",
+      "en": "Read the book under the counter, and give it to the one it is about"
+    },
+    "never-pops": {
+      "th": "พูดความจริงออกไมค์ ก่อนใครจะจับได้",
+      "en": "Tell the truth into the microphone, before anybody can find you out"
+    },
+    "bang": {
+      "th": "ช่วยลูกโป่งให้แตก ด้วยไม้ลูกชิ้นของคนข้างๆ",
+      "en": "Help a balloon along with what the stall next door gave you"
+    },
+    "eleven-forty": {
+      "th": "บางครั้งการพยายามให้มากที่สุด ก็เป็นวิธีไม่ไปหา",
+      "en": "Sometimes trying hard is a way of staying away"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-road-trip-ghost-booking",
+    "line": {
+      "th": "ตอนเก็บซุ้ม น้าแจ๋วโทรมา \"พอดีฉันจองที่พักไว้ให้พวกเธอไปพักผ่อน\" ที่อยู่ที่ส่งมา ไม่มีอยู่บนแผนที่",
+      "en": "As you pack up, Jaew rings. “I’ve booked you all a little holiday.” The address she sends is not on any map"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-mind",
+      "ask": {
+        "th": "ก่อนปลัดสมชายจะหยิบลูกดอก ซุ้มนี้เขาลือว่าปายังไงก็ไม่แตก ตกลงเป็นเพราะอะไร",
+        "en": "Before the deputy picks up a dart—why does nobody ever pop a balloon at this stall?"
+      },
+      "ideas": [
+        {
+          "th": "ลมงานวัดพัดแรงจนลูกดอกเบี้ยว",
+          "en": "festival breeze blows darts off course"
+        },
+        {
+          "th": "ลูกโป่งรุ่นใหม่ยางหนาเป็นพิเศษ",
+          "en": "extra-thick festival balloon rubber"
+        },
+        {
+          "th": "คนปายังไม่ชินระยะแสงไฟนีออน",
+          "en": "players aren’t used to neon glare"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "id": "romance-double-booked",
+  "genre": "romance",
+  "title": "นัดซ้อนสองโต๊ะ",
+  "hook": "นัดเดตสองคนที่ร้านเดียวกัน เวลาเดียวกัน และทั้งคู่มาตรงเวลา",
+  "premise": "ฝนตกหนัก คาเฟ่เหลือสองโต๊ะติดกัน โต๊ะซ้ายคือคนคุยใหม่ โต๊ะขวาคือแฟนเก่าที่เพิ่งขอคืนดี เจ้าของร้านยืนดูอย่างมีความสุข",
+  "you": {
+    "name": "พีช",
+    "role": "คนที่ตอบตกลงเร็วเกินไป",
+    "goal": "รู้ใจตัวเองก่อนกาแฟหมดแก้ว"
+  },
+  "cast": [
+    {
+      "id": "sun",
+      "name": "ซัน",
+      "relation": "คนคุยใหม่",
+      "want": "อยากเจอคนที่ไม่ต้องเดาใจ",
+      "secret": "จำพีชได้จากงานเมื่อสองปีก่อน แต่ไม่กล้าบอก",
+      "bond": 1,
+      "portrait": "avatar.m3-sporty"
+    },
+    {
+      "id": "ken",
+      "name": "เคน",
+      "relation": "แฟนเก่า",
+      "want": "อยากขอโทษให้จบ",
+      "secret": "ย้ายไปต่างประเทศอาทิตย์หน้า",
+      "bond": 1,
+      "portrait": "avatar.m4-biz"
+    },
+    {
+      "id": "joy",
+      "name": "พี่จอย",
+      "relation": "เจ้าของร้าน",
+      "want": "อยากมีเรื่องไปเล่าให้ลูกค้าประจำฟัง",
+      "secret": "ตั้งใจจองให้สองโต๊ะติดกันเอง",
+      "bond": 0,
+      "portrait": "avatar.f2-cafe"
+    }
+  ],
+  "places": [
+    {
+      "id": "cafe",
+      "name": "คาเฟ่วันฝนตก",
+      "backdrop": "backdrop.rainy-cafe"
+    },
+    {
+      "id": "stop",
+      "name": "ป้ายรถเมล์",
+      "backdrop": "backdrop.rainy-bus-stop"
+    }
+  ],
+  "clues": [
+    {
+      "id": "photo",
+      "text": "รูปงานเมื่อสองปีก่อน ซันยืนอยู่หลังพีชพอดี"
+    },
+    {
+      "id": "ticket",
+      "text": "ตั๋วเครื่องบินเที่ยวเดียวของเคน"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "joy",
+          "say": "โต๊ะซ้ายรอหนู โต๊ะขวาก็รอหนู พี่เสิร์ฟน้ำโต๊ะไหนก่อนดี",
+          "pose": "roast-laugh"
+        },
+        {
+          "say": "ซันโบกมือ เคนก็โบกมือ แล้วทั้งคู่ก็หันไปมองกัน"
+        }
+      ],
+      "next": "seat"
+    },
+    {
+      "id": "seat",
+      "kind": "choice",
+      "prompt": "ต้องนั่งสักที่",
+      "options": [
+        {
+          "label": "นั่งกับซัน",
+          "effect": {
+            "bond": {
+              "sun": 1
+            }
+          },
+          "next": "sun-q"
+        },
+        {
+          "label": "นั่งกับเคน",
+          "effect": {
+            "bond": {
+              "ken": 1
+            }
+          },
+          "next": "ken-q"
+        },
+        {
+          "label": "ลากโต๊ะมาต่อกัน",
+          "effect": {
+            "bond": {
+              "joy": 3
+            }
+          },
+          "next": "joined"
+        }
+      ]
+    },
+    {
+      "id": "sun-q",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "sun",
+          "say": "คนโต๊ะข้างๆ รู้จักกันเหรอ เขามองเราไม่กะพริบตาเลย"
+        }
+      ],
+      "next": "sun-talk"
+    },
+    {
+      "id": "sun-talk",
+      "kind": "speak",
+      "to": "sun",
+      "prompt": "บอกซันว่าคนโต๊ะข้างๆ คือใคร",
+      "believed": {
+        "effect": {
+          "bond": {
+            "sun": 2
+          }
+        },
+        "next": "sun-warm"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "sun": -2
+          }
+        },
+        "next": "sun-cool"
+      }
+    },
+    {
+      "id": "sun-warm",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "sun",
+          "say": "ขอบคุณที่บอกตรงๆ งั้นเราขอบอกอะไรบ้าง เราเคยเจอกันมาแล้วนะ"
+        },
+        {
+          "say": "ซันเลื่อนรูปเก่ามาให้ดู"
+        }
+      ],
+      "effect": {
+        "clue": "photo"
+      },
+      "next": "swap"
+    },
+    {
+      "id": "sun-cool",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "sun",
+          "say": "อ๋อเหรอ แล้วทำไมเขาใส่เสื้อคู่กับเธอในรูปโปรไฟล์เก่าล่ะ"
+        }
+      ],
+      "next": "sun-fix"
+    },
+    {
+      "id": "sun-fix",
+      "kind": "choice",
+      "prompt": "ซันหันไปมองฝน",
+      "options": [
+        {
+          "label": "สั่งเค้กชิ้นใหญ่ที่สุดในร้านมาง้อ",
+          "effect": {
+            "bond": {
+              "sun": 3,
+              "joy": 1
+            }
+          },
+          "next": "swap"
+        },
+        {
+          "label": "ย้ายไปนั่งกับเคน",
+          "needs": {
+            "notFlag": "moved"
+          },
+          "effect": {
+            "flag": "moved"
+          },
+          "next": "ken-q"
+        }
+      ]
+    },
+    {
+      "id": "ken-q",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "ken",
+          "say": "คนนั้นมองมาตั้งแต่เธอนั่ง เราทำให้ลำบากหรือเปล่า"
+        }
+      ],
+      "next": "ken-talk"
+    },
+    {
+      "id": "ken-talk",
+      "kind": "speak",
+      "to": "ken",
+      "prompt": "บอกเคนว่าทำไมวันนี้ถึงนัดไว้สองคน",
+      "believed": {
+        "effect": {
+          "bond": {
+            "ken": 2
+          }
+        },
+        "next": "ken-warm"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "ken": -2
+          }
+        },
+        "next": "ken-cool"
+      }
+    },
+    {
+      "id": "ken-warm",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "ken",
+          "say": "ไม่โกรธหรอก เราแค่อยากเจอก่อนไป"
+        },
+        {
+          "say": "ปลายตั๋วเครื่องบินโผล่จากสมุด เที่ยวเดียว"
+        }
+      ],
+      "effect": {
+        "clue": "ticket"
+      },
+      "next": "swap"
+    },
+    {
+      "id": "ken-cool",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "ken",
+          "say": "เธอยังโกหกแล้วจับหูตัวเองเหมือนเดิมเลย"
+        }
+      ],
+      "next": "ken-fix"
+    },
+    {
+      "id": "ken-fix",
+      "kind": "choice",
+      "prompt": "เคนคนกาแฟที่ไม่ได้ใส่น้ำตาล",
+      "options": [
+        {
+          "label": "ขอโทษด้วยเมนูที่เขาเคยชอบ",
+          "effect": {
+            "bond": {
+              "ken": 3,
+              "joy": 1
+            }
+          },
+          "next": "swap"
+        },
+        {
+          "label": "ย้ายไปนั่งกับซัน",
+          "needs": {
+            "notFlag": "moved"
+          },
+          "effect": {
+            "flag": "moved"
+          },
+          "next": "sun-q"
+        }
+      ]
+    },
+    {
+      "id": "joined",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "sun",
+          "say": "สวัสดีครับ"
+        },
+        {
+          "who": "ken",
+          "say": "สวัสดีครับ"
+        },
+        {
+          "who": "joy",
+          "say": "อย่าเพิ่งพูดนะ พี่ขอไปหยิบเก้าอี้ก่อน",
+          "pose": "shocked-rage"
+        }
+      ],
+      "next": "joined-talk"
+    },
+    {
+      "id": "joined-talk",
+      "kind": "speak",
+      "to": "joy",
+      "prompt": "แนะนำทั้งสองคนให้รู้จักกัน ให้พี่จอยเชื่อว่านี่คือแผนตั้งแต่แรก",
+      "believed": {
+        "effect": {
+          "bond": {
+            "sun": 1,
+            "ken": 1
+          }
+        },
+        "next": "friends"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "sun": -1,
+            "ken": -1
+          }
+        },
+        "next": "swap"
+      }
+    },
+    {
+      "id": "friends",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "ken",
+          "say": "ซันฟังวงนี้ด้วยเหรอ"
+        },
+        {
+          "who": "sun",
+          "say": "เราไปดูสดมาสามรอบ"
+        },
+        {
+          "say": "ทั้งคู่คุยกันเรื่องวงดนตรียี่สิบนาที ไม่มีใครถามพีชเลย"
+        }
+      ],
+      "effect": {
+        "flag": "bff"
+      },
+      "next": "swap"
+    },
+    {
+      "id": "swap",
+      "kind": "choice",
+      "prompt": "ฝนเริ่มซา กาแฟเหลือครึ่งแก้ว",
+      "options": [
+        {
+          "label": "ขอซันไปส่งที่ป้ายรถเมล์",
+          "needs": {
+            "bond": {
+              "who": "sun",
+              "min": 2
+            }
+          },
+          "next": "walk-sun"
+        },
+        {
+          "label": "ขอเคนคุยข้างนอกสองคน",
+          "needs": {
+            "bond": {
+              "who": "ken",
+              "min": 2
+            }
+          },
+          "next": "walk-ken"
+        },
+        {
+          "label": "ถามพี่จอยว่าทำไมสองโต๊ะติดกัน",
+          "needs": {
+            "bond": {
+              "who": "joy",
+              "min": 1
+            }
+          },
+          "next": "joy-truth"
+        },
+        {
+          "label": "ลุกไปจ่ายเงินแล้วกลับคนเดียว",
+          "next": "g-solo"
+        }
+      ]
+    },
+    {
+      "id": "g-solo",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "bff"
+          },
+          "next": "end-solo"
+        }
+      ],
+      "otherwise": "end-alone"
+    },
+    {
+      "id": "walk-sun",
+      "kind": "scene",
+      "place": "stop",
+      "lines": [
+        {
+          "say": "ร่มคันเดียว ไหล่ซันเปียกไปครึ่ง"
+        },
+        {
+          "who": "sun",
+          "say": "เราต้องรู้ว่าเธออยากให้เรารอไหม"
+        }
+      ],
+      "next": "sun-last"
+    },
+    {
+      "id": "sun-last",
+      "kind": "speak",
+      "to": "sun",
+      "prompt": "ตอบซันจากใจ ไม่ใช่ตอบเพราะเกรงใจ",
+      "believed": {
+        "effect": {
+          "bond": {
+            "sun": 1
+          }
+        },
+        "next": "g-sun"
+      },
+      "doubted": {
+        "next": "end-seen"
+      }
+    },
+    {
+      "id": "g-sun",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "photo"
+          },
+          "next": "end-two-years"
+        }
+      ],
+      "otherwise": "end-slow"
+    },
+    {
+      "id": "walk-ken",
+      "kind": "scene",
+      "place": "stop",
+      "lines": [
+        {
+          "who": "ken",
+          "say": "เราไม่ได้มาขอคืนดีหรอก เรามาขอโทษ"
+        },
+        {
+          "say": "รถเมล์สายสุดท้ายเลี้ยวเข้ามา"
+        }
+      ],
+      "next": "ken-last"
+    },
+    {
+      "id": "ken-last",
+      "kind": "speak",
+      "to": "ken",
+      "prompt": "พูดประโยคสุดท้ายกับเคนก่อนรถเมล์ออก",
+      "believed": {
+        "next": "g-ken"
+      },
+      "doubted": {
+        "next": "end-seen"
+      }
+    },
+    {
+      "id": "g-ken",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "ticket"
+          },
+          "next": "end-goodbye"
+        }
+      ],
+      "otherwise": "end-again"
+    },
+    {
+      "id": "joy-truth",
+      "kind": "scene",
+      "place": "cafe",
+      "lines": [
+        {
+          "who": "joy",
+          "say": "พี่จองให้เองแหละ คนสองคนโทรมาวันเดียวกัน พูดชื่อหนูด้วยเสียงแบบเดียวกันเป๊ะ"
+        },
+        {
+          "who": "joy",
+          "say": "พี่แค่อยากให้หนูเห็นพร้อมกัน จะได้เลิกเดา"
+        }
+      ],
+      "next": "end-band"
+    },
+    {
+      "id": "end-two-years",
+      "kind": "ending",
+      "tone": "good",
+      "title": "รู้จักกันมาสองปี",
+      "text": "ซันบอกว่าวันนั้นพีชหัวเราะเสียงดังจนไมค์หอน เขาเลยจำได้ ฝนหยุดแล้วแต่ไม่มีใครหุบร่ม"
+    },
+    {
+      "id": "end-slow",
+      "kind": "ending",
+      "tone": "good",
+      "title": "เริ่มจากป้ายรถเมล์",
+      "text": "ไม่มีคำตอบใหญ่โต แค่นัดครั้งหน้าที่มีโต๊ะเดียว"
+    },
+    {
+      "id": "end-goodbye",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ลากันดีๆ สักที",
+      "text": "เคนขึ้นรถไปพร้อมรอยยิ้ม พีชลบชื่อเล่นเก่าของเขาในมือถือ แล้วพิมพ์ชื่อจริงแทน"
+    },
+    {
+      "id": "end-again",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ขอโทษรอบที่สาม",
+      "text": "เคนขอโทษ พีชขอโทษกลับ วนไปจนพี่จอยเลิกนับ รถเมล์ออกไปแล้วโดยไม่มีใครได้ขึ้น"
+    },
+    {
+      "id": "end-seen",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "อ่านแล้วไม่ตอบ",
+      "text": "รถเมล์ออกไปแล้ว พีชเพิ่งพิมพ์คำที่ควรพูดส่งตามไป ขึ้นว่าอ่านแล้ว และจะขึ้นแบบนั้นไปอีกนาน"
+    },
+    {
+      "id": "end-alone",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "โต๊ะที่สาม",
+      "text": "พีชกลับบ้านคนเดียว สั่งกาแฟแก้วใหม่ให้ตัวเอง และคนที่นัดไว้มาตรงเวลาพอดี"
+    },
+    {
+      "id": "end-solo",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "เดตกับตัวเอง",
+      "text": "พีชกลับบ้านคนเดียว ส่วนซันกับเคนไปดูวงดนตรีด้วยกันอาทิตย์หน้า"
+    },
+    {
+      "id": "end-band",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "แม่สื่อประจำร้าน",
+      "text": "พี่จอยเลี้ยงกาแฟสามแก้ว แล้วติดป้ายหน้าร้านว่า รับจองโต๊ะคู่ ไม่รับผิดชอบหัวใจ"
+    }
+  ]
+}

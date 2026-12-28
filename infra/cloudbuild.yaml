@@ -1,0 +1,271 @@
+substitutions:
+  _REGION: asia-southeast1
+  _REPO: excuse-podium
+  _TAG: latest
+  _API_SERVICE: ep-api
+  _WEB_SERVICE: ep-web
+  _API_SA: sa-ep-api
+  _WEB_SA: sa-ep-web
+  _WORKER_POOL: ""
+  _WORKER_SA: sa-ep-api
+  _WORKER_INSTANCES: "1"
+  _MIN_INSTANCES: "0"
+  _MAX_INSTANCES: "4"
+  _LLM_MODE: mock
+  _VOICE_MODE: mock
+  _LIVE_MODE: "off"
+  _CREATE_MODE: "on"
+  _PLAY_MODES: party
+  _STORY_REVIEWERS: ""
+  _DATABASE_SECRET: DATABASE_URL
+  _REDIS_SECRET: REDIS_URL
+  _STRIPE_SECRET: STRIPE_SECRET_KEY
+  _STRIPE_WEBHOOK_SECRET: STRIPE_WEBHOOK_SECRET
+  _MAX_SSE_PER_IP: "120"
+  _SSE_VOTE_COALESCE_MS: "250"
+  _SSE_SHED_REACT_THRESHOLD: "400"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - id: build-api
+    name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      - build
+      - -f
+      - services/api/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:latest
+      - .
+    waitFor: ["-"]
+
+  - id: build-web
+    name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      - build
+      - -f
+      - apps/web/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:latest
+      - .
+    waitFor: ["-"]
+
+  - id: build-worker
+    name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args:
+      - build
+      - -f
+      - services/worker/Dockerfile
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:latest
+      - .
+    waitFor: ["-"]
+
+  - id: push-api
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api
+    waitFor: [build-api]
+
+  - id: push-web
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web
+    waitFor: [build-web]
+
+  - id: push-worker
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker
+    waitFor: [build-worker]
+
+  # Goes first: an older worker rejects the turns a newer API sends.
+  - id: deploy-worker
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -euo
+      - pipefail
+      - -c
+      - |
+        if [ -z "${_WORKER_POOL}" ]; then echo "worker runs outside Cloud Run"; exit 0; fi
+        gcloud run worker-pools deploy "${_WORKER_POOL}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}" \
+          --region="${_REGION}" \
+          --service-account="${_WORKER_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --instances="${_WORKER_INSTANCES}" \
+          --cpu=1 \
+          --memory=512Mi \
+          --set-env-vars="LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE}" \
+          --set-secrets="REDIS_URL=${_REDIS_SECRET}:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest,OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest,SONIOX_API_KEY=SONIOX_API_KEY:latest"
+    waitFor: [push-worker]
+
+  - id: deploy-api
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -euo
+      - pipefail
+      - -c
+      - |
+        EXISTING_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+        ORIGIN="$${EXISTING_WEB_URL:-https://placeholder.invalid}"
+        has_secret() {
+          gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
+        }
+        SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest"
+        ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},STORY_VOICE_BUCKET=${PROJECT_ID}-story-voices,APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},STORY_REVIEWERS=${_STORY_REVIEWERS},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
+        if has_secret "GOOGLE_CLIENT_ID" && has_secret "GOOGLE_CLIENT_SECRET"; then
+          SECRETS="$${SECRETS},GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest"
+        fi
+        if has_secret "${_STRIPE_SECRET}"; then
+          SECRETS="$${SECRETS},STRIPE_SECRET_KEY=${_STRIPE_SECRET}:latest"
+        fi
+        if has_secret "${_STRIPE_WEBHOOK_SECRET}"; then
+          SECRETS="$${SECRETS},STRIPE_WEBHOOK_SECRET=${_STRIPE_WEBHOOK_SECRET}:latest"
+        fi
+        if [ "${_VOICE_MODE}" = "soniox" ] || has_secret "SONIOX_API_KEY"; then
+          if has_secret "SONIOX_API_KEY"; then
+            SECRETS="$${SECRETS},SONIOX_API_KEY=SONIOX_API_KEY:latest"
+          fi
+        fi
+        if has_secret "GEMINI_API_KEY"; then
+          SECRETS="$${SECRETS},GEMINI_API_KEY=GEMINI_API_KEY:latest"
+        fi
+        if has_secret "OPENROUTER_API_KEY"; then
+          SECRETS="$${SECRETS},OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest"
+        fi
+        if has_secret "LIVEKIT_URL" && has_secret "LIVEKIT_API_KEY" && has_secret "LIVEKIT_API_SECRET"; then
+          SECRETS="$${SECRETS},LIVEKIT_URL=LIVEKIT_URL:latest,LIVEKIT_API_KEY=LIVEKIT_API_KEY:latest,LIVEKIT_API_SECRET=LIVEKIT_API_SECRET:latest"
+        fi
+        if has_secret "GCS_AUDIO_BUCKET" && has_secret "GCS_SIGNER_EMAIL" && has_secret "GCS_SIGNER_PRIVATE_KEY"; then
+          SECRETS="$${SECRETS},GCS_AUDIO_BUCKET=GCS_AUDIO_BUCKET:latest,GCS_SIGNER_EMAIL=GCS_SIGNER_EMAIL:latest,GCS_SIGNER_PRIVATE_KEY=GCS_SIGNER_PRIVATE_KEY:latest"
+        fi
+        if has_secret "INTERNAL_PROXY_SECRET"; then
+          SECRETS="$${SECRETS},INTERNAL_PROXY_SECRET=INTERNAL_PROXY_SECRET:latest"
+        fi
+        EXISTING_API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+        TRAFFIC_FLAGS=""
+        if [ -n "$${EXISTING_API_URL}" ]; then
+          # Zero-downtime pre-traffic smoke gate: route 0% live traffic until /readyz passes on canary tag.
+          TRAFFIC_FLAGS="--no-traffic --tag=canary"
+        fi
+        gcloud run deploy "${_API_SERVICE}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --service-account="${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --allow-unauthenticated \
+          --port=8080 \
+          --cpu=1 \
+          --memory=512Mi \
+          --cpu-throttling \
+          --timeout=3600 \
+          --concurrency=250 \
+          --min-instances="${_MIN_INSTANCES}" \
+          --max-instances="${_MAX_INSTANCES}" \
+          --cpu-boost \
+          $${TRAFFIC_FLAGS} \
+          --update-env-vars="$${ENV_VARS}" \
+          --update-secrets="$${SECRETS}"
+        if [ -n "$${EXISTING_API_URL}" ]; then
+          CANARY_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='yaml(status.traffic)' | awk '/^-/{if(t=="canary"&&u!=""){print u;exit};t="";u=""} /tag:/{t=$$2} /url:/{u=$$2} END{if(t=="canary"&&u!="")print u}')
+          test -n "$${CANARY_URL}" || { echo "ABORT: could not resolve API canary tag URL" >&2; exit 1; }
+          echo "Smoke-testing API canary revision: $${CANARY_URL}/readyz"
+          smoke_ok=0
+          for attempt in 1 2 3 4; do
+            if curl -sf --max-time 10 "$${CANARY_URL}/readyz" | grep -q '"ok":true'; then
+              smoke_ok=1
+              break
+            fi
+            echo "API canary attempt $${attempt} not ready yet; retrying in 3s..."
+            sleep 3
+          done
+          if [ "$${smoke_ok}" != "1" ]; then
+            echo "ABORT: API canary failed /readyz — live traffic remains on previous healthy revision!" >&2
+            exit 1
+          fi
+          gcloud run services update-traffic "${_API_SERVICE}" --region="${_REGION}" --to-latest
+        fi
+    waitFor: [push-api, deploy-worker]
+
+  - id: deploy-web-and-wire-origin
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -euo
+      - pipefail
+      - -c
+      - |
+        API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)')
+        WEB_SECRETS_ARGS=()
+        if gcloud secrets versions describe latest --secret="INTERNAL_PROXY_SECRET" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'; then
+          WEB_SECRETS_ARGS=(--update-secrets="INTERNAL_PROXY_SECRET=INTERNAL_PROXY_SECRET:latest")
+        fi
+        EXISTING_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+        TRAFFIC_FLAGS=""
+        if [ -n "$${EXISTING_WEB_URL}" ]; then
+          TRAFFIC_FLAGS="--no-traffic --tag=canary"
+        fi
+        gcloud run deploy "${_WEB_SERVICE}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --service-account="${_WEB_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --allow-unauthenticated \
+          --port=8080 \
+          --cpu=1 \
+          --memory=256Mi \
+          --cpu-throttling \
+          --concurrency=250 \
+          --timeout=3600 \
+          --min-instances="${_MIN_INSTANCES}" \
+          --max-instances="${_MAX_INSTANCES}" \
+          $${TRAFFIC_FLAGS} \
+          --update-env-vars="API_UPSTREAM=$${API_URL}" \
+          $${WEB_SECRETS_ARGS[@]+"$${WEB_SECRETS_ARGS[@]}"}
+        if [ -n "$${EXISTING_WEB_URL}" ]; then
+          CANARY_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='yaml(status.traffic)' | awk '/^-/{if(t=="canary"&&u!=""){print u;exit};t="";u=""} /tag:/{t=$$2} /url:/{u=$$2} END{if(t=="canary"&&u!="")print u}')
+          test -n "$${CANARY_WEB_URL}" || { echo "ABORT: could not resolve Web canary tag URL" >&2; exit 1; }
+          echo "Smoke-testing Web canary revision: $${CANARY_WEB_URL}/api/config"
+          smoke_ok=0
+          for attempt in 1 2 3 4; do
+            if curl -sf --max-time 10 "$${CANARY_WEB_URL}/api/config" | grep -q '"modes"' && curl -sf --max-time 10 "$${CANARY_WEB_URL}/readyz" | grep -q '"ok":true'; then
+              smoke_ok=1
+              break
+            fi
+            echo "Web canary attempt $${attempt} not ready yet; retrying in 3s..."
+            sleep 3
+          done
+          if [ "$${smoke_ok}" != "1" ]; then
+            echo "ABORT: Web canary failed smoke check — live traffic remains on previous healthy revision!" >&2
+            exit 1
+          fi
+          gcloud run services update-traffic "${_WEB_SERVICE}" --region="${_REGION}" --to-latest
+        fi
+        WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)')
+        if [ "$${EXISTING_WEB_URL}" != "$${WEB_URL}" ]; then
+          gcloud run services update "${_API_SERVICE}" \
+            --region="${_REGION}" \
+            --update-env-vars="APP_ORIGIN=$${WEB_URL},BETTER_AUTH_URL=$${WEB_URL}"
+        fi
+        curl -sf --max-time 10 "$${WEB_URL}/readyz" | grep -q '"ok":true'
+        curl -sf --max-time 10 "$${WEB_URL}/api/config" | grep -q '"modes"'
+        echo "Deployed & verified WEB=$${WEB_URL} -> API=$${API_URL}"
+    waitFor: [deploy-api, push-web]

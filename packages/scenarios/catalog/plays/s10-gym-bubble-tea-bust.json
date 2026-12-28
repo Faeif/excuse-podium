@@ -1,0 +1,2267 @@
+{
+  "title": {
+    "th": "ไข่มุกเม็ดเดียวในห้องล็อกเกอร์",
+    "en": "One Pearl in the Locker"
+  },
+  "tagline": {
+    "th": "เทรนเนอร์กล้ามโตจับได้คาหนังคาเขาว่าซ่อนชานมไข่มุกไซส์ใหญ่ไว้ในล็อกเกอร์ยิม",
+    "en": "Your hulking trainer catches an XL bubble tea in your gym locker—and interrogates every chew"
+  },
+  "synopsis": {
+    "th": "คอร์สฟิตหุ่นสามสิบวัน ล็อกเกอร์ดันเด้งเปิดจนไข่มุกสีดำกลิ้งตกหน้ารองเท้าโค้ชยอด โค้ชเปิดการสอบสวนนับจำนวนการเคี้ยว ก่อนความลับวัยเด็กของเขาจะเผยออกมา",
+    "en": "Day 30 of clean-eating bootcamp: your locker pops open and one black tapioca pearl rolls onto Coach Yod’s shoe. His chew-counting interrogation reveals who he used to be."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "coach-yod",
+      "name": {
+        "th": "โค้ชยอด กล้ามโต",
+        "en": "Coach Yod"
+      },
+      "portrait": "avatar.m3-sporty",
+      "about": {
+        "th": "เทรนเนอร์สายโหดที่นับแคลอรีและจำนวนครั้งการเคี้ยวได้แม่นยำกว่าเครื่องคิดเลข",
+        "en": "Intense gym trainer who calculates calories and chews faster than a spreadsheet"
+      },
+      "secret": {
+        "th": "สมัยประถมเคยเป็นเด็กอ้วนที่โดนเพื่อนล้อและไม่มีใครเลือกเข้าทีมฟุตบอล เลยกลัวลูกศิษย์ท้อจนเลิกออกกำลังกาย",
+        "en": "Used to be the heavy kid picked last in PE—fiercely strict only because he hates seeing anyone give up"
+      }
+    },
+    {
+      "id": "ally-tonkla",
+      "name": {
+        "th": "ต้นกล้า เพื่อนซี้สายกิน",
+        "en": "Tonkla the Foodie Pal"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "เพื่อนร่วมคอร์สที่ชวนคุณแวะซื้อชานมไข่มุกหวานร้อยใต้ตึกยิมก่อนขึ้นมาเล่นเวต",
+        "en": "Workout buddy who talked you into stopping at the ground-floor boba stall before lifting"
+      },
+      "secret": {
+        "th": "ซ่อนขนมโตเกียวไว้ในกระเป๋าเสื้อคลุมตัวเองเหมือนกัน",
+        "en": "Hiding warm crepes inside his own gym hoodie right now"
+      }
+    },
+    {
+      "id": "gossip-jenny",
+      "name": {
+        "th": "เจนนี่ สายฟิตโพสต์ทุกเซต",
+        "en": "Jenny Fitness-Vlog"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "สาวสายฟิตที่ถือขาตั้งกล้องถ่ายคลิปเช็กฟอร์มทุกเซตและชอบแฉคนแอบกินของหวาน",
+        "en": "Fitness influencer filming every squat who loves catching secret sugar smugglers"
+      },
+      "secret": {
+        "th": "จริงๆ ทุกคืนวันอาทิตย์แอบสั่งชานมไข่มุกหวานเจ็ดสิบห้ามากินปิดไฟคนเดียว",
+        "en": "Secretly orders 75%-sweet bubble tea in the dark every Sunday night"
+      }
+    },
+    {
+      "id": "boba-nan",
+      "name": {
+        "th": "แนน ร้านชานมใต้ยิม",
+        "en": "Nan at the Boba Bar"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "เจ้าของร้านชานมไข่มุกเจ้าอร่อยใต้ยิมที่จำระดับความหวานของลูกค้าทุกคนในตึกได้แม่น",
+        "en": "Ground-floor boba barista who knows every gym member’s true sugar level"
+      },
+      "secret": {
+        "th": "เก็บสูตรชานมหวานศูนย์เปอร์เซ็นต์บุกไข่มุกที่โค้ชยอดแอบสั่งตอนสามทุ่มไว้เป็นความลับ",
+        "en": "Knows Coach Yod’s secret 9 PM zero-sugar konjac-boba order"
+      }
+    },
+    {
+      "id": "uncle-choke",
+      "name": {
+        "th": "ลุงโชค ดูแลล็อกเกอร์",
+        "en": "Locker Keeper Uncle Choke"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ลุงผู้ดูแลห้องล็อกเกอร์ที่เห็นโค้ชยอดตั้งแต่สมัยมาสมัครยิมวันแรกตอนน้ำหนักร้อยสิบกิโล",
+        "en": "Veteran locker attendant who remembers Coach Yod’s nervous first day at 110 kilos"
+      },
+      "secret": {
+        "th": "เก็บรูปโค้ชยอดตอนเด็กวัยสิบสองที่ติดอยู่ด้านในบอร์ดแรงบันดาลใจหลังเคาน์เตอร์",
+        "en": "Keeps Yod’s 12-year-old before-photo framed behind the locker desk"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "excuse",
+      "label": {
+        "th": "แถสู้เครื่องนับเคี้ยว",
+        "en": "Out-talking Coach"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อพลิกไข่มุกเม็ดเดียวให้กลายเป็นวิทยาศาสตร์การกีฬาได้",
+        "en": "Rises when you spin one tapioca pearl into elite sports science"
+      }
+    },
+    {
+      "id": "yod",
+      "label": {
+        "th": "เข้าใจหัวใจโค้ชยอด",
+        "en": "Connecting with Yod"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเห็นความอ่อนโยนเบื้องหลังความเข้มงวดของโค้ชยอด",
+        "en": "Rises when you see the tender kid beneath Coach Yod’s strict drill"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "pearl-drop",
+      "name": {
+        "th": "ไข่มุกเม็ดเดียวกลิ้งตกพื้น",
+        "en": "The Stray Tapioca Pearl"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "แกร๊ก! บานประตูล็อกเกอร์หมายเลข 14 เด้งเปิดออกเอง—แก้วชานมไข่มุกบราวน์ชูการ์ไซส์ยักษ์เอียงวูบ และไข่มุกสีดำมันวาวหนึ่งเม็ดกระเด้งกลิ้งตกลงหยุดนิ่งตรงปลายรองเท้าผ้าใบของโค้ชยอดเป๊ะ!",
+            "en": "Clack! Locker 14 pops open—an XL brown-sugar bubble tea tilts, and one glossy black tapioca pearl bounces cleanly onto the toe of Coach Yod’s sneaker!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "alarm",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "18:10 น. · ห้องล็อกเกอร์ยิม",
+              "en": "6:10 PM · Gym Lockers"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มมองเม็ดไข่มุกสีดำด้วยสายตาเหยี่ยว ยืนตัวตรงกอดอกบังแสงไฟจนมิด) ...วันที่สามสิบของคอร์สคลีน... บราวน์ชูการ์กี่เปอร์เซ็นต์ เคี้ยวไปกี่ครั้งแล้ว ตอบ!",
+            "en": "(locks hawk eyes onto the single pearl, blocking the ceiling lights) ...Day thirty of clean eating... What sugar level? How many chews? Speak!"
+          },
+          "who": "coach-yod",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "coach-yod",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบหันกล้องมือถือซูมเข้าเม็ดไข่มุกเต็มเฟรม) โอ้โห!! กะแล้วค่ะโค้ช! ล็อกเกอร์สิบสี่กลิ่นน้ำตาลทรายแดงฟุ้งมาถึงลู่วิ่งเลย!",
+            "en": "(zooms her phone onto the lone pearl) Knew it, Coach! Brown-sugar aroma drifted all the way to the treadmills!"
+          },
+          "who": "gossip-jenny",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              },
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ต้นกล้าค่อยๆ ก้าวถอยหลังพลางเอามือปิดกระเป๋าเสื้อคลุมที่มีขนมโตเกียวซ่อนอยู่) เอ่อ... ฉันไม่เกี่ยวนะแก ฉันแค่วอร์มคออยู่แถวนี้...",
+            "en": "(edges backwards clutching his crepe-stuffed hoodie) Uh... purely stretching my neck over here..."
+          },
+          "who": "ally-tonkla",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุงโชคยืนเช็ดเคาน์เตอร์กุญแจยิ้มเอ็นดู) โค้ชยอดอย่าเพิ่งดุเสียงดังสิ เดี๋ยวลูกค้าตกใจหมด",
+            "en": "(Uncle Choke smiles wiping locker keys) Easy on the megaphone voice, Yod—scaring the treadmills."
+          },
+          "who": "uncle-choke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-choke",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไข่มุกเม็ดเดียวกลายเป็นหลักฐานมัดตัว โค้ชยอดจับเวลาสอบสวนแล้ว!",
+          "en": "One pearl lies guilty at his shoe. Coach Yod starts the clock!"
+        },
+        "options": [
+          {
+            "id": "bluff-carb-load",
+            "label": {
+              "th": "นี่ไม่ใช่ของหวาน! นี่ 'เจลคาร์โบไฮเดรตโหลดก่อนสควอต' สูตรนักวิ่งมาราธอน เคี้ยวสามทีพอดี!",
+              "en": "Not dessert! That’s marathon 'pre-squat glycogen gel'—precisely three chews!"
+            },
+            "next": "fork-interrogation",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตาคำนวณในหัวเร็วกว่าคอมพิวเตอร์) ...แป้งมันสำปะหลังต้มน้ำตาลทรายแดง 420 กิโลแคลอรีเนี่ยนะ?!",
+                "en": "(calculates faster than a spreadsheet) ...420 kcal of brown-sugar tapioca as marathon gel?!"
+              },
+              "who": "coach-yod",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "excuse": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "admit-craving-real",
+            "label": {
+              "th": "ยอมรับเลยโค้ช วันนี้ทำงานหนักจนหัวหมุนเลยแวะซื้อชานมหนึ่งแก้ว แต่ยังไม่ได้ดูดสักคำเดียว!",
+              "en": "Guilty, Coach—brutal workday made me crack and buy one, haven’t even poked the straw yet!"
+            },
+            "next": "fork-bench-talk",
+            "reply": {
+              "say": {
+                "th": "(ชะงักมองฝาซีลที่ยังไม่ได้เจาะ แววตาดุลดลงนิดหนึ่ง) ...ยังไม่เจาะฝาจริงด้วย แสดงว่ายังยั้งมือไว้ทันสินะ",
+                "en": "(notices the unbroken lid seal, softening a fraction) ...Seal’s unbroken. Stopped yourself in time, huh?"
+              },
+              "who": "coach-yod",
+              "pose": "neutral"
+            },
+            "change": {
+              "yod": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "blame-boba-bar",
+            "label": {
+              "th": "แนนร้านชานมใต้ยิมฝากแช่ไว้ต่างหาก! ล็อกเกอร์ฉันมันติดแอร์เย็นสุดในห้องนี้!",
+              "en": "Nan from the boba bar asked me to keep it cool—Locker 14 sits right under the AC!"
+            },
+            "next": "fork-interrogation",
+            "reply": {
+              "say": {
+                "th": "ร้านชานมมีตู้เย็นตั้งสามตู้จะมาฝากล็อกเกอร์ยิมเนี่ยนะ?!",
+                "en": "A boba shop with three fridges using a gym locker?!"
+              },
+              "who": "gossip-jenny",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "coach-yod",
+          "believed": {
+            "next": "fork-bench-talk",
+            "reply": {
+              "say": {
+                "th": "วางแก้วลงบนเคาน์เตอร์ลุงโชคก่อน แล้วเดินตามผมไปที่ม้านั่งมุมห้องเดี๋ยวนี้!",
+                "en": "Leave that cup with Uncle Choke and walk with me to the back bench!"
+              },
+              "who": "coach-yod",
+              "pose": "neutral"
+            },
+            "change": {
+              "yod": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-interrogation",
+            "reply": {
+              "say": {
+                "th": "แถเก่งแบบนี้ต้องเข้าห้องสอบสวนลู่วิ่ง! ตามผมไปที่โซนดัมเบลเดี๋ยวนี้!",
+                "en": "Smooth talk earns a treadmill interrogation! Dumbbell zone, now!"
+              },
+              "who": "coach-yod",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "excuse": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "lone-pearl",
+          "asset": "prop.boba",
+          "name": {
+            "th": "แก้วชานมไข่มุกและไข่มุกเม็ดหลง",
+            "en": "XL boba cup & stray pearl"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ฝาซีลยังไม่ได้เจาะหลอดเลย แค่ไข่มุกเม็ดหนึ่งหลุดติดใต้ฝาตอนแนนปิดเครื่องซีล ฉลากเขียน 'หวาน 50% เพื่อนยุ'",
+            "en": "Lid seal is completely intact—one stray pearl clung outside the rim; label reads '50% sweet, peer pressure'"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-interrogation",
+      "name": {
+        "th": "ศาลสอบสวนลู่วิ่ง",
+        "en": "Treadmill interrogation"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "โค้ชยอดจับคุณเดินบนลู่วิ่งความเร็วระดับห้าขณะตั้งคำถามรัวเหมือนนักสืบ เจนนี่ถือกล้องถ่ายอยู่ข้างๆ ส่วนต้นกล้าแอบส่งสัญญาณมือมั่วๆ อยู่หลังเครื่องปั่นจักรยาน",
+            "en": "Coach Yod puts you on treadmill speed 5 firing rapid questions like a detective while Jenny films and Tonkla waves frantic signals behind the spin bikes."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บอกมาให้หมด! ตั้งแต่ต้นเดือนแอบเคี้ยวไข่มุกไปกี่เม็ดแล้ว! รู้ไหมว่าไข่มุกหนึ่งเม็ดต้องสควอตกี่ครั้งถึงจะเบิร์นหมด!",
+            "en": "Spill everything! How many pearls chewed since day one?! Know how many squats one pearl costs?!"
+          },
+          "who": "coach-yod",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันกล้องมาซูมเหงื่อคุณ) สารภาพมาเลยค่ะ หรือจะให้เจนนี่ลงไปถามน้องแนนร้านชานมใต้ยิมว่าสั่งหวานร้อยใช่ไหม!",
+            "en": "(pans to your sweat) Confess—or should I ask Nan downstairs whether you ordered 100% sweet?!"
+          },
+          "who": "gossip-jenny",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              },
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินหอบแต่ยังยิ้มสู้) ถามแนนได้เลย! ฉันสั่งแค่หวานห้าสิบ—แถมรู้ด้วยว่าทุกคืนวันอาทิตย์เจนนี่สั่งหวานเจ็ดสิบห้า!",
+            "en": "(jogging briskly, grinning) Go ask Nan! Mine’s 50%—and Nan told me you order 75% every Sunday night, Jenny!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gym-stairs"
+      }
+    },
+    {
+      "id": "fork-bench-talk",
+      "name": {
+        "th": "หลังเคาน์เตอร์ลุงโชค",
+        "en": "Behind Uncle Choke’s desk"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างโค้ชยอดเดินไปหยิบขวดน้ำเปล่ามาให้คุณ ลุงโชคแอบชี้ไปที่กรอบรูปเก่าหลังเคาน์เตอร์ล็อกเกอร์—ภาพเด็กชายแก้มกลมวัยสิบสองถือเชือกกระโดดด้วยสีหน้าเศร้าๆ",
+            "en": "While Coach Yod fetches cold water, Uncle Choke tilts his chin toward a framed snapshot behind the desk—a chubby twelve-year-old boy gripping a jump rope looking lonely."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบเบาๆ อย่างเอ็นดู) นั่นเจ้ายอดตอนอายุสิบสองครับ สมัยเรียนไม่เคยมีเพื่อนเลือกเข้าทีมฟุตบอล พอโตมามันเลยตั้งใจปั้นตัวเองจนกล้ามโต และไม่อยากเห็นลูกศิษย์ท้อกลางทาง",
+            "en": "(whispers fondly) That’s Yod at twelve. Nobody ever picked him for playground football. Rebuilt himself from scratch—only acts tough so nobody quits on themselves."
+          },
+          "who": "uncle-choke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-choke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินย่องเข้ามาดูรูปด้วยตาโต) ...โห นี่โค้ชยอดตอนเด็กเหรอครับลุงโชค น่ารักอย่างกับซาลาเปาเลย",
+            "en": "(tiptoes over, eyes wide) ...Whoa, little Yod?! Looked like a cute steamed bun!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "right"
+              },
+              {
+                "who": "uncle-choke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองรูปเก่าด้วยความเข้าใจเต็มหัวใจ) ที่โค้ชยอดนับแคลอรีโหดๆ ก็เพราะกลัวพวกเราโดนคนอื่นล้อแบบที่เขาเคยโดนสินะ",
+            "en": "(gazes warmly at the old photo) He counts every chew because he remembers how much being mocked hurt."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gym-stairs"
+      }
+    },
+    {
+      "id": "gym-stairs",
+      "name": {
+        "th": "บันไดลงชั้นหนึ่ง",
+        "en": "Down the gym stairs"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเสร็จเซตวอร์ม โค้ชยอดปล่อยพักสิบนาที คุณ ต้นกล้า และเจนนี่รีบเดินลงบันไดไปชั้นล่างที่มีกลิ่นหอมชานมลอยขึ้นมาแตะจมูก",
+            "en": "After warm-up sets, Coach Yod calls a ten-minute water break. You, Tonkla, and Jenny head downstairs straight toward the unmistakable aroma of milk tea."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบลูบท้อง) ลงไปถามน้องแนนกันเถอะว่าตกลงโค้ชยอดไม่แตะของหวานเลยจริงไหม!",
+            "en": "(whispers rubbing his stomach) Let’s ask Nan whether Coach Yod really never touches a single sweet!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินหน้าแดงตามหลังมาเงียบๆ) อย่าไปแซวเรื่องคืนวันอาทิตย์ฉันเสียงดังนะ ฉันอายลุงโชค!",
+            "en": "(trails blushing quietly) Keep my Sunday secret low—don’t want Uncle Choke hearing!"
+          },
+          "who": "gossip-jenny",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              },
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ เดินนำลงบันได) สบายใจได้เจนนี่ คืนนี้ทุกคนมีสิทธิ์ดื่มชานมอย่างสง่าผ่าเผยแน่",
+            "en": "(chuckles leading down the stairs) Relax Jenny—tonight everyone drinks boba with dignity."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "choke-board"
+      }
+    },
+    {
+      "id": "choke-board",
+      "name": {
+        "th": "พักเบรกใต้ยิม · บูธชานม",
+        "en": "Downstairs Boba Break"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ครึ่งชั่วโมงต่อมาหลังจบเซตขา คุณกับต้นกล้าเดินลงมาที่ร้านชานมใต้ยิมของแนน เจนนี่เดินตามมาเงียบๆ ด้วยสีหน้าเขินที่โดนรู้ความลับวันอาทิตย์",
+            "en": "Half an hour after leg day, you and Tonkla head down to Nan’s boba counter with Jenny trailing sheepishly after her Sunday secret got out."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "18:45 น. · ร้านชานมไข่มุกใต้ยิม",
+              "en": "6:45 PM · Downstairs Boba Bar"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะคิกคักพลางเขย่าแก้วเชกเกอร์) ข่าวไวมากเลยนะคะว่าล็อกเกอร์สิบสี่โดนโค้ชยอดจับได้!",
+            "en": "(giggles shaking a tumbler) Word travels fast—heard Locker 14 got busted by Coach Yod!"
+          },
+          "who": "boba-nan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boba-nan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนตอนเย็นยังบอกเจนนี่ว่าแค่ \"{lie}\" ไงคะ แล้วไข่มุกบราวน์ชูการ์กลิ้งจากล็อกเกอร์ 14 มาได้ไง!",
+            "en": "Earlier you told Jenny you were just \"{lie}\"—so how did brown-sugar pearls roll out of Locker 14?!"
+          },
+          "who": "gossip-jenny",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หน้าแดงรีบกดเสียงต่ำ) แนนอย่าบอกใครนะเรื่องวันอาทิตย์ฉัน... ว่าแต่โค้ชยอดไม่เคยแวะมาร้านเธอเลยเหรอ เขาเกลียดชานมขนาดนั้นเลยดิ",
+            "en": "(blushing low) Keep my Sunday order vaulted, Nan... Does Yod really hate bubble tea that much?"
+          },
+          "who": "gossip-jenny",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              },
+              {
+                "who": "boba-nan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมุมปากชี้ไปที่เมนูพิเศษหลังเคาน์เตอร์) เปล่าเลยค่ะ! ทุกคืนสามทุ่มตอนยิมปิด โค้ชยอดแอบลงมาสั่ง 'ชานมโอ๊ตหวานศูนย์ใส่บุกไข่มุก' ประจำ—แถมบอกว่าไข่มุกเม็ดเดียวช่วยให้หายคิดถึงตอนเด็กด้วย",
+            "en": "(smirks toward a hidden menu tag) Hardly! Every night at 9 PM Yod sneaks down for zero-sugar oat milk with konjac pearls—says one chew reminds him of being a kid."
+          },
+          "who": "boba-nan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณเพิ่งรู้ความลับของทั้งโค้ชยอดและเจนนี่! ทันใดนั้นเสียงรองเท้าผ้าใบคุ้นเคยก็เดินลงบันไดมาทางร้านแนนพอดี",
+          "en": "You know Yod’s AND Jenny’s boba secrets—right as familiar sneakers descend the stairs toward Nan’s stall!"
+        },
+        "options": [
+          {
+            "id": "order-yod-zero-boba",
+            "label": {
+              "th": "แนน ชงชานมโอ๊ตหวานศูนย์บุกไข่มุกสองแก้วเดี๋ยวนี้! ฉันจะถือขึ้นไปชนแก้วกับโค้ชยอดเอง!",
+              "en": "Nan, mix two zero-sugar oat konjac-bobas right now! I’m clinking cups with Coach Yod!"
+            },
+            "next": "fork-boba-peace",
+            "reply": {
+              "say": {
+                "th": "จัดให้ค่ะ! สูตรลับโค้ชยอดใส่บุกแคลอรีต่ำ กินได้สบายใจไม่รู้สึกผิดเลย!",
+                "en": "On it! Coach Yod’s guilt-free konjac special coming up!"
+              },
+              "who": "boba-nan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pitch-cheat-day-club",
+            "label": {
+              "th": "ชวนเจนนี่กับต้นกล้าตั้ง 'วันพักใจอาทิตย์ละแก้ว' แล้วเอาข้อมูลแคลอรีบุกไปเสนอโค้ชยอด!",
+              "en": "Pitch a weekly 'Healthy Treat Day' with Jenny and Tonkla using Nan’s low-cal konjac stats!"
+            },
+            "next": "fork-treat-pitch",
+            "reply": {
+              "say": {
+                "th": "เอาด้วยค่ะ! ฉันจะได้ไม่ต้องปิดไฟแอบกินชานมคนเดียวทุกคืนวันอาทิตย์อีกต่อไป!",
+                "en": "Count me in! Tired of drinking Sunday boba in the dark!"
+              },
+              "who": "gossip-jenny",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 3,
+              "excuse": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "hide-behind-menu",
+            "label": {
+              "th": "หลบหลังสแตนดี้แก้วชานมก่อนเร็ว! เดี๋ยวโค้ชยอดนึกว่าพวกเรามาซื้อแก้วที่สอง!",
+              "en": "Duck behind the giant boba cutout—before Yod thinks we’re ordering round two!"
+            },
+            "next": "fork-treat-pitch",
+            "reply": {
+              "say": {
+                "th": "สแตนดี้บังพุงฉันไม่มิดนะเว้ยแก!",
+                "en": "This cardboard cup isn’t wide enough for both of us!"
+              },
+              "who": "ally-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "boba-nan",
+          "believed": {
+            "next": "fork-boba-peace",
+            "reply": {
+              "say": {
+                "th": "ชานมโอ๊ตสูตรโค้ชยอดสองแก้วพร้อมแล้วค่ะ ยกขึ้นไปให้พี่เขาที่ชั้นสองได้เลย!",
+                "en": "Two Coach-Yod zero-sugar specials ready—take them upstairs!"
+              },
+              "who": "boba-nan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-treat-pitch",
+            "reply": {
+              "say": {
+                "th": "นี่ใบคำนวณแคลอรีบุกไข่มุกค่ะ เอาไปยื่นให้โค้ชยอดดูรับรองเถียงไม่ออก!",
+                "en": "Here’s the exact konjac calorie sheet—Yod can’t argue with math!"
+              },
+              "who": "boba-nan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "yod-secret-tag",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ป้ายสูตรลับหลังเครื่องชงแนน",
+            "en": "Secret recipe tag behind Nan’s counter"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เขียนว่า 'เมนูพี่ ย. (สามทุ่ม): ชานมโอ๊ต 0% + บุก 1 ช้อน = 65 แคล'",
+            "en": "Reads: 'Order Mr. Y (9 PM): 0% oat milk tea + 1 scoop konjac = 65 kcal'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-boba-peace",
+      "name": {
+        "th": "ชานมสองแก้วบนเบาะเวต",
+        "en": "Two cups by the weight bench"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถือแก้วชานมโอ๊ตหวานศูนย์สองแก้วเดินขึ้นมายิมชั้นสองตอนทุ่มตรง โค้ชยอดกำลังเก็บดัมเบลเข้าชั้นอย่างเงียบๆ คนเดียว",
+            "en": "At 7 PM you carry two zero-sugar oat bobas upstairs. Coach Yod quietly racks dumbbells alone under dimming gym lights."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เห็นแก้วชานมในมือคุณก็ทำหน้าดุขึ้นเสี้ยววินาทีก่อนชะงักเมื่ออ่านฉลากข้างแก้ว) ...เดี๋ยวนะ ชานมโอ๊ตหวานศูนย์บุกไข่มุก 65 แคล?! น้องแนนบอกคุณเหรอ!",
+            "en": "(frowns half a beat before reading the cup label) ...Wait—0% oat milk, konjac pearls, 65 kcal?! Did Nan spill my order?!"
+          },
+          "who": "coach-yod",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นแก้วหนึ่งให้โค้ชยอดแล้วยิ้มอ่อนโยน) ฉันเห็นรูปตอนอายุสิบสองที่ลุงโชคเก็บไว้ด้วยนะโค้ช... โค้ชมาไกลมากจริงๆ แต่คนเก่งก็พักกินของอร่อยแบบพอดีได้นะ",
+            "en": "(offers him a cup warmly) Saw your twelve-year-old photo behind Uncle Choke’s desk... You came so far, Coach—strong folks still deserve a gentle treat."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับแก้วไปถือเงียบๆ ก่อนหลุดยิ้มกว้างครั้งแรกตลอดสามสิบวัน) ...เด็กอ้วนที่ไม่มีใครเลือกวันนั้น ตอนนี้มีลูกศิษย์มาซื้อชานมแบ่งให้กินแล้วแฮะ",
+            "en": "(cradles the cup, breaking into his first full grin in thirty days) ...The heavy kid nobody picked now has a pupil sharing boba with him."
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โค้ชยอดเจาะหลอดชานมโอ๊ตหวานศูนย์อย่างอารมณ์ดี บรรยากาศในยิมอบอุ่นกว่าทุกวัน",
+          "en": "Coach Yod pokes the straw grinning. The whole gym feels warmer than all month."
+        },
+        "options": [
+          {
+            "id": "propose-sunday-boba",
+            "label": {
+              "th": "ต่อไปนี้ทุกวันอาทิตย์เราจัด 'คลับชานม 65 แคลหลังคาร์ดิโอ' ให้ทุกคนไม่ต้องแอบกินไหมโค้ช!",
+              "en": "How about a Sunday '65-Cal Post-Cardio Boba Club' so nobody hides snacks anymore?"
+            },
+            "next": "weight-rack",
+            "reply": {
+              "say": {
+                "th": "จัดไป!! เด็กอ้วนในตัวผมเห็นด้วยร้อยเปอร์เซ็นต์!",
+                "en": "Approved!! The twelve-year-old inside me cheers!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-yod-secret-safe",
+            "label": {
+              "th": "สบายใจได้ ฉันไม่แฉเมนูสามทุ่มของโค้ชให้เจนนี่รู้หรอก—เก็บไว้เป็นรหัสลับสองคน!",
+              "en": "Your 9 PM order stays safe from Jenny’s camera—our little gym secret!"
+            },
+            "next": "weight-rack",
+            "reply": {
+              "say": {
+                "th": "ขอบใจมาก! ถ้างั้นพรุ่งนี้ลดท่าสควอตให้หนึ่งเซตเป็นการตอบแทน!",
+                "en": "Lifesaver—knocking one squat set off tomorrow’s board!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 3,
+              "excuse": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-kid-story",
+            "label": {
+              "th": "เล่าให้ฟังหน่อยได้ไหมว่าโค้ชเริ่มรักการออกกำลังกายได้ยังไง เพื่อนๆ จะได้มีกำลังใจ!",
+              "en": "Tell us how you fell in love with training—it’ll inspire Tonkla and everyone!"
+            },
+            "next": "weight-rack",
+            "reply": {
+              "say": {
+                "th": "วันแรกผมวิ่งได้แค่สองร้อยเมตรก็หอบแล้วครับ แต่ลุงโชคปรบมือให้ผมทุกวันจนผมไม่กล้าหยุด",
+                "en": "First day I barely jogged two hundred metres—Uncle Choke clapped every lap till I kept going."
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "yod-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปโค้ชยอดวัยสิบสอง",
+            "en": "Photo of Yod at age twelve"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้านหลังรูปเขียนลายมือโค้ชยอดเองว่า 'จำไว้ว่าวันแรกมันเหนื่อยแค่ไหน อย่าใจร้ายกับคนที่กำลังพยายาม'",
+            "en": "Back reads in Yod’s handwriting: 'Remember how hard day one felt; be kind to everyone trying'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-treat-pitch",
+      "name": {
+        "th": "โต๊ะเจรจาแคลอรี",
+        "en": "Calorie-sheet negotiation"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณ เจนนี่ และต้นกล้าถือแผ่นข้อมูลโภชนาการบุกไข่มุกของแนนขึ้นมายื่นให้โค้ชยอดที่เคาน์เตอร์ล็อกเกอร์อย่างเป็นทางการ ลุงโชคยืนยิ้มเชียร์อยู่ข้างหลัง",
+            "en": "You, Jenny, and Tonkla present Nan’s konjac-boba nutrition chart formally to Coach Yod at the locker desk as Uncle Choke grins behind."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "สารภาพเลยค่ะโค้ช! หนูเองก็แอบกินชานมทุกคืนวันอาทิตย์ ถ้าเข้มเกินไปพวกเราเครียดจนอยากเลิกยิมนะคะ",
+            "en": "Confessing too, Coach! I sneak Sunday boba—if we’re too strict we burn out!"
+          },
+          "who": "gossip-jenny",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ควักขนมโตเกียวจากเสื้อคลุมวางมอบตัวบนโต๊ะด้วย) ผมด้วยครับโค้ช! ขอมอบตัวทั้งขนมโตเกียวเลย!",
+            "en": "(surrenders his hoodie crepes onto the desk) Me too, Coach! Turning in my crepes!"
+          },
+          "who": "ally-tonkla",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นิ่งมองแผ่นข้อมูลแคลอรีแล้วถอนหายใจอ่อนโยน) ...จริงๆ ผมก็แอบดื่มชานมบุก 65 แคลของน้องแนนเหมือนกัน ผมแค่กลัวพวกคุณท้อจนเลิกออกกำลังกายแบบที่ผมเคยเกือบเลิกตอนเด็ก",
+            "en": "(exhales softly over the calorie sheet) ...Truth is I drink Nan’s 65-cal konjac tea too. Only acted fierce because I almost quit back when I was a heavy kid."
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โค้ชยอดเปิดใจยอมรับทั้งรอยยิ้มแล้ว เหลือแค่ตั้งกติกาใหม่ของคลาสฟิตหุ่น!",
+          "en": "Coach Yod smiles open-hearted at last—time to rewrite the class rules!"
+        },
+        "options": [
+          {
+            "id": "make-happy-rule",
+            "label": {
+              "th": "ตั้งกฎใหม่เลยโค้ช: ออกกำลังกายให้มีความสุข จันทร์ถึงเสาร์คลีน วันอาทิตย์กินชานมบุกด้วยกัน!",
+              "en": "New rule, Coach: train joyful—clean Mon–Sat, shared konjac boba together every Sunday!"
+            },
+            "next": "weight-rack",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างตบกระดานไวต์บอร์ด) กฎนี้ดีกว่าระบบนับเคี้ยวของผมตั้งสิบเท่า!",
+                "en": "(slaps the whiteboard grinning) Ten times better than my chew-counting rule!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "turn-pearl-mascot",
+            "label": {
+              "th": "เก็บไข่มุกเม็ดเดียวเป็นคติ: 'หนึ่งเม็ดไม่พังชีวิต แค่สควอตเพิ่มห้าทีก็จบ!'",
+              "en": "Make that lone pearl our motto: 'One pearl never ruins progress—just add five squats!'"
+            },
+            "next": "weight-rack",
+            "reply": {
+              "say": {
+                "th": "สโลแกนนี้โคตรดี!! เดี๋ยวเจนนี่เอาไปขึ้นปกคลิปฟิตเนสพรุ่งนี้เลย!",
+                "en": "Killer slogan!! Putting it on tomorrow’s workout thumbnail!"
+              },
+              "who": "gossip-jenny",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": 4,
+              "yod": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thank-choke-too",
+            "label": {
+              "th": "ขอบคุณลุงโชคด้วยที่อยู่ข้างโค้ชตั้งแต่วันแรกจนวันนี้โค้ชมาช่วยดูแลพวกเราต่อ!",
+              "en": "Thank Uncle Choke too for cheering Yod on from day one so he could coach us today!"
+            },
+            "next": "weight-rack",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มแก้มปริ) เห็นเด็กๆ ยิมนี้รักกันแบบนี้ ลุงมีแรงเช็ดล็อกเกอร์ไปอีกสิบปี!",
+                "en": "(beaming) Seeing this gym lift each other up keeps me going ten more years!"
+              },
+              "who": "uncle-choke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "calorie-sheet",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ตารางโภชนาการร้านแนน",
+            "en": "Nan’s konjac nutrition sheet"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "แสดงตัวเลขชัดเจนว่าบุกไข่มุกหวานศูนย์แค่ 65 แคลอรี และด้านล่างมีลายเซ็นเห็นชอบของต้นกล้ากับเจนนี่",
+            "en": "Clearly logs 65 kcal per cup, co-signed eagerly by Tonkla and Jenny"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "weight-rack",
+      "name": {
+        "th": "เซตสุดท้ายของวันที่สามสิบ",
+        "en": "Final Set of Day 30"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุ่มครึ่ง โค้ชยอดเชิญคุณ ต้นกล้า และเจนนี่มาปิดคอร์สสามสิบวันด้วยท่าสควอตพร้อมกันสิบครั้ง—แต่คราวนี้ไม่มีใครหน้าเครียดสักคน",
+            "en": "7:30 PM. Coach Yod leads you, Tonkla, and Jenny through ten closing squats to cap Day 30—not a single tense face in the mirror."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "แปด... เก้า... สิบ!! จบคอร์สสามสิบวันครบทุกคนอย่างสวยงามครับ!!",
+            "en": "Eight... nine... TEN!! Day Thirty officially conquered by everybody!!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทรุดนั่งกับพื้นหอบแต่ยิ้มกว้าง) รอดตายครบสามสิบวันแล้วโว้ย!! ขอชานมบุกสองแก้วเลยครับโค้ช!",
+            "en": "(drops laughing to the mat) Survived thirty whole days!! Double konjac boba, Coach!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              },
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แปะมือกับโค้ชยอดเสียงดังแป๊ะ) คอร์สนี้สนุกกว่าที่คิดตั้งเยอะเลยโค้ช!",
+            "en": "(high-fives Coach Yod loud) Way more fun than I ever expected, Coach!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "locker-cleanup"
+      }
+    },
+    {
+      "id": "locker-cleanup",
+      "name": {
+        "th": "เคลียร์ล็อกเกอร์หมายเลขสิบสี่",
+        "en": "Clearing Locker Fourteen"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนเดินกลับเข้าห้องล็อกเกอร์ช่วยกันเก็บของ ลุงโชคยื่นผ้าสะอาดให้คุณเช็ดชั้นวางล็อกเกอร์ 14 จนเงาวับไร้ร่องรอยไข่มุกสักเม็ด",
+            "en": "Everyone strolls back to the locker hall packing up. Uncle Choke hands you a clean cloth to wipe Locker 14 gleaming bright—not a single pearl left behind."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดล็อกเกอร์ตัวเองหยิบขนมโตเกียวแห้งๆ ออกมาหัวเราะเขิน) ลุงโชคครับ ฝากทิ้งกล่องนี้ที พรุ่งนี้ผมจะย้ายไปกินเมนู 65 แคลร้านแนนแทนแล้ว!",
+            "en": "(pulls stale crepes from his own locker grinning) Tossing these, Uncle Choke—switching straight to Nan’s 65-cal boba!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะตบไหล่ต้นกล้าเบาๆ) ดีแล้วลูก ออกกำลังกายให้สนุกกับเพื่อนแบบนี้แหละอยู่ได้นานที่สุด",
+            "en": "(chuckles patting Tonkla’s shoulder) That’s the spirit—joyful training lasts a lifetime."
+          },
+          "who": "uncle-choke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-choke",
+                "spot": "right"
+              },
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดบานล็อกเกอร์ 14 ดังแกร๊กอย่างภูมิใจ) ปิดตำนานคดีล็อกเกอร์สิบสี่อย่างเป็นทางการ ลงไปชนแก้วร้านแนนกันเถอะ!",
+            "en": "(clicks Locker 14 shut cleanly) Case closed on Locker 14—let’s head downstairs to toast at Nan’s!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gym-wrap"
+      }
+    },
+    {
+      "id": "gym-wrap",
+      "name": {
+        "th": "ชนแก้วชานม 65 แคล",
+        "en": "Toasting 65-Cal Boba"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "สองทุ่มตรง ทุกคน—รวมถึงลุงโชคและแนน—ยืนถือแก้วชานมโอ๊ตบุกไข่มุกคนละแก้วหน้ายิม เจนนี่ตั้งกล้องถ่ายรูปหมู่ฉลองครบสามสิบวัน",
+            "en": "8:00 PM. Everyone—including Uncle Choke and Nan—holds 65-cal oat konjac bobas outside the gym as Jenny frames a Day-30 victory photo."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "20:00 น. · ฉลองครบคอร์ส 30 วัน",
+              "en": "8:00 PM · Day 30 Complete"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูแก้วชานมบุกขึ้นกลางวงด้วยรอยยิ้มอบอุ่น) เอาล่ะ ศิษย์เอกล็อกเกอร์สิบสี่ ขอประโยคปิดคอร์สให้ทุกคนหน่อยครับ!",
+            "en": "(raises his konjac cup warmly) Alright, Locker-14 star pupil—give us our Day-30 toast!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก้วนี้แนนเลี้ยงฉลองให้ทุกคนเลยค่ะ ขอบคุณที่รักสุขภาพแบบไม่เครียดนะคะ!",
+            "en": "On the house tonight—here’s to staying healthy without misery!"
+          },
+          "who": "boba-nan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boba-nan",
+                "spot": "right"
+              },
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะชอบใจ) สาม สอง หนึ่ง ชนแก้วเลยพวกเรา!",
+            "en": "(chuckles warmly) Three, two, one—cheers!"
+          },
+          "who": "uncle-choke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-choke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้วชานม 65 แคลอยู่ในมือคุณ โค้ชยอดและเพื่อนทั้งยิมรอฟังคำฉลองปิดคอร์ส!",
+          "en": "65-cal boba raised—Coach Yod and the whole gym wait for your toast!"
+        },
+        "options": [
+          {
+            "id": "toast-twelve-year-old",
+            "label": {
+              "th": "แด่เด็กวัยสิบสองที่ไม่ยอมแพ้—และแด่โค้ชยอดที่ทำให้พวกเรารักร่างกายตัวเองมากขึ้นทุกวัน!",
+              "en": "To the twelve-year-old who never quit—and Coach Yod helping us love getting stronger!"
+            },
+            "next": "after-gym-walk",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงรีบยกแก้วซ่อนยิ้ม) ขอบคุณมากครับทุกคน... คอร์สหน้าเจอกันใหม่นะ!",
+                "en": "(blinks misty-eyed hiding a huge grin) Thank you all... see you next month!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "yod",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toast-one-pearl-rule",
+            "label": {
+              "th": "แด่ไข่มุกเม็ดเดียวหน้าล็อกเกอร์ 14 ที่สอนให้รู้ว่าสุขภาพดีต้องมีความสุขไปด้วยกัน!",
+              "en": "To the lone pearl at Locker 14—proving real fitness leaves room for joy!"
+            },
+            "next": "after-gym-walk",
+            "reply": {
+              "say": {
+                "th": "ประโยคนี้ชนะใจสายฟิตทั้งประเทศแน่นอนค่ะ!! ชนแก้ว!!",
+                "en": "Every gym rat in Thailand needed to hear that!! Cheers!!"
+              },
+              "who": "gossip-jenny",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 3,
+              "excuse": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "toast-squat-gel",
+            "label": {
+              "th": "แด่ 'เจลคาร์โบไฮเดรตโหลดก่อนสควอต' สูตรลับที่ทำให้พวกเราเล่นเวตครบสามสิบวัน!",
+              "en": "To our top-secret 'pre-squat glycogen gel' that powered all thirty days!"
+            },
+            "next": "after-gym-walk",
+            "reply": {
+              "say": {
+                "th": "วิทยาศาสตร์การกีฬาที่อร่อยที่สุดในโลก!! ชน!!",
+                "en": "Most delicious sports science on earth!! Cheers!!"
+              },
+              "who": "ally-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "drop-pearl-again",
+            "label": {
+              "th": "(ยกแก้วชนแรงไปหน่อย—ไข่มุกบุกเม็ดหนึ่งกระเด็นหลุดหลอดไปแปะปลายรองเท้าโค้ชยอดอีกแล้ว!)",
+              "en": "(clinks too hard—one konjac pearl rockets onto Coach Yod’s sneaker AGAIN!)"
+            },
+            "next": "after-gym-walk",
+            "reply": {
+              "say": {
+                "th": "(ก้มมองรองเท้าแล้วหัวเราะลั่น) แปดแคลอรีครับ! สควอตเพิ่มสองทีเดี๋ยวนี้!",
+                "en": "(looks down bursting out laughing) Eight calories! Two squats, right now!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": -3,
+              "yod": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "coach-yod",
+          "believed": {
+            "next": "after-gym-walk",
+            "reply": {
+              "say": {
+                "th": "ชนแก้ว!! ยินดีกับคอร์สสามสิบวันของทุกคนครับ!",
+                "en": "Cheers!! Proud of every single one of you!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "yod": 2,
+              "excuse": 2
+            }
+          },
+          "doubted": {
+            "next": "after-gym-walk",
+            "reply": {
+              "say": {
+                "th": "พรุ่งนี้พักกล้ามเนื้อหนึ่งวัน วันจันทร์เจอกันที่ยิมหกโมงเย็นตรงนะครับ!",
+                "en": "Rest day tomorrow—see everyone Monday at 6 PM sharp!"
+              },
+              "who": "coach-yod",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "excuse": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "day30-medal",
+          "asset": "prop.trophy",
+          "name": {
+            "th": "ป้ายจบคอร์ส 30 วัน",
+            "en": "Day-30 completion badge"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "โค้ชยอดแอบติดสติกเกอร์รูปแก้วชานมจิ๋วไว้ตรงมุมขวาของป้ายให้ทุกคนเป็นรุ่นพิเศษ",
+            "en": "Coach Yod secretly stuck a tiny boba-cup sticker in the corner for every graduate"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "after-gym-walk",
+      "name": {
+        "th": "หน้าตึกยิมสองทุ่มครึ่ง",
+        "en": "Outside the gym at 8:30"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "สองทุ่มครึ่ง ลมเย็นหน้าตึกยิมพัดสบาย ทุกคนสะพายกระเป๋ากีฬาเดินแยกย้ายกลับบ้านพร้อมแก้วชานม 65 แคลในมือ",
+            "en": "8:30 PM. Cool night breeze greets the sidewalk as everyone slings gym bags over their shoulders, sipping 65-cal boba."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่นึกเลยว่าคอร์สลดหุ่นจะจบลงด้วยมิตรภาพขนาดนี้ เจอกันวันอาทิตย์ที่ร้านแนนนะแก!",
+            "en": "Never expected a brutal fitness bootcamp to end this warm—see you Sunday at Nan’s!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คลิปวันนี้ฉันตัดต่อให้โค้ชยอดดูเท่แถมอบอุ่นที่สุดเลย คอยดูยอดไลก์นะ!",
+            "en": "Editing today’s vlog to show Coach Yod’s warmest side—watch it blow up!"
+          },
+          "who": "gossip-jenny",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              },
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับป้ายจบคอร์สที่มีสติกเกอร์ชานมจิ๋ว) เจอกันวันจันทร์นะทุกคน—คราวนี้ล็อกเกอร์ 14 สะอาดร้อยเปอร์เซ็นต์!",
+            "en": "(grins fingering the boba-sticker badge) See you Monday—Locker 14 spotless from now on!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "sunday-promise"
+      }
+    },
+    {
+      "id": "sunday-promise",
+      "name": {
+        "th": "กลุ่มแชตสายฟิตหน้าตึก",
+        "en": "Gym group chat lights up"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ยังไม่ทันเดินพ้นซอย มือถือของคุณก็เด้งรัวจากกรุ๊ปแชตคลาสฟิตหุ่น เจนนี่ส่งรูปหมู่ถือแก้วชานม 65 แคลพร้อมรอยยิ้มกว้างของโค้ชยอดลงกลุ่ม",
+            "en": "Before you even reach the corner, the fitness class group chat lights up with Jenny’s group shot of everyone clinking 65-cal cups beside a beaming Coach Yod."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้ากลุ่มพร้อมสติกเกอร์แก้วชานม) อาทิตย์นี้ใครมาครบคลาส แนนแถมบุกไข่มุกเพิ่มอีกช้อนให้ฟรีเลยค่ะ!",
+            "en": "(messages the group with a boba sticker) Full attendance this week gets an extra scoop of konjac pearls on the house!"
+          },
+          "who": "boba-nan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พิมพ์ตอบสั้นๆ แต่ใส่อิโมจิยิ้มเป็นครั้งแรก) อนุมัติครับ! แต่ทุกคนต้องวอร์มอัปครบสิบนาทีก่อนนะ!",
+            "en": "(replies with his very first smiling emoji) Approved! Right after a proper ten-minute warm-up!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดส่งหัวใจให้ข้อความโค้ชยอดอย่างอารมณ์ดี) คอร์สเดือนหน้าสมัครต่อแน่นอน—คราวนี้ไม่แอบแล้ว!",
+            "en": "(taps a heart onto Coach Yod’s message) Signing up for next month immediately—zero hiding!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "mirror-note"
+      }
+    },
+    {
+      "id": "mirror-note",
+      "name": {
+        "th": "หน้ากระจกยิมก่อนปิดไฟ",
+        "en": "Mirror before lights out"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "ชั้นบนของยิมปิดไฟเหลือเพียงดวงกลาง โค้ชยอดนำกรอบรูปเด็กวัยสิบสองมาวางข้างไวต์บอร์ดด้วยรอยยิ้มสบายใจที่สุดในรอบหลายปี",
+            "en": "Upstairs lights dim to one central bulb. Coach Yod sets his twelve-year-old photo beside the workout board wearing his easiest smile in years."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือไม้ถูพื้นมายิ้มข้างโค้ชยอด) ยิ้มเก่งแบบนี้ลูกศิษย์รักตายเลยเจ้ายอด",
+            "en": "(leans on his mop grinning) Smile like that and your class will never quit, Yod."
+          },
+          "who": "uncle-choke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-choke",
+                "spot": "left"
+              },
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกแก้วชานมโอ๊ต 65 แคลขึ้นจิบอย่างเปิดเผย) วันอาทิตย์เจอกันที่ร้านน้องแนนนะครับลุงโชค!",
+            "en": "(openly sips his 65-cal oat boba) See you Sunday at Nan’s counter, Uncle Choke!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนจากชั้นล่างอย่างอารมณ์ดี) เตรียมบุกไข่มุกไว้รอทั้งยิมแล้วค่ะโค้ช!",
+            "en": "(calls cheerfully from downstairs) Extra konjac pearls stocked for the whole gym, Coach!"
+          },
+          "who": "boba-nan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boba-nan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "coach-yod",
+    "backdrop": "backdrop.gym"
+  },
+  "endings": [
+    {
+      "id": "sunday-boba-club",
+      "title": {
+        "th": "คลับชานม 65 แคลวันอาทิตย์",
+        "en": "Sunday 65-Cal Boba Club"
+      },
+      "text": {
+        "th": "โค้ชยอดย้ายรูปเด็กชายวัยสิบสองของตัวเองมาติดไว้หน้ากระจกยิมพร้อมคำบรรยายว่า 'ทุกคนเริ่มจากวันแรกเหมือนกัน' ทุกเย็นวันอาทิตย์หลังคาร์ดิโอ ทั้งยิมจะลงมานั่งชนแก้วชานมโอ๊ตบุกไข่มุกที่ร้านแนนอย่างเปิดเผย ไม่ต้องมีใครแอบซ่อนแก้วในล็อกเกอร์หรือปิดไฟกินคนเดียวอีกต่อไป",
+        "en": "Coach Yod moves his twelve-year-old photo right onto the main gym mirror: 'Everyone starts at Day One.' Every Sunday after cardio, the entire gym clinks 65-cal oat konjac bobas openly at Nan’s counter—nobody hides in lockers or drinks in the dark ever again."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยิ้มกว้างชูแก้วชานมบุกหน้าร้านแนน) สัปดาห์นี้วิ่งครบทุกคน อนุญาตให้เพิ่มบุกอีกครึ่งช้อนครับ!",
+            "en": "(grins outside Nan’s stall) Everybody hit their weekly steps—half an extra scoop of konjac approved!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมนู 'โค้ชยอดสเปเชียล' ขายดีอันดับหนึ่งประจำตึกไปแล้วค่ะ!",
+            "en": "'The Coach Yod Special' is officially our #1 bestseller!"
+          },
+          "who": "boba-nan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boba-nan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-twelve-year-old"]
+      },
+      "backdrop": "backdrop.gym"
+    },
+    {
+      "id": "happy-fitness-motto",
+      "title": {
+        "th": "ฟิตหุ่นแบบไม่ทรมานใจ",
+        "en": "Joyful Fitness Motto"
+      },
+      "text": {
+        "th": "คำพูดของคุณเรื่อง 'สุขภาพดีต้องมีความสุขไปด้วยกัน' ถูกเจนนี่เอาไปทำคลิปไวรัลจนมีคนแห่มาสมัครเรียนกับโค้ชยอดเพิ่มขึ้นสองเท่า ลุงโชคยิ้มภูมิใจที่เห็นบรรยากาศยิมเต็มไปด้วยเสียงหัวเราะ และต้นกล้าลดน้ำหนักลงไปห้ากิโลโดยไม่เคยอดของอร่อยที่ชอบเลย",
+        "en": "Jenny’s clip featuring your 'fitness leaves room for joy' motto doubles Coach Yod’s class sign-ups. Uncle Choke beams at the laughter filling the locker hall, and Tonkla drops five kilos without ever feeling miserable."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ยอดคนสมัครคลาสโค้ชยอดพุ่งสองเท่าแล้วค่ะ ทุกคนชอบกฎวันอาทิตย์มาก!",
+            "en": "Coach Yod’s classes just doubled—everyone adores the Sunday rule!"
+          },
+          "who": "gossip-jenny",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-jenny",
+                "spot": "right"
+              },
+              {
+                "who": "coach-yod",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยิมนี้คึกคักและน่ารักกว่าที่เคยเห็นมาตลอดสิบปีเลยครับ!",
+            "en": "Liveliest, happiest gym I’ve seen in ten years!"
+          },
+          "who": "uncle-choke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-choke",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-one-pearl-rule"]
+      },
+      "backdrop": "backdrop.gym"
+    },
+    {
+      "id": "glycogen-gel-legend",
+      "title": {
+        "th": "ตำนานเจลคาร์บชานมไข่มุก",
+        "en": "Legend of Squat Glycogen Gel"
+      },
+      "text": {
+        "th": "มุก 'ชานมไข่มุกคือเจลคาร์โบไฮเดรตโหลดก่อนสควอต' ฮิตระเบิดในกลุ่มคนออกกำลังกาย แนนถึงขั้นทำฉลากแก้วล้อเลียนว่า 'เจลเพิ่มพลังสควอต 65 แคล' ขายดีเทน้ำเทท่า ส่วนต้นกล้ากลายเป็นพรีเซนเตอร์คู่กับคุณในโปสเตอร์หน้าร้าน",
+        "en": "Your 'pre-squat glycogen gel' bluff catches fire across Bangkok gyms. Nan prints cheeky '65-Cal Squat Energy Gel' cup labels that sell out daily, with you and Tonkla starring on her counter poster."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ดูโปสเตอร์หน้าร้านแนนสิแก! 'เจลคาร์บสูตรลับล็อกเกอร์ 14' ขายหมดตั้งแต่วันแรก!",
+            "en": "Look at Nan’s poster! 'Locker 14 Secret Squat Gel' sold out day one!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "ally-tonkla",
+                "spot": "left"
+              },
+              {
+                "who": "boba-nan",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าลืมว่าต้องเป็นสูตรหวานศูนย์ 65 แคลเท่านั้นนะครับ!",
+            "en": "Strictly the 0%-sugar 65-cal formula, people!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["toast-squat-gel"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "smooth-locker-escape",
+      "title": {
+        "th": "รอดคดีล็อกเกอร์สิบสี่",
+        "en": "Locker-14 Survivor"
+      },
+      "text": {
+        "th": "คุณเอาตัวรอดจากการสอบสวนนับจำนวนการเคี้ยวของโค้ชยอดได้แบบฮาทั้งยิม จบคอร์สสามสิบวันด้วยหุ่นฟิตขึ้นและได้รู้ความลับสายหวานของทุกคนในตึก ตั้งแต่นั้นมาเวลาล็อกเกอร์ 14 เปิดออกก็มีเพียงผ้าขนหนูกับกระบอกน้ำ—ยกเว้นวันอาทิตย์วันเดียว",
+        "en": "You out-talk Coach Yod’s chew-counting interrogation and finish Day 30 fitter, laughing, and holding everyone’s sweet-tooth truce. Locker 14 now holds only towels and water—six days a week."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "จบคอร์สแล้วห้ามหายหน้านะครับ วันจันทร์เจอกันหน้าเครื่องสควอต!",
+            "en": "Don’t vanish after Day 30—see you at the squat rack Monday!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "left"
+              },
+              {
+                "who": "ally-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สัญญาครับโค้ช—แต่ขอแวะร้านแนนวันอาทิตย์เหมือนเดิมนะ!",
+            "en": "Deal, Coach—Sunday date at Nan’s stays sacred!"
+          },
+          "who": "ally-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "excuse",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.gym"
+    },
+    {
+      "id": "two-squats-encore",
+      "title": {
+        "th": "ไข่มุกกระเด็นรอบสอง",
+        "en": "The Eight-Calorie Encore"
+      },
+      "text": {
+        "th": "ไข่มุกบุกเม็ดใหม่ที่กระเด็นไปแปะรองเท้าโค้ชยอดพอดีตอนชนแก้วทำให้คุณต้องทำสควอตปิดท้ายสองทีกลางร้านชานมใต้ยิมท่ามกลางเสียงหัวเราะและเสียงปรบมือของทุกคน เจนนี่ถ่ายลงสตอรีพร้อมแคปชัน 'แปดแคลอรีที่คุ้มที่สุดในชีวิต'",
+        "en": "Launching a second konjac pearl straight onto Yod’s sneaker earns two bonus squats right outside the boba bar to roaring cheers. Jenny posts it captioned 'Best eight calories ever.'"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(นับจังหวะให้พร้อมรอยยิ้มอบอุ่น) หนึ่ง... สอง! เยี่ยมมากครับ ถือว่าเจ๊ากันเรียบร้อย!",
+            "en": "(counts smiling warmly) One... two! Perfect form—debt paid in full!"
+          },
+          "who": "coach-yod",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "coach-yod",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืดตัวขึ้นหัวเราะหอบๆ) รอบหน้าฉันจะใช้แก้วแบบมีฝาล็อกสองชั้นเลยโค้ช!",
+            "en": "(rises laughing) Buying a double-locked lid next time, Coach!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.mall-food-court"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ชานมไข่มุก",
+        "en": "bubble tea"
+      },
+      {
+        "th": "ล็อกเกอร์",
+        "en": "locker"
+      },
+      {
+        "th": "โค้ชยอด",
+        "en": "Coach Yod"
+      },
+      {
+        "th": "สควอต",
+        "en": "squat"
+      },
+      {
+        "th": "บุกไข่มุก",
+        "en": "konjac"
+      },
+      {
+        "th": "แคลอรี",
+        "en": "calories"
+      }
+    ],
+    "banned": [
+      {
+        "th": "อ้วน",
+        "en": "fat"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "เกลียด",
+        "en": "hate"
+      },
+      {
+        "th": "ห่วย",
+        "en": "awful"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "sunday-boba-club": {
+      "th": "เข้าใจเรื่องราววัยเด็กของโค้ชยอดและชวนเปิดคลับชานมสายสุขภาพวันอาทิตย์",
+      "en": "Honour Coach Yod’s journey and launch the joyful Sunday 65-cal boba club"
+    },
+    "happy-fitness-motto": {
+      "th": "ปิดคอร์สด้วยมุมมองการออกกำลังกายอย่างสมดุลและมีความสุข",
+      "en": "Close Day 30 celebrating balanced, joyful health"
+    },
+    "glycogen-gel-legend": {
+      "th": "พลิกคดีไข่มุกเม็ดเดียวให้กลายเป็นตำนานวิทยาศาสตร์การกีฬาสุดฮา",
+      "en": "Spin the stray pearl into Thailand’s funniest gym-nutrition meme"
+    },
+    "smooth-locker-escape": {
+      "th": "ใช้ไหวพริบเอาตัวรอดจากด่านสอบสวนของโค้ชยอดจนจบคอร์ส",
+      "en": "Survive Coach Yod’s interrogation with quick wit through Day 30"
+    },
+    "two-squats-encore": {
+      "th": "ทำไข่มุกกระเด็นใส่รองเท้าโค้ชยอดซ้ำสองตอนชนแก้ว",
+      "en": "Drop a second pearl onto Coach Yod’s sneaker mid-toast"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-green-light-sneeze",
+    "line": {
+      "th": "ฟิตกล้ามเนื้อเสร็จไม่ทันไร คุณก็ถูกส่งลงสนามเกมหยุดห้ามขยับ—แต่จมูกดันคันยิบอยากจามตอนตุ๊กตายักษ์หันขวับมาพอดี",
+      "en": "Fresh off gym bootcamp, you step into a giant Red-Light Green-Light arena—where stray pepper triggers a sneeze the second the doll turns round"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-tonkla",
+      "ask": {
+        "th": "เมื่อเย็นตอนเดินผ่านร้านชานมใต้ยิม บอกเจนนี่ไปว่าแวะหน้าร้านทำไม",
+        "en": "Walking past the downstairs boba bar earlier, what did you tell Jenny you stopped for?"
+      },
+      "ideas": [
+        {
+          "th": "แวะดูตารางแคลอรีหน้าเมนู",
+          "en": "checking calories on the menu board"
+        },
+        {
+          "th": "ขอน้ำแข็งเปล่ามาประคบข้อเท้า",
+          "en": "asking for plain ice for my ankle"
+        },
+        {
+          "th": "ทักทายน้องแนนตามมารยาท",
+          "en": "saying a quick polite hello to Nan"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

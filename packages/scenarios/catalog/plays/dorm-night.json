@@ -1,0 +1,3039 @@
+{
+  "title": {
+    "th": "คดีไก่ทอดชิ้นสุดท้าย",
+    "en": "The Case of the Last Fried Chicken"
+  },
+  "tagline": {
+    "th": "พยานคนเดียวเป็นแมว และเธอคิดค่าเสียเวลา",
+    "en": "The only witness is a cat, and she charges by the fish"
+  },
+  "synopsis": {
+    "th": "ตีสอง ไฟเปิดพรึ่บ คุณเคี้ยวไก่ชิ้นสุดท้ายของรูมเมตอยู่พอดี แมวที่พูดได้ขอตั้งศาลในครัวเดี๋ยวนี้เลย และศาลนี้รับสินบนเป็นปลาทู",
+    "en": "2 AM. The light snaps on while you are chewing your roommate’s last piece of chicken. The talking cat opens a court in the kitchen. The court takes bribes, in mackerel."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "ton",
+      "name": {
+        "th": "ต้น",
+        "en": "Ton"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "รูมเมตที่นอนกอดตะหลิว หน้าโกรธตลอดเวลาแม้ตอนไม่โกรธ จำได้ว่าใครกินอะไรยังไง",
+        "en": "Your roommate, who sleeps with a spatula. Looks angry even when he isn’t. Remembers how everyone likes their food"
+      },
+      "secret": {
+        "th": "วันนี้สอบตกรอบที่สาม ไก่ชิ้นนั้นเขาไม่ได้เก็บไว้กินเอง",
+        "en": "He failed his exam today for the third time. And he was not keeping that piece for himself"
+      }
+    },
+    {
+      "id": "jay",
+      "name": {
+        "th": "เจ นักสืบประจำห้อง",
+        "en": "Jay, Room Detective"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "พูดเหมือนพากย์สารคดีอาชญากรรม มีคนติดตามสิบสองคน",
+        "en": "Talks like a crime documentary. Has twelve followers"
+      },
+      "secret": {
+        "th": "กินไปสามชิ้นแรก และในสิบสองคนนั้นเป็นแม่เขาสี่บัญชี",
+        "en": "He ate the first three pieces. And four of the twelve followers are his mum"
+      }
+    },
+    {
+      "id": "somjeed",
+      "name": {
+        "th": "ส้มจี๊ด",
+        "en": "Somjeed"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "แมวพูดได้ ใส่หมวกนักสืบ เรียกมนุษย์ว่าทาส ทุกคำมีราคาเป็นปลาทู",
+        "en": "A talking cat in a detective’s hat. Calls humans her servants. Every word has its price in mackerel"
+      },
+      "secret": {
+        "th": "คดีนมหายทั้งเทอม คนร้ายนั่งอยู่บนบัลลังก์",
+        "en": "All term the milk has been vanishing. The culprit is sitting on the bench"
+      }
+    },
+    {
+      "id": "auntie-nee",
+      "name": {
+        "th": "ป้านี เจ้าของหอ",
+        "en": "Auntie Nee, the Landlady"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "ม้วนผมนอน ได้กลิ่นของกินข้ามสามชั้น กฎเหล็กคือห้ามเลี้ยงแมว",
+        "en": "Sleeps in curlers and can smell food through three floors. Her iron rule: no cats"
+      },
+      "secret": {
+        "th": "รู้เรื่องแมวมาสามปีแล้ว แค่ไม่เคยมีใครชวนป้ากินด้วย",
+        "en": "She has known about the cat for three years. It is just that nobody ever asks her to eat with them"
+      }
+    },
+    {
+      "id": "bew",
+      "name": {
+        "th": "บิว พนักงานกะดึก",
+        "en": "Bew, the Night Clerk"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หลับในได้ทั้งที่ยังทอนเงินถูก เห็นอะไรมาเยอะเกินกว่าจะตกใจ",
+        "en": "Can sleep and give the right change. Has seen too much to be surprised"
+      },
+      "secret": {
+        "th": "จำลูกค้าได้จากของที่ซื้อ ไม่ใช่จากหน้า",
+        "en": "Remembers customers by what they buy, not by their faces"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "calm",
+      "label": {
+        "th": "ต้นใจเย็นลง",
+        "en": "Ton cools down"
+      },
+      "start": -4,
+      "goal": 6,
+      "look": "calm",
+      "about": {
+        "th": "ขึ้นเมื่อเห็นใจต้นแทนที่จะแกล้ง",
+        "en": "Rises when you feel for Ton instead of teasing"
+      }
+    },
+    {
+      "id": "show",
+      "label": {
+        "th": "คดีนี้มันส์",
+        "en": "What a trial"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้ศาลนี้วุ่นขึ้น",
+        "en": "Rises when you make this court wilder"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrest",
+      "name": {
+        "th": "ห้องพัก ตีสองสิบสามนาที",
+        "en": "Your room, 2:13 AM"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเปิดพรึ่บ ในปากคุณมีไก่ ในมือคุณมีกระดูก บนฝากล่องมีชื่อคนอื่น",
+            "en": "The light snaps on. There is chicken in your mouth, a bone in your hand, and somebody else’s name on the lid."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "shutter",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "back-right"
+              }
+            ],
+            "card": {
+              "th": "02:13 น.",
+              "en": "2:13 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลงจากเตียงพร้อมตะหลิว) นั่น... ชิ้นสุดท้ายใช่ไหม",
+            "en": "(climbs out of bed, spatula in hand) Is that... the last piece?"
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสองสิบสามนาที เหยื่ออายุหกชั่วโมง กรอบนอก นุ่มใน ไม่มีโอกาสได้บอกลาใคร",
+            "en": "2:13 AM. The victim: six hours old. Crisp outside, tender inside. It never got to say goodbye."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            },
+            "moves": [
+              {
+                "who": "jay",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.35,
+                    "x": -28,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าเห็นทุกอย่าง... แต่ความจำข้าจะดีขึ้น ถ้ามีปลาทู",
+            "en": "I saw everything... But my memory improves with mackerel."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครตกใจที่แมวพูดได้ สามปีแล้ว เธอพูดอยู่เรื่องเดียว",
+            "en": "Nobody is surprised that the cat can talk. In three years she has only ever had the one topic."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ซอสพริกยังอยู่ที่มุมปาก ทุกคนเห็น ยกเว้นคุณ",
+          "en": "There is chilli sauce at the corner of your mouth. Everybody can see it but you."
+        },
+        "options": [
+          {
+            "id": "poison",
+            "label": {
+              "th": "ชิมให้ก่อน เผื่อมีคนวางยา... ปลอดภัยแล้วนะ",
+              "en": "I was testing it for poison... You’re safe now"
+            },
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "(มองกล่องเปล่า) แล้วต้องชิมจนหมดเลยเหรอ",
+                "en": "(looks into the empty box) And you had to test all of it?"
+              },
+              "who": "ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cat-ate",
+            "label": {
+              "th": "แมวกิน ฉันแค่ถือกระดูกให้",
+              "en": "The cat ate it. I’m only holding the bone for her"
+            },
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "เจ้าทาส... ประโยคนี้ข้าจะจำให้ฟรี",
+                "en": "Servant... That one I shall remember free of charge."
+              },
+              "who": "somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 2,
+              "calm": -1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "since-noon",
+            "label": {
+              "th": "เพิ่งเลิกกะ ยังไม่ได้กินอะไรตั้งแต่เที่ยง",
+              "en": "I just got off my shift. I haven’t eaten since noon"
+            },
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "...เที่ยงเลยเหรอ",
+                "en": "...Since noon?"
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "ton",
+          "believed": {
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "พูดซะเราเกือบลืมโกรธ... เกือบ",
+                "en": "You nearly made me forget I’m angry... Nearly."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 2
+            }
+          },
+          "doubted": {
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "พูดทั้งที่ไก่ยังเต็มปากเนี่ยนะ",
+                "en": "You’re saying that with your mouth full of chicken."
+              },
+              "who": "ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 1,
+              "calm": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "exam-day",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินของต้น",
+            "en": "Ton’s calendar"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "วันนี้วงแดงไว้ \"ผลสอบ! รอบสามแล้ว สู้!\" ข้างๆ เจวาดพลุไว้ให้สามลูก",
+            "en": "Today is circled in red: “Results! Third time lucky!” Next to it Jay has drawn three little fireworks"
+          },
+          "flat": true
+        },
+        {
+          "id": "chicken-bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จไก่ทอด",
+            "en": "The chicken receipt"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ไก่หกชิ้น ปีกสอง สะโพกสาม น่องหนึ่ง พนักงานจดไว้ว่า \"ลูกค้าขอน่องชิ้นใหญ่สุดในร้าน\"",
+            "en": "Six pieces: two wings, three thighs, one drumstick. The till says: “Customer wants the biggest drumstick you have”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "name": {
+        "th": "ศาลครัวหอ",
+        "en": "The kitchen court"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ครัวหอ ตู้เย็นเปิดค้างไว้แทนสปอตไลต์ แมวขึ้นนั่งบัลลังก์ หม้อหุงข้าวขนาดห้าคน",
+            "en": "The dorm kitchen. The fridge is left open for a spotlight. The cat takes the bench: a five-cup rice cooker."
+          },
+          "stage": {
+            "cut": "curtain",
+            "music": "epic",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "ศาลเปิดทำการ",
+              "en": "The court is in session"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่าฟ้องปลาทูหนึ่งตัว ค่าอุทธรณ์สองตัว ความยุติธรรม... ตามราคาตลาด",
+            "en": "Filing a case, one mackerel. Appeals, two. Justice... at market price."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลักฐานที่หนึ่ง กระดูก ที่สอง ซองซอส ที่สาม นมเปล่าสามขวด... คดีเก่า ยังจับใครไม่ได้",
+            "en": "Exhibit one: a bone. Two: a sauce packet. Three: three empty milk bottles... An older case. Still open."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เกี่ยว ตัดทิ้ง",
+            "en": "Irrelevant. Strike that."
+          },
+          "who": "somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไก่มีหกชิ้น เรากินปีกไปสอง เรากินแต่ปีก... แล้วทำไมกล่องมันโล่งขนาดนี้",
+            "en": "There were six. I had the two wings. I only eat wings... So why is this box so empty?"
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หกลบสอง ลบหนึ่ง... ยังขาดอีกสามชิ้นที่ไม่มีใครพูดถึง",
+          "en": "Six, less two, less one... That leaves three that nobody has mentioned."
+        },
+        "options": [
+          {
+            "id": "did-they-fly",
+            "label": {
+              "th": "ศาลที่เคารพ ฉันกินชิ้นเดียว อีกสามชิ้นบินไปเองเหรอ",
+              "en": "Your Honour, I ate one. Did the other three fly away?"
+            },
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "ทอดแล้ว... บินไม่ได้ เรียกพยาน!",
+                "en": "They were fried... They cannot fly. Call the witness!"
+              },
+              "who": "somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "half-guilty",
+            "label": {
+              "th": "รับสารภาพครึ่งเดียว ครึ่งที่เป็นหนังกรอบ",
+              "en": "I plead half guilty. The crispy half"
+            },
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "นั่นมันครึ่งที่ดีที่สุดเลยนะ!",
+                "en": "That’s the best half!"
+              },
+              "who": "ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "approach",
+            "label": {
+              "th": "ขอคุยกับศาลเป็นการส่วนตัว... ในห้องซักผ้า",
+              "en": "May I speak to the judge in private... In the laundry?"
+            },
+            "next": "chamber",
+            "reply": {
+              "say": {
+                "th": "เจ้าเคยขึ้นศาลมาก่อนสินะ... ตามมา",
+                "en": "You have been to court before, I see... Follow me."
+              },
+              "who": "somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 1
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bone",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ถุงหลักฐานของเจ",
+            "en": "Jay’s evidence bag"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ยังหอมอยู่เลย กระดูกชิ้นที่คุณกิน กระดูกน่อง ชิ้นใหญ่ที่สุดในกล่อง แทะเกลี้ยงจนไม่เหลือให้มด",
+            "en": "It still smells wonderful. The bone from the piece you ate: a drumstick, the biggest in the box, gnawed so clean that there is nothing left for the ants"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "chamber",
+      "name": {
+        "th": "ห้องพิจารณาลับ ข้างเครื่องซักผ้า",
+        "en": "Chambers, beside the washing machine"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนมีราคา ของข้าคือปลาทูนึ่ง ไม่เอากระป๋อง ข้ามีศักดิ์ศรี",
+            "en": "Everyone has a price. Mine is steamed mackerel. Nothing tinned. I have my dignity."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีแต่ปลาเส้น ครึ่งซอง",
+            "en": "I’ve got half a bag of fish snacks."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ศักดิ์ศรีข้ายืดหยุ่นได้",
+            "en": "...My dignity is flexible."
+          },
+          "who": "somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคี้ยวกรุบๆ) ถามมา หนึ่งข้อ ศาลไม่ทอน",
+            "en": "(crunching) One question. The court gives no change."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หนึ่งข้อ แลกกับปลาเส้นครึ่งซอง",
+          "en": "One question, for half a bag of fish snacks."
+        },
+        "options": [
+          {
+            "id": "who-three",
+            "label": {
+              "th": "ใครกินสามชิ้นแรก",
+              "en": "Who ate the first three?"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "ดมถุงเท้าคนพากย์เสียง... มันหอมมาตั้งแต่สามทุ่ม",
+                "en": "Smell the narrator’s socks... They have been delicious since nine o’clock."
+              },
+              "who": "somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-quiet",
+            "label": {
+              "th": "ทำไมต้นไม่ด่าฉันสักคำ",
+              "en": "Why hasn’t Ton shouted at me?"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "เขานั่งเฝ้ากล่องนั้นสองชั่วโมง ไม่เปิดเลย... แล้วก็หลับ",
+                "en": "He sat and watched that box for two hours. He never opened it... Then he fell asleep."
+              },
+              "who": "somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-milk",
+            "label": {
+              "th": "นมสามขวดนั่น ฝีมือใคร",
+              "en": "Those three bottles of milk. Who was it?"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "(มีคราบขาวที่หนวด) ...หมดเวลา",
+                "en": "(white drops on her whiskers) ...Time is up."
+              },
+              "who": "somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness",
+      "name": {
+        "th": "คอกพยาน คือเก้าอี้พลาสติก",
+        "en": "The witness box, a plastic stool"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "พยานคือผม คนสืบก็คือผม คนถ่ายก็ผม ไม่มีผลประโยชน์ทับซ้อนครับ",
+            "en": "The witness is me. The investigator is me. The cameraman is also me. No conflict of interest."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "centre"
+              },
+              {
+                "who": "ton",
+                "spot": "right"
+              },
+              {
+                "who": "somjeed",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลิ่นไก่ทอดลอยมาอ่อนๆ จากถุงเท้าข้างซ้ายของพยาน",
+            "en": "A faint smell of fried chicken rises from the witness’s left sock."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "เจ... ทำไมถุงเท้าแกมันวาว",
+            "en": "Jay... Why is your sock shiny?"
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แสง... ตู้เย็นครับ",
+            "en": "That’s... the light from the fridge."
+          },
+          "who": "jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งศาลมองถุงเท้าข้างเดียวกัน",
+          "en": "The entire court is looking at one sock."
+        },
+        "options": [
+          {
+            "id": "take-off",
+            "label": {
+              "th": "ขอให้พยานถอดถุงเท้าต่อหน้าศาล",
+              "en": "Let the witness remove his sock"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "(กระดูกหล่น กริ๊ก กริ๊ก กริ๊ก) ...ผมขอไม่ให้การครับ",
+                "en": "(bones drop out: clink, clink, clink) ...No further statement."
+              },
+              "who": "jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "show": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-sock",
+            "label": {
+              "th": "ถังขยะก็มี ทำไมต้องถุงเท้า",
+              "en": "We own a bin. Why the sock?"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "ถังขยะใครก็ค้นได้ ถุงเท้าผม... ไม่เคยมีใครกล้า",
+                "en": "Anyone can search a bin. My socks... Nobody has ever dared."
+              },
+              "who": "jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "let-him",
+            "label": {
+              "th": "พยานหน้าซีดแล้ว พักศาลก่อนเถอะ",
+              "en": "The witness has gone pale. Let’s take a break"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "(เลิกทำเสียงพากย์) ...ขอบใจว่ะ",
+                "en": "(without the voice) ...Thanks."
+              },
+              "who": "jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "jay-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของเจ",
+            "en": "Jay’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "เจ",
+              "en": "Jay"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "แม่กดติดตามให้อีกบัญชีแล้วนะลูก",
+                      "en": "I followed you with one more account, darling"
+                    },
+                    "at": "19:02"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "แม่ครับ มันเหลือแค่แม่แล้วนะที่ดู",
+                      "en": "Mum, at this point you’re the whole audience"
+                    },
+                    "at": "19:05"
+                  },
+                  {
+                    "text": {
+                      "th": "แม่ดูสี่รอบ ใครฆ่ากุ้ง",
+                      "en": "I watched it four times. Who killed the shrimp?"
+                    },
+                    "at": "19:06"
+                  }
+                ]
+              }
+            ],
+            "photos": [
+              {
+                "picture": "prop.fried-chicken",
+                "text": {
+                  "th": "คลิปเดือนก่อน ต้นตักน่องใส่จานคนอื่นอีกแล้ว บอกว่า \"เหมือนกินขาใคร\"",
+                  "en": "Last month’s clip. Ton puts the drumstick on somebody else’s plate again. “Feels like eating a person’s leg,” he says"
+                },
+                "at": {
+                  "th": "เดือนก่อน",
+                  "en": "Last month"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "name": {
+        "th": "ห้องพัก จำลองเหตุการณ์",
+        "en": "Your room, the re-enactment"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "จำลองเหตุการณ์! ข้าเล่นเป็นตัวข้าเอง... บทนี้ไม่มีใครเล่นถึง",
+            "en": "We shall re-enact the crime! I play myself... Nobody else has the range."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "action",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "right"
+              },
+              {
+                "who": "jay",
+                "spot": "centre"
+              },
+              {
+                "who": "ton",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "02:28 น.",
+              "en": "2:28 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นอนในกล่องกระดาษ) ผมรับบทน่องไก่ครับ... ผมเย็นมาก แล้วก็เหงามาก",
+            "en": "(lying in a cardboard box) I play the drumstick... I’m very cold, and very lonely."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["drop"],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้นเล่นเป็นตัวเอง เขานั่งลงหน้าตู้เย็น กอดเข่า มองกล่อง แล้วก็ไม่ทำอะไรอีกเลย",
+            "en": "Ton plays himself. He sits down in front of the fridge, arms round his knees, looks at the box, and does nothing else."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบจากในกล่อง) ฉากนี้ยาวแค่ไหนวะ",
+            "en": "(whispers from the box) How long is this scene?"
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สองชั่วโมง",
+            "en": "...Two hours."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วนาฬิกาปลุกใต้หมอนต้นก็ดังลั่น ตีสองครึ่งตรง",
+            "en": "Then the alarm clock under Ton’s pillow goes off. Half past two exactly."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "strong"
+              }
+            ],
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะครุบปิด) ไม่มีอะไร ตั้งผิด!",
+            "en": "(pounces on it) It’s nothing! Set it wrong!"
+          },
+          "who": "ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            },
+            "moves": [
+              {
+                "who": "ton",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.3,
+                    "x": -30,
+                    "y": 6,
+                    "size": 96,
+                    "tilt": -10
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ศาลหันมาหาคุณ ถึงคิวคุณเล่นเป็นตัวเอง",
+          "en": "The court turns to you. Your turn to play yourself."
+        },
+        "options": [
+          {
+            "id": "act-me",
+            "label": {
+              "th": "(ย่อง) โอ้โห ไก่ของใครก็ไม่รู้ ไม่มีชื่อเลย",
+              "en": "(tiptoe) Goodness, whose chicken is this? No name on it at all"
+            },
+            "next": "raid",
+            "reply": {
+              "say": {
+                "th": "ตัดตอน! ตอนนั้นเจ้าอ่านชื่อออกเสียงด้วยซ้ำ",
+                "en": "Cut! You read the name aloud. I heard you."
+              },
+              "who": "somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-alarm",
+            "label": {
+              "th": "ใครเขาตั้งปลุกตีสองครึ่งกัน",
+              "en": "Who sets an alarm for half past two?"
+            },
+            "next": "raid",
+            "reply": {
+              "say": {
+                "th": "(ยัดนาฬิกากลับใต้หมอน) ...คนนอนไม่เป็นเวลา",
+                "en": "(stuffs the clock back under the pillow) ...Somebody with odd hours."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "last-words",
+            "label": {
+              "th": "(ก้มถามในกล่อง) น่องไก่ มีอะไรจะสั่งเสียไหม",
+              "en": "(lean over the box) Drumstick, any last words?"
+            },
+            "next": "raid",
+            "reply": {
+              "say": {
+                "th": "ฝากบอกสะโพกสามชิ้นด้วย... ว่าในถุงเท้ามันอุ่นกว่า",
+                "en": "Tell the three thighs... it’s warmer in the sock."
+              },
+              "who": "jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "alarm",
+          "asset": "prop.alarm-clock",
+          "name": {
+            "th": "นาฬิกาปลุกใต้หมอน",
+            "en": "The clock under the pillow"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ยังเดินติ๊กๆ อยู่ใต้หมอน หลังเรือนมีเทปแปะ เขียนคำเดียว \"อุ่น\"",
+            "en": "Still ticking away under there. On the back is a bit of tape with one word: “Heat”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "raid",
+      "name": {
+        "th": "หน้าห้อง ตีสองสี่สิบแปด",
+        "en": "Outside the door, 2:48 AM"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงรองเท้าแตะขึ้นบันไดมา ช้า มั่นคง เหมือนพายุที่รู้ทาง",
+            "en": "Flip-flops on the stairs. Slow and steady, like a storm that knows the way."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "tense",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "steps",
+                "at": 0.1
+              },
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสองสี่สิบแปด! ป้าได้กลิ่นไก่ ได้ยินเสียงคน แล้วก็ได้ยินเสียงแมวเก็บเงิน!",
+            "en": "2:48 AM! I smell chicken, I hear people, and I hear a cat collecting money!"
+          },
+          "who": "auntie-nee",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-nee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หอนี้ห้ามเลี้ยงแมว... ทุกคน ทำตัวเป็นเฟอร์นิเจอร์",
+            "en": "No cats in this building... Everybody, act like furniture."
+          },
+          "who": "jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส้มจี๊ดกลืนน้ำลาย แล้วพูดคำที่น่าอับอายที่สุดในชีวิต",
+            "en": "Somjeed swallows hard, and says the most humiliating word of her life."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เหมียว",
+            "en": "...Meow."
+          },
+          "who": "somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้านียืนกอดอก ม้วนผมสั่นตามจังหวะหายใจ",
+          "en": "Auntie Nee folds her arms. Her curlers tremble as she breathes."
+        },
+        "options": [
+          {
+            "id": "stage-play",
+            "label": {
+              "th": "ซ้อมละครเวทีกันป้า เรื่องแมวทวงหนี้",
+              "en": "We’re rehearsing a play, Auntie. About a cat who collects debts"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "ใครเล่นเป็นแมว... ดีนะ คนนั้น มีของ",
+                "en": "Who plays the cat?... That one’s good. Real talent."
+              },
+              "who": "auntie-nee",
+              "pose": "neutral"
+            },
+            "change": {
+              "show": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ton-studies",
+            "label": {
+              "th": "ติวหนังสืออยู่ป้า เดี๋ยวต้นมีสอบ",
+              "en": "We’re studying, Auntie. Ton has an exam coming"
+            },
+            "next": "balcony",
+            "reply": {
+              "say": {
+                "th": "(เบามาก) ...สอบไปแล้ว",
+                "en": "(barely audible) ...I’ve had it."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "noodles",
+            "label": {
+              "th": "กำลังจะต้มมาม่า ป้ากินด้วยกันไหม",
+              "en": "We’re about to make noodles. Will you have some with us?"
+            },
+            "next": "balcony",
+            "reply": {
+              "say": {
+                "th": "...ใส่ไข่ไหม",
+                "en": "...With an egg?"
+              },
+              "who": "auntie-nee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "calm": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "auntie-nee",
+          "believed": {
+            "next": "balcony",
+            "reply": {
+              "say": {
+                "th": "เออ... ให้เบาๆ แล้วอย่าให้ป้าเห็นหางใครอีก",
+                "en": "Hm... Keep it down. And don’t let me see anybody’s tail again."
+              },
+              "who": "auntie-nee",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 1
+            }
+          },
+          "doubted": {
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "แยก! ห้าวินาที! ใครอยู่ป้าคิดค่าเช่าเพิ่ม!",
+                "en": "Out! Five seconds! Whoever’s still here pays extra rent!"
+              },
+              "who": "auntie-nee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "balcony",
+      "name": {
+        "th": "ระเบียงตากผ้า ฝนตกหนัก",
+        "en": "Where the washing hangs, in the rain"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "(กอดกล่องเปล่า) ผลออกวันนี้... สามสิบแปด",
+            "en": "(hugging the empty box) The result came today... Thirty-eight."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เต็มห้าสิบเหรอ",
+            "en": "Out of fifty?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลุดขำ) ...เต็มร้อย รอบที่สามแล้วด้วย",
+            "en": "(laughs in spite of himself) ...Out of a hundred. Third time."
+          },
+          "who": "ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝนลงหนักขึ้น แต่ท้องของต้นยังดังกว่า",
+            "en": "The rain comes down harder. Ton’s stomach is still louder."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้ทำอะไรก็ผิดหมดเลย... ว่าจะทำให้ถูกสักอย่าง ยังหลับ",
+            "en": "I got everything wrong today... There was one thing I wanted to get right. And I fell asleep."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาไม่ได้บอกว่าอย่างเดียวนั้นคืออะไร",
+          "en": "He does not say what the one thing was."
+        },
+        "options": [
+          {
+            "id": "seat-number",
+            "label": {
+              "th": "ฉันเคยได้สิบเจ็ด บอกแม่ว่าเป็นเลขที่นั่งสอบ",
+              "en": "I once got seventeen. I told Mum it was my seat number"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "(ขำจนตะหลิวสั่น) แล้วแม่ว่าไง",
+                "en": "(laughs till the spatula shakes) What did she say?"
+              },
+              "who": "ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-thing",
+            "label": {
+              "th": "อย่างนั้นน่ะ... อะไรเหรอ",
+              "en": "That one thing... What was it?"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "(มองกล่อง) ช่างเหอะ... โดนกินไปแล้ว",
+                "en": "(looks at the box) Never mind... It’s been eaten."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "budge-up",
+            "label": {
+              "th": "เขยิบหน่อย ฝนมันสาด",
+              "en": "Budge up. I’m getting rained on"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "แกเปียกตั้งแต่กลับมาแล้ว... เห็นอยู่",
+                "en": "You were soaked when you came in... I noticed."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "ton",
+          "believed": {
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "...เออ รอบสี่ก็รอบสี่",
+                "en": "...Fine. Fourth time, then."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 3
+            }
+          },
+          "doubted": {
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องปลอบก็ได้... ปากแกยังมีซอสอยู่เลย",
+                "en": "You don’t have to cheer me up... You’ve still got sauce on your face."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "exam",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "กระดาษคำตอบของต้น",
+            "en": "Ton’s exam"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "38/100 ที่มุมกระดาษเขียนว่า \"อย่าเพิ่งบอกเจ มันซื้อพลุมาแล้ว\"",
+            "en": "38 out of 100. In the corner he has written: “Don’t tell Jay yet. He’s bought a party popper”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": {
+        "th": "ที่ซ่อนตัว ข้างเครื่องซักผ้า",
+        "en": "In hiding, by the washing machine"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณผู้ชมครับ ขณะนี้เราหลบอยู่ใน— ช่างเหอะ",
+            "en": "Viewers, we are now hiding in a— Oh, forget it."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษนี่อยู่ในตะกร้าผ้าต้น... มันบอกเราว่าสอบผ่าน",
+            "en": "This was in Ton’s laundry basket... He told me he’d passed."
+          },
+          "who": "jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "show": "prop.exam-paper",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราซื้อพลุกระดาษมาฉลองให้มัน แล้วก็กินไก่มันไปสามชิ้น... ระหว่างซ้อมคำอวยพร",
+            "en": "I bought a party popper for him. Then I ate three pieces of his chicken... while I was practising my toast."
+          },
+          "who": "jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คำอวยพรว่าไง",
+            "en": "How does the toast go?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"แด่ต้น คนที่ไม่เคยยอมแพ้\"... สามชิ้นอะ มันเป็นคำอวยพรที่ยาว",
+            "en": "“To Ton, who never gives up”... Three pieces. It was a long toast."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงบนมือถือของเจยังกะพริบอยู่",
+          "en": "The red light on Jay’s phone is still blinking."
+        },
+        "options": [
+          {
+            "id": "delete-it",
+            "label": {
+              "th": "คลิปคืนนี้ ลบทิ้งเถอะ",
+              "en": "Tonight’s video. Bin it"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "มีคนดูตั้งสิบสามคนแล้วนะ... (กดลบ) เหลือศูนย์ก็ได้",
+                "en": "It’s up to thirteen viewers... (deletes it) Zero’s all right."
+              },
+              "who": "jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-rolling",
+            "label": {
+              "th": "อย่าหยุดถ่าย ศาลแมวต้องดังระดับประเทศ",
+              "en": "Keep filming. The whole country needs this cat"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "คนที่สิบสาม! เรามีคนที่สิบสามแล้ว! ไม่ใช่แม่ด้วย!",
+                "en": "Viewer thirteen! We have a thirteenth viewer! And it’s not Mum!"
+              },
+              "who": "jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "say-toast",
+            "label": {
+              "th": "เก็บคำอวยพรไว้ รอบสี่ได้ใช้แน่",
+              "en": "Save the toast. He’ll need it for try number four"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "(พับกระดาษคืนที่เดิม) ...งั้นเราเก็บพลุไว้ด้วย",
+                "en": "(puts the paper back where it was) ...I’ll save the popper too, then."
+              },
+              "who": "jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "name": {
+        "th": "ร้านสะดวกซื้อปากซอย",
+        "en": "The shop on the corner"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ไข่หมด มติหอส่งคุณกับเจลงไปซื้อ ส้มจี๊ดไปด้วย ในถุงผ้า เพราะร้านไม่ให้แมวเข้า",
+            "en": "No eggs. The house votes to send you and Jay. Somjeed comes too, in a shopping bag, since the shop does not allow cats."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.2
+              }
+            ],
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "03:05 น.",
+              "en": "3:05 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากในถุง) ปลาทูแช่แข็งราคานี้... โทรแจ้งความ",
+            "en": "(from inside the bag) Frozen mackerel, at that price... Call the police."
+          },
+          "who": "somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาปรือ) ...ถุงพี่พูดได้เหรอครับ",
+            "en": "(half asleep) ...Does your bag talk?"
+          },
+          "who": "bew",
+          "stage": {
+            "stand": [
+              {
+                "who": "bew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รุ่นใหม่ครับ มันเตือนเวลาใช้เงินเกิน",
+            "en": "New model. It warns you when you overspend."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ... พี่อยู่ห้องเดียวกับคนถือตะหลิวใช่ไหมครับ เมื่อเย็นเขามายืนเลือกน่องไก่อยู่สิบนาที",
+            "en": "Ah... You live with the one with the spatula? He was here tonight. Took ten minutes to choose one drumstick."
+          },
+          "who": "bew",
+          "stage": {
+            "music": "mystery",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมบอกว่ามันเท่ากันหมด เขาบอกไม่เท่า... แล้วถามผมว่า ต้องอุ่นยังไงให้กรอบเหมือนเดิม",
+            "en": "I told him they were all the same. He said they weren’t... Then he asked how to heat one up so it stays crisp."
+          },
+          "who": "bew",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ได้พากย์) ...มันไม่เห็นเล่าให้ฟังเลย",
+            "en": "(no narrator’s voice) ...He never told me that."
+          },
+          "who": "jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณมีเงินหกสิบบาท กับถุงที่กำลังขยับไปทางตู้แช่",
+          "en": "You have sixty baht, and a bag that is moving towards the freezer."
+        },
+        "options": [
+          {
+            "id": "no-bag",
+            "label": {
+              "th": "ไข่ห้าฟอง ไม่รับถุง มีแล้ว ปากร้ายด้วย",
+              "en": "Five eggs. No bag, thanks. I’ve got one, and it’s rude"
+            },
+            "next": "cook",
+            "reply": {
+              "say": {
+                "th": "ถุงได้ยินนะ",
+                "en": "The bag can hear you."
+              },
+              "who": "somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-fish",
+            "label": {
+              "th": "ไข่ห้าฟอง แล้วก็ปลาทูหนึ่งตัว ให้ถุง",
+              "en": "Five eggs. And one mackerel, for the bag"
+            },
+            "next": "cook",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนานมาก) ...จดไว้ ศาลติดเจ้าหนึ่งตัว",
+                "en": "(a very long silence) ...Make a note. The court owes you a fish."
+              },
+              "who": "somjeed",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "show": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "how-crisp",
+            "label": {
+              "th": "แล้วต้องอุ่นยังไง ถึงจะกรอบเหมือนเดิม",
+              "en": "So how do you heat it, to keep it crisp?"
+            },
+            "next": "cook",
+            "reply": {
+              "say": {
+                "th": "กระทะครับ ไฟอ่อน อย่ารีบ... พี่ก็ถามเหมือนเขาเลย",
+                "en": "In a pan. Low flame, no hurry... You sound just like him."
+              },
+              "who": "bew"
+            },
+            "change": {
+              "calm": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cook",
+      "name": {
+        "th": "ครัวหอ น้ำกำลังเดือด",
+        "en": "The kitchen, water on the boil"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "เจไม่ใส่ผัก ป้านีพริกสามช้อน แมวไม่ใส่เครื่องปรุง ไตไม่ค่อยดี",
+            "en": "Jay, no greens. Auntie Nee, three spoons of chilli. The cat, no seasoning. It’s her kidneys."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "03:20 น.",
+              "en": "3:20 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครขอให้มาห่วงไตข้า... (เห็นป้านี) เหมียว",
+            "en": "Who asked you to worry about my kidneys... (sees Auntie Nee) Meow."
+          },
+          "who": "somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือชามมารอแล้ว) ป้าไม่ได้มากินนะ ป้ามาตรวจ... ไข่ขอไม่สุก",
+            "en": "(already holding a bowl) I’m not here to eat. I’m here to inspect... Soft egg, please."
+          },
+          "who": "auntie-nee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชามสุดท้ายวางลงตรงหน้าคุณ น้ำน้อย เส้นแข็ง ไข่เยิ้ม คุณไม่เคยบอกเขาเลยว่าชอบแบบนี้",
+            "en": "The last bowl lands in front of you. Not much soup, firm noodles, runny egg. You have never told him that’s how you like it."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นนั่งลงกินชามที่ไข่แตกเละที่สุด",
+          "en": "Ton sits down with the bowl where the egg went wrong."
+        },
+        "options": [
+          {
+            "id": "how-know",
+            "label": {
+              "th": "รู้ได้ไงว่าฉันชอบไข่แบบนี้",
+              "en": "How do you know I like my egg like this?"
+            },
+            "next": "dishes",
+            "reply": {
+              "say": {
+                "th": "ก็แกเขี่ยไข่สุกทิ้งมาสองปีแล้ว",
+                "en": "You’ve been pushing the hard ones aside for two years."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "swap",
+            "label": {
+              "th": "(สลับชามกับต้น) ชามนี้ใส่ผิดคน",
+              "en": "(swap bowls with Ton) This one was given to the wrong person"
+            },
+            "next": "dishes",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย ไม่— ...เออ ขอบใจ",
+                "en": "Hey, no— ...Fine. Thanks."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fourth-try",
+            "label": {
+              "th": "ชนชาม แด่คนที่จะสอบรอบที่สี่",
+              "en": "Bowls up! To the man who’ll do it a fourth time"
+            },
+            "next": "dishes",
+            "reply": {
+              "say": {
+                "th": "รอบสี่อะไร ผัวป้าสอบใบขับขี่สิบเอ็ดรอบ... ยังชนรั้วอยู่เลย",
+                "en": "Four’s nothing. My husband took his driving test eleven times... He still hits the fence."
+              },
+              "who": "auntie-nee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2,
+              "calm": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "my-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ เพิ่งชาร์จติด",
+            "en": "Your own phone, just back on"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ต้น",
+                  "en": "Ton"
+                },
+                "portrait": "cast.dorm-night.ton.neutral",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "กลับยัง",
+                      "en": "You home yet?"
+                    },
+                    "at": "21:14"
+                  },
+                  {
+                    "text": {
+                      "th": "ถ้ายังไม่ได้กินไร เปิดตู้เย็นดู",
+                      "en": "If you haven’t eaten, look in the fridge"
+                    },
+                    "at": "21:15"
+                  },
+                  {
+                    "text": {
+                      "th": "แบตหมดอีกแล้วดิ",
+                      "en": "Your battery’s dead again, isn’t it"
+                    },
+                    "at": "23:40"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lid",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ฝากล่องไก่",
+            "en": "The lid of the box"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ของต้น ห้ามแตะ จริงๆ นะ\" กดปากกาแรงจนทะลุ ใต้ชื่อมีรอยขีดฆ่า เป็นชื่ออื่นที่เขียนไว้ก่อน",
+            "en": "“Ton’s. Do not touch. I mean it.” He pressed so hard that the pen went through. Under his name another name has been crossed out"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "dishes",
+      "name": {
+        "th": "อ่างล้างจาน",
+        "en": "At the sink"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถือชามมาส่ง แล้วหยุดอยู่หน้าประตู ข้างในมีสองเสียง",
+            "en": "You bring the bowls and stop at the door. There are two voices inside."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-nee",
+                "spot": "centre"
+              },
+              {
+                "who": "somjeed",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อคืนก่อนมีคนบอกป้าว่า \"{lie}\" ป้าเชื่อที่ไหนล่ะ ...แต่ป้าหัวเราะไปสองวัน",
+            "en": "The other night somebody told me \"{lie}\". Believed it? No. Laughed for two days? Yes."
+          },
+          "who": "auntie-nee",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องร้องเหมียวกับป้าหรอก สามปีแล้ว ป้าได้ยินแกบ่นเรื่องนมทุกคืน",
+            "en": "You needn’t meow at me. Three years I’ve listened to you complain about the milk."
+          },
+          "who": "auntie-nee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วทำไมไม่ไล่ข้า",
+            "en": "...Then why did you never throw me out?"
+          },
+          "who": "somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หอมันเงียบ",
+            "en": "It’s a quiet house."
+          },
+          "who": "auntie-nee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คดีไก่น่ะ ตัดสินดีๆ ล่ะ... เมื่อเย็นไอ้คนถือตะหลิวมันนั่งกอดกล่องอยู่ตรงบันไดเป็นชั่วโมง ไม่ยอมขึ้นห้อง",
+            "en": "That chicken case. Judge it well... The one with the spatula sat on my stairs for an hour tonight, hugging that box. Wouldn’t go up."
+          },
+          "who": "auntie-nee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้านีหันมาเห็นคุณ มือยังถูชามใบเดิม",
+          "en": "Auntie Nee turns and sees you. She goes on washing the same bowl."
+        },
+        "options": [
+          {
+            "id": "come-again",
+            "label": {
+              "th": "พรุ่งนี้มากินด้วยกันอีกนะป้า",
+              "en": "Come and eat with us again tomorrow"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ป้าไม่ว่างหรอก... กี่โมงล่ะ",
+                "en": "I’m busy... What time?"
+              },
+              "who": "auntie-nee",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "the-sign",
+            "label": {
+              "th": "แล้วป้าย \"ห้ามเลี้ยงแมว\" หน้าหอล่ะ",
+              "en": "What about the “No cats” sign out front?"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "อันนั้นติดไว้กันตัวที่สอง",
+                "en": "That’s to keep out a second one."
+              },
+              "who": "auntie-nee",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verdict",
+      "name": {
+        "th": "ห้องพัก วันตัดสิน",
+        "en": "Your room, the verdict"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ศาลอิ่มแล้ว... ศาลจะตัดสิน กระดูกชิ้นนี้ เป็นของใคร",
+            "en": "The court has eaten... The court will now rule. Whose is this bone?"
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "show": "prop.evidence-bag",
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "03:40 น.",
+              "en": "3:40 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ต้องหาอยู่ในความสงบ... ผู้เสียหายอยู่ใน— ต้น แกร้องไห้เหรอ",
+            "en": "The accused is calm. The victim is... Ton, are you crying?"
+          },
+          "who": "jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พริกป้านี... ช่างมันเถอะ มันก็แค่ไก่",
+            "en": "It’s Auntie Nee’s chilli... Leave it. It’s only chicken."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองปีที่อยู่ด้วยกันมา คุณไม่เคยได้ยินต้นพูดคำว่า \"แค่ไก่\"",
+            "en": "In two years you have never once heard Ton say “only chicken”."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นไม่ยอมมองกระดูกในถุงนั้นเลย",
+          "en": "Ton will not look at the bone in the bag."
+        },
+        "options": [
+          {
+            "id": "drumstick",
+            "label": {
+              "th": "นี่มันน่อง นายกินแต่ปีก... นายเก็บไว้ให้ใคร",
+              "en": "It’s a drumstick. You only eat wings... Who were you keeping it for?"
+            },
+            "next": "cold",
+            "reply": {
+              "say": {
+                "th": "(ตะหลิวหลุดมือ) ...",
+                "en": "(drops the spatula) ..."
+              },
+              "who": "ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "calm": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["my-phone"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "two-boxes",
+            "label": {
+              "th": "ฉันกินเอง พรุ่งนี้ซื้อคืนสองกล่อง เขียนชื่อนายทั้งคู่",
+              "en": "I ate it. Tomorrow I’ll buy you two boxes with your name on both"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "กล่องเดียวก็พอ... แต่ห้ามกินคนเดียว",
+                "en": "One’s enough... But nobody eats it alone."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "impeach",
+            "label": {
+              "th": "ขอถอดถอนผู้พิพากษา ข้อหาดื่มนมสามขวด",
+              "en": "I move to impeach the judge. Three counts of milk"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ค้าน! ...ใครก็ได้ช่วยค้านให้ข้าที",
+                "en": "Objection! ...Would somebody please object for me?"
+              },
+              "who": "somjeed",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["who-milk"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-jay",
+            "label": {
+              "th": "คนกินสามชิ้น ยังยืนถือกล้องอยู่ตรงนั้น",
+              "en": "The one who ate three is standing right there with a camera"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ผมขอพักโฆษณาครับ!",
+                "en": "We’ll be right back after this break!"
+              },
+              "who": "jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "show": 3,
+              "calm": -3
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "ton",
+          "believed": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "เออ เชื่อก็ได้... ไปแปรงฟันไป ซอสอะ",
+                "en": "Fine, I believe you... Go and brush your teeth. The sauce."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 2
+            }
+          },
+          "doubted": {
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "อือ... นอนเหอะ",
+                "en": "Yeah... Go to sleep."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "calm": -3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cold",
+      "name": {
+        "th": "ห้องพัก ตีสามสี่สิบห้า",
+        "en": "Your room, 3:45 AM"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "...ก็แกกลับดึกทุกวัน แล้วไม่เคยบอกว่ายังไม่ได้กินข้าว",
+            "en": "...You get home late every night. And you never say you haven’t eaten."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนชื่อแกไม่ได้ เจมันกินหมด มันกลัวแต่ตะหลิวเรา",
+            "en": "I couldn’t put your name on it. Jay would’ve had it. The only thing he’s scared of is my spatula."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถูกต้องครับ",
+            "en": "Correct."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นที่โกรธนี่... โกรธอะไร",
+            "en": "Then what were you angry about?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกกลับตีสองสี่สิบห้าทุกคืน เราตั้งปลุกไว้ตีสองครึ่ง... วันนี้แกดันกลับเร็ว",
+            "en": "You get in at a quarter to three, every night. I set the alarm for half past two... And tonight you were early."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกเลยได้กินตอนมันเย็น... เราว่าจะอุ่นให้",
+            "en": "So you ate it cold... I was going to heat it up for you."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 4600,
+            "music": "sad",
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครในห้องพูดอะไร แม้แต่แมว",
+          "en": "Nobody in the room says a word. Not even the cat."
+        },
+        "options": [
+          {
+            "id": "best-today",
+            "label": {
+              "th": "เย็นแล้วก็ยังเป็นเรื่องดีที่สุดของวันนี้เลย",
+              "en": "Even cold, it was the best thing about my day"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(เอาแขนเสื้อเช็ดตา) ...พริกป้านีแรงชะมัด",
+                "en": "(wipes his eyes on his sleeve) ...That chilli’s really something."
+              },
+              "who": "ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wake-me",
+            "label": {
+              "th": "พรุ่งนี้ฉันซื้อ ถ้านายหลับ ฉันจะปลุกมากินด้วยกัน",
+              "en": "Tomorrow I’m buying. If you fall asleep, I’ll wake you and we’ll eat"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "เอาน่อง... ให้แก เอาปีกให้เรา",
+                "en": "Get a drumstick... for you. Wings for me."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "calm": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "พื้นห้อง ใกล้เช้า",
+        "en": "The floor, nearly morning"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่มีใครเดินกลับเตียงไหว ทุกคนหลับเรียงกันบนพื้น หมอนมีใบเดียว แมวได้ไป",
+            "en": "Nobody makes it back to bed. You all fall asleep in a row on the floor. There is one pillow. The cat has it."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "ms": 4600,
+            "card": {
+              "th": "05:20 น.",
+              "en": "5:20 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตา) ...ปิดศาล",
+            "en": "(eyes closed) ...Court adjourned."
+          },
+          "who": "somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "sound": "yawn",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "cover": {
+    "who": "somjeed",
+    "backdrop": "backdrop.dorm-night"
+  },
+  "endings": [
+    {
+      "id": "heat-first",
+      "title": {
+        "th": "อุ่นก่อนนะ",
+        "en": "Heat It First"
+      },
+      "text": {
+        "th": "ตั้งแต่นั้น ในตู้เย็นมีกล่องเขียนว่า \"ของต้น ห้ามแตะ\" ทุกคืน ทั้งหอไม่มีใครกล้าแตะ ยกเว้นคนเดียว ที่กลับดึกและต้องอุ่นก่อน",
+        "en": "From then on, there is a box in the fridge every night: “Ton’s. Do not touch.” Nobody in the building dares, except for the one who comes home late, and has to heat it first."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(งัวเงีย จากบนเตียง) ...อุ่นยัง",
+            "en": "(half asleep, from his bed) ...Did you heat it?"
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อุ่นแล้ว",
+            "en": "I did."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["drumstick"]
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "two-names",
+      "title": {
+        "th": "สองชื่อบนฝากล่อง",
+        "en": "Two Names on the Lid"
+      },
+      "text": {
+        "th": "รอบที่สี่ ต้นได้สี่สิบเก้า ขาดไปคะแนนเดียว เขาซื้อไก่มาฉลองอยู่ดี บนฝาเขียนชื่อเขากับชื่อคุณ แล้วก็ \"ห้ามแตะ ยกเว้นสองคนนี้\"",
+        "en": "The fourth time, Ton gets forty-nine. One point short. He buys chicken to celebrate all the same. On the lid is his name, and yours, and: “Do not touch, except these two.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แล้วชื่อผมล่ะ",
+            "en": "Where’s my name?"
+          },
+          "who": "jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยู่ในถุงเท้าแกไง",
+            "en": "In your sock."
+          },
+          "who": "ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "calm",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "cat-court",
+      "title": {
+        "th": "ศาลแมว แผนกคดีตู้เย็น",
+        "en": "Cat Court, Fridge Division"
+      },
+      "text": {
+        "th": "คลิปมีคนดูสามหมื่น ไม่มีใครสนว่าใครกินไก่ ทั้งหอหิ้วคดีมาต่อคิวหน้าหม้อหุงข้าว ป้านีติดป้ายใหม่ \"ห้ามเลี้ยงแมว ยกเว้นผู้พิพากษา\"",
+        "en": "The clip gets thirty thousand views, and nobody cares who ate the chicken. The whole building queues at the rice cooker with its lawsuits. Auntie Nee puts up a new sign: “No cats, except judges.”"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คดีต่อไป... แมวขโมยนม ศาลอ่านสำนวนแล้ว ยกฟ้อง",
+            "en": "Next case... “Cat steals milk.” The court has read the file. Dismissed."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "music": "epic",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "show",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "no-key",
+      "title": {
+        "th": "กุญแจตู้เย็นสี่ดอก",
+        "en": "Four Keys to One Fridge"
+      },
+      "text": {
+        "th": "ต้นล็อกตู้เย็น แจกกุญแจให้ทุกคนยกเว้นคุณ แม้แต่แมวก็ได้ คุณยังกลับดึกเหมือนเดิม และไม่มีใครบอกว่า ในตู้ที่ล็อกนั้น มีกล่องชื่อคุณรออยู่ทุกคืน",
+        "en": "Ton puts a lock on the fridge and gives everybody a key but you. Even the cat gets one. You still come home late. And nobody tells you that behind that lock, every night, there is a box with your name on it."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...ถามข้าสิ คืนนี้ไม่คิดปลาทู",
+            "en": "...Ask me. Tonight it won’t cost you a fish."
+          },
+          "who": "somjeed",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-kitchen"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กะดึก",
+        "en": "night shift"
+      },
+      {
+        "th": "ชิ้นเดียว",
+        "en": "one piece"
+      },
+      {
+        "th": "กระดูก",
+        "en": "bone"
+      },
+      {
+        "th": "พรุ่งนี้",
+        "en": "tomorrow"
+      },
+      {
+        "th": "ซื้อคืน",
+        "en": "buy you"
+      },
+      {
+        "th": "ตู้เย็น",
+        "en": "fridge"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หิว",
+        "en": "hungry"
+      },
+      {
+        "th": "อร่อย",
+        "en": "delicious"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "แอบ",
+        "en": "sneak"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "heat-first": {
+      "th": "กระดูกชิ้นนั้นบอกได้ว่าต้นไม่ได้เก็บไว้กินเอง ลองดูว่าใครส่งข้อความหาคุณเมื่อคืน",
+      "en": "That bone can tell you who it was meant for. And check who texted you last night"
+    },
+    "two-names": {
+      "th": "ทำให้คนที่วันนี้พังทั้งวัน ได้หัวเราะก่อนนอน",
+      "en": "Get somebody who has had an awful day to laugh before bedtime"
+    },
+    "cat-court": {
+      "th": "ทำให้การพิจารณาคดีนี้บันเทิงจนไม่มีใครสนใจไก่",
+      "en": "Make the trial so good that everyone forgets the chicken"
+    },
+    "no-key": {
+      "th": "ชี้ไปที่คนอื่น แล้วเข้านอนโดยไม่ถามว่าต้นเป็นอะไร",
+      "en": "Point at somebody else, and go to bed without asking what is wrong with Ton"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-food-court-tissue-claim",
+    "line": {
+      "th": "ต้นออกไปซื้อไก่กล่องใหม่ แล้วส่งรูปมาหนึ่งรูป โต๊ะว่างหนึ่งตัว ทิชชูหนึ่งห่อ กับป้าแปดคนที่กำลังเดินเข้ามา",
+      "en": "Ton goes out for a new box of chicken and sends you one photo: an empty table, a packet of tissues, and eight aunties closing in"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "auntie-nee",
+      "ask": {
+        "th": "ห้องหนูเสียงดังตอนตีหนึ่ง ทำอะไรกันลูก",
+        "en": "Your room was loud at one in the morning. What was that, dear?"
+      },
+      "ideas": [
+        {
+          "th": "ซ้อมย้ายตู้เย็น",
+          "en": "practising how to move a fridge"
+        },
+        {
+          "th": "ตุ๊กแกจัดปาร์ตี้",
+          "en": "the gecko had a party"
+        },
+        {
+          "th": "ออกกำลังกายตามคลิป",
+          "en": "a workout video"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

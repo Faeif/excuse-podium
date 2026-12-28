@@ -1,0 +1,542 @@
+{
+  "id": "school-file-corrupted",
+  "genre": "school",
+  "title": "ไฟล์เสียหรือใจเสีย",
+  "hook": "ส่งไฟล์เปล่าให้อาจารย์ แล้วอ้างว่าไฟล์เสีย แต่อาจารย์กู้ไฟล์เป็น",
+  "premise": "เมื่อคืนนัททำงานกลุ่มไม่ทัน เลยเปลี่ยนชื่อรูปแมวเป็น final.docx แล้วกดส่ง เช้านี้ทั้งกลุ่มถูกเรียกหน้าห้อง",
+  "you": {
+    "name": "นัท",
+    "role": "คนรับปากว่าจะรวมเล่ม",
+    "goal": "ให้กลุ่มผ่าน โดยเพื่อนไม่รู้ว่าเมื่อคืนตัวเองหลับ"
+  },
+  "cast": [
+    {
+      "id": "kru",
+      "name": "อ.วีณา",
+      "relation": "อาจารย์ที่ปรึกษา",
+      "want": "อยากเจอนักศึกษาที่กล้าพูดตรงสักคน",
+      "secret": "เคยส่งงานเปล่าตอนเรียนปีสอง",
+      "bond": 0,
+      "portrait": "character.gen-2031ce"
+    },
+    {
+      "id": "praew",
+      "name": "แพรว",
+      "relation": "เพื่อนสนิทในกลุ่ม",
+      "want": "เกรดเอตัวสุดท้ายก่อนยื่นทุน",
+      "secret": "รู้ตั้งแต่ตีสามว่านัทออฟไลน์",
+      "bond": 2,
+      "portrait": "avatar.f3-scholar"
+    },
+    {
+      "id": "bank",
+      "name": "แบงค์",
+      "relation": "เพื่อนที่ไม่เคยช่วยงาน",
+      "want": "รอดไปวันๆ",
+      "secret": "แอบทำส่วนของตัวเองเสร็จแล้วแต่อายไม่กล้าส่ง",
+      "bond": -1,
+      "portrait": "avatar.u2-sleepy"
+    }
+  ],
+  "places": [
+    {
+      "id": "room",
+      "name": "ห้องเรียน",
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "hall",
+      "name": "ทางเดินหน้าห้องสมุด",
+      "backdrop": "backdrop.library"
+    },
+    {
+      "id": "office",
+      "name": "ห้องพักอาจารย์",
+      "backdrop": "backdrop.principal-office"
+    }
+  ],
+  "clues": [
+    {
+      "id": "cat",
+      "text": "ไฟล์ final.docx เปิดในโปรแกรมรูปภาพแล้วเป็นแมวส้ม"
+    },
+    {
+      "id": "draft",
+      "text": "แบงค์มีบทที่สามฉบับเต็มอยู่ในมือถือ"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "room",
+      "lines": [
+        {
+          "say": "จอหน้าห้องขึ้นข้อความตัวแดง ไฟล์เปิดไม่ได้"
+        },
+        {
+          "who": "kru",
+          "say": "กลุ่มสี่ ไฟล์ของพวกคุณหนักสองร้อยกิโลไบต์ งานสี่สิบหน้าเบาขนาดนี้เลยหรือคะ"
+        },
+        {
+          "who": "praew",
+          "say": "นัท เมื่อคืนบอกว่ารวมเสร็จแล้วไม่ใช่เหรอ",
+          "pose": "shocked-rage"
+        }
+      ],
+      "next": "first"
+    },
+    {
+      "id": "first",
+      "kind": "speak",
+      "to": "kru",
+      "prompt": "อธิบายให้อาจารย์ฟังว่าทำไมไฟล์ถึงเปิดไม่ได้",
+      "believed": {
+        "effect": {
+          "bond": {
+            "kru": 1
+          }
+        },
+        "next": "kru-nods"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "kru": -1
+          },
+          "flag": "kru-checks"
+        },
+        "next": "kru-tool"
+      }
+    },
+    {
+      "id": "kru-nods",
+      "kind": "scene",
+      "place": "room",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "ฟังขึ้นค่ะ งั้นครูให้เวลาถึงบ่ายสอง เอาไฟล์จริงมา"
+        },
+        {
+          "who": "praew",
+          "say": "รอดแล้ว ส่งไฟล์ในเครื่องมาให้เราตอนนี้เลย"
+        },
+        {
+          "say": "ในเครื่องไม่มีไฟล์ ไม่เคยมี"
+        }
+      ],
+      "next": "break"
+    },
+    {
+      "id": "kru-tool",
+      "kind": "scene",
+      "place": "room",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "ครูสอนวิชากู้ข้อมูลมาเก้าปีนะคะ เดี๋ยวพักเที่ยงครูลองเปิดเอง",
+          "pose": "facepalm-done"
+        },
+        {
+          "say": "แมวส้มในไฟล์นั้นกำลังจะได้พบอาจารย์"
+        }
+      ],
+      "next": "break"
+    },
+    {
+      "id": "break",
+      "kind": "choice",
+      "prompt": "มีเวลาหนึ่งชั่วโมง จะไปหาใครก่อน",
+      "options": [
+        {
+          "label": "สารภาพกับแพรวตรงบันได",
+          "next": "tell-praew"
+        },
+        {
+          "label": "ตามแบงค์ที่กำลังแอบเดินหนี",
+          "next": "follow-bank"
+        },
+        {
+          "label": "ย่องเข้าห้องพักอาจารย์ไปลบไฟล์",
+          "next": "sneak"
+        }
+      ]
+    },
+    {
+      "id": "tell-praew",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "praew",
+          "say": "พูดมา เรารู้จักหน้านี้ หน้าเดียวกับตอนทำแก้วเราแตก"
+        }
+      ],
+      "next": "praew-hears"
+    },
+    {
+      "id": "praew-hears",
+      "kind": "speak",
+      "to": "praew",
+      "prompt": "บอกแพรวเรื่องเมื่อคืน จะจริงทั้งหมดหรือจริงบางส่วนก็แล้วแต่",
+      "believed": {
+        "effect": {
+          "bond": {
+            "praew": 2
+          }
+        },
+        "next": "praew-helps"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "praew": -3
+          }
+        },
+        "next": "praew-hurt"
+      }
+    },
+    {
+      "id": "praew-helps",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "praew",
+          "say": "เรารู้ตั้งแต่ตีสามแล้ว แค่รอว่าจะกล้าบอกไหม"
+        },
+        {
+          "who": "praew",
+          "say": "ไปหาแบงค์กัน เมื่อวานเห็นมันนั่งพิมพ์อะไรจริงจังมาก",
+          "pose": "roast-laugh"
+        }
+      ],
+      "next": "follow-bank"
+    },
+    {
+      "id": "praew-hurt",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "praew",
+          "say": "ทุนเราขึ้นอยู่กับวิชานี้นะ",
+          "pose": "shocked-rage"
+        },
+        {
+          "say": "แพรวเดินไปทางห้องพักอาจารย์ ไม่หันกลับมา"
+        }
+      ],
+      "effect": {
+        "flag": "praew-tells"
+      },
+      "next": "follow-bank"
+    },
+    {
+      "id": "follow-bank",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "bank",
+          "say": "อย่ามองงั้น เรารู้ว่าเราไม่ช่วยงาน ด่าเลย"
+        },
+        {
+          "say": "แบงค์กำมือถือแน่นผิดปกติ หน้าจอค้างอยู่ที่เอกสารสิบสองหน้า"
+        }
+      ],
+      "next": "bank-ask"
+    },
+    {
+      "id": "bank-ask",
+      "kind": "speak",
+      "to": "bank",
+      "prompt": "พูดยังไงก็ได้ให้แบงค์ยอมโชว์ว่าในมือถือมีอะไร",
+      "believed": {
+        "effect": {
+          "bond": {
+            "bank": 3
+          },
+          "clue": "draft"
+        },
+        "next": "bank-shows"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "bank": -1
+          }
+        },
+        "next": "bank-runs"
+      }
+    },
+    {
+      "id": "bank-shows",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "bank",
+          "say": "เราทำบทสามไว้ แต่กลัวพวกเธอหัวเราะ"
+        },
+        {
+          "say": "มันดีมาก ดีกว่าทุกบทที่นัทเคยเขียน"
+        }
+      ],
+      "next": "rush"
+    },
+    {
+      "id": "bank-runs",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "bank",
+          "say": "ไม่มีอะไร ไปล่ะ"
+        },
+        {
+          "say": "เหลือเวลาสิบนาที"
+        }
+      ],
+      "next": "rush"
+    },
+    {
+      "id": "sneak",
+      "kind": "scene",
+      "place": "office",
+      "lines": [
+        {
+          "say": "ในห้องไม่มีใคร คอมเปิดอยู่ บนจอคือแมวส้มตัวใหญ่เต็มจอ"
+        },
+        {
+          "who": "kru",
+          "say": "น่ารักดีนะคะ ชื่ออะไร"
+        },
+        {
+          "say": "อาจารย์ยืนอยู่ตรงประตูพร้อมกาแฟ"
+        }
+      ],
+      "effect": {
+        "clue": "cat"
+      },
+      "next": "caught"
+    },
+    {
+      "id": "caught",
+      "kind": "speak",
+      "to": "kru",
+      "prompt": "อธิบายว่ามาทำอะไรในห้องนี้ และแมวตัวนี้คือใคร",
+      "believed": {
+        "effect": {
+          "bond": {
+            "kru": 3
+          }
+        },
+        "next": "kru-laughs"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "kru": -2
+          }
+        },
+        "next": "kru-cold"
+      }
+    },
+    {
+      "id": "kru-laughs",
+      "kind": "scene",
+      "place": "office",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "ครูเคยส่งกระดาษเปล่าแล้วบอกว่าหมึกระเหย ไปเถอะ เอางานจริงมา",
+          "pose": "roast-laugh"
+        }
+      ],
+      "next": "rush"
+    },
+    {
+      "id": "kru-cold",
+      "kind": "scene",
+      "place": "office",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "ครูจะรอฟังอีกครั้งตอนบ่ายสอง ครั้งเดียว"
+        }
+      ],
+      "next": "rush"
+    },
+    {
+      "id": "rush",
+      "kind": "choice",
+      "prompt": "บ่ายสองโมงตรง ทุกคนมองมาที่นัท",
+      "options": [
+        {
+          "label": "วางงานของแบงค์บนโต๊ะ แล้วให้เครดิตแบงค์",
+          "needs": {
+            "clue": "draft"
+          },
+          "effect": {
+            "bond": {
+              "bank": 2,
+              "kru": 1
+            }
+          },
+          "next": "final-honest"
+        },
+        {
+          "label": "วางงานของแบงค์ แล้วบอกว่าเป็นของตัวเอง",
+          "needs": {
+            "clue": "draft"
+          },
+          "effect": {
+            "bond": {
+              "bank": -4
+            }
+          },
+          "next": "end-thief"
+        },
+        {
+          "label": "ขอพูดความจริงทั้งหมดหน้าห้อง",
+          "next": "final-honest"
+        },
+        {
+          "label": "ยืนยันว่าไฟล์เสียจริง",
+          "next": "final-lie"
+        }
+      ]
+    },
+    {
+      "id": "final-honest",
+      "kind": "speak",
+      "to": "kru",
+      "prompt": "ปิดท้ายให้อาจารย์เชื่อว่ากลุ่มนี้ควรได้โอกาสอีกครั้ง",
+      "believed": {
+        "effect": {
+          "bond": {
+            "kru": 2
+          }
+        },
+        "next": "g-good"
+      },
+      "doubted": {
+        "next": "g-bad"
+      }
+    },
+    {
+      "id": "final-lie",
+      "kind": "speak",
+      "to": "kru",
+      "prompt": "ยืนยันเรื่องไฟล์เสียอีกครั้ง โดยที่อาจารย์อาจเห็นแมวไปแล้ว",
+      "believed": {
+        "next": "g-lie"
+      },
+      "doubted": {
+        "next": "end-cat"
+      }
+    },
+    {
+      "id": "g-good",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "bank",
+              "min": 3
+            }
+          },
+          "next": "end-team"
+        }
+      ],
+      "otherwise": "end-extension"
+    },
+    {
+      "id": "g-bad",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "praew",
+              "min": 3
+            }
+          },
+          "next": "end-extension"
+        }
+      ],
+      "otherwise": "end-alone"
+    },
+    {
+      "id": "g-lie",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "cat"
+          },
+          "next": "end-cat"
+        },
+        {
+          "when": {
+            "flag": "praew-tells"
+          },
+          "next": "end-cat"
+        },
+        {
+          "when": {
+            "flag": "kru-checks"
+          },
+          "next": "end-cat"
+        }
+      ],
+      "otherwise": "end-legend"
+    },
+    {
+      "id": "end-team",
+      "kind": "ending",
+      "tone": "good",
+      "title": "กลุ่มสี่คนจริงๆ",
+      "text": "แบงค์ได้พรีเซนต์ครั้งแรกในชีวิต แพรวได้เอ นัทได้หน้าที่ห้ามรวมเล่มตลอดไป"
+    },
+    {
+      "id": "end-extension",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ต่อเวลาหนึ่งคืน",
+      "text": "อาจารย์ให้ส่งใหม่พรุ่งนี้แปดโมง คืนนี้แพรวเปิดกล้องเฝ้าจนกว่านัทจะพิมพ์คำสุดท้าย"
+    },
+    {
+      "id": "end-alone",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "คะแนนเดี่ยว",
+      "text": "กลุ่มผ่าน แต่ชื่อนัทถูกแยกออกมาอยู่บรรทัดล่างสุดคนเดียว"
+    },
+    {
+      "id": "end-thief",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "เจ้าของตัวจริง",
+      "text": "อาจารย์ถามแค่คำถามเดียวว่าบทนี้สรุปว่าอะไร นัทตอบไม่ได้ แบงค์ตอบได้จากหลังห้อง"
+    },
+    {
+      "id": "end-cat",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "แมวส้มขึ้นจอ",
+      "text": "อาจารย์ฉายแมวขึ้นจอใหญ่ ทั้งคณะเรียกมันว่าไฟนอล ตอนนี้ไฟนอลดังกว่านัทแล้ว"
+    },
+    {
+      "id": "end-legend",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "ตำนานไฟล์เสีย",
+      "text": "อาจารย์ไม่เคยจับได้เลย สิบปีต่อมานัทกลับมาเป็นอาจารย์ และวันแรกก็มีคนมาบอกว่าไฟล์เสีย"
+    }
+  ]
+}

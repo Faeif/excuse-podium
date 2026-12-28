@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Code that players wrote runs here. Nothing may be loaded or sent, whoever serves this file. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'">
+<title>Effect</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent }
+canvas { display: block; width: 100%; height: 100% }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<script>
+// In front of the effect's own code, inside a worker: it has no page to touch, and can be ended while it hangs.
+const BEFORE = `
+const startEffect = (() => {
+  const tell = self.postMessage.bind(self)
+  const next = self.requestAnimationFrame ? self.requestAnimationFrame.bind(self) : (act) => setTimeout(act, 16)
+  const taps = []
+  let begin
+  self.onmessage = ({ data }) => {
+    if (data.tap) return void taps.push({ ...data.tap, ms: performance.now() - begin })
+    const { canvas, ratio, length, ...stage } = data
+    const ctx = canvas.getContext('2d')
+    begin = performance.now()
+    const frame = () => {
+      const ms = performance.now() - begin
+      if (ms >= length) return tell('end')
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.clearRect(0, 0, stage.width, stage.height)
+      ctx.save()
+      paint(ctx, { ...stage, ms, t: ms / length, taps })
+      ctx.restore()
+      tell('frame')
+      next(frame)
+    }
+    frame()
+  }
+  let paint
+  return (draw) => { paint = draw; tell('frame') }
+})();
+`
+const HANG_MS = 1000
+const FRAMES_A_SECOND = 250
+
+let worker
+const say = (message) => parent.postMessage(message, '*')
+function stop(why) {
+  if (!worker) return
+  worker.terminate()
+  worker = undefined
+  document.querySelector('canvas')?.remove()
+  say({ kind: 'end', ...(why && { why: String(why).slice(0, 200) }) })
+}
+
+function play({ code, ...stage }) {
+  const canvas = document.querySelector('canvas')
+  if (worker || !canvas) return
+  canvas.width = Math.round(stage.width * stage.ratio)
+  canvas.height = Math.round(stage.height * stage.ratio)
+  const file = URL.createObjectURL(new Blob([BEFORE, code, '\n;startEffect(draw)'], { type: 'text/javascript' }))
+  worker = new Worker(file)
+  let seen = performance.now()
+  let frames = 0
+  const mostFrames = (stage.length / 1000 + 2) * FRAMES_A_SECOND
+  worker.onmessage = ({ data }) => {
+    seen = performance.now()
+    if (data === 'end') stop()
+    else if (++frames > mostFrames) stop('too many messages')
+  }
+  worker.onerror = (event) => {
+    event.preventDefault()
+    const line = event.lineno - BEFORE.split('\n').length + 1
+    stop(`${event.message}${line > 0 ? ` (line ${line})` : ''}`)
+  }
+  const drawn = canvas.transferControlToOffscreen()
+  const pictures = [stage.speaker?.image, stage.place?.image].filter(Boolean)
+  worker.postMessage({ ...stage, canvas: drawn }, [drawn, ...pictures])
+  const latest = performance.now() + stage.length + 2 * HANG_MS
+  const watch = setInterval(() => {
+    const now = performance.now()
+    // A page nobody looks at paints nothing, and that is no reason to stop.
+    if (document.hidden) seen = now
+    if (!worker) clearInterval(watch)
+    else if (now - seen > HANG_MS) stop('a frame takes too long')
+    else if (now > latest && !document.hidden) stop()
+  }, 200)
+}
+
+addEventListener('message', ({ data, source }) => {
+  if (source !== parent || source === self) return
+  if (data.kind === 'play') {
+    try {
+      play(data.stage)
+    } catch (error) {
+      say({ kind: 'end', why: String(error).slice(0, 200) })
+    }
+  }
+  if (data.kind === 'tap') worker?.postMessage({ tap: data.tap })
+})
+say({ kind: 'ready' })
+</script>
+</body>
+</html>

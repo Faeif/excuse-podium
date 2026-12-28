@@ -1,0 +1,585 @@
+{
+  "id": "wedding-lost-ring",
+  "genre": "wedding",
+  "title": "แหวนหายก่อนแห่ขันหมาก",
+  "hook": "แหวนแต่งงานหายในอีกสิบนาทีก่อนพิธี และคุณเป็นคนถือ",
+  "premise": "เพื่อนเจ้าบ่าวมีหน้าที่เดียวคือถือแหวน ตอนนี้ในกล่องมีแต่ลูกอมรสองุ่น ขบวนขันหมากเริ่มตีกลองแล้ว",
+  "you": {
+    "name": "บอล",
+    "role": "เพื่อนเจ้าบ่าวที่มีหน้าที่เดียว",
+    "goal": "ให้งานแต่งเกิดขึ้น หรือไม่เกิดขึ้นถ้ามันควรเป็นแบบนั้น"
+  },
+  "cast": [
+    {
+      "id": "groom",
+      "name": "ต้า",
+      "relation": "เจ้าบ่าว เพื่อนรักตั้งแต่ประถม",
+      "want": "อยากให้วันนี้ไม่มีอะไรพลาด",
+      "secret": "ขายมอเตอร์ไซค์รักเพื่อซื้อแหวน",
+      "bond": 3,
+      "portrait": "character.glasses-guy"
+    },
+    {
+      "id": "bride",
+      "name": "มิ้น",
+      "relation": "เจ้าสาว",
+      "want": "อยากรู้ว่าต้าแน่ใจจริงไหม",
+      "secret": "เป็นคนหยิบแหวนไปเอง",
+      "bond": 0,
+      "portrait": "cast.rooftop-mookata.mind.neutral"
+    },
+    {
+      "id": "gran",
+      "name": "ย่าทอง",
+      "relation": "ย่าเจ้าสาวผู้คุมประตูเงินประตูทอง",
+      "want": "อยากเห็นคนรักกันจริงก่อนตาย",
+      "secret": "รู้ว่าหลานแอบร้องไห้เมื่อคืน",
+      "bond": 0,
+      "portrait": "character.gen-f9ab95"
+    }
+  ],
+  "places": [
+    {
+      "id": "hall",
+      "name": "ลานพิธี",
+      "backdrop": "backdrop.wedding"
+    },
+    {
+      "id": "room",
+      "name": "ห้องแต่งตัว",
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "gate",
+      "name": "ประตูเงินประตูทอง",
+      "backdrop": "backdrop.temple-fair"
+    }
+  ],
+  "clues": [
+    {
+      "id": "candy",
+      "text": "เปลือกลูกอมรสองุ่นแบบเดียวกันบนโต๊ะเครื่องแป้งเจ้าสาว"
+    },
+    {
+      "id": "receipt",
+      "text": "ใบเสร็จขายมอเตอร์ไซค์ในกระเป๋าสูทต้า"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "say": "โห่สามลา กลองดังขึ้นเรื่อยๆ"
+        },
+        {
+          "who": "groom",
+          "say": "บอล แหวนอยู่กับแกใช่ไหม"
+        },
+        {
+          "say": "ในกล่องกำมะหยี่มีลูกอมหนึ่งเม็ด"
+        }
+      ],
+      "next": "groom-asks"
+    },
+    {
+      "id": "groom-asks",
+      "kind": "speak",
+      "to": "groom",
+      "prompt": "ตอบต้าเรื่องแหวน เหลือเวลาสิบนาที",
+      "believed": {
+        "effect": {
+          "bond": {
+            "groom": 1
+          }
+        },
+        "next": "calm"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "groom": -1
+          },
+          "flag": "groom-knows"
+        },
+        "next": "panic"
+      }
+    },
+    {
+      "id": "calm",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "groom",
+          "say": "ดี ถ้าไม่มีแก เราคงเป็นลมไปแล้ว"
+        },
+        {
+          "say": "คำนี้หนักกว่าแหวนมาก"
+        }
+      ],
+      "next": "split"
+    },
+    {
+      "id": "panic",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "groom",
+          "say": "กล่องเปล่าเหรอ",
+          "pose": "shocked-rage"
+        },
+        {
+          "say": "ใบเสร็จแผ่นหนึ่งหล่นจากกระเป๋าสูทต้า ขายมอเตอร์ไซค์ คันที่เขารักที่สุด"
+        }
+      ],
+      "effect": {
+        "clue": "receipt"
+      },
+      "next": "split"
+    },
+    {
+      "id": "split",
+      "kind": "choice",
+      "prompt": "กลองใกล้เข้ามา เหลือแปดนาที",
+      "options": [
+        {
+          "label": "ไปห้องแต่งตัวเจ้าสาว",
+          "next": "bride-room"
+        },
+        {
+          "label": "ไปถ่วงเวลาที่ประตูเงินประตูทอง",
+          "next": "gran-gate"
+        },
+        {
+          "label": "ถอดห่วงพวงกุญแจมาใช้แทน",
+          "effect": {
+            "flag": "keyring"
+          },
+          "next": "keyring"
+        }
+      ]
+    },
+    {
+      "id": "keyring",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "say": "ห่วงพวงกุญแจรูปแพนด้า ขัดกับแขนเสื้อแล้วก็เงาดีเหมือนกัน"
+        }
+      ],
+      "next": "split2"
+    },
+    {
+      "id": "gran-gate",
+      "kind": "scene",
+      "place": "gate",
+      "lines": [
+        {
+          "who": "gran",
+          "say": "ประตูนี้ไม่เอาซอง เอาความจริง เจ้าบ่าวเป็นคนยังไง"
+        }
+      ],
+      "next": "gran-test"
+    },
+    {
+      "id": "gran-test",
+      "kind": "speak",
+      "to": "gran",
+      "prompt": "เล่าเรื่องต้าหนึ่งเรื่องให้ย่ายอมเปิดประตู",
+      "believed": {
+        "effect": {
+          "bond": {
+            "gran": 3
+          }
+        },
+        "next": "gran-ok"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "gran": -1
+          }
+        },
+        "next": "gran-no"
+      }
+    },
+    {
+      "id": "gran-ok",
+      "kind": "scene",
+      "place": "gate",
+      "lines": [
+        {
+          "who": "gran",
+          "say": "เมื่อคืนมิ้นร้องไห้ ย่าไม่รู้ว่าเพราะอะไร ไปถามมันที"
+        },
+        {
+          "who": "gran",
+          "say": "ย่าจะล้มป่วยให้ห้านาที"
+        }
+      ],
+      "effect": {
+        "flag": "gran-stalls"
+      },
+      "next": "split2"
+    },
+    {
+      "id": "gran-no",
+      "kind": "scene",
+      "place": "gate",
+      "lines": [
+        {
+          "who": "gran",
+          "say": "ท่องมาจากการ์ดใช่ไหม ไปต่อแถวใหม่"
+        }
+      ],
+      "next": "split2"
+    },
+    {
+      "id": "split2",
+      "kind": "choice",
+      "prompt": "เหลือห้านาที",
+      "options": [
+        {
+          "label": "เคาะห้องเจ้าสาว",
+          "next": "bride-room"
+        },
+        {
+          "label": "กลับไปหาต้า คุยกันตรงๆ",
+          "next": "g-truth"
+        },
+        {
+          "label": "เดินขึ้นเวทีไปทั้งอย่างนี้",
+          "next": "stage"
+        }
+      ]
+    },
+    {
+      "id": "bride-room",
+      "kind": "scene",
+      "place": "room",
+      "lines": [
+        {
+          "who": "bride",
+          "say": "เข้ามาสิ กำลังรออยู่ว่าใครจะมาก่อน"
+        },
+        {
+          "say": "บนโต๊ะเครื่องแป้งมีเปลือกลูกอมรสองุ่น"
+        }
+      ],
+      "effect": {
+        "clue": "candy"
+      },
+      "next": "bride-talk"
+    },
+    {
+      "id": "bride-talk",
+      "kind": "speak",
+      "to": "bride",
+      "prompt": "ถามมิ้นเรื่องแหวน โดยไม่กล่าวหาเธอในวันแต่งงาน",
+      "believed": {
+        "effect": {
+          "bond": {
+            "bride": 3
+          }
+        },
+        "next": "bride-opens"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "bride": -2
+          }
+        },
+        "next": "bride-shuts"
+      }
+    },
+    {
+      "id": "bride-opens",
+      "kind": "scene",
+      "place": "room",
+      "lines": [
+        {
+          "who": "bride",
+          "say": "เราเอาไปเอง อยากรู้ว่าถ้าไม่มีแหวน เขายังจะเดินมาหาเราไหม"
+        },
+        {
+          "say": "เธอกำมือแน่น แหวนอยู่ในนั้น"
+        }
+      ],
+      "next": "bride-pick"
+    },
+    {
+      "id": "bride-shuts",
+      "kind": "scene",
+      "place": "room",
+      "lines": [
+        {
+          "who": "bride",
+          "say": "ไปบอกต้าให้มาถามเอง"
+        }
+      ],
+      "next": "stage"
+    },
+    {
+      "id": "bride-pick",
+      "kind": "choice",
+      "prompt": "มิ้นมองหน้าบอล",
+      "options": [
+        {
+          "label": "เล่าเรื่องมอเตอร์ไซค์ที่ต้าขาย",
+          "needs": {
+            "clue": "receipt"
+          },
+          "next": "end-bike"
+        },
+        {
+          "label": "บอกว่าถ้าไม่แน่ใจ หนีไปตอนนี้ยังทัน",
+          "next": "escape"
+        },
+        {
+          "label": "ชวนมิ้นไปทดสอบต้าด้วยกัน",
+          "effect": {
+            "flag": "test"
+          },
+          "next": "g-truth"
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "kind": "speak",
+      "to": "bride",
+      "prompt": "พูดให้มิ้นรู้ว่าไม่ว่าจะเลือกอะไรก็ไม่ผิด",
+      "believed": {
+        "next": "end-run"
+      },
+      "doubted": {
+        "next": "stage"
+      }
+    },
+    {
+      "id": "g-truth",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "groom-knows"
+          },
+          "next": "groom-again"
+        }
+      ],
+      "otherwise": "groom-truth"
+    },
+    {
+      "id": "groom-again",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "groom",
+          "say": "ยังหาไม่เจอใช่ไหม บอกมาตรงๆ เรายังควรเดินเข้าไปหรือเปล่า"
+        }
+      ],
+      "next": "groom-cheer"
+    },
+    {
+      "id": "groom-cheer",
+      "kind": "speak",
+      "to": "groom",
+      "prompt": "ทำให้ต้ากล้าเดินเข้าไปทั้งที่ไม่มีแหวน",
+      "believed": {
+        "effect": {
+          "bond": {
+            "groom": 2
+          }
+        },
+        "next": "g-groom"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "groom": -2
+          }
+        },
+        "next": "stage"
+      }
+    },
+    {
+      "id": "groom-truth",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "who": "groom",
+          "say": "พูดมาเลย เราเห็นหน้าแกตั้งแต่ประถม เราดูออก"
+        }
+      ],
+      "next": "groom-talk"
+    },
+    {
+      "id": "groom-talk",
+      "kind": "speak",
+      "to": "groom",
+      "prompt": "บอกต้าว่าแหวนหายไป และทำให้เขายังกล้าเดินเข้าไป",
+      "believed": {
+        "effect": {
+          "bond": {
+            "groom": 2
+          }
+        },
+        "next": "g-groom"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "groom": -2
+          }
+        },
+        "next": "stage"
+      }
+    },
+    {
+      "id": "g-groom",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "test"
+          },
+          "next": "end-test"
+        },
+        {
+          "when": {
+            "flag": "keyring"
+          },
+          "next": "end-panda"
+        }
+      ],
+      "otherwise": "end-no-ring"
+    },
+    {
+      "id": "stage",
+      "kind": "scene",
+      "place": "hall",
+      "lines": [
+        {
+          "say": "แขกสามร้อยคนเงียบพร้อมกัน พิธีกรพูดคำว่า แหวนครับ"
+        }
+      ],
+      "next": "g-stage"
+    },
+    {
+      "id": "g-stage",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "keyring"
+          },
+          "next": "end-panda"
+        }
+      ],
+      "otherwise": "stage-say"
+    },
+    {
+      "id": "stage-say",
+      "kind": "speak",
+      "to": "gran",
+      "prompt": "พูดกับแขกทั้งงานว่าทำไมยังไม่มีแหวน",
+      "believed": {
+        "next": "g-save"
+      },
+      "doubted": {
+        "next": "end-hired"
+      }
+    },
+    {
+      "id": "g-save",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "candy"
+          },
+          "next": "end-reveal"
+        },
+        {
+          "when": {
+            "flag": "gran-stalls"
+          },
+          "next": "end-gran"
+        }
+      ],
+      "otherwise": "end-gum"
+    },
+    {
+      "id": "end-bike",
+      "kind": "ending",
+      "tone": "good",
+      "title": "คันที่ขายไป",
+      "text": "มิ้นร้องไห้แล้วสวมแหวนให้ตัวเอง เดินออกไปหาต้าก่อนเพลงจะเริ่ม ของขวัญแต่งงานจากเธอคือกุญแจมอเตอร์ไซค์คันเดิม"
+    },
+    {
+      "id": "end-test",
+      "kind": "ending",
+      "tone": "good",
+      "title": "สอบผ่าน",
+      "text": "ต้าเดินเข้าไปมือเปล่าแล้วบอกว่ามีแค่นี้ มิ้นแบมือ แหวนอยู่ตรงนั้นมาตลอด"
+    },
+    {
+      "id": "end-no-ring",
+      "kind": "ending",
+      "tone": "good",
+      "title": "งานแต่งไม่มีแหวน",
+      "text": "ต้าวาดแหวนด้วยปากกาบนนิ้วมิ้น ไม่มีใครเห็นว่าเธอซ่อนวงจริงกลับเข้ากล่องตอนไหน"
+    },
+    {
+      "id": "end-run",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "วันที่ดีที่สุดที่ไม่ได้แต่ง",
+      "text": "มิ้นกับต้าคุยกันหลังเวทีสองชั่วโมง ยกเลิกงาน กินโต๊ะจีนกับแขก แล้วเริ่มจีบกันใหม่"
+    },
+    {
+      "id": "end-panda",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "แพนด้านิรันดร์",
+      "text": "มิ้นใส่ห่วงพวงกุญแจทั้งงาน ปีต่อมาแพนด้ากลายเป็นธีมวันครบรอบ"
+    },
+    {
+      "id": "end-reveal",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ลูกอมรสองุ่น",
+      "text": "บอลชูเปลือกลูกอม มิ้นหัวเราะจนแต่งหน้าใหม่ แขกคิดว่าเป็นการแสดงและปรบมือ"
+    },
+    {
+      "id": "end-gran",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ย่าล้มรอบสอง",
+      "text": "ย่าทองล้มป่วยกลางเวทีเป็นครั้งที่สอง ลุกขึ้นมาพร้อมแหวนแต่งงานของตัวเองแล้วบอกว่า เอาของย่าไป"
+    },
+    {
+      "id": "end-gum",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "พิธีกรจำเป็น",
+      "text": "บอลพูดเก่งจนแขกลืมเรื่องแหวน หลังงานมีคนจองตัวเป็นพิธีกรเจ็ดงาน"
+    },
+    {
+      "id": "end-hired",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "หน้าที่เดียว",
+      "text": "งานแต่งเลื่อนไปครึ่งชั่วโมง ต้าให้อภัย แต่กล่องแหวนครั้งหน้าจะอยู่กับหมา"
+    }
+  ]
+}

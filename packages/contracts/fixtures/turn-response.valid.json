@@ -34,8 +34,30 @@
   ],
   "leadTtsAudioKey": "rooms/R327/turn_001_tts.mp3",
   "detScore": 3,
-  "aiScore": 63.5,
+  "inputMultiplier": 1.0,
+  "aiScore": 635,
+  "stamp": "cap",
   "injectionDetected": false,
   "matchedMustWords": ["Wi-Fi", "push"],
-  "hitBannedWords": ["ลืม"]
+  "hitBannedWords": ["ลืม"],
+  "snipedHits": [
+    {
+      "word": "ลืม",
+      "thrownByPlayerId": "p_jury1",
+      "bonusPoints": 200
+    }
+  ],
+  "challengeBonus": 10,
+  "scoreBreakdown": {
+    "judgePoints": [13, 12, 11],
+    "judgeMax": 20,
+    "judgesTotal": 36,
+    "durationBonus": 5,
+    "mustBonus": 10,
+    "bannedPenalty": -5,
+    "challengeBonus": 10,
+    "aiMax": 85,
+    "crowdMax": 15,
+    "maxTotal": 100
+  }
 }

@@ -1,0 +1,2431 @@
+{
+  "title": {
+    "th": "กุญแจห้องหมายเลขศูนย์",
+    "en": "Key Number Zero"
+  },
+  "tagline": {
+    "th": "ทริปทะเลตีสอง รีสอร์ตที่จองไว้ไม่มีอยู่จริง แต่กลับมีเรือนไม้เปิดไฟรอพร้อมกุญแจหมายเลข 0",
+    "en": "2 AM beach trip: the resort you booked doesn’t exist—yet a misty seaside inn lights up with Key #0"
+  },
+  "synopsis": {
+    "th": "ตีสองริมทะเล รีสอร์ตที่จองไว้ไม่มีอยู่จริง แต่กลับมีเรือนไม้เปิดไฟต้อนรับพร้อมกุญแจหมายเลข 0—และเพื่อนๆ ก็รู้ความจริงมาตั้งแต่ปั๊มน้ำมันแล้ว",
+    "en": "2 AM by the sea: your booked resort doesn’t exist—yet a misty inn lights up with Key #0. Your friends knew since the petrol station and just didn’t want the trip to end."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "somjeed-planner",
+      "name": {
+        "th": "ส้มจี๊ด หัวหน้าทริป",
+        "en": "Trip Planner Somjeed"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "เพื่อนสาวจอมวางแผนที่จำทุกรายละเอียดทริปจากงานวัดได้แม่น แต่คืนนี้กลับไม่ดุคุณสักคำเรื่องจองผิด",
+        "en": "Organised trip planner from the temple fair—strangely calm tonight despite your missing resort"
+      },
+      "secret": {
+        "th": "รู้ตั้งแต่ตอนแวะปั๊มแล้วว่าเพจรีสอร์ตปลอม แต่อยากอยู่เที่ยวกับเพื่อนอีกสักคืนก่อนแยกย้ายไปทำงาน",
+        "en": "Knew the booking page was fake back at the petrol station, just wanted one more night together"
+      }
+    },
+    {
+      "id": "ally-jay",
+      "name": {
+        "th": "เจ คนขับประจำแก๊ง",
+        "en": "Jay the Driver"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "หนุ่มขับรถตู้ที่ขับฝ่าหมอกทะเลมาสี่ชั่วโมงเต็มพร้อมถุงขนมและเพลย์ลิสต์เพลงยุคเก้าศูนย์",
+        "en": "Loyal road-trip driver who steered four hours through coastal mist with retro playlists"
+      },
+      "secret": {
+        "th": "แอบชะลอรถขับอ้อมให้ถึงช้าลงอีกหน่อยเพราะอยากฟังเพื่อนคุยกันบนรถนานๆ",
+        "en": "Intentionally took the scenic road to stretch out everyone’s midnight laughs"
+      }
+    },
+    {
+      "id": "gossip-khim",
+      "name": {
+        "th": "ขิม ตัวแม่ข่าวลือ",
+        "en": "Khim the Rumour Queen"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "สายสืบประจำแก๊งที่ชอบเล่าเรื่องผีโรงแรมหลอนตอนตีสองแต่จริงๆ กลัวความมืดที่สุด",
+        "en": "Gang gossip spinning 2 AM ghost-hotel tales who is secretly terrified of the dark"
+      },
+      "secret": {
+        "th": "เช็กรีวิวรีสอร์ตแล้วเจอว่าร้างไปสิบปีแต่แกล้งเงียบไว้เพราะกลัวคุณเสียใจ",
+        "en": "Found out the inn closed ten years ago yet stayed silent so you wouldn’t feel guilty"
+      }
+    },
+    {
+      "id": "officer-somchai",
+      "name": {
+        "th": "ปลัดสมชาย",
+        "en": "Deputy Somchai"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "คุณพ่อใจดีจากคืนงานวัดปาลูกโป่งที่ขับรถตามมาส่งขนมและดูแลความปลอดภัยให้เด็กๆ ริมหาด",
+        "en": "Kind deputy from the temple-fair dart night who drove over with snacks to check on you"
+      },
+      "secret": {
+        "th": "รู้จักตำนาน 'เรือนรับรองหมายเลข 0' ที่เปิดไฟรับเฉพาะคนหลงทางที่รักกันจริง",
+        "en": "Knows the coastal legend of Inn #0, lighting up only for travellers who treasure one more night"
+      }
+    },
+    {
+      "id": "gossip-uncle-kom",
+      "name": {
+        "th": "ลุงคม สายมู",
+        "en": "Uncle Kom the Mystic"
+      },
+      "portrait": "character.charm-uncle",
+      "about": {
+        "th": "เซียนสายมูจากงานวัดที่ติดรถปลัดสมชายมาหาของดีริมทะเล พกตะเกียงและธูปเต็มย่าม",
+        "en": "Temple-fair mystic riding shotgun with Somchai, clutching a brass lantern and amulets"
+      },
+      "secret": {
+        "th": "รู้ดีว่าผีเรือนไม้นี้ไม่หลอกคน แต่ชงชาใบเตยร้อนไว้ต้อนรับแขกแค่คืนเดียวก่อนรุ่งสาง",
+        "en": "Knows the ghostly inn never harms guests—just brews pandan tea for one night till dawn"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "nerve",
+      "label": {
+        "th": "นิ่งสู้ผีโรงแรม",
+        "en": "Ghost-inn nerve"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อคุมสติและกลบเกลื่อนเรื่องจองผิดได้เนียนท่ามกลางบรรยากาศหลอน",
+        "en": "Rises as you keep your cool inside the mysterious midnight inn"
+      }
+    },
+    {
+      "id": "bond",
+      "label": {
+        "th": "คืนสุดท้ายของแก๊ง",
+        "en": "One last night together"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อยอมรับความจริงและเก็บความทรงจำคืนสุดท้ายกับเพื่อนๆ",
+        "en": "Rises when you drop the bluff and treasure this extra night with your friends"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "headland-2am",
+      "name": {
+        "th": "ปลายแหลมตีสอง · กุญแจหมายเลข 0",
+        "en": "2 AM Cape · Key #0"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสองห้านาที ไฟรถตู้ส่องทะลุหมอกเค็ม ไม่มีพูลวิลล่า มีเพียงเรือนไม้เก่าเปิดไฟส้ม บนเคาน์เตอร์ไร้คนมีกุญแจป้าย 'ห้อง 0' คู่ชาร้อน!",
+            "en": "2:05 AM. Headlights slice sea mist—zero pool villa, just a vintage timber inn glowing amber. On the empty desk sits brass Key 'Room 0' beside steaming tea!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "fog",
+            "music": "spooky",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "02:05 น. · เรือนไม้ปลายแหลม · ห้อง 0",
+              "en": "2:05 AM · Misty Inn · Room 0"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดแขนเจแน่นตาเบิกกว้าง) เดี๋ยวนะ!! สระว่ายน้ำอินฟินิตี้ในรูปหายไปไหน ทำไมมีแต่ตะเกียงกับกุญแจหมายเลขศูนย์?!",
+            "en": "(clutches Jay’s arm wide-eyed) Wait!! Where’s the infinity pool?! Why is there only a lantern and Key Number Zero?!"
+          },
+          "who": "gossip-khim",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            },
+            "moves": [
+              {
+                "who": "gossip-khim",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 62,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -3,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุงคมก้าวลงจากรถปลัดสมชายพร้อมสูดกลิ่นชาใบเตยอย่างตื่นตาตื่นใจ) โอ้โห!! ของจริงนะเนี่ยปลัด! เรือนไม้เปิดไฟรับแขกคืนเดียวในตำนานชายหาด!",
+            "en": "(Uncle Kom steps out sniffing the pandan tea in awe) Real deal, Deputy! The legendary one-night phantom seaside inn!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส้มจี๊ดมองหน้าคุณเงียบๆ แล้วยิ้มอ่อนโยนผิดคาด) ...ถึงที่พักแล้วเนอะ ไม่เป็นไรหรอก เอาของลงกันเถอะ",
+            "en": "(Somjeed studies your panicked face with an unexpectedly gentle smile) ...We made it. Let’s grab our bags."
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดับเครื่องรถตู้พลางเปิดท้ายรถ) ชาร้อนยังอุ่นอยู่เลย แปลว่าเจ้าของบ้านเขาต้อนรับเรานะ",
+            "en": "(kills the van engine, popping the trunk) Tea’s still steaming—whoever runs this place wants us dry and rested."
+          },
+          "who": "ally-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กุญแจทองเหลืองหมายเลข 0 วางอยู่ตรงหน้า ทุกคนกำลังดูท่าทีคุณในฐานะคนจองรีสอร์ต!",
+          "en": "Brass Key #0 gleams on the counter. Everyone looks to you as the booking captain!"
+        },
+        "options": [
+          {
+            "id": "bluff-vintage-theme",
+            "label": {
+              "th": "เทรนด์ใหม่ 'รีสอร์ตวินเทจไร้พนักงาน'! กุญแจหมายเลขศูนย์คือห้องวีไอพีสุดพิเศษ!",
+              "en": "Brand-new trend—'staffless vintage eco-villa'! Key Zero is the ultra-VIP suite!"
+            },
+            "next": "fork-porch-tea",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตาแต่แอบอมยิ้ม) วีไอพีจนไม่มีแม้แต่สัญญาณมือถือเลยเหรอแก!",
+                "en": "(squints hiding a smirk) So exclusive even cell towers aren’t invited?"
+              },
+              "who": "gossip-khim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "admit-scam-now",
+            "label": {
+              "th": "ขอโทษทุกคน... ฉันโดนเพจปลอมหลอกโอนเงินมัดจำไปแล้ว รีสอร์ตจริงมันไม่มีอยู่บนแผนที่เลย!",
+              "en": "Sorry everyone... a fake booking page scammed my deposit. The real resort doesn’t exist!"
+            },
+            "next": "fork-petrol-truth",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มเอ็นดูเดินมาตบบ่าคุณ) รู้ตั้งแต่ปั๊มน้ำมันยี่สิบกิโลที่แล้วจ้า แต่ไม่มีใครอยากพูดให้แกเสียใจหรอก",
+                "en": "(pats your shoulder fondly) Known since the petrol station twenty kilometres back—nobody wanted you feeling bad."
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "ask-somchai-legend",
+            "label": {
+              "th": "ปลัดสมชายกับลุงคมรู้จักเรือนไม้หมายเลข 0 นี้ใช่ไหม มันปลอดภัยให้พวกเรานอนคืนเดียวหรือเปล่า",
+              "en": "Deputy Somchai, Uncle Kom—you know Inn Zero? Is it safe to crash here till sunrise?"
+            },
+            "next": "fork-porch-tea",
+            "reply": {
+              "say": {
+                "th": "(เดินสำรวจชานไม้แล้วพยักหน้านิ่งๆ) ลมเย็น สะอาด ไม่มีกลิ่นอับ—ตำนานแถวนี้บอกว่าเรือนนี้รับแขกแค่คืนเดียวเพื่อส่งคนเดินทางให้หลับสบาย",
+                "en": "(checks the spotless porch nodding calmly) Clean sea air, warm tea—old locals say this inn shelters travellers for one peaceful night."
+              },
+              "who": "officer-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2,
+              "bond": 2
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "somjeed-planner",
+          "believed": {
+            "next": "fork-petrol-truth",
+            "reply": {
+              "say": {
+                "th": "คืนนี้ไม่ต้องเครียดเรื่องตารางเที่ยวแล้ว ถือว่าเรือนไม้แถมเวลาพิเศษให้พวกเราหนึ่งคืนนะ",
+                "en": "Ditch the schedule tonight—call this one bonus evening gifted to us."
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-porch-tea",
+            "reply": {
+              "say": {
+                "th": "รีสอร์ตวินเทจก็วินเทจจ้า หยิบกุญแจหมายเลข 0 ไปเปิดประตูกันเถอะ!",
+                "en": "Vintage eco-villa it is—grab Key Zero and let’s check inside!"
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "key-zero",
+          "asset": "prop.old-key",
+          "name": {
+            "th": "กุญแจทองเหลืองหมายเลข 0",
+            "en": "Brass key number 0"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ตัวเรือนทองเหลืองอุ่นแปลกๆ เหมือนเพิ่งมีคนกำไว้ ป้ายไม้สลักข้อความว่า 'สำหรับผู้ที่ยังไม่อยากให้คืนนี้จบ'",
+            "en": "Oddly warm brass key with a carved wooden tag: 'For guests not ready for tonight to end'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-porch-tea",
+      "name": {
+        "th": "เปิดประตูห้องหมายเลข 0",
+        "en": "Unlocking Room Zero"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณไขกุญแจหมายเลข 0 ประตูไม้สักเปิดออกอย่างนุ่มนวลโดยไม่มีเสียงเอี๊ยดอ๊าด ข้างในเป็นโถงกว้างปูฟูกสีขาวสะอาดเรียงหกที่พอดีจำนวนคน พร้อมเสียงคลื่นซัดใต้ถุนเบาๆ",
+            "en": "You turn Key #0. The teak door glides open silently onto a breezy hall with six crisp white futons laid out—matching your exact headcount—above soft ocean waves."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กลืนน้ำลายแต่เริ่มหายกลัว) หกที่พอดีเป๊ะเลยนะแก... ทั้งที่เราไม่ได้แจ้งจำนวนคนเข้าพักด้วยซ้ำ!",
+            "en": "(swallows hard, awe edging out fear) Six futons exact... and we never even checked in!"
+          },
+          "who": "gossip-khim",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จุดตะเกียงวางบนโต๊ะไม้กลางห้องอย่างนอบน้อม) เจ้าของเรือนท่านรู้ใจคนเดินทางครับ อย่ารบกวนของตกแต่ง แค่นั่งคุยดื่มชาให้มีความสุขก็พอ",
+            "en": "(sets his lantern respectfully centre-table) The house knows tired travellers. Treat it gently, drink the tea, and share good talk."
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองป้ายไม้บนกุญแจหมายเลข 0 อีกครั้ง) 'สำหรับผู้ที่ยังไม่อยากให้คืนนี้จบ'... ทำไมส้มจี๊ดกับเจถึงดูไม่ตกใจเรื่องรีสอร์ตปลอมเลย",
+            "en": "(reads Key #0’s tag again) 'Not ready for tonight to end'... why weren’t Somjeed and Jay even shocked by the fake resort?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "petrol-receipt"
+      }
+    },
+    {
+      "id": "fork-petrol-truth",
+      "name": {
+        "th": "ความลับตั้งแต่ปั๊มน้ำมัน",
+        "en": "Secret from the petrol station"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณวางเป้ลงบนระเบียงไม้รับลมทะเล ส้มจี๊ดรินชาใบเตยร้อนส่งให้ เจเดินเอาขนมจากท้ายรถมานั่งล้อมวงโดยไม่มีใครโทษคุณแม้แต่คำเดียว",
+            "en": "Setting packs on the breezy timber porch, Somjeed pours steaming pandan tea while Jay brings road-trip snacks—not a single blame spoken."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนแวะปั๊มเมื่อกี้ ขิมเปิดกูเกิลแมปแล้วเห็นรีวิวเตือนเพจปลอมตั้งแต่ต้นซอยแล้วครับ แต่พวกเรามองหน้ากันแล้วตกลงว่าจะขับต่อมาเรื่อยๆ เอง",
+            "en": "Back at the petrol station, Khim saw the scam warnings online. We looked at each other and kept driving anyway."
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาแดงนิดๆ) ก็เดือนหน้าเจจะย้ายไปทำงานเชียงใหม่ ส้มจี๊ดก็จะไปเรียนต่อ... ถ้าบอกว่ารีสอร์ตปลอมแล้ววนรถกลับกรุงเทพฯ ทริปสุดท้ายของแก๊งเราก็จบตั้งแต่เที่ยงคืนสิ",
+            "en": "(eyes misting softly) Next month Jay moves to Chiang Mai and Somjeed starts grad school... Turning back at midnight meant ending our last trip too soon."
+          },
+          "who": "gossip-khim",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้ำตาซึมแต่ยิ้มกว้าง) ...พวกแกนี่มันบ้าที่สุดเลย แต่เรือนไม้หมายเลข 0 ก็ดันโผล่มาต้อนรับเราจริงๆ แฮะ",
+            "en": "(blinking happy tears) ...You’re all completely nuts—and somehow Inn Zero opened its doors just for us."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "petrol-receipt"
+      }
+    },
+    {
+      "id": "petrol-receipt",
+      "name": {
+        "th": "กาน้ำชาใบเตยกลางดึก",
+        "en": "Midnight pandan tea"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมทะเลพัดม่านผ้าขาวปลิวเบาๆ ปลัดสมชายวางหมีตัวใหญ่จากงานวัดไว้ข้างเสาเรือน ทุกคนนั่งล้อมตะเกียงของลุงคมฟังเสียงคลื่นซัดหาดทราย",
+            "en": "Salt breezes lift the white linen curtains. Deputy Somchai props his temple-fair bear against a post as everyone gathers round Uncle Kom’s warm lantern."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้อากาศดีจริงๆ ครับ ปลัดเคยได้ยินคนแก่แถวหาดนี้เล่าว่า สมัยก่อนเคยมีบ้านพักชาวประมงเปิดรับคนหลงทางฟรีทุกคืนพายุ พอเจ้าของเสียไป เรือนก็ร้างไปสิบปี... แต่บางคืนจะมีไฟสว่างขึ้นมาอีก",
+            "en": "Clear night air. Elders here say an old fisherman’s guest house used to shelter lost travellers for free. Closed ten years ago—yet some nights its amber lamp still glows."
+          },
+          "who": "officer-somchai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูแก้วชาใบเตยร้อน) ขอบคุณเจ้าบ้านที่ให้พวกเราอยู่ต่ออีกหนึ่งคืนนะคะ ถึงจะหลอนนิดๆ แต่ชาอร่อยมากเลย!",
+            "en": "(raises her mug of pandan tea) Thank you, host, for gifting us one extra night—spooky or not, this tea is heaven!"
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              },
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่อย่าลืมกฎข้อเดียวของเรือนหมายเลข 0 นะทุกคน: ก่อนแดดแรกแตะขอบฟ้า ต้องวางกุญแจคืนบนเคาน์เตอร์ให้เรียบร้อย!",
+            "en": "Just obey Room Zero’s single rule: before first sunlight breaks the sea, return Key #0 neatly to the desk!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "sea-breeze"
+      }
+    },
+    {
+      "id": "sea-breeze",
+      "name": {
+        "th": "ลมทะเลตีสองครึ่ง",
+        "en": "2:30 AM sea breeze"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนขนกระเป๋าเก็บเรียงริมผนังไม้สักเรียบร้อย ปลัดสมชายวางกระติกขนมจากงานวัดไว้กลางวง ทะเลด้านนอกเงียบสงบจนเห็นเงาดาวสะท้อนผิวน้ำ",
+            "en": "Bags line the teak wall neatly as Deputy Somchai sets temple-fair snacks centre-circle. Outside, the calm sea mirrors faint starlight."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "ใครหิวขนมเบื้องงานวัดหยิบได้เลยนะครับ ปลัดเหมามาฝากเด็กๆ ทั้งแก๊งเลย",
+            "en": "Grab temple-fair crispy crepes whenever—bought out the stall for you kids."
+          },
+          "who": "officer-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดลำโพงบลูทูธเบาๆ คลอเสียงคลื่น) มีชาใบเตย มีขนม มีทะเล ครบกว่าพูลวิลล่าไหนๆ แล้วเพื่อน!",
+            "en": "(plays soft tunes beside the tide) Hot pandan tea, snacks, ocean—beats any pool villa!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "right"
+              },
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จิบชาร้อนพลางมองเพื่อนทุกคน) คืนนี้คุยกันให้คุ้มเลยนะ ไม่ต้องรีบนอนหรอก",
+            "en": "(sips warm tea watching everyone) Let’s talk the night away—no rushing to sleep."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "midnight-porch"
+      }
+    },
+    {
+      "id": "midnight-porch",
+      "name": {
+        "th": "ตีสาม · วงเล่าริมระเบียง",
+        "en": "3 AM · Porch Confessions"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสามตรง ฟ้าเปิดจนเห็นดาวเต็มทะเล ไม่มีใครอยากเข้านอนสักคน เสียงกระดิ่งลมไม้ไผ่หน้าเรือนดังกรุ๊งกริ๊งเบาๆ เหมือนเจ้าของบ้านกำลังแอบฟังอย่างเอ็นดู",
+            "en": "3:00 AM. Mist clears to a sea of stars. Nobody wants to sleep. Bamboo wind chimes tinkle softly under the eaves as if the house itself listens fondly."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "03:00 น. · ระเบียงไม้ริมทะเล",
+              "en": "3:00 AM · Seaside Porch"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดีดนิ้วเบาๆ ตามเสียงคลื่น) เอาจริงนะ ถึงเดือนหน้าฉันย้ายไปเชียงใหม่ แต่ถ้าแก๊งนี้โทรเรียกเมื่อไหร่ ฉันก็ขับรถตู้ลงมาได้ตลอด",
+            "en": "(taps along with the tide) Even once I move to Chiang Mai next month, one call and I’m driving down anytime."
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนอยู่ปั๊มยังอ้างกับเจว่า \"{lie}\" อยู่เลยนะแก แต่สุดท้ายเพจปลอมก็พาเรามาเจอห้องหมายเลข 0 จนได้!",
+            "en": "At the petrol station you told Jay \"{lie}\"—and somehow the fake page brought us to Room Zero!"
+          },
+          "who": "gossip-khim",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็ดหางตาแล้วรีบเปลี่ยนเรื่องกลบเขิน) เฮ้ย... แต่เมื่อกี้ใครได้ยินเสียงฝีเท้าบนหลังคาไหม หรือแค่ลมทะเลวะ?!",
+            "en": "(dabs her eyes then pivots quickly) Wait... anyone else hear footsteps on the roof, or just sea breeze?!"
+          },
+          "who": "gossip-khim",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ ยื่นสมุดเยี่ยมเก่าแก่ของเรือนไม้ให้คุณดู) ดูสมุดลงชื่อแขกบนโต๊ะสิ มีชื่อแขกห้อง 0 เขียนขอบคุณไว้ตั้งแต่สิบปีก่อนเต็มเล่มเลย!",
+            "en": "(smiles handing you a weathered leather guestbook) Look at the guestbook—ten years of thank-you notes from Room Zero travellers!"
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สมุดเยี่ยมแขกห้องหมายเลข 0 เปิดรออยู่หน้าว่างตรงหน้าคุณ เสียงคลื่นและดาวเต็มฟ้าโอบล้อมทั้งแก๊ง",
+          "en": "Room Zero’s guestbook lies open on a fresh page beneath bright coastal stars."
+        },
+        "options": [
+          {
+            "id": "write-gang-vow",
+            "label": {
+              "th": "ชวนทั้งส้มจี๊ด เจ ขิม ปลัด และลุงคมเซ็นชื่อสัญญาว่าจะกลับมาเจอกันริมทะเลทุกปี!",
+              "en": "Have Somjeed, Jay, Khim, Somchai, and Kom sign a vow to reunite by the sea every year!"
+            },
+            "next": "fork-guestbook-vow",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาเป็นประกายรีบเซ็นเป็นคนแรก) ต่อให้แยกย้ายไปอยู่คนละจังหวัด ปีละคืนต้องมาเจอกันให้ได้นะ!",
+                "en": "(signs first, eyes glowing) Different provinces or not—one seaside night every single year!"
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "explore-inn-with-kom",
+            "label": {
+              "th": "ชวนลุงคมกับขิมเดินถือตะเกียงเช็กเสียงบนระเบียงข้างๆ ให้หายหลอนก่อนนอน!",
+              "en": "Grab the lantern with Uncle Kom and Khim to check that soft creak on the side deck!"
+            },
+            "next": "fork-side-deck",
+            "reply": {
+              "say": {
+                "th": "ไปดูกันเลยลูก! ลุงพกยันต์ป้องกันความหลอนรุ่นกันน้ำทะเลมาพร้อม!",
+                "en": "Let’s inspect! Brought my waterproof sea-mist charm!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "thank-the-house",
+            "label": {
+              "th": "เขียนคำขอบคุณยาวหนึ่งหน้าให้เจ้าบ้านเรือนไม้ที่เก็บคืนนี้ไว้ให้พวกเราแทนรีสอร์ตปลอม!",
+              "en": "Write a thank-you page to this inn for gifting us the night a scam almost stole!"
+            },
+            "next": "fork-guestbook-vow",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มอบอุ่นพยักหน้า) กระดิ่งลมดังรับคำขอบคุณพอดีเลยครับ ท่านรับรู้แล้วแน่นอน",
+                "en": "(nods warmly) Hear the wind chime answer? The house heard every word."
+              },
+              "who": "officer-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 4
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "somjeed-planner",
+          "believed": {
+            "next": "fork-guestbook-vow",
+            "reply": {
+              "say": {
+                "th": "คืนนี้ดีกว่ารีสอร์ตพูลวิลล่าห้าดาวทุกแห่งที่ฉันเคยหาไว้ในเน็ตเลยแก",
+                "en": "Beats every five-star pool villa I ever bookmarked online."
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-side-deck",
+            "reply": {
+              "say": {
+                "th": "ไปดูเสียงข้างระเบียงให้ชัวร์ก่อนค่อยนอนนะแก ไม่งั้นฉันหลับไม่ลงจริงๆ!",
+                "en": "Check that deck sound first or I’m staring at the ceiling till noon!"
+              },
+              "who": "gossip-khim",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "inn-guestbook",
+          "asset": "prop.diary",
+          "name": {
+            "th": "สมุดเยี่ยมแขกห้อง 0",
+            "en": "Room Zero guestbook"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เต็มไปด้วยลายมือคนที่เคยหลงทางมาพักคืนเดียวก่อนแยกย้าย ทุกคนลงท้ายว่า 'พอเช้าหันกลับไปมอง ก็เหลือแค่หาดทรายว่างเปล่า'",
+            "en": "Filled with notes from lost friends who stayed one night before parting ways—every entry ends: 'At sunrise, only empty sand remained'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-guestbook-vow",
+      "name": {
+        "th": "ลายเซ็นใต้แสงตะเกียง",
+        "en": "Signatures by lantern light"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนผลัดกันก้มเขียนข้อความลงในสมุดเยี่ยมใต้แสงตะเกียงสีส้มอุ่น เสียงปากกาขูดกระดาษคลอไปกับเสียงคลื่นทะเลที่ซัดเข้าฝั่งอย่างอ่อนโยน",
+            "en": "Under amber lantern light, each friend writes into the guestbook while the soft surf whispers beneath the wooden stilts."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะที่ไม่ได้บอกแกตั้งแต่ปั๊มน้ำมันเรื่องเพจปลอม... แค่ไม่อยากเห็นแกโทษตัวเองในทริปสุดท้ายของเรา",
+            "en": "Sorry we kept quiet about the scam at the petrol station... just didn’t want you blaming yourself on our last trip."
+          },
+          "who": "somjeed-planner",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับมือส้มจี๊ดกับเจ) ไม่ต้องขอโทษเลย ถ้าไม่โดนเพจปลอมหลอก เราคงไม่เคยเจอเรือนไม้หมายเลข 0 กับคืนที่สวยที่สุดแบบนี้",
+            "en": "(grins squeezing their hands) Don’t apologize—without a fake resort, we’d never have found Room Zero."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาวเบาๆ ยิ้มสบายใจ) งั้นงีบเอาแรงกันสักสองชั่วโมงก่อนตะวันขึ้นนะทุกคน เดี๋ยวตื่นมาดูพระอาทิตย์ขึ้นริมหาดพร้อมกัน!",
+            "en": "(yawns happily) Two-hour nap before sunrise, folks—we’re catching dawn over the sea together!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใกล้ตีสี่แล้ว ทุกคนเริ่มเอนตัวลงบนฟูกสีขาวสะอาดใต้เสียงคลื่น",
+          "en": "Nearly 4 AM. Everyone settles onto the crisp white futons."
+        },
+        "options": [
+          {
+            "id": "set-dawn-alarm",
+            "label": {
+              "th": "ตั้งนาฬิกาปลุกตีห้าครึ่งเป๊ะ จะได้คืนกุญแจหมายเลข 0 ก่อนแสงแรกแตะขอบฟ้าตามกฎ!",
+              "en": "Set a 5:30 AM alarm sharp so we return Key #0 before first light per Uncle Kom’s rule!"
+            },
+            "next": "before-sunrise",
+            "reply": {
+              "say": {
+                "th": "รอบคอบมากลูก เคารพกฎเจ้าบ้านไว้ เดินทางกลับปลอดภัยตลอดทางแน่นอน!",
+                "en": "Smart kid—honour the house rule and the road home stays blessed!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 3,
+              "nerve": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "stay-up-stars",
+            "label": {
+              "th": "อยู่คุยกับส้มจี๊ดและปลัดสมชายดูดาวต่ออีกครึ่งชั่วโมง เก็บทุกนาทีของคืนพิเศษนี้ไว้!",
+              "en": "Stay awake thirty more minutes stargazing with Somjeed and Somchai—savour every minute!"
+            },
+            "next": "before-sunrise",
+            "reply": {
+              "say": {
+                "th": "ดาวคืนนี้ชัดกว่าที่วัดตอนงานประจำปีอีกครับ นั่งคุยเป็นเพื่อนกันได้ถึงเช้าเลย",
+                "en": "Stars are brighter than over the temple fair—happy to keep watch with you."
+              },
+              "who": "officer-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tuck-khim-blanket",
+            "label": {
+              "th": "ยื่นไฟฉายอันเล็กให้ขิมถือไว้ข้างหมอน จะได้หลับสบายไม่สะดุ้งเสียงคลื่น!",
+              "en": "Hand Khim the small flashlight by her pillow so she sleeps easy without jumping at waves!"
+            },
+            "next": "before-sunrise",
+            "reply": {
+              "say": {
+                "th": "แง น่ารักที่สุดเลยแก! สัญญาเลยว่าจะไม่เล่าเรื่องผีบนรถขากลับแล้ว!",
+                "en": "Lifesaver! Promise zero ghost stories on the drive back!"
+              },
+              "who": "gossip-khim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 3
+            },
+            "tone": "kind"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lantern-glow",
+          "asset": "prop.lantern",
+          "name": {
+            "th": "ตะเกียงทองเหลืองของลุงคม",
+            "en": "Uncle Kom’s brass lantern"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "แสงสีส้มอุ่นสว่างนิ่งไม่ไหวเอนแม้ลมทะเลพัดแรง เหมือนบ้านหลังนี้ช่วยบังลมไว้ให้",
+            "en": "Warm amber flame burning steady despite brisk sea breezes, as though the inn shields it"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "fork-side-deck",
+      "name": {
+        "th": "ระเบียงไม้ฝั่งทะเล",
+        "en": "The seaward deck"
+      },
+      "backdrop": "backdrop.island-villa",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณ ลุงคม และขิมถือตะเกียงเดินย่องออกมาที่ระเบียงฝั่งทะเล—ไม่มีผีโผล่มาแฮ่ มีเพียงแมวลายสลิดอ้วนตัวหนึ่งกำลังนั่งมองคลื่นอยู่ข้างกระดิ่งลม และบนโต๊ะมีกาน้ำชาใบเตยกาใหม่ที่เพิ่งชงร้อนๆ!",
+            "en": "You, Uncle Kom, and Khim tiptoe onto the seaward deck—no shrieking ghost, just a chubby tabby cat watching the surf beside a freshly brewed second pot of pandan tea!"
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอนหายใจโล่งอกจนแทบทรุด) โธ่!! แค่แมวทะเลอ้วนๆ นี่เอง! แต่... ใครชงชาใบเตยกาใหม่มาวางตรงนี้วะเนี่ย?!",
+            "en": "(collapses in relief) Just a chubby beach tabby! Wait... who brewed a brand-new pot of hot tea?!"
+          },
+          "who": "gossip-khim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกมือไหว้อากาศกลางระเบียงอย่างสุภาพ) ขอบคุณเจ้าบ้านครับ! แมวตัวนี้คือพนักงานต้อนรับของเรือนหมายเลข 0 แน่นอน",
+            "en": "(offers a polite wai to the sea breeze) Thank you, host! This tabby is clearly Room Zero’s night manager."
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มลูบหัวแมวลายสลิดเบาๆ) ไม่ต้องกลัวแล้วขิม เรือนนี้ใจดีกว่าพูลวิลล่าที่เราจองไม่ติดตั้งเยอะ",
+            "en": "(scratches the tabby’s ears) Nothing to fear, Khim—this ghost inn treats us kinder than any real resort."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แมวลายสลิดเดินนำพวกคุณกลับเข้าไปในโถงห้อง 0 ใกล้ตีสี่แล้ว",
+          "en": "The tabby escorts you back into Room Zero as 4 AM nears."
+        },
+        "options": [
+          {
+            "id": "pour-tea-friends",
+            "label": {
+              "th": "รินชาร้อนกาใหม่ไปปลุกส้มจี๊ด เจ และปลัดมานั่งดูดาวก่อนงีบเอาแรง!",
+              "en": "Bring the fresh hot tea back to Somjeed, Jay, and Somchai for one quiet starlit toast!"
+            },
+            "next": "before-sunrise",
+            "reply": {
+              "say": {
+                "th": "ดีเลย! หายกลัวผีร้อยเปอร์เซ็นต์แล้วตอนนี้ อยากนั่งคุยกับเพื่อนให้คุ้มที่สุด!",
+                "en": "Zero fear left—let’s savour every minute with the squad!"
+              },
+              "who": "gossip-khim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "snap-tabby-photo",
+            "label": {
+              "th": "แอบถ่ายรูปแมวพนักงานต้อนรับคู่กับกุญแจหมายเลข 0 เก็บไว้เป็นหลักฐานทริปหลอน!",
+              "en": "Snap a quick photo of the tabby night manager beside Key #0 as proof of our ghost trip!"
+            },
+            "next": "before-sunrise",
+            "reply": {
+              "say": {
+                "th": "ถ่ายติดแมวแต่ระวังรูปเรือนไม้พรุ่งนี้เช้าจะจางหายไปนะลูก!",
+                "en": "Cat will show up—just don’t be shocked if the inn fades in tomorrow’s daylight!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "check-van-keys",
+            "label": {
+              "th": "เดินไปเช็กรถตู้กับเจให้แน่ใจว่าพร้อมออกเดินทางทันรุ่งสางเมื่อวางกุญแจคืน",
+              "en": "Check the van with Jay so we’re ready to roll smoothly after returning Key #0 at dawn"
+            },
+            "next": "before-sunrise",
+            "reply": {
+              "say": {
+                "th": "น้ำมันเต็มถัง เพลย์ลิสต์พร้อม หลับสักงีบแล้วเจอกันตีห้าครึ่งนะเพื่อน!",
+                "en": "Full tank, playlist queued—quick nap till 5:30!"
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 3,
+              "bond": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "petrol-slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จปั๊มน้ำมันตีหนึ่ง",
+            "en": "1 AM petrol station receipt"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้านหลังมีลายมือเจกับส้มจี๊ดเขียนแผนลับไว้ว่า 'รู้แล้วว่ารีสอร์ตปลอม แต่ขับไปต่อเถอะ อย่าเพิ่งให้ทริปจบ!'",
+            "en": "On back, Jay and Somjeed scribbled: 'Know it’s a fake resort—keep driving, don’t let the trip end yet!'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "before-sunrise",
+      "name": {
+        "th": "ตีห้าครึ่ง · ขอบฟ้าเริ่มสาง",
+        "en": "5:30 AM · First Pale Glow"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีห้าสามสิบ ท้องฟ้าเหนือทะเลเปลี่ยนเป็นสีครามอมส้มอ่อนๆ ทุกคนตื่นขึ้นมาอย่างสดชื่นแปลกประหลาดราวกับนอนเต็มอิ่มแปดชั่วโมง ขนสัมภาระกลับขึ้นรถตู้ครบทุกใบ",
+            "en": "5:30 AM. Pale indigo streaks warm orange along the horizon. Everyone wakes miraculously rested as if after eight full hours, loading every bag back into the van."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนมองเรือนไม้ที่เริ่มมีหมอกเช้าโอบล้อม) สดชื่นจนไม่น่าเชื่อเลยว่านอนไปแค่ชั่วโมงกว่าๆ",
+            "en": "(gazes back at the mist-wrapped inn) Rested like a whole weekend—on ninety minutes of sleep."
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แสงแรกกำลังจะแตะผิวน้ำแล้วลูก รีบเอากุญแจทองเหลืองหมายเลข 0 ไปวางคืนบนเคาน์เตอร์หน้ามุขเลย!",
+            "en": "First sun’s about to kiss the sea—set Brass Key #0 back on the reception desk now!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              },
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สตาร์ตรถตู้รออยู่บนทางทราย) วางเสร็จแล้วรีบวิ่งขึ้นรถนะเพื่อน เดี๋ยวเราดูพระอาทิตย์ขึ้นจากหัวแหลมกัน!",
+            "en": "(idling the van on the sand track) Drop the key and hop in—we’ll watch sunrise from the headland!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "mist-rising"
+      }
+    },
+    {
+      "id": "mist-rising",
+      "name": {
+        "th": "หมอกเช้าโอบเรือนไม้",
+        "en": "Morning mist wraps the inn"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "หมอกสีขาวบางๆ ลอยขึ้นจากผิวน้ำทะเลโอบล้อมเสาไม้สักของเรือนหมายเลข 0 กระดิ่งลมไม้ไผ่ดังเบาๆ เหมือนกำลังเอ่ยคำอำลา",
+            "en": "Pale sea mist lifts off the waves to wrap the teak stilts of Room Zero as bamboo wind chimes whisper a gentle farewell."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนประนมมือหันหน้าเข้าหาตัวเรือนอย่างเคารพ) ขอบคุณเจ้าบ้านสำหรับที่พักและชาใบเตยร้อนๆ นะครับ ไว้โอกาสหน้าจะทำบุญอุทิศไปให้",
+            "en": "(offers a quiet wai toward the eaves) Thank you for shelter and warm pandan tea—we’ll dedicate merit your way."
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มอ่อนโยนกอดตุ๊กตาหมีงานวัดไว้ในมือ) คืนนี้เป็นคืนที่สงบและอบอุ่นที่สุดในรอบปีเลยครับทุกคน",
+            "en": "(smiles cradling his temple-fair bear) Most peaceful, heartfelt night I’ve had all year."
+          },
+          "who": "officer-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กำกุญแจทองเหลืองหมายเลข 0 ที่ยังอุ่นอยู่ในมือเดินขึ้นชานไม้) เหลือแค่วางกุญแจคืนบนเคาน์เตอร์ก่อนแสงแรกมาถึง",
+            "en": "(steps onto the porch gripping warm brass Key #0) Just return the key before first sunlight breaks."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "key-return"
+      }
+    },
+    {
+      "id": "key-return",
+      "name": {
+        "th": "คืนกุญแจหมายเลขศูนย์",
+        "en": "Returning Key Number Zero"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงอาทิตย์สีทองดวงแรกโผล่พ้นขอบทะเล คุณยืนถือ กุญแจทองเหลืองหมายเลข 0 อยู่หน้ามุขเรือนไม้ที่เริ่มเลือนรางกลางหมอกเช้าอย่างแผ่วเบา",
+            "en": "The first golden rim of sunrise clears the ocean. You stand holding Brass Key #0 before the reception desk as morning mist wraps the timber inn."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dawn",
+            "music": "romantic",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "05:45 น. · คืนกุญแจก่อนตะวันขึ้น",
+              "en": "5:45 AM · Before Sunrise"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนรออยู่ข้างรถตู้พร้อมหมีตัวใหญ่) เรียบร้อยไหมครับ ทุกคนรอฟังคำลาเรือนไม้หมายเลข 0 อยู่",
+            "en": "(waits by the van beside his giant bear) Ready? Everyone’s waiting to say goodbye to Room Zero."
+          },
+          "who": "officer-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เกาะหน้าต่างรถตู้โบกมือเรียก) รีบวางกุญแจแล้ววิ่งมาดูทะเลด้วยกันเร็วแก!",
+            "en": "(waves from the van window) Leave the key and get over here for sunrise!"
+          },
+          "who": "gossip-khim",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              },
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้างใต้แสงเช้า) ขอบคุณที่จองทริปนี้นะ—ไม่ว่ามันจะพาเรามาที่ไหนก็ตาม",
+            "en": "(beaming in first sunlight) Thanks for booking this trip—wherever it led us."
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แสงแรกกำลังสาดทั่วแหลมทราย คุณจะอำลาเรือนไม้หมายเลข 0 และปิดทริปนี้ยังไง",
+          "en": "First sunlight sweeps the cape. How do you part with Room Zero?"
+        },
+        "options": [
+          {
+            "id": "leave-key-with-vow",
+            "label": {
+              "th": "(วางกุญแจหมายเลข 0 คู่กาน้ำชา) ขอบคุณสำหรับคืนพิเศษนี้—ปีหน้าเราจะกลับมาเจอกันอีก!",
+              "en": "(sets Key #0 by the teapot) Thank you for this bonus night—we’ll return next year!"
+            },
+            "next": "empty-cape",
+            "reply": {
+              "say": {
+                "th": "(วิ่งมากอดคอคุณแน่นตอนหมอกจางลง) ปีหน้าไม่ต้องพึ่งเรือนผีแล้ว เรานัดเจอกันจริงทุกปีเลยนะ!",
+                "en": "(throws an arm round you as the mist clears) Next year no phantom inn needed—real reunion every year!"
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "bond",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bow-thank-inn",
+            "label": {
+              "th": "(วางกุญแจคืนแล้วยกมือไหว้ลาเรือนไม้ตามลุงคม ก่อนวิ่งไปขึ้นรถตู้ดูตะวันขึ้นกับเพื่อนๆ)",
+              "en": "(returns the key with a respectful wai beside Kom, then joins friends for sunrise)"
+            },
+            "next": "empty-cape",
+            "reply": {
+              "say": {
+                "th": "งามมากลูก! ดูสิ กระดิ่งลมดังส่งท้ายให้พวกเราเดินทางกลับปลอดภัยแล้ว!",
+                "en": "Well done! Hear the chimes blessing our drive home!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 3,
+              "nerve": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "leave-five-star-note",
+            "label": {
+              "th": "(วางกุญแจคืนพร้อมแบงก์ร้อยกับโน้ตสั้นๆ 'รีวิว 5 ดาว! ชาใบเตยอร่อยกว่าพูลวิลล่า!')",
+              "en": "(returns the key with a note: '5-star review! Pandan tea beats every pool villa!')"
+            },
+            "next": "empty-cape",
+            "reply": {
+              "say": {
+                "th": "โอ๊ย รีวิวห้าดาวให้โรงแรมผี!! แกนี่มันตัวตึงประจำแก๊งจริงๆ!!",
+                "en": "Five-star review for a ghost hotel!! Peak comedy!!"
+              },
+              "who": "gossip-khim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "pocket-key-accident",
+            "label": {
+              "th": "(เผลอยัดกุญแจหมายเลข 0 ใส่กระเป๋ากางเกงติดมือวิ่งขึ้นรถตู้เฉยเลย!)",
+              "en": "(accidentally stuffs Key #0 into your pocket and sprints onto the van!)"
+            },
+            "next": "empty-cape",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย!! หยุดรถก่อน!! กุญแจหมายเลข 0 ยังอยู่ในกระเป๋ากางเกงหลาน! เดี๋ยวติดไปกรุงเทพฯ ทั้งหลังนะ!!",
+                "en": "HALT!! Key Zero’s still in your pocket! You’ll drag a ghost inn back to Bangkok!!"
+              },
+              "who": "gossip-uncle-kom",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": -3,
+              "bond": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "somjeed-planner",
+          "believed": {
+            "next": "empty-cape",
+            "reply": {
+              "say": {
+                "th": "ขึ้นรถเร็ว! พระอาทิตย์ขึ้นพ้นทะเลแล้ว สวยสุดๆ เลย!",
+                "en": "Hop in! Sunrise just broke the waves—gorgeous!"
+              },
+              "who": "somjeed-planner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bond": 2,
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "empty-cape",
+            "reply": {
+              "say": {
+                "th": "ออกรถครับทุกคน! เดี๋ยวแวะกินข้าวต้มปลาร้อนๆ หน้าหาดก่อนกลับกรุงเทพฯ!",
+                "en": "Rolling out! Stopping for hot fish congee by the pier before Bangkok!"
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sunrise-sand",
+          "asset": "prop.footprints",
+          "name": {
+            "th": "รอยเท้าบนหาดทรายยามเช้า",
+            "en": "Dawn footprints on the sand"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รอยเท้าหกคู่จากรถตู้เดินไปหยุดตรงหน้าผืนทรายว่างเปล่าที่เมื่อคืนยังมีเรือนไม้ตั้งอยู่",
+            "en": "Six pairs of footprints leading to smooth, sunlit sand where a glowing timber inn stood five minutes ago"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "empty-cape",
+      "name": {
+        "th": "หันกลับไปมองแหลมทราย",
+        "en": "Looking back at the cape"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "รถตู้แล่นขึ้นถนนเลียบทะเล เมื่อมองกระจกหลัง แดดเช้าเผยเพียงหาดทรายขาวกับต้นสน—เรือนไม้หายไปแล้ว เหลือเพียงแมวลายสลิดนั่งเลียขนใต้ต้นสน",
+            "en": "Climbing the coastal road, everyone looks back. Morning reveals only white sand and pines—the timber inn is gone, save one tabby grooming beneath a tree."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(อ้าปากค้างมองกระจกหลัง) ...เรือนไม้หายไปแล้วจริงๆ ด้วย... แต่แก้วชาใบเตยกลิ่นยังติดมืออยู่เลยนะแก",
+            "en": "(jaw dropped at the rear window) ...The whole inn vanished... yet my fingers still smell of pandan tea."
+          },
+          "who": "gossip-khim",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดเพลงยุคเก้าศูนย์คลอเบาๆ แล้วยิ้ม) อย่างน้อยทริปนี้ก็ไม่จบลงตั้งแต่ตีหนึ่งที่ปั๊มน้ำมันนะทุกคน",
+            "en": "(turns on the retro playlist smiling) At least our trip didn’t end at 1 AM at a petrol station."
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-khim",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเอนหัวพิงกระจกรถตู้รับแดดเช้า) เป็นรีสอร์ตที่ไม่มีอยู่จริง... ที่ดีที่สุดในชีวิตเลย",
+            "en": "(leans into morning sunlight smiling) Best imaginary resort of my entire life."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "pier-congee"
+      }
+    },
+    {
+      "id": "pier-congee",
+      "name": {
+        "th": "ข้าวต้มปลาริมท่าเรือ",
+        "en": "Pier fish congee at sunrise"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ็ดโมงเช้า แสงแดดใสส่องเรือประมงสีฟ้าจอดเรียงราย ทุกคนนั่งซดข้าวต้มปลาร้อนๆ ริมท่าเรือโดยมีเสียงคลื่นและเสียงหัวเราะคลอตลอดมื้อ",
+            "en": "7 AM. Bright sun glints off moored blue fishing boats as everyone spoons hot pier fish congee amidst easy laughter."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "กินให้อิ่มนะครับทุกคน เดี๋ยวกลับเข้าเมืองเมื่อไหร่ปลัดช่วยตามเรื่องเพจปลอมให้เอง",
+            "en": "Eat up, everyone—once we’re back in town I’ll help chase down that fake booking page."
+          },
+          "who": "officer-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่เรื่องเรือนไม้หมายเลข 0 เก็บไว้เล่ากันเฉพาะแก๊งเรานะ เดี๋ยวคนแห่ไปนอนเต็มหาด!",
+            "en": "Keep Room Zero between us—otherwise tourists will camp all over that cape!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              },
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกแก้วโอเลี้ยงชนกับทุกคน) แด่ทริปที่ไม่มีวันจบของพวกเรา!",
+            "en": "(raises iced coffee) To the road trip that refused to end!"
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "cover": {
+    "who": "somjeed-planner",
+    "backdrop": "backdrop.island-villa"
+  },
+  "follows": {
+    "story": "s10-temple-fair-dart-rig",
+    "title": {
+      "th": "ซุ้มปาลูกโป่ง ที่ไม่มีวันแตก",
+      "en": "The Balloons That Never Pop"
+    },
+    "part": 3,
+    "openings": [
+      {
+        "ending": "two-tickets",
+        "title": {
+          "th": "ตั๋วสองใบ",
+          "en": "Two Tickets"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังค่ำคืนงานวัดที่ปลัดสมชายกับลูกสาวได้ตั๋วสองใบและคืนดีกัน แก๊งเพื่อนรวมถึงปลัดกับลุงคมก็ชวนกันจัดทริปทะเลฉลอง—จนรถมาจอดหน้าแหลมร้างตอนตีสอง",
+              "en": "After the temple fair ended with two tickets and a warm reunion, the gang—with Deputy Somchai and Uncle Kom tagging along—took a celebration beach trip straight into a 2 AM mist."
+            },
+            "stage": {
+              "mood": "fog",
+              "music": "mystery",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "three-stitches",
+        "title": {
+          "th": "สามเข็ม",
+          "en": "Three Stitches"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากค่ำคืนแผลเป็นรูปพระจันทร์เสี้ยวที่ซุ้มปาลูกโป่ง ปลัดสมชาย ลุงคม และแก๊งส้มจี๊ดก็ชวนกันขับรถลงทะเลพักผ่อน—ก่อนพิกัดรีสอร์ตของคุณจะพาเลี้ยวเข้าแหลมร้างตีสอง",
+              "en": "After that crescent-scar night at the dart stall, Somchai, Uncle Kom, and Somjeed’s crew drove to the coast—where your resort pin stops dead at a 2 AM misty cape."
+            },
+            "stage": {
+              "mood": "fog",
+              "music": "mystery",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "never-pops",
+        "title": {
+          "th": "ซุ้มปาไม่แตก",
+          "en": "The Stall That Never Pops"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังรับถ้วยซุ้มซื่อสัตย์ที่สุดจากงานวัด พวกคุณชวนปลัดสมชายกับลุงคมขับรถลงทะเลฉลอง แต่รีสอร์ตที่จองไว้กลับหายไปจากแผนที่ตอนตีสอง",
+              "en": "Fresh off winning the honest-stall trophy at the temple fair, everyone drove to the sea—only for your booked resort to vanish off the map at 2 AM."
+            },
+            "stage": {
+              "mood": "fog",
+              "music": "spooky",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "bang",
+        "title": {
+          "th": "ปัง",
+          "en": "Bang"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังลูกโป่งห้าสิบลูกแตกสนั่นงานวัด ปลัดสมชายอุ้มหมีตัวใหญ่ขึ้นรถร่วมทริปทะเลกับแก๊งส้มจี๊ดและลุงคม—จนรถตู้หยุดหน้าเรือนไม้ปริศนาตอนตีสอง",
+              "en": "After fifty balloons popped in one chain reaction, Somchai packed the giant bear into a beach road trip with Somjeed and Uncle Kom—stopping at a ghostly 2 AM inn."
+            },
+            "stage": {
+              "mood": "fog",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "eleven-forty",
+        "title": {
+          "th": "ห้าทุ่มสี่สิบ",
+          "en": "Eleven Forty"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หลังจากลูกดอกดอกที่สองร้อยสิบปิดท้ายงานวัดอย่างเงียบงัน ทุกคนรวมถึงปลัดสมชายกับลุงคมชวนกันขับรถหนีเมืองลงทะเลตอนดึก จนมาถึงปลายแหลมที่ไม่มีรีสอร์ตอยู่จริง",
+              "en": "After dart two hundred ten closed the quiet temple fair, Somchai, Uncle Kom, and the crew drove straight for the coast—arriving at a phantom 2 AM headland."
+            },
+            "stage": {
+              "mood": "fog",
+              "music": "quiet",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "ตีสองตรง หมอกทะเลหนาทึบ รถตู้จอดสนิทตรงปลายแหลมที่รีสอร์ตในใบจองไม่มีอยู่จริง—แต่ข้างหน้ากลับมีเรือนไม้เก่าเปิดไฟสีส้มรอรับแขกอยู่หนึ่งหลัง",
+              "en": "2:00 AM. Thick sea fog. Your van stops at an empty headland where your booked resort does not exist—yet one vintage timber inn glows warm ahead."
+            },
+            "stage": {
+              "mood": "fog",
+              "music": "spooky",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "annual-seaside-vow",
+      "title": {
+        "th": "คืนพิเศษที่ไม่มีวันหาย",
+        "en": "The Extra Night That Stayed"
+      },
+      "text": {
+        "th": "หนึ่งปีต่อมา แม้เจจะอยู่เชียงใหม่และส้มจี๊ดจะเรียนต่อต่างประเทศ ทั้งแก๊ง—พร้อมปลัดสมชายและลุงคม—ก็ยังทำตามสัญญาในสมุดเยี่ยมกลับมาเจอกันที่ชายหาดเดิม แหลมทรายตอนกลางวันยังคงว่างเปล่า แต่ทุกคนรู้ดีว่าความทรงจำจากห้องหมายเลข 0 จะอยู่กับแก๊งนี้ตลอดไป",
+        "en": "One year later—despite Jay working in Chiang Mai and Somjeed studying abroad—the entire crew plus Deputy Somchai and Uncle Kom keep their guestbook vow and reunite on that exact beach. By day the cape stays empty sand, yet Room Zero’s warmth never faded."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูแก้วชาใบเตยริมหาดในหนึ่งปีให้หลัง) ครบปีแล้วนะทุกคน! ยินดีต้อนรับสู่การรวมตัวประจำปีของห้องหมายเลข 0!",
+            "en": "(raises pandan tea by the waves a year later) One year later—welcome to the Room Zero annual reunion!"
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขับจากเชียงใหม่มาสิบชั่วโมงเพื่อคืนนี้คืนเดียวเลยครับเพื่อน!",
+            "en": "Drove ten hours down from Chiang Mai just for tonight!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["leave-key-with-vow"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "blessed-sunrise-drive",
+      "title": {
+        "th": "รุ่งสางบนถนนเลียบทะเล",
+        "en": "Blessed Sunrise Drive"
+      },
+      "text": {
+        "th": "ทุกคนแวะกินข้าวต้มปลาร้อนๆ ริมท่าเรือแล้วขับรถกลับกรุงเทพฯ อย่างอิ่มอกอิ่มใจ ปลัดสมชายช่วยตามเรื่องแจ้งตำรวจไซเบอร์ปิดเพจรีสอร์ตปลอมให้จนได้เงินมัดจำคืนครบทุกบาท และคืนที่เรือนไม้หมายเลข 0 กลายเป็นเรื่องเล่าสุดอบอุ่นประจำแก๊งไปตลอดกาล",
+        "en": "Over steaming pier fish congee before heading home, Deputy Somchai helps cyber-police shut down the scam booking page and recover your deposit in full—leaving Room Zero as your squad’s fondest midnight memory."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ปิดเพจมิจฉาชีพได้แล้วแถมได้เงินมัดจำคืนครบทุกบาทครับทุกคน!",
+            "en": "Scam page shut down and every baht of your deposit recovered!"
+          },
+          "who": "officer-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "officer-somchai",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพราะคืนกุญแจหมายเลข 0 ตรงเวลาแท้ๆ โชคลาภเลยตามมาทันตาเห็น!",
+            "en": "Returning Key Zero on time brought pure good fortune!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bow-thank-inn"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "five-star-ghost-review",
+      "title": {
+        "th": "รีวิวห้าดาวให้เรือนหมายเลข 0",
+        "en": "Five-Star Ghost Inn Review"
+      },
+      "text": {
+        "th": "โน้ตรีวิวห้าดาว 'ชาใบเตยอร่อยกว่าพูลวิลล่า' ของคุณกับรูปแมวลายสลิดที่ขิมโพสต์ลงโซเชียลกลายเป็นกระทู้ตำนานทริปทะเลแห่งปี ชาวเน็ตแห่ไปตามหาเรือนไม้หมายเลข 0 แต่เจอเพียงหาดทรายว่างเปล่ากับแมวลายสลิดอ้วนที่นั่งรอกินปลาทูอย่างอารมณ์ดี",
+        "en": "Your five-star note and Khim’s photo of the tabby night manager become Thailand’s favourite travel thread of the year. Tourists visit the headland hunting Room Zero and find only clean sand and a plump tabby expecting mackerel."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "กระทู้รีวิวห้องหมายเลข 0 แชร์ไปแสนครั้งแล้วแก! มีคนเอาปลาทูไปฝากเจ้าแมวหน้าหาดทุกวันเลย!",
+            "en": "Our Room Zero review hit a hundred thousand shares—tourists bring that tabby mackerel daily!"
+          },
+          "who": "gossip-khim",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-khim",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รีสอร์ตที่ไม่มีอยู่จริงแต่ได้คะแนนรีวิวเต็มห้าดาว มีที่เดียวในโลก!",
+            "en": "Five-star rating for a hotel that doesn’t exist—one of a kind!"
+          },
+          "who": "somjeed-planner",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-planner",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["leave-five-star-note"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "calm-ghost-captain",
+      "title": {
+        "th": "หัวหน้าทริปใจนิ่งสู้ผี",
+        "en": "Unflappable Ghost-Trip Captain"
+      },
+      "text": {
+        "th": "ความนิ่งของคุณที่พลิกเรือนผีให้เป็น 'รีสอร์ตวินเทจไร้พนักงาน' ทำให้ขิมหายกลัวผีเป็นปลิดทิ้ง ตลอดทางกลับกรุงเทพฯ ทุกคนหัวเราะกันไม่หยุดและยกให้คุณเป็นหัวหน้าทริปถาวร—แค่รอบหน้าขอให้ส้มจี๊ดช่วยเช็กเลขบัญชีก่อนโอนเงินด้วยก็พอ",
+        "en": "Turning a ghostly headland into a 'staffless vintage eco-villa' cures Khim’s fear of the dark on the spot. Laughter fills the van all the way to Bangkok, crowning you permanent trip captain—provided Somjeed checks booking URLs first."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ทริปหน้าให้แกเลือกที่พักอีกนะ แต่ส่งลิงก์ให้ส้มจี๊ดสแกนก่อนโอนเงินด้วย!",
+            "en": "Pick the next beach spot too—just let Somjeed vet the booking link!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "somjeed-planner",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่างน้อยเรือนผีก็ไม่เคยเก็บค่ามินิบาร์เพิ่มนะแก!",
+            "en": "Hey, the ghost inn never overcharged for minibar tea!"
+          },
+          "who": "gossip-khim",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "nerve",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "key-zero-to-bangkok",
+      "title": {
+        "th": "กุญแจหมายเลขศูนย์ติดกลับกรุงเทพฯ",
+        "en": "Key Zero Rides to Bangkok"
+      },
+      "text": {
+        "th": "คุณเผลอพกกุญแจหมายเลข 0 ขึ้นรถตู้จนลุงคมต้องสั่งเบรกเอี๊ยดกลางถนนเลียบหาดแล้ววิ่งย้อนกลับไปวางบนโขดหินตรงปลายแหลมที่เรือนไม้หายไปแล้ว เสียงกระดิ่งลมดังขึ้นแผ่วๆ กลางอากาศว่างเปล่า ก่อนกุญแจทองเหลืองจะเลือนหายไปพร้อมกลิ่นชาใบเตยจางๆ",
+        "en": "Accidentally pocketing Key #0 forces Uncle Kom to slam the brakes so you can sprint back and leave it on a headland rock where the inn once stood. Soft wind chimes ring in clear morning air as the brass key fades out with a faint whiff of pandan tea."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปาดเหงื่อถอนหายใจเฮือกใหญ่) เกือบได้พกห้องหมายเลข 0 กลับไปเปิดสาขากรุงเทพฯ แล้วไหมล่ะหลาน!",
+            "en": "(wipes his brow sighing) Nearly opened a Bangkok franchise of Room Zero!"
+          },
+          "who": "gossip-uncle-kom",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "gossip-uncle-kom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มแหยๆ มองกระเป๋ากางเกงที่ว่างเปล่า) ขอโทษลุงคม... อย่างน้อยท่านก็รับกุญแจคืนไปแล้วนะ",
+            "en": "(checks empty pocket sheepishly) Sorry Uncle Kom... at least the house took its key back."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.beach-sunset"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "รีสอร์ต",
+        "en": "resort"
+      },
+      {
+        "th": "กุญแจ",
+        "en": "key"
+      },
+      {
+        "th": "หมายเลขศูนย์",
+        "en": "number zero"
+      },
+      {
+        "th": "ทะเล",
+        "en": "beach"
+      },
+      {
+        "th": "ตีสอง",
+        "en": "2 AM"
+      },
+      {
+        "th": "ชาใบเตย",
+        "en": "pandan tea"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หลอก",
+        "en": "scam"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "ฆ่า",
+        "en": "kill"
+      },
+      {
+        "th": "ตาย",
+        "en": "die"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "annual-seaside-vow": {
+      "th": "รับรู้ความรักของเพื่อน วางกุญแจหมายเลข 0 คืนอย่างเคารพ และรักษาสัญญากลับมาเจอกันทุกปี",
+      "en": "Honour Room Zero’s rule and keep the friends’ annual seaside reunion vow"
+    },
+    "blessed-sunrise-drive": {
+      "th": "คืนกุญแจอย่างสุภาพตามกฎเจ้าบ้านและเดินทางกลับพร้อมรุ่งสางอันอบอุ่น",
+      "en": "Return Key #0 respectfully at dawn and head home safely together"
+    },
+    "five-star-ghost-review": {
+      "th": "ทิ้งรีวิวห้าดาวให้เรือนไม้ผีใจดีจนกลายเป็นตำนานชาวเน็ต",
+      "en": "Leave a glowing five-star review for the kindly phantom inn"
+    },
+    "calm-ghost-captain": {
+      "th": "คุมสติได้ยอดเยี่ยมท่ามกลางเรือนไม้ลึกลับจนทั้งแก๊งสนุกสุดเหวี่ยง",
+      "en": "Stay ice-cool inside the phantom inn until everyone laughs off the chill"
+    },
+    "key-zero-to-bangkok": {
+      "th": "เผลอพกกุญแจห้อง 0 ติดกระเป๋าจนต้องเบรกรถวิ่งย้อนกลับไปคืน",
+      "en": "Accidentally take Key #0 onto the van and scramble back to return it"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-hospital-night-escape",
+    "line": {
+      "th": "กลับจากทริปทะเลลึกลับได้ไม่นาน คุณดันเข้าโรงพยาบาลแล้วแอบหนีลงมากินลูกชิ้นหน้าตึกตอนกลางคืน—โดยมีนางพยาบาลผีเดินคุมกายภาพบำบัดอยู่ข้างๆ",
+      "en": "Not long after the misty beach trip, you sneak out of a hospital ward at midnight for meatballs—escorted by a ghost nurse running walking therapy"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-jay",
+      "ask": {
+        "th": "ตอนแวะซื้อขนมที่ปั๊มน้ำมันเมื่อกี้ ทำไมรีบคว้ามือถือปิดหน้าจอเพจรีสอร์ตหนี",
+        "en": "Why did you snap your phone shut on the resort page back at the petrol station?"
+      },
+      "ideas": [
+        {
+          "th": "กลัวเพื่อนแอบดูเซอร์ไพรส์ห้องพัก",
+          "en": "hiding the surprise villa photos"
+        },
+        {
+          "th": "แบตมือถือเหลือน้อยต้องประหยัดไฟ",
+          "en": "saving low battery"
+        },
+        {
+          "th": "สัญญาณเน็ตแถวปั๊มมันหมุนติ้ว",
+          "en": "bad signal at the petrol station"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

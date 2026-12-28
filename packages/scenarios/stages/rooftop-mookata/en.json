@@ -1,0 +1,56 @@
+{
+  "title": "Rooftop Thai Barbecue",
+  "tagline": "Rom-com chaos and messy feelings",
+  "cast": {
+    "mind": {
+      "name": "Mind, Your Crush",
+      "criterion": "Heartbeats"
+    },
+    "guy": {
+      "name": "Guy, Mind's Ex",
+      "criterion": "Jealousy"
+    },
+    "palm": {
+      "name": "Palm, the Secret Filmer",
+      "criterion": "Slapstick"
+    }
+  },
+  "situations": {
+    "s1": "You are about to confess your love on the rooftop when the ex walks up to say hello",
+    "s2": "You forgot the anniversary, so you grabbed a sausage and a green tea from the corner shop as a surprise. The receipt says 3 minutes ago!",
+    "s3": "You sent a crush meme to the whole building's group chat, and now they ask you straight out: \"Do you mean me?\"",
+    "s4": "You skipped an important dinner with your partner for barbecue and games with friends, and your partner just walked past the window",
+    "s5": "Your partner asks, \"Remember where we took this photo?\" You have no idea, because you were busy playing a game",
+    "s6": "In the middle of the most romantic line of your life, you call your crush by your ex's name",
+    "s7": "A friend opens your phone and sees that you saved the person you are talking to as \"Backup Number 2\"!"
+  },
+  "words": {
+    "must": [
+      "barbecue",
+      "special offer",
+      "best friend",
+      "minimalist",
+      "limited edition",
+      "strong wind"
+    ],
+    "banned": ["like", "love", "partner", "forgot", "corner shop", "wrong person"]
+  },
+  "twists": [
+    {
+      "id": "rooftop-t1",
+      "text": "Palm just accidentally hit play at full volume on the secret clip from 5 minutes ago!"
+    },
+    {
+      "id": "rooftop-t2",
+      "text": "The waiter cheered, 'Welcome back! You were here with someone else yesterday too!'"
+    },
+    {
+      "id": "rooftop-t3",
+      "text": "A chat notification from 'Backup #2' just lit up your phone face-up on the table!"
+    },
+    {
+      "id": "rooftop-t4",
+      "text": "A corner-shop receipt with a 3-minute-old timestamp just fluttered right in front of Mind!"
+    }
+  ]
+}

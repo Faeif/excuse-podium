@@ -1,8 +1,14 @@
 # Design screens (Purist export)
 
-Source: Purist file `nSgh3a2g9BXGY7rS`, page "V2 · Sitcom Stage". Exported 2026-12-20 at 1200 px wide. Re-export after design changes.
+Source: Purist file `nSgh3a2g9BXGY7rS`, page "V2 · Sitcom Stage" + page "Flows" (unified 2-layer `EpisodeRunner` + `SceneFSM` diagram). Re-exported 2026-12-20 at 1200 px wide.
 
 Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the flow runs on the canvas.
+
+## § 0 Engine & Scenario Spec
+
+|  #  | Frame            | File                                                                         |
+| :-: | :--------------- | :--------------------------------------------------------------------------- |
+|  1  | Scenario Library | [screens/0-01-scenario-library.webp](screens/0-01-scenario-library.webp)     |
 
 ## § 1 Entry
 
@@ -45,6 +51,7 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 |  4  | Romcom Ending Yes | [screens/3-04-romcom-ending-yes.webp](screens/3-04-romcom-ending-yes.webp) |
 |  5  | Romcom Ending No  | [screens/3-05-romcom-ending-no.webp](screens/3-05-romcom-ending-no.webp)   |
 |  6  | Story Map         | [screens/3-06-story-map.webp](screens/3-06-story-map.webp)                 |
+|  7  | In-Game Phone DM  | [screens/3-07-in-game-phone-dm.webp](screens/3-07-in-game-phone-dm.webp)   |
 
 ## § 4 Group Web
 
@@ -72,7 +79,7 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 | 10  | Results              | [screens/5-10-results.webp](screens/5-10-results.webp)                       |
 | 11  | Ending Card          | [screens/5-11-ending-card.webp](screens/5-11-ending-card.webp)               |
 
-## § 6 Phone
+## § 6B Phone Hub, Solo, Story & Live (W2/W3)
 
 |  #  | Frame                   | File                                                                               |
 | :-: | :---------------------- | :--------------------------------------------------------------------------------- |
@@ -94,8 +101,9 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 | 16  | Phone · Create          | [screens/6-16-phone-create.webp](screens/6-16-phone-create.webp)                   |
 | 17  | Phone · My Episodes     | [screens/6-17-phone-my-episodes.webp](screens/6-17-phone-my-episodes.webp)         |
 | 18  | Phone · Settings        | [screens/6-18-phone-settings.webp](screens/6-18-phone-settings.webp)               |
+| 19  | Phone · In-Game DM      | [screens/6-19-phone-in-game-dm.webp](screens/6-19-phone-in-game-dm.webp)           |
 
-## § 7 Legacy Phone
+## § 6A Phone Party Core — Join, Sabotage, Record, Vote (W1 Demo)
 
 |  #  | Frame                | File                                                                             |
 | :-: | :------------------- | :------------------------------------------------------------------------------- |

@@ -1,0 +1,2350 @@
+{
+  "title": {
+    "th": "พยากรณ์อากาศรสปลาร้า",
+    "en": "Forecast: Extra Chilli"
+  },
+  "tagline": {
+    "th": "กราฟิกพยากรณ์อากาศสดหลุดเป็นออเดอร์ส้มตำกลางจอ แต่หมู่บ้านริมคลองกำลังจะเจอน้ำหลากคืนนี้",
+    "en": "Your live weather map turned into a som tam order—while a real flash flood heads for a riverside home"
+  },
+  "synopsis": {
+    "th": "ถ่ายทอดสดพยากรณ์อากาศ ไฟล์ออเดอร์ส้มตำหลุดขึ้นทับแผนที่เรดาร์ฝนเหนือโค้งคลองบางไทร—จุดเดียวกับบ้านแม่ของ บก.วิจิตรที่ไม่ยอมดูทีวีและกำลังเจอน้ำหลากคืนนี้",
+    "en": "Live evening weather: a papaya-salad order lands over the storm radar at Bang Sai bend—right where Editor Wijit’s TV-hating mum faces tonight’s flash flood."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "editor-wijit",
+      "name": {
+        "th": "บก.วิจิตร เนี้ยบทุกฟอนต์",
+        "en": "Editor Wijit"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "บรรณาธิการข่าวสุดเนี้ยบที่ยอมตายดีกว่าปล่อยตัวสะกดผิดขึ้นจอ",
+        "en": "Perfectionist news editor horrified by a single stray typo onstage"
+      },
+      "secret": {
+        "th": "แม่ของเขาอยู่ที่โค้งน้ำที่ฝนกำลังจะถล่มคืนนี้ แต่แม่ไม่ยอมเปิดทีวีดูข่าวลูกชายเลย",
+        "en": "His mother lives right at the flood bend and refuses to watch his TV channel"
+      }
+    },
+    {
+      "id": "tech-oat",
+      "name": {
+        "th": "โอ๊ต ฝ่ายกราฟิกสด",
+        "en": "Oat on Live Graphics"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หนุ่มกราฟิกตาปรือที่ทำงานข้ามคืนจนเผลอลากไฟล์สั่งข้าวลงหน้าจอเรดาร์ฝน",
+        "en": "Bleary-eyed graphics operator who dragged lunch notes straight onto the national radar"
+      },
+      "secret": {
+        "th": "จำพิกัดบ้านริมคลองแม่ บก. ได้แม่นเพราะเคยช่วยส่งของให้ทุกปี",
+        "en": "Knows the exact river-bend address of Wijit’s mum from past deliveries"
+      }
+    },
+    {
+      "id": "rival-ploy",
+      "name": {
+        "th": "พลอย ข่าวโซเชียล",
+        "en": "Ploy Social Desk"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "คู่แข่งช่วงข่าวโซเชียลที่คอยแคปหน้าจอหลุดไปโพสต์ปั่นเทรนด์ทันที",
+        "en": "Social-news rival ready to screenshot any live blunder for viral clicks"
+      },
+      "secret": {
+        "th": "มีกลุ่มไลน์ชุมชนโค้งน้ำริมคลองที่ส่งข่าวเตือนชาวบ้านไวกว่าทีวีสิบเท่า",
+        "en": "Runs a community chat covering that exact riverside district"
+      }
+    },
+    {
+      "id": "vendor-pa-lamai",
+      "name": {
+        "th": "ป้าละไม ส้มตำหน้าตึก",
+        "en": "Auntie Lamai Som Tam"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "แม่ค้าส้มตำเจ้าประจำหน้าสถานีที่เป็นเจ้าของลายมือออเดอร์บนจอเรดาร์",
+        "en": "Som tam legend outside the station whose order ticket is now national radar"
+      },
+      "secret": {
+        "th": "เป็นเพื่อนคุยทางวิทยุเอเอ็มกับแม่นวลทุกเย็นและส่งข้าวให้บ้านริมคลองประจำ",
+        "en": "Chats with Wijit’s mother on AM radio every evening"
+      }
+    },
+    {
+      "id": "mom-nuan",
+      "name": {
+        "th": "แม่นวล บ้านริมคลอง",
+        "en": "Mum Nuan by the Canal"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "คุณแม่วัยเจ็ดสิบของ บก.วิจิตร ฟังแต่วิทยุทรานซิสเตอร์และไม่ยอมรับสายลูกเวลาลูกดุ",
+        "en": "Wijit’s stubborn seventy-year-old mum who listens only to AM radio"
+      },
+      "secret": {
+        "th": "จริงๆ ภูมิใจในตัวลูกชายมากแต่แกล้งงอนเพราะลูกไม่ค่อยกลับมากินข้าว",
+        "en": "Deeply proud of Wijit, just miffed he works too late to visit for dinner"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "spin",
+      "label": {
+        "th": "พยากรณ์คนเนียนๆ",
+        "en": "People forecast"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อพลิกจอส้มตำให้กลายเป็นการพยากรณ์ชีวิตคนได้เนียนกริบ",
+        "en": "Rises when you turn the som tam radar into a witty human forecast"
+      }
+    },
+    {
+      "id": "flood",
+      "label": {
+        "th": "ส่งข่าวถึงแม่นวล",
+        "en": "Reaching Mum Nuan"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อช่วยส่งคำเตือนน้ำหลากให้ถึงบ้านริมคลองทันเวลา",
+        "en": "Rises when you get the real flood warning to Mum Nuan in time"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "som-tam-radar",
+      "name": {
+        "th": "เรดาร์ตำปูปลาร้า",
+        "en": "The Som Tam Radar"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเขียวหน้ากล้องสว่างจ้า คุณผายมือไปยังจอแผนที่ประเทศไทยด้านหลังอย่างสง่างาม—แต่แทนที่จะเป็นกลุ่มเมฆฝน สีแดงเข้มกลับเขียนตัวโตเต็มจอว่า 'ตำปูปลาร้า เผ็ดน้อย แคบหมู 2 ถุง โอ๊ตจ่าย'",
+            "en": "Studio lights glow. You sweep an arm proudly across the national weather map—only to see giant crimson radar text: 'PAPAYA SALAD, MILD, 2 PORK CRACKLINGS — OAT PAYS.'"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "alarm",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "19:30 น. · พยากรณ์อากาศสด",
+              "en": "7:30 PM · Live Weather"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กรีดร้องผ่านหูฟังอินเอียร์จนแทบแตก) โอ๊ต!! เอาตำปูปลาร้าออกจากภาคกลางเดี๋ยวนี้!! เดี๋ยวคนดูไม่รู้ว่าคืนนี้น้ำจะหลากเข้าโค้งคลองบางไทร!!",
+            "en": "(shrieks in your earpiece) OAT!! Take the papaya salad off Central Thailand NOW!! Flash flood hits Bang Sai bend tonight!!"
+          },
+          "who": "editor-wijit",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "through": "phone",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงง่วงๆ ลอดอินเอียร์) โทษครับ บก. เมาส์ค้าง... ลบออกไม่ได้อีกห้าสิบวิครับพี่ แถไปก่อนเลย!",
+            "en": "(groggy in earpiece) Sorry Boss, mouse froze... locked on screen fifty seconds! Improvise!"
+          },
+          "who": "tech-oat",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนหัวเราะแคปจอมือถืออยู่ข้างฉาก) โอ๊ย ทองคำแท้! โพสต์นี้ขึ้นอันดับหนึ่งแน่ 'พยากรณ์อากาศรสปลาร้า'!",
+            "en": "(giggling offstage, screenshotting) Pure gold! 'Fermented-Fish Forecast' is going number one!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            },
+            "moves": [
+              {
+                "who": "rival-ploy",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 65,
+                    "y": 0,
+                    "size": 106,
+                    "tilt": -3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มค้างหันกลับมาหาเลนส์กล้องตรงๆ) ...เอาล่ะ สวัสดีค่ำนี้ทุกบ้าน! สังเกตสัญลักษณ์พิเศษบนแผนที่ของเราคืนนี้ไหม!",
+            "en": "(freezes a bright smile straight into Camera One) ...Good evening Thailand! Spot our special symbol on tonight’s map?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตัวหนังสือ 'ตำปูปลาร้า เผ็ดน้อย' กระพริบอยู่เหนือโค้งคลองบางไทร คุณต้องอ่านพยากรณ์สดห้าสิบวินาที!",
+          "en": "'Mild Papaya Salad' blinks over Bang Sai bend. Fifty live seconds to fill!"
+        },
+        "options": [
+          {
+            "id": "forecast-chilli-rain",
+            "label": {
+              "th": "ดัชนีความแซ่บพายุฝน! โค้งบางไทรระดับ 'เผ็ดกลาง' น้ำขึ้นไว เก็บของขึ้นชั้นสองก่อนสี่ทุ่ม!",
+              "en": "Spice Storm Index! Bang Sai bend is 'Medium-Hot'—water rising, move things upstairs!"
+            },
+            "next": "fork-meme-wave",
+            "reply": {
+              "say": {
+                "th": "(เงียบอึ้งในหูฟังหนึ่งวิ) ...เฮ้ย ใช้ได้เลย! เล่าพิกัดโค้งคลองบางไทรให้ชัดกว่านี้อีกนิด!",
+                "en": "(stunned beat in earpiece) ...Actually brilliant! Repeat Bang Sai bend clearly!"
+              },
+              "who": "editor-wijit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3,
+              "flood": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "forecast-people",
+            "label": {
+              "th": "คืนนี้พยากรณ์คน! แม่ใครมีลูกชายขี้ลืมอยู่กรุงเทพฯ รีบเก็บของหนีน้ำที่คลองบางไทรนะ!",
+              "en": "Forecasting people tonight! Any mum with a busy Bangkok son—Bang Sai rises tonight!"
+            },
+            "next": "fork-canal-alert",
+            "reply": {
+              "say": {
+                "th": "(เสียงในหูฟังสั่นนิดๆ) ...เดี๋ยวนะ แม่ฉันไม่ได้ดูทีวีช่องนี้หรอก แต่พูดได้ตรงจุดมาก!",
+                "en": "(voice softens in earpiece) ...Mum never watches this channel, yet thank you!"
+              },
+              "who": "editor-wijit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "flood": 3,
+              "spin": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sponsor-lamai",
+            "label": {
+              "th": "ขอขอบคุณลมมรสุมจากครกป้าละไมหน้าสถานี! ฝนหนักระดับแคบหมูสองถุงแน่นอนคืนนี้!",
+              "en": "Monsoon data from Auntie Lamai’s mortar! Two-bag-pork-crackling downpour tonight!"
+            },
+            "next": "fork-meme-wave",
+            "reply": {
+              "say": {
+                "th": "(หลุดขำจนมือถือเกือบหล่น) บ้าไปแล้ว! ป้าละไมดังทั้งประเทศแน่คืนนี้!",
+                "en": "(nearly drops her phone laughing) Insane! Auntie Lamai’s famous nationwide tonight!"
+              },
+              "who": "rival-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4
+            },
+            "tone": "bluff"
+          }
+        ],
+        "say": {
+          "to": "editor-wijit",
+          "believed": {
+            "next": "fork-canal-alert",
+            "reply": {
+              "say": {
+                "th": "ตัดเข้าข่าวกีฬาแล้ว! รีบลงมาหลังฉากเดี๋ยวนี้ เรามีเรื่องด่วนที่คลองบางไทร!",
+                "en": "Cut to sports! Backstage now—we have a real emergency at Bang Sai!"
+              },
+              "who": "editor-wijit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "flood": 2,
+              "spin": 1
+            }
+          },
+          "doubted": {
+            "next": "fork-meme-wave",
+            "reply": {
+              "say": {
+                "th": "โอ๊ตดึงแผนที่กลับทันพอดี! ลงมาจากฉากก่อนที่ฝ่ายบริหารจะโทรมาด่าผม!",
+                "en": "Oat finally cleared the map! Get off set before management rings!"
+              },
+              "who": "editor-wijit",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "spin": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "somtam-slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "กระดาษออเดอร์ส้มตำโอ๊ต",
+            "en": "Oat’s papaya-salad slip"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลายมือป้าละไมเขียนด้านหลัง: 'ฝากบอกวิจิตรด้วย แม่นวลเปิดวิทยุเอเอ็มอยู่บ้านริมคลองคนเดียว ไม่ยอมรับสายลูกชาย'",
+            "en": "Note from Auntie Lamai on back: 'Tell Wijit—Mum Nuan’s alone by the canal listening to AM radio, ignoring his calls'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-meme-wave",
+      "name": {
+        "th": "เทรนด์ตำปูปลาร้าระเบิด",
+        "en": "Trending papaya salad"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "แค่สองนาทีหลังตัดเข้าข่าวกีฬา แฮชแท็ก #พยากรณ์อากาศรสปลาร้า พุ่งติดเทรนด์อันดับหนึ่งพร้อมภาพแคปหน้าจอของคุณชี้คำว่าแคบหมู",
+            "en": "Two minutes into sports, #SomTamWeather hits number one trending alongside screenshots of you pointing solemnly at pork cracklings."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูมือถือให้ดูทั้งขำทั้งทึ่ง) หกหมื่นรีโพสต์ในสองนาทีค่ะ! โอ๊ตทำลายสถิติเรตติ้งช่องด้วยออเดอร์มื้อเย็น!",
+            "en": "(waves her phone laughing) Sixty thousand reposts in two minutes! Oat broke channel ratings with dinner!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ซบหน้ากับโต๊ะคอนโซล) ผมควรดีใจหรือควรเขียนใบลาออกดีครับเนี่ย...",
+            "en": "(faceplants onto the desk) Do I celebrate or draft my resignation..."
+          },
+          "who": "tech-oat",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              },
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังไม่ต้องลาออกโอ๊ต ตอนนี้ บก.วิจิตรดูหน้าซีดแปลกๆ รีบไปดูแกหลังฉากก่อน!",
+            "en": "Hold the resignation, Oat—Wijit looks genuinely pale backstage, go check on him!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "rain-radar-prep"
+      }
+    },
+    {
+      "id": "fork-canal-alert",
+      "name": {
+        "th": "แผนที่น้ำเหนือตัวจริง",
+        "en": "The real flood chart"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "โอ๊ตสลับจอกลับมาเป็นเรดาร์กรมอุตุฯ ตัวจริง สีม่วงเข้มของมวลน้ำกำลังเคลื่อนตรงสู่โค้งคลองบางไทรอย่างรวดเร็ว",
+            "en": "Oat finally restores the real meteorological radar. Deep purple storm bands surge directly toward Bang Sai canal bend."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ดูจุดสีม่วงตรงโค้งน้ำนั่นสิครับพี่ นั่นคือหมู่บ้านริมคลองที่คุณแม่ บก. อยู่คนเดียวเลย",
+            "en": "Look at that purple bend—Editor Wijit’s mother lives right there alone."
+          },
+          "who": "tech-oat",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองเส้นระดับน้ำที่ขยับเร็วผิดปกติ) มิน่าล่ะ บก. ถึงเสียงสั่นตอนตะโกนในหูฟัง",
+            "en": "(studies the surging gauge) No wonder Wijit’s voice cracked in my earpiece."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบวางมือถือเดินมาสมทบ) เดี๋ยวฉันรีบตามไปดู บก. หลังฉากด้วยค่ะ เรื่องน้ำหลากเล่นไม่ได้",
+            "en": "(pockets her phone, stepping in) Coming backstage with you—flash floods aren’t a joke."
+          },
+          "who": "rival-ploy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              },
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "rain-radar-prep"
+      }
+    },
+    {
+      "id": "rain-radar-prep",
+      "name": {
+        "th": "โถงทางเดินหลังห้องข่าว",
+        "en": "Newsroom corridor"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงฝนเม็ดใหญ่เริ่มสาดกระทบกระจกชั้นสี่ของตึกข่าว ลมกระโชกแรงจนหน้าต่างสั่น ทุกคนรีบเดินตามคุณไปที่ห้องควบคุมหลังฉาก",
+            "en": "Heavy raindrops hammer fourth-floor newsroom glass as gusts rattle the frames. Everyone follows you toward backstage."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อกี้กรมอุตุฯ อัปเดตเพิ่มแล้วครับพี่ ฝนชุดนี้แรงกว่าที่คาดไว้สองเท่า โค้งบางไทรรับน้ำเต็มๆ แน่",
+            "en": "Weather bureau just doubled the forecast—Bang Sai bend takes the full surge."
+          },
+          "who": "tech-oat",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันปิดโหมดโพสต์แซวแล้วเปิดโหมดเตือนภัยชุมชนให้แล้วนะคะ รีบไปหา บก.วิจิตรกันเถอะ",
+            "en": "Meme mode off, emergency community alert mode on. Let’s find Wijit."
+          },
+          "who": "rival-ploy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              },
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้าวฉับๆ เปิดประตูหลังฉากเขียว) คืนนี้เราต้องส่งข่าวให้ถึงหูแม่นวลก่อนสี่ทุ่มให้ได้",
+            "en": "(pushes open the green-screen door) Tonight our warning reaches Mum Nuan before ten."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "studio-rush"
+      }
+    },
+    {
+      "id": "studio-rush",
+      "name": {
+        "th": "หลังจอเขียว",
+        "en": "Behind the green screen"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณก้าวลงจากฉากเขียว บก.วิจิตรยืนกดโทรศัพท์โทรหาเบอร์เดิมซ้ำรอบที่หกแต่ไม่มีคนรับ โอ๊ตวิ่งหอบคอมพิวเตอร์ตามมาด้วยสีหน้าสำนึกผิด",
+            "en": "Stepping off the green screen, you find Editor Wijit redialling the same unanswered number for the sixth time while Oat hugs his laptop guiltily."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "card": {
+              "th": "19:36 น. · หลังฉากข่าว",
+              "en": "7:36 PM · Backstage"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดวางสายอย่างหมดแรง ฟอร์มเนี้ยบหายเกลี้ยง) แม่ฉันไม่รับสายอีกแล้ว... แกยังงอนเรื่องเดือนก่อนที่ฉันมัวแต่แก้ฟอนต์ข่าวจนไม่ได้กลับไปกินข้าวเย็น",
+            "en": "(ends the call, perfectionist armour cracking) Mum won’t pick up... still hurt I missed dinner last month fixing news fonts."
+          },
+          "who": "editor-wijit",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรมอุตุฯ เพิ่งส่งแจ้งเตือนใหม่ครับ บก.! น้ำเหนือจะเข้าถึงโค้งคลองบางไทรตอนสี่ทุ่ม แม่นวลไม่ได้ดูทีวีแถมปิดเสียงมือถือด้วย!",
+            "en": "New weather alert, Boss! Flash runoff hits Bang Sai bend at 10 PM—and Mum Nuan ignores TV and silences her phone!"
+          },
+          "who": "tech-oat",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              },
+              {
+                "who": "editor-wijit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือมือถือเข้ามาสีหน้าจริงจังขึ้นทันที) หยุดล้อเรื่องส้มตำก่อนค่ะ! บ้านแม่ บก. อยู่โค้งบางไทรเหรอ ฉันมีกลุ่มไลน์ชุมชนแถวนั้นกับเบอร์ป้าละไมที่คุยกับแม่ บก. ทุกเย็นนะ",
+            "en": "(steps in dead serious) Forget the meme—your mum’s at Bang Sai bend? I have the local chat AND Auntie Lamai talks to her every evening!"
+          },
+          "who": "rival-ploy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกสองชั่วโมงน้ำจะเข้าโค้งคลองบางไทร และคุณต้องขึ้นจออ่านพยากรณ์รอบดึกอีกครั้งตอนสองทุ่ม",
+          "en": "Two hours till floodwater reaches Bang Sai bend, and your next weather hit airs at 8 PM."
+        },
+        "options": [
+          {
+            "id": "run-to-lamai",
+            "label": {
+              "th": "ลงไปหาป้าละไมหน้าตึกเดี๋ยวนี้! ให้ป้าช่วยต่อวิทยุชุมชนหรือส่งข่าวถึงแม่นวล!",
+              "en": "Sprint downstairs to Auntie Lamai—she knows Mum Nuan’s AM radio and neighbours!"
+            },
+            "next": "fork-lamai-cart",
+            "reply": {
+              "say": {
+                "th": "ไปด้วยครับ! ผมต้องไปจ่ายค่าตำปูปลาร้าที่ขึ้นจอเมื่อกี้ด้วย!",
+                "en": "Coming too—I still owe her for the televised papaya salad!"
+              },
+              "who": "tech-oat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "use-ploy-chat",
+            "label": {
+              "th": "ร่วมมือกับพลอยส่งพิกัดลงกลุ่มไลน์ชุมชนโค้งบางไทร แล้วให้เพื่อนบ้านเคาะประตูแม่นวล!",
+              "en": "Team up with Ploy’s riverside chat to send a neighbour straight to Mum Nuan’s door!"
+            },
+            "next": "fork-social-desk",
+            "reply": {
+              "say": {
+                "th": "จัดไปค่ะ! งานนี้ข่าวโซเชียลขอทำประโยชน์จริงสักครั้ง!",
+                "en": "On it! Social desk doing real good tonight!"
+              },
+              "who": "rival-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 3,
+              "spin": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "radio-simulcast",
+            "label": {
+              "th": "ให้ บก. ขอเชื่อมเสียงพยากรณ์รอบสองทุ่มออกคลื่นวิทยุเอเอ็มที่แม่นวลฟังประจำเลย!",
+              "en": "Have Wijit simulcast our 8 PM forecast straight onto Mum Nuan’s AM radio station!"
+            },
+            "next": "fork-lamai-cart",
+            "reply": {
+              "say": {
+                "th": "(ตาโตทันที) คลื่นเอเอ็มบางไทรเป็นเครือข่ายเดียวกับสถานีเรา! เชื่อมสัญญาณได้ในสิบนาที!",
+                "en": "(eyes lighting up) Bang Sai AM shares our relay! We can patch in ten minutes!"
+              },
+              "who": "editor-wijit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 4
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "rival-ploy",
+          "believed": {
+            "next": "fork-social-desk",
+            "reply": {
+              "say": {
+                "th": "ฉันส่งข้อความหาผู้ใหญ่บ้านโค้งบางไทรให้แล้วค่ะ รอเขาตอบในสองนาที!",
+                "en": "Messaged the Bang Sai village head—reply in two minutes!"
+              },
+              "who": "rival-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-lamai-cart",
+            "reply": {
+              "say": {
+                "th": "งั้นลงไปถามป้าละไมข้างล่างก่อนเลยค่ะ ป้ารู้ทางเข้าบ้านแม่ บก. ดีที่สุด!",
+                "en": "Check with Auntie Lamai downstairs—she knows Mum Nuan’s house best!"
+              },
+              "who": "rival-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "flood": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "wijit-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือ บก.วิจิตร",
+            "en": "Editor Wijit’s phone"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หน้าจอมีสายไม่ได้รับจาก 'แม่นวล' เมื่อเดือนก่อน 4 สาย และรูปพื้นหลังเป็นหม้อแกงส้มที่แม่ทำไว้ให้",
+            "en": "Four missed calls from 'Mum Nuan' last month; lockscreen is a pot of her sour curry"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-lamai-cart",
+      "name": {
+        "th": "รถเข็นส้มตำหน้าสถานี",
+        "en": "Lamai’s som tam cart"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนเริ่มโปรยปรายหน้าสถานีข่าว ป้าละไมกำลังตำพริกเสียงดังป๊อกๆ ข้างวิทยุทรานซิสเตอร์ที่เปิดคลื่นเอเอ็มบางไทรค้างไว้",
+            "en": "Rain drizzles outside the station. Auntie Lamai pounds chillies in her mortar beside a transistor radio tuned to Bang Sai AM."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "19:45 น. · หน้าสถานีข่าว",
+              "en": "7:45 PM · Outside the Station"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงยหน้ายิ้มกว้างถือสาก) โอ๊ย คนดังพยากรณ์ส้มตำลงมาเองเลยเหรอลูก! เมื่อกี้ลูกค้าโทรมาสั่ง 'ตำพยากรณ์อากาศ' ยี่สิบครกแล้ว!",
+            "en": "(grins lifting her pestle) The som-tam weather star in person! Twenty orders for 'Forecast Salad' already!"
+          },
+          "who": "vendor-pa-lamai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าละไม คืนนี้น้ำเหนือจะเข้าโค้งบางไทรสี่ทุ่ม แต่แม่นวลไม่ยอมเปิดทีวีและไม่รับสาย บก.วิจิตรเลย!",
+            "en": "Auntie Lamai, flood hits Bang Sai bend at ten—Mum Nuan won’t watch TV or answer Wijit!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางสากลงทันที สีหน้าเปลี่ยนเป็นห่วงใย) ตายจริง! แม่นวลเปิดวิทยุคลื่น 891 เอเอ็มฟังเพลงลูกกรุงอยู่ทุกคืน ถ้าเธอส่งเสียงออกคลื่นนั้น บอกรหัส 'แกงส้มชะอมไข่' แม่นวลหยุดฟังทันที!",
+            "en": "(sets pestle down, concerned) Listen—she plays 891 AM every night! Patch onto that station and mention 'cha-om sour curry'—she’ll freeze and listen!"
+          },
+          "who": "vendor-pa-lamai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "left"
+              },
+              {
+                "who": "tech-oat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าละไมยื่นถุงแคบหมูให้โอ๊ตพร้อมจดคลื่น 891 เอเอ็มให้คุณ",
+          "en": "Auntie Lamai hands Oat pork cracklings and writes down 891 AM."
+        },
+        "options": [
+          {
+            "id": "take-radio-code",
+            "label": {
+              "th": "รับรหัส 'แกงส้มชะอมไข่' ไปพูดกลางพยากรณ์รอบสองทุ่มพร้อมเชื่อมสัญญาณคลื่น 891!",
+              "en": "Take the 'cha-om curry' code straight to the 8 PM broadcast and patch 891 AM!"
+            },
+            "next": "am-patch",
+            "reply": {
+              "say": {
+                "th": "ฝากบอกไอ้วิจิตรด้วยนะว่าพยากรณ์เสร็จแล้วให้ขับรถไปรับแม่มากินข้าวซะ อย่ามัวห่วงแต่ฟอนต์!",
+                "en": "Tell Wijit to drive straight to his mum after wrap—forget the fonts!"
+              },
+              "who": "vendor-pa-lamai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "borrow-lamai-mortar",
+            "label": {
+              "th": "ขอยืมครกจำลองกับออเดอร์ป้าขึ้นไปทำพร็อพพยากรณ์คนรอบสองทุ่มให้คนจำทั้งประเทศเลย!",
+              "en": "Borrow your mortar-order theme for the 8 PM people forecast so nobody misses the alert!"
+            },
+            "next": "am-patch",
+            "reply": {
+              "say": {
+                "th": "เอาไปเลยลูก แต่อย่าทำสากป้าหักนะ พรุ่งนี้เช้าต้องใช้ทำมาหากิน!",
+                "en": "Take it, just don’t snap my pestle!"
+              },
+              "who": "vendor-pa-lamai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4,
+              "flood": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "send-lamai-rider",
+            "label": {
+              "th": "ให้ป้าช่วยโทรหาลูกชายป้าที่ขี่วินอยู่บางไทร แวะไปเคาะประตูบ้านแม่นวลด้วยอีกทาง!",
+              "en": "Have your son on motorbike taxi at Bang Sai knock on Mum Nuan’s door as backup!"
+            },
+            "next": "am-patch",
+            "reply": {
+              "say": {
+                "th": "ป้ากดโทรให้เดี๋ยวนี้เลย! สิบนาทีถึงหน้าบ้านแม่นวลแน่นอน!",
+                "en": "Calling him right now—at her porch in ten minutes!"
+              },
+              "who": "vendor-pa-lamai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 4
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lamai-mortar",
+          "asset": "prop.mortar",
+          "name": {
+            "th": "ครกส้มตำป้าละไม",
+            "en": "Auntie Lamai’s mortar"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้างครกมีวิทยุทรานซิสเตอร์เก่าเปิดคลื่น 891 เอเอ็มดังคลอเบาๆ",
+            "en": "Beside the clay mortar sits an old transistor humming softly on 891 AM"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "fork-social-desk",
+      "name": {
+        "th": "โต๊ะข่าวโซเชียล",
+        "en": "Social news desk"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าจอคอมพิวเตอร์ของพลอยเต็มไปด้วยมีม 'พยากรณ์ตำปูปลาร้า' แต่พลอยรีบสลับหน้าต่างไปที่กลุ่มไลน์ชุมชนโค้งบางไทรทันที",
+            "en": "Ploy’s monitor overflows with som-tam memes, yet she flips straight into the Bang Sai neighbourhood chat."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ใหญ่บ้านตอบแล้วค่ะ! บอกว่าบ้านแม่นวลเปิดไฟชั้นล่างกับเปิดวิทยุคลื่น 891 เอเอ็มอยู่ แต่แกไม่เชื่อข่าวลือในไลน์ ต้องได้ยินเสียงลูกชายหรือสถานีวิทยุเท่านั้น!",
+            "en": "Village head replied! Mum Nuan’s downstairs light and 891 AM radio are on, but she doesn’t trust chat rumours—only her radio or Wijit’s voice!"
+          },
+          "who": "rival-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนกำมือแน่นข้างโต๊ะพลอย) ...เดี๋ยวฉันสั่งช่างเสียงเชื่อมสัญญาณสดรอบสองทุ่มเข้าคลื่น 891 เอเอ็มเลย! แต่ฉันพูดไม่ออกหน้าไมค์แน่...",
+            "en": "(clenching fists by Ploy’s desk) ...I’ll patch our 8 PM live desk into 891 AM! Only—I’ll choke up if I talk to Mum on air..."
+          },
+          "who": "editor-wijit",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "left"
+              },
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บก.ไม่ต้องพูดคนเดียวหรอก เดี๋ยวฉันช่วยพยากรณ์ปูทางให้ แล้ว บก. ค่อยทักแม่เองดีไหม",
+            "en": "You don’t have to go solo, Boss—I’ll open the forecast and hand you the cue."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกห้านาทีจะถึงเวลาพยากรณ์อากาศรอบสองทุ่มและเชื่อมสัญญาณคลื่น 891 เอเอ็ม",
+          "en": "Five minutes to the 8 PM forecast simulcast on 891 AM."
+        },
+        "options": [
+          {
+            "id": "coach-wijit-live",
+            "label": {
+              "th": "ให้ บก. มายืนข้างจอเขียว บอกแม่ว่าเลิกห่วงฟอนต์แล้ว จะกลับไปกินแกงส้มคืนนี้!",
+              "en": "Stand beside me onstage and tell Mum you’re coming home for sour curry tonight!"
+            },
+            "next": "social-boost",
+            "reply": {
+              "say": {
+                "th": "(สูดหายใจลึก พยักหน้าตาแดงนิดๆ) ...ตกลง! เพื่อแม่ ฉันยอมเสียฟอร์มเนี้ยบสักคืนก็ได้",
+                "en": "(deep breath, eyes glistening) ...Deal. For Mum, I’ll drop the stiff armour tonight."
+              },
+              "who": "editor-wijit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "turn-meme-warning",
+            "label": {
+              "th": "ให้พลอยเปลี่ยนมีม 'พยากรณ์รสปลาร้า' เป็นแผนที่อพยพน้ำท่วมโค้งบางไทรแล้วแชร์ต่อให้ไว!",
+              "en": "Have Ploy turn the som-tam meme into a real Bang Sai flood-prep map and blast it viral!"
+            },
+            "next": "social-boost",
+            "reply": {
+              "say": {
+                "th": "ไอเดียโคตรปัง! คนดูมีมแสนคนจะได้ช่วยเตือนญาติริมคลองไปพร้อมกันเลย!",
+                "en": "Genius! A hundred thousand meme viewers warning riverside families at once!"
+              },
+              "who": "rival-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3,
+              "flood": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "test-am-audio",
+            "label": {
+              "th": "ให้โอ๊ตรีบเช็กสายเชื่อมคลื่น 891 เอเอ็มให้ชัดกริบ ห้ามส้มตำหลุดขึ้นจออีกรอบนะ!",
+              "en": "Have Oat double-check the 891 AM patch—zero stray salads on screen this time!"
+            },
+            "next": "social-boost",
+            "reply": {
+              "say": {
+                "th": "ปิดแท็บสั่งข้าวทิ้งหมดแล้วครับพี่! รอบนี้มีแต่เรดาร์ของจริงร้อยเปอร์เซ็นต์!",
+                "en": "Closed every food tab! Pure real radar this time!"
+              },
+              "who": "tech-oat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 2,
+              "spin": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "am-radio-dial",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "เครื่องรับสัญญาณ 891 เอเอ็ม",
+            "en": "891 AM relay tuner"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ไฟสีส้มติดสว่างพร้อมข้อความ 'เชื่อมสัญญาณโค้งคลองบางไทรแล้ว'",
+            "en": "Warm amber light reads: 'Connected to Bang Sai Canal Relay'"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "am-patch",
+      "name": {
+        "th": "ห้องคอนโทรลเชื่อมคลื่นเอเอ็ม",
+        "en": "Patching 891 AM"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "โอ๊ตวิ่งกลับมาเสียบสายเชื่อมสัญญาณคลื่น 891 เอเอ็มเข้ากับไมค์สตูดิโอ ไฟสีเขียวคำว่า RADIO ON ติดสว่างขึ้น",
+            "en": "Oat dashes back and patches 891 AM into your desk mic. The green RADIO ON indicator lights up."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เชื่อม 891 เอเอ็มเรียบร้อยครับพี่! ตอนนี้ทุกบ้านริมคลองบางไทรจะได้ยินเสียงพี่ชัดแจ๋วเลย!",
+            "en": "891 AM patched! Every transistor along Bang Sai canal hears you crystal clear!"
+          },
+          "who": "tech-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนข้างกล้องสีหน้าจริงจังกว่าทุกครั้ง) ฝากด้วยนะ... ขอให้แม่ฉันได้ยินทีเถอะ",
+            "en": "(beside Camera One, earnest) Counting on you... let Mum hear this."
+          },
+          "who": "editor-wijit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "right"
+              },
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะบ่า บก. เบาๆ) ได้ยินแน่นอน บก. ป้าละไมให้รหัสแกงส้มมาแล้ว",
+            "en": "(pats Wijit’s shoulder) She’ll hear it, Boss—Auntie Lamai gave us the sour-curry code."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "countdown-8pm"
+      }
+    },
+    {
+      "id": "social-boost",
+      "name": {
+        "th": "แฮชแท็กช่วยเตือนน้ำหลาก",
+        "en": "Hashtag flood alert"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ยอดแชร์แผนที่เตือนน้ำท่วมสไตล์ส้มตำของพลอยพุ่งทะลุห้าหมื่นในห้านาที เสียงสัญญาณนับถอยหลังเข้ารอบสองทุ่มดังขึ้น",
+            "en": "Ploy’s som-tam flood-alert map rockets past fifty thousand shares in five minutes as the 8 PM countdown chimes."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คลื่น 891 เอเอ็มเชื่อมพร้อมแล้วค่ะ! สาม สอง หนึ่ง เข้าช่วงพยากรณ์อากาศพิเศษเลย!",
+            "en": "891 AM is live! Three, two, one—special weather forecast!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดแว่นเช็ดเบาๆ) ขอบคุณทุกคนที่ช่วยกันขนาดนี้นะ... ทั้งที่เมื่อกี้ผมเพิ่งดุพวกคุณไปแท้ๆ",
+            "en": "(wipes his glasses quietly) Thank you all for rallying like this... after I snapped at everyone."
+          },
+          "who": "editor-wijit",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "left"
+              },
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดหายใจลึกมองเลนส์กล้อง) เอาล่ะ แม่นวล... ขอให้กำลังเปิดวิทยุอยู่ข้างโต๊ะข้าวนะ",
+            "en": "(deep breath into Camera One) Alright Mum Nuan... hope that radio’s on."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "countdown-8pm"
+      }
+    },
+    {
+      "id": "countdown-8pm",
+      "name": {
+        "th": "สิบวินาทีก่อนสองทุ่ม",
+        "en": "Ten seconds to eight"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "เข็มนาฬิกาสตูดิโอแตะ 19:59:50 สายสัญญาณวิทยุ 891 เอเอ็มส่งเสียงฮัมเบาๆ พร้อมเชื่อมกรุงเทพฯ เข้ากับบ้านไม้ริมคลองบางไทร",
+            "en": "The studio clock ticks 7:59:50. The 891 AM relay hums warm, linking Bangkok straight to a wooden porch along Bang Sai canal."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูนิ้วนับถอยหลังหลังกระจกคอนโทรล) ห้า สี่ สาม... เรดาร์สะอาดกริบไม่มีส้มตำแล้วครับพี่!",
+            "en": "(counts down behind glass) Five, four, three... radar spotless, zero papaya salad!"
+          },
+          "who": "tech-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งเสียงเชียร์ผ่านหน้าต่างชั้นล่างที่เปิดแง้ม) สู้ๆ นะลูก! แม่นวลเปิดวิทยุเสียงดังลั่นคลองอยู่แน่!",
+            "en": "(cheers from below) Go get ’em—Mum Nuan has her radio cranked loud!"
+          },
+          "who": "vendor-pa-lamai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนจับกรอบประตูห้องข่าวเสียงแผ่วลง) คืนนี้ไม่ว่าเรตติ้งจะเป็นยังไง ขอแค่บ้านริมคลองแม่ผมปลอดภัยก็พอแล้วครับ",
+            "en": "(grips the studio doorframe softly) Ratings don’t matter tonight—only that Mum’s porch stays dry."
+          },
+          "who": "editor-wijit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มให้ บก. ก่อนหันหน้าเข้ากล้องหลัก) เดี๋ยวฉันส่งข่าวให้ถึงเตาแกงส้มของแม่นวลเอง บก.",
+            "en": "(smiles at Wijit before facing Camera One) I’ll get the message straight to her sour-curry stove, Boss."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "eight-pm-live"
+      }
+    },
+    {
+      "id": "eight-pm-live",
+      "name": {
+        "th": "พยากรณ์คน · 20:00 น.",
+        "en": "Forecasting People · 8:00 PM"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดง ON AIR และไฟเขียว RADIO 891 AM สว่างขึ้นพร้อมกัน ด้านหลังคุณคือแผนที่โค้งคลองบางไทรตัวจริงเสียงจริง—และอีกฟากหนึ่งของคลื่น แม่นวลกำลังนั่งปอกมะละกออยู่ข้างวิทยุทรานซิสเตอร์",
+            "en": "Both ON AIR and RADIO 891 AM glow together. Behind you maps the real Bang Sai canal bend—and across the airwaves, Mum Nuan pauses beside her transistor radio."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "rain",
+            "music": "lullaby",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "20:00 น. · ทีวี + วิทยุ 891 เอเอ็ม",
+              "en": "8:00 PM · TV + 891 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงวิทยุซ่าๆ จากบ้านริมคลอง) ...เอ๊ะ วันนี้สถานีวิทยุมีเสียงใครมาพยากรณ์อากาศแปลกๆ ล่ะเนี่ย",
+            "en": "(through canal-side static) ...Wait, who’s doing weather on my luk-krung station?"
+          },
+          "who": "mom-nuan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนเข้ารายการยังบอกโอ๊ตว่า \"{lie}\" อยู่เลยนะคะ แต่ตอนนี้ทั้งตำปูปลาร้าขึ้นจอเรดาร์ไปแล้ว!",
+            "en": "Before air you told Oat \"{lie}\", and now papaya salad owns the national radar!"
+          },
+          "who": "rival-ploy",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งสัญญาณมือข้างกล้อง) พูดเลยครับ... เหลือเวลาหนึ่งนาทีเต็ม!",
+            "en": "(cues you off-camera) You’re live... one full minute!"
+          },
+          "who": "editor-wijit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบในหูฟัง) คนดูทีวีสามแสนกับคนฟังวิทยุโค้งบางไทรรอฟังอยู่ครับพี่!",
+            "en": "(whispers in earpiece) Three hundred thousand on TV plus every radio in Bang Sai!"
+          },
+          "who": "tech-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณกำลังออกอากาศทั้งทีวีและคลื่นวิทยุ 891 เอเอ็มที่แม่นวลเปิดอยู่ คุณจะพยากรณ์คืนนี้ยังไง",
+          "en": "Live on TV and Mum Nuan’s 891 AM radio. Deliver tonight’s forecast."
+        },
+        "options": [
+          {
+            "id": "forecast-sour-curry",
+            "label": {
+              "th": "ด่วนถึงแม่นวลริมคลองบางไทร: น้ำหลากสี่ทุ่ม เก็บของขึ้นชั้นสอง ลูกชายกำลังกลับไปกินแกงส้ม!",
+              "en": "Urgent for Mum Nuan at Bang Sai: flood at ten, go upstairs—your son’s coming for curry!"
+            },
+            "next": "after-rain",
+            "reply": {
+              "say": {
+                "th": "(เสียงโทรเข้าสายด่วนสตูดิโอดังทันที) ฮัลโหล! บอกตาวิจิตรด้วยนะว่าแม่ยกของขึ้นชั้นสองแล้ว แล้วแกงส้มยังอุ่นอยู่บนเตา!",
+                "en": "(hotline rings instantly) Hello! Tell Wijit everything’s upstairs—and the sour curry’s still warm on the stove!"
+              },
+              "who": "mom-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "flood",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "forecast-honest-canal",
+            "label": {
+              "th": "ขอโทษเรื่องหน้าจอส้มตำ แต่สี่ทุ่มน้ำเข้าโค้งบางไทร ชาวบ้านริมคลองรีบยกปลั๊กขึ้นสูง!",
+              "en": "Sorry for the som tam slip—flash flood hits Bang Sai at ten, lift power strips high!"
+            },
+            "next": "after-rain",
+            "reply": {
+              "say": {
+                "th": "(มือถือ บก. สั่นขึ้นชื่อ 'แม่นวล') แม่โทรกลับมาแล้ว!! แกบอกได้ยินทางวิทยุแล้วกำลังเก็บของขึ้นชั้นสอง!",
+                "en": "(Wijit’s phone buzzes 'Mum Nuan') She called back!! Heard it on radio and moving upstairs!"
+              },
+              "who": "editor-wijit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "forecast-spicy-scale",
+            "label": {
+              "th": "ดัชนีส้มตำ! โค้งบางไทรระดับ 'เผ็ดสุดขีดไม่ใส่ถั่ว' น้ำมาสี่ทุ่ม พกร่มและแคบหมูด้วย!",
+              "en": "Som Tam Index! Bang Sai hits 'Max-Chilli'—water at ten; city folks pack umbrellas!"
+            },
+            "next": "after-rain",
+            "reply": {
+              "say": {
+                "th": "(โทรเข้ามาในรายการหัวเราะลั่น) ป้าละไมยืนยันเองจ้า แม่นวลได้ยินชัดทั้งซอยแล้ว!",
+                "en": "(calls in laughing) Auntie Lamai confirming—Mum Nuan and the whole alley heard you loud and clear!"
+              },
+              "who": "vendor-pa-lamai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "read-dry-table",
+            "label": {
+              "th": "ความกดอากาศต่ำแผ่ปกคลุมภาคกลาง ร้อยละเจ็ดสิบ ลมตะวันตกเฉียงใต้สิบห้าน็อต สวัสดี!",
+              "en": "Low-pressure trough covers seventy percent of central plains, winds fifteen knots!"
+            },
+            "next": "after-rain",
+            "reply": {
+              "say": {
+                "th": "(ถอนหายใจในหูฟัง) พี่อ่านเป็นทางการเกิน แม่นวลนึกว่ารายการราชการปิดวิทยุหนีไปแล้วมั้งครับ...",
+                "en": "(sighs in earpiece) Way too dry—Mum Nuan probably switched stations..."
+              },
+              "who": "tech-oat",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "flood": -3,
+              "spin": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "editor-wijit",
+          "believed": {
+            "next": "after-rain",
+            "reply": {
+              "say": {
+                "th": "ปิดรายการครับ! ขอบคุณจากใจจริงทุกคน คืนนี้ผมขอลางานเร็วหนึ่งวันนะ!",
+                "en": "That’s a wrap! Thank you from the bottom of my heart—taking tonight off early!"
+              },
+              "who": "editor-wijit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "flood": 2,
+              "spin": 2
+            }
+          },
+          "doubted": {
+            "next": "after-rain",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณทีมงานทุกคนครับ เดี๋ยวผมรีบโทรเช็กผู้ใหญ่บ้านบางไทรอีกทีเลย!",
+                "en": "Thanks crew—calling Bang Sai village head right now to double-check!"
+              },
+              "who": "editor-wijit",
+              "pose": "neutral"
+            },
+            "change": {
+              "spin": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "radar-clicker",
+          "asset": "prop.microphone",
+          "name": {
+            "th": "ไมค์พยากรณ์อากาศ",
+            "en": "Weather-desk microphone"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "โอ๊ตติดโพสต์อิตสีเหลืองไว้ใต้ไมค์ว่า 'ขอบคุณที่ไม่โกรธเรื่องส้มตำครับพี่'",
+            "en": "Yellow sticky note from Oat: 'Thanks for saving me from the som tam disaster'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "after-rain",
+      "name": {
+        "th": "ฝนซาหน้าสถานี",
+        "en": "Rain eases outside"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "สามทุ่มตรง ฝนหน้าสถานีเริ่มซาลงเป็นละอองบางๆ ป้าละไมเก็บครกเสร็จพอดีแล้วหิ้วถุงส้มตำมาแจกทีมข่าวทั้งห้อง",
+            "en": "Nine PM. Rain eases to a soft mist as Auntie Lamai packs her mortar and brings fresh papaya salad for the crew."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ใหญ่บ้านส่งรูปมาแล้วค่ะ บ้านริมคลองยกของขึ้นชั้นสองทันทุกหลังเลย!",
+            "en": "Village head sent photos—every riverside house got its things upstairs in time!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวหน้าผมจะแยกโฟลเดอร์ข้าวกลางวันกับโฟลเดอร์เรดาร์คนละไดรฟ์เลยครับ!",
+            "en": "Next time lunch orders live on a completely separate hard drive!"
+          },
+          "who": "tech-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              },
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตักตำไทยแจกทุกคนคนละจาน) กินร้อนๆ กันก่อนลูก คืนนี้ครกป้าช่วยชาวบ้านได้ตั้งทั้งคลองเลยนะเนี่ย!",
+            "en": "(dishes out fresh plates) Eat up, everyone—turns out my mortar helped a whole canal tonight!"
+          },
+          "who": "vendor-pa-lamai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตักแคบหมูเคี้ยวกร้วมอย่างโล่งใจ) พยากรณ์อากาศคืนนี้... ฟ้าโปร่งร้อยเปอร์เซ็นต์แล้วล่ะ",
+            "en": "(crunches pork crackling in relief) Tonight’s final forecast... clear skies at last."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "canal-morning"
+      }
+    },
+    {
+      "id": "canal-morning",
+      "name": {
+        "th": "แสงไฟโค้งคลองบางไทร",
+        "en": "Lights over Bang Sai canal"
+      },
+      "backdrop": "backdrop.flooded-street",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่ทุ่มตรง ระดับน้ำในคลองบางไทรเอ่อล้นตลิ่งตามคาด แต่ชั้นสองของบ้านไม้ริมคลองทุกหลังเปิดไฟสว่างอบอุ่นและปลอดภัยดี",
+            "en": "Ten PM sharp. Bang Sai canal crests right on schedule, yet every upstairs window along the bend glows warm and dry."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเสียงจากริมคลองพร้อมเสียงวิทยุคลอเบาๆ) ถึงบ้านแม่ปลอดภัยแล้วครับ ทุกคนในสถานีข่าวกลับไปพักผ่อนได้เต็มที่เลยนะ",
+            "en": "(voice note from the canal, radio humming behind) Made it to Mum’s safe and dry—everyone at the desk, get some rest."
+          },
+          "who": "editor-wijit",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บวิทยุทรานซิสเตอร์ลงตะกร้าหน้ารถ) พรุ่งนี้เช้าค่อยเจอกันใหม่นะลูก เดี๋ยวป้าแถมแคบหมูให้ทั้งแผนกเลย!",
+            "en": "(tucks her radio into the cart basket) See you tomorrow morning—free pork cracklings for the whole floor!"
+          },
+          "who": "vendor-pa-lamai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สัญญาครับป้า พรุ่งนี้ผมจะสั่งส้มตำบนกระดาษจริง ไม่พิมพ์ใส่โปรแกรมพยากรณ์อากาศอีกแล้ว!",
+            "en": "Promise Auntie—paper lunch tickets only from now on, zero radar hijacks!"
+          },
+          "who": "tech-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              },
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มพลางเปิดมือถือให้ทุกคนดูข้อความขอบคุณจากชาวบ้านริมคลอง) ดูสิคะ ชาวบ้านบางไทรส่งรูปขนของขึ้นชั้นสองปลอดภัยมาขอบคุณช่องเราเต็มเลย!",
+            "en": "(shows grateful riverside photos on her phone) Look—Bang Sai families sent photos thanking the channel for getting everything upstairs dry!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองท้องฟ้าหลังฝนที่เริ่มมีดาวโผล่ทีละดวง) จากออเดอร์ส้มตำหลุดจอ กลายเป็นคืนพยากรณ์อากาศที่คุ้มค่าที่สุดเลย",
+            "en": "(watches stars break through clearing clouds) From a stray papaya-salad ticket to the best weather report ever."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "editor-wijit",
+    "backdrop": "backdrop.news-studio"
+  },
+  "endings": [
+    {
+      "id": "sour-curry-night",
+      "title": {
+        "th": "แกงส้มชะอมไข่ที่ชั้นสอง",
+        "en": "Sour Curry on the Second Floor"
+      },
+      "text": {
+        "th": "สี่ทุ่มตรงน้ำหลากเข้าโค้งคลองบางไทรตามคาด แต่บ้านแม่นวลเก็บของขึ้นชั้นสองปลอดภัยทุกชิ้น—แถม บก.วิจิตรขับรถไปถึงก่อนน้ำขึ้นพอดี เช้าวันรุ่งขึ้น บก. ส่งรูปตัวเองนั่งกินแกงส้มชะอมไข่กับแม่นวลพร้อมวิทยุทรานซิสเตอร์ข้างชาม ลงท้ายข้อความว่า 'แม่บอกให้นักพยากรณ์อากาศแวะมากินข้าวด้วยสัปดาห์หน้า'",
+        "en": "Floodwaters reach Bang Sai right at ten, yet everything in Mum Nuan’s house sits dry upstairs—with Editor Wijit already at her table. Next morning he sends a photo of sour curry beside the transistor radio: 'Mum says bring the weather forecaster to dinner next week.'"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ส่งเสียงผ่านวิดีโอคอลกับหม้อแกงส้ม) ขอบใจมากนะลูก พยากรณ์อากาศแม่นกว่ากรมอุตุฯ อีก โดยเฉพาะเรื่องลูกชายจะกลับบ้าน!",
+            "en": "(video-calling over sour curry) Thank you, dear—more accurate than the weather bureau, especially predicting my son coming home!"
+          },
+          "who": "mom-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mom-nuan",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเก้อแต่มีความสุขที่สุด) พรุ่งนี้ฟอนต์ข่าวผิดสักตัวผมก็ยอมแล้วครับ",
+            "en": "(sheepish, beaming) Even a typo on tomorrow’s ticker wouldn’t bother me now."
+          },
+          "who": "editor-wijit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["forecast-sour-curry"]
+      },
+      "backdrop": "backdrop.flooded-street"
+    },
+    {
+      "id": "canal-safe-broadcast",
+      "title": {
+        "th": "พยากรณ์ที่ช่วยคนได้จริง",
+        "en": "The Forecast That Kept Everyone Dry"
+      },
+      "text": {
+        "th": "คำเตือนตรงไปตรงมาทั้งทางทีวีและวิทยุ 891 เอเอ็มช่วยให้ชาวบ้านโค้งคลองบางไทรกว่าสี่สิบหลังขนของหนีน้ำทันเวลา แม่นวลโทรหา บก.วิจิตรในรอบเดือน ช่องข่าวได้รับคำชมล้นหลาม และสถานีบรรจุการเชื่อมสัญญาณวิทยุชุมชนเป็นมาตรฐานทุกคืนฝนหนัก",
+        "en": "Your clear dual TV-and-AM warning helps forty riverside homes lift belongings before the surge. Mum Nuan calls Wijit for the first time in a month, and the network makes community radio patches permanent on storm nights."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "นี่คือคืนที่เรารู้ว่างานข่าวมีไว้ทำไมครับ ขอบคุณทุกคนจริงๆ",
+            "en": "Nights like this remind us why newsrooms exist. Thank you all."
+          },
+          "who": "editor-wijit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "left"
+              },
+              {
+                "who": "rival-ploy",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โพสต์เตือนภัยชุมชนแชร์ไปสองแสนครั้งเลยค่ะ ภูมิใจสุดๆ!",
+            "en": "Two hundred thousand shares on our community alert—so proud!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["forecast-honest-canal"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "som-tam-weather-star",
+      "title": {
+        "th": "ดัชนีส้มตำแห่งชาติ",
+        "en": "The National Som Tam Index"
+      },
+      "text": {
+        "th": "ระบบวัดความแรงฝนแบบ 'เผ็ดน้อย / เผ็ดกลาง / เผ็ดสุดขีดไม่ใส่ถั่ว' ฮิตระเบิดจนผู้ชมเข้าใจง่ายกว่าคำว่ามิลลิเมตรน้ำฝนสิบเท่า ร้านป้าละไมหน้าสถานีคิวยาวจนต้องแจกบัตรคิว และโอ๊ตได้เลื่อนขั้นเป็นฝ่ายสร้างสรรค์กราฟิกอาหารประจำช่อง",
+        "en": "Rating rainstorms from 'Mild' to 'Max-Chilli No Peanuts' proves ten times clearer than millimetre charts. Auntie Lamai’s cart gets a ticket queue, and Oat gets promoted to Lead Food-Infographics Designer."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "พรุ่งนี้ฝนจะตกกี่ครกลูก ป้าจะได้ทอดแคบหมูเผื่อไว้!",
+            "en": "How many mortars of rain tomorrow, kid? Need to know how much crackling to fry!"
+          },
+          "who": "vendor-pa-lamai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "vendor-pa-lamai",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมทำไอคอนพริกขี้หนูสามเม็ดสำหรับพายุเข้าเรียบร้อยแล้วครับ!",
+            "en": "Already animated a three-chilli cyclone icon!"
+          },
+          "who": "tech-oat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-oat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["forecast-spicy-scale"]
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "people-forecaster",
+      "title": {
+        "th": "นักพยากรณ์หัวใจคน",
+        "en": "Forecaster of Human Weather"
+      },
+      "text": {
+        "th": "คลิปพยากรณ์ชีวิตคนแทนพยากรณ์เมฆของคุณโดนใจคนทำงานจนสถานีเปิดช่วงพิเศษให้วันละห้านาที พลอยเลิกแกล้งแคปจอหลุดแล้วมาช่วยหาเรื่องอบอุ่นส่งเข้าสคริปต์ทุกวัน ส่วนแม่นวลยอมเปิดทีวีดูช่องลูกชายอีกครั้งเป็นครั้งแรกในรอบปี",
+        "en": "Forecasting human moods instead of pressure troughs wins you a daily five-minute slot. Ploy feeds you heartwarming neighbourhood tips instead of memes, and Mum Nuan finally switches the TV back on."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้ชมส่งคำขอเข้ามาเต็มเลยค่ะ อยากให้คุณพยากรณ์ว่าพรุ่งนี้แฟนเก่าจะทักมาไหม!",
+            "en": "Viewers are flooding in—asking if their ex will text tomorrow!"
+          },
+          "who": "rival-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "rival-ploy",
+                "spot": "left"
+              },
+              {
+                "who": "editor-wijit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอแค่ไม่เอาส้มตำทับภาคกลางอีกผมก็อนุญาตทุกอย่างครับ",
+            "en": "Anything goes—just keep papaya salad off Central Thailand."
+          },
+          "who": "editor-wijit",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "spin",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.news-studio"
+    },
+    {
+      "id": "dry-knots-snooze",
+      "title": {
+        "th": "ลมตะวันตกเฉียงใต้สิบห้าน็อต",
+        "en": "Fifteen Knots Southwest"
+      },
+      "text": {
+        "th": "คุณอ่านพยากรณ์แบบทางการเป๊ะจนแม่นวลกดปิดวิทยุไปนอนตั้งแต่ประโยคแรก โชคดีที่ลูกชายป้าละไมขี่มอเตอร์ไซค์ไปเคาะประตูเตือนทันก่อนน้ำเข้าชั้นล่าง เช้าวันรุ่งขึ้น บก.วิจิตรยื่นตำราการสื่อสารให้คุณอ่านพร้อมบอกว่า 'คราวหน้าพยากรณ์ให้เหมือนคุยกับแม่หน่อยนะ'",
+        "en": "Your textbook fifteen-knot forecast puts Mum Nuan straight to sleep—luckily Auntie Lamai’s son still knocked on her door in time. Next morning Wijit hands you a plain-language guide: 'Next time, talk like you’re warning your own mum.'"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นใบสคริปต์ภาษาชาวบ้านให้) สิบห้าน็อตแม่ผมไม่รู้หรอกครับ แต่ถ้าบอกว่า 'ฝนแรงเท่าส้มตำเผ็ดจัด' แกรู้ทันที",
+            "en": "(hands you a plain-language sheet) Mum doesn’t know knots—she knows 'extra-spicy downpour.'"
+          },
+          "who": "editor-wijit",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "editor-wijit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้ารับสคริปต์) รับทราบ บก.! พรุ่งนี้จะพยากรณ์ให้ถึงบ้านเลย!",
+            "en": "(takes the sheet) Copy that, Boss! Tomorrow every riverside porch hears it!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.news-studio"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ส้มตำ",
+        "en": "som tam"
+      },
+      {
+        "th": "พยากรณ์",
+        "en": "forecast"
+      },
+      {
+        "th": "น้ำหลาก",
+        "en": "flood"
+      },
+      {
+        "th": "วิทยุ",
+        "en": "radio"
+      },
+      {
+        "th": "บางไทร",
+        "en": "Bang Sai"
+      },
+      {
+        "th": "แกงส้ม",
+        "en": "sour curry"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "ไล่ออก",
+        "en": "fired"
+      },
+      {
+        "th": "เจ๊ง",
+        "en": "ruined"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "sour-curry-night": {
+      "th": "ส่งสัญญาณคลื่น 891 เอเอ็มและพยากรณ์รหัสแกงส้มชะอมไข่จนถึงหูแม่นวล",
+      "en": "Patch into 891 AM and broadcast the sour-curry message straight to Mum Nuan"
+    },
+    "canal-safe-broadcast": {
+      "th": "ใช้เวลาออกอากาศเตือนน้ำหลากอย่างชัดเจนจนทุกบ้านริมคลองปลอดภัย",
+      "en": "Deliver a crystal-clear flood warning across TV and AM radio"
+    },
+    "som-tam-weather-star": {
+      "th": "เปลี่ยนความผิดพลาดออเดอร์ส้มตำให้กลายเป็นระบบพยากรณ์อากาศสุดฮิต",
+      "en": "Turn the som tam glitch into Thailand’s favourite storm-rating scale"
+    },
+    "people-forecaster": {
+      "th": "เอาตัวรอดกลางจอสดด้วยมุกพยากรณ์คนจนผู้ชมติดใจ",
+      "en": "Save the live map with witty human forecasts viewers adore"
+    },
+    "dry-knots-snooze": {
+      "th": "อ่านพยากรณ์ศัพท์วิชาการแห้งๆ จนคนริมคลองไม่เข้าใจคำเตือน",
+      "en": "Read stiff technical jargon that sails past everyone by the canal"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-flood-wfh-hero",
+    "line": {
+      "th": "พยากรณ์ฝนจบคืนเดียว เช้ารุ่งขึ้นน้ำก็ท่วมหน้าซอยบ้านคุณเอง แถมรูปคุณแบกถุงมาม่าลุยน้ำดันกลายเป็นข่าวฮีโร่ออฟฟิศ",
+      "en": "One night after the forecast, floodwater reaches your own street—turning a quick noodle run into viral office heroism"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "tech-oat",
+      "ask": {
+        "th": "เมื่อเย็นเห็นเดินออกไปหน้าตึกตอนฝนตั้งเค้า แวะไปทำอะไรมา",
+        "en": "Saw you duck outside before the rain clouds hit. Where did you run off to?"
+      },
+      "ideas": [
+        {
+          "th": "เช็กทิศทางลมด้วยตัวเอง",
+          "en": "checking wind direction personally"
+        },
+        {
+          "th": "ไปซื้อร่มมาเตรียมออกอากาศ",
+          "en": "buying an umbrella for the show"
+        },
+        {
+          "th": "แอบไปดมกลิ่นส้มตำป้าละไม",
+          "en": "sniffing Auntie Lamai’s som tam"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

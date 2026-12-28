@@ -1,0 +1,570 @@
+{
+  "id": "mystery-missing-cake",
+  "genre": "mystery",
+  "title": "ใครกินเค้กท่านประธาน",
+  "hook": "เค้กวันเกิดประธานหายไปครึ่งก้อน และที่มุมปากคุณมีครีม",
+  "premise": "งานเลี้ยงโรงแรม ไฟดับสิบวินาที พอไฟมาเค้กหายไปครึ่ง ประตูล็อกแล้ว นักสืบโรงแรมให้เวลาทุกคนพิสูจน์ตัวเอง",
+  "you": {
+    "name": "โอม",
+    "role": "พนักงานจัดเลี้ยงวันแรก",
+    "goal": "หาคนกินเค้กก่อนถูกไล่ออกในวันแรก"
+  },
+  "cast": [
+    {
+      "id": "det",
+      "name": "สารวัตรปู",
+      "relation": "นักสืบโรงแรม",
+      "want": "ปิดคดีแรกในรอบแปดปี",
+      "secret": "กลัวความมืด ตอนไฟดับหลับตาแน่น",
+      "bond": 0,
+      "portrait": "cast.dorm-night.somjeed.neutral"
+    },
+    {
+      "id": "chef",
+      "name": "เชฟมาร์ค",
+      "relation": "เชฟขนมหวาน",
+      "want": "ปกป้องชื่อเสียงของเค้ก",
+      "secret": "เค้กครึ่งนั้นทำจากโฟม",
+      "bond": 0,
+      "portrait": "cast.dorm-night.ton.neutral"
+    },
+    {
+      "id": "nui",
+      "name": "คุณนุ้ย",
+      "relation": "เลขาท่านประธาน",
+      "want": "ให้งานจบก่อนสามทุ่ม",
+      "secret": "ท่านประธานแพ้นม และเธอเพิ่งนึกได้",
+      "bond": 0,
+      "portrait": "character.shark-legal"
+    }
+  ],
+  "places": [
+    {
+      "id": "ball",
+      "name": "ห้องจัดเลี้ยง",
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "kitchen",
+      "name": "ครัวโรงแรม",
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "question",
+      "name": "ห้องสอบสวนชั่วคราว",
+      "backdrop": "backdrop.interrogation-room"
+    }
+  ],
+  "clues": [
+    {
+      "id": "foam",
+      "text": "เศษโฟมสีขาวทาครีมในถังขยะครัว"
+    },
+    {
+      "id": "allergy",
+      "text": "บัตรแพ้อาหารของประธาน แพ้นมวัว"
+    },
+    {
+      "id": "fuse",
+      "text": "สวิตช์ไฟถูกสับลงด้วยมือ มีรอยครีมติดอยู่"
+    },
+    {
+      "id": "note",
+      "text": "กระดาษโน้ตลายมือคุณนุ้ย เขียนว่า สิบวินาทีพอ"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "who": "det",
+          "say": "ห้ามใครออก เค้กหายไปครึ่ง และผมเห็นครีมที่ปากคุณ"
+        },
+        {
+          "who": "nui",
+          "say": "เด็กใหม่คนนี้ยืนใกล้เค้กที่สุดค่ะ",
+          "pose": "shocked-rage"
+        }
+      ],
+      "next": "cream"
+    },
+    {
+      "id": "cream",
+      "kind": "speak",
+      "to": "det",
+      "prompt": "อธิบายครีมที่มุมปาก",
+      "believed": {
+        "effect": {
+          "bond": {
+            "det": 2
+          }
+        },
+        "next": "cream-yes"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "det": -2
+          }
+        },
+        "next": "cream-no"
+      }
+    },
+    {
+      "id": "cream-yes",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "who": "det",
+          "say": "สมเหตุสมผล ผมก็มีครีมที่ปากบ่อยๆ"
+        },
+        {
+          "say": "สารวัตรเช็ดปากตัวเองอย่างแนบเนียน"
+        }
+      ],
+      "next": "look1"
+    },
+    {
+      "id": "cream-no",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "who": "det",
+          "say": "ผมจดไว้แล้วว่าน่าสงสัย ขีดเส้นใต้สองเส้น"
+        },
+        {
+          "say": "ในสมุดเขาวาดรูปโอมถือส้อม"
+        }
+      ],
+      "next": "look1"
+    },
+    {
+      "id": "look1",
+      "kind": "choice",
+      "prompt": "สารวัตรให้เวลาค้นสองที่ ที่แรก",
+      "options": [
+        {
+          "label": "ถังขยะในครัว",
+          "effect": {
+            "clue": "foam",
+            "flag": "did-kitchen"
+          },
+          "next": "k1"
+        },
+        {
+          "label": "ตู้ไฟหลังเวที",
+          "effect": {
+            "clue": "fuse",
+            "flag": "did-fuse"
+          },
+          "next": "f1"
+        },
+        {
+          "label": "โต๊ะทำงานคุณนุ้ย",
+          "effect": {
+            "clue": "allergy",
+            "flag": "did-desk"
+          },
+          "next": "n1"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "kind": "scene",
+      "place": "kitchen",
+      "lines": [
+        {
+          "say": "ในถังมีโฟมทาครีมก้อนใหญ่ ตัดเรียบเหมือนชิ้นเค้ก"
+        },
+        {
+          "who": "chef",
+          "say": "เฮ้ย นั่นขยะ อย่าคุ้ย"
+        }
+      ],
+      "next": "chef-q"
+    },
+    {
+      "id": "f1",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "say": "ไฟไม่ได้ดับเอง มีคนสับลง ที่คันโยกมีครีมติดเป็นรอยนิ้วเล็กๆ"
+        }
+      ],
+      "next": "look2"
+    },
+    {
+      "id": "n1",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "say": "ใต้แฟ้มมีบัตรสีแดง ท่านประธานแพ้นมวัวขั้นรุนแรง"
+        },
+        {
+          "say": "เค้กก้อนนี้ใช้ครีมสดสามลิตร"
+        }
+      ],
+      "next": "look2"
+    },
+    {
+      "id": "chef-q",
+      "kind": "speak",
+      "to": "chef",
+      "prompt": "ทำให้เชฟยอมพูดเรื่องโฟม โดยไม่ดูถูกฝีมือเขา",
+      "believed": {
+        "effect": {
+          "bond": {
+            "chef": 3
+          }
+        },
+        "next": "chef-tells"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "chef": -2
+          }
+        },
+        "next": "look2"
+      }
+    },
+    {
+      "id": "chef-tells",
+      "kind": "scene",
+      "place": "kitchen",
+      "lines": [
+        {
+          "who": "chef",
+          "say": "เตาเสียเมื่อเช้า อบทันแค่ครึ่งเดียว อีกครึ่งผมใช้โฟม อย่าบอกใคร",
+          "pose": "facepalm-done"
+        }
+      ],
+      "effect": {
+        "flag": "chef-friend"
+      },
+      "next": "look2"
+    },
+    {
+      "id": "look2",
+      "kind": "choice",
+      "prompt": "เหลือที่สุดท้าย",
+      "options": [
+        {
+          "label": "ถังขยะในครัว",
+          "needs": {
+            "notFlag": "did-kitchen"
+          },
+          "effect": {
+            "clue": "foam"
+          },
+          "next": "k2"
+        },
+        {
+          "label": "ตู้ไฟหลังเวที",
+          "needs": {
+            "notFlag": "did-fuse"
+          },
+          "effect": {
+            "clue": "fuse"
+          },
+          "next": "g-f2"
+        },
+        {
+          "label": "โต๊ะทำงานคุณนุ้ย",
+          "needs": {
+            "notFlag": "did-desk"
+          },
+          "effect": {
+            "clue": "allergy"
+          },
+          "next": "n2"
+        },
+        {
+          "label": "ไม่ค้นแล้ว ไปปลอบสารวัตร",
+          "effect": {
+            "bond": {
+              "det": 2
+            }
+          },
+          "next": "comfort"
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "kind": "scene",
+      "place": "kitchen",
+      "lines": [
+        {
+          "say": "โฟมทาครีมก้อนใหญ่อยู่ก้นถัง เค้กครึ่งหนึ่งไม่เคยเป็นเค้ก"
+        }
+      ],
+      "next": "accuse"
+    },
+    {
+      "id": "g-f2",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "allergy"
+          },
+          "next": "f2-note"
+        }
+      ],
+      "otherwise": "f2"
+    },
+    {
+      "id": "f2",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "say": "มีคนสับไฟลงด้วยมือ รอยครีมยังไม่แห้ง"
+        }
+      ],
+      "next": "accuse"
+    },
+    {
+      "id": "f2-note",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "say": "ใต้ตู้ไฟมีกระดาษโน้ต เขียนว่า สิบวินาทีพอ"
+        },
+        {
+          "say": "ลายมือเดียวกับบนแฟ้มของคุณนุ้ย"
+        }
+      ],
+      "effect": {
+        "clue": "note"
+      },
+      "next": "accuse"
+    },
+    {
+      "id": "n2",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "fuse"
+          },
+          "next": "n2-note"
+        }
+      ],
+      "otherwise": "n2-plain"
+    },
+    {
+      "id": "n2-plain",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "say": "บัตรสีแดงบอกว่าท่านประธานแพ้นมวัว ทำไมไม่มีใครพูดเรื่องนี้"
+        }
+      ],
+      "next": "accuse"
+    },
+    {
+      "id": "n2-note",
+      "kind": "scene",
+      "place": "ball",
+      "lines": [
+        {
+          "say": "มีบัตรแพ้นมของประธาน และโน้ตที่เขียนว่า สิบวินาทีพอ"
+        }
+      ],
+      "effect": {
+        "clue": "note"
+      },
+      "next": "accuse"
+    },
+    {
+      "id": "comfort",
+      "kind": "scene",
+      "place": "question",
+      "lines": [
+        {
+          "who": "det",
+          "say": "ความจริงตอนไฟดับผมหลับตา ผมไม่เห็นอะไรเลย"
+        },
+        {
+          "say": "ตอนนี้โอมรู้ความลับของคนที่จะตัดสินเขา"
+        }
+      ],
+      "effect": {
+        "flag": "det-secret"
+      },
+      "next": "accuse"
+    },
+    {
+      "id": "accuse",
+      "kind": "choice",
+      "prompt": "สารวัตรปูถามว่าใครคือคนร้าย",
+      "options": [
+        {
+          "label": "คุณนุ้ยทำ เพื่อช่วยชีวิตประธาน",
+          "needs": {
+            "clue": "note"
+          },
+          "next": "nui-case"
+        },
+        {
+          "label": "เชฟมาร์คทำ เพราะเค้กเป็นโฟม",
+          "needs": {
+            "clue": "foam"
+          },
+          "next": "chef-case"
+        },
+        {
+          "label": "ผมกินเองครับ",
+          "next": "self-case"
+        },
+        {
+          "label": "ไม่มีคนร้าย เค้กระเหย",
+          "next": "silly-case"
+        }
+      ]
+    },
+    {
+      "id": "nui-case",
+      "kind": "speak",
+      "to": "det",
+      "prompt": "เล่าให้สารวัตรเห็นภาพว่าคุณนุ้ยช่วยชีวิตประธานยังไงในสิบวินาที",
+      "believed": {
+        "next": "end-hero"
+      },
+      "doubted": {
+        "next": "end-half"
+      }
+    },
+    {
+      "id": "chef-case",
+      "kind": "speak",
+      "to": "det",
+      "prompt": "เล่าเรื่องโฟมให้สารวัตรเข้าใจ โดยไม่ให้เชฟเสียชื่อ",
+      "believed": {
+        "next": "g-chef"
+      },
+      "doubted": {
+        "next": "end-fired"
+      }
+    },
+    {
+      "id": "g-chef",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "chef-friend"
+          },
+          "next": "end-partner"
+        }
+      ],
+      "otherwise": "end-foam"
+    },
+    {
+      "id": "self-case",
+      "kind": "speak",
+      "to": "det",
+      "prompt": "รับสารภาพทั้งที่ไม่ได้กิน ให้น่าเชื่อที่สุด",
+      "believed": {
+        "next": "end-martyr"
+      },
+      "doubted": {
+        "next": "end-half"
+      }
+    },
+    {
+      "id": "silly-case",
+      "kind": "speak",
+      "to": "det",
+      "prompt": "อธิบายว่าเค้กระเหยได้ยังไง ด้วยความมั่นใจเต็มร้อย",
+      "believed": {
+        "next": "g-silly"
+      },
+      "doubted": {
+        "next": "end-fired"
+      }
+    },
+    {
+      "id": "g-silly",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "det-secret"
+          },
+          "next": "end-case-closed"
+        }
+      ],
+      "otherwise": "end-science"
+    },
+    {
+      "id": "end-hero",
+      "kind": "ending",
+      "tone": "good",
+      "title": "สิบวินาทีที่ช่วยชีวิต",
+      "text": "คุณนุ้ยร้องไห้ ท่านประธานขึ้นเงินเดือนให้ทั้งคู่ และทุกคนได้กินผลไม้แทน"
+    },
+    {
+      "id": "end-partner",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ร้านเค้กครึ่งก้อน",
+      "text": "เชฟมาร์คลาออกมาเปิดร้านเอง ขายเฉพาะเค้กครึ่งก้อน โอมเป็นหุ้นส่วน"
+    },
+    {
+      "id": "end-foam",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ประธานขอชิม",
+      "text": "ท่านประธานเคาะโฟมในถาดหลักฐาน แล้วชมว่าเค้กเนื้อแน่นดี ไม่มีใครกล้าบอกความจริง"
+    },
+    {
+      "id": "end-martyr",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ผู้ต้องหาหิวโหย",
+      "text": "โอมได้รับฉายานักกินเร็วที่สุดในประเทศ มีรายการทีวีติดต่อมาสามช่อง"
+    },
+    {
+      "id": "end-science",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "ทฤษฎีเค้กระเหย",
+      "text": "สารวัตรปูเชื่อสนิท คดีนี้ถูกบันทึกว่าเกิดจากความชื้นสัมพัทธ์"
+    },
+    {
+      "id": "end-case-closed",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "ความลับในความมืด",
+      "text": "สารวัตรปิดคดีทันทีโดยไม่ถามต่อ ก่อนกลับเขากระซิบขอยืมไฟฉายโอม"
+    },
+    {
+      "id": "end-half",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "หลักฐานครึ่งเดียว",
+      "text": "คดีไม่ปิด โอมยังได้ทำงานต่อ แต่ห้ามเข้าใกล้ของหวานเกินสามเมตร"
+    },
+    {
+      "id": "end-fired",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "วันแรกและวันสุดท้าย",
+      "text": "โอมถูกเชิญออกจากโรงแรม ในกระเป๋ามีผ้ากันเปื้อน และครีมที่มุมปากก็ยังอยู่"
+    }
+  ]
+}

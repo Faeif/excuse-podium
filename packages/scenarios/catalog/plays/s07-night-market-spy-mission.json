@@ -1,0 +1,2425 @@
+{
+  "title": {
+    "th": "ธงกลิ่นน้ำจิ้มลูกชิ้น",
+    "en": "Flag in the Meatball Dip"
+  },
+  "tagline": {
+    "th": "สายลับกลางตลาดโต้รุ่ง ซ่อนธงทีมคู่แข่งไว้หลังรถเข็นลูกชิ้น แต่ดันจำร้านไม่ได้",
+    "en": "Night-market spy game: you hid the rival flag behind a meatball cart—and forgot which cart"
+  },
+  "synopsis": {
+    "th": "ภารกิจลับกลางตลาดโต้รุ่ง คุณแอบยัดธงคุ้มกันของทีมคู่แข่งไว้หลังรถเข็นลูกชิ้น แต่พอวิ่งกลับมาดู แถวนี้มีร้านลูกชิ้นสิบสองร้านที่หน้าตาเหมือนกันเป๊ะ แถมหัวหน้าทีมนักล่ากำลังเดินตามหลังมาห่างแค่สามก้าว",
+    "en": "Night Market Spy Op: you stashed the rival immunity flag behind a meatball cart—only to discover twelve identical meatball carts on this street, while rival captain Pek closes in three paces behind."
+  },
+  "mood": "wild",
+  "cast": [
+    {
+      "id": "hunter-pek",
+      "name": {
+        "th": "เป๊ก หัวหน้าทีมนักล่า",
+        "en": "Hunter Captain Pek"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "นักล่าใส่แว่นดำพูดรหัสลับเหมือนหนังสายลับ แต่แอบเช็กเวลาไฟลต์บินในมือถือทุกห้านาที",
+        "en": "Shaded hunter speaking pure spy-movie codewords—while checking flight times every five minutes"
+      },
+      "secret": {
+        "th": "ตั้งใจปล่อยให้คุณซ่อนธงสำเร็จเพราะอยากตกรอบคืนนี้ จะได้บินกลับไปเป่าเค้กวันเกิดน้องสาวพรุ่งนี้ทัน",
+        "en": "Deliberately letting you hide the flag so he exits tonight and catches the morning flight for his sister’s birthday"
+      }
+    },
+    {
+      "id": "vendor-pajoy",
+      "name": {
+        "th": "ป้าจอย ลูกชิ้นระเบิด",
+        "en": "Auntie Joy Meatballs"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "เจ้าของรถเข็นลูกชิ้นปิ้งที่เฝ้าหม้อน้ำจิ้มยิ่งกว่าตู้เซฟธนาคาร จำกลิ่นน้ำจิ้มร้านตัวเองได้จากระยะยี่สิบเมตร",
+        "en": "Meatball queen guarding her dip pot like Fort Knox. Recognizes her sauce aroma from twenty metres"
+      },
+      "secret": {
+        "th": "เก็บธงเปื้อนน้ำจิ้มไว้ในถุงหิ้วให้แล้ว รอว่าใครจะพูดรหัสลับ 'ไม้ละห้าบาทไม่เอาผัก'",
+        "en": "Already bagged the dip-stained flag, waiting for whoever says the codeword 'five-baht stick, no veg'"
+      }
+    },
+    {
+      "id": "cameraman-not",
+      "name": {
+        "th": "น็อต ตากล้องสายปั่น",
+        "en": "Cameraman Not"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "แบกกล้องวิ่งถอยหลังเร็วกว่านักวิ่งมาราธอน ชอบซูมหน้าตอนคนกำลังเหงื่อแตก",
+        "en": "Runs backwards faster than sprinters while zooming into every drop of sweat"
+      },
+      "secret": {
+        "th": "ถ่ายติดตอนเป๊กแอบหันหลังให้คุณเดินผ่านแต่ยังไม่กล้าตัดออก",
+        "en": "Caught Pek intentionally looking away as you passed"
+      }
+    },
+    {
+      "id": "ally-ploy",
+      "name": {
+        "th": "พลอย คู่หูสายวิทยุ",
+        "en": "Ploy on Comms"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "คุมแผนที่ตลาดจากร้านน้ำปั่น คอยส่งรหัสลับสุดเบียวเข้าหูฟังตลอดคืน",
+        "en": "Runs market intel from a smoothie stall, feeding over-the-top spy codes into your ear"
+      },
+      "secret": {
+        "th": "เผลอบอกเลขซอยผิดจนคุณวิ่งวนผ่านร้านลูกชิ้นเดิมสามรอบ",
+        "en": "Misread the stall number, sending you past the same cart three times"
+      }
+    },
+    {
+      "id": "pd-chai",
+      "name": {
+        "th": "พี่ชัย โปรดิวเซอร์",
+        "en": "Producer Chai"
+      },
+      "portrait": "character.detective",
+      "about": {
+        "th": "ผู้กำกับเกมไล่ล่าที่ใส่เสื้อโค้ตเดินกลางตลาดร้อนสามสิบองศาเพราะอยากได้ฟีลสายลับ",
+        "en": "Game producer wearing a trench coat in 30-degree heat for pure spy atmosphere"
+      },
+      "secret": {
+        "th": "รู้เรื่องวันเกิดน้องสาวเป๊กแต่ต้องรอให้เป๊กแพ้ตามกติกาเท่านั้น",
+        "en": "Knows about Pek’s sister’s birthday, bound to eliminate him only by the rules"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "spy",
+      "label": {
+        "th": "เนียนสายลับ",
+        "en": "Spy cover"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อเล่นบทสายลับลูกชิ้นได้แนบเนียน",
+        "en": "Rises when you nail the meatball-spy cover"
+      }
+    },
+    {
+      "id": "ally",
+      "label": {
+        "th": "อ่านเกมคู่แข่งออก",
+        "en": "Reading Pek"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อจับได้ว่าเป๊กกำลังแอบช่วยคุณอยู่",
+        "en": "Rises when you catch on that Pek wants to lose"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "twelve-carts",
+      "name": {
+        "th": "รถเข็นลูกชิ้นสิบสองคัน",
+        "en": "Twelve identical carts"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ตลาดโต้รุ่งตีสิบเอ็ด ควันลูกชิ้นปิ้งคลุ้งทั่วซอย พลอยส่งเสียงซ่าๆ เข้าหูฟัง ส่วนตากล้องน็อตวิ่งถอยหลังจ่อเลนส์ห่างหน้าคุณแค่คืบ",
+            "en": "Eleven PM at the night market. Meatball smoke blankets the alley as Ploy crackles in your ear and cameraman Not sprints backwards a foot from your nose."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "23:05 น. · ตลาดโต้รุ่ง · เหลือ 25 นาที",
+              "en": "11:05 PM · Night Market · 25m Left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ผ่านวิทยุ) สายลับศูนย์เจ็ด! รายงานพิกัดธงคู่แข่งด่วน! เป๊กกำลังเดินเข้าซอยลูกชิ้นแล้ว!",
+            "en": "(over comms) Agent 07! Report flag coordinates! Pek just entered Meatball Row!"
+          },
+          "who": "ally-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองรถเข็นลูกชิ้นสีแดงสิบสองคันที่เรียงติดกันเป๊ะ) ...พลอย ที่นี่มีร้านลูกชิ้นระเบิดสิบสองร้านติดกันเลย",
+            "en": "(stares at twelve identical red carts in a row) ...Ploy. There are twelve exploding-meatball carts in a row."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบหลังกล้องอย่างสะใจ) แถมธงสีทองที่ซ่อนไว้เมื่อกี้ น่าจะจุ่มหม้อน้ำจิ้มไปแล้วด้วยนะครับ",
+            "en": "(glee behind the lens) Pretty sure that gold flag dipped straight into the chilli pot."
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ป้าจอยเงยหน้าจากเตา ถือกีมคีบลูกชิ้นชี้มา) นี่! พวกเดินวนสามรอบแล้วไม่ซื้อสักไม้นี่ มาด้อมๆ มองๆ อะไรหลังรถป้า!",
+            "en": "(Auntie Joy lifts tongs from the grill) Hey! Three laps without buying a stick—what are you snooping for behind my cart?!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "left"
+              },
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            },
+            "moves": [
+              {
+                "who": "vendor-pajoy",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 10,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 25,
+                    "y": 0,
+                    "size": 107,
+                    "tilt": 3,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบแทรกเข้าหูฟัง) พี่ชัยเดินถือเสื้อโค้ตอยู่ปากซอยแล้ว! รีบเอาธงออกมาก่อนเป๊กเห็น!",
+            "en": "(hisses on comms) Chai’s trench coat just spotted at the alley mouth—grab that flag before Pek arrives!"
+          },
+          "who": "ally-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดกลิ่นน้ำจิ้มมะขามพริกคั่วแรงๆ) ...หอมจนลืมไปเลยว่ากำลังเล่นเกมสายลับอยู่",
+            "en": "(inhales the roasted-chilli dip) ...Smells so good I nearly forgot this is a spy op."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจอยจ้องตาเขม็ง ข้างหลังหม้อน้ำจิ้มมีชายผ้าสีทองโผล่มานิดเดียว!",
+          "en": "Auntie Joy glares. Behind her dip pot pokes a tiny corner of gold cloth!"
+        },
+        "options": [
+          {
+            "id": "buy-ten-sticks",
+            "label": {
+              "th": "เอาลูกชิ้นเอ็นสิบไม้ น้ำจิ้มเยอะๆ ไม่เอาผักเลยป้า!",
+              "en": "Ten tendon-meatball sticks, extra dip, zero veggies, Auntie!"
+            },
+            "next": "fork-grill",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตาก่อนยิ้มมุมปาก) อ้อ... 'ไม่เอาผัก' เหรอจ๊ะ งั้นรอหลังร้านแป๊บหนึ่ง ป้ามีของแถมให้",
+                "en": "(narrows eyes, then smirks) Oh... 'no veg', eh? Wait by the back—got a freebie for you."
+              },
+              "who": "vendor-pajoy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "spy-code-joy",
+            "label": {
+              "th": "(กระซิบหน้าตาย) สายลมตะวันออกพัดมาแล้ว... กระรอกซ่อนลูกชิ้นไว้หลังหม้อ",
+              "en": "(deadpan whisper) The east wind blows... the squirrel hid its treasure behind the pot"
+            },
+            "next": "fork-comms",
+            "reply": {
+              "say": {
+                "th": "กระรอกอะไรลูก นี่ลูกชิ้นหมูแท้ร้อยเปอร์เซ็นต์! แต่ถ้าหาผ้าสีเหลืองล่ะก็ ป้าเก็บไว้ในถุงให้แล้ว",
+                "en": "What squirrel? Pure pork meatballs! If you mean that yellow cloth, I bagged it already."
+              },
+              "who": "vendor-pajoy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "admit-game-joy",
+            "label": {
+              "th": "ขอโทษป้า ถ่ายเกมไล่ล่าอยู่ เผลอทำธงตกหลังรถ เดี๋ยวเหมาอุดหนุนทั้งทีมเลย",
+              "en": "Sorry Auntie, filming a game—dropped a flag behind your cart. We’ll buy out your grill"
+            },
+            "next": "fork-grill",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะลั่น) บอกดีๆ ตั้งแต่แรกก็จบแล้ว! แต่อย่าเพิ่งหยิบนะ หนุ่มแว่นดำตรงโน้นเขายืนมองป้าอยู่ตั้งนานแล้ว",
+                "en": "(laughs) Could’ve just said so! Wait—that shaded guy over there has been staring at my cart for ages."
+              },
+              "who": "vendor-pajoy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 2,
+              "spy": 1
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "vendor-pajoy",
+          "believed": {
+            "next": "fork-grill",
+            "reply": {
+              "say": {
+                "th": "ซื้อตั้งสิบไม้แบบนี้ ป้าช่วยบังกล้องให้เลยจ้ะ!",
+                "en": "Ten sticks? I’ll block the cameras for you myself!"
+              },
+              "who": "vendor-pajoy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-comms",
+            "reply": {
+              "say": {
+                "th": "จะถ่ายรายการอะไรก็รีบซื้อก่อนนะ อย่ามาบังลูกค้าป้า!",
+                "en": "Whatever you’re filming, buy a stick and clear the queue!"
+              },
+              "who": "vendor-pajoy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spy": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "dip-pot",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "หม้อน้ำจิ้มลูกชิ้นป้าจอย",
+            "en": "Auntie Joy’s dip pot"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "น้ำจิ้มมะขามข้นหอมพริกคั่ว บนขอบหม้อมีรอยผ้าสีทองจุ่มลงไปหนึ่งนิ้วจนกลิ่นฟุ้ง",
+            "en": "Thick roasted-chilli tamarind dip. A one-inch gold-cloth print stains the rim"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "dip-clue",
+      "name": {
+        "th": "เงาในแว่นดำ",
+        "en": "Behind dark shades"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรับถุงหิ้วจากป้าจอย ข้างในคือธงคุ้มกันสีทองที่ส่งกลิ่นน้ำจิ้มลูกชิ้นฉุนกึก ทันใดนั้นเป๊กเดินถือวิทยุสื่อสารตรงเข้ามาหยุดหน้าเตา",
+            "en": "You take Joy’s bag holding the dip-soaked gold flag. Instantly Pek strides up to the stall, walkie-talkie in hand."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนห่างคุณแค่หนึ่งเมตร มองถุงในมือคุณอย่างชัดแจ้ง แล้วแกล้งหันไปมองป้ายร้านตรงข้าม) ...แปลกจัง แถวนี้ไม่มีธงเลยแฮะ สงสัยอยู่ซอยหน้า",
+            "en": "(stands a metre away, looks straight at your bag, then ostentatiously turns toward the opposite stall) ...Odd. Zero flags here. Must be the next alley."
+          },
+          "who": "hunter-pek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กะพริบตาปริบๆ) เดี๋ยวนะ... ธงโผล่พ้นถุงตั้งครึ่งคืบ แถมกลิ่นน้ำจิ้มแรงขนาดนี้ เขาไม่เห็นจริงดิ",
+            "en": "(blinks) Hold on... half the flag sticks out smelling like chilli sauce. Did he seriously pretend not to see it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดกล้องลงครึ่งนิ้วกระซิบ) พี่ครับ เมื่อกี้ผมแอบเห็นหน้าจอมือถือเป๊กเปิดเช็กอินไฟลต์บินหกโมงเช้าไปเชียงใหม่ด้วยนะ",
+            "en": "(lowers lens half an inch) Just spotted Pek’s lockscreen—6 AM Chiang Mai flight check-in."
+          },
+          "who": "cameraman-not",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              },
+              {
+                "who": "hunter-pek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไอเบาๆ ใส่ไมค์วิทยุเหมือนพูดลอยๆ) อากาศเชียงใหม่พรุ่งนี้คงเย็นสบาย... เอ๊ย รายงานศูนย์บัญชาการ แถวนี้เคลียร์ครับ!",
+            "en": "(coughs into his walkie-talkie) Chiang Mai weather looks lovely tomorrow... uh, HQ, sector clear!"
+          },
+          "who": "hunter-pek",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองตามหลังเป๊กอย่างประหลาดใจ) เดี๋ยวนะ... นักล่าอันดับหนึ่งกำลังแกล้งปล่อยเหยื่อชัดๆ",
+            "en": "(watches Pek stroll away) Wait a minute... the top hunter is deliberately letting me go."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เป๊กกำลังแกล้งเดินช้าๆ หันหลังให้คุณอย่างจงใจ เหลืออีกสิบห้านาทีก่อนหมดเวลา",
+          "en": "Pek walks away in exaggerated slow motion. Fifteen minutes left on the clock."
+        },
+        "options": [
+          {
+            "id": "tail-pek",
+            "label": {
+              "th": "แอบสะกดรอยตามเป๊กไปดูเงียบๆ ว่าทำไมเขาถึงแกล้งมองไม่เห็นธง",
+              "en": "Quietly tail Pek to find out why he deliberately ignored the flag"
+            },
+            "next": "fork-alley",
+            "reply": {
+              "say": {
+                "th": "(ทางวิทยุ) เปลี่ยนจากผู้ถูกล่าเป็นคนสะกดรอยนักล่า! โคตรหนังสายลับ!",
+                "en": "(on comms) Hunted becomes the tail! Pure espionage!"
+              },
+              "who": "ally-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 3
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "run-base-fast",
+            "label": {
+              "th": "ไม่สนแล้ว! รีบวิ่งเอาธงกลิ่นน้ำจิ้มไปซ่อนที่ฐานลับตรงลานแคมป์ก่อนหมดเวลา!",
+              "en": "Don’t overthink it—sprint the dip-flag straight to the campsite stash!"
+            },
+            "next": "fork-stash",
+            "reply": {
+              "say": {
+                "th": "วิ่งเลยพี่! ผมพร้อมวิ่งถอยหลังตามแล้ว!",
+                "en": "Sprint! My backwards knees are ready!"
+              },
+              "who": "cameraman-not",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-joy-about-pek",
+            "label": {
+              "th": "ถามป้าจอยก่อน เมื่อกี้เป๊กมากระซิบอะไรกับป้าหรือเปล่า",
+              "en": "Ask Auntie Joy first—did Pek whisper anything to her earlier?"
+            },
+            "next": "fork-alley",
+            "reply": {
+              "say": {
+                "th": "เออ หนุ่มนั่นแวะมาซื้อลูกชิ้นเมื่อสิบนาทีก่อน ถามป้าว่าซอยนี้มีร้านเค้กเปิดดึกไหม จะซื้อให้น้องสาววันเกิดพรุ่งนี้",
+                "en": "Oh yeah, stopped by ten minutes ago asking if any cake shop stays open late for his sister’s birthday."
+              },
+              "who": "vendor-pajoy",
+              "pose": "neutral"
+            },
+            "change": {
+              "ally": 3,
+              "spy": 1
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "ally-ploy",
+          "believed": {
+            "next": "fork-alley",
+            "reply": {
+              "say": {
+                "th": "(ทางวิทยุ) ชัดเจน! แกะรอยเป๊กต่อไปเลย เดี๋ยวฉันเช็กตารางไฟลต์ให้!",
+                "en": "(on comms) Copy! Tail Pek—I’ll check flight departures!"
+              },
+              "who": "ally-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-stash",
+            "reply": {
+              "say": {
+                "th": "(ทางวิทยุ) สัญญาณขาดๆ หายๆ! รีบเอาธงกลับลานแคมป์ก่อนเถอะ!",
+                "en": "(on comms) Breaking up! Sprint the flag back to camp!"
+              },
+              "who": "ally-ploy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spy": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "pek-receipt",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ใบจองเค้กที่เป๊กทำหล่น",
+            "en": "Bakery slip Pek dropped"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ร้านเค้กเชียงใหม่: 'สุขสันต์วันเกิดน้องปิ่น ครบ 10 ขวบ พี่เป๊กกลับทันเป่าเทียนแน่นอน'",
+            "en": "Chiang Mai bakery receipt: 'Happy 10th Birthday Pin—Pek will make it home for the candles'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-alley",
+      "name": {
+        "th": "รหัสลับข้างร้านน้ำปั่น",
+        "en": "Codewords by the stalls"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ท้ายซอยตลาดที่ไฟสลัว เป๊กถอดแว่นดำยืนกดดูเวลารถแท็กซี่ไปสนามบิน น็อตปิดไฟกล้องตามคำสั่งคุณแล้วแอบถ่ายห่างๆ",
+            "en": "In the dim alley end, Pek takes off his shades to check airport cabs. Not switches off his tally light at your nod."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาเห็นคุณถือถุงธงก็สะดุ้งนิดนึง ก่อนถอนหายใจยิ้มเจื่อน) ...ตามมาทำไมเนี่ย ฉันแกล้งเดินหนีให้แล้วนะ เอาธงไปซ่อนให้พ้นๆ เลยไป",
+            "en": "(startles seeing you with the flag bag, then sighs sheepishly) ...Why follow me? I walked right past it! Go hide that flag!"
+          },
+          "who": "hunter-pek",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟลต์หกโมงเช้าไปเชียงใหม่... วันเกิดน้องปิ่นสิบขวบใช่ไหม",
+            "en": "Six AM flight to Chiang Mai... little Pin’s tenth birthday?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักแล้วหัวเราะแห้งๆ) รู้จนได้... ฉันไม่อยากถอนตัวกลางรายการให้เพื่อนร่วมทีมเสียใจ เลยหวังว่าถ้าฉันหาธงไม่เจอแล้วแพ้ตามกติกา ฉันจะได้บินกลับเช้านี้พอดี",
+            "en": "(freezes, dry laugh) Caught me... Didn’t want to quit and let my team down. Figured if I lose fair and square tonight, I catch the 6 AM plane clean."
+          },
+          "who": "hunter-pek",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือสิบนาที พี่ชัยกำลังเรียกทุกทีมรวมตัวตรวจธงที่ลานแคมป์",
+          "en": "Ten minutes left. Producer Chai calls all teams to the campsite flag check."
+        },
+        "options": [
+          {
+            "id": "stage-epic-escape",
+            "label": {
+              "th": "งั้นจัดฉากไล่ล่าให้สมศักดิ์ศรีนักล่า แล้วฉันชนะเฉียดฉิว นายจะได้กลับบ้านเท่ๆ!",
+              "en": "Let’s stage an epic chase so you go out like a true hunter—and catch your 6 AM flight!"
+            },
+            "next": "market-clock",
+            "reply": {
+              "say": {
+                "th": "(ใส่แว่นดำกลับ ตาวาวขึ้นทันที) จัดไปสายลับศูนย์เจ็ด! ฉันจะวิ่งไล่ให้เรตติ้งกระฉูดแล้วพลาดตอนวินาทีสุดท้ายเอง!",
+                "en": "(puts shades back on, grinning) Deal, Agent 07! Full action chase, dramatic miss at zero!"
+              },
+              "who": "hunter-pek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 4,
+              "spy": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-chai-birthday",
+            "label": {
+              "th": "ให้ฉันช่วยคุยกับพี่ชัยไหม เผื่อรายการยอมให้พักไปวันเกิดน้องแล้วค่อยกลับมาแข่ง",
+              "en": "Should I talk to Producer Chai—maybe they let you fly home for the birthday?"
+            },
+            "next": "market-clock",
+            "reply": {
+              "say": {
+                "th": "กติการายการเข้มมากครับ ถ้าออกคือออกเลย... แต่ขอบคุณที่คิดถึงน้องผมนะ",
+                "en": "Rules are ironclad—leave once and you’re out. Still, thanks for caring about Pin."
+              },
+              "who": "hunter-pek",
+              "pose": "neutral"
+            },
+            "change": {
+              "ally": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "double-agent-pact",
+            "label": {
+              "th": "งั้นนายต้องส่งรหัสลับแผนที่ทีมนักล่ามาแลกด้วย ถือว่าแพ้อย่างมีชั้นเชิง!",
+              "en": "Then trade me the hunters’ patrol route—lose with genuine spy style!"
+            },
+            "next": "market-clock",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มมุมปาก) โค้ดเนม 'ลูกชิ้นเอ็นห้าไม้' ทางขวาโล่งตลอดสาย วิ่งได้เลย!",
+                "en": "(smirks) Codename 'Five Tendon Sticks'—right lane is wide open. Go!"
+              },
+              "who": "hunter-pek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 3,
+              "ally": 2
+            },
+            "tone": "sneaky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fork-stash",
+      "name": {
+        "th": "ลานแคมป์ซ่อนธง",
+        "en": "The campsite stash"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณหอบธงกลิ่นน้ำจิ้มวิ่งมาถึงฐานลับหลังเต็นท์ทีม พลอยรีบโบกมือให้ซ่อนใต้ลังน้ำแข็ง แต่นาฬิกาจับเวลาดังติ๊ดเตือนเหลือสิบนาที",
+            "en": "You sprint the dip-flag behind the team tent. Ploy waves toward an ice chest as the ten-minute warning beeps."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ซ่อนใต้ลังนี้เลย! เฮ้ย ทำไมกลิ่นน้ำจิ้มมันฟุ้งขนาดนี้ล่ะ หมาแถวนี้หันมามองสามตัวแล้ว!",
+            "en": "Under the chest! Wait—why is the chilli smell so strong?! Three stray dogs are locked onto us!"
+          },
+          "who": "ally-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินสวมเสื้อโค้ตตรวจพื้นที่เข้ามาเงียบๆ) กลิ่นน้ำจิ้มป้าจอยใช่ไหมครับ... และดูเหมือนเป๊กกำลังแกล้งวิ่งอ้อมไปอีกซอยเพื่อไม่ให้เจอพวกคุณด้วยนะ",
+            "en": "(strolls up in his trench coat) Auntie Joy’s dip? And notice Pek taking a suspiciously long detour the opposite way?"
+          },
+          "who": "pd-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "right"
+              },
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ชัยก็เห็นเหรอ ทำไมเป๊กถึงทำแบบนั้น",
+            "en": "You noticed too? Why is Pek doing that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้วันเกิดน้องสาวสิบขวบของเขาที่เชียงใหม่ครับ เขาไม่ยอมลาออกเองเพราะกลัวเพื่อนเสียกำลังใจ",
+            "en": "His sister turns ten in Chiang Mai tomorrow. Too loyal to quit, hoping to lose cleanly instead."
+          },
+          "who": "pd-chai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ชัยเปิดวิทยุนับถอยหลังรอบสุดท้าย คุณมีธงกลิ่นน้ำจิ้มอยู่ในมือ",
+          "en": "Chai triggers the final countdown. Dip-scented flag in hand."
+        },
+        "options": [
+          {
+            "id": "hide-cleanly-help",
+            "label": {
+              "th": "งั้นฉันจะซ่อนธงให้เนียนที่สุด ให้เป๊กได้แพ้อย่างสมเกียรติและทันไฟลต์หกโมงเช้า!",
+              "en": "Then I’ll hide this flag spotless so Pek exits honourably and catches his 6 AM flight!"
+            },
+            "next": "crew-van",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มใต้ปกเสื้อโค้ต) ดีครับ ผมจะไม่ส่งโดรนมาส่องลังน้ำแข็งใบนี้",
+                "en": "(smiles under his collar) Fair. My drone will mysteriously skip that ice chest."
+              },
+              "who": "pd-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 3,
+              "spy": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "mask-dip-smell",
+            "label": {
+              "th": "เอาลูกชิ้นสิบไม้ที่ซื้อมาวางทับบนลังเลย! กลิ่นน้ำจิ้มจะได้กลมกลืนไปกับอาหาร!",
+              "en": "Stack my ten meatball sticks right on top of the chest—scent camouflage!"
+            },
+            "next": "crew-van",
+            "reply": {
+              "say": {
+                "th": "อัจฉริยะ! สายลับระดับโลกยังคิดไม่ถึงเรื่องพรางกลิ่นด้วยลูกชิ้นปิ้ง!",
+                "en": "Genius! Top-tier agencies never thought of meatball scent-masking!"
+              },
+              "who": "ally-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "face-pek-fair",
+            "label": {
+              "th": "ไม่ได้สิ เกมต้องแข่งจริง ถ้าเป๊กอยากกลับต้องให้เขาบอกทีมเอง ไม่ใช่แกล้งแพ้",
+              "en": "No fake throws—a game has to be real. If he needs to go home, he should tell his team"
+            },
+            "next": "crew-van",
+            "reply": {
+              "say": {
+                "th": "ตรงไปตรงมาดีครับ งั้นไปเจอกันที่ลานตัดสินเลย",
+                "en": "Straight shooter. See you at the final clearing."
+              },
+              "who": "pd-chai",
+              "pose": "neutral"
+            },
+            "change": {
+              "spy": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "comms-radio",
+          "asset": "prop.walkie-talkie",
+          "name": {
+            "th": "วิทยุสื่อสารของพลอย",
+            "en": "Ploy’s walkie-talkie"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ช่อง 4 มีเสียงทีมเป๊กคุยกัน: 'หัวหน้าหายไปไหน ทำไมไม่ยอมจับสายลับสักที'",
+            "en": "Channel 4 crackles with Pek’s squad: 'Where’s Captain? Why hasn’t he tagged the spy yet?'"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "chase-bridge",
+      "name": {
+        "th": "สามนาทีสุดท้าย",
+        "en": "Three minutes left"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ไซเรนจำลองดังทั่วลาน พี่ชัยชูนาฬิกาจับเวลา เป๊กวิ่งเหยาะๆ เข้ามาพร้อมท่าทางจริงจังสุดขีด ตากล้องน็อตวิ่งหมุนรอบตัวสามร้อยหกสิบองศา",
+            "en": "Mock sirens wail. Chai holds up the stopwatch as Pek jogs in full spy drama while Not orbits 360 degrees."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "siren",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "23:27 น. · เหลือ 3 นาทีสุดท้าย",
+              "en": "11:27 PM · Final 3 Minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนใส่ไมค์เต็มพลังการแสดง) หยุดนะสายลับศูนย์เจ็ด! ฉันได้กลิ่นน้ำจิ้มลูกชิ้นจากรัศมีสิบเมตร! ธงอยู่ไหน!",
+            "en": "(belts into his mic at peak drama) Halt, Agent 07! I smell meatball dip from ten metres! Where is the flag!"
+          },
+          "who": "hunter-pek",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รหัสลับอะไรไม่รู้ แต่คนที่อ้างก่อนเกมว่า \"{lie}\" ต้องซ่อนธงไว้แถวนี้แน่!",
+            "en": "Codewords aside, whoever claimed \"{lie}\" before kickoff hid the flag right here!"
+          },
+          "who": "hunter-pek",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือถุงลูกชิ้นย่างมาเชียร์ขอบสนาม) สู้เขาทั้งคู่เลยลูก! อย่าให้ลูกชิ้นป้าตกพื้นนะ!",
+            "en": "(cheers from the sidelines holding skewers) Go both of you! Just don’t drop my meatballs!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "left"
+              },
+              {
+                "who": "hunter-pek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหลือหกสิบวินาทีครับ! ถ้าเป๊กหาธงไม่เจอ ทีมสายลับชนะและทีมเป๊กตกรอบทันที!",
+            "en": "Sixty seconds! If Pek fails to find the flag, Spy Team wins and Pek’s team is eliminated!"
+          },
+          "who": "pd-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงดังก้องในหูฟัง) ปิดฉากเลยสายลับศูนย์เจ็ด! ตลาดโต้รุ่งทั้งซอยดูอยู่!",
+            "en": "(booms in your earpiece) Finish it, Agent 07—the whole night market is watching!"
+          },
+          "who": "ally-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งถอยหลังเกือบสะดุดลังน้ำแข็ง) โฟกัสคมกริบครับพี่! ขอท่าจบเท่ๆ หนึ่งช็อต!",
+            "en": "(nearly trips over an ice chest backwards) Sharp focus—give me one killer closing move!"
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เป๊กแกล้งมองซ้ายมองขวาอย่างเข้มข้น รอให้คุณปิดฉากหนังสายลับเรื่องนี้",
+          "en": "Pek scans left and right with theatrical intensity, waiting for your spy finale."
+        },
+        "options": [
+          {
+            "id": "hand-meatballs-secret",
+            "label": {
+              "th": "(ยื่นลูกชิ้นร้อนๆ ให้เป๊ก) สายลับไม่มีธง มีแต่ลูกชิ้นป้าจอยฝากให้น้องปิ่น!",
+              "en": "(hands Pek hot meatballs) No flag—just Auntie Joy’s meatballs for Pin’s morning!"
+            },
+            "next": "exit-gate",
+            "reply": {
+              "say": {
+                "th": "(ชะงักแล้วยิ้มกว้างใต้แว่นดำ) ...หมดเวลาพอดีครับพี่ชัย! ผมแพ้แล้ว แพ้ลูกชิ้นป้าจอย!",
+                "en": "(breaks into a huge grin behind shades) ...Time’s up, Chai! Defeated by Auntie Joy’s meatballs!"
+              },
+              "who": "hunter-pek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "ally",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "reveal-ice-stash",
+            "label": {
+              "th": "(รอจนออดดังแล้วชูธงกลิ่นน้ำจิ้มขึ้น) ภารกิจสำเร็จ! ธงอยู่ในลังน้ำแข็งตลอด!",
+              "en": "(waits for the buzzer, hoisting the dip-flag) Mission done! In the ice chest all along!"
+            },
+            "next": "exit-gate",
+            "reply": {
+              "say": {
+                "th": "เย่!! ทีมสายลับชนะแล้ว!! ป้าจอยเหมาลูกชิ้นฉลองทั้งตลาดเลยค่ะ!",
+                "en": "YES!! Spy Team wins!! Auntie Joy, meatballs for the whole market!"
+              },
+              "who": "ally-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "smoke-meatball-decoy",
+            "label": {
+              "th": "(ยื่นถุงลูกชิ้นหลอกล่อไปทางขวาแล้วหมุนตัวหลบเข้าเงา) รหัสลับ: น้ำจิ้มเผ็ดกลาง!",
+              "en": "(feints right with meatballs and spins into shadow) Codename: Medium-Spicy Dip!"
+            },
+            "next": "exit-gate",
+            "reply": {
+              "say": {
+                "th": "ช็อตนี้โคตรเท่!! ตัดเข้าตัวอย่างรายการได้เลยครับพี่!",
+                "en": "Cinema!! Going straight in the promo trailer!"
+              },
+              "who": "cameraman-not",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spy": 3,
+              "ally": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "drop-flag-feet",
+            "label": {
+              "th": "(เผลอทำถุงขาด ธงสีทองร่วงตุ๊บลงตรงหน้าเท้าเป๊กพอดี) ...อุ๊ย",
+              "en": "(bag rips and the gold flag flops straight onto Pek’s shoes) ...Oops"
+            },
+            "next": "exit-gate",
+            "reply": {
+              "say": {
+                "th": "(ก้มมองธงอย่างหมดหวัง) ...เฮ้ย อย่าเพิ่งทำตกสิ ยังเหลืออีกห้าวินาทีนะ!",
+                "en": "(stares at the flag in horror) ...Hey, don’t drop it with five seconds left!"
+              },
+              "who": "hunter-pek",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spy": -3,
+              "ally": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "hunter-pek",
+          "believed": {
+            "next": "exit-gate",
+            "reply": {
+              "say": {
+                "th": "ออดดังแล้ว! ยอมแพ้แบบไร้ข้อกังขาครับสายลับศูนย์เจ็ด!",
+                "en": "Buzzer! Clean surrender, Agent 07!"
+              },
+              "who": "hunter-pek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ally": 2,
+              "spy": 2
+            }
+          },
+          "doubted": {
+            "next": "exit-gate",
+            "reply": {
+              "say": {
+                "th": "พี่ชัยเป่านกหวีดหมดเวลาแล้วครับ! จบภารกิจตลาดโต้รุ่ง!",
+                "en": "Chai blew the whistle! Night-market op complete!"
+              },
+              "who": "hunter-pek",
+              "pose": "neutral"
+            },
+            "change": {
+              "spy": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "flag-bag",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ถุงธงกลิ่นน้ำจิ้ม",
+            "en": "Bagged dip-scented flag"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ผ้าสีทองเปื้อนน้ำจิ้มมะขามครึ่งผืน หอมจนคนทั้งกองถ่ายหิวข้าวรอบดึก",
+            "en": "Gold flag half-soaked in tamarind dip, making the entire film crew hungry"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "after-bell",
+      "name": {
+        "th": "หลังนกหวีดหมดเวลา",
+        "en": "After the final whistle"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสปอตไลต์ดับลง เหลือแค่ไฟตลาดโต้รุ่งสีส้มอุ่น ป้าจอยย่างลูกชิ้นแถมให้ทั้งกองถ่าย",
+            "en": "Spotlights dim to warm orange market bulbs. Auntie Joy grills free rounds for the whole crew."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดเสื้อโค้ตออกเช็ดเหงื่อ) คืนนี้ภาพสวยมากครับ ทุกคนเก็บของพักผ่อนได้ ส่วนเป๊ก... มีแท็กซี่รออยู่หน้าตลาดแล้วนะ",
+            "en": "(sheds his trench coat, wiping sweat) Killer footage tonight. Wrap it up—and Pek, there’s a cab waiting by the gate."
+          },
+          "who": "pd-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "left"
+              },
+              {
+                "who": "hunter-pek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักก่อนยิ้มกว้าง) พี่ชัยรู้ด้วยเหรอครับ... ขอบคุณมากครับทุกคน!",
+            "en": "(freezes, then beams) You knew too, Chai? Thank you, everyone!"
+          },
+          "who": "hunter-pek",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝากอวยพรวันเกิดน้องปิ่นด้วยนะ นักล่า ขอให้พรุ่งนี้เป่าเทียนทันเวลา",
+            "en": "Wish little Pin happy birthday from us, Hunter—make it home in time for the candles."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยัดกล่องลูกชิ้นเก็บความร้อนใส่มือเป๊ก) เอาไปฝากน้องสาวด้วยลูก ป้าย่างให้ใหม่ๆ สิบไม้ ราดน้ำจิ้มแยกถุงเรียบร้อย",
+            "en": "(presses an insulated meatball box into Pek’s hands) Take these for your sister—ten fresh sticks, chilli dip packed separate."
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สะพายเป้ขึ้นบ่าพร้อมถือกล่องลูกชิ้นร้อนๆ ไว้แน่นเหมือนสมบัติ) ขอบคุณทุกคนในตลาดโต้รุ่งคืนนี้จริงๆ ครับ ถ้าไม่มีสายลับศูนย์เจ็ดกับป้าจอย ผมคงพลาดเป่าเค้กสิบขวบน้องปิ่นไปแล้ว",
+            "en": "(slings his pack and cradles the warm meatball box like treasure) Thank you everyone in the market tonight—without Agent 07 and Auntie Joy I would have missed Pin’s tenth candles."
+          },
+          "who": "hunter-pek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มโบกมือส่งเป๊กเดินไปที่แท็กซี่หน้าซอย) รีบขึ้นรถเลยนักล่า เชียงใหม่รออยู่ ส่วนลูกชิ้นที่เหลือบนเตาพวกเราจัดการให้หมดเอง!",
+            "en": "(waves Pek toward the waiting cab) Catch that plane, Hunter—Chiang Mai’s waiting, and we’ll finish every last skewer here!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "dip-wrap"
+      }
+    },
+    {
+      "id": "fork-grill",
+      "name": {
+        "th": "หลังเตาปิ้งลูกชิ้น",
+        "en": "Behind the charcoal grill"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าจอยกวักมือเรียกคุณหลบหลังร่มผ้าใบเตาปิ้ง ควันหอมกรุ่นลอยบังกล้องน็อตไปครึ่งเฟรม",
+            "en": "Auntie Joy waves you behind her grill canopy as savoury smoke veils half of Not’s lens."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "นี่ถุงธงเปื้อนน้ำจิ้มนะลูก ป้ารองถุงสองชั้นให้แล้ว แต่กลิ่นมันทะลุถุงอยู่ดี ระวังหมาตลาดวิ่งตามล่ะ",
+            "en": "Here’s the dip-soaked flag, double-bagged—still reeks of chilli, watch out for market dogs."
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มรับถุงพร้อมไม้ลูกชิ้น) ขอบคุณป้าจอยมาก ลูกชิ้นป้าหอมกว่ากลิ่นธงเยอะ!",
+            "en": "(takes the bag and skewers) Thanks Auntie Joy—your meatballs smell way better than the flag!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หน้าผ่านควันปิ้ง) แค่กๆ! ฉากนี้ฟีลเหมือนหนังสายลับฮ่องกงเลยครับพี่!",
+            "en": "(coughs through grill smoke) Pure Hong Kong spy-thriller mood!"
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pajoy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cart-loop"
+      },
+      "things": [
+        {
+          "id": "skewer-bag",
+          "asset": "prop.fried-chicken",
+          "name": {
+            "th": "ถุงลูกชิ้นเอ็นสิบไม้",
+            "en": "Bag of ten meatball skewers"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ร้อนฉ่าส่งกลิ่นพริกคั่วแรงจนกลบกลิ่นธงสีทองได้สนิท ป้าจอยแถมลูกชิ้นปลามาอีกสองไม้",
+            "en": "Pipping hot roasted-chilli aroma strong enough to mask the gold flag—Joy threw in two extra sticks"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-comms",
+      "name": {
+        "th": "มุมวิทยุร้านน้ำปั่น",
+        "en": "Comms at the smoothie stall"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรับถุงธงแล้วรีบฉากหลบมาข้างร้านน้ำปั่น พลอยยื่นแผนที่ตลาดที่วาดด้วยปากกาเมจิกสีชมพูให้ดู",
+            "en": "Bag in hand, you duck behind the smoothie stall where Ploy unrolls a pink-marker market map."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สายลับศูนย์เจ็ด! ขอโทษที่บอกเลขซอยผิดเมื่อกี้ แต่ฉันดักฟังช่องทีมนักล่าแล้ว เป๊กเดินช้าผิดปกติมาก!",
+            "en": "Agent 07! Sorry for misreading the stall number—I tapped the hunters’ channel and Pek is walking way too slow!"
+          },
+          "who": "ally-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หรี่ตามองแผนที่) ทีมนักล่าอันดับหนึ่งเดินอ้อยอิ่งในตลาดโต้รุ่งเนี่ยนะ แปลกเกินไปแล้ว",
+            "en": "(squints at the map) Top hunter strolling through a night market? Something’s up."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือโค้ตผ่านหน้าร้านแกล้งไม่มอง) อย่าลืมเวลาในนาฬิกานะครับสายลับทั้งสอง",
+            "en": "(strolls past in his trench coat) Keep an eye on the clock, agents."
+          },
+          "who": "pd-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "right"
+              },
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cart-loop"
+      },
+      "things": [
+        {
+          "id": "market-map",
+          "asset": "prop.map-folded",
+          "name": {
+            "th": "แผนที่ตลาดลายมือพลอย",
+            "en": "Ploy’s hand-drawn market map"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "วงกลมสีแดงไว้สิบสองจุดพร้อมข้อความ 'ร้านลูกชิ้นเหมือนกันหมด ระวังหลง'",
+            "en": "Twelve red circles labelled 'All meatball carts identical—do not get lost'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cart-loop",
+      "name": {
+        "th": "ซอยร้านน้ำปั่น",
+        "en": "Smoothie alley"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างวิ่งผ่านร้านน้ำปั่น พลอยโบกมือบอกทางลัดจากหลังเคาน์เตอร์ เสียงวิทยุทีมคู่แข่งดังใกล้เข้ามาเรื่อยๆ",
+            "en": "Dashing past the smoothie stall, Ploy waves you down a shortcut as rival walkie-talkies crackle nearer."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ซอยขวาโล่งแล้วสายลับศูนย์เจ็ด! ระวังหม้อน้ำจิ้มหกด้วย! เดี๋ยวฉันดูต้นทางให้!",
+            "en": "Right lane clear, Agent 07! Watch the dip—I’ve got lookout!"
+          },
+          "who": "ally-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลิ่นน้ำจิ้มแรงขนาดนี้ ปิดตายังตามถูกเลยพลอย!",
+            "en": "This chilli dip is so fragrant you could track me blindfolded!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล้องตามทันครับ วิ่งต่อเลย! เป๊กเพิ่งเลี้ยวเข้าหัวซอยแล้ว!",
+            "en": "Camera’s right on you—go! Pek just rounded the corner!"
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              },
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "dip-clue"
+      }
+    },
+    {
+      "id": "market-clock",
+      "name": {
+        "th": "นาฬิกาหอคอยตลาด",
+        "en": "Market clock"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "หอนาฬิกาตลาดตีบอกเวลาห้าทุ่มยี่สิบ ป้าจอยเติมถ่านแดงในเตาแล้วส่งยิ้มเชียร์ทั้งสองทีม",
+            "en": "The market clock chimes 11:20 as Joy fans red coals and smiles at both teams."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ใกล้หมดเวลาแล้วนะลูก เตรียมวิ่งให้ดี! ลูกชิ้นร้อนๆ รออยู่หลังเส้นชัยจ้า!",
+            "en": "Almost time, kid—sprint hard! Hot meatballs waiting past the finish line!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แอบส่งสัญญาณมือแบบสายลับก่อนเร่งสปีด) เจอกันกลางลานในสามสิบวิ สายลับศูนย์เจ็ด!",
+            "en": "(flashes a spy hand-signal before jogging ahead) Meet you in the clearing in thirty, Agent 07!"
+          },
+          "who": "hunter-pek",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chase-bridge"
+      }
+    },
+    {
+      "id": "crew-van",
+      "name": {
+        "th": "รถตู้กองถ่าย",
+        "en": "Crew van"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างรถตู้กองถ่าย น็อตเปลี่ยนแบตเตอรี่กล้องสำรองอย่างคล่องแคล่ว ส่วนพลอยปรับเสาวิทยุให้ชัดกริบ",
+            "en": "By the crew van, Not swaps in a fresh camera battery while Ploy tunes the comms antenna."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "แบตเต็มร้อยแล้วครับ พร้อมถ่ายช็อตไคลแมกซ์! คราวนี้ผมจะวิ่งหมุนสามร้อยหกสิบองศาเลย!",
+            "en": "Battery at 100%—ready for the climax! Doing a full 360 orbit this time!"
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกหน่วยประจำตำแหน่ง! เป๊กกำลังเดินเข้าลานตัดสินแล้ว!",
+            "en": "All units to positions—Pek’s entering the final clearing!"
+          },
+          "who": "ally-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              },
+              {
+                "who": "cameraman-not",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chase-bridge"
+      }
+    },
+    {
+      "id": "exit-gate",
+      "name": {
+        "th": "ประตูตลาดโต้รุ่ง",
+        "en": "Market exit"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงนกหวีดหมดเวลาดังลั่นทั่วตลาด ไฟท้ายแท็กซี่สว่างรออยู่หน้าซอยตลาด",
+            "en": "The final whistle rings across the market as cab taillights glow patiently by the gate."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดเตากันได้แล้วจ้า กินลูกชิ้นรอบดึกกันก่อนกลับ! ป้าแถมน้ำจิ้มให้คนละถุง!",
+            "en": "Turning off the grill—late-night meatballs for everyone! Extra dip on the house!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟล์กล้องสมบูรณ์ทุกช็อตครับพี่ชัย คืนนี้ปิดกองหล่อๆ เลย!",
+            "en": "Every shot clean on the card, Chai—gorgeous wrap!"
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "after-bell"
+      }
+    },
+    {
+      "id": "dip-wrap",
+      "name": {
+        "th": "ควันจางกลางตลาด",
+        "en": "Smoke clears"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนยกไม้ลูกชิ้นชนกันกลางตลาดโต้รุ่งเหมือนฉากปิดหนังสายลับ",
+            "en": "Everyone clinks meatball skewers under the orange lights like a spy-movie wrap."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ภารกิจนี้ไม่ติดลบก็บุญแล้วสายลับศูนย์เจ็ด! ขอบคุณที่ไม่โกรธเรื่องเลขซอยนะ!",
+            "en": "Calling this mission a glorious draw, Agent 07—thanks for forgiving the alley map!"
+          },
+          "who": "ally-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบหน้าขอภารกิจในห้างติดแอร์บ้างนะ วิ่งกลางควันลูกชิ้นจนเสื้อหอมไปสามวันแล้ว กลับหอไปแมวคงนึกว่าซื้อลูกชิ้นมาฝากทั้งตลาด",
+            "en": "Next op in an air-conditioned mall, please—my shirt smells like meatballs for a week, my neighbours will think I opened a cart."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะลั่นพร้อมยื่นถุงน้ำจิ้มขวดเล็กให้เป็นของแถม) เอาน้ำจิ้มกลับไปจิ้มไข่เจียวพรุ่งนี้เช้าด้วยสิลูก ป้าทำเองกับมือรับรองอร่อยกว่าธงสีทองเยอะ!",
+            "en": "(laughs, handing you a jar of dip) Take a jar for tomorrow’s omelette—homemade, tastes ten times better than a gold flag!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดแว่นกันแดดเก็บใส่เสื้อโค้ตอย่างภูมิใจ) ตอนนี้ได้ทั้งความลุ้นแบบหนังสายลับ ทั้งกลิ่นลูกชิ้น ทั้งหัวใจของคนในทีม ยอดวิวถล่มทลายแน่นอน!",
+            "en": "(tucks shades into his coat proudly) Spy suspense, grilled meatballs, and genuine heart—this edit breaks every record!"
+          },
+          "who": "pd-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "left"
+              },
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมถ่ายรูปรวมทั้งสองทีมกับรถเข็นป้าจอยเก็บไว้เรียบร้อยแล้วครับ คืนนี้ปิดกองแบบตำนานตลาดโต้รุ่งเลย!",
+            "en": "Got the group shot of both squads beside Joy’s cart—instant night-market legend!"
+          },
+          "who": "cameraman-not",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              },
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "hunter-pek",
+    "backdrop": "backdrop.night-market"
+  },
+  "endings": [
+    {
+      "id": "tenth-birthday",
+      "title": {
+        "th": "เทียนสิบเล่มที่เชียงใหม่",
+        "en": "Ten Candles in Chiang Mai"
+      },
+      "text": {
+        "th": "เป๊กขึ้นไฟลต์หกโมงเช้าทันเป่าเค้กวันเกิดครบสิบขวบของน้องปิ่นพอดี เย็นวันรุ่งขึ้นเขาส่งรูปน้องปิ่นชูไม้ลูกชิ้นปิ้งที่ป้าจอยฝากใส่กล่องเก็บความร้อนไปให้ พร้อมข้อความว่า 'น้องบอกว่าสายลับศูนย์เจ็ดเท่กว่าพี่เป๊กอีก' ตอนนี้รายการตั้งชื่อภารกิจตลาดโต้รุ่งว่า 'ปฏิบัติการลูกชิ้นน้ำจิ้ม'",
+        "en": "Pek catches the 6 AM flight right in time for Pin’s ten birthday candles. Next evening he sends a photo of Pin holding Auntie Joy’s insulated meatballs: 'She says Agent 07 is cooler than me.' Fans forever call the episode Operation Meatball Dip."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ส่งเสียงผ่านวิดีโอคอลกับเค้กสิบเล่ม) ขอบคุณมากนะสายลับศูนย์เจ็ด น้องปิ่นขอจองเป็นแฟนคลับเบอร์หนึ่งเลย!",
+            "en": "(video-calling beside ten candles) Thanks, Agent 07—Pin just claimed fan-club number one!"
+          },
+          "who": "hunter-pek",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีหน้าปิ่นมาเที่ยวกรุงเทพฯ แวะมากินลูกชิ้นร้านป้าฟรีไม่อั้นเลยนะลูก!",
+            "en": "Next time Pin visits Bangkok, unlimited free meatballs at my cart!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["hand-meatballs-secret"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "ice-chest-win",
+      "title": {
+        "th": "ภารกิจน้ำจิ้มสำเร็จ",
+        "en": "Operation Dip Accomplished"
+      },
+      "text": {
+        "th": "ทีมสายลับคว้าชัยชนะอย่างขาวสะอาด เป๊กได้กลับเชียงใหม่ทันไฟลต์เช้าโดยไม่เสียหน้าทีม และป้าจอยขายลูกชิ้นระเบิดหมดเกลี้ยงตั้งแต่สามทุ่มทุกคืนเพราะคนตามรอยธงสีทอง",
+        "en": "Spy Team claims a spotless win, Pek makes his morning flight with honour intact, and Auntie Joy sells out by nine every night thanks to fans tracing the gold flag."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "รหัสลับวันนี้ผ่านฉลุย! ถึงฉันจะบอกเลขซอยผิดตอนแรกก็เถอะนะ",
+            "en": "Mission flawless—even if I misread the alley number at first."
+          },
+          "who": "ally-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              },
+              {
+                "who": "cameraman-not",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวหน้าขอวิ่งในห้างติดแอร์บ้างนะครับพี่ ขาผมเป็นตะคริวแล้ว",
+            "en": "Next time let’s chase in an air-conditioned mall—my calves are cramping."
+          },
+          "who": "cameraman-not",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["reveal-ice-stash"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "meatball-cinema",
+      "title": {
+        "th": "สายลับลูกชิ้นระเบิด",
+        "en": "Agent Exploding Meatball"
+      },
+      "text": {
+        "th": "ช็อตหมุนตัวปัดถุงลูกชิ้นพร้อมรหัสลับ 'น้ำจิ้มเผ็ดกลาง' กลายเป็นมีมหนังแอ็กชันแห่งปี พี่ชัยใส่เอฟเฟกต์ระเบิดไฟใส่รถเข็นป้าจอยในทีเซอร์จนคนดูแห่คอมเมนต์ว่ายิ่งใหญ่กว่าหนังสายลับฮอลลีวูด",
+        "en": "Your meatball feint and 'Medium-Spicy Dip' codeword become the action meme of the year. Chai edits CGI explosions behind Joy’s cart in the trailer, drawing comparisons to blockbuster spy thrillers."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ใส่แว่นดำชมทีเซอร์) ผมบอกแล้วว่าเสื้อโค้ตในตลาดสามสิบองศามันคุ้ม!",
+            "en": "(watching the trailer in shades) Told you the trench coat in 30-degree heat was worth it!"
+          },
+          "who": "pd-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "neon",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาไฟระเบิดออกจากรถเข็นป้าเดี๋ยวนี้! เดี๋ยวลูกค้าคิดว่าร้านป้าแก๊สรั่ว!",
+            "en": "Take those CGI explosions off my cart—customers will think my gas tank leaks!"
+          },
+          "who": "vendor-pajoy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["smoke-meatball-decoy"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "dip-trail",
+      "title": {
+        "th": "รอยน้ำจิ้มนำทาง",
+        "en": "The Chilli-Dip Trail"
+      },
+      "text": {
+        "th": "สุดท้ายทั้งสองทีมมานั่งล้อมวงกินลูกชิ้นป้าจอยจนลืมเวลา เป๊กได้ไฟลต์เช้าทันฉิวเฉียด ส่วนธงสีทองถูกป้าจอยซักให้สะอาดจนหอมน้ำยาปรับผ้านุ่มแล้วส่งคืนรายการในวันรุ่งขึ้น",
+        "en": "Both squads end up sharing Auntie Joy’s meatballs until closing. Pek still makes his morning flight, and Joy washes the gold flag floral-fresh before returning it to production."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ธงหอมกว่าตอนมาอีกนะ วันหลังอย่าเอาไปจุ่มหม้อป้าอีกล่ะ",
+            "en": "Smells better than new—don’t dunk it in my dip pot again."
+          },
+          "who": "vendor-pajoy",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "vendor-pajoy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับทราบค่ะป้า! ซีซันหน้าเจอกันใหม่นะคะ!",
+            "en": "Copy that, Auntie! See you next season!"
+          },
+          "who": "ally-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "spy",
+            "min": 4
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "flag-at-feet",
+      "title": {
+        "th": "ธงหล่นตรงหน้าเท้า",
+        "en": "Flag at His Shoes"
+      },
+      "text": {
+        "th": "ถุงพลาสติกขาดพอดีตอนเหลือห้าวินาที ธงสีทองร่วงตุ๊บลงตรงหน้าเท้าเป๊ก เป๊กยืนอึ้งทำอะไรไม่ถูกแต่กล้องห้าตัวจับภาพไว้หมด เขาจำใจหยิบธงขึ้นชูชนะไปแบบหน้าเศร้าที่สุดในประวัติศาสตร์เกมโชว์ แล้วต้องรีบวิ่งไปขอพี่ชัยเปลี่ยนไฟลต์เป็นรอบเย็นแทน",
+        "en": "The bag tears with five seconds left, dropping the gold flag right onto Pek’s shoes. Five cameras catch it. Forced to hoist the flag in the saddest victory in TV history, Pek sprints to beg Chai for an evening flight."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือธงสีทองทำหน้าจ๋อย) ชนะแล้วครับ... แง พี่ชัยครับ ผมขอสลับไฟลต์เย็นได้ไหมครับ",
+            "en": "(holds the gold flag glumly) Yay, I won... Chai, can we rebook the evening flight?"
+          },
+          "who": "hunter-pek",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "hunter-pek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอนหายใจยื่นมือถือให้) เดี๋ยวรายการจองตั๋วรอบบ่ายให้เองครับ ไปเป่าเค้กให้น้องทันแน่นอน",
+            "en": "(sighs, handing over his phone) Production’s booking you the afternoon flight. You’ll make the candles."
+          },
+          "who": "pd-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-chai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.campsite"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ลูกชิ้น",
+        "en": "meatballs"
+      },
+      {
+        "th": "น้ำจิ้ม",
+        "en": "dip"
+      },
+      {
+        "th": "ธง",
+        "en": "flag"
+      },
+      {
+        "th": "สายลับ",
+        "en": "spy"
+      },
+      {
+        "th": "ตลาดโต้รุ่ง",
+        "en": "night market"
+      },
+      {
+        "th": "วันเกิด",
+        "en": "birthday"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ฆ่า",
+        "en": "kill"
+      },
+      {
+        "th": "ระเบิดจริง",
+        "en": "real bomb"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "ตำรวจ",
+        "en": "police"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "tenth-birthday": {
+      "th": "ช่วยเป๊กจัดฉากไล่ล่าอย่างสมเกียรติ แล้วฝากลูกชิ้นป้าจอยให้น้องปิ่นในวินาทีสุดท้าย",
+      "en": "Stage an honourable spy chase with Pek and pass him Joy’s meatballs for Pin at the buzzer"
+    },
+    "ice-chest-win": {
+      "th": "ซ่อนธงไว้จนครบเวลาและคว้าชัยชนะอย่างสมศักดิ์ศรี",
+      "en": "Keep the dip-flag hidden to the buzzer and win clean"
+    },
+    "meatball-cinema": {
+      "th": "ปิดฉากด้วยท่วงท่าสายลับลูกชิ้นสุดเว่อร์วัง",
+      "en": "Close the chase with pure action-movie meatball flair"
+    },
+    "dip-trail": {
+      "th": "ประคองเกมจนจบด้วยไหวพริบและกลิ่นน้ำจิ้ม",
+      "en": "Carry the mission home on quick wits and meatball aroma"
+    },
+    "flag-at-feet": {
+      "th": "ทำธงหล่นตรงหน้าเป๊กก่อนหมดเวลาห้าวินาที",
+      "en": "Drop the flag right onto Pek’s shoes with five seconds left"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-khaosan-sister-sighting",
+    "line": {
+      "th": "คืนถัดไปคุณเดินเล่นถนนข้าวสารสบายใจ แต่นึกไม่ถึงว่าจะเดินชนพี่สาวนักเรียนแพทย์ที่ควรจะอ่านหนังสืออยู่หอ",
+      "en": "Next night on Khaosan Road you bump straight into your med-student sister who is supposed to be studying"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-ploy",
+      "ask": {
+        "th": "ก่อนเกมเริ่มทำไมเสื้อมีกลิ่นพริกคั่วติดมาเต็มเลย",
+        "en": "Why did your shirt smell of roasted chilli before the game even started?"
+      },
+      "ideas": [
+        {
+          "th": "เดินเฉียดเตาปิ้งลูกชิ้น",
+          "en": "brushed past a meatball grill"
+        },
+        {
+          "th": "แอบชิมน้ำจิ้มเช็กพิษ",
+          "en": "taste-testing dip for poison"
+        },
+        {
+          "th": "น้ำหอมสายลับกลิ่นใหม่",
+          "en": "new spy cologne"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

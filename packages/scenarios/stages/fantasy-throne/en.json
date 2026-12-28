@@ -1,0 +1,48 @@
+{
+  "title": "The Fantasy Throne Room",
+  "tagline": "Chaotic heroes and anime trouble",
+  "cast": {
+    "king": {
+      "name": "King Longbeard",
+      "criterion": "Honour"
+    },
+    "mage": {
+      "name": "The Party Mage",
+      "criterion": "Drama"
+    },
+    "pawn-uncle": {
+      "name": "The Pawnshop Uncle",
+      "criterion": "Laughs / debts"
+    }
+  },
+  "situations": {
+    "s1": "The King wants the Demon King defeated today, but last night you pawned the \"Legendary Holy Sword\" to pay for barbecue!",
+    "s2": "The mage found out you sold the \"party's healing potions\" and spent it all on gacha just before the boss dungeon",
+    "s3": "You let the dragon guarding the treasure out of its cage because you thought it wanted a walk",
+    "s4": "You cast the wrong spell and knocked down half of the King's tower in the middle of the feast",
+    "s5": "You come back from the boss fight empty-handed and must explain why the \"golden armour\" is gone and only your shorts are left",
+    "s6": "Your healing potion went wrong, and now the King meows like a cat in front of the whole court!"
+  },
+  "words": {
+    "must": ["upgrade", "strategy", "Demon King", "secret", "new skill", "parallel world"],
+    "banned": ["pawn", "money", "gacha", "barbecue", "broken", "ran away"]
+  },
+  "twists": [
+    {
+      "id": "throne-t1",
+      "text": "The party mage's crystal ball just replayed you walking out of the pawnshop!"
+    },
+    {
+      "id": "throne-t2",
+      "text": "A royal messenger pigeon just dropped a signed pawn ticket right onto the throne!"
+    },
+    {
+      "id": "throne-t3",
+      "text": "The Holy Sword just telepathically snitched to the King: 'They traded me for barbecue!'"
+    },
+    {
+      "id": "throne-t4",
+      "text": "Glowing mana footprints lead straight from the royal vault to your boots!"
+    }
+  ]
+}

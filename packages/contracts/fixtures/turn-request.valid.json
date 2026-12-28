@@ -3,14 +3,23 @@
   "roomCode": "R327",
   "stageId": "classroom-r301",
   "situationId": "late-submission",
+  "twistId": "t02",
   "locale": "th",
   "seat": 1,
   "playerId": "p_def1",
   "displayName": "บีม",
+  "inputMethod": "voice",
   "transcript": "อาจารย์ครับ Wi-Fi หอหลุดตอนกำลัง push โค้ดพอดีครับ ผมไม่ได้ลืมส่งนะครับ",
   "audioClipKey": "rooms/R327/turn_001.webm",
   "durationSeconds": 12.4,
   "mustWords": ["Wi-Fi", "push"],
   "bannedWords": ["ลืม"],
+  "bannedCards": [
+    {
+      "word": "ลืม",
+      "thrownByPlayerId": "p_jury1"
+    }
+  ],
+  "previousTurnsSummary": ["ฟ้า อ้างว่าไฟดับทั้งหอแล้วอัดไม่ทัน"],
   "challengeId": "speak-fast"
 }

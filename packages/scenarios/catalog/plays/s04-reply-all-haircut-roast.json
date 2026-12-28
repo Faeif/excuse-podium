@@ -1,0 +1,2618 @@
+{
+  "title": {
+    "th": "อ่านแล้ว 300",
+    "en": "Read by 300"
+  },
+  "tagline": {
+    "th": "นิ้วลั่นส่งสติกเกอร์ล้อหัวเหม่งหัวหน้าเข้ากลุ่มบริษัทสามร้อยคน และตัวเลขคนอ่านกำลังวิ่งไม่หยุด",
+    "en": "One wrong thumb sent a bald-joke sticker to all 300 staff. The read counter will not stop climbing"
+  },
+  "synopsis": {
+    "th": "คุณตั้งใจส่งสติกเกอร์ไข่ต้มเงาวับล้อทรงผมใหม่ของหัวหน้าสมชายให้ฟ้า แต่ดันส่งเข้ากลุ่มบริษัททั้งสามร้อยคน แถมพลอยเผลอกดปักหมุด และหัวหน้าขึ้นว่าอ่านแล้ว",
+    "en": "You meant to send a shiny-egg sticker roasting Boss Somchai’s shaved head to Fah. It landed in the 300-person company chat, Ploy pinned it, and Somchai just marked it read."
+  },
+  "mood": "heat",
+  "cast": [
+    {
+      "id": "boss-somchai",
+      "name": {
+        "th": "หัวหน้าสมชาย",
+        "en": "Boss Somchai"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "หัวหน้าฝ่ายปฏิบัติการ วันนี้โกนหัวเกลี้ยงมาทำงานพร้อมยิ้มอ่อนโยนผิดปกติ",
+        "en": "Head of Operations. Arrived completely shaved today with an unusually gentle smile"
+      },
+      "secret": {
+        "th": "โกนหัวเป็นเพื่อนลูกสาวเจ็ดขวบที่โรงพยาบาลเมื่อคืนนี้",
+        "en": "Shaved his head last night to match his seven-year-old daughter in hospital"
+      }
+    },
+    {
+      "id": "ally-fah",
+      "name": {
+        "th": "ฟ้า โต๊ะข้างๆ",
+        "en": "Fah the Desk Neighbor"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "เพื่อนซี้ที่ควรได้รับสติกเกอร์นั้น ตอนนี้กำลังนั่งกลั้นหายใจและพิมพ์แผนกู้ชีพสิบสองข้อ",
+        "en": "The friend who was meant to receive the sticker. Holding her breath and typing a twelve-step rescue plan"
+      },
+      "secret": {
+        "th": "แอบสั่งวิกปลอมส่งด่วนมาช่วยปลอบใจคุณเผื่อต้องหนีออกนอกประเทศ",
+        "en": "Express-ordered a fake wig in case you have to flee the country"
+      }
+    },
+    {
+      "id": "gossip-ploy",
+      "name": {
+        "th": "พลอย แอดมินกลุ่ม",
+        "en": "Ploy the Group Admin"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "แอดมินกลุ่มบริษัท มือไวกว่าความคิด เผลอกดปักหมุดสติกเกอร์ไข่ต้มเพราะนึกว่าเป็นกิจกรรมใหม่",
+        "en": "Company chat admin. Faster thumb than brain—pinned the egg sticker thinking it was a wellness campaign"
+      },
+      "secret": {
+        "th": "กดเลิกปักหมุดไม่เป็นเพราะเพิ่งอัปเดตแอปเมื่อเช้า",
+        "en": "Cannot unpin it because the app updated this morning"
+      }
+    },
+    {
+      "id": "it-tae",
+      "name": {
+        "th": "เต้ ฝ่ายไอที",
+        "en": "Tae from IT"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "สายเทคนิคที่เชื่อว่าทุกปัญหาในชีวิตแก้ได้ด้วยการรีสตาร์ตเราเตอร์ทั้งชั้น",
+        "en": "Believes every human crisis can be solved by rebooting the floor router"
+      },
+      "secret": {
+        "th": "เคยเผลอส่งมีมหมาเข้ากลุ่มบอร์ดบริหารมาก่อนเลยเห็นใจคุณสุดหัวใจ",
+        "en": "Once sent a dog meme to the board chat and sympathizes deeply"
+      }
+    },
+    {
+      "id": "auntie-nuan",
+      "name": {
+        "th": "ป้านวล แม่บ้านชั้นสิบสอง",
+        "en": "Auntie Nuan of Floor 12"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "ชงกาแฟให้ทั้งชั้น รู้ความลับทุกคนจากของที่วางทิ้งไว้บนโต๊ะตอนค่ำ",
+        "en": "Brews coffee for the whole floor. Knows every heart from what gets left on desks after hours"
+      },
+      "secret": {
+        "th": "เห็นหัวหน้าสมชายคุยกับลูกสาวผ่านวิดีโอคอลเมื่อเช้าพร้อมติดดาวทองบนแก้ว",
+        "en": "Saw Somchai video-calling his daughter this morning and sticking a gold star on his mug"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "spin",
+      "label": {
+        "th": "แถเป็นแคมเปญ",
+        "en": "Campaign spin"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อปั่นสติกเกอร์ให้ดูเหมือนงานจริง",
+        "en": "Rises when you spin the sticker into a real campaign"
+      }
+    },
+    {
+      "id": "heart",
+      "label": {
+        "th": "มองเห็นคนข้างหลัง",
+        "en": "Seeing the person"
+      },
+      "start": -4,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อหยุดล้อแล้วฟังว่าเกิดอะไรขึ้น",
+        "en": "Rises when you stop joking and look closer"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "read-14",
+      "name": {
+        "th": "อ่านแล้ว 14",
+        "en": "Read by 14"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "สติกเกอร์ไข่ต้มมีแสงสะท้อนวิบวับพร้อมคำว่า 'หัวหน้าสะท้อนแสงจนจอสว่าง' ลอยเด่นกลางกลุ่ม 'บริษัทเราครอบครัวเดียวกัน (300)'",
+            "en": "A glittering boiled-egg sticker reading 'Boss’s dome lights up the monitor' floats in 'One Big Family (300)'."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "alarm",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "card": {
+              "th": "09:04 น. · อ่านแล้ว 14",
+              "en": "9:04 AM · Read by 14"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระโดดข้ามโต๊ะมากดปุ่มลบ) ไม่ทัน! ปุ่มยกเลิกส่งหายไปแล้ว! อ่านแล้วสี่สิบห้า!",
+            "en": "(vaults her desk for the unsend button) Too late! Unsend is gone! Read by forty-five!"
+          },
+          "who": "ally-fah",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-fah",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 80,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 35,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -4,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือมือถือยิ้มกว้าง) ว้าว! เธอเปิดโหวตมาสคอตโครงการไข่ต้มเพื่อสุขภาพเหรอ ปักหมุดให้แล้วนะจ๊ะ!",
+            "en": "(walks over beaming) Ooh, voting for the Healthy Boiled-Egg mascot? Pinned it for you!"
+          },
+          "who": "gossip-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-ploy",
+                "spot": "right"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พลอย! เอาหมุดออกเดี๋ยวนี้!",
+            "en": "Ploy! Unpin it right now!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แอปอัปเดตเมื่อเช้า ปุ่มเอาออกมันย้ายไปไหนไม่รู้... อุ๊ย หัวหน้าสมชายขึ้นว่ากำลังพิมพ์แล้วค่ะ!",
+            "en": "The app updated and hid the unpin button... Oops, Boss Somchai is typing!"
+          },
+          "who": "gossip-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตัวเลขคนอ่านพุ่งไป 89 สามจุดข้างชื่อหัวหน้าสมชายกำลังเด้งไม่หยุด",
+          "en": "Read count hits 89. Three dots bounce beside Boss Somchai’s name."
+        },
+        "options": [
+          {
+            "id": "flood-stickers",
+            "label": {
+              "th": "ส่งสติกเกอร์ไก่ ไข่ดาว ข้าวต้ม ตามไปอีกสิบอันให้เหมือนบอทค้าง",
+              "en": "Flood ten chicken, fried-egg, and porridge stickers like a stuck bot"
+            },
+            "next": "it-raid",
+            "reply": {
+              "say": {
+                "th": "อัจฉริยะหรือบ้าไม่รู้ แต่มันดูเหมือนเธอหิวข้าวเช้ามากเลยตอนนี้!",
+                "en": "Genius or insane, you now just look desperately hungry!"
+              },
+              "who": "ally-fah",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-cat",
+            "label": {
+              "th": "พิมพ์ต่อทันทีว่า 'แมวเหยียบมือถือ!' ขอโทษทั้งสามร้อยคน",
+              "en": "Type instantly: 'Sorry everyone, my cat walked on the phone!'"
+            },
+            "next": "it-raid",
+            "reply": {
+              "say": {
+                "th": "แมวพิมพ์ภาษาไทยเก่งแถมเลือกสติกเกอร์ไข่ต้มตรงทรงผมหัวหน้าเป๊ะเลยนะคะ",
+                "en": "Remarkable cat—types Thai and matches the boss’s haircut!"
+              },
+              "who": "gossip-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 1,
+              "heart": -1
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "walk-to-boss",
+            "label": {
+              "th": "เลิกพิมพ์ แล้วเดินไปขอโทษหัวหน้าสมชายตรงๆ ที่ห้องเลย",
+              "en": "Stop typing and walk straight to Somchai’s office to apologize"
+            },
+            "next": "pantry-pause",
+            "reply": {
+              "say": {
+                "th": "(จับแขนไว้) ใจกล้ามาก... แต่อย่างน้อยแวะดูห้องเขาผ่านกระจกก่อนนะว่าเขาโกรธไหม",
+                "en": "(grabs your sleeve) Brave... at least peek through the glass first!"
+              },
+              "who": "ally-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "gossip-ploy",
+          "believed": {
+            "next": "it-raid",
+            "reply": {
+              "say": {
+                "th": "อ๋อ! แคมเปญอาหารเช้าจริงๆ ด้วย! งั้นเดี๋ยวพลอยพิมพ์ช่วยดันในกลุ่มให้นะคะ!",
+                "en": "Oh, it really is a breakfast campaign! I’ll hype it in the chat!"
+              },
+              "who": "gossip-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3
+            }
+          },
+          "doubted": {
+            "next": "it-raid",
+            "reply": {
+              "say": {
+                "th": "หน้าเธอซีดกว่าไข่ต้มในรูปอีกนะ... ไปหาฝ่ายไอทีด่วนเลยไหม",
+                "en": "You’re paler than the egg in that sticker... IT desk, fast?"
+              },
+              "who": "gossip-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1,
+              "spin": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "pinned-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือกลุ่มบริษัท",
+            "en": "Company chat phone"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ยอดอ่าน 89 มีคนกดหัวเราะ 14 คน แล้วรีบกดยกเลิกพร้อมกัน 14 คนตอนเห็นชื่อหัวหน้าโผล่",
+            "en": "Read by 89. Fourteen laugh reacts appeared, then vanished simultaneously when Somchai entered"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "it-raid",
+      "name": {
+        "th": "อ่านแล้ว 142 · แผนตัดไฟ",
+        "en": "Read by 142 · Cut the wifi"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับฟ้าวิ่งมาถึงคอกฝ่ายไอที เต้กำลังดื่มกาแฟเย็นพลางมองจอมอนิเตอร์สามจอ",
+            "en": "You and Fah sprint to IT. Tae sips iced coffee behind three monitors."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "09:07 น. · อ่านแล้ว 142",
+              "en": "9:07 AM · Read by 142"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นแล้วครับ ไข่ต้มเงามาก ผมรีบเตรียมสวิตช์รีสตาร์ตไวไฟทั้งตึกไว้ให้แล้วครับ เอาไหม",
+            "en": "Saw it. Very shiny egg. Hand is already on the floor-wide wifi breaker. Say the word."
+          },
+          "who": "it-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เต้! ถ้าดับไวไฟ ทุกคนก็ใช้เน็ตมือถืออ่านอยู่ดีไหมล่ะ!",
+            "en": "Tae! Cut the wifi and everyone just reads it on 5G!"
+          },
+          "who": "ally-fah",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              },
+              {
+                "who": "it-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นแผนสองครับ ผมส่งประกาศปลอมว่าเซิร์ฟเวอร์ทดสอบสติกเกอร์สุ่มทำงานผิดพลาด... แต่ต้องขออนุมัติจากหัวหน้าสมชายอยู่ดีครับ",
+            "en": "Plan B: fake system alert blaming a rogue sticker-test script... though Somchai has to sign off on IT alerts."
+          },
+          "who": "it-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตัวเลขคนอ่านแตะ 198 มีคนพิมพ์ในกลุ่มว่า 'ไข่ต้มน่ารักดีนะคะ'",
+          "en": "Read by 198. Someone just replied 'Cute egg!'"
+        },
+        "options": [
+          {
+            "id": "fake-bug",
+            "label": {
+              "th": "จัดแผนสองเลยเต้ ออกประกาศทดสอบระบบสติกเกอร์ด่วน",
+              "en": "Run Plan B, Tae—push the sticker-test alert now"
+            },
+            "next": "pantry-pause",
+            "reply": {
+              "say": {
+                "th": "รับทราบครับ! 'ระบบกำลังทดสอบความสว่างหน้าจอด้วยไอคอนไข่' — ยิงไปแล้วครับ!",
+                "en": "Copy! 'Testing screen brightness with egg icon'—sent!"
+              },
+              "who": "it-tae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "check-boss-calendar",
+            "label": {
+              "th": "เต้ ช่วยดูตารางห้องหัวหน้าหน่อย เช้านี้เขาเพิ่งกลับมาจากไหน",
+              "en": "Tae, check Somchai’s morning calendar. Where did he come from today?"
+            },
+            "next": "pantry-pause",
+            "reply": {
+              "say": {
+                "th": "เขาลาครึ่งเช้าเมื่อวานครับ หมายเหตุเขียนแค่ว่า 'พามะลิไปโรงพยาบาล' แล้วเมื่อเช้าก็มาแต่หกโมงเลย",
+                "en": "Took yesterday afternoon off—note says 'Mali at hospital'. Still came in at six AM today."
+              },
+              "who": "it-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "abort-coverup",
+            "label": {
+              "th": "พอเถอะ อย่าโกหกเพิ่มเลย ยิ่งปั่นเดี๋ยวยิ่งเละ",
+              "en": "Stop. No fake alerts. Spinning harder just makes it uglier"
+            },
+            "next": "corridor-walk",
+            "reply": {
+              "say": {
+                "th": "น่านับถือครับ เคยมีคนดับไฟตึกหนีมีมแล้วโดนหนักกว่าเดิมสองเท่า",
+                "en": "Respect. Once saw a guy pull a fire alarm over a meme—went twice as badly."
+              },
+              "who": "it-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1,
+              "spin": -1
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "it-monitor",
+          "asset": "prop.laptop-open",
+          "name": {
+            "th": "หน้าจอคิวแจ้งซ่อมไอที",
+            "en": "IT ticket monitor"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "มีข้อความจากหัวหน้าสมชายส่งมาเมื่อตีห้า: 'ช่วยตั้งภาพหน้าจอห้องประชุมเป็นรูปดาวสีทองให้หน่อยครับ วันนี้วันดี'",
+            "en": "A 5 AM ticket from Somchai: 'Please set the meeting-room screensaver to gold stars today. Good day.'"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "corridor-walk",
+      "name": {
+        "th": "ทางเดินหน้าคอกบัญชี",
+        "en": "Past accounting"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ตลอดทางเดินไปแพนทรี เสียงแจ้งเตือนมือถือดังขึ้นทีละโต๊ะเหมือนคลื่นน้ำ เพื่อนร่วมงานสามคนเงยหน้าขึ้นมองคุณแล้วรีบก้มหลบพร้อมกัน",
+            "en": "All down the aisle, phones ping desk by desk like a wave. Three colleagues glance up at you and immediately duck back down."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินก้าวตามหลังมา) อ่านแล้ว 215 คน... แม้แต่แม่บ้านชั้นแปดยังกดอ่านแล้ว!",
+            "en": "(hurrying behind) Read by 215... even floor 8’s cleaner read it!"
+          },
+          "who": "ally-fah",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่างน้อยเราก็ได้ออกกำลังกายเดินหนีสายตาทั้งชั้นล่ะนะ",
+            "en": "At least we’re getting our cardio dodging every stare on the floor."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนไล่หลังมา) ถ้าหัวหน้าถาม บอกว่าผมกำลังเทสต์ระบบแบนด์วิดท์สติกเกอร์อยู่นะครับ!",
+            "en": "(calling down the hall) If he asks, say IT is stress-testing sticker bandwidth!"
+          },
+          "who": "it-tae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "right"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "pantry-pause"
+      }
+    },
+    {
+      "id": "pantry-pause",
+      "name": {
+        "th": "อ่านแล้ว 247 · ดาวทองบนแก้ว",
+        "en": "Read by 247 · The gold star"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าแพนทรีกลิ่นกาแฟคั่วหอมอุ่น ป้านวลกำลังล้างแก้วเก็บความร้อนใบใหญ่ของหัวหน้าสมชายอย่างเบามือ",
+            "en": "By the pantry, roasted coffee smells warm. Auntie Nuan gently rinses Boss Somchai’s big thermos."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "09:12 น. · อ่านแล้ว 247",
+              "en": "9:12 AM · Read by 247"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว หนูมาทำอะไรหน้าซีดอยู่ตรงนี้จ๊ะ กินกาแฟสักแก้วไหม... ระวังนะ แก้วนี้ของหัวหน้า ป้าต้องล้างหลบสติกเกอร์ดาวทอง",
+            "en": "Why so pale, dear? Need coffee? Careful with this mug—Boss told me never to scrub off the gold star."
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดาวทอง... ใครแปะให้เขาเหรอป้า",
+            "en": "A gold star... who stuck that on for him?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้องมะลิ ลูกสาวเจ็ดขวบของเขาจ้ะ เมื่อคืนน้องให้คีโมรอบสอง ผมร่วงหมดเลย น้องร้องไห้กลัวเพื่อนล้อ คุณสมชายเลยโกนหัวตัวเองเป็นเพื่อนลูก แล้วน้องก็แปะดาวทองให้บอกว่าเราเป็นแก๊งหัวเหม่งดาวทอง",
+            "en": "His seven-year-old, Mali. Second round of chemo last night, lost all her hair, cried about being teased. Somchai shaved his own head right there. She stuck a gold star on him—Team Bald Stars."
+          },
+          "who": "auntie-nuan",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินตามมาได้ยินพอดี มือปิดปากเงียบกริบ) ...โอ๊ย ตายแล้ว ฉันอยากแทรกแผ่นดินหนีเดี๋ยวนี้เลย",
+            "en": "(arrives mid-sentence, hand over her mouth) ...Oh no. I want the floor to swallow me right now."
+          },
+          "who": "ally-fah",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-nuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนเคาน์เตอร์ข้างแก้วมีบัตรจอดรถโรงพยาบาลกับแผ่นสติกเกอร์ดาวสีทองเหลืออยู่ครึ่งแผง",
+          "en": "Beside the mug sit a hospital parking stub and a half-used sheet of gold star stickers."
+        },
+        "options": [
+          {
+            "id": "take-star-idea",
+            "label": {
+              "th": "ป้านวล... ขอสติกเกอร์ดาวทองให้พวกเราสักสองสามดวงได้ไหม",
+              "en": "Auntie Nuan... could we borrow a few of those gold stars?"
+            },
+            "next": "fork-plan",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาหยี ยื่นแผงสติกเกอร์ให้) เอาไปทั้งแผงเลยจ้ะ น้องมะลิคงดีใจถ้าเห็นทั้งออฟฟิศมีดาวเหมือนพ่อ",
+                "en": "(smiles warmly, handing the sheet) Take the whole sheet. Mali would love seeing the whole office wear stars like her dad."
+              },
+              "who": "auntie-nuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "panic-delete-all",
+            "label": {
+              "th": "ต้องหยุดพลอยก่อน! พลอยกำลังชวนคนทั้งกลุ่มส่งสติกเกอร์ไข่ต้มตาม!",
+              "en": "Stop Ploy first! She’s telling the whole chat to spam egg stickers too!"
+            },
+            "next": "fork-ploy",
+            "reply": {
+              "say": {
+                "th": "รีบวิ่งเลย! ตอนนี้ในกลุ่มมีไข่ต้มลอยมาสิบสองฟองแล้ว!",
+                "en": "Run! Twelve more eggs just dropped in the chat!"
+              },
+              "who": "ally-fah",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heart": 2,
+              "spin": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-boss-mood",
+            "label": {
+              "th": "ป้านวล เมื่อเช้าหัวหน้าเปิดดูกลุ่มหรือยัง เขาโกรธไหม",
+              "en": "Auntie Nuan, did Somchai see the chat this morning? Did he look hurt?"
+            },
+            "next": "fork-plan",
+            "reply": {
+              "say": {
+                "th": "เขาเปิดดูแล้วจ้ะ เขานั่งเงียบไปพักหนึ่ง แล้วก็หัวเราะเบาๆ บอกว่า 'เดี๋ยวเอาสติกเกอร์นี้ให้น้องมะลิดูดีกว่า เผื่อลูกขำ'",
+                "en": "He opened it. Sat quiet a second, then chuckled softly: 'Maybe I’ll show Mali this egg—might make her laugh.'"
+              },
+              "who": "auntie-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "parking-stub",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "บัตรจอดรถโรงพยาบาล",
+            "en": "Hospital parking stub"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ตราประทับแผนกกุมารเวช เวลาออก 04:45 น. ข้างหลังมีรอยดินสอสีวาดหน้ายิ้มหัวกลมๆ สองหน้า",
+            "en": "Paediatric ward stamp, exit 4:45 AM. On the back, crayon draws two smiling round bald heads"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "gold-thermos",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "แก้วเก็บความร้อนติดดาวทอง",
+            "en": "Gold-star thermos"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ดาวสีทองดวงเล็กติดเบี้ยวๆ ตรงกลางแก้ว เขียนด้วยปากกาเมจิกว่า 'พ่อเก่งที่สุด'",
+            "en": "A crooked gold star right on the front, marker reads 'Best Dad'"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-ploy",
+      "name": {
+        "th": "อ่านแล้ว 284 · ฝนไข่ต้ม",
+        "en": "Read by 284 · Egg storm"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณพุ่งมาคว้ามือถือพลอยแทบไม่ทัน หน้าจอกลุ่มบริษัทเต็มไปด้วยสติกเกอร์ไข่ต้ม ไข่ดาว ไข่พะโล้ ที่คนสามร้อยคนส่งตามอย่างเมามัน",
+            "en": "You lunge for Ploy’s phone. The company chat is now a waterfall of boiled eggs, fried eggs, and braised eggs from three hundred enthusiastic staff."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "09:15 น. · อ่านแล้ว 284",
+              "en": "9:15 AM · Read by 284"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีใจด้วยนะ! แคมเปญไข่ต้มเธอฮิตระเบิดเลย ฝ่ายบัญชีส่งไข่เค็มมาสามฟองแล้ว!",
+            "en": "Congrats! Your egg campaign is viral! Accounting just sent three salted eggs!"
+          },
+          "who": "gossip-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-ploy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับไหล่พลอยนิ่งๆ) พลอย หยุดก่อน หัวหน้าสมชายโกนหัวเป็นเพื่อนลูกสาวเจ็ดขวบที่ให้คีโมเมื่อคืน",
+            "en": "(holds Ploy’s shoulders steady) Ploy, stop. Somchai shaved his head for his seven-year-old daughter on chemo last night."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หน้าถอดสี มือถือเกือบหลุดมือ) ...จริงเหรอ พูดจริงใช่ไหม ตายแล้ว ฉันปักหมุดไปแล้วด้วย",
+            "en": "(drains of colour, nearly drops the phone) ...Seriously? Oh god, I pinned it."
+          },
+          "who": "gossip-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พลอยยืนมือสั่น รอว่าคุณจะแก้เกมยังไงก่อนถึง 300 คน",
+          "en": "Ploy stands trembling, waiting for your call before the counter hits 300."
+        },
+        "options": [
+          {
+            "id": "turn-to-stars",
+            "label": {
+              "th": "เปลี่ยนหมุดเป็นข้อความจริงใจ ส่งดาวทองไปให้น้องมะลิทั้งบริษัทเลย",
+              "en": "Turn the pin into a real message—have the whole firm send gold stars to Mali"
+            },
+            "next": "boss-door",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงขึ้นมาทันที) ได้! ปักหมุดใหม่อันทับอันเก่าได้เลย เดี๋ยวฉันพิมพ์เอง!",
+                "en": "(eyes welling up) Yes! A new pin replaces the old one. I’ll type it now!"
+              },
+              "who": "gossip-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "quiet-apology-chat",
+            "label": {
+              "th": "ไม่ต้องให้ใครรู้เรื่องลูกเขาถ้าเขายังไม่อยากเล่า ฉันขอพิมพ์ขอโทษในกลุ่มเอง",
+              "en": "Don’t broadcast his daughter’s illness without asking. I’ll apologize in the chat myself"
+            },
+            "next": "boss-door",
+            "reply": {
+              "say": {
+                "th": "จริงด้วย... ไม่ควรเอาเรื่องครอบครัวเขามาโพสต์ก่อนถามเขา เธอคิดรอบคอบมาก",
+                "en": "Right... we shouldn’t share his family’s news without asking. Good call."
+              },
+              "who": "gossip-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "keep-egg-charity",
+            "label": {
+              "th": "เปลี่ยนทุกสติกเกอร์ไข่ต้มเป็นกองทุนของเล่นเด็ก ฉันสมทบฟองละสิบบาท!",
+              "en": "Pledge ten baht per egg sticker for the kids’ ward toy fund!"
+            },
+            "next": "boss-door",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย! เจ๋งอะ! ฝ่ายการตลาดพิมพ์มาแล้วว่าขอสมทบด้วยอีกห้าพัน!",
+                "en": "Wait, brilliant! Marketing just pledged another five thousand!"
+              },
+              "who": "gossip-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3,
+              "heart": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fork-plan",
+      "name": {
+        "th": "อ่านแล้ว 289 · แผนหน้าห้องประชุม",
+        "en": "Read by 289 · Outside the room"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าห้องประชุมใหญ่ เต้กับฟ้าแอบมองลอดกระจก หัวหน้าสมชายนั่งจิบน้ำจากแก้วดาวทองเงียบๆ รอเริ่มประชุมเก้าโมงครึ่ง",
+            "en": "Outside the main meeting room, Tae and Fah peek through the glass. Somchai sits calmly sipping from his gold-star mug before the 9:30 standup."
+          },
+          "stage": {
+            "cut": "blinds",
+            "music": "quiet",
+            "shots": ["pan"],
+            "card": {
+              "th": "09:18 น. · อ่านแล้ว 289",
+              "en": "9:18 AM · Read by 289"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายังไม่พิมพ์อะไรลงกลุ่มเลยนะ... หรือเขาจะเรียกเธอเข้าไปคุยในห้องประชุมต่อหน้าทุกคน",
+            "en": "He still hasn’t posted in the group... What if he brings it up in the 9:30 meeting?"
+          },
+          "who": "ally-fah",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงสติกเกอร์ดาวทองมาแปะหน้าผากตัวเอง) ถ้าเขาเรียก เดี๋ยวผมเดินเข้าไปพร้อมดาวทองบนหน้าผากเป็นเพื่อนครับ",
+            "en": "(sticks a gold star right on his own forehead) If he does, I’m walking in with a star on my forehead beside you."
+          },
+          "who": "it-tae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "right"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบอีกดวงแปะหน้าผากตัวเองบ้าง) เออ ฉันเอาด้วย เดี๋ยวไปบอกพลอยให้หยุดส่งไข่ด้วย",
+            "en": "(sticks one on her forehead too) Count me in. Let me go tell Ploy to stop the eggs."
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลืออีกสิบนาทีจะถึงเวลาประชุมใหญ่ คุณจะเข้าหาหัวหน้าสมชายก่อนไหม",
+          "en": "Ten minutes to the all-hands. Do you approach Somchai before everyone walks in?"
+        },
+        "options": [
+          {
+            "id": "knock-alone",
+            "label": {
+              "th": "เคาะประตูเข้าไปขอโทษเขาเงียบๆ สองคนก่อนเริ่มประชุม",
+              "en": "Knock and apologize quietly one-on-one before the room fills"
+            },
+            "next": "boss-door",
+            "reply": {
+              "say": {
+                "th": "ผมเฝ้าหน้าประตูให้ครับ ไม่มีใครเข้ามาขัดแน่นอน",
+                "en": "I’ll guard the door. Nobody interrupts."
+              },
+              "who": "it-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "wear-star-walk",
+            "label": {
+              "th": "แปะดาวทองบนหน้าผากแล้วเดินเข้าไปขอโทษด้วยรอยยิ้ม",
+              "en": "Stick a gold star on your forehead and walk in to apologize"
+            },
+            "next": "boss-door",
+            "reply": {
+              "say": {
+                "th": "ดูดีขึ้นร้อยเปอร์เซ็นต์เลยแก สู้เขานะ",
+                "en": "Looks a hundred percent better on you. Go."
+              },
+              "who": "ally-fah",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "prep-deck-spin",
+            "label": {
+              "th": "เปิดสไลด์โครงการ 'ไข่ต้มวันศุกร์' ที่เต้ช่วยปั่นไว้ เผื่อแถต่อเนียนๆ",
+              "en": "Open Tae’s 'Boiled-Egg Friday' slide deck in case the spin still holds"
+            },
+            "next": "boss-door",
+            "reply": {
+              "say": {
+                "th": "ผมใส่กราฟโปรตีนไว้สามหน้าแล้วครับ ดูจริงจังมาก",
+                "en": "Added three protein charts. Looks dead serious."
+              },
+              "who": "it-tae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3
+            },
+            "tone": "bluff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "boss-door",
+      "name": {
+        "th": "อ่านแล้ว 299 · เคาะประตู",
+        "en": "Read by 299 · The knock"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเคาะประตูกระจกสองครั้ง หัวหน้าสมชายเงยหน้าขึ้น ถอดแว่นวางข้างแก้วดาวทอง",
+            "en": "You knock twice on the glass. Somchai looks up and sets his glasses beside the gold-star mug."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.2
+              },
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "09:22 น. · อ่านแล้ว 299",
+              "en": "9:22 AM · Read by 299"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เชิญครับ... นั่งก่อนสิ ผมว่าเราคงมีเรื่องไข่ต้มต้องคุยกันนิดหน่อย",
+            "en": "Come in... sit down. I think we have a boiled-egg matter to discuss."
+          },
+          "who": "boss-somchai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงเขาไม่ได้ดุเลย แต่ในมือเขาเปิดหน้าจอมือถือค้างไว้ที่สติกเกอร์ไข่ต้มเงาวับของคุณ",
+            "en": "His voice is not angry at all, yet his phone screen still shows your gleaming egg sticker."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บอกผมตามตรงนะ สติกเกอร์นี้ตั้งใจส่งให้ผม หรือตั้งใจส่งให้คนอื่น",
+            "en": "Tell me straight. Was this sticker meant for me, or for someone else?"
+          },
+          "who": "boss-somchai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หัวหน้าสมชายรอฟังคำตอบของคุณอย่างสงบ ไม่มีใครอื่นในห้อง",
+          "en": "Somchai waits calmly. Nobody else is in the room."
+        },
+        "options": [
+          {
+            "id": "own-up-full",
+            "label": {
+              "th": "ตั้งใจส่งให้เพื่อนล้อทรงผมหัวหน้าจริง ขอโทษจากใจที่ทำอะไรไม่คิด",
+              "en": "Meant it for a friend to tease your haircut. Truly sorry for not thinking"
+            },
+            "next": "mali-call",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปสามวินาที ก่อนยิ้มมุมปาก) ขอบคุณที่ไม่โทษแมวนะครับ ปกติคนออฟฟิศนี้ชอบโทษแมวกันหมด",
+                "en": "(pauses three seconds, then smiles) Thank you for not blaming a cat. Everyone in this office blames cats."
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "pitch-egg",
+            "label": {
+              "th": "มันคือสติกเกอร์เปิดแคมเปญอาหารเช้าโปรตีนสูงของฝ่ายเรา... ลองดูกราฟก่อนไหม",
+              "en": "It’s the launch sticker for our high-protein breakfast campaign... want to see the chart?"
+            },
+            "next": "mali-call",
+            "reply": {
+              "say": {
+                "th": "(เลิกคิ้วกลั้นขำ) แคมเปญที่มีแคปชันว่า 'หัวหน้าสะท้อนแสงจนจอสว่าง' เนี่ยนะครับ",
+                "en": "(raises a brow, fighting a laugh) A campaign captioned 'Boss’s dome lights up the monitor'?"
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "mention-star",
+            "label": {
+              "th": "ขอโทษจริงๆ เห็นดาวทองบนแก้วแล้วเพิ่งรู้ว่าเผลอล้อเรื่องสำคัญของคนอื่น",
+              "en": "Truly sorry—seeing the gold star showed me I joked about something precious"
+            },
+            "next": "mali-call",
+            "reply": {
+              "say": {
+                "th": "(แตะดาวทองบนแก้วเบาๆ สายตาอ่อนลงทันที) ...ป้านวลเล่าให้ฟังเหรอครับ",
+                "en": "(touches the gold star gently, eyes softening) ...Auntie Nuan told you?"
+              },
+              "who": "boss-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "heart",
+                  "min": 2
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "boss-somchai",
+          "believed": {
+            "next": "mali-call",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ฟังดูจริงใจดีครับ... แถมสติกเกอร์นี้ก็ตลกใช้ได้อยู่",
+                "en": "(nods slowly) Sounds honest... and to be fair, the sticker is kind of funny."
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 3
+            }
+          },
+          "doubted": {
+            "next": "mali-call",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มบางๆ) ไม่ต้องเกร็งขนาดนั้นครับ ผมไม่ได้จะไล่ใครออกเพราะไข่ต้มฟองเดียว",
+                "en": "(faint smile) Don’t tense up. I’m not firing anyone over a boiled egg."
+              },
+              "who": "boss-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "spin": 1,
+              "heart": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "desk-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "กรอบรูปบนโต๊ะประชุม",
+            "en": "Small photo on his folder"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เด็กหญิงตัวเล็กยิ้มฟันหลอ ชูนิ้วสองนิ้วข้างพ่อในชุดเสื้อฮาวาย",
+            "en": "A gap-toothed little girl flashing peace signs beside Somchai in a floral shirt"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "mali-call",
+      "name": {
+        "th": "สายเรียกเข้าจากวอร์ดเด็ก",
+        "en": "Call from the kids’ ward"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ทันใดนั้นมือถือของหัวหน้าสมชายสั่นเป็นเพลงการ์ตูน บนหน้าจอขึ้นชื่อว่า 'กัปตันมะลิ'",
+            "en": "Suddenly Somchai’s phone vibrates to a cartoon tune. Caller ID: 'Captain Mali'."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "romantic",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบกดรับ เสียงเปลี่ยนเป็นคนละคนทันที) ว่าไงครับกัปตัน! กินข้าวต้มหมดไหมวันนี้",
+            "en": "(answers immediately, voice turning warm and soft) Hey Captain! Did you finish your porridge?"
+          },
+          "who": "boss-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงเด็กผู้หญิงแจ๋วๆ ลอดออกมาจากลำโพง 'พ่อขา เพื่อนที่ทำงานพ่อล้อหัวพ่อไหมคะ หนูกลัวพ่ออาย'",
+            "en": "A bright little voice chimes from the speaker: 'Dad, did people at work laugh at your head? I don’t want you embarrassed.'"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงัก มองมาที่คุณแวบหนึ่ง ก่อนยิ้มให้จอ) ไม่มีใครล้อเลยครับลูก ทุกคนบอกว่าหัวพ่อเท่เหมือนนักบินอวกาศเลย",
+            "en": "(glances at you for half a beat, then smiles at the screen) Nobody laughed, kiddo. They said Dad looks like an astronaut."
+          },
+          "who": "boss-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หัวหน้าสมชายถือกล้องไว้ มะลิถามว่า 'ขอคุยกับพี่ๆ ที่ทำงานพ่อหน่อยได้ไหมคะ'",
+          "en": "Somchai holds the phone. Mali asks: 'Can I say hi to your friends at work?'"
+        },
+        "options": [
+          {
+            "id": "wave-astronaut",
+            "label": {
+              "th": "(โบกมือให้จอ) สวัสดีกัปตันมะลิ! ที่นี่มีคนอิจฉาทรงผมพ่อเต็มเลย!",
+              "en": "(waves at camera) Hi Captain Mali! Everyone here wants Dad’s cool haircut!"
+            },
+            "next": "hall-check",
+            "reply": {
+              "say": {
+                "th": "เสียงหัวเราะคิกคักดังลั่นห้อง 'งั้นเดี๋ยวหนูส่งดาวทองไปให้ทั้งตึกเลยค่ะ!'",
+                "en": "Giggles fill the room: 'Then I’ll send gold stars for the whole building!'"
+              }
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "show-egg-joke",
+            "label": {
+              "th": "(ยิ้มให้กล้อง) พี่ส่งไข่ต้มเพราะพ่อเงาจนออฟฟิศประหยัดค่าไฟไปครึ่งนึง!",
+              "en": "(smiles) I sent the egg sticker because Dad’s head cuts our power bill!"
+            },
+            "next": "elevator-breath",
+            "reply": {
+              "say": {
+                "th": "มะลิหัวเราะเอิ๊กอ๊าก '555 พ่อเป็นหลอดไฟแล้ว! ขอสติกเกอร์นั้นส่งให้หนูด้วยนะ!'",
+                "en": "Mali bursts out laughing: 'Hahaha Dad’s a lightbulb! Send me that sticker too!'"
+              }
+            },
+            "change": {
+              "heart": 3,
+              "spin": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "step-aside-quiet",
+            "label": {
+              "th": "(โบกมือเบาๆ) สวัสดีนะกัปตัน พ่อเก่งมากเลยวันนี้",
+              "en": "(waves gently) Hi Captain. Your dad is doing great today"
+            },
+            "next": "elevator-breath",
+            "reply": {
+              "say": {
+                "th": "(วางสายแล้วถอนหายใจยิ้มๆ) ขอบคุณมากนะครับ เมื่อกี้แกยิ้มกว้างกว่าเมื่อคืนเยอะเลย",
+                "en": "(hangs up, exhaling with a smile) Thank you. That’s the widest she’s smiled since yesterday."
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "kind"
+          }
+        ],
+        "say": {
+          "to": "boss-somchai",
+          "believed": {
+            "next": "hall-check",
+            "reply": {
+              "say": {
+                "th": "มะลิชอบคุณมากเลยนะ เมื่อกี้แกบอกให้ผมเพิ่มเงินเดือนให้ด้วย",
+                "en": "Mali really liked you—she just told me to give you a raise."
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 3
+            }
+          },
+          "doubted": {
+            "next": "elevator-breath",
+            "reply": {
+              "say": {
+                "th": "เสียงคุณตื่นเต้นกว่าคุยกับลูกค้าอีกนะครับ แต่มะลิขำดี",
+                "en": "You sounded more nervous than with VIP clients, though Mali laughed."
+              },
+              "who": "boss-somchai",
+              "pose": "neutral"
+            },
+            "change": {
+              "heart": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "read-300",
+      "name": {
+        "th": "อ่านแล้ว 300 · ห้องประชุมใหญ่",
+        "en": "Read by 300 · All-hands"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "เก้าโมงครึ่งพอดี ประตูห้องประชุมเปิด พนักงานทยอยเดินเข้ามาพร้อมมือถือที่ขึ้นตัวเลข อ่านแล้ว 300 ครบทุกคน",
+            "en": "Nine-thirty sharp. The doors swing open. Staff file in with phones showing Read by 300."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "card": {
+              "th": "09:30 น. · อ่านแล้ว 300",
+              "en": "9:30 AM · Read by 300"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบตอนเดินผ่าน) ทั้งตึกรอฟังว่าหัวหน้าจะพูดเรื่องไข่ต้มไหม เกร็งจนเงียบกริบเลย",
+            "en": "(whispers walking past) Whole floor is holding its breath to see if he mentions the egg."
+          },
+          "who": "gossip-ploy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อวานยังบอกฟ้าอยู่เลยว่า \"{lie}\" ...เช้านี้สติกเกอร์ลอยเข้ากลุ่มสามร้อยคนเลยนะคะ!",
+            "en": "Yesterday you told Fah \"{lie}\"... This morning a sticker flew into the 300-person chat!"
+          },
+          "who": "gossip-ploy",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดจอโปรเจกเตอร์ เป็นภาพดาวสีทองดวงใหญ่ แล้วยิ้ม) ก่อนเข้าวาระงานครับ มีเรื่องสติกเกอร์ในกลุ่มที่หลายคนสงสัย",
+            "en": "(clicks the projector to a huge gold star, smiling) Before business, about that sticker in the chat."
+          },
+          "who": "boss-somchai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มหน้าทำท่าสวดมนต์เงียบๆ ข้างคุณ) อย่าเพิ่งย้ายแผนกนะแก",
+            "en": "(silently prays beside you) Please don’t get transferred."
+          },
+          "who": "ally-fah",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "right"
+              },
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หัวหน้าสมชายส่งสายตาให้คุณเป็นคนเปิดคำแรกต่อหน้าห้อง",
+          "en": "Somchai looks to you to say the opening word before the room."
+        },
+        "options": [
+          {
+            "id": "pass-gold-stars",
+            "label": {
+              "th": "(แจกดาวทองทั้งโต๊ะ) ขอแจกดาวทองให้ทั้งห้อง เพื่อเชียร์กัปตันตัวเล็กของเรา!",
+              "en": "(hands out stars) Gold stars for the whole room—cheering our tiny captain!"
+            },
+            "next": "desk-note",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงนิดๆ ก่อนหัวเราะ) เอาล่ะครับ ใครแปะแล้วถ่ายรูปส่งให้กัปตันมะลิกันหน่อย!",
+                "en": "(eyes misting, then laughing) Right then—stick yours on and let’s send Captain Mali a photo!"
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "egg-charity-launch",
+            "label": {
+              "th": "(ยืนขึ้น) ขอโทษที่มือลั่น ขอเปลี่ยนไข่ต้มทั้งกลุ่มเป็นกองทุนของเล่นเด็ก!",
+              "en": "(stands) Sorry for my thumb—let’s turn every egg sticker into a toy fund!"
+            },
+            "next": "desk-note",
+            "reply": {
+              "say": {
+                "th": "(ปรบมือคนแรก) เย่! ฝ่ายจัดซื้อโอนประเดิมมาแล้วสองพันค่ะ!",
+                "en": "(claps first) Yes! Procurement already transferred two thousand!"
+              },
+              "who": "gossip-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 4,
+              "heart": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "honest-apology-all",
+            "label": {
+              "th": "(โค้งขอโทษ) เมื่อเช้าฉันส่งสติกเกอร์ไม่คิดเอง ขอโทษหัวหน้าต่อหน้าทุกคน",
+              "en": "(bows) My sticker this morning was thoughtless. I apologize before everyone"
+            },
+            "next": "desk-note",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าอย่างให้เกียรติ) รับคำขอโทษครับ และผมขออนุญาตเอารูปไข่ต้มไปให้ลูกสาวดูต่อ เพราะลูกผมชอบมาก",
+                "en": "(nods with respect) Accepted. Though I’m keeping the egg sticker—my daughter loved it."
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after-meeting",
+      "name": {
+        "th": "ข้อความใหม่ในกลุ่ม",
+        "en": "One new message"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ประชุมจบลงอย่างราบรื่น คุณเดินกลับโต๊ะ ฟ้ากับเต้รอดูว่าในกลุ่ม 300 คนจะมีใครพิมพ์อะไรต่อ",
+            "en": "The meeting ends warmly. Back at your desk, Fah and Tae watch the 300-person chat."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้าสมชายส่งข้อความลงกลุ่มแล้วครับ!",
+            "en": "Boss Somchai just posted in the main chat!"
+          },
+          "who": "it-tae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "left"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาอัปโหลดสติกเกอร์ใหม่ที่ลูกสาววาดเอง เป็นรูปไข่ต้มติดดาวทอง!",
+            "en": "He uploaded a new sticker drawn by his daughter—a boiled egg wearing a gold star!"
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบวิ่งมาจากอีกฝั่งของชั้น) ทุกคนดูหรือยัง! ยอดกดหัวใจขึ้นร้อยห้าสิบในสิบวินาที!",
+            "en": "(runs over breathless) Have you seen?! A hundred and fifty hearts in ten seconds!"
+          },
+          "who": "gossip-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-ploy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มถือถาดกาแฟเดินผ่านมา) ป้าว่าวันนี้ออฟฟิศเราสว่างขึ้นเยอะเลยนะลูก ไม่ใช่เพราะไฟ แต่เพราะดาวทอง",
+            "en": "(walks past smiling with coffee) This office got much brighter today, dear—not the lights, the gold stars."
+          },
+          "who": "auntie-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองสติกเกอร์ไข่ต้มติดดาวทองบนจอตัวเองแล้วอดยิ้มไม่ได้) ...สติกเกอร์ตัวนี้สวยกว่าอันเมื่อเช้าเยอะเลย",
+            "en": "(stares at the gold-star egg on screen, smiling) ...Much better sticker than mine this morning."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กลุ่มบริษัทเงียบไปหนึ่งวินาที รอว่าใครจะกล้ากดส่งสติกเกอร์ใหม่เป็นคนแรก",
+          "en": "The company chat pauses for one beat, waiting for the first person to send the new sticker."
+        },
+        "options": [
+          {
+            "id": "send-star-egg",
+            "label": {
+              "th": "กดส่งสติกเกอร์ไข่ต้มติดดาวทองเป็นคนแรกทันที",
+              "en": "Be the very first to send the gold-star egg sticker"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ในสิบวินาที สติกเกอร์ไข่ต้มติดดาวทองวิ่งขึ้นมาร้อยสี่สิบดวงรวด",
+                "en": "Within ten seconds, one hundred and forty gold-star eggs fill the screen."
+              }
+            },
+            "change": {
+              "heart": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pin-with-ploy",
+            "label": {
+              "th": "หันไปบอกพลอย: คราวนี้ปักหมุดได้เลย อนุญาต!",
+              "en": "Tell Ploy: go ahead and pin this one—permission granted!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ปักแล้วค่ะ! แถมเจอปุ่มเลิกปักหมุดอันเก่าแล้วด้วย!",
+                "en": "Pinned! And I finally found the unpin button for the old one!"
+              },
+              "who": "gossip-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spin": 2,
+              "heart": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dm-somchai-coffee",
+            "label": {
+              "th": "ทักแชตส่วนตัวไปหาหัวหน้าว่าพรุ่งนี้ขอเลี้ยงกาแฟและฝากขนมให้น้องมะลิ",
+              "en": "Message Somchai privately to buy tomorrow’s coffee and send snacks for Mali"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ตอบกลับในสามวินาที: 'น้องมะลิชอบขนมปังลูกเกดครับ ขอบคุณมากนะ'",
+                "en": "Replies in three seconds: 'Mali loves raisin buns. Thank you so much.'"
+              },
+              "who": "boss-somchai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "mute-chat-quiet",
+            "label": {
+              "th": "ปิดหน้าจอเงียบๆ ไม่กล้าส่งอะไรเพิ่มอีกแล้ววันนี้",
+              "en": "Lock your phone quietly—too rattled to post anything else today"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ตบไหล่เบาๆ) พักก่อนก็ได้นะแก วันนี้ใจเราทำงานหนักเกินไปแล้ว",
+                "en": "(pats your shoulder) Take a breather. Our nerves did enough overtime today."
+              },
+              "who": "ally-fah",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "heart": -3,
+              "spin": -3
+            },
+            "tone": "silent"
+          }
+        ],
+        "say": {
+          "to": "ally-fah",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "จากเกือบโดนไล่ออก กลายเป็นวันที่อบอุ่นที่สุดในออฟฟิศเฉยเลย",
+                "en": "From nearly fired to the warmest day in office history."
+              },
+              "who": "ally-fah",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heart": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คราวหน้าเช็กชื่อกลุ่มก่อนกดส่งด้วยนะ ใจฉันเกือบวาย",
+                "en": "Next time check the group name before hitting send. My heart nearly stopped."
+              },
+              "who": "ally-fah",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "spin": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hall-check",
+      "name": {
+        "th": "บอร์ดประกาศชั้นสิบสอง",
+        "en": "Floor 12 notice board"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนเดินกลับเข้าห้องประชุม คุณแวะเก็บแผงดาวทองหน้าบอร์ดประกาศชั้นสิบสอง ฟ้ากับเต้ยืนชูนิ้วโป้งให้",
+            "en": "Walking back to the meeting room, you grab the gold-star sheet by the notice board. Fah and Tae give thumbs up."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้ายิ้มตอนวางสายด้วย! ใจฉันกลับมาเต้นปกติแล้ว!",
+            "en": "He smiled after hanging up! My pulse is normal again!"
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมตั้งภาพหน้าจอห้องประชุมเป็นดาวสีทองเสร็จพอดีครับ เข้าห้องกันเลย!",
+            "en": "Just switched the projector screensaver to gold stars. Let’s go!"
+          },
+          "who": "it-tae",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "right"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "read-300"
+      },
+      "things": [
+        {
+          "id": "star-board",
+          "asset": "prop.pinboard",
+          "name": {
+            "th": "บอร์ดข่าวสารชั้นสิบสอง",
+            "en": "Floor 12 pinboard"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "มีป้ายชื่อพนักงานดีเด่นติดอยู่ มุมล่างมีสติกเกอร์ดาวทองดวงหนึ่งที่ป้านวลแอบติดไว้",
+            "en": "Employee board with a single gold star tucked in the bottom corner by Auntie Nuan"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "elevator-breath",
+      "name": {
+        "th": "พักหายใจหน้าลิฟต์",
+        "en": "Catching your breath"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณออกมาล้างหน้าหน้าลิฟต์ เสียงติ๊งเบาๆ ดังขึ้นพร้อมพนักงานชั้นอื่นที่ทยอยถือแก้วกาแฟเดินเข้าห้องประชุม",
+            "en": "You catch your breath by the lifts. Staff file toward the meeting room with morning coffee."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นทิชชู่ให้) ไม่ต้องกลัวนะลูก คนที่ตั้งใจขอโทษจริงไม่เคยแพ้หรอก",
+            "en": "(offers a tissue) Don’t worry, dear. A real apology never loses."
+          },
+          "who": "auntie-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือสายแลนผ่านมา) ผมเช็กละ ระบบส่งสติกเกอร์กลับมาปกติแล้ว แต่ทั้งตึกกำลังรอฟังตอนเก้าโมงครึ่งครับ",
+            "en": "(passes with a network cable) Sticker server is stable, though the whole floor is waiting for 9:30."
+          },
+          "who": "it-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "left"
+              },
+              {
+                "who": "auntie-nuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบคุณนะป้า ขอบใจนะเต้ งั้นเข้าไปลุยกันเลย",
+            "en": "Thanks Auntie, thanks Tae. Here we go."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "read-300"
+      }
+    },
+    {
+      "id": "desk-note",
+      "name": {
+        "th": "โพสต์อิตสีเหลือง",
+        "en": "Yellow sticky note"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างเดินกลับโต๊ะ ป้านวลเดินผ่านแล้วยิ้มให้ บนขอบจอคอมคุณมีโพสต์อิตสีเหลืองแผ่นใหม่แปะไว้",
+            "en": "Walking back to your desk, Auntie Nuan smiles. A fresh yellow sticky note sits on your monitor."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันแปะเตือนไว้ให้เอง: 'อ่านชื่อกลุ่มสามครั้งก่อนกดส่งทุกสติกเกอร์'",
+            "en": "Put that there myself: 'Read the chat name three times before sending.'"
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งมาเกาะพนักเก้าอี้) เร็วเข้า! ดูมือถือสิ หัวหน้าพิมพ์อะไรไม่รู้ลงกลุ่มสามร้อยคนแล้ว!",
+            "en": "(rushes up) Quick! Check your phone—Somchai just posted in the 300-person chat!"
+          },
+          "who": "gossip-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-ploy",
+                "spot": "right"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "after-meeting"
+      }
+    }
+  ],
+  "genre": "s04-office-startup",
+  "cover": {
+    "who": "boss-somchai",
+    "backdrop": "backdrop.office-meeting"
+  },
+  "endings": [
+    {
+      "id": "gold-star-team",
+      "title": {
+        "th": "แก๊งหัวเหม่งดาวทอง",
+        "en": "Team Bald Stars"
+      },
+      "text": {
+        "th": "บ่ายวันศุกร์ พนักงานหกสิบคนติดสติกเกอร์ดาวทองไว้บนหน้าผากแล้วต่อสายวิดีโอคอลหาวอร์ดเด็กพร้อมกัน หัวหน้าสมชายเป็นคนถือกล้อง น้องมะลิหัวเราะจนพยาบาลต้องเดินมาดู แล้วชูภาพวาดไข่ต้มติดดาวให้ทั้งห้องดู ก่อนบอกว่า 'พ่อไม่เหงาแล้วนะ'",
+        "en": "Friday afternoon, sixty staff wear gold stars on their foreheads and video-call the kids’ ward together. Somchai holds the phone. Mali laughs until the nurse peeks in, holds up her gold-star egg drawing, and says, 'Dad isn’t lonely now.'"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(เช็ดหางตาแล้วรีบทำหน้าขรึม) แอร์ห้องนี้มันเย็นไปหน่อยนะครับ เข้าตาหมดเลย",
+            "en": "(dabs his eyes, trying to look stern) Air-con in here is blowing straight into my eyes."
+          },
+          "who": "boss-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเตรียมขนมปังลูกเกดไว้สองกล่องแล้วจ้ะ เอาไปฝากกัปตันมะลิด้วยนะ",
+            "en": "Packed two boxes of raisin buns. Take them to Captain Mali."
+          },
+          "who": "auntie-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["send-star-egg"]
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "egg-charity",
+      "title": {
+        "th": "กองทุนไข่ต้มสามร้อยฟอง",
+        "en": "The 300-Egg Toy Fund"
+      },
+      "text": {
+        "th": "ความมือลั่นครั้งประวัติศาสตร์กลายเป็นการระดมทุนซื้อของเล่นให้วอร์ดเด็กได้เกือบสามหมื่นบาทภายในชั่วโมงเดียว ฝ่ายการตลาดเอาสติกเกอร์ไข่ต้มไปพิมพ์ลงถุงผ้าแจกลูกค้า ส่วนพลอยได้รับรางวัลแอดมินดีเด่นเพราะปักหมุดถูกจังหวะโดยไม่ตั้งใจ",
+        "en": "Your historic slip raises nearly thirty thousand baht in toys for the children’s ward in one hour. Marketing prints the egg on client totes, and Ploy wins Admin of the Year for an accidental pin."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เห็นไหมคะ! พลอยบอกแล้วว่าการปักหมุดโดยไม่อ่านมันมีประโยชน์!",
+            "en": "See? I always said pinning without reading pays off!"
+          },
+          "who": "gossip-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-ploy",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นคราวหน้าผมส่งมีมหมาเข้ากลุ่มบอร์ดอีกที จะได้เปิดกองทุนหมาจรจัดเลยไหมครับ",
+            "en": "Next time I send a dog meme to the board, should we start a shelter fund?"
+          },
+          "who": "it-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "it-tae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pin-with-ploy"]
+      },
+      "backdrop": "backdrop.company-meeting-room"
+    },
+    {
+      "id": "protein-friday",
+      "title": {
+        "th": "วันศุกร์ไข่ต้มแห่งชาติ",
+        "en": "National Boiled-Egg Friday"
+      },
+      "text": {
+        "th": "คุณแถเรื่องแคมเปญอาหารเช้าได้เนียนจนฝ่ายบุคคลอนุมัติงบจริง ทุกเช้าวันศุกร์ออฟฟิศมีไข่ต้มแจกฟรีสามร้อยฟอง พร้อมป้ายชื่อโครงการที่มีหน้าคุณยิ้มเจื่อนๆ หัวหน้าสมชายกินสองฟองทุกอาทิตย์แล้วชมคุณไม่ขาดปาก",
+        "en": "Your breakfast-campaign bluff passes HR with a real budget. Every Friday morning three hundred free boiled eggs sit in the pantry beside a poster with your sheepish face. Somchai eats two every week and praises your initiative."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เธอรู้ไหมว่าตอนนี้ฝ่ายจัดซื้อถามว่าวันจันทร์จะเปลี่ยนเป็นไข่พะโล้ไหม",
+            "en": "Procurement just asked if Monday can be braised eggs."
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              },
+              {
+                "who": "it-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กราฟโปรตีนผมทำไว้ดีขนาดนั้น ไม่ผ่านก็แปลกแล้วครับ",
+            "en": "With protein charts that sharp, it had to pass."
+          },
+          "who": "it-tae",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["dm-somchai-coffee"]
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "warm-apology",
+      "title": {
+        "th": "อ่านแล้ว 300 และเข้าใจแล้ว",
+        "en": "Read by 300, Understood"
+      },
+      "text": {
+        "th": "คุณไม่ได้แก้ตัว ไม่ได้โยนให้แมว และไม่ได้เอาเรื่องลูกเขาไปป่าวประกาศก่อนได้รับอนุญาต วันจันทร์ต่อมา หัวหน้าสมชายวางสติกเกอร์ดาวทองหนึ่งดวงไว้บนโต๊ะคุณ พร้อมข้อความสั้นๆ ว่า 'ขอบคุณที่เป็นคนตรงไปตรงมาครับ'",
+        "en": "You made no excuses, blamed no cats, and shared nothing without his permission. Next Monday a single gold star waits on your desk with one line: 'Thank you for shooting straight.'"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนทำพลาดแล้วเดินมาเคาะประตูเอง หายากกว่าคนไม่เคยพลาดอีกครับ",
+            "en": "People who knock on the door themselves after a mistake are rarer than people who never slip."
+          },
+          "who": "boss-somchai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-somchai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเอาวิกที่สั่งด่วนไปคืนร้านแล้วนะ โล่งอกชะมัด",
+            "en": "Cancelled the emergency escape wig. What a relief."
+          },
+          "who": "ally-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "heart",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "mute-forever",
+      "title": {
+        "th": "ปิดแจ้งเตือนตลอดชีพ",
+        "en": "Muted Forever"
+      },
+      "text": {
+        "th": "ไม่มีใครพูดถึงสติกเกอร์นั้นอีกเลย หัวหน้าสมชายไม่ได้ดุ ไม่ได้หักคะแนน แต่ทุกครั้งที่เดินผ่านโต๊ะคุณ คุณไม่กล้าสบตาแก้วดาวทองของเขา สุดท้ายคุณกดปิดเสียงกลุ่มบริษัทไปทั้งเดือน และย้ายที่นั่งไปใกล้เครื่องถ่ายเอกสาร",
+        "en": "Nobody mentions the sticker again. Somchai never scolds you, never docks your review, yet every time he passes you cannot look at his gold-star mug. You mute the company chat for a month and move next to the photocopier."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองปุ่มส่งข้อความค้างไว้สิบวินาที ก่อนลบออกหมด) ...วันหลังค่อยคุยแล้วกัน",
+            "en": "(hovers over send for ten seconds, then deletes it) ...Maybe another day."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกาแฟให้เบาๆ) แก้วนี้ยังอุ่นนะลูก จะเดินไปเคาะห้องเขาตอนนี้ก็ยังไม่สายหรอก",
+            "en": "(sets a warm cup down) Still hot, dear. Never too late to knock on his door."
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.office-meeting"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "สติกเกอร์",
+        "en": "sticker"
+      },
+      {
+        "th": "ไข่ต้ม",
+        "en": "boiled egg"
+      },
+      {
+        "th": "ดาวทอง",
+        "en": "gold star"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "กลุ่มบริษัท",
+        "en": "company chat"
+      },
+      {
+        "th": "ทรงผม",
+        "en": "haircut"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ไล่ออก",
+        "en": "fired"
+      },
+      {
+        "th": "ลาออก",
+        "en": "resign"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "เกลียด",
+        "en": "hate"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "gold-star-team": {
+      "th": "สังเกตแก้วดาวทองของหัวหน้า แล้วชวนทั้งห้องส่งกำลังใจให้น้องมะลิ",
+      "en": "Notice Somchai’s gold-star mug and bring the whole room into Mali’s team"
+    },
+    "egg-charity": {
+      "th": "เปลี่ยนพายุสติกเกอร์ไข่ต้มให้กลายเป็นกองทุนของเล่นเด็ก",
+      "en": "Turn the boiled-egg sticker storm into a children’s ward toy fund"
+    },
+    "protein-friday": {
+      "th": "ปั่นแคมเปญไข่ต้มให้เนียนจนทั้งบริษัทเชื่อว่าเป็นเรื่องจริง",
+      "en": "Spin the breakfast campaign hard enough to get real budget"
+    },
+    "warm-apology": {
+      "th": "ยอมรับผิดตรงๆ ด้วยความจริงใจและเคารพความเป็นส่วนตัวของหัวหน้า",
+      "en": "Own the mistake honestly and respect Somchai’s privacy"
+    },
+    "mute-forever": {
+      "th": "ปล่อยให้เรื่องเงียบไปเองโดยไม่ได้คุยกันให้จบ",
+      "en": "Let the embarrassment fade without clearing the air"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-dentist-floss-lie",
+    "line": {
+      "th": "รอดจากกลุ่มบริษัทสามร้อยคนได้ไม่ถึงอาทิตย์ ด่านต่อไปเงียบกว่านั้นมาก แค่เก้าอี้ทำฟันหนึ่งตัวกับหมอที่ถามว่าใช้ไหมขัดฟันทุกคืนไหม",
+      "en": "Barely a week after surviving 300 chat receipts comes a quieter tribunal: one dental chair and a question about floss"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-fah",
+      "ask": {
+        "th": "เมื่อวานตอนบ่ายเห็นแอบหัวเราะหน้าจอคนเดียว ดูอะไรอยู่น่ะ",
+        "en": "Saw you giggling alone at your monitor yesterday afternoon. What were you watching?"
+      },
+      "ideas": [
+        {
+          "th": "ดูคลิปแมวตกเก้าอี้",
+          "en": "cat falling off a chair"
+        },
+        {
+          "th": "กำลังออกแบบสติกเกอร์ทีม",
+          "en": "designing a team sticker"
+        },
+        {
+          "th": "ตรวจงบจนตาเบลอ",
+          "en": "staring at spreadsheets till my eyes blurred"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

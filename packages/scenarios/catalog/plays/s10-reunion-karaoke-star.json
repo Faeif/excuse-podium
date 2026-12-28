@@ -1,0 +1,2284 @@
+{
+  "title": {
+    "th": "เทปคาสเซ็ตต์ห้องหกทับสอง",
+    "en": "The Class 6/2 Cassette"
+  },
+  "tagline": {
+    "th": "โม้ในกรุ๊ปรุ่นสิบปีว่าเป็นนักร้องดังที่ญี่ปุ่น จนงานเลี้ยงรุ่นยื่นไมค์คาราโอเกะให้ร้องสด",
+    "en": "Ten years of boasting you’re a singer in Japan—until reunion night hands you the karaoke mic"
+  },
+  "synopsis": {
+    "th": "งานเลี้ยงรุ่นสิบปี คุณเคยโพสต์อวดว่าเป็นนักร้องดังที่ญี่ปุ่นทั้งที่ทำงานออฟฟิศ ประธานรุ่นยื่นไมค์ท้าร้องสด ขณะที่ครูหยิบเทปคาสเซ็ตต์เพลงที่คุณแต่งตอนอายุสิบหกออกมาเปิด",
+    "en": "Ten-year reunion karaoke: after a decade of boasting you’re a Tokyo singer, Praew hands you the mic—while your old teachers play the cassette you wrote at sixteen."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "teacher-prasert",
+      "name": {
+        "th": "ครูประเสริฐ",
+        "en": "Teacher Prasert"
+      },
+      "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+      "about": {
+        "th": "ครูประจำชั้น ม.6/2 ที่เก็บสมุดพิมพ์โพสต์สิบปีของลูกศิษย์ทุกคนไว้ในแฟ้มอย่างภูมิใจ",
+        "en": "Beloved Class 6/2 homeroom teacher who printed ten years of every student’s updates into a scrapbook"
+      },
+      "secret": {
+        "th": "รู้ดีว่าลูกศิษย์หลายคนแกล้งอวดเก่งเพราะกลัวแพ้เพื่อน แต่อยากให้ทุกคนรู้ว่าครูภูมิใจในตัวตนจริงเสมอ",
+        "en": "Knows half the class exaggerated out of fear of falling behind—wants them proud of their real lives"
+      }
+    },
+    {
+      "id": "ally-jay",
+      "name": {
+        "th": "เจ เพื่อนซี้ร่วมโต๊ะ",
+        "en": "Table Buddy Jay"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "เพื่อนซี้สมัยมัธยมที่เคยนั่งโต๊ะข้างกัน รีบส่งน้ำอุ่นและช่วยกดข้ามคิวเพลงให้คุณ",
+        "en": "Old desk-mate passing warm water and trying to skip your song queue before disaster strikes"
+      },
+      "secret": {
+        "th": "ตัวจริงก็โพสต์อวดว่าเป็นผู้บริหาร ทั้งที่เพิ่งเปิดร้านกาแฟเล็กๆ เองเหมือนกัน",
+        "en": "Also embellished his own reunion posts while quietly running a tiny neighbourhood café"
+      }
+    },
+    {
+      "id": "gossip-praew",
+      "name": {
+        "th": "แพรว ประธานรุ่น",
+        "en": "Class President Praew"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "ประธานรุ่นสายจัดเต็มที่จัดสไลด์เทียบโพสต์สิบปีของเพื่อนทั้งห้องพร้อมยื่นไมค์ให้คุณคนแรก",
+        "en": "All-out reunion organizer running a ten-year-posts slideshow and handing you the mic first"
+      },
+      "secret": {
+        "th": "จริงๆ แค่กลัวว่าเพื่อนๆ จะลืมกันไปหมดเลยอยากจัดงานให้ทุกคนได้ร้องเพลงด้วยกันอีก",
+        "en": "Secretly terrified the class is drifting apart—just wants everyone singing together once more"
+      }
+    },
+    {
+      "id": "teacher-pen",
+      "name": {
+        "th": "ครูเพ็ญ ครูดนตรี ม.6/2",
+        "en": "Music Teacher Pen"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "ครูดนตรีผู้ใจดีที่ยังเก็บเทปคาสเซ็ตต์งานปัจฉิมของห้อง 6/2 ไว้ในกล่องกำมะหยี่อย่างดี",
+        "en": "Warm music teacher who kept the Class 6/2 graduation cassette safely in a velvet box for ten years"
+      },
+      "secret": {
+        "th": "ซ้อมร้องเพลงที่คุณแต่งเองตอนอายุสิบหกไว้เซอร์ไพรส์ลูกศิษย์ในงานคืนนี้",
+        "en": "Practised singing the song you wrote at sixteen to surprise you tonight"
+      }
+    },
+    {
+      "id": "classmate-ball",
+      "name": {
+        "th": "บอล มือกีตาร์ประจำห้อง",
+        "en": "Class Guitarist Ball"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "อดีตมือกีตาร์วงดนตรีโรงเรียนที่หิ้วกีตาร์โปร่งตัวเก่ามางานเลี้ยงรุ่นด้วย",
+        "en": "Former school-band guitarist who brought his battered acoustic guitar to the reunion"
+      },
+      "secret": {
+        "th": "ยังจำคอร์ดเพลงห้อง 6/2 ที่คุณเขียนเนื้อตอน ม.6 ได้ทุกตัวโน้ต",
+        "en": "Still remembers every single chord to the graduation song you wrote in senior year"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "bluff",
+      "label": {
+        "th": "รักษาฟอร์มซูเปอร์สตาร์",
+        "en": "Holding the star act"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแถเรื่องค่ายเพลงญี่ปุ่นและเลี่ยงไมค์ได้เนียนฮา",
+        "en": "Rises as your Tokyo indie-star excuses survive reunion grilling"
+      }
+    },
+    {
+      "id": "sixtwo",
+      "label": {
+        "th": "ความจริงใจห้อง 6/2",
+        "en": "Class 6/2 heart"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อวางภาพลักษณ์สวยหรูลงและร้องเพลงวัยสิบหกด้วยใจจริง",
+        "en": "Rises when you drop ten years of bragging and sing from the heart"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "reunion-mic",
+      "name": {
+        "th": "สไลด์สิบปีกับไมค์คาราโอเกะ",
+        "en": "Ten-Year Slide & Karaoke Mic"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟดิสโก้หมุนวับ จอใหญ่ขึ้นโพสต์สามปีก่อนของคุณ: 'ซ้อมคอนเสิร์ตลับที่ชิบูย่า!'—ทั้งที่วันนั้นแค่ไปกับทัวร์! แพรวเดินยิ้มกว้างยื่นไมค์สีทองมาจ่อหน้าทันที!",
+            "en": "Disco lights spin across the lounge. The screen flashes your old post: 'Secret Shibuya rehearsal!'—taken on a tour bus! Praew marches up thrusting a gold mic at you!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "neon",
+            "music": "festival",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "card": {
+              "th": "20:10 น. · งานเลี้ยงรุ่นสิบปี ม.6/2",
+              "en": "8:10 PM · Class 6/2 Reunion"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปรบมือเรียกเสียงเชียร์ทั้งห้อง) มาแล้วค่ะ!! ซูเปอร์สตาร์อินดี้จากโตเกียวของห้อง 6/2! ขอฟังเพลงฮิตสักเพลงสดๆ หน่อยเร็ว!!",
+            "en": "(rallies roaring applause) Behold Class 6/2’s Tokyo indie star!! Give us one live hit right now!!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "gossip-praew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 62,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหูคุณเหงื่อแตกแทน) ชิบหายแล้วแก! รอบที่แล้วร้องแฮปปี้เบิร์ธเดย์ยังเพี้ยนเลย เอาไงดีวะ!",
+            "en": "(whispers sweating for you) Trouble! Last time you sang Happy Birthday out of key—what’s the play?!"
+          },
+          "who": "ally-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดีดสายกีตาร์โปร่งคลอเบาๆ) ร้องเลยเพื่อน! คอร์ดอะไรบอกมา เดี๋ยวฉันเกาให้เอง!",
+            "en": "(strums his old acoustic lightly) Sing it, star! Call the key—I’ve got your chords!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ครูประเสริฐนั่งกอดแฟ้มพิมพ์โพสต์สิบปีไว้บนตักข้างครูเพ็ญ ส่งยิ้มรู้ทันอ่อนโยนมาให้คุณ) ไม่ต้องเกร็งนะลูก ร้องแบบที่เคยร้องตอน ม.6 ก็พอ",
+            "en": "(Teacher Prasert rests his thick scrapbook of ten years of posts beside Teacher Pen, smiling knowingly) No pressure, kid—just sing like senior year."
+          },
+          "who": "teacher-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-prasert",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์สีทองจ่ออยู่ตรงหน้า สไลด์โพสต์ชิบูย่าสว่างเต็มจอ เพื่อนสามสิบคนรอฟังเสียงนักร้องดัง!",
+          "en": "Gold mic in your face, Shibuya boast glowing overhead, thirty classmates cheering!"
+        },
+        "options": [
+          {
+            "id": "bluff-contract-nda",
+            "label": {
+              "th": "ติดสัญญาค่ายเพลงญี่ปุ่น! ห้ามร้องโชว์นอกโตเกียวจนถึงสิ้นปี เดี๋ยวโดนปรับสิบล้านเยน!",
+              "en": "Under my Tokyo label’s NDA! Sing outside Japan before December and I owe ten million yen!"
+            },
+            "next": "fork-post-wall",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตายิ้มขี้แกล้ง) โห ค่ายเพลงดังขนาดห้ามร้องคาราโอเกะกับเพื่อน ม.6 เลยเหรอคะ!",
+                "en": "(squints teasingly) A label so strict you can’t sing karaoke with Class 6/2?!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "admit-office-truth",
+            "label": {
+              "th": "สารภาพเลย! ไม่เคยเป็นนักร้องญี่ปุ่น ทำงานออฟฟิศธรรมดา—วันนั้นแค่ถ่ายรูปหน้าป้ายชิบูย่า!",
+              "en": "Full confession! Never a Tokyo star—normal office job, just posed outside a Shibuya club!"
+            },
+            "next": "fork-truth-circle",
+            "reply": {
+              "say": {
+                "th": "(ปรบมือเบาๆ ยิ้มโล่งอก) เฮ้ย... งั้นฉันสารภาพด้วย ฉันก็ไม่ใช่ซีอีโอ เปิดร้านกาแฟห้องแถวเล็กๆ เอง!",
+                "en": "(claps with huge relief) Alright, me too—not a CEO, just running a tiny shophouse café!"
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "sing-wild-anime",
+            "label": {
+              "th": "อยากฟังใช่ไหม จัดไป! ขอร้องเพลงการ์ตูนญี่ปุ่นแบบเพี้ยนอย่างมีศิลปะสไตล์อินดี้!",
+              "en": "Want Tokyo indie? Here comes an avant-garde off-key anime theme!"
+            },
+            "next": "fork-post-wall",
+            "reply": {
+              "say": {
+                "th": "เอาเว้ย!! อินดี้โตเกียวของแท้ต้องเพี้ยนนิดๆ มีฟีลลิ่ง!!",
+                "en": "Let’s go!! Real underground indie runs slightly flat!!"
+              },
+              "who": "classmate-ball",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3,
+              "sixtwo": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-praew",
+          "believed": {
+            "next": "fork-post-wall",
+            "reply": {
+              "say": {
+                "th": "งั้นพักไมค์ไว้แป๊บหนึ่งก่อน! มาดูแฟ้มพิมพ์โพสต์สิบปีที่ครูประเสริฐเตรียมมาให้ทุกคนดีกว่า!",
+                "en": "Pause the mic a second—wait till you see the ten-year scrapbook Teacher Prasert printed!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-truth-circle",
+            "reply": {
+              "say": {
+                "th": "โธ่ นึกว่าจะได้ขอลายเซ็นนักร้องดัง! แต่ไม่เป็นไร คืนนี้ทุกคนต้องแชร์ความจริงสิบปีด้วยกัน!",
+                "en": "Aw, wanted an autograph! Still, tonight we compare ten years of real life together!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "ten-year-binder",
+          "asset": "prop.diary",
+          "name": {
+            "th": "แฟ้มพิมพ์โพสต์สิบปีของครูประเสริฐ",
+            "en": "Prasert’s 10-year post scrapbook"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ครูพิมพ์โพสต์ของเด็กห้อง 6/2 ทุกคนตั้งแต่ปี 2559 ถึงปีนี้ ข้างโพสต์ชิบูย่าของคุณครูเขียนดินสอไว้ว่า 'โตขึ้นเหนื่อยไหมลูก ภูมิใจเสมอนะ'",
+            "en": "Every student’s posts from 2016 onward; beside your Shibuya boast Prasert pencilled: 'Tired of growing up? Always proud of you'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-post-wall",
+      "name": {
+        "th": "บอร์ดเทียบโพสต์สิบปี",
+        "en": "Ten Years of Posts vs Truth"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "แพรวเปิดแฟ้มพิมพ์โพสต์สิบปีของครูประเสริฐวางกลางโต๊ะ ทุกคนมุงดูโพสต์อวดเก่งของตัวเองแล้วค่อยๆ หัวเราะเขินออกมาทีละคน",
+            "en": "Praew spreads Teacher Prasert’s printed scrapbook across the table. Classmates crowd around their own decade of flashy posts, sheepish laughter breaking out one by one."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้โพสต์ตัวเองที่ใส่สูทถ่ายคู่รถหรูของคนอื่น) อันนี้ฉันก็ยืมมุมรถข้างโรงแรมถ่ายนะแก ตอนนั้นกลัวเพื่อนหาว่าไม่ก้าวหน้า...",
+            "en": "(points at his own suit photo beside a stranger’s sports car) Borrowed a hotel lobby backdrop for that one... scared you’d all think I fell behind..."
+          },
+          "who": "ally-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มแห้งชี้โพสต์ตัวเองเหมือนกัน) ฉันก็ลงรูปอาหารหรูทุกอาทิตย์ ทั้งที่จริงกินมาม่าหน้าคอมตีสองแทบทุกคืนเหมือนกันแหละ",
+            "en": "(wry smile pointing at her own grid) Same—posted fancy brunches while eating midnight noodles over spreadsheets."
+          },
+          "who": "gossip-praew",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอนหายใจโล่งอกแล้วหัวเราะออกมา) ตกลงทั้งห้อง 6/2 ไม่มีใครชีวิตหรูเหมือนในโซเชียลสักคนเลยสินะ!",
+            "en": "(exhales laughing) Wait—nobody in Class 6/2 actually lives like their social feed?!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "scrapbook-note"
+      }
+    },
+    {
+      "id": "fork-truth-circle",
+      "name": {
+        "th": "วงสารภาพสิบปี",
+        "en": "The Ten-Year Confession Circle"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "พอคุณเปิดฉากสารภาพตรงๆ ทั้งโต๊ะคาราโอเกะก็กลายเป็นวงสารภาพบาปสุดอบอุ่น บอลวางกีตาร์ลงแล้วยอมรับว่าเคยโพสต์รูปห้องอัดปลอมเหมือนกัน แพรวเองก็หัวเราะทั้งน้ำตา",
+            "en": "Your honest confession breaks the dam. Ball admits his 'studio session' photo was a music-shop booth, and Praew laughs through relieved tears."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบใจนะแกที่กล้าพูดคนแรก ฉันเกร็งมาตั้งแต่หน้าประตูร้านกลัวเพื่อนถามว่าขายอัลบั้มได้กี่แผ่น ทั้งที่ตอนนี้เป็นพนักงานธนาคาร!",
+            "en": "Thanks for going first—I dreaded someone asking my album sales when I’m actually a bank clerk!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ซับหางตาแล้วยิ้มกว้าง) จริงๆ ฉันจัดงานนี้เพราะกลัวทุกคนห่างกันไปหมดแล้ว ไม่ได้อยากจับผิดใครเลยนะ",
+            "en": "(dabs her eye smiling wide) Organized tonight terrified we’d lost each other—never meant to test anyone."
+          },
+          "who": "gossip-praew",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              },
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับแก้วน้ำอัดลมชนกับเพื่อนทั้งโต๊ะ) ดีใจที่สุดเลยที่ได้กลับมาเจอหน้าพวกแกตัวจริง ไม่ใช่แค่ผ่านหน้าจอ",
+            "en": "(clinks soda glasses round the table) So glad to see the real you—not just pixels."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "scrapbook-note"
+      }
+    },
+    {
+      "id": "scrapbook-note",
+      "name": {
+        "th": "กล่องกำมะหยี่ของครูเพ็ญ",
+        "en": "Teacher Pen’s Velvet Box"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "เพลงคาราโอเกะค่อยๆ เงียบลง ครูประเสริฐวางแฟ้มพิมพ์โพสต์สิบปีไว้หน้าคุณ ขณะครูเพ็ญเปิดกล่องกำมะหยี่หยิบเทปคาสเซ็ตต์ 'ม.6/2 — เพลงวันอำลา'",
+            "en": "The karaoke monitor fades quiet. Prasert sets the ten-year binder before you as Pen opens a velvet box holding the Class 6/2 graduation cassette."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ครูพิมพ์โพสต์ของทุกคนตลอดสิบปีเก็บไว้ ไม่ใช่เพื่อมาจับผิดว่าใครโม้อะไรนะลูก... แต่เพราะทุกครั้งที่ครูคิดถึงห้อง 6/2 ครูจะหยิบมาอ่านให้ชื่นใจว่าลูกศิษย์ครูยังสู้ชีวิตกันอยู่",
+            "en": "I printed every post over ten years not to catch exaggerations... Whenever I missed Class 6/2, reading them reminded me my kids were still fighting on."
+          },
+          "who": "teacher-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-prasert",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ครูเพ็ญชูเทปคาสเซ็ตต์ขึ้นอย่างอ่อนโยน) ส่วนม้วนนี้คือเพลงที่เธอแต่งตอนอายุสิบหก—จำได้ไหม คืนปัจฉิมเธอร้องให้เพื่อนฟังหน้ากระดานดำ",
+            "en": "(Teacher Pen holds the cassette gently) And this is the song you wrote at sixteen—remember singing it by the blackboard on graduation night?"
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-pen",
+                "spot": "centre"
+              },
+              {
+                "who": "teacher-prasert",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบิกตากว้างดีดคอร์ดกีตาร์ขึ้นมาทันที) เฮ้ย!! เพลง 'ระเบียงตึกสาม'!! ฉันยังจำคอร์ดได้ครบทุกห้องเลยแก!!",
+            "en": "(eyes widening, striking the opening chord) WHOA!! 'Third-Floor Balcony'!! I still remember every single chord!!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "tape-rewind"
+      }
+    },
+    {
+      "id": "tape-rewind",
+      "name": {
+        "th": "กรอเทปกลับไปหน้าเอ",
+        "en": "Rewinding Side A"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูเพ็ญเสียบสายลำโพงเข้ากับเครื่องเล่นเทปพกพา เสียงกรอเทปดังวืดสั้นๆ เพื่อนทั้งสามสิบคนขยับเก้าอี้เข้ามาชิดกันเหมือนวันสอบวันสุดท้าย",
+            "en": "Teacher Pen plugs the portable deck into the lounge speakers. A brief whir rewinds Side A as thirty classmates pull their chairs close like the last day of exams."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ เช็ดหางตา) ฉันลืมไปแล้วนะเนี่ยว่าตอน ม.6 พวกเรานั่งอัดเทปนี้กันหลังเลิกเรียนจนภารโรงมาไล่ปิดไฟ!",
+            "en": "(chuckles dabbing her eyes) Forgot we stayed past dusk recording this until the janitor flicked the lights!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนั้นฉันเป็นคนเคาะกล่องดินสอแทนกลองชุดด้วยนะแก!",
+            "en": "I played a pencil box as the snare drum!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับเข่าตัวเองเบาๆ ด้วยหัวใจอบอุ่น) เปิดเลยครูเพ็ญ... ฉันพร้อมฟังเสียงวัยสิบหกของตัวเองแล้ว",
+            "en": "(smiles steadily, heart full) Press play, Teacher Pen... ready to hear sixteen-year-old me."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "cassette-deck"
+      }
+    },
+    {
+      "id": "cassette-deck",
+      "name": {
+        "th": "กดปุ่มเพลย์วัยสิบหก",
+        "en": "Pressing Play on Sixteen"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "แกร๊ก! ครูเพ็ญกดเพลย์เครื่องเล่นเทป เสียงซ่าเบาๆ ตามด้วยกีตาร์โปร่งและเสียงร้องวัยสิบหกที่เพี้ยนนิดๆ—และครูเพ็ญก็เริ่มฮัมร้องคลอไปตามทำนองอย่างแม่นยำ!",
+            "en": "Click! Teacher Pen presses play. Warm analog hiss gives way to clumsy sixteen-year-old guitar and earnest vocals—and Pen sings every lyric from memory!"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "card": {
+              "th": "ย้อนความทรงจำ · ม.6/2 (สิบปีก่อน)",
+              "en": "Memory · Class 6/2 (10 Years Ago)"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ร้องคลอเบาๆ เสียงใสจนทั้งห้องเงียบกริบ) 'โตขึ้นอาจไม่ได้ดังอย่างฝัน... แค่กลับมาเจอกันใต้ต้นหูกวางก็พอแล้ว...'",
+            "en": "(sings softly, hushed room listening) 'Grown up we might not shine as planned... just meet again beneath the schoolyard tree...'"
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-pen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีที่แล้วยังตอบกรุ๊ปรุ่นอยู่เลยนะว่า \"{lie}\" แต่คืนนี้ครูเพ็ญเปิดเทปห้อง 6/2 ให้ฟังกันทั้งห้องแล้ว!",
+            "en": "Last year you told class chat \"{lie}\", and tonight Teacher Pen brought out the real Class 6/2 tape!"
+          },
+          "who": "gossip-praew",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้ำตาซึมแต่แกล้งหัวเราะ) โอ๊ย... ตอนอายุสิบหกแกเขียนเนื้อเพลงดักอนาคตพวกเราไว้เป๊ะเลยนะเพื่อน",
+            "en": "(tearing up with a chuckle) Sixteen-year-old you literally predicted our whole adult lives."
+          },
+          "who": "ally-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "teacher-pen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับไหล่คุณเบาๆ) ครูเพ็ญเปิดเทปนี้ฟังทุกปิดเทอมเลยนะลูก เพราะฉะนั้นไม่ว่าเธอจะเป็นนักร้องโตเกียวหรือพนักงานออฟฟิศ เธอก็ยังเป็นนักแต่งเพลงคนเก่งของห้อง 6/2 เสมอ",
+            "en": "(rests a gentle hand on your shoulder) Teacher Pen plays this tape every school break. Tokyo star or office worker, you’re always Class 6/2’s songwriter."
+          },
+          "who": "teacher-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-prasert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูเพ็ญยื่นไมค์ให้คุณร้องท่อนฮุกเพลงวัยสิบหกคู่กับเสียงกีตาร์ของบอล!",
+          "en": "Teacher Pen offers you the mic for the chorus as Ball strums your sixteen-year-old chords!"
+        },
+        "options": [
+          {
+            "id": "sing-with-pen",
+            "label": {
+              "th": "รับไมค์มาร้องท่อนฮุกร่วมกับครูเพ็ญและเพื่อนทั้งห้อง 6/2—ไม่ต้องสนแล้วว่าจะเพี้ยนแค่ไหน!",
+              "en": "Take the mic and sing the chorus alongside Teacher Pen and Class 6/2—off-key and proud!"
+            },
+            "next": "fork-chorus-all",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างตาเป็นประกาย) หนึ่ง สอง สาม... ร้องพร้อมกันเลยลูกศิษย์ 6/2!",
+                "en": "(beaming bright) One, two, three... together, Class 6/2!"
+              },
+              "who": "teacher-pen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "grab-ball-guitar",
+            "label": {
+              "th": "ขอยืมกีตาร์โปร่งจากบอลมาดีดคลอเอง แล้วให้ครูเพ็ญกับแพรวนำร้องทั้งห้อง!",
+              "en": "Borrow Ball’s acoustic to strum the bridge while Teacher Pen and Praew lead the room!"
+            },
+            "next": "fork-acoustic-jam",
+            "reply": {
+              "say": {
+                "th": "เอาเลย!! มือยังจำคอร์ดจี-ดี-อีไมเนอร์-ซีได้อยู่ใช่ไหมเพื่อน!",
+                "en": "Go for it!! Fingers still remember G–D–Em–C?!"
+              },
+              "who": "classmate-ball",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 3,
+              "bluff": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "joke-tokyo-demo",
+            "label": {
+              "th": "สารภาพเลยว่านี่แหละ 'ซิงเกิลลับจากญี่ปุ่น' ที่มีแค่ห้อง 6/2 เท่านั้นที่มีสิทธิ์ฟังสด!",
+              "en": "Confess THIS is the real 'secret Tokyo single'—exclusive premiere for Class 6/2 only!"
+            },
+            "next": "fork-acoustic-jam",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) บัตรคอนเสิร์ตใบนี้แพงเท่าไหร่ก็ซื้อไม่ได้จริงๆ แหละ!",
+                "en": "(laughing through tears) Priceless VIP concert right here!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 3,
+              "sixtwo": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "teacher-pen",
+          "believed": {
+            "next": "fork-chorus-all",
+            "reply": {
+              "say": {
+                "th": "เสียงของเธอยังเหมือนวันปัจฉิมเมื่อสิบปีก่อนไม่มีผิดเลยลูก!",
+                "en": "Your voice still carries the exact same heart as graduation night!"
+              },
+              "who": "teacher-pen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-acoustic-jam",
+            "reply": {
+              "say": {
+                "th": "ตั้งสายกีตาร์เรียบร้อย! มาเขย่าห้องคาราโอเกะด้วยเพลงห้อง 6/2 กันเลย!",
+                "en": "Acoustic tuned—let’s shake the lounge with Class 6/2!"
+              },
+              "who": "classmate-ball",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cassette-62",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "ม้วนเทปคาสเซ็ตต์ห้อง 6/2",
+            "en": "Cassette tape from Class 6/2"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "สติกเกอร์หน้าเทปเขียนด้วยปากกาสีน้ำเงินจางๆ ว่า 'เพลงระเบียงตึกสาม · อัดวันสุดท้ายก่อนจบ ม.6'",
+            "en": "Faded blue pen label: 'Third-Floor Balcony · Recorded Last Day of Senior Year'"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "fork-chorus-all",
+      "name": {
+        "th": "ท่อนฮุกทั้งห้องหกทับสอง",
+        "en": "All of Class 6/2 on the Chorus"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งห้องคาราโอเกะลุกขึ้นยืนโอบไหล่กันโยกตามจังหวะกีตาร์ของบอล เสียงร้องเพี้ยนๆ ของคนวัยยี่สิบหกดังสนั่นอบอุ่นกว่าคอนเสิร์ตโตเกียวโดมสิบเท่า",
+            "en": "The entire karaoke room rises arm-in-arm swaying to Ball’s guitar. Thirty slightly off-key twenty-six-year-olds belt out a chorus ten times warmer than Tokyo Dome."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "triumph",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนแข่งเสียงเพลงทั้งยิ้มกว้าง) คืนนี้คุ้มกว่าจองห้องวีไอพีอีกแก!! ร้องท่อนจบอีกที!!",
+            "en": "(shouts grinning over the song) Best reunion ever!! Hit the final chorus again!!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปรบมือให้จังหวะเคียงข้างครูประเสริฐอย่างมีความสุข) ไม่ต้องบินไปญี่ปุ่นหรอกลูก เวทีที่อบอุ่นที่สุดอยู่ตรงนี้แล้ว!",
+            "en": "(claps along beside Prasert glowing) Never needed Tokyo—your warmest stage was always right here!"
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-pen",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาแดงมองหน้าเพื่อนทุกคนและคุณครูทั้งสอง) ขอบคุณนะที่ยังเก็บเพลงนี้ไว้ให้ฉัน!",
+            "en": "(beaming misty-eyed at friends and teachers) Thank you for keeping this song alive for me!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่อนฮุกจบลงด้วยเสียงเฮลั่นห้อง บอลยังเกาอาร์เปจจิโอส่งท้ายเบาๆ",
+          "en": "The chorus ends in thunderous cheers as Ball picks gentle closing chords."
+        },
+        "options": [
+          {
+            "id": "digitize-cassette",
+            "label": {
+              "th": "ขออนุญาตครูเพ็ญแปลงเทปเป็นไฟล์ดิจิทัลแจกเพื่อนห้อง 6/2 เก็บไว้ฟังเวลาท้อ!",
+              "en": "Ask Teacher Pen to digitize the Class 6/2 cassette so everyone keeps it for tough days!"
+            },
+            "next": "encore-toast",
+            "reply": {
+              "say": {
+                "th": "ได้เลยลูก! แต่ตลับจริงครูขอเก็บไว้ในกล่องกำมะหยี่เหมือนเดิมนะ!",
+                "en": "Yes! Just let me keep the real cassette in my velvet box!"
+              },
+              "who": "teacher-pen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sign-scrapbook-real",
+            "label": {
+              "th": "ขอเขียนหน้าสุดท้ายในแฟ้มพิมพ์โพสต์ของครูประเสริฐด้วยความจริงวันนี้แทนคำอวดเก่งในโซเชียล!",
+              "en": "Write today’s honest truth on the final page of Teacher Prasert’s scrapbook!"
+            },
+            "next": "encore-toast",
+            "reply": {
+              "say": {
+                "th": "(ยื่นปากกาให้ด้วยรอยยิ้มภูมิใจ) หน้านี้จะเป็นหน้าที่ดีที่สุดในแฟ้มเลยลูก",
+                "en": "(hands you his pen beaming) That’ll be the finest page in the whole binder."
+              },
+              "who": "teacher-prasert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "plan-school-visit",
+            "label": {
+              "th": "นัดเจ บอล แพรว กลับไปนั่งเล่นกีตาร์ใต้ต้นหูกวางโรงเรียนเก่าวันเสาร์หน้าพร้อมครูทั้งสอง!",
+              "en": "Plan a Saturday acoustic picnic under the old schoolyard tree with friends and teachers!"
+            },
+            "next": "encore-toast",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวฉันชงกาแฟจากร้านเล็กๆ ของฉันหิ้วไปเลี้ยงทุกคนเอง!",
+                "en": "Bringing iced coffee from my little shophouse café for everyone!"
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 3,
+              "bluff": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ball-guitar",
+          "asset": "prop.music-box",
+          "name": {
+            "th": "กีตาร์โปร่งตัวเก่าของบอล",
+            "en": "Ball’s battered acoustic guitar"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ขอบไม้มีสติกเกอร์เลขห้อง '6/2' ติดตั้งแต่สมัยมัธยมและมีลายเซ็นเพื่อนทั้งห้องจางๆ",
+            "en": "Stickered '6/2' since senior year, covered in faded classmate signatures"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-acoustic-jam",
+      "name": {
+        "th": "คอนเสิร์ตสดห้องหกทับสอง",
+        "en": "Live Unplugged Class 6/2"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณรับกีตาร์โปร่งมาดีดคอร์ดจี-ดี-อีไมเนอร์-ซีอย่างมั่นใจ—นิ้วอาจจะฝืดไปนิดหลังไม่ได้จับมาสิบปี แต่พอเพื่อนทั้งห้องช่วยกันตบมือให้จังหวะ ทุกอย่างก็กลับมาเหมือนอายุสิบหกอีกครั้ง!",
+            "en": "You take Ball’s acoustic and strike G–D–Em–C—fingers rusty after ten years, yet as thirty classmates clap the beat, sixteen rushes straight back!"
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "festival",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คอร์ดยังไม่ลืมจริงๆ ด้วยเว้ย!! อินดี้โตเกียวหลบไป อินดี้ตึกสามกลับมาแล้ว!!",
+            "en": "Didn’t forget a single chord!! Move over Tokyo—Building Three indie is back!!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูไฟแฟลชมือถือโบกไปมาเหมือนคอนเสิร์ตใหญ่) อังกอร์!! อังกอร์!!",
+            "en": "(waves his phone flashlight high) ENCORE!! ENCORE!!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "right"
+              },
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ครูประเสริฐหัวเราะอย่างมีความสุขข้างครูเพ็ญ) สิบปีผ่านไป ห้อง 6/2 ก็ยังเสียงดังเหมือนเดิมไม่เปลี่ยนเลย!",
+            "en": "(Prasert chuckles beside Pen) Ten years later, Class 6/2 is still the loudest room in the building!"
+          },
+          "who": "teacher-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-prasert",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแฟลชมือถือสว่างเต็มห้องคาราโอเกะเหมือนคอนเสิร์ตจริง ทุกคนขอเพลงปิดงานอีกหนึ่งท่อน!",
+          "en": "Phone flashlights sway like a real arena. Everyone begs for one closing verse!"
+        },
+        "options": [
+          {
+            "id": "dedicate-teachers",
+            "label": {
+              "th": "อุทิศท่อนปิดให้ครูประเสริฐกับครูเพ็ญที่คอยเก็บความทรงจำและโพสต์สิบปีของพวกเราไว้!",
+              "en": "Dedicate the closing verse to Teachers Prasert and Pen for keeping our memories alive!"
+            },
+            "next": "encore-toast",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาแดงจับมือครูประเสริฐ) ขอบคุณที่เติบโตมาอย่างน่ารักขนาดนี้นะลูกๆ",
+                "en": "(wipes a tear smiling) Thank you all for growing up so kind."
+              },
+              "who": "teacher-pen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "play-shibuya-encore",
+            "label": {
+              "th": "ประกาศติดตลก: 'บัตรอังกอร์คืนนี้ฟรีเฉพาะศิษย์เก่า 6/2 ส่วนชิบูย่าไว้รอชาติหน้า!'",
+              "en": "Grin into the mic: 'Free encore for Class 6/2—Shibuya can wait till next lifetime!'"
+            },
+            "next": "encore-toast",
+            "reply": {
+              "say": {
+                "th": "ฮาทั้งน้ำตาเลยแก!! คืนนี้ยกตำแหน่งประธานฝ่ายบันเทิงรุ่นให้เลย!",
+                "en": "Laughing through tears—officially naming you Reunion Entertainment Chair!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "invite-jay-duet",
+            "label": {
+              "th": "ดึงเจเจ้าของร้านกาแฟห้องแถวมาร้องคู่ท่อนสุดท้ายให้สมกับเพื่อนโต๊ะข้างกัน!",
+              "en": "Pull shophouse-café owner Jay up to duet the final verse like old desk-mates!"
+            },
+            "next": "encore-toast",
+            "reply": {
+              "say": {
+                "th": "เพี้ยนคู่ก็ไม่กลัวแล้วคืนนี้! จัดไปเพื่อนรัก!",
+                "en": "Off-key together—let’s bring the roof down!"
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 3,
+              "bluff": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "gold-mic",
+          "asset": "prop.microphone",
+          "name": {
+            "th": "ไมค์คาราโอเกะสีทอง",
+            "en": "Gold karaoke microphone"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ไมค์ที่ตอนแรกคุณอยากวิ่งหนี แต่ตอนนี้กลายเป็นสิ่งที่ทำให้ห้อง 6/2 กลับมารวมใจกันอีกครั้ง",
+            "en": "The mic you dreaded twenty minutes ago—now bringing all of Class 6/2 home"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "encore-toast",
+      "name": {
+        "th": "แก้วน้ำอัดลมและแฟ้มสิบปี",
+        "en": "Sodas and the Ten-Year Binder"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่ทุ่มตรง แสงไฟห้องคาราโอเกะเปิดสว่างอุ่น ทุกคนวางมือถือลงแล้วนั่งล้อมครูประเสริฐกับครูเพ็ญเปิดดูแฟ้มโพสต์สิบปีไปด้วยกัน",
+            "en": "10:00 PM. Warm lounge lights rise. Every phone rests face-down as classmates cluster round Prasert and Pen flipping through the ten-year scrapbook."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นไหมลูก พอไม่ต้องแข่งกันอวดในโซเชียล ทุกคนก็ยิ้มสบายใจขึ้นตั้งเยอะ",
+            "en": "See, kids? Once nobody’s competing on social feeds, everyone breathes easier."
+          },
+          "who": "teacher-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-prasert",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นปากกาให้คุณเขียนหน้าสุดท้ายของแฟ้ม) เขียนประโยคสรุปสิบปีของห้อง 6/2 ไว้ให้ครูหน่อยนะ",
+            "en": "(offers you a pen at the binder’s final page) Write our Class 6/2 ten-year closing line for us."
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-pen",
+                "spot": "right"
+              },
+              {
+                "who": "teacher-prasert",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับปากกามองหน้าเพื่อนทั้งห้อง) ตกลงเลยครู ฉันรู้แล้วว่าจะเขียนอะไรลงไป",
+            "en": "(takes the pen smiling across the room) Deal, Teacher—I know the exact sentence."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "guitar-encore"
+      }
+    },
+    {
+      "id": "guitar-encore",
+      "name": {
+        "th": "คอร์ดสุดท้ายก่อนปิดห้อง",
+        "en": "One Last Acoustic Chord"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างรอเพื่อนทยอยเซ็นชื่อขอบหน้ากระดาษแฟ้ม บอลดีดอาร์เปจจิโอเพลง 'ระเบียงตึกสาม' คลอเบาๆ ไปทั่วห้อง แพรวเปิดแฟลชมือถือวางกลางโต๊ะแทนเทียนวันปัจฉิม",
+            "en": "While classmates sign the margins of the ten-year binder, Ball picks soft arpeggios of 'Third-Floor Balcony' as Praew props a warm phone light at centre table like graduation candles."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มดีดสายกีตาร์แผ่วๆ) ไม่ได้เล่นเพลงนี้ครบทั้งเพลงมาสิบปีเต็มเลยนะแก นิ้วเจ็บหน่อยแต่โคตรมีความสุข",
+            "en": "(grins strumming softly) Ten years since playing this whole song—sore fingertips, zero regrets."
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เอนหลังพิงโซฟาอย่างโล่งใจ) ขอบคุณทุกคนที่มาคืนนี้นะ ตอนจองห้องฉันกลัวเหลือแค่ห้าคนแทบแย่",
+            "en": "(leans back relieved) Thank you all for showing up—when I booked the room I feared only five people would come."
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              },
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มรับปากกาจากมือครูเพ็ญ) จากนี้ไปห้อง 6/2 ไม่มีทางหายไปไหนอีกแล้ว ถึงเวลาเขียนหน้าสุดท้ายของแฟ้มกันเถอะ",
+            "en": "(accepts Teacher Pen’s pen smiling) Class 6/2 isn’t drifting away ever again—time to sign the final page."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-page"
+      }
+    },
+    {
+      "id": "final-page",
+      "name": {
+        "th": "หน้าสุดท้ายของแฟ้มสิบปี",
+        "en": "Final Page of the Scrapbook"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้ากระดาษเปล่าแผ่นสุดท้ายของแฟ้มโพสต์สิบปีเปิดอยู่ตรงหน้าคุณ เคียงข้างม้วนเทปคาสเซ็ตต์ห้อง 6/2 ทุกคนชะโงกหน้ามาดูอย่างอบอุ่น",
+            "en": "The final blank page of the ten-year binder waits beside the Class 6/2 cassette as thirty classmates lean in fondly."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "22:15 น. · หน้าสุดท้ายแฟ้ม ม.6/2",
+              "en": "10:15 PM · Final Page"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขียนประโยคเด็ดปิดรุ่นเลยนะ เดี๋ยวอีกสิบปีข้างหน้าเรากลับมาเปิดอ่านด้วยกันอีก!",
+            "en": "Write a closing line we’ll read again at our twenty-year reunion!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้ามเขียนว่า 'เจอกันที่โตเกียวโดม' อีกนะแก เอาความจริงล้วนๆ!",
+            "en": "No 'See you at Tokyo Dome'—pure truth only!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมถ่ายรูปรวมห้อง 6/2 คู่แฟ้มแล้วเพื่อน!",
+            "en": "Ready for the full Class 6/2 group shot!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณจรดปากกาลงบนหน้าสุดท้ายของแฟ้มสิบปี คุณจะเขียนประโยคไหนไว้ให้เพื่อนและครู",
+          "en": "Pen poised on the final page of the ten-year scrapbook. What do you write?"
+        },
+        "options": [
+          {
+            "id": "write-sixteen-song",
+            "label": {
+              "th": "'โตขึ้นไม่ได้เป็นดาวญี่ปุ่น แต่ยังเป็นเด็ก 6/2 ที่โชคดีที่มีเพื่อนกับครูอยู่ข้างๆ'",
+              "en": "'Never became a Tokyo star—just lucky to still belong to Class 6/2 and these teachers.'"
+            },
+            "next": "lounge-exit",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มตาแดงพับแฟ้มเก็บอย่างทะนุถนอม) สิบปีข้างหน้าครูจะเปิดอ่านประโยคนี้ก่อนใครเลยลูก",
+                "en": "(eyes shining, closes the binder gently) Reading that line first at our twenty-year reunion."
+              },
+              "who": "teacher-prasert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "sixtwo",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "write-no-more-filters",
+            "label": {
+              "th": "'จากนี้ไปไม่ต้องใส่ฟิลเตอร์อวดชีวิตในกรุ๊ปรุ่นแล้ว นัดกินข้าวกันตัวเป็นๆ ปีละครั้งก็พอ!'",
+              "en": "'Zero social filters in class chat from now on—just real dinners together once a year!'"
+            },
+            "next": "lounge-exit",
+            "reply": {
+              "say": {
+                "th": "ลงมติเอกฉันท์!! ปีหน้าจัดที่ร้านกาแฟเจเลยนะทุกคน!!",
+                "en": "Unanimous vote!! Next year’s meetup is at Jay’s café!!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 3,
+              "bluff": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "write-shibuya-band",
+            "label": {
+              "th": "'วงอินดี้ห้อง 6/2 กลับมาเปิดทัวร์แล้ว—สมาชิกครบ บอลกีตาร์ ครูเพ็ญนำร้อง!'",
+              "en": "'Class 6/2 indie band officially reunited—Ball on guitar, Teacher Pen on lead vocals!'"
+            },
+            "next": "lounge-exit",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะชอบใจ) ครูขอเป็นนักร้องนำประจำรุ่นตลอดไปเลยนะลูก!",
+                "en": "(laughs delighted) Claiming lead-vocalist spot permanently!"
+              },
+              "who": "teacher-pen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "write-still-nda",
+            "label": {
+              "th": "'ยังติดสัญญาค่ายเพลงญี่ปุ่นอยู่ ห้ามบอกใครว่าเมื่อกี้ร้องเพี้ยน!'",
+              "en": "'Still under Tokyo NDA—nobody tell anyone I sang flat five minutes ago!'"
+            },
+            "next": "lounge-exit",
+            "reply": {
+              "say": {
+                "th": "สายไปแล้วเพื่อน แพรวเพิ่งส่งคลิปลงกรุ๊ปห้องเมื่อสองวินาทีก่อน!",
+                "en": "Too late—Praew dropped the video in class chat two seconds ago!"
+              },
+              "who": "ally-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": -3,
+              "sixtwo": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "teacher-prasert",
+          "believed": {
+            "next": "lounge-exit",
+            "reply": {
+              "say": {
+                "th": "มาถ่ายรูปรวมห้อง 6/2 กันครับทุกคน หนึ่ง สอง สาม ยิ้ม!",
+                "en": "Group photo, Class 6/2—one, two, three, smile!"
+              },
+              "who": "teacher-prasert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sixtwo": 2,
+              "bluff": 2
+            }
+          },
+          "doubted": {
+            "next": "lounge-exit",
+            "reply": {
+              "say": {
+                "th": "ถ่ายรูปรวมปิดงานเลี้ยงรุ่นสิบปีกันเร็วทุกคน!!",
+                "en": "Final ten-year reunion portrait, squeeze in!!"
+              },
+              "who": "gossip-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bluff": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "reunion-pen",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "หน้าสุดท้ายแฟ้ม ม.6/2",
+            "en": "Final page of the 6/2 binder"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เต็มไปด้วยลายเซ็นเพื่อนสามสิบคนล้อมรอบประโยคของคุณ และมีรอยพับม้วนเทปวางทับอยู่ด้านบน",
+            "en": "Signed around the margins by thirty classmates beneath the resting cassette"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lounge-exit",
+      "name": {
+        "th": "หน้าร้านคาราโอเกะสี่ทุ่มครึ่ง",
+        "en": "Outside the karaoke lounge"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่ทุ่มครึ่ง ลมดึกพัดสบายหน้าร้านคาราโอเกะ ทุกคนทยอยโบกมือแยกย้ายกลับบ้านพร้อมเสียงหัวเราะ—ไม่มีใครต้องแกล้งโพสต์อวดชีวิตหรูในกรุ๊ปรุ่นอีกต่อไป",
+            "en": "10:30 PM. Cool night air meets the sidewalk outside the lounge. Friends wave goodbye laughing freely—nobody needing to fake glamorous posts ever again."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "เสาร์หน้าแวะมากินกาแฟร้านฉันนะแก ไม่ต้องแต่งตัวหรู ใส่รองเท้าแตะมาได้เลย!",
+            "en": "Swing by my café Saturday—zero dress code, wear flip-flops!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โบกมือให้จากรถครูประเสริฐ) ดูแลตัวเองดีๆ นะนักแต่งเพลงห้อง 6/2!",
+            "en": "(waves from Prasert’s car) Take care of yourself, Class 6/2 songwriter!"
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-pen",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเปิดเพลงคาสเซ็ตต์ห้อง 6/2 ที่อัดไว้ในมือถือฟังเบาๆ) คืนนี้ร้องเพี้ยนที่สุด... แต่มีความสุขที่สุดในรอบสิบปีเลย",
+            "en": "(smiles playing the digitized 6/2 track softly) Flattest singing of my life—happiest night in ten years."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "class-chat-ping"
+      }
+    },
+    {
+      "id": "class-chat-ping",
+      "name": {
+        "th": "กรุ๊ปรุ่นเที่ยงคืน",
+        "en": "Midnight Class Chat"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนนอน มือถือของคุณเด้งแจ้งเตือนกรุ๊ปรุ่น ม.6/2 ที่เงียบเหงามาครึ่งปี—คราวนี้ไม่มีรูปอวดหรู มีเพียงรูปหมู่ห้องคาราโอเกะและเสียงกีตาร์ของบอลที่เพื่อนแชร์ต่อกันเต็มแชต",
+            "en": "Before bed, your silent Class 6/2 chat lights up—zero flashy status posts, just messy karaoke group photos and Ball’s guitar clip flooding the thread."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งข้อความเข้ากรุ๊ปรุ่นสั้นๆ) ถึงบ้านกันทุกคนแล้วใช่ไหมลูก ฝันดีนะห้อง 6/2",
+            "en": "(messages the class chat gently) Everyone home safe? Sweet dreams, Class 6/2."
+          },
+          "who": "teacher-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งคอร์ดเพลงระเบียงตึกสามลงกรุ๊ป) เสาร์นี้เจอกันร้านกาแฟเจนะทุกคน ห้ามเบี้ยว!",
+            "en": "(drops the Balcony chords in chat) Saturday at Jay’s café—no ditching!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดส่งหัวใจลงกรุ๊ปรุ่นเป็นครั้งแรกในรอบสามปี) เจอกันวันเสาร์ทุกคน ไม่ใส่ฟิลเตอร์แล้วนะ!",
+            "en": "(drops a heart into class chat for the first time in three years) See you Saturday—zero filters!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "teacher-prasert",
+    "backdrop": "backdrop.karaoke"
+  },
+  "endings": [
+    {
+      "id": "sixteen-song-lives",
+      "title": {
+        "th": "เพลงวัยสิบหกที่ยังดังอยู่",
+        "en": "The Song From Sixteen Still Plays"
+      },
+      "text": {
+        "th": "คืนนั้นเปลี่ยนบรรยากาศกรุ๊ปแชตรุ่นไปตลอดกาล จากเดิมที่ทุกคนเอาแต่โพสต์รูปสวยหรูแข่งกัน กลายเป็นพื้นที่แชร์เรื่องจริงทั้งวันเหนื่อยและวันดี เสาร์ต่อมาคุณ เจ แพรว บอล และครูทั้งสองกลับไปนั่งดีดกีตาร์ใต้ต้นหูกวางโรงเรียนเก่า และไฟล์เสียงเทปคาสเซ็ตต์ห้อง 6/2 กลายเป็นเพลงประจำกลุ่มที่เปิดฟังทุกครั้งที่ใครท้อใจ",
+        "en": "That night transforms class chat forever—no more competitive highlight reels, just honest check-ins on rough days and bright ones. Next Saturday you, Jay, Praew, Ball, and both teachers play guitars under the old schoolyard tree, and your digitized Class 6/2 cassette plays whenever anyone needs heart."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(นั่งฟังบอลดีดกีตาร์ใต้ต้นหูกวางพร้อมครูประเสริฐ) สิบปีผ่านไป เพลงของเธอยังเพราะเหมือนเดิมเลยนะลูก",
+            "en": "(listening under the schoolyard tree beside Prasert) Ten years later, your song sounds sweeter than ever."
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-pen",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูพิมพ์รูปงานเลี้ยงรุ่นคืนนั้นแปะต่อท้ายแฟ้มให้เรียบร้อยแล้วนะ!",
+            "en": "Already printed last night’s reunion photo for the very next page!"
+          },
+          "who": "teacher-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-prasert",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["write-sixteen-song"]
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "no-filter-class",
+      "title": {
+        "th": "กรุ๊ปรุ่นไร้ฟิลเตอร์",
+        "en": "The No-Filter Class Chat"
+      },
+      "text": {
+        "th": "มติ 'เลิกใส่ฟิลเตอร์อวดชีวิตในกรุ๊ปรุ่น' กลายเป็นกฎเหล็กที่ทำให้ทุกคนกลับมาสนิทกันเหมือนสมัย ม.6 ร้านกาแฟเล็กๆ ของเจกลายเป็นจุดนัดพบประจำปีของรุ่น แพรวไม่ต้องกังวลว่าจะเสียเพื่อนไปอีก และคุณก็กลายเป็นลูกค้าประจำโต๊ะมุมร้านเจทุกวันอาทิตย์",
+        "en": "The 'no filters in class chat' pact restores senior-year closeness overnight. Jay’s little shophouse café becomes Class 6/2’s permanent hangout, Praew breathes easy knowing the gang is back, and you claim Jay’s corner table every Sunday."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชงอเมริกาโน่ยื่นให้คุณหน้าร้านกาแฟเล็กๆ) ร้านฉันแน่นทุกเสาร์เพราะเพื่อนห้อง 6/2 แห่มาอุดหนุนเลยแก!",
+            "en": "(slides you an iced americano) Packed every Saturday thanks to Class 6/2 showing up!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจอกันปีหน้าไม่ต้องจัดสไลด์จับโป๊ะแล้วนะ จัดโต๊ะกินหมูกระทะแทนเลย!",
+            "en": "Skipping the roast slideshow next year—straight to barbecue!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["write-no-more-filters"]
+      },
+      "backdrop": "backdrop.karaoke"
+    },
+    {
+      "id": "building-three-band",
+      "title": {
+        "th": "วงอินดี้ตึกสามคัมแบ็ก",
+        "en": "Building-Three Indie Comeback"
+      },
+      "text": {
+        "th": "วงดนตรีเฉพาะกิจของคุณ บอล และครูเพ็ญฮิตจนเพื่อนรุ่นน้องสมัยโรงเรียนเก่าขอเชิญไปเล่นในงานคืนสู่เหย้าประจำปี บอลหยิบกีตาร์โปร่งตัวเดิมมาซ้อมทุกสัปดาห์ ส่วนครูเพ็ญรับตำแหน่งนักร้องนำกิตติมศักดิ์ที่ร้องเป๊ะกว่านักร้องชิบูย่าสิบเท่า",
+        "en": "Your reunion jam with Ball and Teacher Pen wins an invite to play the school’s annual homecoming. Ball dusts off his old acoustic every weekend while Teacher Pen commands lead vocals ten times sharper than any imaginary Tokyo act."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "บัตรงานคืนสู่เหย้าจองเต็มแล้วเพื่อน! เตรียมซ้อมเพลงระเบียงตึกสามด่วน!",
+            "en": "Homecoming seats sold out—rehearsal for 'Third-Floor Balcony' starts Friday!"
+          },
+          "who": "classmate-ball",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "classmate-ball",
+                "spot": "left"
+              },
+              {
+                "who": "teacher-pen",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวนี้ครูขอโซโล่ท่อนฮุกเองนะคะลูกๆ!",
+            "en": "Claiming the big chorus solo this time, kids!"
+          },
+          "who": "teacher-pen",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["write-shibuya-band"]
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "shibuya-myth-survivor",
+      "title": {
+        "th": "ตำนานนักร้องอินดี้ชิบูย่า",
+        "en": "Legend of the Shibuya NDA"
+      },
+      "text": {
+        "th": "ไหวพริบเรื่องสัญญาค่ายเพลงญี่ปุ่นและการเล่นกีตาร์สุดมันส์ของคุณทำให้เพื่อนครึ่งห้องยังคงไม่แน่ใจว่าคุณเป็นนักร้องลับจริงๆ หรือเปล่า เจกับแพรวแกล้งช่วยปั่นตำนานต่อให้ขำกันทั้งกรุ๊ป แต่ครูประเสริฐกับครูเพ็ญรู้ความจริงและยิ้มเอ็นดูเหมือนเดิม",
+        "en": "Your Tokyo NDA banter and lively acoustic strum leave half the class genuinely unsure if you’re an underground star. Jay and Praew keep the myth spinning for laughs while Prasert and Pen smile knowingly from the sidelines."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เพื่อนห้อง 6/1 ยังทักมาถามอยู่เลยแก ว่าซิงเกิลใหม่ที่ญี่ปุ่นออกเดือนไหน!",
+            "en": "Class 6/1 is still texting me asking when your next Tokyo single drops!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "right"
+              },
+              {
+                "who": "ally-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอบไปเลยว่าออกพร้อมเมนูใหม่ร้านกาแฟฉัน!",
+            "en": "Tell ’em it drops alongside my new espresso menu!"
+          },
+          "who": "ally-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "bluff",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.karaoke"
+    },
+    {
+      "id": "flat-note-group-clip",
+      "title": {
+        "th": "คลิปเสียงเพี้ยนลงกรุ๊ปห้อง",
+        "en": "The Off-Key Reunion Clip"
+      },
+      "text": {
+        "th": "แพรวกดส่งคลิปร้องเสียงเพี้ยนของคุณลงกรุ๊ปใหญ่พอดีตอนคุณเขียนมุกติดสัญญาญี่ปุ่น ทำให้ตำนานซูเปอร์สตาร์ชิบูย่าพังทลายในสามวินาที—แต่คอมเมนต์ในกรุ๊ปกลับเต็มไปด้วยเสียงหัวเราะอบอุ่นและคำชวนไปกินข้าวสัปดาห์หน้าแบบไม่ต้องเก๊กกันอีกเลย",
+        "en": "Praew posts your gloriously flat solo straight into class chat the second you invoke your Tokyo NDA, ending the myth in three seconds—only for the thread to fill with warm laughter and real dinner invites."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(โชว์คอมเมนต์นับร้อยที่หัวเราะเอ็นดูในกรุ๊ป) ถึงจะร้องเพี้ยนแต่ยอดกดหัวใจเยอะกว่ารูปชิบูย่าอีกนะแก!",
+            "en": "(shows hundreds of heart reactions) Off-key—and twice the hearts your Shibuya post ever got!"
+          },
+          "who": "gossip-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "gossip-praew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินเก็บมือถือลงกระเป๋า) อย่างน้อยก็ไม่ต้องเสียค่าปรับสิบล้านเยนล่ะนะ...",
+            "en": "(pockets phone grinning) At least I dodged that ten-million-yen NDA fine..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.karaoke"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เลี้ยงรุ่น",
+        "en": "reunion"
+      },
+      {
+        "th": "คาราโอเกะ",
+        "en": "karaoke"
+      },
+      {
+        "th": "เทปคาสเซ็ตต์",
+        "en": "cassette"
+      },
+      {
+        "th": "หกทับสอง",
+        "en": "class 6/2"
+      },
+      {
+        "th": "ญี่ปุ่น",
+        "en": "Japan"
+      },
+      {
+        "th": "กีตาร์",
+        "en": "guitar"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "ขี้อวด",
+        "en": "brag"
+      },
+      {
+        "th": "ห่วย",
+        "en": "terrible"
+      },
+      {
+        "th": "แพ้",
+        "en": "loser"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "sixteen-song-lives": {
+      "th": "วางเปลือกซูเปอร์สตาร์ลง ร้องเพลงวัยสิบหกกับครูเพ็ญ และบันทึกความจริงใจลงหน้าสุดท้ายของแฟ้ม",
+      "en": "Drop the Tokyo act, sing your sixteen-year-old song with Teacher Pen, and sign the binder honestly"
+    },
+    "no-filter-class": {
+      "th": "ชวนเพื่อนทั้งรุ่นเลิกแข่งอวดภาพสวยหรูแล้วกลับมานัดเจอกันด้วยตัวตนจริง",
+      "en": "Rally the class to ditch highlight reels and reunite for real"
+    },
+    "building-three-band": {
+      "th": "ปลุกวงดนตรีห้อง 6/2 กลับมาคัมแบ็กพร้อมครูเพ็ญและบอล",
+      "en": "Reunite the Class 6/2 acoustic band with Ball and Teacher Pen on lead vocals"
+    },
+    "shibuya-myth-survivor": {
+      "th": "ประคองบทบาทซูเปอร์สตาร์โตเกียวไปพร้อมเสียงหัวเราะของเพื่อนทั้งรุ่น",
+      "en": "Keep the Tokyo-star legend alive with sharp humour all night"
+    },
+    "flat-note-group-clip": {
+      "th": "ยังฝืนอ้างสัญญาค่ายญี่ปุ่นจนโดนคลิปเสียงเพี้ยนในกรุ๊ปแฉคาตา",
+      "en": "Cling to the Tokyo NDA right as your off-key clip lands in class chat"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-noir-tape-betrayal",
+    "line": {
+      "th": "วางเทปคาสเซ็ตต์ห้อง 6/2 ลงได้ไม่กี่คืน คุณก็เข้าไปพัวพันกับเทปปริศนาอีกม้วนในออฟฟิศ—ที่หน้าบีมีเสียงเพลงลูกทุ่งซ่อนความลับของเจ้านายเอาไว้",
+      "en": "Nights after the reunion cassette, another mysterious tape drags you into an office noir—with the boss’s own secret hidden on Side B"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-jay",
+      "ask": {
+        "th": "ปีที่แล้วตอนเพื่อนถามในกรุ๊ปรุ่นว่าทำไมไม่ค่อยส่งคลิปร้องเพลงจากญี่ปุ่น แกตอบว่าไง",
+        "en": "Last year when class chat asked why you never shared a Tokyo singing clip, what was your excuse?"
+      },
+      "ideas": [
+        {
+          "th": "ค่ายเพลงญี่ปุ่นห้ามลงคลิปลิขสิทธิ์",
+          "en": "strict Japanese label copyright rules"
+        },
+        {
+          "th": "ไมค์ห้องอัดดีเกินมือถืออัดไม่ไหว",
+          "en": "studio mic was too pro for phones"
+        },
+        {
+          "th": "กำลังซุ่มทำอัลบั้มลับสุดยอด",
+          "en": "recording a top-secret album"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

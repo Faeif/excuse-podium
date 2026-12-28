@@ -1,0 +1,3663 @@
+{
+  "title": {
+    "th": "นักเรียนย้ายมาใหม่ หนวดเสาอากาศโผล่กลางคาบ",
+    "en": "Transfer Student, Antenna Showing Mid-Class"
+  },
+  "tagline": {
+    "th": "บ่ายสามครึ่งคุณต้องบอกยานแม่ ว่าจะเก็บดาวดวงนี้ไว้ หรือลบ",
+    "en": "At half past three you must tell the mother ship: keep this planet, or wipe it"
+  },
+  "synopsis": {
+    "th": "คุณมาจากนอกโลก ปลอมตัวเป็นนักเรียนใหม่ห้อง 301 เสาอากาศดันเด้งตอนเช็กชื่อ ทั้งวันนี้ทุกคนทำตัวแปลกมาก และคุณต้องรายงานทุกเรื่อง",
+    "en": "You are from outer space, disguised as the new pupil in Room 301. Your antennae popped up at roll call. Everyone is behaving oddly, and you must report all of it."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "class-rep-joke",
+      "name": {
+        "th": "โจ๊ก หัวหน้าห้อง",
+        "en": "Joke the Class Rep"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "พูดเหมือนประกาศหน้าเสาธง อ้างระเบียบโรงเรียนเป็นข้อๆ ใส่ผ้าคาดหัวสีส้มที่ผิดระเบียบทุกข้อ",
+        "en": "Talks like the morning announcements and quotes school rules by number, in an orange headband that breaks most of them"
+      },
+      "secret": {
+        "th": "มีปากกาแดงหนึ่งด้ามกับสมุดระเบียบที่หมึกยังไม่แห้ง",
+        "en": "Has a red pen, and a rule book in which the ink is still wet"
+      }
+    },
+    {
+      "id": "desk-mate-nam",
+      "name": {
+        "th": "น้ำ เพื่อนร่วมโต๊ะขี้เซา",
+        "en": "Nam the Sleepy Deskmate"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หลับทุกคาบ พูดยานคาง ไม่ตกใจกับอะไรเลย",
+        "en": "Asleep in every lesson, talks in slow motion, surprised by nothing"
+      },
+      "secret": {
+        "th": "มือเย็นเหมือนคนจับน้ำแข็งมาทั้งคืน",
+        "en": "His hands are as cold as if he had carried ice all night"
+      }
+    },
+    {
+      "id": "occult-boy-tum",
+      "name": {
+        "th": "ตั้ม ชมรมไขปริศนา",
+        "en": "Tum of the Mystery Club"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "กระซิบเร็ว ดันแว่น แล้วพูดว่า \"ผมรู้นะ\" ชมรมของเขามีสมาชิกหนึ่งคน",
+        "en": "Whispers fast, pushes up his glasses and says “I know, you know.” His club has one member"
+      },
+      "secret": {
+        "th": "เคยบอกความจริงครั้งหนึ่งตอนเจ็ดขวบ ไม่มีใครเชื่อ",
+        "en": "Once told the truth, when he was seven. Nobody believed him"
+      }
+    },
+    {
+      "id": "teacher-kasem",
+      "name": {
+        "th": "ครูเกษม",
+        "en": "Mr Kasem"
+      },
+      "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+      "about": {
+        "th": "ครูประจำชั้น เช็กชื่อช้ามาก ใส่แว่นกันแดดในที่ร่ม",
+        "en": "The form teacher. Calls the roll very slowly and wears sunglasses indoors"
+      },
+      "secret": {
+        "th": "เป็นครูที่ปรึกษาของชมรมที่ไม่มีใครอยากเป็นให้",
+        "en": "Advises the one club that nobody else would"
+      }
+    },
+    {
+      "id": "commander",
+      "name": {
+        "th": "ผู้บัญชาการยานแม่",
+        "en": "Commander of the Mother Ship"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "ไม่เคยยิ้มในเวลางาน และอยู่ในเวลางานตลอด",
+        "en": "Never smiles on duty, and is always on duty"
+      },
+      "secret": {
+        "th": "คำว่ายานแม่ ไม่ได้เป็นแค่ชื่อยาน",
+        "en": "“Mother ship” is not only the name of the ship"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "keep",
+      "label": {
+        "th": "น่าเก็บไว้",
+        "en": "Worth keeping"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อแสดงให้เห็นว่าโลกนี้น่าอยู่",
+        "en": "Rises when you show that this world is worth keeping"
+      }
+    },
+    {
+      "id": "room",
+      "label": {
+        "th": "ห้อง 301",
+        "en": "Room 301"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "team",
+      "about": {
+        "th": "ขึ้นเมื่อดูแลคนในห้องที่ไม่มีใครเห็น",
+        "en": "Rises when you look after those nobody notices"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "roll",
+      "name": {
+        "th": "เช็กชื่อ",
+        "en": "Roll call"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้อง 301 มีนักเรียนสามสิบเอ็ดคน กับโต๊ะสามสิบสองตัว ตัวริมหน้าต่างว่างมานานแล้ว วันนี้คุณนั่งอยู่ตรงนั้น",
+            "en": "Room 301 has thirty-one pupils and thirty-two desks. The one by the window has long been empty. Today you are sitting at it."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 5200,
+            "card": {
+              "th": "08:05 น.",
+              "en": "08:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลขที่สามสิบเอ็ด... มา เลขที่สามสิบสอง",
+            "en": "Number thirty-one... here. Number thirty-two."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-kasem",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มา",
+            "en": "Here."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิ๊ง! เสาอากาศสีเงินสองเส้นเด้งขึ้นจากผมคุณ แล้วกะพริบไฟเขียว สามสิบเอ็ดหน้าหันมาพร้อมกัน",
+            "en": "PING! Two silver antennae spring up out of your hair and blink green. Thirty-one faces turn round at once."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct"
+              }
+            ],
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "shots": ["whip"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาว หยิบที่คาดผมออกจากกระเป๋า ครอบลงบนหัวคุณ) ...ลืมไอ้นี่น่ะ",
+            "en": "(yawns, takes a hair band from his bag and puts it on your head) ...You forgot this."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่เงยหน้า) สามสิบสอง... มาแล้วนะ",
+            "en": "(without looking up) Thirty-two... is here."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้สังเกตการณ์เจ็ด รายงานฉบับที่หนึ่ง พวกเขาเห็นเสาอากาศหรือไม่",
+            "en": "Observer Seven. Report number one. Did they see the antennae?"
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงนั้นดังในหัวคุณคนเดียว บ่ายสามครึ่งเธอจะถามคำสุดท้าย เก็บดาวดวงนี้ไว้ หรือลบ",
+          "en": "Only you can hear her. At half past three she will ask one last thing: keep this planet, or wipe it?"
+        },
+        "options": [
+          {
+            "id": "nobody-saw",
+            "label": {
+              "th": "ไม่มีใครเห็น",
+              "en": "Nobody saw a thing"
+            },
+            "next": "rule14",
+            "reply": {
+              "say": {
+                "th": "สามสิบเอ็ดคนเงียบพร้อมกัน แปลว่าเห็น",
+                "en": "Thirty-one people went quiet at once. They saw."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "got-gift",
+            "label": {
+              "th": "มีคนให้ของมาหนึ่งชิ้น ยังไม่ทราบสาเหตุ",
+              "en": "One of them has given me something. Reason unknown"
+            },
+            "next": "rule14",
+            "reply": {
+              "say": {
+                "th": "ตรวจสอบว่ามันระเบิดได้ไหม",
+                "en": "Find out if it explodes."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "all-wear",
+            "label": {
+              "th": "คนที่นี่มีของบนหัวกันทุกคน",
+              "en": "They all have something on their heads here"
+            },
+            "next": "rule14",
+            "reply": {
+              "say": {
+                "th": "บันทึกแล้ว ของบนหัว",
+                "en": "Noted. Things on heads."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "desk-32",
+          "asset": "prop.desk",
+          "name": {
+            "th": "โต๊ะเลขที่ 32",
+            "en": "Desk 32"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "โต๊ะนี้ไม่มีฝุ่นเลย ทั้งที่ไม่มีใครนั่ง ใต้ฝามีคนสลักไว้นานแล้ว ตัวเล็กมาก \"ไข่ดาวอร่อย\"",
+            "en": "There is no dust on it, though nobody sits here. Under the lid someone carved, long ago and very small: “Fried eggs are good”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "rule14",
+      "name": {
+        "th": "ระเบียบข้อสิบสี่",
+        "en": "Rule fourteen"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ระเบียบข้อสิบสี่! ห้ามนักเรียนติดเครื่องประดับบนศีรษะ!",
+            "en": "RULE FOURTEEN! No pupil shall wear any ornament on the head!"
+          },
+          "who": "class-rep-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["manga"],
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาพูดจบ ผ้าคาดหัวสีส้มของเขาก็เลื่อนลงมาปิดตาตัวเอง",
+            "en": "As he says so, his orange headband slips down over his eyes."
+          },
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วบนหัวเธอนั่น...",
+            "en": "And what about that one..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วงเล็บหนึ่ง! ยกเว้นหัวหน้าห้อง! ฉันเขียนเอง!",
+            "en": "Paragraph one! Except for the class rep! I wrote it myself!"
+          },
+          "who": "class-rep-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่คาดผมของคุณกะพริบเขียวสองที โจ๊กก้มลงมาใกล้มาก",
+            "en": "Your hair band blinks green, twice. Joke bends down very close."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบาลง หยิบปากกาแดง) ...อธิบายมาหน่อย เอาแบบที่ฉันเขียนลงสมุดได้นะ",
+            "en": "(lowers his voice, takes out a red pen) ...Explain that. In a way I can write down."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากการออยู่เหนือกระดาษ ทั้งห้องแกล้งทำเป็นอ่านหนังสือ หลายเล่มกลับหัว",
+          "en": "The pen waits above the page. The whole class pretends to read. Many of the books are upside down."
+        },
+        "options": [
+          {
+            "id": "crossing",
+            "label": {
+              "th": "ไฟสัญญาณ เวลาข้ามถนน",
+              "en": "It’s a light. For crossing the road"
+            },
+            "next": "beep",
+            "reply": {
+              "say": {
+                "th": "(เขียนเร็วมาก) \"วงเล็บสอง ยกเว้นเพื่อนใหม่ที่ข้ามถนน\" ...อย่าเพิ่งจับ หมึกยังเปียก",
+                "en": "(writing very fast) “Paragraph two: except for new friends who cross roads.” ...Don’t touch it, it’s wet."
+              },
+              "who": "class-rep-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cant-remove",
+            "label": {
+              "th": "มันเอาออกไม่ได้",
+              "en": "It doesn’t come off"
+            },
+            "next": "beep",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุดนิดหนึ่ง) ...งั้นระเบียบต้องเป็นฝ่ายเอาออก",
+                "en": "(the pen stops for a moment) ...Then it’s the rule that has to come off."
+              },
+              "who": "class-rep-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "trend",
+            "label": {
+              "th": "แฟชั่น เดี๋ยวก็ใส่กันทั้งห้อง",
+              "en": "Fashion. You’ll all be wearing one soon"
+            },
+            "next": "beep",
+            "reply": {
+              "say": {
+                "th": "จริงเหรอ... (มองรอบห้อง คิดหนัก)",
+                "en": "Will we... (looks round the room, thinking hard)"
+              },
+              "who": "class-rep-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "class-rep-joke",
+          "believed": {
+            "next": "beep",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้น! วงเล็บสอง! ประทับตรา!",
+                "en": "That holds up! Paragraph two! Stamped!"
+              },
+              "who": "class-rep-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "room": 2
+            }
+          },
+          "doubted": {
+            "next": "beep",
+            "reply": {
+              "say": {
+                "th": "...ฉันเขียนว่า \"มีเหตุผลส่วนตัว\" แล้วกันนะ",
+                "en": "...I’ll just put “for personal reasons”."
+              },
+              "who": "class-rep-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "beep",
+      "name": {
+        "th": "เครื่องตรวจจับ",
+        "en": "The detector"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) ผมรู้นะ ...ในห้องนี้มีคนที่ไม่ได้มาจากที่นี่",
+            "en": "(whispers) I know, you know. ...There is somebody in this room who is not from here."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "mystery",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "09:40 น.",
+              "en": "09:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาถือวิทยุเก่าที่ต่อสายเอง เดินส่องทีละโต๊ะ พอถึงโต๊ะคุณ มันร้อง ปี๊บ ปี๊บ ปี๊บ",
+            "en": "He is holding an old radio that he has rewired himself. He goes from desk to desk. At yours it says: beep, beep, beep."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ลืมตา) ...ฉันเอง ปี๊บ",
+            "en": "(without opening his eyes) ...That was me. Beep."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันด้วย! ปี๊บ!",
+            "en": "Me too! BEEP!"
+          },
+          "who": "class-rep-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วนักเรียนสามสิบคนก็ร้องปี๊บพร้อมกัน ด้วยปาก ครูเกษมเขียนกระดานต่อ ไม่ได้หันมา",
+            "en": "Then thirty pupils go beep, all together, with their mouths. Mr Kasem goes on writing on the board. He does not turn round."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(มองวิทยุ มองทั้งห้อง) ...เสียอีกแล้วเหรอเนี่ย",
+            "en": "(looks at the radio, looks at the class) ...Is it broken again?"
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รายงานฉบับที่สอง ทำไมพวกเขาร้องปี๊บ",
+            "en": "Report number two. Why are they beeping?"
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำกลับไปหลับต่อแล้ว ที่คาดผมของเขายังอยู่บนหัวคุณ",
+          "en": "Nam has gone back to sleep. His hair band is still on your head."
+        },
+        "options": [
+          {
+            "id": "greeting",
+            "label": {
+              "th": "เป็นคำทักทาย",
+              "en": "It is a greeting"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "บันทึกแล้ว ...ปี๊บ",
+                "en": "Noted. ...Beep."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "covering",
+            "label": {
+              "th": "พวกเขากลบเสียงให้ฉัน",
+              "en": "They are drowning me out. On purpose"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "แปลว่าพวกเขารู้ และพวกเขากำลังโกหก ทั้งห้อง",
+                "en": "Then they know. And they are lying. All of them."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "more-time",
+            "label": {
+              "th": "ยังไม่ทราบ ขอเวลาอีกหน่อย",
+              "en": "I don’t know yet. I need a little more time"
+            },
+            "next": "canteen",
+            "reply": {
+              "say": {
+                "th": "...(เงียบไปนิดหนึ่ง) คำนี้มีคนใช้มาก่อน",
+                "en": "...(a short silence) Somebody else used to say that."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "detector",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "เครื่องตรวจจับของตั้ม",
+            "en": "Tum’s detector"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้างเครื่องแปะเทปไว้ \"ทดลองครั้งที่ 212\" มันร้องที่โต๊ะคุณจริง แต่ถ้าหันไปทางกระดาน เข็มก็กระดิกเหมือนกัน",
+            "en": "A strip of tape says “Test no. 212”. It really does beep at your desk. But if you turn it to the blackboard, the needle twitches there too"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "canteen",
+      "name": {
+        "th": "พักเที่ยง",
+        "en": "Lunch"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "กินข้าวหรือยัง",
+            "en": "Have you eaten?"
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "12:10 น.",
+              "en": "12:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่รอคำตอบ ตักไข่ดาวครึ่งฟองใส่จานคุณ ฝั่งที่มีไข่แดง",
+            "en": "He does not wait for an answer. He cuts his fried egg and puts half on your plate. The half with the yolk."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ให้ทำไม",
+            "en": "Why?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว ...ก็เห็นมองอยู่",
+            "en": "Well ...you were looking at it."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะมุมสุด ตั้มนั่งคนเดียว กับป้ายรับสมาชิกชมรม และรูปเบลอสี่สิบเจ็ดใบ ทุกใบเป็นนก",
+            "en": "At the last table Tum sits alone with a poster, “Mystery Club: Join Us”, and forty-seven blurry photographs. All of them are birds."
+          },
+          "stage": {
+            "music": "sad",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "บ่ายสามครึ่งวันนี้ชมรมเขาโดนยุบ สามปีไม่มีหลักฐานสักชิ้น ...ข้อนี้ฉันไม่ได้เขียนนะ",
+            "en": "His club gets closed at half past three today. Three years, and not one piece of proof. ...I didn’t write that rule."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รายงานฉบับที่สาม เขาให้อาหารเจ้าครึ่งหนึ่ง เขาต้องการอะไร",
+            "en": "Report number three. He gave you half his food. What does he want?"
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไข่แดงไหลช้าๆ ลงบนข้าวของคุณ",
+          "en": "The yolk runs slowly over your rice."
+        },
+        "options": [
+          {
+            "id": "wants-nothing",
+            "label": {
+              "th": "ไม่ต้องการอะไรเลย",
+              "en": "Nothing at all"
+            },
+            "next": "records",
+            "reply": {
+              "say": {
+                "th": "เป็นไปไม่ได้ ไปถามคนที่อยู่ที่นี่นานกว่า",
+                "en": "That is impossible. Ask somebody who has been there longer."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-teacher",
+            "label": {
+              "th": "ขอไปถามครูก่อน",
+              "en": "I’ll go and ask the teacher"
+            },
+            "next": "records",
+            "reply": {
+              "say": {
+                "th": "ห้องทะเบียน ...แกกินข้าวคนเดียวทุกวันแหละ",
+                "en": "Records office. ...He always eats alone."
+              },
+              "who": "desk-mate-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sit-with-tum",
+            "label": {
+              "th": "ยกจานไปนั่งโต๊ะตั้ม",
+              "en": "Take the plate over to Tum’s table"
+            },
+            "next": "birds",
+            "reply": {
+              "say": {
+                "th": "(ลุกพรวด เก้าอี้ล้ม) ...ม มีคนนั่งครับ! ผมหมายถึง ยังไม่มีคนนั่งครับ!",
+                "en": "(jumps up, knocks over his chair) ...S-someone’s sitting there! I mean, nobody is!"
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "see-birds",
+            "label": {
+              "th": "ขอดูรูปนกหน่อย",
+              "en": "Ask to see the birds"
+            },
+            "next": "birds",
+            "reply": {
+              "say": {
+                "th": "(ดันแว่น มือสั่น) ...ทั้งหมดเลยเหรอครับ",
+                "en": "(pushes up his glasses with a shaking hand) ...All of them?"
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "birds",
+      "name": {
+        "th": "โต๊ะหลังสุดในห้องสมุด",
+        "en": "The last table in the library"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "อันนี้นก อันนี้ก็นก อันนี้... ผมนึกว่าไม่ใช่ แต่เป็นนกครับ",
+            "en": "This is a bird. So is this. This one... I really thought it wasn’t. It’s a bird."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมไม่เลิกล่ะ",
+            "en": "Why don’t you stop?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือหยุด) ตอนเจ็ดขวบ ผมเห็นของจริงครับ ครั้งเดียว",
+            "en": "(his hands stop) When I was seven I saw a real one. Just once."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้อยากดังหรอก ผมแค่อยากรู้ว่า... ผมไม่ใช่คนโกหก",
+            "en": "I don’t want to be famous. I’d only like to know... that I’m not a liar."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่คาดผมของคุณกะพริบเขียวหนึ่งที เขาเห็น แล้วเขาก้มลงเก็บรูป",
+            "en": "Your hair band blinks, once. He sees it. He bends down and gathers up his pictures."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะมีป้าย \"ประธานชมรม\" ที่เขาเขียนเอง",
+          "en": "On the table stands a sign that he has written himself: “Club President”."
+        },
+        "options": [
+          {
+            "id": "what-colour",
+            "label": {
+              "th": "แสงสีอะไร",
+              "en": "What colour was it?"
+            },
+            "next": "fever",
+            "reply": {
+              "say": {
+                "th": "เขียวครับ กะพริบ ...(มองที่คาดผมคุณ) ช้าๆ แบบนั้นเลย",
+                "en": "Green. Blinking. ...(looks at your hair band) Slowly. Like that."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "nice-bird",
+            "label": {
+              "th": "นกตัวนี้สวยดี",
+              "en": "This is a very good bird"
+            },
+            "next": "fever",
+            "reply": {
+              "say": {
+                "th": "ใช่ไหมครับ! ผมตั้งชื่อมันด้วย! ...มันชื่อหลักฐาน",
+                "en": "Isn’t it?! I gave it a name! ...It’s called Proof."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "i-think-so",
+            "label": {
+              "th": "ฉันว่าเธอไม่ได้โกหกนะ",
+              "en": "I don’t think you lied"
+            },
+            "next": "fever",
+            "reply": {
+              "say": {
+                "th": "...(ดันแว่นอยู่นานมาก ทั้งที่มันไม่ได้เลื่อน)",
+                "en": "...(pushes up his glasses for a very long time. They had not slipped.)"
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "crayon-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดสีเทียน",
+            "en": "A book of crayon drawings"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลายมือเด็ก \"แม่บอกว่าเครื่องบิน พ่อบอกว่าเครื่องบิน ครูบอกว่าเครื่องบิน\" หน้าสุดท้ายวาดคนหนึ่งยืนในนา ยกมือข้างหนึ่ง ไม่มีคำอธิบาย",
+            "en": "A child’s hand: “Mum says a plane. Dad says a plane. Miss says a plane.” On the last page a person stands in a field with one hand up. There is no caption"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "name": {
+        "th": "ห้องทะเบียน",
+        "en": "The records office"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูเกษมกินข้าวคนเดียวในห้องทะเบียน กับข้าววันนี้คือปลาหมึกแห้งจิ้มน้ำตาล",
+            "en": "Mr Kasem is having lunch by himself. Today it is dried squid, dipped in sugar."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เลขที่สามสิบสอง นั่งสิ ...บ้านไกลไหม",
+            "en": "Number thirty-two. Sit down. ...Is it far, your home?"
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-kasem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไกล",
+            "en": "...Yes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันแรกๆ มันจะงงหน่อย คนที่นี่ชอบถามว่ากินข้าวหรือยัง เขาไม่ได้อยากรู้เรื่องข้าวหรอกนะ",
+            "en": "It’s confusing at first. People here keep asking if you’ve eaten. They don’t really want to know about the food."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วอยากรู้อะไร",
+            "en": "Then what do they want to know?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครูใช้เวลานานเลย กว่าจะเข้าใจ",
+            "en": "...It took me a long time to work that out."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แดดส่องแว่นกันแดดของเขา คุณเห็นตัวเองสองคนอยู่ในนั้น",
+          "en": "The sun is on his dark glasses. There are two of you in them."
+        },
+        "options": [
+          {
+            "id": "have-you",
+            "label": {
+              "th": "ครูกินข้าวหรือยัง",
+              "en": "Have you eaten, sir?"
+            },
+            "next": "fever",
+            "reply": {
+              "say": {
+                "th": "(ตะเกียบหยุด) ...กินแล้ว ขอบใจนะ ไม่มีใครถามครูนานแล้ว",
+                "en": "(his chopsticks stop) ...I have. Thank you. It’s a long time since anybody asked."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "try-squid",
+            "label": {
+              "th": "ปลาหมึกจิ้มน้ำตาล อร่อยเหรอ",
+              "en": "Squid and sugar? Is that good?"
+            },
+            "next": "fever",
+            "reply": {
+              "say": {
+                "th": "ลองสิ ...อย่าบอกใครล่ะว่าอร่อย คนที่นี่เขาไม่จิ้มกัน",
+                "en": "Try it. ...But don’t tell them you like it. They don’t do that here."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-empty",
+            "label": {
+              "th": "โต๊ะสามสิบสอง ทำไมว่างตลอด",
+              "en": "Why is desk thirty-two always empty?"
+            },
+            "next": "fever",
+            "reply": {
+              "say": {
+                "th": "ครูจองไว้ ...เผื่อมีใครย้ายมา",
+                "en": "I keep it free. ...In case somebody comes."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "roll-books",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ใบเช็กชื่อเก่า",
+            "en": "Old attendance sheets"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ยี่สิบสี่ปี ครบทุกวัน ช่องเลขที่ 32 ไม่มีชื่อเลยสักปี แต่มีจุดดินสอเล็กๆ วันละจุด เหมือนมีคนเอาปลายดินสอไปรอตรงนั้น",
+            "en": "Twenty-four years, not a day missing. Line 32 never has a name. But every day has a tiny pencil dot in it, as if somebody had stopped there with his pencil, and waited"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fever",
+      "name": {
+        "th": "ไข้ทั้งห้อง",
+        "en": "The whole class has a fever"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ตรวจสุขภาพนักเรียนใหม่ คุณมีหัวใจสองดวง ตัวเย็นสิบสององศา แต่ยังไม่ถึงคิวคุณ ข้างหน้ามีอีกสามสิบคน",
+            "en": "Health check for the new pupil. You have two hearts and a temperature of twelve degrees. But it isn’t your turn yet. There are thirty people in front of you."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 5600,
+            "card": {
+              "th": "13:30 น.",
+              "en": "13:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไอ) ไข้ระเบียบครับ! ติดต่อทางกฎ! เป็นกันทั้งห้อง!",
+            "en": "(coughs) RULE FEVER! It spreads by paragraph! We’ve all got it!"
+          },
+          "who": "class-rep-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมง่วงเฉียบพลัน",
+            "en": "...Mine is sudden sleep."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนใส่ที่คาดผม เสียบดินสอตั้งไว้สองแท่ง บางคนติดไฟจักรยานสีเขียว ไฟมันกะพริบไม่พร้อมกันเลย",
+            "en": "They are all wearing hair bands with two pencils stuck upright. Some have green bicycle lights. No two of them blink together."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "correct",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือหูฟังหมอ เขาเป็นอาสาห้องพยาบาล) ผมรู้นะ ...คนต่อไปครับ",
+            "en": "(holding a stethoscope; he helps the nurse) I know, you know. ...Next, please."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "right"
+              },
+              {
+                "who": "class-rep-joke",
+                "spot": "back"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาวางหูฟังบนอกซ้ายของคุณ แล้วย้ายไปขวา แล้วย้ายกลับมา",
+            "en": "He puts the stethoscope on the left of your chest. Then on the right. Then on the left again."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตั้มเงยหน้า พูดแทบไม่มีเสียง \"ทำไม... มันมีสองจังหวะครับ\"",
+          "en": "Tum looks up. He has hardly any voice. “Why... are there two beats?”"
+        },
+        "options": [
+          {
+            "id": "keeping-it",
+            "label": {
+              "th": "อีกดวงของเพื่อน ฝากไว้",
+              "en": "The other one’s a friend’s. I’m looking after it"
+            },
+            "next": "bridge",
+            "reply": {
+              "say": {
+                "th": "(เขียนช้าๆ) ...ฝากไว้นานหรือยังครับ",
+                "en": "(writes slowly) ...Have you had it long?"
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "first-day",
+            "label": {
+              "th": "ตื่นเต้น วันแรก",
+              "en": "I’m nervous. It’s my first day"
+            },
+            "next": "bridge",
+            "reply": {
+              "say": {
+                "th": "...ผมก็เคยเป็นครับ แต่ผมมีดวงเดียว",
+                "en": "...I’ve had that too. But I only had the one."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "hear-more",
+            "label": {
+              "th": "ฟังดีๆ สิ",
+              "en": "Go on, listen"
+            },
+            "next": "bridge",
+            "reply": {
+              "say": {
+                "th": "(ฟังอยู่เกือบนาที แล้วค่อยๆ ถอดหูฟัง) ...เพราะดีครับ",
+                "en": "(listens for almost a minute, then slowly takes it off) ...It sounds nice."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "occult-boy-tum",
+          "believed": {
+            "next": "bridge",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าเร็วเกินไป) ...ครับ สมเหตุสมผลมากครับ",
+                "en": "(nods too quickly) ...Yes. That makes perfect sense."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            }
+          },
+          "doubted": {
+            "next": "bridge",
+            "reply": {
+              "say": {
+                "th": "ผมรู้นะ... (มองคิวข้างหลังคุณ) ...ผมหมายถึง ผมรู้ว่าคุณตื่นเต้น",
+                "en": "I know, you know... (looks at the queue behind you) ...I mean, I know you’re nervous."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "health-form",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "ใบตรวจสุขภาพ",
+            "en": "The health sheet"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "สามสิบบรรทัดแรกเขียนว่า \"ไข้\" บรรทัดของคุณ ลายมือตั้มสั่นมาก \"ปกติทุกอย่าง\" เขากดปากกาแรงจนกระดาษเกือบขาด",
+            "en": "The first thirty lines say “fever”. On yours, in Tum’s shaky hand: “All quite normal.” He has pressed so hard that the pen nearly went through"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": {
+        "th": "ห้องน้ำชั้นสอง",
+        "en": "The toilet on the second floor"
+      },
+      "backdrop": "backdrop.spaceship-bridge",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงเขียววาบในห้องน้ำชั้นสอง แล้วคุณก็ยืนอยู่บนสะพานเดินยาน มือยังไม่ได้ล้าง",
+            "en": "A green flash in the second-floor toilet, and you are standing on the bridge of the ship. You have not washed your hands."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "neon",
+            "music": "epic",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "magic"
+              }
+            ],
+            "card": {
+              "th": "14:15 น.",
+              "en": "14:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องสแกนพบเสาอากาศสามสิบสองคู่ในโรงเรียนเดียว ของปลอมสามสิบ ของจริงสอง ...เครื่องคงเสีย",
+            "en": "The scanner finds thirty-two pairs of antennae in one school. Thirty are false. Two are real. ...It must be broken."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกชั่วโมง พวกเขาโกหกไปสองร้อยสิบสี่ครั้ง ดาวที่โกหก เราลบ กฎข้อแรก",
+            "en": "Six hours. They have told two hundred and fourteen lies. A planet that lies, we wipe. It is our first rule."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองคุณตั้งแต่หัวถึงเท้า) ...แขนเสื้อเปื้อนไข่",
+            "en": "(looks you up and down) ...There’s egg on your sleeve."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ นี่เวลางาน",
+            "en": "Mum. We’re at work."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนยานลำนี้ไม่มีแม่ มีแต่ผู้บัญชาการ ...เปลี่ยนเสื้อก่อนลงไปด้วย",
+            "en": "There is no Mum on this ship. There is a commander. ...And change that shirt before you go."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ว \"กินข้าวหรือยัง\" นี่มันรหัสอะไร วันนี้พวกเขาใช้สิบเจ็ดครั้ง",
+            "en": "And “Have you eaten?” What is that code? They have used it seventeen times today."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างหลังเธอมีปุ่มแดงปุ่มใหญ่ ข้างหน้าเธอมีคุณ",
+          "en": "Behind her is a big red button. In front of her is you."
+        },
+        "options": [
+          {
+            "id": "no-code",
+            "label": {
+              "th": "ถ้าตอบว่ายัง เขาจะแบ่งให้ครึ่งหนึ่ง",
+              "en": "If you say no, they give you half of theirs"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "(นิ่ง) ...แล้วเขาเหลือเท่าไหร่",
+                "en": "(quite still) ...And how much does that leave them?"
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "have-you-mum",
+            "label": {
+              "th": "แล้วแม่ล่ะ กินข้าวหรือยัง",
+              "en": "What about you, Mum? Have you eaten?"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "(หันไปดูจอที่ไม่มีอะไร) ...ผู้บัญชาการไม่มีหน้าที่ตอบ",
+                "en": "(turns to look at an empty screen) ...The commander is not required to answer."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "secret-code",
+            "label": {
+              "th": "ยังถอดรหัสไม่ได้",
+              "en": "We haven’t cracked it yet"
+            },
+            "next": "photo",
+            "reply": {
+              "say": {
+                "th": "เร่งมือ เหลือเวลาชั่วโมงเดียว",
+                "en": "Then hurry. You have one hour."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "six-log",
+          "asset": "prop.hologram",
+          "name": {
+            "th": "แฟ้มผู้สังเกตการณ์หก",
+            "en": "The file of Observer Six"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "ลงไปเมื่อยี่สิบสี่ปีก่อน ไม่เคยส่งรายงานฉบับสุดท้าย มีแค่ข้อความปีละบรรทัด เหมือนกันทุกปี \"ขอเวลาอีกหน่อย ยังเช็กชื่อไม่ครบ\" ใต้ทุกบรรทัดมีลายเซ็นแม่ \"อนุมัติ\"",
+            "en": "Went down twenty-four years ago. Never sent the last report. There is only one line a year, always the same: “A little more time. I have not finished calling the roll.” Under each, in your mother’s hand: “Granted”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "wipe-button",
+          "asset": "prop.red-button",
+          "name": {
+            "th": "ปุ่มลบ",
+            "en": "The wipe button"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ฝุ่นเกาะหนา มีรอยวงกลมของถ้วยชาซ้อนกันหลายวง ดูเหมือนมันถูกใช้เป็นที่วางถ้วยมาหลายปีแล้ว",
+            "en": "It is thick with dust, and marked with the rings of many teacups. It seems to have been a coaster for years"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "photo",
+      "name": {
+        "th": "รูปที่ไม่ใช่นก",
+        "en": "Not a bird"
+      },
+      "backdrop": "backdrop.rooftop-building-5",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมรู้นะ",
+            "en": "I know, you know."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "card": {
+              "th": "14:45 น.",
+              "en": "14:45"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายื่นรูปถ่ายให้คุณดู แปดโมงห้านาที คุณ กับเสาอากาศสองเส้น ชัดทุกเม็ด",
+            "en": "He holds out a photograph. Five past eight. You, with two antennae. It is perfectly sharp."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สิบปีครับ ที่ผมรอรูปแบบนี้",
+            "en": "I’ve been waiting for this picture for ten years."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าผมส่งใบนี้ ชมรมก็อยู่ต่อ ทุกคนจะรู้ว่าผมไม่ได้โกหก ...แล้วเขาก็จะมาเอาตัวคุณไป ผมดูหนังมาเยอะครับ",
+            "en": "If I hand it in, the club stays. They’ll all know I wasn’t lying. ...And then somebody will come and take you away. I’ve seen a lot of films."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองพื้น) คุณใช่ไหมครับ ...ถ้าใช่ ไม่ต้องตอบก็ได้",
+            "en": "(looks at the floor) Are you? ...If you are, you don’t have to say."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ที่คาดผมของคุณกะพริบช้าๆ เขารอ",
+          "en": "Your hair band blinks, slowly. He waits."
+        },
+        "options": [
+          {
+            "id": "say-nothing",
+            "label": {
+              "th": "ไม่ตอบ",
+              "en": "Say nothing"
+            },
+            "next": "paddy",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า ตาแดง ยิ้ม) ...ขอบคุณครับ",
+                "en": "(nods, red-eyed, smiling) ...Thank you."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "its-a-bird",
+            "label": {
+              "th": "นั่นนก",
+              "en": "That’s a bird"
+            },
+            "next": "paddy",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนต้องถอดแว่นเช็ด) ...ครับ นกครับ",
+                "en": "(laughs until he has to wipe his glasses) ...Yes. It’s a bird."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "band-off",
+            "label": {
+              "th": "ถอดที่คาดผมออก",
+              "en": "Take off the hair band"
+            },
+            "next": "paddy",
+            "reply": {
+              "say": {
+                "th": "เสาอากาศสองเส้นกางออกในลม กล้องแขวนอยู่ที่คอเขา เขาไม่ได้ยกมันขึ้นมา",
+                "en": "Two antennae open in the wind. The camera is hanging round his neck. He does not lift it."
+              }
+            },
+            "change": {
+              "keep": 4
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "occult-boy-tum",
+          "believed": {
+            "next": "paddy",
+            "reply": {
+              "say": {
+                "th": "(กลืนน้ำลาย) ...ครับ ผมเชื่อครับ ผมเก่งเรื่องเชื่อ",
+                "en": "(swallows) ...All right. I believe you. I’m good at believing."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            }
+          },
+          "doubted": {
+            "next": "paddy",
+            "reply": {
+              "say": {
+                "th": "คุณโกหกไม่เก่งเลยครับ ...ดีแล้ว",
+                "en": "You’re a terrible liar. ...I’m glad."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "camera",
+          "asset": "prop.instant-camera",
+          "name": {
+            "th": "กล้องของตั้ม",
+            "en": "Tum’s camera"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กล้องมือสองจากตลาดนัด ข้างใต้สลักชื่อไว้สองชื่อ \"ตั้ม\" กับ \"ใครก็ได้ที่เชื่อ\" เหลือฟิล์มอีกหนึ่งใบ",
+            "en": "Bought at a flea market. Two names are scratched into the bottom: “Tum” and “anyone who believes me”. There is one picture left in it"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "paddy",
+      "name": {
+        "th": "ทุ่งข้างบ้าน",
+        "en": "The field by the house"
+      },
+      "backdrop": "backdrop.rice-field-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงสีเขียวลงมากลางทุ่ง ไม่มีเสียงเลย แม้แต่จิ้งหรีดก็หยุด",
+            "en": "A green light came down in the middle of the field. There was no sound. Even the crickets stopped."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "away"
+              }
+            ],
+            "card": {
+              "th": "สิบปีก่อน",
+              "en": "Ten years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีผู้ชายคนหนึ่งยืนอยู่หน้าประตูครับ ประตูเปิดรอเขาทั้งคืน เขาไม่ขึ้น",
+            "en": "There was a man in front of the door. It stayed open for him all night. He didn’t get in."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "thought",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กเจ็ดขวบบนคันนา ยกมือขึ้นโบก คนในทุ่งนิ่งไปนาน แล้วยกมือโบกกลับ",
+            "en": "A boy of seven, on the bank between the fields, put up his hand and waved. The man stood still for a long time. Then he waved back."
+          },
+          "stage": {
+            "effects": [],
+            "music": "lullaby",
+            "shots": ["pull"],
+            "ms": 5200,
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมวิ่งไปบอกทุกคน ทุกคนบอกว่าเครื่องบิน",
+            "en": "I ran and told everybody. Everybody said it was a plane."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "thought",
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรื่องโบกมือ ผมไม่เคยบอกใครเลยครับ ...คุณคนแรก",
+            "en": "I never told anyone about the waving. ...You’re the first."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "thought",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "proof"
+      }
+    },
+    {
+      "id": "proof",
+      "name": {
+        "th": "ช่องลายเซ็น",
+        "en": "On the dotted line"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ครบสามปีแล้วนะ ตั้ม ครูต้องเซ็นยุบชมรมวันนี้ ...มีหลักฐานอะไรจะให้ครูดูไหม",
+            "en": "That’s three years, Tum. I have to sign the club away today. ...Is there anything you can show me?"
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-kasem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "15:05 น.",
+              "en": "15:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้มล้วงกระเป๋าเสื้อ แล้วเห็นคุณยืนอยู่ตรงประตู มือเขาหยุด",
+            "en": "Tum reaches into his shirt pocket. Then he sees you in the doorway. His hand stops."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางรูปใบหนึ่งลง มันขาวทั้งใบ) แดดเข้ากล้องครับ",
+            "en": "(puts down a picture. It is white all over) The sun got into the camera."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีอะไรเลยครับครู ผมแต่งเรื่องเอง ...ตั้งแต่เจ็ดขวบแล้ว",
+            "en": "There’s nothing, sir. I made it all up. ...Ever since I was seven."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากกาไม่ขยับ) เด็กที่ยืนโบกมือให้คนแปลกหน้ากลางทุ่ง ...ไม่ใช่คนโกหกหรอก",
+            "en": "(his pen does not move) A child who waves to a stranger in a field ...is no liar."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้มก้มหน้าอยู่ เขาไม่ได้ฟังแล้ว",
+            "en": "Tum has his head down. He has stopped listening."
+          },
+          "stage": {
+            "ms": 3800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รูปสีขาววางอยู่บนโต๊ะ ระหว่างคนสามคน",
+          "en": "The white picture lies on the desk between the three of you."
+        },
+        "options": [
+          {
+            "id": "join-club",
+            "label": {
+              "th": "ขอสมัครเข้าชมรม",
+              "en": "I’d like to join the club"
+            },
+            "next": "last-frame",
+            "reply": {
+              "say": {
+                "th": "...ชมรมจะไม่มีแล้วนะครับ อีกยี่สิบห้านาที",
+                "en": "...There won’t be a club. In twenty-five minutes."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "good-photo",
+            "label": {
+              "th": "รูปนี้ชัดดี เห็นทุกอย่างเลย",
+              "en": "It’s a good picture. You can see everything"
+            },
+            "next": "last-frame",
+            "reply": {
+              "say": {
+                "th": "ตั้มหัวเราะแบบไม่มีเสียง ตอนเดินสวนกัน เขายัดรูปใบจริงใส่กระเป๋าเสื้อคุณ",
+                "en": "Tum laughs without a sound. As he passes you, he pushes the real picture into your pocket."
+              }
+            },
+            "change": {
+              "room": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "roll-done",
+            "label": {
+              "th": "ครู... เช็กชื่อครบหรือยัง",
+              "en": "Sir... have you finished calling the roll?"
+            },
+            "next": "pencil",
+            "reply": {
+              "say": {
+                "th": "(แว่นกันแดดเลื่อนลงมานิดเดียว) ...ยัง ขาดอยู่คนหนึ่ง",
+                "en": "(the dark glasses slip, only a little) ...No. There is still one missing."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "keep",
+                  "min": 6
+                }
+              ],
+              "picked": [],
+              "found": ["six-log"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "give-time",
+            "label": {
+              "th": "เลื่อนไปก่อนได้ไหม ขอเวลาอีกหน่อย",
+              "en": "Can’t it wait? Just a little more time"
+            },
+            "next": "pencil",
+            "reply": {
+              "say": {
+                "th": "(วางปากกา) ...ครูแพ้คำนี้ทุกที",
+                "en": "(lays down the pen) ...I never could say no to that."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-frame",
+      "name": {
+        "th": "ฟิล์มใบสุดท้าย",
+        "en": "The last picture in the camera"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ตั้มเก็บรูปนกใส่กล่อง ทีละใบ เรียงตามวันที่",
+            "en": "Tum is putting the birds away in a box, one by one, in order of date."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เหลือฟิล์มใบเดียวครับ ผมเก็บไว้ถ่ายหลักฐาน ...ไม่ต้องใช้แล้ว",
+            "en": "I’ve got one picture left. I was keeping it for proof. ...I don’t need it now."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายื่นแขนออกไปสุด หันกล้องกลับ คุณสองคนเบียดเข้าไปในรูปเดียวกัน แชะ",
+            "en": "He holds the camera at arm’s length and turns it round. The two of you squeeze into one picture. Click."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "music": "chill",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เป่ารูปให้แห้ง) เบลอครับ ...ใบนี้ผมไม่ส่งใครนะ",
+            "en": "(blows on it to dry it) It’s blurry. ...I’m not handing this one in."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "happy",
+              "sound": "sniffle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในรูปมีคนสองคนกับแสงเขียวจางๆ เขาเขียนอะไรบางอย่างไว้ข้างหลัง",
+          "en": "Two people and a smear of green light. He writes something on the back."
+        },
+        "options": [
+          {
+            "id": "what-wrote",
+            "label": {
+              "th": "เขียนว่าอะไร",
+              "en": "What did you write?"
+            },
+            "next": "nobody-asks",
+            "reply": {
+              "say": {
+                "th": "\"สมาชิกครบแล้ว\" ครับ",
+                "en": "“Membership complete.”"
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "like-bird",
+            "label": {
+              "th": "เบลอแบบนี้ เหมือนนกเลย",
+              "en": "As blurry as that, we could be birds"
+            },
+            "next": "nobody-asks",
+            "reply": {
+              "say": {
+                "th": "ใบที่สี่สิบแปดครับ",
+                "en": "Number forty-eight."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "swap-it",
+            "label": {
+              "th": "เอาใบจริงคืนไปเถอะ",
+              "en": "Take the real one back. Please"
+            },
+            "next": "nobody-asks",
+            "reply": {
+              "say": {
+                "th": "...ผมมีแล้วครับ ใบนี้ไง",
+                "en": "...I’ve got it. This is the one."
+              },
+              "who": "occult-boy-tum",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pencil",
+      "name": {
+        "th": "จุดดินสอ",
+        "en": "The pencil dot"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ตั้มออกไปแล้ว ครูเกษมยังไม่เซ็น เขาเปิดใบเช็กชื่อของวันนี้ ช่องเลขที่ 32 มีจุดดินสออยู่หนึ่งจุด",
+            "en": "Tum has gone. Mr Kasem has not signed. He opens today’s attendance sheet. On line 32 there is one pencil dot."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "away"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ครูจุดไว้ทุกเช้า เผื่อวันไหนมีคนตอบว่ามา",
+            "en": "I put a dot there every morning. In case one day somebody says “Here”."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-kasem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกเช้าเลยเหรอ",
+            "en": "Every morning?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะว่างมันเหงานะ ...สำหรับคนที่มาจากไกลๆ ถ้ามีคนรออยู่ก่อน มันจะดีกว่า",
+            "en": "An empty desk is a lonely thing. ...When you’ve come a long way, it’s better if somebody has been expecting you."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาส่งดินสอให้คุณ ด้ามก่อน",
+          "en": "He hands you the pencil, blunt end first."
+        },
+        "options": [
+          {
+            "id": "write-here",
+            "label": {
+              "th": "เขียนชื่อตัวเองลงไป",
+              "en": "Write your name"
+            },
+            "next": "nobody-asks",
+            "reply": {
+              "say": {
+                "th": "(มองอยู่นาน) ...สวย อ่านไม่ออกเลย",
+                "en": "(looks at it for a long time) ...Lovely. I can’t read a word of it."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-waited",
+            "label": {
+              "th": "แล้วตอนนั้น มีใครรอครูไหม",
+              "en": "When you came, was anybody expecting you?"
+            },
+            "next": "nobody-asks",
+            "reply": {
+              "say": {
+                "th": "มีป้าขายข้าว ถามว่ากินหรือยัง",
+                "en": "A lady who sold rice. She asked if I had eaten."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "one-more-dot",
+            "label": {
+              "th": "จุดเพิ่มอีกจุด ให้ตั้ม",
+              "en": "Put another dot, for Tum"
+            },
+            "next": "nobody-asks",
+            "reply": {
+              "say": {
+                "th": "(ปิดแฟ้มยุบชมรม) ...ครูลืมเอาปากกามา",
+                "en": "(closes the club’s folder) ...I seem to have forgotten my pen."
+              },
+              "who": "teacher-kasem",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nobody-asks",
+      "name": {
+        "th": "ไม่มีใครกลับบ้าน",
+        "en": "Nobody goes home"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "กริ่งเลิกเรียนดังแล้ว ไม่มีใครลุก นอกหน้าต่างมืดลงช้าๆ ทั้งที่เพิ่งบ่ายสาม",
+            "en": "The last bell has rung. Nobody gets up. Outside it is slowly growing dark, at three in the afternoon."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "card": {
+              "th": "15:20 น.",
+              "en": "15:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้กันตั้งแต่เมื่อไหร่",
+            "en": "How long have you known?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดโมงห้านาที",
+            "en": "Since five past eight."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ในใบย้ายเขียนมาว่า \"{lie}\" ...เราอ่านออกเสียงหน้าห้องไปแล้ว ไม่มีใครขำเลยนะ ทุกคนแค่ช่วยกันจำ",
+            "en": "Your form said \"{lie}\". I read it out to the class. Nobody laughed. We all just learned it by heart."
+          },
+          "who": "class-rep-joke",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลืมตาทั้งสองข้าง เป็นครั้งแรกของวัน) ห้องเราไม่ถามกันน่ะ ...รอให้อยากบอกเอง",
+            "en": "(opens both his eyes, for the first time today) We don’t ask, in this room. ...We wait till you feel like telling."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้ำขึ้นรถไปส่งน้ำแข็งกับพ่อทุกคืน เราก็เลยให้มันหลับ",
+            "en": "Nam goes out with his dad’s ice lorry every night. So we let him sleep."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วโจ๊กก็เขียนระเบียบใหม่ ทุกครั้งที่มีคนเดือดร้อน ...เล่มนั้นเมื่อก่อนมันบางนิดเดียว",
+            "en": "And Joke writes a new rule every time somebody’s in trouble. ...That book used to be quite thin."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงผ้าคาดหัวลงมาปิดตา) ...นอนไปเลย",
+            "en": "(pulls his headband down over his eyes) ...Go back to sleep."
+          },
+          "who": "class-rep-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดินสอสองแท่งบนหัวทุกคนยังตั้งอยู่ เงายักษ์ค่อยๆ คลุมสนาม",
+          "en": "Two pencils still stand up on every head. A huge shadow is moving over the field."
+        },
+        "options": [
+          {
+            "id": "not-from-here",
+            "label": {
+              "th": "ฉันไม่ได้ย้ายมาจากต่างจังหวัดนะ",
+              "en": "I didn’t move here from another province"
+            },
+            "next": "last-report",
+            "reply": {
+              "say": {
+                "th": "อืม ...ไกลกว่านั้นใช่ไหม",
+                "en": "Mm. ...Bit further, is it?"
+              },
+              "who": "desk-mate-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "thanks-beep",
+            "label": {
+              "th": "ขอบใจนะ เรื่องปี๊บ",
+              "en": "Thanks for the beeping"
+            },
+            "next": "last-report",
+            "reply": {
+              "say": {
+                "th": "ปี๊บ",
+                "en": "Beep."
+              },
+              "who": "desk-mate-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "run-away",
+            "label": {
+              "th": "หนีไป ทุกคนเลย ตอนนี้",
+              "en": "Run. All of you. Now"
+            },
+            "next": "last-report",
+            "reply": {
+              "say": {
+                "th": "ระเบียบข้อหนึ่ง! ห้ามทิ้งเพื่อน! ...ข้อนี้มีมาก่อนฉัน",
+                "en": "RULE ONE! No leaving friends behind! ...That one was there before me."
+              },
+              "who": "class-rep-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "last-report",
+      "name": {
+        "th": "บ่ายสามโมงครึ่ง",
+        "en": "Half past three"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ยานแม่ลอยเต็มฟ้า แดดลอดใต้ท้องยานมาเป็นสีส้ม นกตัวหนึ่งบินวนหาทางอ้อม",
+            "en": "The mother ship fills the sky. The light that comes in under it is orange. One bird is looking for the way round."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "epic",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "boom",
+                "power": "soft"
+              }
+            ],
+            "ms": 5400,
+            "card": {
+              "th": "15:30 น.",
+              "en": "15:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนบังหน้าคุณ) ตรงนี้ห้ามจอด! ระเบียบข้อ... ข้อ... กำลังเขียนอยู่!",
+            "en": "(stands in front of you) NO PARKING HERE! It’s rule number... number... I’m WRITING it!"
+          },
+          "who": "class-rep-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            },
+            "moves": [
+              {
+                "who": "class-rep-joke",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -80,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้สังเกตการณ์เจ็ด รายงานฉบับสุดท้าย",
+            "en": "Observer Seven. The last report."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "away"
+              },
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "through": "hall",
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกเขาโกหกครู โกหกกันเอง โกหกเจ้าทั้งวัน ตอบมาคำเดียว ...ทำไม",
+            "en": "They lied to their teacher. They lied to each other. They lied to you, all day long. Tell me one thing. ...Why?"
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "hall",
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งห้องมองคุณ ไม่มีใครถามว่าคุณคุยกับใคร",
+            "en": "The whole class is looking at you. Nobody asks whom you are talking to."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไข่ที่แขนเสื้อคุณแห้งแล้ว ที่คาดผมหยุดกะพริบ รอ",
+          "en": "The egg on your sleeve has dried. The hair band has stopped blinking. It waits."
+        },
+        "options": [
+          {
+            "id": "so-i-need-not",
+            "label": {
+              "th": "เขาโกหก เพื่อให้ฉันไม่ต้องโกหก",
+              "en": "They lied so that I wouldn’t have to"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนานมาก) ...ข้อนี้ไม่มีในคู่มือ",
+                "en": "(after a very long silence) ...That is not in the manual."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "yolk",
+            "label": {
+              "th": "เขาให้ไข่ฉันครึ่งหนึ่ง ฝั่งไข่แดง",
+              "en": "He gave me half his egg. The half with the yolk"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "...ฝั่งไข่แดงเลยหรือ",
+                "en": "...With the yolk?"
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-them",
+            "label": {
+              "th": "ลองถามพวกเขาสิ ว่ากินข้าวหรือยัง",
+              "en": "Ask them something. Ask them if they’ve eaten"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "เสียงดังทั้งฟ้า \"...กินข้าวกันหรือยัง\" เงียบไปหนึ่งอึดใจ แล้วทั้งโรงเรียนก็ตอบว่า \"ยัง!\"",
+                "en": "Her voice fills the sky. “...Have you eaten?” For a moment there is silence. Then the whole school shouts back: “NOT YET!”"
+              }
+            },
+            "change": {
+              "room": 4
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "commander",
+          "believed": {
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "...ผู้บัญชาการเข้าใจแล้ว (เบาลง) แม่ก็เข้าใจแล้ว",
+                "en": "...The commander understands. (more softly) So does your mother."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 4
+            }
+          },
+          "doubted": {
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "คำตอบนี้ฟังไม่ขึ้นเลย ...เจ้าหัดโกหกแทนคนอื่นตั้งแต่เมื่อไหร่",
+                "en": "That is a very poor answer. ...When did you learn to lie for other people?"
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "verdict",
+      "name": {
+        "th": "คำเดียว",
+        "en": "One word"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึกแล้ว ...เก็บไว้",
+            "en": "Noted. ...Keep."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โจ๊กทรุดลงนั่งกลางสนาม น้ำนั่งลงข้างๆ แล้วหลับทันที",
+            "en": "Joke’s legs give way and he sits down on the grass. Nam sits down next to him and is asleep at once."
+          },
+          "stage": {
+            "music": "triumph",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "away"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบาลงมาก จนมีแค่คุณที่ได้ยิน) แล้วเจ้าล่ะ ...ห้องของเจ้า แม่ยังเก็บไว้เหมือนเดิม",
+            "en": "(so quietly now that only you can hear) And you? ...I’ve kept your room just as it was."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "through": "radio",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หุงข้าวไว้ด้วย ...ไม่รู้ว่าหุงถูกไหม",
+            "en": "I’ve made some rice, too. ...I’m not sure I did it right."
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "radio",
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูยานเปิด แสงสีเขียวทอดลงมากลางสนาม",
+          "en": "The door of the ship opens. Green light falls across the field."
+        },
+        "options": [
+          {
+            "id": "stay",
+            "label": {
+              "th": "ขอเวลาอีกหน่อย",
+              "en": "A little more time"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ตอบทันที เหมือนเตรียมไว้แล้ว) อนุมัติ",
+                "en": "(at once, as if she had it ready) Granted."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "swap",
+            "label": {
+              "th": "ส่งน้ำขึ้นไปแทน มันง่วงมาก",
+              "en": "Take Nam instead. He could do with the sleep"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ไม่ลืมตา) ...ที่นั่นเงียบไหม",
+                "en": "(without opening his eyes) ...Is it quiet up there?"
+              },
+              "who": "desk-mate-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "three-minutes",
+            "label": {
+              "th": "ขอสามนาที มีคนหนึ่งต้องขึ้นไปดู",
+              "en": "Three minutes. There’s somebody who has to see this"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เจ้าหมายถึงคนที่ยืนอยู่หลังเสาธง ...ที่ร้องไห้อยู่หรือ",
+                "en": "You mean the one behind the flagpole? ...The one who is crying?"
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "room": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-home",
+            "label": {
+              "th": "กลับบ้าน",
+              "en": "Go home"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ดี (เสียงสั่นนิดเดียว) ดีแล้ว",
+                "en": "...Good. (her voice shakes, only a little) That’s good."
+              },
+              "who": "commander",
+              "pose": "neutral"
+            },
+            "change": {
+              "keep": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "occult-boy-tum",
+    "backdrop": "backdrop.classroom-r301"
+  },
+  "endings": [
+    {
+      "id": "still-missing",
+      "title": {
+        "th": "ยังขาดอยู่คนหนึ่ง",
+        "en": "Still One Missing"
+      },
+      "text": {
+        "th": "ก่อนยานจะไป ครูเกษมเดินมากลางสนาม ถอดแว่นกันแดด ผมขาวสองช่อตั้งตรงแล้วกะพริบเขียว เขาส่งรายงานที่ค้างมายี่สิบสี่ปี \"เก็บไว้ครับ ขอโทษที่ช้า ผมอยากแน่ใจ\" แล้วเขาหันไปหาตั้ม และเป็นฝ่ายโบกมือก่อน",
+        "en": "Before the ship goes, Mr Kasem walks out onto the field and takes off his dark glasses. Two spikes of his white hair stand up and blink green. He sends a report that is twenty-four years late. “Keep it. Sorry I took so long. I wanted to be sure.” Then he turns to Tum. This time he waves first."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้สังเกตการณ์หก ...กินข้าวหรือยัง",
+            "en": "Observer Six. ...Have you eaten?"
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกมือโบกกลับ) ...ผมรู้นะ",
+            "en": "(waves back) ...I know, you know."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "sob",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["roll-done"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "here",
+      "title": {
+        "th": "ขอเวลาอีกหน่อย",
+        "en": "A Little More Time"
+      },
+      "text": {
+        "th": "คืนนั้นยานแม่ได้รับข้อความใหม่หนึ่งบรรทัด \"ขอเวลาอีกหน่อย ยังกินไข่ดาวไม่หมด\" มีคนเซ็นอนุมัติในสามวินาที แล้วส่งข้าวกล่องลงมาทางห้องน้ำชั้นสอง ข้าวดิบมาก ทั้งห้องกินจนหมด ไม่มีใครพูดความจริงสักคน",
+        "en": "That night a new line reached the mother ship: “A little more time. I have not finished my egg.” It was granted within three seconds, and a lunch box came down through the second-floor toilet. The rice was raw. The whole class ate it all up, and not one of them told the truth."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เลขที่สามสิบเอ็ด... มา เลขที่สามสิบสอง",
+            "en": "Number thirty-one... here. Number thirty-two."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "teacher-kasem",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มา",
+            "en": "Here."
+          },
+          "who": "you",
+          "stage": {
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "correct",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["stay"]
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "observer-eight",
+      "title": {
+        "th": "ผู้สังเกตการณ์แปด",
+        "en": "Observer Eight"
+      },
+      "text": {
+        "th": "น้ำขึ้นไปหนึ่งเทอม เขาหลับสิบสี่ชั่วโมงเป็นครั้งแรกในชีวิต ยานแม่บันทึกว่าเป็นการสังเกตการณ์ขั้นสูง ส่วนพ่อของเขาได้ผู้ช่วยส่งน้ำแข็งคนใหม่ ที่ตัวเย็นสิบสององศาพอดี น้ำแข็งไม่เคยละลายอีกเลย",
+        "en": "Nam goes up for a term. He sleeps for fourteen hours, for the first time in his life. The mother ship records it as advanced observation. His father, meanwhile, has a new helper on the ice lorry, whose temperature is exactly twelve degrees. The ice never melts any more."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้สังเกตการณ์แปด รายงาน ...ตื่นหรือยัง",
+            "en": "Observer Eight, report. ...Are you awake?"
+          },
+          "who": "commander",
+          "pose": "neutral",
+          "stage": {
+            "mood": "neon",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "commander",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกห้านาทีครับแม่",
+            "en": "Five more minutes, Mum."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["swap"]
+      },
+      "backdrop": "backdrop.spaceship-bridge"
+    },
+    {
+      "id": "a-plane",
+      "title": {
+        "th": "เครื่องบิน",
+        "en": "A Plane"
+      },
+      "text": {
+        "th": "ตั้มยืนอยู่บนสะพานเดินยานสามนาที ไม่ได้ถ่ายรูปเลยสักใบ มีคนถามเขาว่ากินข้าวหรือยัง เขาร้องไห้จนแว่นมัว วันจันทร์ชมรมไขปริศนามีสมาชิกสามสิบสองคน ทุกคนยืนยันหนักแน่นว่า ไม่เชื่อเรื่องพวกนี้เลย",
+        "en": "Tum stood on the bridge for three minutes and did not take a single picture. Somebody asked him if he had eaten. He cried until his glasses fogged up. On Monday the Mystery Club has thirty-two members. Every one of them firmly declares that there is no such thing."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แล้วสรุปวันนั้น บนฟ้ามันคืออะไร",
+            "en": "So what was it, in the sky that day?"
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดันแว่น) ...เครื่องบินครับ",
+            "en": "(pushes up his glasses) ...A plane."
+          },
+          "who": "occult-boy-tum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "occult-boy-tum",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["three-minutes"]
+      },
+      "backdrop": "backdrop.library"
+    },
+    {
+      "id": "empty-desk",
+      "title": {
+        "th": "โต๊ะริมหน้าต่าง",
+        "en": "The Desk by the Window"
+      },
+      "text": {
+        "th": "ดาวดวงนั้นถูกเก็บไว้ ห้องนอนของคุณเหมือนเดิมทุกอย่าง แม่หุงข้าวเก่งขึ้นทุกวัน และไม่มีใครบนยานถามเลยว่ากินหรือยัง ที่โรงเรียน มีคนวางไข่ดาวครึ่งฟองไว้บนโต๊ะเลขที่ 32 ทุกวัน ฝั่งที่มีไข่แดง",
+        "en": "They kept the planet. Your room is just as it was. Your mother’s rice gets better every day, and nobody on the ship ever asks if you have eaten. At school, somebody puts half a fried egg on desk 32 every day. The half with the yolk."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เลขที่สามสิบสอง ...(รอ) ...เลขที่สามสิบสอง",
+            "en": "Number thirty-two. ...(waits) ...Number thirty-two."
+          },
+          "who": "teacher-kasem",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "teacher-kasem",
+                "spot": "back"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.classroom-r301"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ทัศนศึกษา",
+        "en": "field trip"
+      },
+      {
+        "th": "แฟชั่น",
+        "en": "fashion"
+      },
+      {
+        "th": "ระเบียบ",
+        "en": "rule"
+      },
+      {
+        "th": "ความลับ",
+        "en": "secret"
+      },
+      {
+        "th": "เพื่อน",
+        "en": "friend"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ต่างดาว",
+        "en": "alien"
+      },
+      {
+        "th": "ยานแม่",
+        "en": "mother ship"
+      },
+      {
+        "th": "หนวด",
+        "en": "antenna"
+      },
+      {
+        "th": "ภารกิจ",
+        "en": "mission"
+      },
+      {
+        "th": "มนุษย์",
+        "en": "human"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "still-missing": {
+      "th": "บนยานมีแฟ้มที่ไม่มีใครพูดถึง",
+      "en": "There is a file on the ship that nobody mentions"
+    },
+    "here": {
+      "th": "ขอสิ่งเดียวที่แม่ไม่เคยปฏิเสธใคร",
+      "en": "Ask for the one thing she has never refused"
+    },
+    "observer-eight": {
+      "th": "มีคนหนึ่งที่ควรได้พักจริงๆ",
+      "en": "Somebody here really needs a rest"
+    },
+    "a-plane": {
+      "th": "เขารอมาสิบปี ขอแค่สามนาที",
+      "en": "He has waited ten years. All it takes is three minutes"
+    },
+    "empty-desk": {
+      "th": "ช่วยทั้งดาวไว้ได้ แล้วไม่อยู่กินข้าว",
+      "en": "Save the planet, and do not stay for lunch"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-freshy-night-code-senior",
+    "line": {
+      "th": "ใต้โต๊ะเลขที่ 32 มีซองแปะไว้ \"ถึงน้องรหัส คืนนี้หกโมง ใบ้ให้คำเดียว: อย่าเชื่อคนที่บอกว่าเป็นพี่\"",
+      "en": "Taped under desk 32 is an envelope: “To my code junior. Tonight at six. One hint: don’t believe whoever says it’s them.”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "class-rep-joke",
+      "ask": {
+        "th": "ย้ายมาพรุ่งนี้ใช่ไหม กรอกช่องนี้ด้วย: เหตุผลที่ย้ายโรงเรียน",
+        "en": "You join us tomorrow, right? One box is empty: reason for changing schools"
+      },
+      "ideas": [
+        {
+          "th": "โรงเรียนเก่าโดนวัวกิน",
+          "en": "cows ate my old school"
+        },
+        {
+          "th": "ตามหาข้าวไข่เจียวที่อร่อยกว่านี้",
+          "en": "looking for a better omelette"
+        },
+        {
+          "th": "พ่อแม่ทำงานที่สูง",
+          "en": "my parents work high up"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

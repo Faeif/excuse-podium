@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "ศึกดวลชี้ชะตา 2 อันดับแรก!",
+    "subtitle": "คะแนนสูสีเกินไป — ถึงตาผู้ชมตัดสินว่าใครรอดตัวเนียนกว่ากัน",
+    "vs": "VS",
+    "toResultsCta": "เปิดโพเดียมประกาศผล",
+    "voteHint": "โหวตบนมือถือได้เลย ผู้ชมเป็นคนชี้ขาด",
+    "totalScore": "คะแนน {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "โพเดียมผู้รอดชีวิต!",
+    "championTag": "แชมป์แก้ตัวประจำรอบ",
+    "rankLabel": "อันดับ {{rank}}",
+    "notScored": "รอบนี้กรรมการยังไม่ได้ให้คะแนนคุณ",
+    "waitForHost": "รอโฮสต์เริ่มรอบใหม่",
+    "wonRunoff": "ชนะโหวตชี้ขาด {{votes}} เสียง",
+    "scorePoints": "{{score}} คะแนน",
+    "aiSplit": "รอบแก้ตัว {{ai}} + โหวตผู้ชม +{{crowd}} (เต็ม {{max}})",
+    "emptyScores": "จบรอบแล้ว! เริ่มรอบใหม่หรือเปลี่ยนตอนได้เลย",
+    "playAgain": "เล่นอีกรอบ",
+    "changeStage": "เปลี่ยนตอน",
+    "closeRoom": "ปิดห้อง",
+    "closing": "กำลังปิดห้อง…",
+    "championTitle": "ราชาแถ",
+    "awardsHeading": "รางวัลประจำรอบ",
+    "awards": {
+      "troublemaker": "ตัวป่วนประจำรอบ",
+      "sniper": "มือดักคำ",
+      "daredevil": "ใจถึงทำชาเลนจ์"
+    },
+    "mustHit": "พูดคำบังคับ",
+    "bannedHit": "หลุดคำห้าม",
+    "challengeBonus": "ชาเลนจ์",
+    "aiOnly": "กรรมการให้ทั้งหมด ไม่มีคนโหวต",
+    "marks": {
+      "believable": "น่าเชื่อ",
+      "funny": "ตลก",
+      "creative": "สร้างสรรค์",
+      "inCharacter": "เข้าบท"
+    }
+  },
+  "panel": {
+    "toggleButton": "แผงควบคุมโฮสต์",
+    "title": "แผงควบคุมโฮสต์ (ซ่อนจากผู้ชม)",
+    "close": "ซ่อนแผง",
+    "healthHeading": "ความพร้อมก่อนเริ่มโชว์",
+    "healthReady": "พร้อมใช้งาน",
+    "healthDegraded": "กำลังตรวจสอบ",
+    "healthApi": "ระบบหลัก",
+    "healthDb": "คลังข้อมูล",
+    "healthRealtime": "การเชื่อมต่อสด",
+    "hotkeysHeading": "คีย์ลัดควบคุมเวที",
+    "actionUnlock": "ปลดล็อกเสียง (U)",
+    "actionLockStart": "เริ่มเกม / ล็อกห้อง (L)",
+    "actionAdvance": "ไปช่วงถัดไป (Space)",
+    "actionPause": "พักเวลาชั่วคราว (P)",
+    "actionExtend": "ต่อเวลา +15 วิ",
+    "actionMute": "ปิด/เปิดเสียง (M)",
+    "actionReplay": "เล่นซ้ำช่วงนี้ (R)",
+    "actionSample": "คลิปซ้อมสำรอง (S)",
+    "actionSkip": "ข้ามช่วงปัจจุบัน (K)",
+    "actionClose": "ปิดห้องทันที",
+    "toastUnlocked": "ปลดล็อกเสียงเวทีแล้ว",
+    "toastMuted": "ปิดเสียงเวทีแล้ว",
+    "toastUnmuted": "เปิดเสียงเวทีแล้ว",
+    "toastAdvanced": "เปลี่ยนไปช่วงถัดไปแล้ว",
+    "toastPaused": "พักตัวนับเวลาแล้ว",
+    "toastExtended": "เพิ่มเวลาอีก 15 วินาทีแล้ว",
+    "toastReplay": "รีเซ็ตการเล่นซ้ำช่วงนี้แล้ว",
+    "toastSample": "โหลดตัวอย่างสำรองสำหรับโชว์แล้ว",
+    "toastClosed": "ปิดห้องเรียบร้อยแล้ว",
+    "toastError": "ส่งคำสั่งไม่สำเร็จ กรุณาลองใหม่",
+    "playersHeading": "จัดการผู้เล่นในห้อง",
+    "kickPlayer": "เชิญออก",
+    "kickedToast": "นำผู้เล่นออกจากห้องแล้ว"
+  },
+  "closed": {
+    "title": "จบโชว์แล้ว ขอบคุณที่มาเล่น!",
+    "subtitle": "ห้องนี้ปิดแล้ว อยากแก้ตัวต่อ เลือกตอนใหม่แล้วชวนเพื่อนกลับมาได้เลย",
+    "cta": "เลือกตอนใหม่"
+  },
+  "comments": {
+    "feed": "คอมเมนต์จากคนดู",
+    "hide": "ซ่อนคอมเมนต์ (C)",
+    "show": "แสดงคอมเมนต์ (C)",
+    "hidden": "ซ่อนคอมเมนต์บนจอแล้ว",
+    "shown": "แสดงคอมเมนต์บนจอแล้ว"
+  },
+  "story": {
+    "goOn": "ดูว่าเรื่องไปทางไหน",
+    "begin": "เริ่มรอบแรก →",
+    "nextRound": "ไปรอบต่อไป →",
+    "again": "เล่นใหม่ตั้งแต่ต้น",
+    "believed": "{{name}} แถสำเร็จ · {{points}} คะแนน",
+    "doubted": "{{name}} แถไม่รอด · ได้แค่ {{points}} คะแนน",
+    "silent": "รอบนี้ไม่มีใครพูด"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "CAP! ทะลักเวที",
+      "line0": "ห้องนี้ไม่เชื่อสักนิด กด CAP รัวจนเวทีสั่นแล้ว!",
+      "line1": "แถมาได้ไงก่อน ลูกขุนเทใจกด CAP กันยกห้อง!",
+      "line2": "ไฟลุกท่วมโพเดียมแล้ว คำนี้รอดยากจริง!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 ลูกขุนตาคม",
+      "bestBet": "ทายแม่นสุด: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "การ์ดจบเกม",
+    "copyCta": "คัดลอกสรุปผล",
+    "copied": "คัดลอกแล้ว!",
+    "downloadPng": "บันทึกรูปมีม (9:16)",
+    "savingPng": "กำลังสร้างรูปมีม...",
+    "savedPng": "บันทึกรูปแล้ว!",
+    "judgeRoastLabel": "ประโยคเด็ดจากกรรมการ",
+    "alibiTitle": "เทียบคำให้การคู่หู",
+    "alibiHint": "ดูกันชัดๆ ว่าเตี๊ยมกันเนียนหรือหลุดโป๊ะกลางศาล",
+    "alibiSilent": "(เงียบกริบ)",
+    "eyebrow": "EXCUSE PODIUM · การ์ดสรุปตอน",
+    "roomLabel": "ห้อง {{code}}",
+    "ending": {
+      "saved": "รอดหวุดหวิด!",
+      "cap": "โป๊ะแตกกลางเวที",
+      "chaos": "ตอนจบอลหม่าน!"
+    },
+    "scoreLabel": "คะแนนรวม",
+    "shareSummary": "Excuse Podium ห้อง {{code}} — {{ending}} | แชมป์: {{name}} ({{score}} คะแนน)"
+  }
+}

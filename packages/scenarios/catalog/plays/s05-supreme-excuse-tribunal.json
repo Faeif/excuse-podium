@@ -1,0 +1,3307 @@
+{
+  "title": {
+    "th": "ศาลฎีกาแห่งข้ออ้าง: คดีแถสะสมทั้งชีวิต",
+    "en": "The Supreme Court of Excuses: A Lifetime of Alibis"
+  },
+  "tagline": {
+    "th": "ทุกข้ออ้างที่คุณเคยพูด มีคนจดไว้หมด",
+    "en": "Somebody has written down every excuse you ever made"
+  },
+  "synopsis": {
+    "th": "หมายศาลมาถึงคุณ คดีข้ออ้างสะสมทั้งชีวิต เสมียนคลี่ม้วนกระดาษที่ยาวออกไปนอกประตู แล้วเริ่มอ่านเสียงดังทีละข้อ ท่านประธานจำได้แม่นกว่าที่จดไว้ และคำถามแรกของศาลคือ คุณกินข้าวมาหรือยัง",
+    "en": "You are on trial for a lifetime of excuses. The clerk’s scroll runs right out of the door, and the judge knows it by heart. The court’s first question: have you eaten?"
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "judge-mother",
+      "name": {
+        "th": "ท่านประธานศาล",
+        "en": "The Presiding Judge"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "จำได้ทุกข้ออ้างโดยไม่ต้องเปิดสำนวน ดึงดินสอจากมวยผมมาแก้ให้เสมียนเสมอ",
+        "en": "Knows every excuse without looking it up. Corrects the clerk with a pencil that she keeps in her hair"
+      },
+      "secret": {
+        "th": "เชื่อทุกข้อมาตั้งแต่ข้อแรก และไม่ได้ฟังข้อใหม่มาสิบเอ็ดเดือน",
+        "en": "Has believed every one since the first, and has not heard a new one for eleven months"
+      }
+    },
+    {
+      "id": "sibling-pun",
+      "name": {
+        "th": "ปั้น ทนายจำเลย",
+        "en": "Pun, for the Defence"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "น้องคนเล็ก ทนายที่รับค่าจ้างเป็นชานม ขายลูกความได้ถ้าหวานพอ",
+        "en": "Your youngest sibling. Takes his fees in bubble tea and will sell a client if it is sweet enough"
+      },
+      "secret": {
+        "th": "เลิกปีนรั้วตั้งแต่คุณย้ายออก เพราะไม่สนุกแล้ว",
+        "en": "Stopped climbing the fence when you moved out. It was no fun any more"
+      }
+    },
+    {
+      "id": "auntie-nuan",
+      "name": {
+        "th": "ป้านวล พยานข้างรั้ว",
+        "en": "Auntie Nuan, Witness Next Door"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "เห็นทุกอย่างในซอยมายี่สิบปี ลงท้ายทุกข้อหาว่า \"ป้าพูดเพราะรักนะ\"",
+        "en": "Has seen everything in the lane for twenty years. Ends each accusation with “I only say it because I love you”"
+      },
+      "secret": {
+        "th": "เคยโกหกแทนคุณหนึ่งครั้ง และโดนจับได้ในสามวินาที",
+        "en": "Lied for you once, and was found out in three seconds"
+      }
+    },
+    {
+      "id": "clerk",
+      "name": {
+        "th": "เสมียนศาล",
+        "en": "The Clerk of the Court"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "ใส่ผ้ากันเปื้อนมาทำงาน จดทุกคำ พูดเท่าที่จำเป็น มักลืมว่าแว่นอยู่บนหน้า",
+        "en": "Comes to work in an apron. Writes down every word, says as few as he can, and looks for the glasses on his nose"
+      },
+      "secret": {
+        "th": "เป็นคนกินไข่ฟองนั้น",
+        "en": "It was he who ate the egg"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "court",
+      "label": {
+        "th": "ศาลใจอ่อน",
+        "en": "The court softens"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อบอกเหตุผลจริงใต้ข้ออ้าง",
+        "en": "Rises when you give the reason under the excuse"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "summons",
+      "name": {
+        "th": "ศาลฎีกาแห่งข้ออ้าง",
+        "en": "The Supreme Court of Excuses"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ศาลนี้เปิดเฉพาะวันที่มีจำเลย วันนี้มีหนึ่งคน",
+            "en": "This court sits only when there is somebody to try. Today there is one."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "epic",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "card": {
+              "th": "คดีหมายเลขดำที่ 1 ถึง 1,204",
+              "en": "Cases no. 1 to 1,204"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้ออ้างทั้งหมดของจำเลย ตั้งแต่เริ่มพูดได้ (คลี่ม้วนกระดาษ มันกลิ้งลงบันได ข้ามห้อง แล้วออกประตูไป)",
+            "en": "Every excuse of the accused since they learnt to talk. (unrolls the scroll; it runs down the steps, across the room and out of the door)"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "judge-mother",
+                "spot": "back"
+              },
+              {
+                "who": "clerk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ ผมเป็นทนายให้ ค่าจ้างชานมสองแก้ว หวานร้อย จ่ายก่อน",
+            "en": "I’m your lawyer. Two bubble teas, full sugar, payable in advance."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคาะค้อน) เงียบค่ะ ...จำเลยกินข้าวมาหรือยัง",
+            "en": "(bangs her hammer) Order. ...Has the accused eaten?"
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.1
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านครับ คำถามนี้ไม่มีในแบบฟอร์ม",
+            "en": "Your Honour, that is not on the form."
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงดินสอจากมวยผม) เขียนเพิ่มค่ะ ข้อหนึ่ง",
+            "en": "(pulls a pencil out of her hair) Then write it in. As question one."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งศาลหยิบปากกา รอว่าคุณกินข้าวมาหรือยัง",
+          "en": "The whole court takes up its pens and waits to hear whether you have eaten."
+        },
+        "options": [
+          {
+            "id": "ate-lots",
+            "label": {
+              "th": "กินแล้ว กินเยอะมาก (ท้องร้องดังลั่น)",
+              "en": "I have. Loads. (your stomach growls through the entire room)"
+            },
+            "next": "reading",
+            "reply": {
+              "say": {
+                "th": "บันทึกว่า ท้องของจำเลยให้การขัดกับปาก",
+                "en": "Record: the stomach of the accused contradicts the mouth."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "not-yet",
+            "label": {
+              "th": "ยังเลย กลัวมาสาย",
+              "en": "Not yet. I was afraid of being late"
+            },
+            "next": "reading",
+            "reply": {
+              "say": {
+                "th": "สายไปสี่สิบนาทีค่ะ ...เสมียน หาอะไรให้จำเลยรองท้องก่อน",
+                "en": "You are forty minutes late. ...Clerk, find the accused something to nibble."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "relevance",
+            "label": {
+              "th": "คัดค้าน ข้าวเกี่ยวอะไรกับคดี",
+              "en": "Objection. What has dinner got to do with it?"
+            },
+            "next": "reading",
+            "reply": {
+              "say": {
+                "th": "เกี่ยวทุกคดีค่ะ",
+                "en": "It has to do with every case."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "judge-mother",
+          "believed": {
+            "next": "reading",
+            "reply": {
+              "say": {
+                "th": "ศาลรับฟัง... แต่ผอมลงนะคะ บันทึกไว้ด้วย",
+                "en": "The court accepts that... You are thinner, though. Record that as well."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            }
+          },
+          "doubted": {
+            "next": "reading",
+            "reply": {
+              "say": {
+                "th": "ข้อที่หนึ่งพันสองร้อยห้าค่ะ เสมียน เพิ่งเริ่มวันเองนะ",
+                "en": "One thousand two hundred and five, clerk. And we have only just started."
+              },
+              "who": "judge-mother",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "court": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "hammer",
+          "asset": "prop.gavel",
+          "name": {
+            "th": "ค้อนของท่านประธาน",
+            "en": "The judge’s hammer"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กลิ่นกระเทียมจางๆ ติดอยู่ในเนื้อไม้ ล้างไม่ออกมาหลายปีแล้ว",
+            "en": "A faint smell of garlic has got into the wood, years ago, and will not wash out"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "name": {
+        "th": "อ่านสำนวน",
+        "en": "The reading"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อที่ห้าร้อยสิบ จำเลยกล่าวว่า \"{past1|ไม่ได้หลับในห้องเรียน แค่ฟังครูด้วยเปลือกตา}\"",
+            "en": "Number five hundred and ten. The accused stated: “{past1|I wasn’t asleep in class. I was listening with my eyelids}”"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "centre"
+              },
+              {
+                "who": "judge-mother",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อันนี้ผมสอนเอง",
+            "en": "I taught them that one."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อที่หกร้อยสอง \"แบตหมด\" หกร้อยสาม \"แบตหมด\" หกร้อยสี่ ถึงเจ็ดร้อยสิบเอ็ด... \"แบตหมด\" ครับ",
+            "en": "Number six hundred and two: “My battery died.” Six hundred and three: “My battery died.” Six hundred and four to seven hundred and eleven... “My battery died.”"
+          },
+          "who": "clerk",
+          "pose": "facepalm-done",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกร้อยเก้าไม่ใช่แบตหมดค่ะ วันนั้นบอกว่าอยู่ในลิฟต์",
+            "en": "Six hundred and nine was not the battery. That day it was “I’m in a lift.”"
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกดู) ...จริงครับ ท่านจำได้ยังไง",
+            "en": "(looks it up) ...So it was. How does Your Honour remember?"
+          },
+          "who": "clerk",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนั้นฝนตก ผ้าไม่แห้ง",
+            "en": "It rained that day. The washing would not dry."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างทุกบรรทัดในม้วนมีตราแดงดวงเล็กๆ คำเดียวกันทุกดวง เสมียนเอามือบังไว้",
+            "en": "Beside every line in the scroll is a small red stamp, always the same word. The clerk keeps his hand over it."
+          },
+          "stage": {
+            "music": "mystery",
+            "effects": [],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านประธานเคาะดินสอเบาๆ \"จำเลยมีข้อไหนอยากแก้ต่างไหมคะ\"",
+          "en": "The judge taps her pencil. “Is there any of them that the accused would like to defend?”"
+        },
+        "options": [
+          {
+            "id": "the-stamp",
+            "label": {
+              "th": "ตราแดงนั่นเขียนว่าอะไร",
+              "en": "What does the red stamp say?"
+            },
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "(บังแน่นขึ้น) ผมมีหน้าที่อ่านแค่ตัวดำครับ",
+                "en": "(covers it up tighter) I am only paid to read the black part."
+              },
+              "who": "clerk",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "real-lift",
+            "label": {
+              "th": "หกร้อยเก้าน่ะ อยู่ในลิฟต์จริงๆ นะ",
+              "en": "Number six hundred and nine... I really was in a lift"
+            },
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "ศาลทราบค่ะ ได้ยินเสียงติ๊ง",
+                "en": "The court is aware. It heard the ding."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "best-of",
+            "label": {
+              "th": "ข้อห้าร้อยสิบนี่ ขอส่งเข้าประกวดได้ไหม",
+              "en": "Number five hundred and ten. May I enter that one for a prize?"
+            },
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "หารสองนะพี่",
+                "en": "We split it."
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "judge-mother",
+          "believed": {
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "(ก้มหน้าเขียนอะไรสั้นๆ แล้วเป่าหมึก) ข้อต่อไปค่ะ",
+                "en": "(writes down something short and blows on the ink) Next."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            }
+          },
+          "doubted": {
+            "next": "witness",
+            "reply": {
+              "say": {
+                "th": "ตอนเจ็ดขวบแต่งได้ดีกว่านี้อีกค่ะ",
+                "en": "You did better than that when you were seven."
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "witness",
+      "name": {
+        "th": "พยานข้างรั้ว",
+        "en": "The witness next door"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าเห็นหมดค่ะท่าน ปีนรั้วกลับบ้านตีหนึ่ง สี่สิบสองครั้ง ตกสองครั้ง ป้าพูดเพราะรักนะ!",
+            "en": "I saw it all, Your Honour! Over the fence at one in the morning, forty-two times! Fell off twice! I only say it because I love them!"
+          },
+          "who": "auntie-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "centre"
+              },
+              {
+                "who": "judge-mother",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบสามค่ะ",
+            "en": "Forty-three."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว ท่านก็ยังไม่นอนเหรอคะ",
+            "en": "Oh! Was Your Honour still up as well?"
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ศาลนอนไม่หลับค่ะ ปีนั้นอากาศร้อน",
+            "en": "...The court could not sleep. It was a hot year."
+          },
+          "who": "judge-mother",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลกนะคะ ไฟครัวบ้านนั้นเปิดรอทั้งคืน พอเท้าแตะพื้นปุ๊บ ไฟดับปั๊บ ทุกครั้งเลย",
+            "en": "It’s a funny thing. The kitchen light in that house was on all night. And the moment those feet touched the ground, out it went. Every single time."
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คัดค้านครับ! พยานซึ้งเกินไป!",
+            "en": "Objection! The witness is being touching!"
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้านวลหันมาหาคุณ ยิ้มเต็มหน้า พร้อมจะเล่าครั้งที่สี่สิบสามต่อ",
+          "en": "Auntie Nuan turns to you, beaming, all ready to go on to the forty-third."
+        },
+        "options": [
+          {
+            "id": "sport",
+            "label": {
+              "th": "นั่นคือการออกกำลังกาย ทำมาสี่สิบสามครั้งไม่เคยขาด",
+              "en": "That was exercise. Forty-three sessions. I never missed one"
+            },
+            "next": "runaway",
+            "reply": {
+              "say": {
+                "th": "ศาลก็สงสัยอยู่ค่ะ ว่ากางเกงขาดได้ยังไง ปะไปเก้าตัว",
+                "en": "The court did wonder about the trousers. Nine pairs were mended."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thanks-nuan",
+            "label": {
+              "th": "ป้า... ขอบคุณนะ ที่เคยบอกว่าคืนนั้นฉันนอนบ้านป้า",
+              "en": "Auntie... thank you for saying I was at your place that night"
+            },
+            "next": "runaway",
+            "reply": {
+              "say": {
+                "th": "ป้าโกหกไม่เป็นเลย พูดไปสามวิเขาก็หัวเราะแล้ว ...แต่เขาให้แกงป้ามาหม้อนึงนะ",
+                "en": "I’m a hopeless liar. Three seconds and she was laughing. ...But I got a whole pot of curry for it."
+              },
+              "who": "auntie-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "the-chair",
+            "label": {
+              "th": "ครั้งหลังๆ มีเก้าอี้วางรออยู่ข้างรั้ว ป้าวางใช่ไหม",
+              "en": "Later on there was always a chair by the fence. Was that you?"
+            },
+            "next": "runaway",
+            "reply": {
+              "say": {
+                "th": "อุ๊ย! ป้านึกว่าเธอลากมาเอง!",
+                "en": "Goodness! I thought you put it there yourself!"
+              },
+              "who": "auntie-nuan",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "runaway",
+      "name": {
+        "th": "ม้วนกระดาษหนีคดี",
+        "en": "The scroll makes a run for it"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านครับ ปลายม้วนยังไม่หยุดกลิ้งเลยครับ ผมได้ยินเสียงมันลงบันไดชั้นล่าง",
+            "en": "Your Honour, the scroll has not stopped yet. I can hear it going down the stairs."
+          },
+          "who": "clerk",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "far-left"
+              },
+              {
+                "who": "judge-mother",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คดีแรกอยู่ปลายม้วนค่ะ ถ้าไม่มีคดีแรก ศาลตัดสินไม่ได้",
+            "en": "The first case is at the far end. Without the first case this court cannot rule."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พักศาลไปหาไหมครับ แล้วแวะซื้อชานม",
+            "en": "Then let’s adjourn and look for it. And stop for tea."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทนายนั่งลง ไม่งั้นหักค่าขนม",
+            "en": "Counsel will sit down, or it comes out of his pocket money."
+          },
+          "who": "judge-mother",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครับ",
+            "en": "...Yes, ma’am."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำเลยไปตามมาค่ะ สิบนาที ...ใส่เสื้อหนาๆ ด้วย ข้างนอกลมแรง",
+            "en": "The accused will go and fetch it. Ten minutes. ...And wear something warm. It’s windy out."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แถบกระดาษแยกเป็นสองทาง ทางหนึ่งลอดประตูห้องเก็บของกลาง อีกทางพาดข้ามรั้วหลังศาล",
+          "en": "The strip of paper runs two ways: under the door of the evidence room, and over the fence behind the court."
+        },
+        "options": [
+          {
+            "id": "to-archive",
+            "label": {
+              "th": "ไปห้องเก็บของกลาง กับเสมียน",
+              "en": "The evidence room, with the clerk"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "(หยิบกุญแจออกจากผ้ากันเปื้อน) ไม่ค่อยมีใครลงมาหรอกครับ นอกจากท่าน",
+                "en": "(takes a key out of his apron) Nobody comes down here much. Except for her."
+              },
+              "who": "clerk",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-fence",
+            "label": {
+              "th": "ข้ามรั้ว ฉันถนัดทางนี้",
+              "en": "Over the fence. I’m good at those"
+            },
+            "next": "fence",
+            "reply": {
+              "say": {
+                "th": "ครั้งที่สี่สิบสี่นะพี่ ผมนับให้",
+                "en": "That’ll be forty-four. I’m counting."
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive",
+      "name": {
+        "th": "ห้องเก็บของกลาง",
+        "en": "The evidence room"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ชั้นยาวสุดสายตา กล่องทุกใบเขียนอายุคุณไว้ด้วยดินสอ สิบเจ็ด สิบหก สิบห้า...",
+            "en": "Shelves as far as you can see. On each box, in pencil, is your age. Seventeen. Sixteen. Fifteen..."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านเป็นคนจำ ผมเป็นคนจด เราทำกันแบบนี้มาตั้งแต่ม้วนแรกครับ",
+            "en": "She remembers, I write it down. We’ve done it that way since the very first roll."
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเคยบอกท่านว่าเก็บไว้ทำไมเยอะแยะ ท่านบอกว่าหลักฐาน... แต่ลงมานั่งดูทุกปีใหม่",
+            "en": "I did ask her once why we keep all this. “Evidence,” she said... But she comes down every New Year and just sits with it."
+          },
+          "who": "clerk",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอดูตราแดงหน่อย",
+            "en": "Let me see the stamp."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกมือออกช้าๆ) ...คำว่า \"เชื่อแล้ว\" ครับ ทุกข้อ ตั้งแต่ข้อแรก",
+            "en": "(slowly takes his hand away) ...It says “Believed”. On every one of them. Since the first."
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม้แต่ปลาทองกินการบ้านเหรอ",
+            "en": "Even “the goldfish ate my homework”?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อนั้นประทับแรงที่สุดเลยครับ หมึกทะลุไปสามแผ่น",
+            "en": "That one got the hardest stamp of all. The ink went through three pages."
+          },
+          "who": "clerk",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสมียนหมุนม้วนดูด้านนอกสุด แล้วขมวดคิ้ว \"แปลก... ช่วงล่าสุดนี่มันกระดาษเปล่า\"",
+          "en": "The clerk turns the roll over to its outer end, and frowns. “Strange... The latest part is blank.”"
+        },
+        "options": [
+          {
+            "id": "ink-out",
+            "label": {
+              "th": "หมึกหมดหรือเปล่า",
+              "en": "Did you run out of ink?"
+            },
+            "next": "school",
+            "reply": {
+              "say": {
+                "th": "ผมเปลี่ยนปากกาไปสี่ด้ามแล้วครับ",
+                "en": "I’ve tried four different pens."
+              },
+              "who": "clerk",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "how-long",
+            "label": {
+              "th": "ว่างไปนานเท่าไหร่",
+              "en": "How much of it is blank?"
+            },
+            "next": "school",
+            "reply": {
+              "say": {
+                "th": "(วัดด้วยฝ่ามือ) ...สิบเอ็ดเดือนครับ",
+                "en": "(measures it with his hand) ...Eleven months."
+              },
+              "who": "clerk",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "her-favourite",
+            "label": {
+              "th": "ท่านชอบข้อไหนที่สุด",
+              "en": "Which one is her favourite?"
+            },
+            "next": "school",
+            "reply": {
+              "say": {
+                "th": "ข้อนั้นไม่ได้อยู่ในห้องนี้ครับ ติดไว้หน้าตู้เย็น",
+                "en": "That one isn’t down here. It’s on the fridge."
+              },
+              "who": "clerk",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "box-one",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องคดีหมายเลข 1",
+            "en": "The box of case no. 1"
+          },
+          "x": 85,
+          "y": 91,
+          "size": 20,
+          "note": {
+            "th": "\"จำเลยมีสองคน\" ชื่อแรกคือคุณ ชื่อที่สองถูกขีดทับด้วยดินสอจนอ่านไม่ออก คนขีดกดแรงมาก",
+            "en": "“Two defendants.” The first name is yours. The second has been crossed out in pencil, by somebody pressing very hard"
+          },
+          "act": "open"
+        },
+        {
+          "id": "report-book",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "หน้าหนึ่งจากสมุดพก",
+            "en": "A page from a school report"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายเซ็นผู้ปกครองที่คุณปลอมไว้ตอนประถม ข้างใต้มีดินสอจางๆ เขียนว่า \"เซ็นสวยขึ้นนะ\"",
+            "en": "The parent’s signature, forged by you at primary school. Under it, in faint pencil: “Your signature is getting better”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fence",
+      "name": {
+        "th": "ริมรั้วหลังบ้าน",
+        "en": "By the back fence"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปีนตามมา หอบ) เตี้ยลงปะพี่ รั้วเนี่ย",
+            "en": "(climbs over after you, puffing) Has this fence got shorter?"
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างรั้วมีเก้าอี้ไม้เก่าตัวหนึ่ง สีถลอกเป็นรูปรอยเท้า ขาสั้นไปข้างหนึ่งเลยมีคนเอาไม้มาต่อให้",
+            "en": "By the fence stands an old wooden chair, its paint worn away in the shape of a foot. One leg was too short, and somebody has added a piece."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมนึกว่าพี่เอามาวาง",
+            "en": "I thought you put it there."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันนึกว่าแกวาง",
+            "en": "I thought it was you."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ไม่อยู่ก็ไม่มีใครปีนแล้วอะ แต่ทุกหน้าฝนมันโดนยกเข้าบ้าน พอฝนหยุดก็กลับมาอยู่ตรงนี้",
+            "en": "Nobody climbs over any more, now you’re gone. But when it rains somebody takes that chair in. And when it stops, it’s back."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังรั้ว ไฟครัวบ้านหลังหนึ่งเปิดอยู่",
+            "en": "Beyond the fence, in one of the houses, a kitchen light is on."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปั้นก้มเก็บปลายกระดาษที่ค้างบนรั้ว แล้วขมวดคิ้ว \"พี่... ช่วงนี้มันกระดาษเปล่าอะ\"",
+          "en": "Pun picks the end of the paper off the fence, and frowns. “Hey... this bit is blank.”"
+        },
+        "options": [
+          {
+            "id": "good-behaviour",
+            "label": {
+              "th": "เห็นไหม ช่วงหลังฉันเป็นคนดี",
+              "en": "You see? I’ve been good lately"
+            },
+            "next": "school",
+            "reply": {
+              "say": {
+                "th": "สิบเอ็ดเดือนเลยเหรอ ...ไม่น่าใช่อะพี่",
+                "en": "For eleven months? ...I don’t think that’s it."
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sit-chair",
+            "label": {
+              "th": "(ลองนั่งเก้าอี้) ยังพอดีอยู่เลย",
+              "en": "(tries the chair) It still fits"
+            },
+            "next": "school",
+            "reply": {
+              "say": {
+                "th": "ลองลุกดิ ...เห็นปะ ไฟครัวกะพริบอะ",
+                "en": "Now get up. ...See that? The kitchen light just flickered."
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tea-debt",
+            "label": {
+              "th": "ถ้าแกไม่พูดเรื่องนี้ในศาล ชานมสามแก้ว",
+              "en": "Say nothing about this in court and it’s three bubble teas"
+            },
+            "next": "school",
+            "reply": {
+              "say": {
+                "th": "สี่ มีไข่มุก",
+                "en": "Four. With pearls."
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lost-slipper",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าแตะข้างซ้าย",
+            "en": "A left slipper"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ข้างที่หล่นไว้คืนที่สิบเจ็ด มันถูกล้างจนสะอาด แล้ววางตรงที่เท้าจะลงพอดี",
+            "en": "You lost it on the seventeenth night. It has been scrubbed clean, and put exactly where a foot would come down"
+          },
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "name": {
+        "th": "ห้องครูใหญ่ ป.2",
+        "en": "The headmaster’s office, Year Two"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ม้วนกระดาษพาดผ่านห้องครูใหญ่ หน้าโต๊ะมีเก้าอี้สองตัว ตัวเล็กตัวหนึ่ง ตัวใหญ่ตัวหนึ่ง วางชิดกัน",
+            "en": "On its way back the scroll runs through a headmaster’s office. Before the desk are two chairs, a small one and a big one, side by side."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "บันทึกวันเชิญผู้ปกครองครับ ทนายช่วยอ่านเป็นครูใหญ่ที",
+            "en": "The minutes of the day they sent for a parent. Counsel, would you read the headmaster?"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "left"
+              },
+              {
+                "who": "sibling-pun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทำเสียงใหญ่) \"เด็กบอกว่าปลาทองกินการบ้าน! ที่บ้านมีปลาทองหรือครับ!\"",
+            "en": "(in a very big voice) “The child says a GOLDFISH ate the homework! IS there a goldfish at home?”"
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["rise"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านเรียบๆ) ผู้ปกครองตอบว่า \"มีค่ะ\"",
+            "en": "(reads, quite flat) The parent replied, “Yes, there is.”"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีนี่!",
+            "en": "There WASN’T!"
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ เย็นนั้นผู้ปกครองลงรถก่อนถึงบ้านสองป้าย ตรงหน้าร้านขายปลา",
+            "en": "No. And that evening the parent got off the bus two stops early. By the pet shop."
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วนั่งป้อนสมุดให้มันจนตีสอง เผื่อครูมาตรวจบ้าน",
+            "en": "And then sat up until two, feeding it an exercise book. In case the school came to check."
+          },
+          "who": "clerk",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ระฆังศาลดังมาจากข้างบน เสมียนเริ่มม้วนกระดาษเก็บ แต่ม้วนช้ามาก",
+          "en": "Upstairs the court bell rings. The clerk begins to roll up the scroll, very slowly."
+        },
+        "options": [
+          {
+            "id": "never-knew",
+            "label": {
+              "th": "ฉันไม่เคยรู้เรื่องนี้เลย",
+              "en": "Nobody ever told me that"
+            },
+            "next": "charge",
+            "reply": {
+              "say": {
+                "th": "ผู้ปกครองให้จดไว้ท้ายหน้าครับว่า \"ไม่ต้องบอกนะ\" ...อุ๊ย",
+                "en": "The parent had me write at the bottom, “Don’t tell them.” ...Oh dear."
+              },
+              "who": "clerk",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "did-it-eat",
+            "label": {
+              "th": "สรุปมันกินไหม",
+              "en": "So did it eat any?"
+            },
+            "next": "charge",
+            "reply": {
+              "say": {
+                "th": "ครึ่งหน้าครับ วิชาเลข ผิดไปสองข้อ",
+                "en": "Half a page of sums. Two of them wrong."
+              },
+              "who": "clerk",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "goldfish-name",
+            "label": {
+              "th": "ปลาทองตัวนั้น... มันชื่ออะไรนะ",
+              "en": "That goldfish... what was its name?"
+            },
+            "next": "charge",
+            "reply": {
+              "say": {
+                "th": "ชื่อ \"การบ้าน\" ครับ วันหลังจะได้พูดความจริง",
+                "en": "“Homework.” So that the next time, it would be true."
+              },
+              "who": "clerk",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "small-chair",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปบนโต๊ะครูใหญ่",
+            "en": "The photo on the desk"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "วันแม่ ป.2 เด็กทุกคนถือดอกมะลิ คุณถือถุงใส่ปลาทอง คนข้างๆ คุณถูกนิ้วคนถ่ายบังหน้าไว้พอดี",
+            "en": "School celebration, Year Two. All the children hold flowers. You hold a goldfish in a bag. The person next to you is hidden by the photographer’s thumb"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "charge",
+      "name": {
+        "th": "ข้อกล่าวหา",
+        "en": "The charge"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ศาลจะอ่านข้อกล่าวหาค่ะ",
+            "en": "The court will now read the charge."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "judge-mother",
+                "spot": "centre"
+              },
+              {
+                "who": "clerk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่งพันสองร้อยสี่ข้อใช่ไหมคะ ป้าเตรียมข้าวกล่องมาแล้ว",
+            "en": "All one thousand two hundred and four? I’ve brought a packed lunch."
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกนั้นศาลยกฟ้องไปหมดแล้วค่ะ ...วันนี้มีข้อหาเดียว จำเลยไม่ได้แก้ตัวกับศาลนี้เลย มาสิบเอ็ดเดือน",
+            "en": "Those were all dismissed long ago. ...There is only one charge today. For eleven months the accused has not made this court a single excuse."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บรรทัดสุดท้ายเขียนว่า \"เดี๋ยวโทรกลับนะ\" ครับ",
+            "en": "The last line says, “I’ll call you back.”"
+          },
+          "who": "clerk",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังจากนั้นศาลต้องไปขอเอาจากคนอื่นค่ะ จากป้าข้างรั้ว จากร้านสะดวกซื้อ จากคนที่บังเอิญได้ยิน",
+            "en": "After that the court had to collect them from other people. From next door. From the night shop. From anybody who happened to hear one."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เช่นข้อนี้ \"{past2|ไม่ได้มาสาย แค่มาเช้าของพรุ่งนี้}\"",
+            "en": "This one, for instance: “{past2|I’m not late. I’m early for tomorrow}”"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีนะคะ ข้อนี้... (ถอดแว่น เช็ด) ศาลไม่ได้ฟังเองสักข้อ",
+            "en": "It’s a good one, that... (takes off her glasses and wipes them) The court did not get to hear a single one for itself."
+          },
+          "who": "judge-mother",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครในศาลขยับ แม้แต่ป้านวล \"จำเลยจะแก้ตัวว่ายังไงคะ\"",
+          "en": "Nobody in the court moves, not even Auntie Nuan. “What is the excuse of the accused?”"
+        },
+        "options": [
+          {
+            "id": "battery-again",
+            "label": {
+              "th": "แบตหมด... สิบเอ็ดเดือน",
+              "en": "My battery died... for eleven months"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ซื้อสายชาร์จไว้ให้แล้วค่ะ อยู่ลิ้นชักที่สอง ข้างช้อน",
+                "en": "There’s a charger waiting for you. Second drawer, next to the spoons."
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "afraid-to-ask",
+            "label": {
+              "th": "กลัวโดนถามว่าสบายดีไหม แล้วต้องตอบว่าสบายดี",
+              "en": "I was afraid you’d ask if I was all right, and I’d have to say yes"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "...ศาลก็กลัวถามเหมือนกันค่ะ",
+                "en": "...The court was afraid to ask."
+              },
+              "who": "judge-mother",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "court": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "was-busy",
+            "label": {
+              "th": "งานยุ่ง แค่นั้นจริงๆ",
+              "en": "I was busy. That’s all it was"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "รับฟังค่ะ (ประทับตราเบาๆ) ศาลก็เดาไว้แบบนั้น",
+                "en": "The court accepts that. (a small, soft stamp) It did think so."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "judge-mother",
+          "believed": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(ประทับตรา แล้วเป่าหมึกให้แห้ง) ...ข้อแรกในรอบสิบเอ็ดเดือนค่ะ",
+                "en": "(stamps it, and blows on the ink) ...The first in eleven months."
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 3
+            }
+          },
+          "doubted": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ฟังไม่ขึ้นเลยค่ะ ...ขออีกสักข้อได้ไหมคะ วันหลังก็ได้",
+                "en": "That will not do at all. ...Might the court have another? Some other day would do."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "ตามม้วนกระดาษลงไป",
+        "en": "Down along the scroll"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เชิญทั้งศาลเลยครับ เดินไปอ่านไป... สิบเจ็ดขวบ \"ไปติวบ้านเพื่อน\"",
+            "en": "The whole court, please. We’ll read as we go... Seventeen: “I’m studying at a friend’s.”"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "centre"
+              },
+              {
+                "who": "sibling-pun",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าขวบ \"แปรงสีฟันมันเปียกเอง\"",
+            "en": "Nine: “The toothbrush got wet by itself.”"
+          },
+          "who": "clerk",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อนั้นผมยังใช้อยู่เลย",
+            "en": "I still use that one."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกขวบ \"ไม่ได้กลัวผีนะ แค่มานอนเฝ้าห้องนี้ให้\"",
+            "en": "Six: “I’m not scared of ghosts. I’ve just come to sleep here and guard you.”"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "music": "lullaby",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอ๊ะ แล้วท่านประธานล่ะ",
+            "en": "Now, where has Her Honour got to?"
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ล่วงหน้าไปก่อนแล้วครับ บอกว่าตั้งหม้อทิ้งไว้",
+            "en": "Gone on ahead. She said she’d left a pot on."
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ม้วนกระดาษเลี้ยวตรงชานพัก ลอดใต้ประตูไม้บานหนึ่ง ใต้ประตูมีแสงไฟกับกลิ่นกระเทียมเจียว",
+            "en": "On the landing the scroll turns a corner and runs under a wooden door. From under that door come light, and the smell of frying garlic."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครเอื้อมมือไปเปิด ทุกคนหลีกทางให้คุณ",
+          "en": "Nobody reaches for the handle. They have all stepped aside for you."
+        },
+        "options": [
+          {
+            "id": "shoes-off",
+            "label": {
+              "th": "(ถอดรองเท้าก่อน หันหัวออก)",
+              "en": "(takes off your shoes first, and points them outwards)"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "(มองรองเท้าคู่นั้น) ...ยังจำได้ด้วย",
+                "en": "(looks at the shoes) ...You remembered."
+              },
+              "who": "clerk",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "smell-first",
+            "label": {
+              "th": "เดี๋ยวก่อน ขอดม... นี่มันไข่เจียว",
+              "en": "Hold on, let me smell... That’s an omelette"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "หมูสับด้วย! พี่เปิดเร็ว!",
+                "en": "With minced pork! Open it, quick!"
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "climb-in",
+            "label": {
+              "th": "มีหน้าต่างไหม ฉันไม่ค่อยเข้าทางประตู",
+              "en": "Is there a window? I don’t usually use the door"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "สี่สิบห้า! ป้านับอยู่นะ!",
+                "en": "FORTY-FIVE! I’m still counting!"
+              },
+              "who": "auntie-nuan",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "door-sounds",
+          "asset": "prop.door-ajar",
+          "name": {
+            "th": "ประตูไม้",
+            "en": "The wooden door"
+          },
+          "x": 86,
+          "y": 88,
+          "size": 14,
+          "note": {
+            "th": "เสียงตำอะไรสักอย่าง ตุบ ตุบ ตุบ จังหวะเดียวกับค้อนในศาลเป๊ะ",
+            "en": "Something is being pounded in there. Thud, thud, thud. In exactly the rhythm of the hammer in court"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": {
+        "th": "ปลายม้วน",
+        "en": "Where the scroll ends"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "มาแล้วเหรอ ...ศาลหมายถึง จำเลยมาศาลแล้ว",
+            "en": "There you are. ...The court means: the accused is present."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "judge-mother",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปลายม้วนพับซ้อนกันเป็นปึก รองอยู่ใต้ขาโต๊ะกินข้าว กันโต๊ะโยก",
+            "en": "The end of the scroll is folded up small, under one leg of the dinner table, to stop it wobbling."
+          },
+          "stage": {
+            "shots": ["closer", "pull"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงออกมา อ่าน) คดีหมายเลขหนึ่ง จำเลยอายุสี่ขวบ กล่าวว่า... \"อิ่มแล้ว\"",
+            "en": "(pulls it out and reads) Case number one. The accused, aged four, stated... “I’m full.”"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่นั้นเองเหรอคะ",
+            "en": "Is that all?"
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนั้นทั้งบ้านมีไข่ฟองเดียวค่ะ จำเลยดันจานมา บอกว่าอิ่มแล้ว... ท้องร้องดังไปถึงบ้านป้านวล",
+            "en": "There was one egg in the house that day. The accused pushed the plate over and said, “I’m full”... You could hear that stomach from next door."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บรรทัดเดียวกัน มีลายมือดินสออีกคนเขียนตอบไว้ว่า \"ไม่ชอบไข่\"",
+            "en": "On the same line somebody else has answered, in pencil: “I don’t like eggs.”"
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อล่าสุดเมื่อวานเองค่ะ \"{lie}\" ...ศาลไม่ได้โกรธเรื่องสายนะ แค่ทำกับข้าวเผื่อไว้",
+            "en": "The latest is from yesterday. \"{lie}\"... The court does not mind about the call. It had cooked for two."
+          },
+          "who": "judge-mother",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โกหก! คนนี้กินไข่วันละสองฟอง!",
+            "en": "That’s a LIE! She eats two a DAY!"
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "centre"
+              },
+              {
+                "who": "auntie-nuan",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านประธานหันไปคนหม้อที่ไม่ต้องคนแล้ว",
+          "en": "The judge turns away and stirs a pot that no longer needs stirring."
+        },
+        "options": [
+          {
+            "id": "second-defendant",
+            "label": {
+              "th": "ขอฟ้องจำเลยที่สอง ข้อหาไม่ชอบไข่",
+              "en": "I wish to charge the second defendant. With not liking eggs"
+            },
+            "next": "dock",
+            "reply": {
+              "say": {
+                "th": "(ทัพพีค้างกลางอากาศ) ...ศาลขอทนายค่ะ",
+                "en": "(the ladle stops in mid-air) ...The court would like a lawyer."
+              },
+              "who": "judge-mother",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "now-hungry",
+            "label": {
+              "th": "ตอนนี้หิวแล้ว หิวมากด้วย",
+              "en": "I’m hungry now. Really hungry"
+            },
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "(หันกลับมาเร็วมาก) นั่งสิ! ยืนทำไม! เสมียน ตักข้าว!",
+                "en": "(turns round very fast) Then SIT! What are you standing for? Clerk! Rice!"
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-ate-it",
+            "label": {
+              "th": "แล้วสรุปใครได้กินไข่",
+              "en": "So who got the egg in the end?"
+            },
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "ดันกันไปดันกันมาจนเย็นครับ ...ผมกินเอง",
+                "en": "They pushed it to and fro until it was cold. ...I ate it."
+              },
+              "who": "clerk",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "early-start",
+            "label": {
+              "th": "ขอเลื่อนคดีได้ไหม พรุ่งนี้มีงานเช้า",
+              "en": "Can we adjourn? I’ve an early start tomorrow"
+            },
+            "next": "leaving",
+            "reply": {
+              "say": {
+                "th": "ได้ค่ะ (ตักข้าวใส่กล่องแล้ว ก่อนคุณจะพูดจบ) งานสำคัญ",
+                "en": "Of course. (she was packing it in a box before you had finished) Work is important."
+              },
+              "who": "judge-mother",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dock",
+      "name": {
+        "th": "จำเลยที่สอง",
+        "en": "The second defendant"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านประธานถอดบัตรศาลวางบนโต๊ะ แล้วนั่งลงบนเก้าอี้ตัวเล็กที่สุดในบ้าน",
+            "en": "The judge takes off her badge, puts it on the table, and sits down on the smallest chair in the house."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "judge-mother",
+                "spot": "centre"
+              },
+              {
+                "who": "clerk",
+                "spot": "left"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "(กางสมุดปกแดง) ผมแอบจดไว้เองครับ ของท่านบ้าง ข้อหนึ่ง \"ไม่ได้รอนะ แค่ดูละครอยู่\" ...ทีวีปิดอยู่ครับ",
+            "en": "(opens a red exercise book) I’ve been keeping hers. On the quiet. One: “I wasn’t waiting up. I was watching my series.” ...The TV was off."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "sibling-pun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสอง \"ไม่ได้ร้องไห้ หั่นหอมอยู่\" ...วันนั้นเรากินขนมจีบ",
+            "en": "Two: “I’m not crying. I’m chopping onions.” ...We’d ordered dumplings."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คัดค้านค่ะ!",
+            "en": "Objection!"
+          },
+          "who": "judge-mother",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.2
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสุดท้าย เมื่อวันอาทิตย์ (เสียงเบาลง) \"ไม่ต้องโทรไปกวนพี่เขาหรอก... ไม่เหงา\"",
+            "en": "The last one is from Sunday. (quietly) “Don’t go calling and bothering them... I’m not lonely.”"
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อากาศมันร้อนค่ะ",
+            "en": "...It’s a hot day."
+          },
+          "who": "judge-mother",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 3600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปั้นยื่นตราแดงมาให้คุณ ตรานี้มีคำเดียว วันนี้คุณเป็นคนกด",
+          "en": "Pun hands you the red stamp. There is only one word on it, and today it is yours to use."
+        },
+        "options": [
+          {
+            "id": "not-believed",
+            "label": {
+              "th": "(วางตราลง) สองข้อแรกเชื่อแล้ว... ข้อสุดท้าย ไม่เชื่อ",
+              "en": "(puts the stamp down) The first two, believed... The last one, no"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ ทั้งที่น้ำตาหยดลงบนผ้ากันเปื้อนของเสมียน) ...จับได้แล้วเหรอ",
+                "en": "(laughs, with tears running down) ...Found me out, have you?"
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "whole-egg",
+            "label": {
+              "th": "ศาลลงโทษให้จำเลยที่สองกินไข่คนเดียวทั้งฟอง",
+              "en": "I sentence the second defendant to one whole egg. All by herself"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "โทษหนักเกินไปค่ะ! ขออุทธรณ์ครึ่งฟอง!",
+                "en": "That’s cruel! I appeal! Half an egg!"
+              },
+              "who": "judge-mother",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "court": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dinner",
+      "name": {
+        "th": "พักศาลกินข้าว",
+        "en": "The court adjourns for dinner"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(โผล่หน้ามาทางหน้าต่าง) ป้าไม่กินนะ แค่ถือจานมาเฉยๆ",
+            "en": "(puts her head in at the window) I’m not staying. I just happen to have a plate with me."
+          },
+          "who": "auntie-nuan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-nuan",
+                "spot": "back-left"
+              },
+              {
+                "who": "judge-mother",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อนั้นผมจดด้วยไหมครับ",
+            "en": "Shall I put that one down as well?"
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครอ่านสำนวน มีแต่เสียงช้อน เสมียนแกะก้างปลาเงียบๆ แล้ววางลงบนข้าวคุณ โดยไม่เงยหน้า",
+            "en": "Nobody reads anything out. There is only the noise of spoons. The clerk takes the bones out of a piece of fish and puts it on your rice, without looking up."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อที่ศาลชอบที่สุดติดอยู่หน้าตู้เย็นค่ะ \"{past3|จานมันแตกก่อนหล่นอีกนะ}\"",
+            "en": "The court’s favourite is up on the fridge. “{past3|That plate was broken before it fell}”"
+          },
+          "who": "judge-mother",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าฟังมาหกรอบแล้ว เล่าไปก็หัวเราะไป",
+            "en": "I’ve been told that one six times. She can’t get to the end for laughing."
+          },
+          "who": "auntie-nuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็ดค่ะ ...ขอข้อใหม่สักข้อได้ไหมคะ ศาลไม่ได้ฟังสดๆ มานานแล้ว",
+            "en": "Seven. ...Might the court have a new one? It hasn’t heard one fresh in such a long time."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสมียนพลิกไปหน้าว่าง ท่านประธานหยิบตราแดงขึ้นมาถือรอ ทั้งโต๊ะหยุดเคี้ยว",
+          "en": "The clerk turns to an empty page. The judge has the red stamp ready in her hand. The whole table has stopped chewing."
+        },
+        "options": [
+          {
+            "id": "sunday-free",
+            "label": {
+              "th": "อาทิตย์หน้าว่างพอดี ไม่ได้คิดถึงใครนะ แค่ผ่านมาทางนี้",
+              "en": "I happen to be free next Sunday. I don’t miss anybody. I’ll just be passing"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ผ่านมา... สองร้อยกิโล (ประทับตราดังตุบ)",
+                "en": "Just passing... by two hundred kilometres. (down comes the stamp)"
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "allergic-suds",
+            "label": {
+              "th": "ล้างจานไม่ได้นะ มือแพ้ฟองสบู่ เพิ่งเป็นเมื่อกี้",
+              "en": "I can’t do the washing-up. I’m allergic to suds. It came on just now"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(ยื่นถุงมือยางให้โดยไม่พูดอะไร)",
+                "en": "(hands you a pair of rubber gloves without a word)"
+              },
+              "who": "clerk",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "pun-taught",
+            "label": {
+              "th": "ทุกข้อที่ผ่านมา ปั้นเป็นคนคิด ฉันแค่คนพูด",
+              "en": "Pun wrote all of them. I only did the voice"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "พี่!! ...ค่าลิขสิทธิ์ข้อละแก้ว!",
+                "en": "HEY! ...That’s one tea each in royalties!"
+              },
+              "who": "sibling-pun",
+              "pose": "neutral"
+            },
+            "change": {
+              "court": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "judge-mother",
+          "believed": {
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(ประทับตรา) เชื่อแล้วค่ะ ...กินอีกไหม",
+                "en": "(stamps it) Believed. ...Another helping?"
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 2
+            }
+          },
+          "doubted": {
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ไม่น่าเชื่อเลยสักคำค่ะ (ประทับตรา) ...เชื่อแล้ว",
+                "en": "I don’t believe one word of that. (stamps it) ...Believed."
+              },
+              "who": "judge-mother",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "court": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "leaving",
+      "name": {
+        "th": "ครัวของคุณ ห้าทุ่ม",
+        "en": "Your own kitchen, 11 PM"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องคุณเงียบ กล่องข้าวยังอุ่นอยู่ มียางรัดไว้สองเส้น กันหก",
+            "en": "Your place is quiet. The lunch box is still warm. There are two rubber bands round it, in case it spills."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4600,
+            "card": {
+              "th": "23:04 น.",
+              "en": "23:04"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างในมีข้าว มีหมู แล้วก็ไข่ทั้งฟอง ใต้กล่องมีกระดาษแผ่นเล็กแปะไว้ ประทับตราแดงล่วงหน้า \"งานเช้า — เชื่อแล้ว\"",
+            "en": "Inside there is rice, and pork, and one whole egg. Stuck underneath is a slip of paper, stamped in red before you ever said a word: “Early start. Believed.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 6400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ข้อความเสียง) พี่... เขาบอกว่าไม่ได้รอนะ แต่เขาหาโทรศัพท์รอบที่สามแล้วอะ",
+            "en": "(a voice message) Hey... She says she isn’t waiting. But that’s the third time she’s checked the phone."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โทรศัพท์อยู่บนโต๊ะ แบตเต็ม",
+          "en": "Your phone is on the table. The battery is full."
+        },
+        "options": [
+          {
+            "id": "call-back",
+            "label": {
+              "th": "โทรกลับ",
+              "en": "Call back"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(ยังไม่ทันดังครบหนึ่งที) ฮัลโหล! ...ศาลค่ะ",
+                "en": "(before it has even rung once) HELLO! ...This is the court."
+              },
+              "who": "judge-mother",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "court": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "text-only",
+            "label": {
+              "th": "พิมพ์ว่า \"ถึงแล้ว เดี๋ยวโทรกลับนะ\"",
+              "en": "Type: “Got home. I’ll call you back”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขึ้นว่าอ่านแล้ว ทันที",
+                "en": "It is marked as read at once."
+              }
+            },
+            "change": {
+              "court": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verdict",
+      "name": {
+        "th": "คำพิพากษา",
+        "en": "The verdict"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านประธานเคาะโต๊ะสามที ด้วยของที่ใช้เคาะมาตลอดทั้งวัน แล้วเอามันกลับไปตำกระเทียมต่อ",
+            "en": "The judge knocks on the table three times, with the thing she has been knocking with all day. Then she goes back to crushing garlic with it."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.1
+              },
+              {
+                "id": "knock",
+                "at": 0.3
+              },
+              {
+                "id": "knock",
+                "at": 0.5
+              }
+            ],
+            "shots": ["rise"],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ศาลพิพากษาว่า...",
+            "en": "The judgement of this court is..."
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "judge-mother",
+                "spot": "near"
+              },
+              {
+                "who": "clerk",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "judge-mother",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 108
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "judge-mother",
+    "backdrop": "backdrop.courtroom"
+  },
+  "endings": [
+    {
+      "id": "not-lonely",
+      "title": {
+        "th": "ข้อสุดท้าย ไม่เชื่อ",
+        "en": "The Last One: Not Believed"
+      },
+      "text": {
+        "th": "จำเลยที่สองมีความผิดจริง โทษคือต้องรับโทรศัพท์ทุกวันอาทิตย์ และห้ามพูดว่าไม่เหงา ในม้วนกระดาษ ข้างชื่อที่ถูกขีดทับ มีคนเขียนชื่อนั้นกลับลงไปใหม่ด้วยลายมือคุณ คำสั้นๆ คำเดียว",
+        "en": "The second defendant is guilty as charged. Sentence: to answer the phone every Sunday, and never again to say she isn’t lonely. In the scroll, next to the name that was crossed out, somebody has written it in again. It is in your handwriting. It is a very short word."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...ขออุทธรณ์ได้ไหม",
+            "en": "...Can I appeal?"
+          },
+          "who": "judge-mother",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้ ...แม่",
+            "en": "No. ...Mum."
+          },
+          "who": "you",
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["not-believed"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "one-whole-egg",
+      "title": {
+        "th": "ไข่หนึ่งฟองเต็มๆ",
+        "en": "One Whole Egg"
+      },
+      "text": {
+        "th": "ทั้งศาลนั่งล้อมดูท่านกินไข่จนหมดฟอง ใช้เวลาสี่สิบนาที เพราะท่านแอบตัดครึ่งใส่จานคุณไปสามรอบ เสมียนจดทุกรอบ แล้วกินครึ่งที่เหลือเอง",
+        "en": "The whole court sits round and watches her eat it. It takes forty minutes, because three times she sneaks half of it on to your plate. The clerk records each attempt, and eats what is left over."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "อิ่มแล้ว... จริงๆ นะ",
+            "en": "I’m full... I really am."
+          },
+          "who": "judge-mother",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "happy",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อที่หนึ่งพันสองร้อยหก",
+            "en": "Number one thousand two hundred and six."
+          },
+          "who": "clerk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["whole-egg"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "just-passing",
+      "title": {
+        "th": "แค่ผ่านมาทางนี้",
+        "en": "Just Passing"
+      },
+      "text": {
+        "th": "คุณผ่านมาทางนี้ทุกวันอาทิตย์ อาทิตย์หนึ่งฝนตกรถเลยพามา อาทิตย์หนึ่งลืมร่มไว้ อาทิตย์หนึ่งมาคืนร่มที่ไม่ได้ลืม เสมียนต้องซื้อม้วนกระดาษใหม่ เขาซื้อม้วนที่ยาวที่สุดในร้าน",
+        "en": "You pass by every Sunday. One week the bus brought you here because of the rain. One week you had left an umbrella. One week you came to return an umbrella you had not left. The clerk has to buy a new scroll. He gets the longest they have."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าว ผ่านมาอีกแล้วเหรอ... เชื่อแล้ว เชื่อแล้ว กินข้าวยัง",
+            "en": "What, passing again?... Believed, believed. Have you eaten?"
+          },
+          "who": "judge-mother",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sunday-free"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "second-drawer",
+      "title": {
+        "th": "ลิ้นชักที่สอง",
+        "en": "The Second Drawer"
+      },
+      "text": {
+        "th": "คุณล้างจาน เสมียนเช็ด ไม่มีใครพูดอะไร แล้วคุณก็เปิดลิ้นชักที่สองเพื่อเก็บช้อน ในนั้นมีสายชาร์จสิบเอ็ดเส้น เดือนละเส้น ครบทุกรุ่นที่คุณอาจจะใช้อยู่",
+        "en": "You wash. The clerk dries. Neither of you says a word. Then you open the second drawer to put away the spoons. In it are eleven chargers, one for every month, for every kind of phone you might have by now."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมเป็นคนไปซื้อ ...คนขายจำหน้าได้แล้ว",
+            "en": "I was the one who went out for them. ...They know me in the shop now."
+          },
+          "who": "clerk",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["allergic-suds"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "royalties",
+      "title": {
+        "th": "บริษัท แถบ้านเรา จำกัด",
+        "en": "Family Excuses, Ltd."
+      },
+      "text": {
+        "th": "ศาลพบว่าปั้นมีส่วนผิดแปดร้อยสี่ข้อ ท่านประธานเลยเปิดกิจการซะเลย ปั้นคิด คุณพูด ป้านวลกระจายข่าว เสมียนออกใบเสร็จ ลูกค้าคนแรกคือท่านเอง ท่านอยากได้ข้ออ้างดีๆ สำหรับโทรไปหาลูกตอนสี่ทุ่ม",
+        "en": "The court finds Pun guilty on eight hundred and four counts, and so the judge opens a business. Pun writes, you perform, Auntie Nuan does the publicity and the clerk writes receipts. The first customer is the judge herself. She needs a good excuse for phoning somebody at ten at night."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "บอกว่ากดผิดไปเลยครับ... แก้วนึงนะ",
+            "en": "Say you rang by mistake... That’ll be one tea."
+          },
+          "who": "sibling-pun",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pun-taught"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "before-it-rang",
+      "title": {
+        "th": "ยังไม่ทันดัง",
+        "en": "Before It Rang"
+      },
+      "text": {
+        "th": "คดีจบทางโทรศัพท์ ใช้เวลาสองชั่วโมงสี่นาที ไม่มีใครพูดเรื่องสำคัญเลยสักเรื่อง พอวางสาย คุณกินไข่หมดทั้งฟอง แล้วส่งรูปจานเปล่าไปเป็นหลักฐาน",
+        "en": "The case is settled over the telephone. It takes two hours and four minutes, and nobody mentions one important thing. When it is over you eat the whole egg, and send her a picture of the empty plate, as evidence."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปลายสาย) แค่นี้นะ ไม่กวนแล้ว ...ไม่ได้รออยู่นะ บังเอิญถือโทรศัพท์พอดี",
+            "en": "(on the line) I’ll let you go, then. ...I wasn’t waiting, you know. I just happened to be holding it."
+          },
+          "who": "judge-mother",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เชื่อแล้ว",
+            "en": "Believed."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-back"]
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "blank-inch",
+      "title": {
+        "th": "กระดาษเปล่าอีกหนึ่งนิ้ว",
+        "en": "Another Blank Inch"
+      },
+      "text": {
+        "th": "เสมียนรออยู่หน้ากระดาษจนหมึกแห้ง แล้วม้วนเก็บ มันยาวขึ้นอีกหนึ่งนิ้ว นิ้วนั้นว่างเปล่า ฝนหยุดตอนเที่ยงคืน มีคนยกเก้าอี้ออกไปวางข้างรั้วเหมือนเดิม",
+        "en": "The clerk sits over the page until the ink has dried, and rolls it up. It has grown by an inch, and the inch is blank. At midnight the rain stops. Somebody carries a chair back out to the fence."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีหนึ่ง ไฟครัวยังเปิดอยู่ รอเสียงเท้าแตะพื้น",
+            "en": "One in the morning. The kitchen light is still on. It is waiting for a pair of feet to touch the ground."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["text-only"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "adjourned",
+      "title": {
+        "th": "เลื่อนไปวันอาทิตย์หน้า",
+        "en": "Adjourned until Sunday"
+      },
+      "text": {
+        "th": "ศาลไม่ตัดสินค่ะ ศาลบอกว่าหลักฐานยังไม่พอ นัดใหม่วันอาทิตย์หน้า และอาทิตย์ถัดไป และอาทิตย์ถัดไปอีก จำเลยต้องมาด้วยตัวเอง ท้องว่าง",
+        "en": "The court will not rule. There is not enough evidence, it says. The hearing is adjourned until next Sunday, and the Sunday after that, and the one after that. The accused must appear in person, with an empty stomach."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คดีนี้น่าจะยาวค่ะ ...(ประทับตรา) เอาแกงกลับไปด้วยนะ",
+            "en": "This may take years. ...(stamps it) And take some curry with you."
+          },
+          "who": "judge-mother",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.4
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "รั้ว",
+        "en": "fence"
+      },
+      {
+        "th": "สมุดพก",
+        "en": "report"
+      },
+      {
+        "th": "ชานม",
+        "en": "tea"
+      },
+      {
+        "th": "ความจริง",
+        "en": "truth"
+      },
+      {
+        "th": "ข้าว",
+        "en": "dinner"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "หมา",
+        "en": "dog"
+      },
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "แป๊บเดียว",
+        "en": "minute"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "not-lonely": {
+      "th": "คดีหมายเลขหนึ่งมีจำเลยสองคน",
+      "en": "There are two defendants in case number one"
+    },
+    "one-whole-egg": {
+      "th": "ลงโทษคนที่บอกว่าไม่ชอบไข่",
+      "en": "Sentence somebody who claims not to like eggs"
+    },
+    "just-passing": {
+      "th": "ศาลอยากฟังข้อใหม่ ที่เกี่ยวกับวันอาทิตย์",
+      "en": "The court would love a new one, about a Sunday"
+    },
+    "second-drawer": {
+      "th": "หนีงานบ้านให้ไม่สำเร็จ",
+      "en": "Fail to get out of a household chore"
+    },
+    "royalties": {
+      "th": "ขายทนายของตัวเอง",
+      "en": "Sell out your own lawyer"
+    },
+    "before-it-rang": {
+      "th": "กลับไปก่อน แต่อย่าปล่อยให้แบตเต็มเสียเปล่า",
+      "en": "Leave early if you must, but do not waste a full battery"
+    },
+    "blank-inch": {
+      "th": "บรรทัดสุดท้ายของม้วนเขียนว่าอะไร พูดซ้ำอีกครั้ง",
+      "en": "What was the last line of the scroll? Say it again"
+    },
+    "adjourned": {
+      "th": "แก้ตัวด้วยคำของคุณเอง สดๆ หน้าโต๊ะกินข้าว",
+      "en": "Make up a fresh one, in your own words, at the dinner table"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-summoned-rider-hero",
+    "line": {
+      "th": "ในถุงแกงที่ได้กลับมามีข้าวเกินมาสองกล่อง แปะที่อยู่ไว้ว่า \"ฝากส่งด้วย คนนี้ก็ยังไม่ได้กินข้าว\" ปลายทางเป็นปราสาท",
+      "en": "In the bag of curry you find two boxes too many, with an address: “Drop these off, please. He hasn’t eaten either.” It is a castle"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "sibling-pun",
+      "ask": {
+        "th": "แม่ถามว่าเมื่อวานทำไมไม่รับสาย ให้ตอบว่าไงดี คิดค่าจ้างชานมแก้วนึง",
+        "en": "Mum asks why you missed her call yesterday. What do I tell her? My fee is one milk tea."
+      },
+      "ideas": [
+        {
+          "th": "โทรศัพท์จมกองผ้า",
+          "en": "the phone drowned in laundry"
+        },
+        {
+          "th": "เข้าใจว่าเป็นเสียงนกหวีด",
+          "en": "I took it for a whistle"
+        },
+        {
+          "th": "กำลังรับสายอยู่แต่ไม่ได้พูด",
+          "en": "I did answer, I just said nothing"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

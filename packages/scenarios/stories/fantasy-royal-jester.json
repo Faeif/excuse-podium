@@ -1,0 +1,475 @@
+{
+  "id": "fantasy-royal-jester",
+  "genre": "fantasy",
+  "title": "ตัวตลกหลวงทำมงกุฎละลาย",
+  "hook": "มงกุฎราชาละลาย และมังกรบอกว่าคุณเป็นคนสั่ง",
+  "premise": "ตัวตลกหลวงขอมังกรอุ่นซุปให้ แต่มังกรอุ่นผิดใบ ตอนนี้ราชามีมงกุฎเป็นรูปแอ่งน้ำ และการพิจารณาคดีเริ่มแล้ว",
+  "you": {
+    "name": "ปิ๊ก",
+    "role": "ตัวตลกหลวง",
+    "goal": "รักษาหัวไว้บนบ่าจนถึงมื้อเย็น"
+  },
+  "cast": [
+    {
+      "id": "king",
+      "name": "ราชาอ้วนกลม",
+      "relation": "ราชา",
+      "want": "อยากให้คนเลิกกลัว",
+      "secret": "เกลียดมงกุฎนั้นเพราะมันหนัก",
+      "bond": 0,
+      "portrait": "cast.fantasy-throne.king.neutral"
+    },
+    {
+      "id": "dragon",
+      "name": "ซู่",
+      "relation": "มังกรอุ่นซุป",
+      "want": "อยากฟังเรื่องโกหกที่ห่วยที่สุดในโลก",
+      "secret": "กินคำโกหกเป็นอาหาร",
+      "bond": 1
+    },
+    {
+      "id": "vizier",
+      "name": "เสนาบดีเส้นตรง",
+      "relation": "เสนาบดี",
+      "want": "อยากได้บัลลังก์",
+      "secret": "เป็นคนสลับหม้อซุปกับกล่องมงกุฎ",
+      "bond": -2
+    }
+  ],
+  "places": [
+    {
+      "id": "throne",
+      "name": "ท้องพระโรง",
+      "backdrop": "backdrop.fantasy-throne"
+    },
+    {
+      "id": "tavern",
+      "name": "โรงเตี๊ยมใต้วัง",
+      "backdrop": "backdrop.fantasy-tavern"
+    }
+  ],
+  "clues": [
+    {
+      "id": "label",
+      "text": "ป้ายคำว่าซุป ถูกย้ายมาแปะบนกล่องมงกุฎ"
+    },
+    {
+      "id": "heavy",
+      "text": "รอยแดงบนหน้าผากราชาจากมงกุฎ"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "throne",
+      "lines": [
+        {
+          "who": "vizier",
+          "say": "จำเลยทำลายสมบัติแผ่นดิน โทษคือตัดหัว"
+        },
+        {
+          "who": "dragon",
+          "say": "ข้าแค่อุ่นซุปตามสั่ง"
+        },
+        {
+          "who": "king",
+          "say": "พูดมาเถอะ ปิ๊ก ก่อนที่มันจะไหลลงพื้น",
+          "pose": "facepalm-done"
+        }
+      ],
+      "next": "first"
+    },
+    {
+      "id": "first",
+      "kind": "speak",
+      "to": "king",
+      "prompt": "อธิบายต่อหน้าราชาว่าทำไมมงกุฎถึงละลาย",
+      "believed": {
+        "effect": {
+          "bond": {
+            "king": 2
+          }
+        },
+        "next": "king-nods"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "dragon": 3
+          }
+        },
+        "next": "dragon-eats"
+      }
+    },
+    {
+      "id": "king-nods",
+      "kind": "scene",
+      "place": "throne",
+      "lines": [
+        {
+          "who": "king",
+          "say": "ฟังมีเหตุผล พักการพิจารณาหนึ่งชั่วโมง"
+        },
+        {
+          "say": "ราชาเผลอนวดหน้าผากตัวเอง"
+        }
+      ],
+      "next": "recess"
+    },
+    {
+      "id": "dragon-eats",
+      "kind": "scene",
+      "place": "throne",
+      "lines": [
+        {
+          "who": "king",
+          "say": "ไม่เชื่อเลยสักคำ"
+        },
+        {
+          "who": "dragon",
+          "say": "อร่อยมาก โกหกห่วยขนาดนี้ข้าไม่ได้กินมาร้อยปี",
+          "pose": "roast-laugh"
+        },
+        {
+          "say": "มังกรเรอเป็นวงแหวนไฟ ศาลต้องพักเพราะผ้าม่านไหม้"
+        }
+      ],
+      "next": "recess"
+    },
+    {
+      "id": "recess",
+      "kind": "choice",
+      "prompt": "มีเวลาหนึ่งชั่วโมง",
+      "options": [
+        {
+          "label": "ไปดูครัวที่เกิดเหตุ",
+          "effect": {
+            "clue": "label"
+          },
+          "next": "kitchen"
+        },
+        {
+          "label": "พามังกรไปโรงเตี๊ยม",
+          "next": "drink"
+        },
+        {
+          "label": "เข้าเฝ้าราชาเป็นการส่วนตัว",
+          "next": "audience"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "kind": "scene",
+      "place": "tavern",
+      "lines": [
+        {
+          "say": "กล่องมงกุฎมีป้ายเขียนว่าซุป กาวยังเปียก"
+        },
+        {
+          "who": "vizier",
+          "say": "หาอะไรอยู่หรือ เจ้าตัวตลก"
+        }
+      ],
+      "next": "vizier-meets"
+    },
+    {
+      "id": "vizier-meets",
+      "kind": "speak",
+      "to": "vizier",
+      "prompt": "โกหกเสนาบดีว่ามาทำอะไรในครัว",
+      "believed": {
+        "effect": {
+          "bond": {
+            "vizier": 3
+          }
+        },
+        "next": "vizier-buys"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "vizier": -2
+          }
+        },
+        "next": "vizier-knows"
+      }
+    },
+    {
+      "id": "vizier-buys",
+      "kind": "scene",
+      "place": "tavern",
+      "lines": [
+        {
+          "who": "vizier",
+          "say": "โง่กว่าที่คิด ดีแล้ว มาทำงานให้ข้าสิ"
+        }
+      ],
+      "effect": {
+        "flag": "offer"
+      },
+      "next": "verdict"
+    },
+    {
+      "id": "vizier-knows",
+      "kind": "scene",
+      "place": "tavern",
+      "lines": [
+        {
+          "who": "vizier",
+          "say": "หัวเจ้าจะไปอยู่บนชั้นหนังสือข้า ระหว่างแจกันสองใบ"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "drink",
+      "kind": "scene",
+      "place": "tavern",
+      "lines": [
+        {
+          "who": "dragon",
+          "say": "เล่าเรื่องโกหกให้ข้าฟังสิ ยิ่งไม่น่าเชื่อ ยิ่งอิ่ม"
+        }
+      ],
+      "next": "drink-say"
+    },
+    {
+      "id": "drink-say",
+      "kind": "speak",
+      "to": "dragon",
+      "prompt": "โกหกให้ห่วยที่สุดเท่าที่ทำได้ ถ้าเขาเชื่อถือว่าพลาด",
+      "believed": {
+        "effect": {
+          "bond": {
+            "dragon": -2
+          }
+        },
+        "next": "dragon-hungry"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "dragon": 3
+          }
+        },
+        "next": "dragon-full"
+      }
+    },
+    {
+      "id": "dragon-hungry",
+      "kind": "scene",
+      "place": "tavern",
+      "lines": [
+        {
+          "who": "dragon",
+          "say": "น่าเชื่อมาก จืดสนิท ข้ากลับละ"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "dragon-full",
+      "kind": "scene",
+      "place": "tavern",
+      "lines": [
+        {
+          "who": "dragon",
+          "say": "พอแล้ว ข้าจุก ข้าเป็นหนี้เจ้าหนึ่งมื้อ",
+          "pose": "roast-laugh"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "audience",
+      "kind": "scene",
+      "place": "throne",
+      "lines": [
+        {
+          "say": "ราชานั่งเท้าเปล่า ไม่มีมงกุฎ มีรอยแดงเป็นวงที่หน้าผาก"
+        },
+        {
+          "who": "king",
+          "say": "คอข้าไม่ปวดเป็นวันแรกในรอบสิบปี"
+        }
+      ],
+      "effect": {
+        "clue": "heavy"
+      },
+      "next": "audience-say"
+    },
+    {
+      "id": "audience-say",
+      "kind": "speak",
+      "to": "king",
+      "prompt": "พูดให้ราชากล้าบอกว่าจริงๆ แล้วอยากได้อะไร",
+      "believed": {
+        "effect": {
+          "bond": {
+            "king": 3
+          }
+        },
+        "next": "king-yes"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "king": -2
+          }
+        },
+        "next": "king-no"
+      }
+    },
+    {
+      "id": "king-yes",
+      "kind": "scene",
+      "place": "throne",
+      "lines": [
+        {
+          "who": "king",
+          "say": "ข้าอยากนอนกลางวัน โดยไม่มีอะไรทับหัว"
+        },
+        {
+          "say": "นี่คือความลับที่หนักที่สุดในอาณาจักร"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "king-no",
+      "kind": "scene",
+      "place": "throne",
+      "lines": [
+        {
+          "who": "king",
+          "say": "ราชาไม่บ่นเรื่องหนัก ออกไปได้แล้ว"
+        },
+        {
+          "say": "เขาเอามือปิดรอยแดงบนหน้าผาก"
+        }
+      ],
+      "next": "verdict"
+    },
+    {
+      "id": "verdict",
+      "kind": "choice",
+      "prompt": "ศาลเปิดอีกครั้ง เสนาบดียกดาบขึ้น",
+      "options": [
+        {
+          "label": "ชูป้ายซุปที่ถูกย้าย",
+          "needs": {
+            "clue": "label"
+          },
+          "next": "expose"
+        },
+        {
+          "label": "ถามราชาว่ามงกุฎหนักไหม",
+          "needs": {
+            "clue": "heavy",
+            "bond": {
+              "who": "king",
+              "min": 1
+            }
+          },
+          "next": "end-hat"
+        },
+        {
+          "label": "รับข้อเสนอของเสนาบดี",
+          "needs": {
+            "flag": "offer"
+          },
+          "next": "end-puppet"
+        },
+        {
+          "label": "โกหกครั้งสุดท้ายให้สุดชีวิต",
+          "next": "last-lie"
+        }
+      ]
+    },
+    {
+      "id": "expose",
+      "kind": "speak",
+      "to": "king",
+      "prompt": "ชี้ตัวคนร้ายต่อหน้าทั้งศาล",
+      "believed": {
+        "next": "end-justice"
+      },
+      "doubted": {
+        "next": "g-saved"
+      }
+    },
+    {
+      "id": "last-lie",
+      "kind": "speak",
+      "to": "king",
+      "prompt": "โกหกครั้งสุดท้าย จะเนียนให้ราชาเชื่อ หรือห่วยให้มังกรอิ่มก็ได้",
+      "believed": {
+        "next": "end-prophet"
+      },
+      "doubted": {
+        "next": "g-saved"
+      }
+    },
+    {
+      "id": "g-saved",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "dragon",
+              "min": 4
+            }
+          },
+          "next": "end-dragon"
+        }
+      ],
+      "otherwise": "end-shelf"
+    },
+    {
+      "id": "end-justice",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ซุปแห่งความยุติธรรม",
+      "text": "เสนาบดีถูกสั่งให้อุ่นซุปด้วยมือเปล่าทุกมื้อ ปิ๊กได้นั่งโต๊ะเดียวกับราชา"
+    },
+    {
+      "id": "end-hat",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "หมวกนอนหลวง",
+      "text": "ราชาประกาศให้หมวกนอนเป็นมงกุฎองค์ใหม่ ทั้งอาณาจักรหลับสบายขึ้นมาก"
+    },
+    {
+      "id": "end-prophet",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "คำทำนายแอ่งทอง",
+      "text": "ราชาเชื่อว่ามงกุฎละลายคือลางดี ตอนนี้ปิ๊กเป็นผู้พยากรณ์หลวง และต้องโกหกต่อไปทุกวันจันทร์"
+    },
+    {
+      "id": "end-dragon",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "อาหารส่วนตัว",
+      "text": "มังกรคาบปิ๊กบินออกไปทางหน้าต่าง ปิ๊กปลอดภัย แค่ต้องเล่าเรื่องโกหกวันละสามมื้อ"
+    },
+    {
+      "id": "end-puppet",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "ตัวตลกของเสนาบดี",
+      "text": "ปิ๊กรอด อาณาจักรไม่รอด ทุกมุกตลกต้องผ่านการอนุมัติล่วงหน้าเจ็ดวัน"
+    },
+    {
+      "id": "end-shelf",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "ระหว่างแจกันสองใบ",
+      "text": "หัวของปิ๊กอยู่บนชั้นหนังสือ แต่ยังพูดได้ และเสนาบดีไม่ได้นอนอีกเลย"
+    }
+  ]
+}

@@ -1,0 +1,3347 @@
+{
+  "title": {
+    "th": "คดีทุเรียนทองคำ: ขอคัดค้านค่ะ ศาลขา!",
+    "en": "The Golden Durian Trial: Objection, Your Honour!"
+  },
+  "tagline": {
+    "th": "ทั้งห้องมีคนรู้ความจริงคนเดียว และไม่มีใครยอมให้เขาพูด",
+    "en": "One man in this court knows the truth, and nobody will let him speak"
+  },
+  "synopsis": {
+    "th": "ทุเรียนแสนห้าหายคาแท่นประกวด เหลือแต่เปลือก ลายนิ้วมือคุณครบสิบบนมีด เมล็ดสามเม็ดในกระเป๋าเสื้อคุณ แล้วทำไมผู้เสียหายถึงเอาข้าวเที่ยงมาให้คุณกิน",
+    "en": "A 150,000-baht durian is gone. Your ten fingerprints are on the knife, three seeds are in your pocket. So why is the victim bringing you lunch?"
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "prosecutor-suea",
+      "name": {
+        "th": "อัยการเสือ ปากกาแดง",
+        "en": "Prosecutor Suea Redpen"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "ไม่เคยแพ้คดีผลไม้ ชี้นิ้วก่อนพูดเสมอ ขึ้นต้นว่า \"ขอให้ศาลบันทึกไว้\" ทุกครั้ง",
+        "en": "Has never lost a fruit case. Points first, speaks second, and always begins “Let the record show”"
+      },
+      "secret": {
+        "th": "แพ้ทุเรียนตั้งแต่เด็ก และเป็นคนโทรมาประมูลลูกนี้แสนห้า เพราะอยากชิมสักครั้งก่อนต้นจะตาย",
+        "en": "Allergic to durian since childhood. He is the secret phone bidder: he wanted one taste before the tree dies"
+      }
+    },
+    {
+      "id": "lawyer-namwan",
+      "name": {
+        "th": "ทนายน้ำหวาน",
+        "en": "Namwan, Attorney (New)"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "สอบผ่านเมื่อวาน คัดค้านก่อน คิดเหตุผลทีหลัง ถือแก้วชานมเข้าศาลแก้ตื่นเต้น",
+        "en": "Passed the bar yesterday. Objects first, thinks of a reason later. Brought bubble tea into court for her nerves"
+      },
+      "secret": {
+        "th": "คดีแรกในชีวิต และเชื่อว่าคุณไม่ได้ทำ ทั้งที่ไม่มีเหตุผลเลย",
+        "en": "Her first case ever, and she believes you, for no reason at all"
+      }
+    },
+    {
+      "id": "reporter-kaewta",
+      "name": {
+        "th": "แก้วตา ข่าวศาล",
+        "en": "Kaewta, Court Live"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ไลฟ์สดจากแถวหลัง กระซิบเหมือนพากย์มวย ใช้คำว่า \"ช็อก\" แทนเครื่องหมายวรรคตอน",
+        "en": "Streams from the back row in a ringside whisper. Uses “SHOCK” as punctuation"
+      },
+      "secret": {
+        "th": "มีคลิปตอนตีห้า ฟังมาสิบรอบ และยังไม่กล้าโพสต์",
+        "en": "Has a clip from 5 AM. Has listened to it ten times and cannot bring herself to post it"
+      }
+    },
+    {
+      "id": "uncle-sawang",
+      "name": {
+        "th": "ลุงสว่าง เจ้าของสวน",
+        "en": "Uncle Sawang, the Grower"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "ผู้เสียหายอายุ 71 คิดเลขด้วยลูกคิด ใจดีจนน่าสงสัย พยายามจะพูดอะไรสักอย่างมาตั้งแต่เก้าโมง",
+        "en": "The victim, 71. Does sums on an abacus. Suspiciously kind. Has been trying to say something since nine o’clock"
+      },
+      "secret": {
+        "th": "ผ่าทุเรียนเอง เพราะสัญญากับมะลิไว้ว่าลูกสุดท้ายจะไม่ขาย",
+        "en": "Cut the durian himself: he promised Mali that the last one would never be sold"
+      }
+    },
+    {
+      "id": "luang-pho",
+      "name": {
+        "th": "หลวงพ่อ",
+        "en": "Luang Pho"
+      },
+      "portrait": "character.monk",
+      "about": {
+        "th": "ตอบเท่าที่ถาม ถามเท่าไหนตอบเท่านั้น ไม่เคยพูดเกินความจริงสักคำ",
+        "en": "Answers exactly what he is asked. Not one word more, and never a false one"
+      },
+      "secret": {
+        "th": "รู้คำตอบทั้งหมด รอแค่ให้มีคนถามถูก",
+        "en": "Knows the whole answer and is waiting for the right question"
+      }
+    },
+    {
+      "id": "judge",
+      "name": {
+        "th": "ท่านผู้พิพากษา",
+        "en": "Her Honour"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "พูดน้อย บันทึกทุกอย่าง ยังไม่ได้กินข้าวเช้า",
+        "en": "Says little, records everything, has not had breakfast"
+      },
+      "secret": {
+        "th": "นับไว้ว่าลุงสว่างลุกขึ้นกี่รอบ",
+        "en": "Has been counting how often Uncle Sawang stands up"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "bench",
+      "label": {
+        "th": "ศาลเชื่อ",
+        "en": "The court believes you"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อพูดด้วยหลักฐาน ไม่ใช่เสียงดัง",
+        "en": "Rises when you argue from the evidence"
+      }
+    },
+    {
+      "id": "buzz",
+      "label": {
+        "th": "คนดูไลฟ์",
+        "en": "Live viewers"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อพูดเหมือนอยู่หน้ากล้อง",
+        "en": "Rises when you play to the camera"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "opening",
+      "name": {
+        "th": "ศาลจังหวัด เก้าโมงเช้า",
+        "en": "Provincial court, nine sharp"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "พัดลมศาลเปิดเบอร์แรงสุด กลิ่นทุเรียนก็ยังชนะ",
+            "en": "Every fan in the courtroom is on full. The durian is still winning."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back"
+              },
+              {
+                "who": "prosecutor-suea",
+                "spot": "left"
+              },
+              {
+                "who": "uncle-sawang",
+                "spot": "far-right"
+              }
+            ],
+            "card": {
+              "th": "คดีทุเรียนหมอนทอง · ราคา 150,000 บาท",
+              "en": "The Golden Pillow durian · 150,000 baht"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอให้ศาลบันทึกไว้! นี่ไม่ใช่การปอกผลไม้ นี่คือการพรากทุเรียนไปจากประชาชน!",
+            "en": "Let the record show! This was no peeling of fruit. This was a durian torn from the bosom of the people!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "shots": ["manga"],
+            "voice": {
+              "tone": "dramatic"
+            },
+            "moves": [
+              {
+                "who": "prosecutor-suea",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 20,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 4,
+                    "y": 0,
+                    "size": 108
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บันทึกแล้วค่ะ ไม่ต้องตะโกน ทุเรียนไม่ได้หูตึง",
+            "en": "Recorded. No need to shout. The durian was not deaf."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คัดค้านค่ะ!",
+            "en": "Objection!"
+          },
+          "who": "lawyer-namwan",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "lawyer-namwan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค้านเรื่องอะไรคะ",
+            "en": "To what?"
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ขอเวลาห้าวินาทีค่ะ",
+            "en": "...May I have five seconds?"
+          },
+          "who": "lawyer-namwan",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นยืน) ท่านครับ คือลุง—",
+            "en": "(stands up) Your Honour, it’s about me, I—"
+          },
+          "who": "uncle-sawang",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            },
+            "moves": [
+              {
+                "who": "uncle-sawang",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 14,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้เสียหายเชิญนั่งพักครับ! ท่านเจ็บช้ำมาพอแล้ว",
+            "en": "Let the victim rest! He has suffered enough!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านผู้พิพากษาเปิดสมุด \"จำเลยจะให้การว่ายังไงคะ\"",
+          "en": "Her Honour opens her book. “How does the accused plead?”"
+        },
+        "options": [
+          {
+            "id": "not-guilty",
+            "label": {
+              "th": "ปฏิเสธทุกข้อหา รวมข้อหาที่ยังนึกไม่ออกด้วย",
+              "en": "Not guilty, including of anything you think of later"
+            },
+            "next": "exhibits",
+            "reply": {
+              "say": {
+                "th": "ขยันดี ศาลชอบคนทำงานล่วงหน้า",
+                "en": "Thorough. I like a person who works ahead."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 1,
+              "buzz": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fell-asleep",
+            "label": {
+              "th": "ฉันเฝ้ามันทั้งคืนเลยนะ... ยกเว้นช่วงที่หลับ",
+              "en": "I guarded it all night... apart from the part where I slept"
+            },
+            "next": "exhibits",
+            "reply": {
+              "say": {
+                "th": "หลับสนิทเลยละครับท่าน",
+                "en": "Slept like a log, Your Honour."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "it-left",
+            "label": {
+              "th": "ทุเรียนมันสุกเต็มที่แล้ว มันก็มีชีวิตของมัน",
+              "en": "It was fully ripe. It was old enough to leave home"
+            },
+            "next": "exhibits",
+            "reply": {
+              "say": {
+                "th": "(กระซิบใส่มือถือ) ช็อกค่ะ! จำเลยอ้างว่าทุเรียนบรรลุนิติภาวะ!",
+                "en": "(whispering to her phone) SHOCK! The accused says the durian was of age!"
+              },
+              "who": "reporter-kaewta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "judge",
+          "believed": {
+            "next": "exhibits",
+            "reply": {
+              "say": {
+                "th": "ฟังดูแปลก แต่คนโกหกมักจะแต่งได้ดีกว่านี้",
+                "en": "Odd. But liars usually do better than that."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            }
+          },
+          "doubted": {
+            "next": "exhibits",
+            "reply": {
+              "say": {
+                "th": "บันทึกว่า จำเลยพูด ศาลถอนหายใจ",
+                "en": "Record: the accused spoke. The court sighed."
+              },
+              "who": "judge",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "bench": -1,
+              "buzz": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "exhibits",
+      "name": {
+        "th": "โต๊ะหลักฐาน",
+        "en": "The evidence table"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "หลักฐานชิ้นที่หนึ่ง! มีดผ่าทุเรียน ลายนิ้วมือจำเลย ครบสิบนิ้ว!",
+            "en": "Exhibit one! The durian knife. The accused’s fingerprints. All ten!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "bars"
+              }
+            ],
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back"
+              },
+              {
+                "who": "lawyer-namwan",
+                "spot": "right"
+              },
+              {
+                "who": "prosecutor-suea",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คัดค้านค่ะ! สิบนิ้วแปลว่าใช้สองมือ แปลว่า... จับมีดถูกหลักความปลอดภัยค่ะ",
+            "en": "Objection! Ten fingers means both hands, which means... my client respects knife safety!"
+          },
+          "who": "lawyer-namwan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทนายนั่งก่อนค่ะ ช่วยลูกความด้วยการนั่ง",
+            "en": "Counsel, sit. Help your client by sitting."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทนายเปิดกฎหมายกลับหัวอยู่ค่ะ ทั้งศาลเห็นหมด ไม่มีใครกล้าบอก",
+            "en": "Her law book is upside down. The whole court can see it. Nobody dares to tell her."
+          },
+          "who": "reporter-kaewta",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "giggle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลักฐานชิ้นที่สอง! เมล็ดทุเรียนสามเม็ด ในกระเป๋าเสื้อจำเลย!",
+            "en": "Exhibit two! Three durian seeds, in the shirt pocket of the accused!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "shocked-rage",
+          "stage": {
+            "show": "prop.evidence-bag",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "push"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กระเป๋าใบนั้นติดกระดุมเรียบร้อย แปลกดี คุณไม่เคยติดกระดุมกระเป๋าใบนั้นเลย",
+            "en": "The pocket had been neatly buttoned. Funny. You have never once buttoned that pocket."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช็อกค่ะ! เสื้อจำเลยมีกระเป๋า!",
+            "en": "SHOCK! The accused has a POCKET!"
+          },
+          "who": "reporter-kaewta",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "stand": [
+              {
+                "who": "prosecutor-suea",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อัยการเสือชูถุงเมล็ดขึ้นสูง ทั้งห้องรอฟังว่ามันมาอยู่กับคุณได้ยังไง",
+          "en": "Suea holds the bag up high. The whole room waits to hear how the seeds got to you."
+        },
+        "options": [
+          {
+            "id": "ask-squirrel",
+            "label": {
+              "th": "ถามกระรอกสิ ตัวนั้นอยู่ในเต็นท์ทั้งคืน ไม่ได้หลับด้วย",
+              "en": "Ask the squirrel. It was in that tent all night, and it stayed awake"
+            },
+            "next": "squirrel",
+            "reply": {
+              "say": {
+                "th": "ศาลเคยฟังพยานแย่กว่ากระรอก เบิกตัวค่ะ",
+                "en": "I have heard worse witnesses. Bring the squirrel."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-monk",
+            "label": {
+              "th": "ตื่นมาก็มีแล้ว ตอนนั้นมีแต่หลวงพ่อเดินบิณฑบาตผ่าน",
+              "en": "They were there when I woke. The only one about was Luang Pho, on his alms round"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "ดี! พระท่านไม่โกหก! จบแน่จำเลย!",
+                "en": "Excellent! A monk does not lie! You are finished!"
+              },
+              "who": "prosecutor-suea",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "charm",
+            "label": {
+              "th": "ของขลัง คนเฝ้ายามสายสวนเขาพกกันทุกคน ไปถามวัดดูได้",
+              "en": "It’s a charm. All orchard guards carry one. Ask the temple"
+            },
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "ได้ค่ะ ศาลถามวัด",
+                "en": "Very well. I shall ask the temple."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "judge",
+          "believed": {
+            "next": "monk",
+            "reply": {
+              "say": {
+                "th": "มีเหตุผล ขอฟังคนที่เดินผ่านตอนเช้ามืด",
+                "en": "Reasonable. Let us hear whoever walked past at dawn."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            }
+          },
+          "doubted": {
+            "next": "squirrel",
+            "reply": {
+              "say": {
+                "th": "ศาลขอฟังใครก็ได้ที่ไม่ใช่จำเลย เอากระรอกมา",
+                "en": "I would like to hear anybody else. Fetch the squirrel."
+              },
+              "who": "judge",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "buzz": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "husk",
+          "asset": "prop.durian",
+          "name": {
+            "th": "เปลือกทุเรียน",
+            "en": "The durian"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ผ่าตามรอยพูพอดีทุกเส้น ไม่ฉีกเลยสักพู แล้วประกบกลับเหมือนยังเต็มลูก คนไม่เคยทำสวนทำแบบนี้ไม่ได้",
+            "en": "Opened exactly along every seam and set back together, as if it were still whole. Nobody does that without years in an orchard"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "seed-bag",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ถุงเมล็ด",
+            "en": "The seeds"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เมล็ดสามเม็ด ล้างสะอาด เช็ดแห้ง เลือกมาแต่เม็ดอวบ",
+            "en": "Three seeds, washed, dried, and only the plump ones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "squirrel",
+      "name": {
+        "th": "พยานปากที่หนึ่ง: กระรอก",
+        "en": "First witness: a squirrel"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ้าหน้าที่ยกกรงเข้ามา พยานหนักสองขีด ยกสองมือสาบานตน ซึ่งมากกว่าที่กฎหมายกำหนด",
+            "en": "A cage is carried in. The witness weighs two hundred grams and raises both paws, which is one more than the oath requires."
+          },
+          "stage": {
+            "cut": "wipe",
+            "shots": ["rise"],
+            "ms": 4300,
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back"
+              },
+              {
+                "who": "prosecutor-suea",
+                "spot": "left"
+              },
+              {
+                "who": "uncle-sawang",
+                "spot": "far-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนตีห้าพยานอยู่ที่ไหน! ตอบ!",
+            "en": "Where were you at five in the morning? Answer me!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "shots": ["manga"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระรอกไม่ตอบ แต่มองกระเป๋าสูทอัยการ ในนั้นมีถั่ว",
+            "en": "The squirrel does not answer. It is looking at the prosecutor’s jacket. There are peanuts in there."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คัดค้านค่ะ! อัยการข่มขู่พยาน พยานตัวเท่านี้เองค่ะ!",
+            "en": "Objection! He is bullying the witness! Look how small the witness is!"
+          },
+          "who": "lawyer-namwan",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "anger"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับคำคัดค้าน",
+            "en": "Sustained."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...จริงเหรอคะ",
+            "en": "...Really?"
+          },
+          "who": "lawyer-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรงเปิด พยานกระโดดข้ามอัยการ ข้ามคุณ ไปนั่งบนไหล่ลุงสว่าง แล้วล้วงกระเป๋าผ้ากันเปื้อนอย่างรู้ทาง",
+            "en": "The cage opens. The witness leaps over the prosecutor, over you, lands on Uncle Sawang’s shoulder, and reaches into his apron as if it lived there."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้น) คือเรื่องนี้ลุงอยากจะ—",
+            "en": "(rising) About that, I should really—"
+          },
+          "who": "uncle-sawang",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "\"เชิญนั่งครับ! ผู้เสียหายกำลังโดนพยานล้วง!\" อัยการตะโกน ถึงตาคุณซักพยาน",
+          "en": "“Sit down, sir! The witness is robbing you!” cries Suea. Your turn to question it."
+        },
+        "options": [
+          {
+            "id": "blink",
+            "label": {
+              "th": "ถ้าฉันบริสุทธิ์ กะพริบตาหนึ่งที",
+              "en": "If I’m innocent, blink once"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "กะพริบค่ะ!! คนดูสามหมื่นแล้ว มีคนขอเบอร์กระรอก!",
+                "en": "IT BLINKED! Thirty thousand watching! Somebody wants its number!"
+              },
+              "who": "reporter-kaewta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "not-touch",
+            "label": {
+              "th": "ดูสิ มันไม่แตะเปลือกเลย มันรู้ว่าของใคร",
+              "en": "Look, it won’t touch the husk. It knows whose that is"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "บันทึก: กระรอกมีมารยาท",
+                "en": "Record: the squirrel has manners."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-him",
+            "label": {
+              "th": "มันเจอฉันทั้งคืน แต่มันไปหาลุง ทำไมล่ะ",
+              "en": "It had me all night, and it goes to him. Why?"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "มันคุ้นมือลุงน่ะ... บ้านมันอยู่บนต้นนั้น",
+                "en": "It knows my hand... It lives in that tree."
+              },
+              "who": "uncle-sawang",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "monk",
+      "name": {
+        "th": "พยานปากที่หนึ่ง: หลวงพ่อ",
+        "en": "First witness: Luang Pho"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งห้องพนมมือ หลวงพ่อนั่งลงเรียบร้อย พัดลมส่ายไปทางอื่นอย่างเกรงใจ",
+            "en": "The whole room puts its palms together. Luang Pho sits. Even the fan respectfully turns the other way."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 4000,
+            "stand": [
+              {
+                "who": "luang-pho",
+                "spot": "centre"
+              },
+              {
+                "who": "prosecutor-suea",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อเช้ามืด หลวงพ่อเห็นคนร้ายไหมครับ!",
+            "en": "At dawn this morning, venerable sir, did you see the criminal?"
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เห็นหรอกโยม",
+            "en": "I did not."
+          },
+          "who": "luang-pho",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเห็นอะไรครับ",
+            "en": "What did you see, then?"
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นคนใส่บาตร",
+            "en": "Somebody giving alms."
+          },
+          "who": "luang-pho",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่... อะไรครับ",
+            "en": "Giving... what, exactly?"
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าวสวย ไข่ต้ม แล้วก็ทุเรียนหนึ่งพู",
+            "en": "Rice. A boiled egg. And one lobe of durian."
+          },
+          "who": "luang-pho",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช็อก! ช็อกค่ะ! ช็อกกำลังสอง!",
+            "en": "SHOCK! SHOCK! Shock squared!"
+          },
+          "who": "reporter-kaewta",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "stand": [
+              {
+                "who": "reporter-kaewta",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลวงพ่อตอบเท่าที่ถาม คุณถามได้หนึ่งข้อ",
+          "en": "Luang Pho answers what he is asked. You have one question."
+        },
+        "options": [
+          {
+            "id": "whose-hand",
+            "label": {
+              "th": "ท่านเห็นหน้าคนใส่บาตรไหม",
+              "en": "Did you see the giver’s face?"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "รับบาตร อาตมามองแต่บาตร เห็นแค่มือ... มือนั้นสั่น มีดินอยู่ในซอกเล็บ",
+                "en": "I look at the bowl, not the face. I saw a hand... It shook. There was soil under the nails."
+              },
+              "who": "luang-pho",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "for-whom",
+            "label": {
+              "th": "เขาอุทิศส่วนกุศลให้ใคร",
+              "en": "Who was the merit for?"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปครู่หนึ่ง) ...ให้คนชื่อมะลิ",
+                "en": "(a pause) ...For somebody named Mali."
+              },
+              "who": "luang-pho",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "was-it-sweet",
+            "label": {
+              "th": "เขาพูดอะไรกับท่านบ้าง",
+              "en": "Did they say anything to you?"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "พูดคำเดียว ว่าปีนี้หวาน",
+                "en": "One thing. That it was sweet this year."
+              },
+              "who": "luang-pho",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lunch",
+      "name": {
+        "th": "โรงอาหารศาล เที่ยงตรง",
+        "en": "The court canteen, noon"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้เสียหายในคดี เดินถือข้าวเหนียวหมูปิ้งมาวางตรงหน้าจำเลย แล้วแกะห่อให้ด้วย",
+            "en": "The victim comes across the canteen with sticky rice and grilled pork, puts it down in front of the accused, and unwraps it."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pull"],
+            "ms": 4300
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้เสียหายเลี้ยงข้าวจำเลย... แบบนี้ผิดกฎหมายไหมคะ",
+            "en": "The victim buying lunch for the accused... Is that legal?"
+          },
+          "who": "lawyer-namwan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "who": "lawyer-namwan",
+          "say": {
+            "th": "ก่อนเข้าห้องพิจารณายังยืนยันว่า \"{lie}\" แต่อัยการเสือเก็บหลักฐานครบจนถึงหนามทุเรียนแล้ว!",
+            "en": "Earlier you swore \"{lie}\", while Prosecutor Suea even tagged a single durian thorn!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินก่อน ค่อยผิด (ยื่นให้ด้วยมือซ้าย) โทษทีนะ ลุงถนัดซ้าย แม่ตีมือตั้งแต่เด็กก็ไม่หาย",
+            "en": "Eat first, break the law after. (holds it out in his left hand) Pardon the left. My mother smacked it for years and it never learned."
+          },
+          "who": "uncle-sawang",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุเรียนนี่ต้องเคาะ โปร่งๆ แปลว่าพร้อม ทึบๆ แปลว่ายัง อย่าไปเร่งเขา เมียลุงว่าเหมือนเคาะประตูห้องน้ำ",
+            "en": "A durian, you knock. Hollow means ready. Dull means not yet, so don’t rush it. My wife said it’s like a bathroom door."
+          },
+          "who": "uncle-sawang",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วปลูกจากเมล็ด นานไหมคะ กว่าจะได้กิน",
+            "en": "And from a seed, how long till you can eat one?"
+          },
+          "who": "lawyer-namwan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดปี (ดีดลูกคิด) ลุงเจ็ดสิบเอ็ด บวกแปด... (หยุดมือ) เอ้อ ไม่ต้องรวมหรอกเนอะ",
+            "en": "Eight years. (clicks his abacus) I’m seventy-one, and eight is... (his hand stops) Ah. No need to add that up, eh?"
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงสว่างมองกระเป๋าเสื้อคุณแวบหนึ่ง แล้วรีบมองหมูปิ้ง",
+          "en": "Uncle Sawang glances at your shirt pocket, then quickly at the pork."
+        },
+        "options": [
+          {
+            "id": "angry",
+            "label": {
+              "th": "ลุงไม่โกรธฉันเหรอ ทุเรียนลุงทั้งลูกเลยนะ",
+              "en": "Aren’t you angry with me? That was your whole durian"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "จะโกรธได้ไง คนเฝ้ายามหลับยิ้มขนาดนั้น",
+                "en": "How could I be? I never saw a night guard smile like that asleep."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "teach-me",
+            "label": {
+              "th": "สอนเคาะอีกทีสิ เผื่อติดคุกจะได้เคาะกำแพงถูก",
+              "en": "Show me the knock again. I may need it on a prison wall"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "กำแพงคุกมันทึบ แปลว่ายัง อย่าเพิ่งไปนะ",
+                "en": "Prison walls sound dull. That means not yet. Don’t you go there."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "stood-up",
+            "label": {
+              "th": "เมื่อเช้าลุงลุกขึ้นหลายรอบแล้ว ลุงจะพูดอะไร",
+              "en": "You kept standing up this morning. What did you want to say?"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นทันที) คือ... เอ่อ... น้ำหมดพอดี เดี๋ยวลุงเติมให้",
+                "en": "(stands at once) It’s... well... your water’s empty. Let me fill that."
+              },
+              "who": "uncle-sawang",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "uncle-sawang",
+          "believed": {
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเบาๆ) มะลิคงชอบเธอนะ",
+                "en": "(laughs softly) Mali would have liked you."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 2
+            }
+          },
+          "doubted": {
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "กินเถอะ คนหิวพูดอะไรก็ฟังดูไม่จริงทั้งนั้น",
+                "en": "Eat. Nothing a hungry person says ever sounds true."
+              },
+              "who": "uncle-sawang",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปที่ลุงพกมา",
+            "en": "The photo he carries"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หนุ่มสาวคู่หนึ่ง ด้านหลังเขียนว่า \"ปีแรก ต้นสูงแค่เข่า ถ่ายไม่ติด แต่มากันสามคนนะ\"",
+            "en": "A young couple. On the back: “First year. The tree’s only knee-high and didn’t get in the picture. But there are three of us”"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "name": {
+        "th": "ห้องแล็บของศาล บ่ายโมง",
+        "en": "The court laboratory, 1 PM"
+      },
+      "backdrop": "backdrop.courtroom-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "ศาลย้ายมาห้องแล็บ เพราะห้องเดิมกลิ่นแรงขึ้นเรื่อยๆ ทั้งที่เปลือกอยู่ในถุงแล้ว",
+            "en": "We are moving to the lab. The smell in there keeps growing, though the husk has been bagged for hours."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปลือกขึ้นตาชั่ง ก่อนประกวดสี่กิโลสอง ตอนนี้เหลือสองกิโลเก้า",
+            "en": "The husk goes on the scales. Before the contest, 4.2 kilos. Now, 2.9."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "correct",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หายไปกิโลสาม ห้าพู หนึ่งคน ตีห้า... ไหวเหรอคะ",
+            "en": "One point three kilos. Five lobes. One person, at five in the morning... Is that possible?"
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหวค่ะ! ...หมายถึง ในทางทฤษฎีค่ะ",
+            "en": "Easily! ...In theory, I mean."
+          },
+          "who": "lawyer-namwan",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คลายปกเสื้อ) เรื่องน้ำหนัก... ผมว่าเราอย่าไปลงลึกเลยครับ",
+            "en": "(loosening his collar) The weight... Must we really go into the weight?"
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "at": 0.5
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมท่านอัยการเหงื่อออกคะ แอร์สิบเก้าองศา",
+            "en": "Why is the prosecutor sweating? It’s nineteen degrees in here."
+          },
+          "who": "reporter-kaewta",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อัยการปาดเหงื่อ แก้วตากำมือถือแน่น ลุงสว่างนั่งดูแต่มีด ใครกันแน่ที่คุณอยากคุยด้วย",
+          "en": "Suea mops his brow. Kaewta grips her phone. Uncle Sawang looks only at the knife. Whom do you go after?"
+        },
+        "options": [
+          {
+            "id": "left-hand",
+            "label": {
+              "th": "มีดเล่มนี้คนถนัดซ้ายใช้มาทั้งชีวิต ฉันถนัดขวานะ",
+              "en": "A left-hander has used this knife for a lifetime. I’m right-handed"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "(วางปากกา) ...ข้อนี้ศาลไม่ต้องให้ใครสะกดให้",
+                "en": "(puts down her pen) ...Now that is a sentence I can use."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["prints"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "weigh-him",
+            "label": {
+              "th": "งั้นชั่งอัยการด้วยสิ จะได้ยุติธรรม",
+              "en": "Then weigh the prosecutor too. Fair is fair"
+            },
+            "next": "mother",
+            "reply": {
+              "say": {
+                "th": "ผมใส่สูทอยู่! สูทมันหนัก!",
+                "en": "I am wearing a suit! Suits are heavy!"
+              },
+              "who": "prosecutor-suea",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "buzz": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "the-clip",
+            "label": {
+              "th": "แก้วตา เธอมีคลิปตอนตีห้าใช่ไหม แลกกับสัมภาษณ์พิเศษเอาไหม",
+              "en": "Kaewta, you’ve got something from 5 AM. Trade you an exclusive"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "...รู้ได้ไง (มองรอบตัว) มาข้างนอกค่ะ คนเดียวนะ",
+                "en": "...How did you know? (looks round) Outside. Just you."
+              },
+              "who": "reporter-kaewta",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "buzz": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "judge",
+          "believed": {
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "พักสิบนาที ใครมีอะไรจะบอกศาล ไปรวบรวมความกล้ามา",
+                "en": "Ten minutes. If anybody has something to tell me, go and find the courage."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            }
+          },
+          "doubted": {
+            "next": "mother",
+            "reply": {
+              "say": {
+                "th": "ฮ่า! ...ทำไมไลฟ์มันเด้งไม่หยุดครับ",
+                "en": "Ha! ...Why does that live stream keep pinging?"
+              },
+              "who": "prosecutor-suea",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "prints",
+          "asset": "prop.fingerprint-kit",
+          "name": {
+            "th": "ผลตรวจมีด",
+            "en": "Report on the knife"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ลายนิ้วมือสองชุด ชุดบนของคุณ ชุดล่างเป็นมือซ้าย เก่ากว่ามาก ด้ามไม้สึกเป็นรูปนิ้ว สลักคำว่า \"มะลิ\"",
+            "en": "Two sets of prints. On top, yours. Beneath, a left hand, far older. The wooden handle has worn to its shape. Carved in it: “Mali”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mother",
+      "name": {
+        "th": "พยานที่ไม่มีใครเรียก",
+        "en": "A witness nobody called"
+      },
+      "backdrop": "backdrop.courtroom-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านอัยการคะ มีคอมเมนต์จากผู้ใช้ชื่อ \"แม่เสือสุดสวย\" ค่ะ",
+            "en": "Sir, there’s a comment from a user called “Suea’s Gorgeous Mum”."
+          },
+          "who": "reporter-kaewta",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "cut": "none",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "\"เสือลูก แม่บอกกี่ครั้งแล้วว่าแพ้ทุเรียน เข้าใกล้เดี๋ยวผื่นขึ้น\"",
+            "en": "“Tiger cub, how often must Mummy say it? You’re ALLERGIC to durian. Remember the rash.”"
+          },
+          "who": "reporter-kaewta",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่! ผมทำงานอยู่!",
+            "en": "MUM! I’m WORKING!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "shots": ["manga"],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"แล้วเมื่อคืนโทรไปโอนแสนห้า ซื้ออะไรลูก\"",
+            "en": "“And what did you buy on the phone last night for a hundred and fifty thousand?”"
+          },
+          "who": "reporter-kaewta",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านอัยการคะ คนประมูลลึกลับทางโทรศัพท์... คือท่านเหรอคะ",
+            "en": "Counsel. The mystery bidder on the telephone... was you?"
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอให้ศาล... ไม่ต้องบันทึกไว้ครับ",
+            "en": "Let the record... not show."
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อัยการผู้ไม่เคยแพ้คดีผลไม้ ยืนกอดอกเหมือนเด็กโดนยึดขนม",
+          "en": "The man who never lost a fruit case stands there like a boy whose sweets were taken away."
+        },
+        "options": [
+          {
+            "id": "customer",
+            "label": {
+              "th": "คัดค้าน! อัยการเป็นลูกค้า!",
+              "en": "Objection! The prosecutor is a CUSTOMER!"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาซึม) ค้านสวยมากเลยค่ะลูกความ",
+                "en": "(tearing up) That was a beautiful objection."
+              },
+              "who": "lawyer-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-mum",
+            "label": {
+              "th": "ฝากถามคุณแม่หน่อย ผื่นขึ้นถึงไหน",
+              "en": "Ask his mother how far up the rash goes"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "\"ถึงหูจ้ะ\" คุณแม่ส่งรูปมาด้วยค่ะ!",
+                "en": "“Up to the ears, dear.” She’s sent a PICTURE!"
+              },
+              "who": "reporter-kaewta",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-taste",
+            "label": {
+              "th": "ไม่เป็นไรนะ ใครๆ ก็มีของที่อยากชิมสักครั้ง",
+              "en": "It’s all right. Everybody has one thing they’d like to taste just once"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "(เสียงเบาลง) ...ต้นนั้นมันจะตายแล้วครับ ผมเหลือโอกาสเดียว",
+                "en": "(quietly) ...That tree is dying. It was my only chance."
+              },
+              "who": "prosecutor-suea",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clip",
+      "name": {
+        "th": "ตีห้าเจ็ดนาที ในมือถือแก้วตา",
+        "en": "05:07, on Kaewta’s phone"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ภาพมืดจนเกือบมองไม่เห็น คุณนอนอ้าปากอยู่มุมจอ",
+            "en": "The picture is almost too dark to make out. In the corner of the frame, you, asleep with your mouth open."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["blur", "closer"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "05:07 น.",
+              "en": "05:07"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ภาพไม่เห็นหน้าใคร ฟังเสียงค่ะ",
+            "en": "You can’t see a face. Just listen."
+          },
+          "who": "reporter-kaewta",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงมีดกรีดเปลือก เบา ช้า ไม่ลังเลเลยสักที",
+            "en": "A knife going through husk. Soft, slow. It does not hesitate once."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 3600
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเสียงผู้ชายพูดเบาๆ ว่า \"ปีนี้หวานนะ\" ...เงียบไปนาน เหมือนรอให้ใครตอบ",
+            "en": "Then a man’s voice, low: “It’s sweet this year.” ...And a long silence, as if he were waiting for an answer."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก้วตานึกว่ามีสองคน ฟังมาสิบรอบแล้วค่ะ... มีคนเดียว",
+            "en": "I thought there were two of them. I’ve played it ten times... There’s only one."
+          },
+          "who": "reporter-kaewta",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนไป เงานั้นก้มลงมาที่คุณ หย่อนอะไรลงกระเป๋าเสื้อ แล้วติดกระดุมให้",
+            "en": "Before it leaves, the shadow bends over you, slips something into your pocket, and does up the button."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "ms": 4400
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "\"เปิดในศาลเลยไหมคะ คนดูสี่หมื่นนะ\" เป็นครั้งแรกที่เธอไม่พูดคำว่าช็อก",
+          "en": "“Shall I play it in court? There are forty thousand watching.” For the first time she has not said “shock”."
+        },
+        "options": [
+          {
+            "id": "keep-clip",
+            "label": {
+              "th": "อย่าเลย เสียงนั้นเขาไม่ได้พูดกับพวกเรา",
+              "en": "Don’t. That wasn’t said to us"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "(กดลบ ช้าๆ) ...คลิปอะไรคะ แก้วตาไม่มีคลิป",
+                "en": "(presses delete, slowly) ...What clip? I haven’t got a clip."
+              },
+              "who": "reporter-kaewta",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "play-it",
+            "label": {
+              "th": "เปิดเลย ฉันอยากกลับบ้านแล้ว",
+              "en": "Play it. I want to go home"
+            },
+            "next": "replay",
+            "reply": {
+              "say": {
+                "th": "เปิดแล้วค่ะ... แปลกจัง คอมเมนต์หยุดหมดเลย",
+                "en": "It’s on... Strange. Nobody’s typing anything."
+              },
+              "who": "reporter-kaewta",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "buzz": 4
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "replay",
+      "name": {
+        "th": "จำลองเหตุการณ์",
+        "en": "The reconstruction"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "จำลองเหตุการณ์ครับ! จำเลยเล่นเป็นตัวเอง นอนลงบนโต๊ะ อ้าปากด้วย!",
+            "en": "We shall reconstruct the crime! The accused will play the accused. On the table! Mouth open!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back"
+              },
+              {
+                "who": "prosecutor-suea",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            },
+            "card": {
+              "th": "15:10 น.",
+              "en": "15:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กางแขนกางขาเป็นหนาม) ดิฉันเป็นทุเรียนค่ะ! สุกแล้วค่ะ!",
+            "en": "(arms and legs out, like spikes) I’m the durian! I’m ripe!"
+          },
+          "who": "lawyer-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "lawyer-namwan",
+                "spot": "right"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังขาดคนร้ายค่ะ มีใครว่างไหม",
+            "en": "We are still short of a thief. Is anybody free?"
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นยืน) ลุงครับ... ลุงเอง",
+            "en": "(stands up) Me, Your Honour... It’s me."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-sawang",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้ำใจงามมากครับ! ผู้เสียหายอาสาเล่นเป็นคนร้ายให้!",
+            "en": "What a noble gesture! The victim offers to play the thief!"
+          },
+          "who": "prosecutor-suea",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงถอดรองเท้า เดินมาไม่มีเสียง ก้าวข้ามสายไฟที่ไม่มีอยู่ตรงนั้น ก้มลง แล้วติดกระดุมกระเป๋าให้คุณ ยังไม่มีใครบอกบทเขาเลย",
+            "en": "He slips off his shoes. He comes without a sound, steps over a cable that is not there, bends down, and does up your pocket button. Nobody has given him any directions yet."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "uncle-sawang",
+                "spot": "near"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช็อก... ลุงแสดงเก่งมากค่ะ (เสียงเบาลง) ...เก่งไปไหมคะ",
+            "en": "SHOCK... What an actor. (quietly) ...Isn’t he a bit too good?"
+          },
+          "who": "reporter-kaewta",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "reporter-kaewta",
+                "spot": "back-right"
+              },
+              {
+                "who": "lawyer-namwan",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งศาลปรบมือ มีคนเดียวที่ไม่ปรบ ท่านผู้พิพากษากำลังมองนิ้วที่ยังจับกระดุมคุณอยู่",
+          "en": "The whole court claps. One person does not. Her Honour is looking at the fingers that are still on your button."
+        },
+        "options": [
+          {
+            "id": "no-cable",
+            "label": {
+              "th": "(กระซิบ) ลุง... ตรงนั้นไม่มีสายไฟนะ",
+              "en": "(whispering) Uncle... there’s no cable there"
+            },
+            "next": "orchard",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) อ้าว... เมื่อคืนมันมี",
+                "en": "(whispering) Oh... There was one last night."
+              },
+              "who": "uncle-sawang",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "keep-snoring",
+            "label": {
+              "th": "คร่อก... ฟี้... (ฉันกำลังเข้าถึงบท)",
+              "en": "Zzz... Hnngh... (I’m in character)"
+            },
+            "next": "orchard",
+            "reply": {
+              "say": {
+                "th": "บันทึก: จำเลยหลับได้สมจริงที่สุดเท่าที่ศาลเคยเห็น... ไปดูสวนกันค่ะ",
+                "en": "Record: the most convincing sleep this court has seen... Let us go and look at that orchard."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "durian-line",
+            "label": {
+              "th": "ขอถามทุเรียนหน่อย ตอนโดนผ่าเจ็บไหม",
+              "en": "A question for the durian. Did it hurt?"
+            },
+            "next": "orchard",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นนั่ง) ไม่ค่ะ... เขามือเบามาก เหมือนเสียดายเลยค่ะ",
+                "en": "(sits up) No... He was so gentle. As if he was sorry to."
+              },
+              "who": "lawyer-namwan",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "fridge-door",
+          "asset": "prop.door-ajar",
+          "name": {
+            "th": "ประตูห้องพยาน",
+            "en": "The witness-room door"
+          },
+          "x": 88,
+          "y": 88,
+          "size": 13,
+          "note": {
+            "th": "กลิ่นแรงที่สุดตรงนี้ ข้างในไม่มีใคร มีแต่ตู้เย็นครางเบาๆ",
+            "en": "This is where it smells the most. Nobody inside. Only a fridge, humming to itself"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "orchard",
+      "name": {
+        "th": "ศาลเดินเผชิญสืบ สวนลุงสว่าง",
+        "en": "The court visits the orchard"
+      },
+      "backdrop": "backdrop.rice-field-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านผู้พิพากษาถอดรองเท้าส้นสูงเดินเข้าสวน ต้นทุเรียนริมทางใบร่วงหมดทั้งต้น มีกากบาทสีแดงพ่นไว้",
+            "en": "Her Honour takes off her heels and walks in. The durian tree by the path has dropped every leaf. A red cross is painted on it."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back-left"
+              },
+              {
+                "who": "uncle-sawang",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "17:20 น.",
+              "en": "17:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้... ตัดเหรอครับ",
+            "en": "They cut it... tomorrow?"
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รากเน่าน่ะ ปีนี้ออกมาลูกเดียว (ตักน้ำรดโคนต้น) ลุงรู้นะว่ามันไม่ดื่มแล้ว แต่มันเคยได้น้ำเวลานี้",
+            "en": "Root rot. One fruit, this year. (pours a dipper of water at the foot) I know it’s stopped drinking. But this is when it gets its water."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบห้าปี... ทุกเย็นเลยเหรอคะ",
+            "en": "Forty-five years... Every evening?"
+          },
+          "who": "lawyer-namwan",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวรลุงวันคู่ เวรมะลิวันคี่... เดี๋ยวนี้ลุงทำทุกวัน",
+            "en": "I had the even days and Mali had the odd ones... I do them all now."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนอื่นเดินไปดูรั้ว เหลือแค่คุณ ลุงสว่าง กับกระรอกที่ยังไม่รู้ว่าพรุ่งนี้ต้องย้ายบ้าน",
+          "en": "The others wander off to the fence. It is you, him, and a squirrel that does not know it is moving house tomorrow."
+        },
+        "options": [
+          {
+            "id": "the-vow",
+            "label": {
+              "th": "ลูกสุดท้ายห้ามขาย... ลุงรักษาสัญญาแล้วนี่",
+              "en": "“The last one is not for sale”... So you kept your word"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "(นั่งลงกับราก) ตอนเซ็นใบประมูลลุงลืม... ตีสามมันถึงนึกได้",
+                "en": "(sits down on the roots) When I signed for the auction, I’d forgotten... It came to me at three in the morning."
+              },
+              "who": "uncle-sawang",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "bench": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["ledger"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "the-button",
+            "label": {
+              "th": "ลุงติดกระดุมให้ฉันทำไม",
+              "en": "Why did you button my pocket?"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "กลัวมันหล่น... คนหลับอ้าปากได้ขนาดนั้น ยังมีเวลาอีกเยอะ",
+                "en": "So they wouldn’t fall out... Anybody who sleeps with their mouth that wide open has years and years."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "shield",
+            "label": {
+              "th": "ลุงไม่ต้องพูดอะไรนะ เดี๋ยวฉันรับเอง",
+              "en": "You don’t have to say a thing. I’ll take it"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "อย่า... อย่าทำแบบนั้น ลุงนอนไม่หลับมาคืนนึงแล้วนะ",
+                "en": "Don’t... Don’t you do that. I’ve lost one night’s sleep already."
+              },
+              "who": "uncle-sawang",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "tree-witness",
+            "label": {
+              "th": "เบิกตัวต้นไม้เป็นพยานไหม มันหนีไปไหนไม่ได้อยู่แล้ว",
+              "en": "Shall we call the tree? It’s not a flight risk"
+            },
+            "next": "closing",
+            "reply": {
+              "say": {
+                "th": "(เคาะลำต้น ฟัง) ...มันว่าไม่ให้การ",
+                "en": "(knocks on the trunk, listens) ...It declines to testify."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ledger",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดบัญชีสวน",
+            "en": "The orchard ledger"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าแรก ลายมือผู้หญิง: \"กติกาบ้านเรา ลูกแรกกินกันเอง ลูกสุดท้ายห้ามขาย ห้ามเถียง — มะลิ\"",
+            "en": "First page, in a woman’s hand: “House rules. The first fruit we eat ourselves. The last one is not for sale. No arguing. Mali”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "bid",
+          "asset": "prop.contract",
+          "name": {
+            "th": "ใบประมูล",
+            "en": "The auction form"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "บรรทัดเล็กสุด: \"ผลทุเรียนยังเป็นของเจ้าของสวน จนกว่าจะส่งมอบถึงมือผู้ชนะ\"",
+            "en": "The smallest line: “The fruit remains the property of the grower until handed to the winning bidder”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "name": {
+        "th": "แถลงปิดคดี หกโมงเย็น",
+        "en": "Closing words, 6 PM"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านคะ ดิฉันเพิ่งรู้ว่าอ่านประมวลกฎหมายกลับหัวมาทั้งวันค่ะ... พอกลับแล้วมันมีประโยชน์มากเลยค่ะ",
+            "en": "Your Honour, I have just noticed that I’ve been reading the code upside down all day... It is so much more helpful this way."
+          },
+          "who": "lawyer-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back"
+              },
+              {
+                "who": "lawyer-namwan",
+                "spot": "right"
+              },
+              {
+                "who": "prosecutor-suea",
+                "spot": "left"
+              },
+              {
+                "who": "uncle-sawang",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอให้ศาลบันทึกไว้... (ปิดแฟ้มเบาๆ) ผมไม่มีอะไรจะแถลงเพิ่มครับ",
+            "en": "Let the record show... (closes the file, gently) I have nothing to add."
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นยืน) ท่านครับ คือลุง—",
+            "en": "(stands up) Your Honour, it’s about me, I—"
+          },
+          "who": "uncle-sawang",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            },
+            "moves": [
+              {
+                "who": "uncle-sawang",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 14,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้เสียหายนั่งก่อนนะคะ ฟังจำเลยก่อน",
+            "en": "One moment, sir. Let us hear the accused first."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงสว่างนั่งลง มือวางบนลูกคิด ไม่ได้ดีดอะไรเลย",
+            "en": "He sits. His hand is on the abacus. It is not counting anything."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 3800
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์อยู่ตรงหน้าคุณ คำสุดท้ายของคดีนี้เป็นของคุณ",
+          "en": "The microphone is yours, and so is the last word in this case."
+        },
+        "options": [
+          {
+            "id": "let-him",
+            "label": {
+              "th": "คัดค้าน! ลุงลุกมาทั้งวันแล้ว ให้ลุงพูดสักที",
+              "en": "Objection! He’s been standing up all day. Let the man speak"
+            },
+            "next": "uncle",
+            "reply": {
+              "say": {
+                "th": "รับคำคัดค้าน ศาลก็นับอยู่ค่ะ... เชิญค่ะลุง",
+                "en": "Sustained. I’ve been counting too... Please, sir."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "own-fruit",
+            "label": {
+              "th": "มันยังเป็นทุเรียนของลุง คนเราผ่าทุเรียนตัวเอง ผิดข้อไหน",
+              "en": "It was still his durian. Which law forbids a man to open his own?"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ไม่มีค่ะ! ดิฉันอ่านทั้งสองด้านแล้ว!",
+                "en": "None! I’ve read it both ways up!"
+              },
+              "who": "lawyer-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["bid"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "squirrel-did",
+            "label": {
+              "th": "กระรอกทำ ดูหน้ามันสิ ไม่สำนึกเลย",
+              "en": "The squirrel did it. Look at that face. No remorse"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "คัดค้านค่ะ! พยานเพิ่งแต่งตั้งดิฉันเป็นทนาย!",
+                "en": "Objection! The witness has just hired me!"
+              },
+              "who": "lawyer-namwan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "buzz": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "my-fault",
+            "label": {
+              "th": "ฉันผ่าเอง จะปรับเท่าไหร่ก็ว่ามา",
+              "en": "I cut it. Tell me what I owe"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(มองคุณ แล้วมองลุง) ...จำเลยโกหกไม่เก่งเลยนะคะ",
+                "en": "(looks at you, then at him) ...You are a very poor liar."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "judge",
+          "believed": {
+            "next": "uncle",
+            "reply": {
+              "say": {
+                "th": "พอแล้วค่ะ ศาลอยากฟังอีกคน... เชิญค่ะลุง ไม่มีใครให้นั่งแล้ว",
+                "en": "Enough. There is somebody else I want to hear... Please, sir. Nobody will make you sit."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 3
+            }
+          },
+          "doubted": {
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "จำเลยพูดจบแล้วใช่ไหมคะ",
+                "en": "Is the accused quite finished?"
+              },
+              "who": "judge",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "bench": -3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "uncle",
+      "name": {
+        "th": "คนที่ไม่มีใครให้พูด",
+        "en": "The man nobody let speak"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงผ่าเองครับ",
+            "en": "I cut it."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 3200,
+            "stand": [
+              {
+                "who": "uncle-sawang",
+                "spot": "centre"
+              },
+              {
+                "who": "judge",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มะลิเขาขอไว้ ว่าลูกสุดท้ายอย่าขาย... ลุงรับปากไปแล้ว เมื่อสี่สิบห้าปีก่อน",
+            "en": "Mali asked me never to sell the last one... I gave her my word. Forty-five years ago."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูหนึ่งใส่บาตรให้เขา พูหนึ่งลุงกิน อีกพูวางไว้ฝั่งเขา... เผื่อ",
+            "en": "One lobe I gave in alms for her. One I ate. One I put on her side of the bench... just in case."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยังขาดอีกสองพูค่ะ",
+            "en": "That leaves two."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยู่ในตู้เย็นห้องพยานครับ เอามาฝากท่านตั้งแต่เก้าโมง... ไม่มีใครให้ลุงพูด",
+            "en": "In the fridge, in the witness room. I brought them for you at nine this morning... Nobody would let me say so."
+          },
+          "who": "uncle-sawang",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งศาลหันไปมองประตูห้องพยานพร้อมกัน นี่เองที่ชนะพัดลมมาทั้งวัน",
+            "en": "The whole court turns to the witness-room door. So that is what has been beating the fans all day."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านผู้พิพากษาเลื่อนถุงเมล็ดสามเม็ดคืนมาตรงหน้าคุณ ลุงสว่างไม่กล้ามอง",
+          "en": "Her Honour slides the three seeds back across to you. Uncle Sawang does not dare to look."
+        },
+        "options": [
+          {
+            "id": "eight-years",
+            "label": {
+              "th": "แปดปีนะลุง ฉันปลูก ลุงมาเคาะ ห้ามเบี้ยว",
+              "en": "Eight years. I plant, you come and knock. It’s a date"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "(ดีดลูกคิด ช้ามาก) เจ็ดสิบเอ็ด บวกแปด... เจ็ดสิบเก้า ...ไหว",
+                "en": "(clicks the abacus, very slowly) Seventy-one and eight... seventy-nine. ...I can do that."
+              },
+              "who": "uncle-sawang",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "bench": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "open-fridge",
+            "label": {
+              "th": "ท่านยังไม่ได้กินข้าวเช้าใช่ไหม เปิดตู้เย็นกันเลยไหม",
+              "en": "You’ve had no breakfast, have you? Shall we open that fridge?"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ศาลพักสิบนาที... ยี่สิบ",
+                "en": "The court will rise for ten minutes... Twenty."
+              },
+              "who": "judge",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-each",
+            "label": {
+              "th": "สามเม็ด ลุงหนึ่ง ฉันหนึ่ง อัยการอีกหนึ่ง",
+              "en": "Three seeds. One for you, one for me, one for the prosecutor"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ผม... แพ้นะครับ (รับไว้) ปลูกอย่างเดียวก็ได้",
+                "en": "I’m... allergic. (takes it) I could just grow it."
+              },
+              "who": "prosecutor-suea",
+              "pose": "neutral"
+            },
+            "change": {
+              "bench": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verdict",
+      "name": {
+        "th": "คำพิพากษา",
+        "en": "The verdict"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนลุกขึ้น... ลุงสว่างนั่งได้ค่ะ วันนี้ลุกพอแล้ว",
+            "en": "All rise... Not you, sir. You’ve done enough of that today."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค้อนยกขึ้นค้างไว้กลางอากาศ กระรอกหยุดเคี้ยว",
+            "en": "The gavel goes up, and stays there. The squirrel stops chewing."
+          },
+          "stage": {
+            "show": "prop.gavel",
+            "shots": ["closer"],
+            "effects": [],
+            "stand": [
+              {
+                "who": "judge",
+                "spot": "back"
+              },
+              {
+                "who": "uncle-sawang",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "prosecutor-suea",
+    "backdrop": "backdrop.courtroom"
+  },
+  "endings": [
+    {
+      "id": "seventy-nine",
+      "title": {
+        "th": "เจ็ดสิบเก้า ไหว",
+        "en": "Seventy-Nine. I Can Do That"
+      },
+      "text": {
+        "th": "ยกฟ้อง ต้นเก่าถูกตัดตอนเช้า ตอนเย็นมีเมล็ดสามเม็ดลงดินที่เดิม วันคู่ลุงรดน้ำ วันคี่เป็นเวรของคุณ",
+        "en": "Case dismissed. The old tree comes down in the morning. By evening there are three seeds in the same earth. He waters on the even days. The odd ones are yours."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "แปดปีต่อมา ลุงสว่างเคาะ เอาหูแนบ แล้วยิ้ม",
+            "en": "Eight years on, Uncle Sawang knocks, puts his ear to it, and smiles."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "romantic",
+            "shots": ["rise"],
+            "ms": 4600,
+            "card": {
+              "th": "แปดปีต่อมา",
+              "en": "Eight years later"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โปร่งแล้ว... มะลิ ลูกแรกนะ",
+            "en": "It’s ready... Mali. The first one."
+          },
+          "who": "uncle-sawang",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["eight-years"]
+      },
+      "backdrop": "backdrop.rice-field-sunset"
+    },
+    {
+      "id": "recess",
+      "title": {
+        "th": "ศาลพักกินทุเรียน",
+        "en": "Court Is in Recess"
+      },
+      "text": {
+        "th": "บันทึกคดีหน้าสุดท้ายมีคราบเหลืองหนึ่งดวง ศาลยกฟ้องเพราะ \"ของกลางหมดแล้ว\" อัยการนั่งดมอยู่ห่างสามเมตร มีแม่คุมผ่านไลฟ์",
+        "en": "The last page of the record has a yellow stain on it. Dismissed: “the evidence is finished.” The prosecutor sniffs from three metres away, supervised by his mother, live."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึก: ปีนี้หวาน",
+            "en": "Record: sweet this year."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "sound": "sigh"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["open-fridge"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "prosecutors-pot",
+      "title": {
+        "th": "กระถางของอัยการ",
+        "en": "The Prosecutor’s Pot"
+      },
+      "text": {
+        "th": "สามเม็ดแยกย้ายกันไปสามที่ เม็ดของอัยการเสืออยู่ในกระถางริมหน้าต่างศาล เขาแพ้มันทุกปีที่มันผลิใบ และไม่เคยยอมให้ใครย้ายไปไหน",
+        "en": "Three seeds go three ways. The prosecutor’s stands in a pot by the courthouse window. Every year it puts out leaves, every year he comes out in a rash, and nobody is allowed to move it."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอให้ศาลบันทึกไว้... วันนี้ใบที่สี่ออกแล้วครับ",
+            "en": "Let the record show... it has its fourth leaf today."
+          },
+          "who": "prosecutor-suea",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บันทึกแล้วค่ะ",
+            "en": "Recorded."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["one-each"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "his-own",
+      "title": {
+        "th": "ทุเรียนของลุง",
+        "en": "A Man’s Own Durian"
+      },
+      "text": {
+        "th": "ศาลยกฟ้องตามบรรทัดเล็กสุดในใบประมูล ทนายน้ำหวานชนะคดีแรกในชีวิต เธอร้องไห้จนต้องให้กระรอกปลอบ ลุงสว่างไม่ได้พูดอะไรเลย แค่ติดกระดุมกระเป๋าให้คุณอีกครั้ง",
+        "en": "Dismissed, on the smallest line of the auction form. Namwan wins her first case and weeps until the squirrel has to comfort her. Uncle Sawang says nothing. He only does up your pocket button again."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าให้หล่นนะ",
+            "en": "Don’t let them fall out."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["own-fruit"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "squirrel-3-days",
+      "title": {
+        "th": "กระรอกจำคุกสามวัน",
+        "en": "Three Days for the Squirrel"
+      },
+      "text": {
+        "th": "ศาลสั่งกักกระรอกสามวัน โดยให้นอนในกระเป๋าผ้ากันเปื้อนลุงสว่าง ทนายน้ำหวานยื่นอุทธรณ์ พยานได้แฟนคลับห้าหมื่น และขึ้นค่าตัวเป็นถั่วสองเม็ด",
+        "en": "The squirrel gets three days, to be served in Uncle Sawang’s apron. Namwan appeals. Her client has fifty thousand fans and has raised its fee to two peanuts."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "จำเลยที่สองมีอะไรจะพูดไหมคะ... (รอ) ...บันทึก: ถั่ว",
+            "en": "Has the second defendant anything to say?... (waits) ...Record: peanut."
+          },
+          "who": "judge",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["squirrel-did"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "ten-trees",
+      "title": {
+        "th": "โทษปลูกสิบต้น",
+        "en": "Sentenced to Ten Trees"
+      },
+      "text": {
+        "th": "ศาลรู้ว่าคุณโกหก และตัดสินตามนั้น: ให้ปลูกทุเรียนสิบต้นในสวนลุงสว่าง ลุงมาคุมทุกเย็น สอนเคาะ สอนรดน้ำ จนวันหนึ่งพูดออกมาเองว่า \"ลุงผ่าเองนะ\" คุณบอกว่า \"รู้\"",
+        "en": "She knows you are lying, and rules accordingly: ten durian trees, in Uncle Sawang’s orchard. He supervises every evening. One day he finally says it. “I cut it, you know.” You say, “I know.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แล้วทำไมไม่บอกล่ะ",
+            "en": "Then why didn’t you say?"
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "mood": "evening",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นลุงกำลังรดน้ำอยู่",
+            "en": "You were busy watering."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["my-fault"]
+      },
+      "backdrop": "backdrop.rice-field-sunset"
+    },
+    {
+      "id": "mummy-knows",
+      "title": {
+        "th": "แม่เสือสั่งฟ้อง",
+        "en": "Suea’s Mum Rests Her Case"
+      },
+      "text": {
+        "th": "ไลฟ์แตะแสนวิว แม่ของอัยการเดินเข้าศาลพร้อมยาแก้แพ้ ศาลจำหน่ายคดีเพราะ \"คู่ความต้องกลับบ้าน\" ส่วนคุณได้พาดหัวว่า จำเลยที่น่าสงสารเป็นอันดับสอง",
+        "en": "The stream hits a hundred thousand. The prosecutor’s mother walks into court with his allergy pills. Struck out: “a party has been told to come home.” The headline calls you the second most pitiful person in the room."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่... ปล่อยมือก่อน คนดูอยู่",
+            "en": "Mum... let go of my hand. People are watching."
+          },
+          "who": "prosecutor-suea",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "buzz",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "instalments",
+      "title": {
+        "th": "ผ่อนทุเรียนสิบเจ็ดปี",
+        "en": "Seventeen Years of Instalments"
+      },
+      "text": {
+        "th": "ปรับแสนห้า ผ่อนเดือนละเจ็ดร้อย งวดสุดท้ายอีกสิบเจ็ดปี ทุกสิ้นเดือนมีคนเอาเงินเจ็ดร้อยมาสอดใต้ประตูให้คุณ ซองทุกซองมีดินติดอยู่",
+        "en": "A hundred and fifty thousand, at seven hundred a month, for seventeen years. At the end of every month somebody slides seven hundred baht under your door. There is always a little soil on the envelope."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(หลังประตู) คือ... ลุงมีเรื่องจะบอก... เอ้อ ไว้เดือนหน้านะ",
+            "en": "(behind the door) There’s something I... well. Next month, then."
+          },
+          "who": "uncle-sawang",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ทุเรียน",
+        "en": "durian"
+      },
+      {
+        "th": "คัดค้าน",
+        "en": "objection"
+      },
+      {
+        "th": "กระรอก",
+        "en": "squirrel"
+      },
+      {
+        "th": "หลักฐาน",
+        "en": "evidence"
+      },
+      {
+        "th": "เมล็ด",
+        "en": "seed"
+      }
+    ],
+    "banned": [
+      {
+        "th": "กิน",
+        "en": "eat"
+      },
+      {
+        "th": "อร่อย",
+        "en": "tasty"
+      },
+      {
+        "th": "ขโมย",
+        "en": "stole"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "seventy-nine": {
+      "th": "ของในกระเป๋าเสื้อไม่ใช่หลักฐาน มันคือคำขอ",
+      "en": "What is in your pocket is not evidence. It is a request"
+    },
+    "recess": {
+      "th": "ให้คนที่ลุกมาทั้งวันได้พูด",
+      "en": "Give the floor to the man who keeps standing up"
+    },
+    "prosecutors-pot": {
+      "th": "แบ่งให้ครบทุกคนที่อยากได้ แม้คนที่ไม่กล้าบอก",
+      "en": "Share with everybody who wants some, even the one who will not say so"
+    },
+    "his-own": {
+      "th": "ในสวนมีกระดาษแผ่นหนึ่ง ตัวหนังสือเล็กมาก",
+      "en": "There is a paper in the orchard with very small print"
+    },
+    "squirrel-3-days": {
+      "th": "โยนให้คนที่ตัวเล็กที่สุดในห้อง",
+      "en": "Blame the smallest one in the room"
+    },
+    "ten-trees": {
+      "th": "รับแทนใครสักคน ทั้งที่โกหกไม่เก่ง",
+      "en": "Take the blame for somebody, badly"
+    },
+    "mummy-knows": {
+      "th": "ทำให้คนดูไลฟ์ล้นศาล",
+      "en": "Fill the live stream to bursting"
+    },
+    "instalments": {
+      "th": "พูดจนศาลไม่เหลืออะไรให้เชื่อ",
+      "en": "Talk until the court has nothing left to believe"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-sleeper-train-trip-fund",
+    "line": {
+      "th": "เปลือกทุเรียนที่เหลือถูกฝากขึ้นรถไฟไปกับกลุ่มเพื่อนที่เถียงกันเรื่องเงินกองกลาง ในบัญชีมีบรรทัดหนึ่งเขียนว่า \"ค่ากลิ่น\"",
+      "en": "What is left of the husk goes by night train, with a group of friends quarrelling over their kitty. One line of the accounts says “for the smell”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "lawyer-namwan",
+      "ask": {
+        "th": "ก่อนขึ้นศาลคดีทุเรียนทองคำ ซ้อมคำให้การสั้นๆ ไว้หน่อย ตอนทุเรียนหายคุณอยู่ไหน",
+        "en": "Before court opens—what is your alibi for when the golden durian vanished?"
+      },
+      "ideas": [
+        {
+          "th": "นั่งหลับอยู่ใต้ต้นมังคุดหลังสวน",
+          "en": "napping under the mangosteen tree"
+        },
+        {
+          "th": "เดินตามกระรอกไปเช็กรั้วสวน",
+          "en": "chasing a squirrel along the orchard fence"
+        },
+        {
+          "th": "ช่วยหลวงพ่อนับตะกร้าผลไม้วัด",
+          "en": "counting fruit baskets at the temple"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

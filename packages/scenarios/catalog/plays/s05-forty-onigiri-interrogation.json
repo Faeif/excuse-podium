@@ -1,0 +1,3246 @@
+{
+  "title": {
+    "th": "ตำรวจดีตำรวจร้ายคนเดียวกับข้าวปั้นสี่สิบก้อน",
+    "en": "Good Cop, Bad Cop, Same Cop, Forty Rice Balls"
+  },
+  "tagline": {
+    "th": "ใส่หมวกคือร้าย ถอดหมวกคือดี ตอนนี้เขาถือหมวกอยู่",
+    "en": "Cap on: bad cop. Cap off: good cop. Right now he is holding it"
+  },
+  "synopsis": {
+    "th": "ตีสอง คุณโดนจับพร้อมข้าวปั้นสี่สิบก้อน ดาบสมปองเล่นเป็นตำรวจดีกับตำรวจร้ายคนเดียว เพราะคู่หูลาป่วย และเขามีอีกคดีที่ปิดไม่ลงมาแปดเดือน",
+    "en": "2 a.m. You’re arrested with forty rice balls. The sergeant plays good cop and bad cop by himself, as his partner is off sick. And he has a case he hasn’t been able to close for eight months."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "officer-sompong",
+      "name": {
+        "th": "ดาบสมปอง",
+        "en": "Sergeant Sompong"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "ตำรวจกะดึก เล่นสองบทด้วยหมวกใบเดียว ใส่แล้วตะโกน ถอดแล้วเรียกหลาน",
+        "en": "Night shift. Plays two parts with one cap. Shouts with it on, and calls you dear with it off"
+      },
+      "secret": {
+        "th": "ถ้าผู้ใหญ่รู้ว่าเก้าอี้ข้างเขาว่าง เขาจะส่งคนใหม่มานั่ง",
+        "en": "If the bosses learn that the chair beside him is empty, they will send somebody new to sit in it"
+      }
+    },
+    {
+      "id": "clerk-ning",
+      "name": {
+        "th": "หนิง กะดึก",
+        "en": "Ning of the Night Shift"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "พนักงานร้านสะดวกซื้อ ง่วงตลอดชีวิต จำลูกค้าได้ทุกคน จำชื่อตัวเองไม่ค่อยได้",
+        "en": "The shop clerk. Sleepy all her life. Remembers every customer, and now and then her own name"
+      },
+      "secret": {
+        "th": "กฎบริษัทให้เทน้ำยาล้างจานลงข้าวปั้นหมดอายุ เธอไม่เคยทำเลยสักคืน",
+        "en": "The company tells her to pour washing-up liquid over expired rice balls. She has never once done it"
+      }
+    },
+    {
+      "id": "rider-tong",
+      "name": {
+        "th": "พี่ต๋อง ไรเดอร์สายข่าว",
+        "en": "Tong the News Rider"
+      },
+      "portrait": "character.gen-98bcc0",
+      "about": {
+        "th": "รู้ข่าวทุกซอยก่อนคนในซอย พูดเหมือนวิทยุสื่อสาร",
+        "en": "Knows the news of every lane before the lane does. Talks like a two-way radio"
+      },
+      "secret": {
+        "th": "อาหารที่ส่งช้า เพราะแวะเล่าข่าวก่อน",
+        "en": "His deliveries are late because the news goes first"
+      }
+    },
+    {
+      "id": "partner-wit",
+      "name": {
+        "th": "ลุงหลังร้าน",
+        "en": "The Man Behind the Shop"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "นอนบนลังกระดาษหลังร้าน พับผ้าห่มเป็นสี่เหลี่ยมคมกริบทุกเช้า",
+        "en": "Sleeps on cardboard behind the shop, and every morning folds his blanket into a perfect square"
+      },
+      "secret": {
+        "th": "เคยมีเก้าอี้ตัวหนึ่ง อยู่ห่างไปสามร้อยเมตร",
+        "en": "There used to be a chair for him, three hundred metres from here"
+      }
+    },
+    {
+      "id": "cat-inspector",
+      "name": {
+        "th": "สารวัตรส้ม",
+        "en": "Inspector Orange"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "แมวหัวหน้าแก๊งหลังร้าน ไม่เคยให้การกับใคร",
+        "en": "Leader of the cats behind the shop. Has never given a statement to anyone"
+      },
+      "secret": {
+        "th": "รู้ทุกอย่าง",
+        "en": "Knows everything"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "hat",
+      "label": {
+        "th": "หมวกเอียงมาทางดี",
+        "en": "The good cop is winning"
+      },
+      "start": -1,
+      "goal": 5,
+      "look": "calm",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้ดาบอยากถอดหมวก",
+        "en": "Rises when you make him want to take the cap off"
+      }
+    },
+    {
+      "id": "file",
+      "label": {
+        "th": "แฟ้มใกล้ปิด",
+        "en": "The file is nearly closed"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อบอกเรื่องที่เกิดขึ้นจริง",
+        "en": "Rises when you say what really happened"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cap-on",
+      "name": {
+        "th": "ห้องสอบสวน",
+        "en": "The interrogation room"
+      },
+      "backdrop": "backdrop.interrogation-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่สิบก้อน!",
+            "en": "FORTY!"
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "dark",
+            "music": "tense",
+            "cut": "black",
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "strong"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "02:17 น.",
+              "en": "02:17"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดหมวก) ...หิวน้ำไหมหลาน",
+            "en": "(takes off his cap) ...Would you like some water, dear?"
+          },
+          "who": "officer-sompong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ใส่หมวก) ไส้แซลมอนสิบเจ็ด! ทูน่ามายองเนสยี่สิบสาม! อธิบายมา!",
+            "en": "(cap on) Seventeen salmon! Twenty-three tuna mayonnaise! EXPLAIN!"
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "dark",
+            "music": "tense",
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในห้องมีเก้าอี้สามตัว ของคุณหนึ่ง ของดาบหนึ่ง ตัวที่สามว่าง มีเสื้อแจ็กเก็ตพาดไว้ รีดเรียบ",
+            "en": "There are three chairs in the room. One is yours, one is his. The third is empty. A jacket hangs over its back, freshly ironed."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "...ปกติมันต้องมีสองคนไม่ใช่เหรอ",
+            "en": "...Aren’t there usually two of you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือหมวกค้างไว้กลางอากาศ) คู่หูลาป่วย ...วันนี้วันเดียว",
+            "en": "(the cap stops in mid-air) My partner’s off sick. ...Just for today."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบวางถาดข้าวปั้นลงกลางโต๊ะ เขายังเลือกไม่ได้ว่าจะใส่หมวกไหม",
+          "en": "He puts the tray of rice balls between you. He can’t decide about the cap."
+        },
+        "options": [
+          {
+            "id": "very-hungry",
+            "label": {
+              "th": "หิวมาก กินคนเดียวหมดนี่แหละ",
+              "en": "I’m very hungry. All of it’s for me"
+            },
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "(ใส่หมวก) งั้นกิน! กินให้ดู! ...(ถอดหมวก) เคี้ยวช้าๆ นะหลาน",
+                "en": "(cap on) Then EAT! Show me! ...(cap off) Chew slowly, dear."
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hat": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "water-first",
+            "label": {
+              "th": "ขอคุยกับคนที่ถอดหมวกก่อนได้ไหม",
+              "en": "Could I talk to the one without the cap first?"
+            },
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "เขาก็ชอบให้คนพูดแบบนี้แหละ... หมายถึงผม ผมชอบ",
+                "en": "He does like it when people say that... I mean me. I like it."
+              },
+              "who": "officer-sompong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "paid-for",
+            "label": {
+              "th": "ซื้อมานะ มีใบเสร็จ",
+              "en": "I bought them. I’ve got the receipt"
+            },
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "สี่สิบก้อน... สี่สิบบาท?! ก้อนละบาท! (ใส่หมวก ถอดหมวก ใส่หมวก)",
+                "en": "Forty rice balls... forty baht?! One baht EACH! (cap on, cap off, cap on)"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "officer-sompong",
+          "believed": {
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "(ถอดหมวกเองโดยไม่รู้ตัว) ...เออ ฟังขึ้น",
+                "en": "(takes the cap off without noticing) ...Well. That does make sense."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            }
+          },
+          "doubted": {
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "(กดหมวกลงจนถึงคิ้ว) ฟังไม่ขึ้น!",
+                "en": "(pulls the cap down to his eyebrows) That makes NO sense!"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hat": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "third-chair",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "เสื้อบนเก้าอี้ตัวที่สาม",
+            "en": "The jacket on the third chair"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กลิ่นน้ำยารีดผ้าเมื่อเช้านี้ แต่ปฏิทินพกในกระเป๋าเสื้อหยุดอยู่ที่เดือนเมษายน",
+            "en": "It smells of this morning’s ironing. But the pocket diary inside it stops in April"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "name": {
+        "th": "ของกลาง",
+        "en": "The evidence"
+      },
+      "backdrop": "backdrop.interrogation-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สามสิบเจ็ด... สามสิบแปด... สามสิบเก้า ...หายไปหนึ่ง",
+            "en": "Thirty-seven... thirty-eight... thirty-nine. ...There’s one missing."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเปิดลิ้นชัก หยิบถุงของกลางออกมาวาง ข้างในมีข้าวปั้นหนึ่งก้อน มีรอยกัดหนึ่งคำ",
+            "en": "He opens a drawer and takes out an evidence bag. In it is one rice ball. It has one bite gone."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "show": "prop.evidence-bag",
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "คดีนี้ผมทำเอง ไม่มีใครรู้ แปดเดือนแล้ว ทุกคืนตีสาม มีคนร้ายเอาข้าวปั้นกัดแล้ว มาวางบนเบาะรถผม",
+            "en": "This one’s my own case. Nobody knows about it. Eight months. Every night at three, some villain leaves a rice ball on my motorbike. With a BITE gone."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "ms": 7000,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ทำไมต้องกัดก่อน",
+            "en": "...Why bite it first?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เย้ยไง! ข้อหาเย้ยเจ้าพนักงาน!",
+            "en": "To TAUNT me! Taunting an officer!"
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนกระดานมีเชือกแดงโยงรูปข้าวปั้นไปหารูปข้าวปั้น สองร้อยสี่สิบรูป",
+            "en": "On the board, red string runs from a photo of a rice ball to a photo of a rice ball. There are two hundred and forty."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบเลื่อนถุงมาใกล้คุณ ห่อสาหร่ายถูกพับเก็บไว้เป็นรูปอะไรสักอย่าง",
+          "en": "He pushes the bag closer. The wrapper has been folded into some sort of shape."
+        },
+        "options": [
+          {
+            "id": "serial-biter",
+            "label": {
+              "th": "กัดคำเดียว แปลว่าเขาอิ่มง่าย",
+              "en": "Only one bite. He must fill up quickly"
+            },
+            "next": "ning",
+            "reply": {
+              "say": {
+                "th": "(จด) \"ผู้ร้าย... กระเพาะ... เล็ก\" ดีมาก ไม่เคยคิดมุมนี้",
+                "en": "(writing) “Suspect... has small... stomach.” Very good. I never looked at it that way."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "did-you-eat",
+            "label": {
+              "th": "แล้วดาบได้กินไหม ข้าวปั้นพวกนั้น",
+              "en": "And did you eat them? Those rice balls?"
+            },
+            "next": "ning",
+            "reply": {
+              "say": {
+                "th": "นั่นมันของกลาง! ...(ถอดหมวก) ก็... บางคืนมันหิวนี่หลาน",
+                "en": "That’s EVIDENCE! ...(cap off) Well... some nights a man gets hungry, dear."
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "hat": 2,
+              "file": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "not-me",
+            "label": {
+              "th": "อันนั้นไม่ใช่ฝีมือเรานะ",
+              "en": "That one wasn’t me"
+            },
+            "next": "ning",
+            "reply": {
+              "say": {
+                "th": "รู้ รอยฟันแกเล็กกว่า ผมเทียบกับแก้วน้ำแล้ว",
+                "en": "I know. Your teeth are smaller. I’ve compared them with your glass."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wrapper",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ห่อสาหร่ายที่พับไว้",
+            "en": "The folded wrapper"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลูบผ่านถุงดู รอยพับคมกริบ ห้ารอย พอตั้งขึ้นแล้วมันเป็นหมวกแก๊ปใบจิ๋ว มีปีกด้วย",
+            "en": "Feel it through the bag. Five folds, sharp as a knife. Stand it up, and it is a tiny peaked cap"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "ning",
+      "name": {
+        "th": "พยานคนแรก",
+        "en": "The first witness"
+      },
+      "backdrop": "backdrop.interrogation-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(หาวยาวมาก) ...รับถุงไหมคะ",
+            "en": "(a very long yawn) ...Would you like a bag with that?"
+          },
+          "who": "clerk-ning",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "clerk-ning",
+                "spot": "right"
+              },
+              {
+                "who": "officer-sompong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            },
+            "card": {
+              "th": "พยานปากที่หนึ่ง",
+              "en": "Witness Number One"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่รับ! ขายข้าวปั้นก้อนละบาทได้ยังไง!",
+            "en": "NO bag! How can you sell a rice ball for one baht?!"
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสองมันหมดอายุค่ะ... บริษัทให้แกะห่อ แล้วเทน้ำยาล้างจาน... คนจะได้ไม่เก็บไปกิน",
+            "en": "At two they expire... The company says unwrap them, and pour washing-up liquid on... so nobody picks them out and eats them."
+          },
+          "who": "clerk-ning",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนิงกดน้ำยาไม่ลงค่ะ... ก็เลยกดปุ่มขายแทน",
+            "en": "I can’t press the bottle... So I press “sale”."
+          },
+          "who": "clerk-ning",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดหมวก ช้าๆ) ...แล้วใครแจ้งว่าของหายหมดชั้น",
+            "en": "(takes his cap off, slowly) ...So who reported that the shelf was being stripped?"
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คอมพิวเตอร์ค่ะ... มันไม่เคยเห็นชั้นว่างตอนตีสอง มันตกใจ",
+            "en": "The computer did... It’s never seen an empty shelf at two in the morning. It got a fright."
+          },
+          "who": "clerk-ning",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หนิงหลับไปทั้งที่ยังยืนอยู่ ดาบมองคุณ \"สี่สิบก้อน แกเอาไปไหนต่อ\"",
+          "en": "Ning has fallen asleep on her feet. He looks at you. “Forty. Where do you take them?”"
+        },
+        "options": [
+          {
+            "id": "see-tape",
+            "label": {
+              "th": "ในร้านมีกล้องนะ ไปดูกันเลย",
+              "en": "There’s a camera in the shop. Let’s go and see"
+            },
+            "next": "tape",
+            "reply": {
+              "say": {
+                "th": "หลักฐาน! ผู้ร้ายขอดูหลักฐานเอง! ...น่าสงสัยมาก",
+                "en": "Evidence! The suspect ASKS for evidence! ...Highly suspicious."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-tong",
+            "label": {
+              "th": "ถามพี่ต๋องสิ ไรเดอร์รู้ทุกเรื่องในซอยนี้",
+              "en": "Ask Tong. That rider knows everything in this lane"
+            },
+            "next": "tong",
+            "reply": {
+              "say": {
+                "th": "ไอ้ต๋อง... มันรู้วันเกิดผมก่อนเมียผมอีก",
+                "en": "Tong... He knew my birthday before my wife did."
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "file": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "for-cats",
+            "label": {
+              "th": "ให้แมว",
+              "en": "To the cats"
+            },
+            "next": "tape",
+            "reply": {
+              "say": {
+                "th": "(ใส่หมวก) แมวกินมายองเนสด้วยเหรอ!",
+                "en": "(cap on) Cats eat MAYONNAISE?!"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tape",
+      "name": {
+        "th": "กล้องหลังร้าน",
+        "en": "The back-door camera"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ในจอ ตีสองสี่สิบ ประตูหลังร้านเปิดเอง แมวเดินเข้าแถวออกมา คาบข้าวปั้นตัวละก้อน",
+            "en": "On the screen it is 02:40. The back door swings open. Out come cats, in single file, each with a rice ball in its mouth."
+          },
+          "stage": {
+            "cut": "static",
+            "music": "mystery",
+            "mood": "dark",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5600,
+            "card": {
+              "th": "ภาพจากกล้อง 02:40",
+              "en": "Camera, 02:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...องค์กรอาชญากรรม",
+            "en": "...Organised crime."
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตัวหน้าสุดสีส้ม มองกล้อง แล้วเอาหางปิดเลนส์",
+            "en": "The one in front is orange. It looks at the camera, and puts its tail over the lens."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "บอกแล้วว่าแมว",
+            "en": "I told you. Cats."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยว... ย้อนกลับ ...ตรงนั้น มุมจอ",
+            "en": "Wait... Go back. ...There. The corner."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนหางจะปิด มีมือคนยื่นออกมาจากมุมมืด ลูบหัวแมวสองที นิ้วก้อยงอผิดรูป",
+            "en": "Just before the tail comes down, a hand reaches out of the dark and strokes the cat, twice. The little finger is crooked."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดจอ เร็วมาก) ...กล้องเสีย",
+            "en": "(switches it off, very fast) ...Camera’s broken."
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จอดำไปแล้ว ดาบยังมองมันอยู่",
+          "en": "The screen is black. He is still looking at it."
+        },
+        "options": [
+          {
+            "id": "know-hand",
+            "label": {
+              "th": "ดาบรู้จักมือนั้นใช่ไหม",
+              "en": "You know that hand, don’t you?"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "ในประเทศนี้มีนิ้วก้อยงอเป็นล้านนิ้ว!",
+                "en": "There are a MILLION crooked little fingers in this country!"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "coffee",
+            "label": {
+              "th": "กลับห้องกัน เดี๋ยวชงกาแฟให้",
+              "en": "Let’s go back. I’ll make us some coffee"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "...สองแก้วนะ ไม่ใช่ สาม ...สองก็ได้",
+                "en": "...Two cups. No, three. ...No. Two."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "arrest-cats",
+            "label": {
+              "th": "จะจับแมวทั้งแก๊งเลยไหม",
+              "en": "Shall we arrest the whole gang?"
+            },
+            "next": "lineup",
+            "reply": {
+              "say": {
+                "th": "กุญแจมือมันหลวม ...เคยลองแล้ว ...แต่ชี้ตัวได้",
+                "en": "The handcuffs slip off. ...I’ve tried. ...But a line-up, now."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "screen-two",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอหมายเลขสอง หน้าโรงพัก",
+            "en": "Screen two: outside the station"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "ตีสาม มีคนเดินกะเผลกมาที่มอเตอร์ไซค์ดาบ วางของลงบนเบาะ แล้วเอาแขนเสื้อเช็ดกระจกมองข้างให้ก่อนไป",
+            "en": "Three in the morning. Somebody limps up to the sergeant’s motorbike, puts something on the seat, and before leaving wipes the mirror with his sleeve"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "tong",
+      "name": {
+        "th": "แจ้งข่าวด่วน",
+        "en": "Breaking news"
+      },
+      "backdrop": "backdrop.police-station",
+      "lines": [
+        {
+          "say": {
+            "th": "แจ้งข่าวด่วน! คนแจกข้าวปั้นโดนหิ้ว! ข่าวนี้ผมส่งเอง! เปลี่ยน!",
+            "en": "Breaking news! Rice ball angel arrested! Exclusive, from ME! Over!"
+          },
+          "who": "rider-tong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "stand": [
+              {
+                "who": "rider-tong",
+                "spot": "right"
+              },
+              {
+                "who": "officer-sompong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "หน้าโรงพัก",
+              "en": "At the front desk"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แจกใคร",
+            "en": "Given to whom?"
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "clerk-ning",
+          "say": {
+            "th": "หน้าร้านยังบอกหนิงอยู่เลยว่า \"{lie}\" แต่ไรเดอร์ต๋องดันถ่ายคลิปหลังร้านไว้หมดแล้ว!",
+            "en": "At the counter you claimed \"{lie}\", yet Rider Tong saw what happened behind the shop!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไรเดอร์สี่ แมวสิบเอ็ด แล้วก็ลุงหลังร้านหนึ่ง เปลี่ยน!",
+            "en": "Four riders, eleven cats, and one old fellow behind the shop. Over!"
+          },
+          "who": "rider-tong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ต๋อง!",
+            "en": "Tong!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ข่าวนี้ขอถอนครับ เปลี่ยน",
+            "en": "...We withdraw that report. Over."
+          },
+          "who": "rider-tong",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงคนไหน",
+            "en": "Which old fellow?"
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่รู้ชื่อครับ แต่พวกเราจอดรถเบี้ยวไม่ได้เลย แกเป่านกหวีด... ด้วยปาก แล้วบอกว่า \"ใจเย็นๆ นะหลาน\"",
+            "en": "Don’t know his name. But none of us dares to park crooked. He whistles... no whistle, just his mouth. And then he goes, “Easy now, dear.”"
+          },
+          "who": "rider-tong",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 6400,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบสมปองลุกขึ้น นั่งลง แล้วลุกขึ้นอีกที",
+          "en": "Sergeant Sompong gets up, sits down, and gets up again."
+        },
+        "options": [
+          {
+            "id": "promised",
+            "label": {
+              "th": "เราสัญญากับลุงแกไว้ ว่าจะไม่บอกใคร",
+              "en": "I promised him I wouldn’t tell anyone"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "สัญญา... (ถอดหมวก) ผมก็เคยสัญญากับคนคนหนึ่งไว้ ว่าจะไม่ถาม",
+                "en": "A promise... (cap off) I once promised somebody not to ask."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 2,
+              "hat": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "many-uncles",
+            "label": {
+              "th": "ลุงแบบนั้นมีทุกซอยแหละ",
+              "en": "There’s an old fellow like that in every lane"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "...ก็จริง (ไม่เชื่อเลยสักนิด)",
+                "en": "...True. (doesn’t believe a word of it)"
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "hat": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "tong-late",
+            "label": {
+              "th": "พี่ต๋อง ข้าวเขาเย็นหมดแล้ว",
+              "en": "Tong, somebody’s dinner is getting cold"
+            },
+            "next": "lineup",
+            "reply": {
+              "say": {
+                "th": "แจ้งข่าวด่วน! ผมลืมส่งข้าว! เปลี่ยน!",
+                "en": "Breaking news! I forgot the FOOD! Over!"
+              },
+              "who": "rider-tong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hat": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lineup",
+      "name": {
+        "th": "แถวชี้ตัว",
+        "en": "The line-up"
+      },
+      "backdrop": "backdrop.police-station",
+      "lines": [
+        {
+          "say": {
+            "th": "หมายเลขหนึ่ง ก้าวออกมา!",
+            "en": "Number One, step forward!"
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "blinds",
+            "mood": "clear",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "ชี้ตัวผู้ต้องสงสัย",
+              "en": "Identity parade"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แมวห้าตัวนั่งเรียงหน้าผนังวัดส่วนสูง ทุกตัวสูงเท่ากัน คือเตี้ยกว่าเส้นแรก",
+            "en": "Five cats sit in a row in front of the height chart. They are all the same height, which is below the first line."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Miaow."
+          },
+          "who": "cat-inspector",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cat-inspector",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ...ตัวสีส้มนี่ ทำไมมันนั่งบนเก้าอี้ผม",
+            "en": "(whispering) ...The orange one. Why is it sitting in my chair?"
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แมวส้มกระโดดลง เดินผ่านทุกคนไปที่เก้าอี้ตัวที่สาม ดมเสื้อแจ็กเก็ต แล้วขดตัวนอนทับ เหมือนเจอกลิ่นที่รู้จัก",
+            "en": "The orange cat jumps down and walks past everybody to the third chair. It sniffs the jacket, and curls up on it, as if it knew the smell."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "ms": 6400,
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบไม่ได้ไล่มันลง เขามองแมว แล้วมองเสื้อ",
+          "en": "He doesn’t chase it off. He looks at the cat, and at the jacket."
+        },
+        "options": [
+          {
+            "id": "it-is-him",
+            "label": {
+              "th": "ตัวนี้แหละ หัวหน้าแก๊ง",
+              "en": "That’s the one. That’s the ringleader"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (ไม่ปฏิเสธ)",
+                "en": "Miaow. (it does not deny it)"
+              },
+              "who": "cat-inspector",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "knows-smell",
+            "label": {
+              "th": "มันรู้จักเจ้าของเสื้อนะ",
+              "en": "It knows whoever wears that jacket"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "...แมวหลังร้าน จะไปรู้จักวิทย์ได้ยังไง (พูดชื่อออกมาแล้ว เพิ่งรู้ตัว)",
+                "en": "...How would a cat from behind a shop know Wit? (he has said the name before he can stop himself)"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "let-sleep",
+            "label": {
+              "th": "ปล่อยมันนอนเถอะ กะดึกเหมือนกัน",
+              "en": "Let it sleep. It’s on nights too"
+            },
+            "next": "swap",
+            "reply": {
+              "say": {
+                "th": "(หยิบผ้ามาคลุมให้) ...อย่าบอกใครนะ ว่าตำรวจร้ายทำ",
+                "en": "(lays a cloth over it) ...Don’t tell anyone the bad cop did that."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "swap",
+      "name": {
+        "th": "เก้าอี้คนละตัว",
+        "en": "The other chair"
+      },
+      "backdrop": "backdrop.interrogation-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(ใส่หมวก) พูดมา! (ถอดหมวก) ไม่ต้องพูดก็ได้หลาน (ใส่หมวก) ต้องพูด!",
+            "en": "(cap on) TALK! (cap off) You needn’t if you don’t want to, dear. (cap on) You MUST!"
+          },
+          "who": "officer-sompong",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "03:05 น.",
+              "en": "03:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ) ...เหนื่อย ...สองคนนี้ทะเลาะกันทั้งคืน",
+            "en": "(out of breath) ...I’m tired. ...Those two have been arguing all night."
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "sound": "sigh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาทรุดลงนั่ง นั่งผิดตัว นั่งบนเก้าอี้ผู้ต้องหา คุณยืนอยู่ เลยต้องนั่งเก้าอี้เขา",
+            "en": "He drops into a chair. It is the wrong one: it is the suspect’s. You are left standing, so you take his."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "...นุ่มกว่าที่คิดนะตัวนี้",
+            "en": "...It’s softer than I thought, this one."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลื่อนหมวกข้ามโต๊ะมาให้คุณ) เอ้า ลองดู ถามผมบ้าง",
+            "en": "(slides the cap across the table) Go on. You try. Ask me something."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "officer-sompong",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 4,
+                    "size": 94
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมวกอยู่ในมือคุณ ข้างในมีชื่อปักสองชื่อ ชื่อหนึ่งสีซีดกว่า",
+          "en": "The cap is in your hands. There are two names sewn inside. One is paler."
+        },
+        "options": [
+          {
+            "id": "bad-cop",
+            "label": {
+              "th": "(ใส่หมวก) ลาป่วยวันเดียว แล้วทำไมปฏิทินหยุดที่เดือนเมษา!",
+              "en": "(cap on) Off sick for ONE day? Then why does his diary stop in APRIL?"
+            },
+            "next": "partner",
+            "reply": {
+              "say": {
+                "th": "(สะดุ้งจริงๆ) ...เก่งนี่ ...แปดเดือน เขาลาป่วยมาแปดเดือนแล้ว",
+                "en": "(really jumps) ...You’re good. ...Eight months. He’s been off sick for eight months."
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["third-chair"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "good-cop",
+            "label": {
+              "th": "(ถอดหมวก) หิวน้ำไหมลุง",
+              "en": "(cap off) Would you like some water, Uncle?"
+            },
+            "next": "partner",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงขึ้นมาเฉยๆ) ...ไม่มีใครถามผมประโยคนี้นานแล้ว",
+                "en": "(his eyes go red, just like that) ...Nobody’s asked me that for a long time."
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "hat": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "two-names",
+            "label": {
+              "th": "ในหมวกมีสองชื่อ อีกชื่อใคร",
+              "en": "There are two names in here. Whose is the other?"
+            },
+            "next": "partner",
+            "reply": {
+              "say": {
+                "th": "เรามีหมวกใบเดียว ผลัดกันใส่ ...ปกติเขาไม่ยอมใส่ เขาว่ามันทำให้หน้าดุ",
+                "en": "We had the one cap between us. ...He’d never wear it. He said it made him look cross."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "officer-sompong",
+          "believed": {
+            "next": "partner",
+            "reply": {
+              "say": {
+                "th": "...ถามเหมือนเขาเลย",
+                "en": "...You ask the way he does."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            }
+          },
+          "doubted": {
+            "next": "partner",
+            "reply": {
+              "say": {
+                "th": "ถามแบบนี้ ผู้ร้ายหลับหมด ...แต่เอาเถอะ",
+                "en": "That would send a crook to sleep. ...Never mind. Go on."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "partner",
+      "name": {
+        "th": "สิบเก้าปี",
+        "en": "Nineteen years"
+      },
+      "backdrop": "backdrop.interrogation-room",
+      "lines": [
+        {
+          "say": {
+            "th": "วิทย์มันเป็นตำรวจดี ดีจริงๆ ไม่ได้เล่น ...ผู้ร้ายสารภาพ เพราะเกรงใจมัน",
+            "en": "Wit was the good cop. Really good. He wasn’t acting. ...Crooks confessed because they didn’t want to be a nuisance."
+          },
+          "who": "officer-sompong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "mood": "memory",
+            "music": "sad",
+            "ms": 6400,
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมแค่ตะโกน ใครก็ทำได้",
+            "en": "All I did was shout. Anybody can do that."
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมษา เมียมันเสีย มันส่งใบลามาใบเดียว ลาป่วยหนึ่งวัน ...ผมก็ต่อให้มันทุกวัน เขียนเองทุกเช้า",
+            "en": "In April his wife died. He sent in one slip: sick, one day. ...I’ve been renewing it. I write one every morning."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6800,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ทำไมไม่ไปหาเขา",
+            "en": "...Why didn’t you go and see him?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไป ...บ้านมีคนอื่นอยู่แล้ว เขาว่าซื้อต่อมาตั้งแต่ปีก่อน",
+            "en": "I did. ...There were other people in his house. They’d bought it the year before."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้านายรู้ว่าเก้าอี้ว่าง เขาจะส่งคนใหม่มานั่ง ผมเลยเล่นมันทั้งสองคนนี่แหละ",
+            "en": "If the chief hears that chair’s empty, he’ll put somebody in it. So I do the both of us."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะ ข้าวปั้นที่มีรอยกัดยังนอนอยู่ในถุง หมวกสาหร่ายใบจิ๋วตั้งอยู่ข้างๆ",
+          "en": "The bitten rice ball lies in its bag. Beside it stands the tiny cap."
+        },
+        "options": [
+          {
+            "id": "turn-bag",
+            "label": {
+              "th": "(หมุนถุงให้ดาบเห็นหมวกใบจิ๋ว)",
+              "en": "(Turn the bag round, so that he sees the tiny cap)"
+            },
+            "next": "seat",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนานมาก) ...มันพับห่อแบบนี้ทุกมื้อ สิบเก้าปี ...ผมบังคับให้มันเลิกมาสิบเก้าปี",
+                "en": "(doesn’t move for a long time) ...He folds them like that. Every meal. Nineteen years. ...For nineteen years I’ve been telling him to stop."
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "file": 3,
+              "hat": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["wrapper"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "break-promise",
+            "label": {
+              "th": "ลุงหลังร้าน นิ้วก้อยงอ พับผ้าห่มเป็นสี่เหลี่ยม",
+              "en": "The man behind the shop has a crooked little finger, and folds his blanket square"
+            },
+            "next": "seat",
+            "reply": {
+              "say": {
+                "th": "(ลุกจนเก้าอี้ล้ม) ...สี่เหลี่ยมคมไหม",
+                "en": "(gets up so fast the chair falls over) ...Sharp corners?"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "scene-visit",
+            "label": {
+              "th": "ผู้ต้องหาขอไปชี้ที่เกิดเหตุ",
+              "en": "The suspect would like to show you the scene of the crime"
+            },
+            "next": "seat",
+            "reply": {
+              "say": {
+                "th": "...ที่เกิดเหตุ (หยิบแจ็กเก็ตจากเก้าอี้ตัวที่สาม) ...ผมไม่ได้ถามอะไรทั้งนั้นนะ",
+                "en": "...The scene of the crime. (takes the jacket from the third chair) ...I haven’t asked you a thing."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 1,
+              "hat": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "leave-slips",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "แฟ้มใบลา",
+            "en": "The file of sick notes"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "สองร้อยสี่สิบสองใบ อาการไม่ซ้ำกันเลย \"เป็นหวัด\" \"เป็นหวัดของแมว\" \"คิดถึงบ้าน\" ใบล่าสุดเขียนแค่ว่า \"ยัง\"",
+            "en": "Two hundred and forty-two of them, and no illness twice. “A cold.” “A cat’s cold.” “Homesick.” The last one just says: “Not yet.”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "seat",
+      "name": {
+        "th": "เบาะรถ ตีสาม",
+        "en": "The motorbike, three in the morning"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "สามร้อยเมตรจากโรงพักถึงร้าน ดาบเดินช้า พอถึงมอเตอร์ไซค์ตัวเอง เขาหยุด",
+            "en": "It is three hundred metres from the station to the shop. He walks slowly. When he gets to his motorbike, he stops."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "03:24 น.",
+              "en": "03:24"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ฉายไฟไปที่เบาะ) ...ไม่มี",
+            "en": "(shines his torch on the seat) ...There isn’t one."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อะไรไม่มี",
+            "en": "Isn’t one what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าวปั้น ...แปดเดือน ไม่เคยขาดเลยสักคืน ฝนตกยังห่อถุงมาให้",
+            "en": "A rice ball. ...In eight months he’s never missed a night. When it rained he put it in a bag."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขามองเบาะว่างๆ แล้วค่อยๆ หันมามองคุณ ข้าวปั้นทั้งสี่สิบก้อนของคืนนี้ อยู่ในห้องของกลางของเขา",
+            "en": "He looks at the empty seat. Then, slowly, at you. All forty of tonight’s rice balls are in his evidence room."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 6200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมจับข้าวของเขามา",
+            "en": "...I’ve arrested his dinner."
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตีสามยี่สิบสี่ ซอยเงียบมาก มีรอยเช็ดฝุ่นเป็นวงบนกระจกมองข้าง",
+          "en": "It is 03:24, and very quiet. Somebody has rubbed a clean circle on the mirror."
+        },
+        "options": [
+          {
+            "id": "go-back-for-it",
+            "label": {
+              "th": "(วิ่งกลับไปเอาถาดของกลาง)",
+              "en": "(Run back for the tray of evidence)"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย! นั่นของกลาง! ...เอาไปให้หมดเลย!",
+                "en": "Hey! That’s EVIDENCE! ...Take the lot!"
+              },
+              "who": "officer-sompong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "still-taunt",
+            "label": {
+              "th": "ยังคิดว่าเขาเย้ยอยู่ไหม",
+              "en": "Do you still think he was taunting you?"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "...คนเย้ย เขาไม่เช็ดกระจกให้หรอกหลาน",
+                "en": "...People who taunt you don’t clean your mirrors, dear."
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "file": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "walk-on",
+            "label": {
+              "th": "เดินต่อเถอะ ใกล้ถึงแล้ว",
+              "en": "Come on. It isn’t far now"
+            },
+            "next": "shop",
+            "reply": {
+              "say": {
+                "th": "สามร้อยเมตร ...ผมผ่านร้านนั้นทุกคืน ไม่เคยเดินอ้อมไปดูข้างหลังเลย",
+                "en": "Three hundred metres. ...I’ve gone past that shop every night. I never once walked round the back."
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "name": {
+        "th": "รับถุงไหมคะ",
+        "en": "Would you like a bag?"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลืมตาข้างเดียว) ยินดีต้อนรับค่ะ... อ้าว ผู้ต้องหา",
+            "en": "(opens one eye) Welcome... Oh. It’s the suspect."
+          },
+          "who": "clerk-ning",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "clerk-ning",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "03:40 น.",
+              "en": "03:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้อง ลุงคนหลังร้าน... เขากินไส้อะไร",
+            "en": "Miss. The man at the back... Which filling does he have?"
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่กินค่ะ... เขากัดคำเดียว แล้วพับห่อคืน บอกว่า \"อันนี้ใช้ได้\"",
+            "en": "He doesn’t eat them... He takes one bite, folds the wrapper up, and says, “This one’s all right.”"
+          },
+          "who": "clerk-ning",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใช้ได้... ใช้ได้กับใคร",
+            "en": "All right... for whom?"
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาว) ไม่ได้บอกค่ะ แต่เขาเลือกแซลมอนทุกคืน แล้วแกะวาซาบิออก บอกว่า \"ไอ้นี่กระเพาะมันอ่อน\"",
+            "en": "(yawning) He never said. But it’s always the salmon. He scrapes out the wasabi. “This fellow’s got a weak stomach,” he says."
+          },
+          "who": "clerk-ning",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6400,
+            "voice": {
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดาบสมปองเอามือกุมท้อง ข้างที่เขาบ่นว่าปวดมาสิบเก้าปี",
+            "en": "The sergeant puts a hand on his stomach. On the side he has been complaining about for nineteen years."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูหลังร้านอยู่สุดทางเดิน มีแสงลอดเข้ามาเส้นเดียว",
+          "en": "The back door is at the end of the aisle. There’s one thin line of light under it."
+        },
+        "options": [
+          {
+            "id": "go-alone",
+            "label": {
+              "th": "ให้เราเข้าไปก่อนนะ ลุงแกกลัวเครื่องแบบ",
+              "en": "Let me go first. He’s afraid of uniforms"
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "...กลัวเครื่องแบบ (มองเสื้อตัวเอง) ...มันรีดให้ผมตัวนี้นะ",
+                "en": "...Afraid of uniforms. (looks down at his shirt) ...He used to iron this one for me."
+              },
+              "who": "officer-sompong",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-together",
+            "label": {
+              "th": "ไปด้วยกัน แต่ถอดหมวกนะ",
+              "en": "Come with me. But cap off"
+            },
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "(ยื่นหมวกให้หนิงถือ) ...รับฝากไหม",
+                "en": "(holds out the cap to Ning) ...Do you do left luggage?"
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "buy-coffee",
+            "label": {
+              "th": "(หยิบกาแฟกระป๋องสามกระป๋อง)",
+              "en": "(Take three cans of coffee from the fridge)"
+            },
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "รับถุง... ไม่ต้องหรอกเนอะ ใกล้แค่นี้",
+                "en": "Would you like a b... No. It isn’t far, is it."
+              },
+              "who": "clerk-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "hat": 1,
+              "file": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "back-door",
+          "asset": "prop.door-ajar",
+          "name": {
+            "th": "ประตูหลังร้าน",
+            "en": "The back door"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "แนบหูฟัง มีเสียงผิวปากเบาๆ ทำนองเดิมวนไปมา ดาบสมปองข้างหลังคุณผิวตามท่อนถัดไป แล้วรีบหยุด",
+            "en": "Put your ear to it. Somebody is whistling the same little tune, over and over. Behind you the sergeant whistles the next line, and stops himself"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "behind",
+      "name": {
+        "th": "หลังร้าน",
+        "en": "Behind the shop"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Miaow."
+          },
+          "who": "cat-inspector",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "crickets"
+              }
+            ],
+            "stand": [
+              {
+                "who": "cat-inspector",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "ไปคนเดียว",
+              "en": "Alone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว หลาน วันนี้มามือเปล่า ...ไม่เป็นไรๆ แมวมันไดเอท",
+            "en": "Oh, it’s you, dear. Nothing tonight? ...Never mind, never mind. The cats are on a diet."
+          },
+          "who": "partner-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "partner-wit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โดนจับมา ของกลางอยู่โรงพัก",
+            "en": "I was arrested. They’re evidence now."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือที่ลูบแมวหยุด) ...ใครสอบ",
+            "en": "(the hand on the cat stops) ...Who questioned you?"
+          },
+          "who": "partner-wit",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองคน ...คือมีคนเดียว แต่เล่นเป็นสองคน",
+            "en": "Two of them. ...Well, there was only one. But he did both."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะ แล้วเสียงหายไป) ...ไอ้บ้าเอ๊ย ...มันถอดหมวกแล้วเรียกหลานใช่ไหม นั่นบทผม",
+            "en": "(laughs, and then has no voice) ...The old fool. ...He takes his cap off and calls you dear, doesn’t he. That’s MY part."
+          },
+          "who": "partner-wit",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "ms": 6400,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาดึงแขนเสื้อลงมาปิดนิ้วก้อยข้างที่งอ",
+          "en": "He pulls his sleeve down over the crooked finger."
+        },
+        "options": [
+          {
+            "id": "chair-empty",
+            "label": {
+              "th": "เก้าอี้ตัวที่สามยังว่างอยู่นะ เสื้อก็รีดไว้แล้ว",
+              "en": "The third chair’s still empty. And the jacket’s been ironed"
+            },
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "...มันรีดผ้าเป็นที่ไหน ...มันรีดเองเหรอ",
+                "en": "...He can’t iron. ...He did it himself?"
+              },
+              "who": "partner-wit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "file": 2,
+              "hat": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "weak-stomach",
+            "label": {
+              "th": "ทำไมต้องกัดก่อนทุกก้อน",
+              "en": "Why do you bite every one of them first?"
+            },
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "...ของมันหมดอายุแล้วนี่หลาน ถ้าจะมีใครปวดท้อง ก็ให้เป็นผม",
+                "en": "...They’re past their date, dear. If somebody’s going to have a stomach ache, it had better be me."
+              },
+              "who": "partner-wit",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "he-is-here",
+            "label": {
+              "th": "ลุง ...เขายืนอยู่หลังประตูนั่นแหละ",
+              "en": "Uncle... he’s standing behind that door"
+            },
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (เดินไปเปิดประตูให้)",
+                "en": "Miaow. (goes and opens it)"
+              },
+              "who": "cat-inspector",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "partner-wit",
+          "believed": {
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "(จัดปกเสื้อที่ไม่มีปก) ...หน้าผมเป็นไงบ้าง",
+                "en": "(straightens a collar that isn’t there) ...How do I look?"
+              },
+              "who": "partner-wit",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            }
+          },
+          "doubted": {
+            "next": "face",
+            "reply": {
+              "say": {
+                "th": "ลุงยังไม่พร้อมหรอกหลาน... (ประตูเปิดพอดี)",
+                "en": "I’m not ready, dear... (and the door opens)"
+              },
+              "who": "partner-wit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hat": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "blanket",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดใต้ผ้าห่ม",
+            "en": "The notebook under the blanket"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"คืนที่ 1 แซลมอน ใช้ได้ คืนที่ 2 ทูน่า เปรี้ยว ปวดท้องนิดหน่อย ไม่เอาไปให้มัน คืนที่ 3...\" จดครบทุกคืน แปดเดือน",
+            "en": "“Night 1: salmon, all right. Night 2: tuna, sour. Bit of a stomach ache. Didn’t take him that one. Night 3...” Every night for eight months"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "name": {
+        "th": "สลับบท",
+        "en": "The wrong parts"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ชายสองคนยืนห่างกันสามเมตร ระหว่างกลางมีแมวสิบเอ็ดตัว ไม่มีใครพูดก่อน",
+            "en": "Two men stand three metres apart, with eleven cats between them. Neither will speak first."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["pull"],
+            "ms": 5400,
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "left"
+              },
+              {
+                "who": "partner-wit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกจอดรถเบี้ยว! ทุกคืน! แปดเดือน!",
+            "en": "You PARK CROOKED! Every night! For EIGHT MONTHS!"
+          },
+          "who": "partner-wit",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "strong"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "angry"
+            },
+            "moves": [
+              {
+                "who": "partner-wit",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.3,
+                    "x": -14,
+                    "y": 0,
+                    "size": 108
+                  },
+                  {
+                    "at": 1,
+                    "x": -10,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบามาก) ...หิวน้ำไหม วิทย์",
+            "en": "(very quietly) ...Would you like some water, Wit?"
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องมาดีกับผม! นั่นบทผม!",
+            "en": "Don’t you be NICE to me! That’s MY part!"
+          },
+          "who": "partner-wit",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "angry",
+              "sound": "sob",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเล่นมาแปดเดือน ไม่มีใครสารภาพเลยสักคน",
+            "en": "I’ve played it for eight months. Nobody’s confessed. Not one."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมขายบ้าน รักษาเขา แล้วก็ไม่หาย ...ผมไม่รู้จะเดินกลับเข้าไป แล้วเรียกใครว่าหลานได้ยังไง",
+            "en": "...I sold the house for her treatment. She died anyway. ...I didn’t know how to walk back in there and call anybody dear."
+          },
+          "who": "partner-wit",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "ms": 7000,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Miaow."
+          },
+          "who": "cat-inspector",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แมวส้มเดินไปนั่งตรงกลาง ทั้งคู่หันมามองคุณ",
+          "en": "The orange cat sits down exactly halfway. Both men look at you."
+        },
+        "options": [
+          {
+            "id": "serve-food",
+            "label": {
+              "th": "(แกะข้าวปั้นก้อนหนึ่ง แบ่งสอง)",
+              "en": "(Unwrap one rice ball, and break it in two)"
+            },
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยว) ...ก้อนนี้ไม่มีรอยกัด ไม่ชินเลย",
+                "en": "(chewing) ...No bite in this one. It doesn’t taste right."
+              },
+              "who": "officer-sompong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "hat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "both-guilty",
+            "label": {
+              "th": "สรุป ผิดทั้งคู่ คนหนึ่งไม่ถาม คนหนึ่งไม่บอก",
+              "en": "Verdict: both guilty. One didn’t ask, one didn’t tell"
+            },
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "...หลานคนนี้เหมาะกับหมวกนะ",
+                "en": "...That cap would suit this one."
+              },
+              "who": "partner-wit",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fix-parking",
+            "label": {
+              "th": "ไปจอดรถให้ตรงก่อนไหม แล้วค่อยคุยกัน",
+              "en": "Why not park the bike straight first? Then talk"
+            },
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "(เดินไปจอดใหม่จริงๆ) ...ตรงยัง (วิทย์พยักหน้า)",
+                "en": "(actually goes and does it) ...Straight? (Wit nods)"
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "partner-wit",
+          "believed": {
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "(เอาแขนเสื้อเช็ดหน้า) ...เออ ...ก็ได้",
+                "en": "(wipes his face on his sleeve) ...Yes. ...All right."
+              },
+              "who": "partner-wit",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            }
+          },
+          "doubted": {
+            "next": "report",
+            "reply": {
+              "say": {
+                "th": "...พูดเหมือนง่ายนะหลาน (แต่ก็ขยับลังให้นั่ง)",
+                "en": "...You make it sound easy, dear. (but he moves over on the cardboard)"
+              },
+              "who": "partner-wit",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "report",
+      "name": {
+        "th": "หน้าสุดท้ายของแฟ้ม",
+        "en": "The last page of the file"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "หกโมงเช้า โต๊ะโจ๊กข้างโรงพัก ดาบต้องส่งสำนวนก่อนเจ็ดโมง ช่อง \"ผู้ต้องหา\" ยังว่าง",
+            "en": "Six in the morning, a porridge table beside the station. The report is due at seven. Under “Suspect” there is still nothing."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "officer-sompong",
+                "spot": "left"
+              },
+              {
+                "who": "partner-wit",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "05:58 น.",
+              "en": "05:58"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แจ้งข่าวด่วน! สำนักงานใหญ่จะมาตรวจร้านแปดโมง! เปลี่ยน!",
+            "en": "Breaking news! Head office is inspecting the shop at eight! Over!"
+          },
+          "who": "rider-tong",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "stand": [
+              {
+                "who": "rider-tong",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กัดปากกา) คดีข้าวปั้นสี่สิบก้อน... ต้องมีคนผิดหนึ่งคน คอมพิวเตอร์มันมีช่องเดียว",
+            "en": "(chewing his pen) The case of the forty rice balls... It wants one culprit. The computer’s only got the one box."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rider-tong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ใส่ชื่อผมไปสิ ผมกินอยู่ทุกคืน",
+            "en": "...Put me down. I was eating there every night."
+          },
+          "who": "partner-wit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกกัดคำเดียว ไม่เข้าองค์ประกอบความผิด",
+            "en": "You took ONE BITE. It doesn’t constitute an offence."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางหมวกไว้กลางโต๊ะ) ...ผู้ต้องหาว่าไง",
+            "en": "(puts the cap in the middle of the table) ...What does the suspect say?"
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาถูกยื่นมาให้คุณ บนโต๊ะมีโจ๊กสามชาม",
+          "en": "He holds the pen out to you. There are three bowls of porridge on the table."
+        },
+        "options": [
+          {
+            "id": "first-taste",
+            "label": {
+              "th": "ลุงวิทย์ บอกเขาสิ ว่าทำไมต้องกัดก่อน",
+              "en": "Wit. Tell him why you bit them first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ไม่ต้องหรอกหลาน",
+                "en": "...There’s no need, dear."
+              },
+              "who": "partner-wit",
+              "pose": "neutral"
+            },
+            "change": {
+              "hat": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["leave-slips"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "third-seat",
+            "label": {
+              "th": "ยังไม่ต้องเขียน พาเขาไปนั่งเก้าอี้ก่อน",
+              "en": "Don’t write anything yet. Take him to his chair first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองเสื้อที่รีดไว้) ...รอยรีดสองรอย มันรีดไม่เป็นจริงๆ ด้วย",
+                "en": "(looks at the jacket) ...Two creases in one sleeve. He really can’t iron."
+              },
+              "who": "partner-wit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "hat": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cat-did-it",
+            "label": {
+              "th": "ผู้ต้องหา: สีส้ม สี่ขา หลบหนี",
+              "en": "Suspect: orange, four legs, at large"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียนตามทุกคำ) ...ลายนิ้วมือ... ใช้ลายอุ้งเท้าได้ไหม",
+                "en": "(writes down every word) ...Fingerprints... Will a paw do?"
+              },
+              "who": "officer-sompong",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sign-it",
+            "label": {
+              "th": "เซ็นเอง สี่สิบก้อน คนเดียว จบเรื่อง",
+              "en": "I’ll sign. All forty, by myself. Case closed"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...แน่ใจนะหลาน (คราวนี้เขาไม่ได้ถือหมวก)",
+                "en": "...Are you sure, dear? (he isn’t holding the cap)"
+              },
+              "who": "officer-sompong",
+              "pose": "neutral"
+            },
+            "change": {
+              "file": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "officer-sompong",
+    "backdrop": "backdrop.interrogation-room"
+  },
+  "endings": [
+    {
+      "id": "tasted",
+      "title": {
+        "th": "อันนี้ใช้ได้",
+        "en": "This One’s All Right"
+      },
+      "text": {
+        "th": "วิทย์บอกแค่ว่า \"กลัวมันบูด\" ดาบสมปองลบคำว่า \"เย้ยเจ้าพนักงาน\" ออกจากแฟ้ม ใช้ยางลบก้อนเดียวหมดก้อน แล้วเขียนข้อหาใหม่ เย็นนั้นเขาทำข้าวปั้นเองครั้งแรก เบี้ยวมาก เขากัดหนึ่งคำ พับห่อ แล้วเลื่อนข้ามโต๊ะไป",
+        "en": "All Wit says is, “I was afraid they’d gone off.” Sompong rubs out “Taunting an officer”. It takes a whole eraser. Then he writes a new charge. That evening he makes his first rice ball. It is very crooked. He takes one bite, folds the wrapper, and slides it across the table."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...เค็มไปนะ",
+            "en": "...Bit salty."
+          },
+          "who": "partner-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "cut": "iris",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านข้อหาในแฟ้ม) \"ดูแลเจ้าพนักงาน โดยไม่ได้รับอนุญาต\" ...โทษตลอดชีวิต",
+            "en": "(reads the charge) “Taking care of an officer without permission.” ...That’s life."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["first-taste"]
+      },
+      "backdrop": "backdrop.interrogation-room"
+    },
+    {
+      "id": "three-chairs",
+      "title": {
+        "th": "เก้าอี้สามตัว",
+        "en": "Three Chairs"
+      },
+      "text": {
+        "th": "วิทย์กลับมานั่งเก้าอี้ตัวเดิม ใบลาใบสุดท้ายเขียนว่า \"หายแล้ว บางวัน\" คืนวันศุกร์มีคนสารภาพสามราย เพราะเกรงใจ ส่วนดาบสมปองลองเป็นตำรวจดีบ้างในวันที่วิทย์ไม่ไหว เขายังต้องใส่หมวกบ้าง เพราะหัวเย็น",
+        "en": "Wit is back in his chair. The last sick note says: “Better. Some days.” On Friday three people confess, so as not to be a nuisance. On the days when Wit can’t manage it, Sompong is the good cop. He still wears the cap now and then. His head gets cold."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ใจเย็นๆ นะหลาน หิวน้ำไหม",
+            "en": "Easy now, dear. Would you like some water?"
+          },
+          "who": "partner-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เห็นไหม ของจริงมันต้องแบบนี้",
+            "en": "...You see? THAT’S how it’s done."
+          },
+          "who": "officer-sompong",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["third-seat"]
+      },
+      "backdrop": "backdrop.interrogation-room"
+    },
+    {
+      "id": "paw-print",
+      "title": {
+        "th": "หมายจับสีส้ม",
+        "en": "Wanted: Orange"
+      },
+      "text": {
+        "th": "หมายจับติดทั่วเมือง ภาพสเก็ตช์เหมือนมาก สารวัตรส้มมามอบตัวเองทุกคืนตอนตีสอง กินของกลางหมดแล้วก็กลับ สำนักงานใหญ่แก้ระบบให้มีช่องใหม่ในรายงานสินค้าหายว่า \"แมว\" ปีแรกมีคนกดเก้าพันครั้ง หนิงกดไปแปดพัน",
+        "en": "There are posters all over town. It’s a very good likeness. Inspector Orange turns himself in every night at two, eats the evidence, and leaves. Head office adds a new box to its loss reports: “Cat”. In the first year it is ticked nine thousand times. Eight thousand of those are Ning."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Miaow."
+          },
+          "who": "cat-inspector",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "mood": "night",
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พยานให้การเป็นประโยชน์มาก",
+            "en": "...The witness has been most helpful."
+          },
+          "who": "officer-sompong",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cat-did-it"]
+      },
+      "backdrop": "backdrop.police-station"
+    },
+    {
+      "id": "one-baht-shelf",
+      "title": {
+        "th": "ชั้นหนึ่งบาท",
+        "en": "The One-Baht Shelf"
+      },
+      "text": {
+        "th": "คนจากสำนักงานใหญ่อ่านคำให้การของคุณจนจบ แล้วถามว่าตีสองพวกเราทิ้งไปกี่ก้อนทั่วประเทศ ไม่มีใครตอบ เดือนต่อมาทุกสาขามีชั้นเล็กๆ ข้างประตูหลัง ก้อนละบาท ไม่ถามชื่อ หนิงเป็นคนเขียนป้าย ตัวหนังสือเอียงเพราะหลับ",
+        "en": "The man from head office reads your statement to the end. Then he asks how many they throw away at two in the morning, in the whole country. Nobody answers. A month later there’s a little shelf by every back door. One baht each, no names. Ning wrote the sign. The letters slope, because she was asleep."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(หาว) ...รับถุงไหมคะ ...ไม่รับเงินนะคะ",
+            "en": "(yawning) ...Would you like a bag? ...No, not your money."
+          },
+          "who": "clerk-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "hat",
+            "min": 9
+          }
+        ],
+        "picked": ["sign-it"]
+      },
+      "backdrop": "backdrop.convenience-store-2am"
+    },
+    {
+      "id": "case-closed",
+      "title": {
+        "th": "ปิดคดีเรียบร้อย",
+        "en": "Case Closed"
+      },
+      "text": {
+        "th": "คุณจ่ายค่าปรับสี่ร้อยบาท ร้านติดกุญแจประตูหลัง หนิงถูกย้ายไปกะกลางวัน เธอไม่ง่วงแล้ว แต่จำใครไม่ได้ คืนนั้นตีสาม เบาะรถของดาบสมปองว่าง เขายืนรออยู่จนสว่าง โดยไม่ได้บอกตัวเองว่ารออะไร",
+        "en": "You pay a fine of four hundred baht. The shop puts a padlock on its back door. Ning is moved to the day shift. She isn’t sleepy any more, and she remembers nobody. At three that night there is nothing on the sergeant’s motorbike. He stands beside it until it gets light, and doesn’t tell himself what for."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...คืนนี้ไม่มีคดี",
+            "en": "...No case tonight."
+          },
+          "who": "officer-sompong",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "effects": [],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.police-station"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "แมว",
+        "en": "cat"
+      },
+      {
+        "th": "ประตูหลัง",
+        "en": "back door"
+      },
+      {
+        "th": "หมดอายุ",
+        "en": "expired"
+      },
+      {
+        "th": "ถุง",
+        "en": "bag"
+      },
+      {
+        "th": "หิว",
+        "en": "hungry"
+      },
+      {
+        "th": "เก้าอี้",
+        "en": "chair"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "stole"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "โกหก",
+        "en": "lied"
+      },
+      {
+        "th": "ไม่รู้",
+        "en": "no idea"
+      },
+      {
+        "th": "ทนาย",
+        "en": "lawyer"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "tasted": {
+      "th": "ของบนเบาะรถไม่ได้มีไว้เย้ย ลองดูห่อ แล้วดูแฟ้มใบลา",
+      "en": "What was left on the motorbike was no insult. Look at the wrapper, and at the sick notes"
+    },
+    "three-chairs": {
+      "th": "เก้าอี้ตัวที่สามรอใครอยู่",
+      "en": "Somebody is missing from the third chair"
+    },
+    "paw-print": {
+      "th": "บางครั้งผู้ต้องหาก็เดินสี่ขา",
+      "en": "Now and then the culprit walks on four legs"
+    },
+    "one-baht-shelf": {
+      "th": "ถ้าดาบไว้ใจคุณมากพอ คำสารภาพก็มีน้ำหนัก",
+      "en": "If he trusts you enough, a confession carries weight"
+    },
+    "case-closed": {
+      "th": "ใครผิดหนึ่งคน แล้วทุกอย่างก็จบ จบจริงๆ",
+      "en": "One culprit, and it’s all over. Really all of it"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-exam-hall-palm-notes",
+    "line": {
+      "th": "หนิงยื่นใบเสร็จที่มีคนลืมไว้ ด้านหลังเป็นลายมือ ข้อสุดท้ายเป็นชื่อคน \"ของเด็กที่มีสอบเช้านี้ค่ะ ลอกลงฝ่ามือไปหมดแล้ว\"",
+      "en": "Ning holds out a receipt with a handwritten list on it. The last item is a name. “It’s for this morning’s exam. They’ve copied it on to their palm.”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "clerk-ning",
+      "ask": {
+        "th": "ก่อนดาบสมปองจะเปิดแฟ้มสอบสวน ตกลงคืนนั้นซื้อข้าวปั้นสี่สิบก้อนไปทำไม",
+        "en": "Before Officer Sompong starts questioning—why forty rice balls at 2 AM?"
+      },
+      "ideas": [
+        {
+          "th": "เตรียมเสบียงจัดปิกนิกชมพระอาทิตย์ขึ้น",
+          "en": "stocking a sunrise picnic for friends"
+        },
+        {
+          "th": "กดสั่งในแอปผิดศูนย์เกินมาหนึ่งตัว",
+          "en": "typed an extra zero in the delivery app"
+        },
+        {
+          "th": "ซ้อมแข่งกินจุระดับมหาวิทยาลัย",
+          "en": "training for a campus eating contest"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

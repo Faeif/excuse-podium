@@ -1,0 +1,3304 @@
+{
+  "title": {
+    "th": "ลูมินอลกากเพชร: แล็บนิติเวชวิบวับ",
+    "en": "Glitter Luminol: The Sparkling Forensics Lab"
+  },
+  "tagline": {
+    "th": "ทุกการสัมผัสทิ้งร่องรอย และร่องรอยพวกนี้วิบวับ",
+    "en": "Every touch leaves a trace, and these ones sparkle"
+  },
+  "synopsis": {
+    "th": "คุณแอบสลับสเปรย์ตรวจคราบเป็นสเปรย์กากเพชรเพื่อถ่ายคลิปตลก อีกสองชั่วโมงหัวหน้าแล็บจะสาธิตออกทีวีสด พอเขาเปิดไฟยูวี ทุกคนในแล็บก็มีรอยมือของใครบางคนติดอยู่ รวมทั้งตัวเขาเอง",
+    "en": "You filled the lab’s stain spray with glitter for a laugh. In two hours your boss shows it on live TV. Then he turns on the UV lamp, and everybody is wearing somebody’s handprint. So is he."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "doctor-pathawee",
+      "name": {
+        "th": "ดร.ปฐพี หัวหน้าแล็บ",
+        "en": "Dr. Pathawee"
+      },
+      "portrait": "cast.case.forensic.neutral",
+      "about": {
+        "th": "หัวหน้าแล็บที่ล้างมือวันละสี่สิบรอบ และเกลียดคำว่า \"ประมาณ\" ซ้อมออกทีวีมาทั้งอาทิตย์",
+        "en": "Head of the lab. Washes his hands forty times a day, hates the word “roughly”, and has rehearsed for television all week"
+      },
+      "secret": {
+        "th": "มีเสื้อกาวน์ตัวหนึ่งที่ไม่ยอมส่งซัก",
+        "en": "There is one lab coat he will not send to the wash"
+      }
+    },
+    {
+      "id": "intern-film",
+      "name": {
+        "th": "ฟิล์ม เด็กฝึกงาน",
+        "en": "Film the Intern"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "เพื่อนฝึกงานผู้ร่วมก่อเหตุ มีแผนสำรองเสมอ แต่ไม่เคยมีแผนหลัก",
+        "en": "Your partner in crime. Always has a plan B, and never a plan A"
+      },
+      "secret": {
+        "th": "กินข้าวกล่องของคนอื่นในตู้เย็นแล็บมาสิบเก้าวันแล้ว",
+        "en": "Has been eating somebody’s lunch out of the lab fridge for nineteen days"
+      }
+    },
+    {
+      "id": "robot-labby",
+      "name": {
+        "th": "แล็บบี้ หุ่นยนต์บันทึก",
+        "en": "Labby the Log Robot"
+      },
+      "portrait": "avatar.x2-bot",
+      "about": {
+        "th": "จดทุกอย่างที่ขยับในแล็บ แล้วรายงานออกเสียงโดยไม่มีใครถาม",
+        "en": "Writes down whatever moves in the lab, and reports it aloud without being asked"
+      },
+      "secret": {
+        "th": "เต้นรำกับเครื่องดูดฝุ่นตอนตีสอง",
+        "en": "Dances with the vacuum cleaner at two in the morning"
+      }
+    },
+    {
+      "id": "auntie-sai",
+      "name": {
+        "th": "ป้าใส แม่บ้านแล็บ",
+        "en": "Auntie Sai"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "ซักเสื้อกาวน์ให้ทั้งแล็บมายี่สิบปี รู้จักทุกคนจากคราบ",
+        "en": "Has washed the lab’s coats for twenty years and knows everybody by their stains"
+      },
+      "secret": {
+        "th": "มือขวามีกากเพชรเต็มฝ่ามือ และตอบไม่ตรงคำถาม",
+        "en": "Has glitter all over her right palm, and does not quite answer when asked"
+      }
+    },
+    {
+      "id": "director",
+      "name": {
+        "th": "ท่านอธิบดี",
+        "en": "The Director-General"
+      },
+      "portrait": "character.chairman",
+      "about": {
+        "th": "ผู้ใหญ่ที่สุดในตึก มาเป็นแขกในรายการ ไม่เคยยิ้มในที่ทำงาน",
+        "en": "The most important man in the building, and guest of the show. Has never smiled on duty"
+      },
+      "secret": {
+        "th": "ลงมาตรวจห้องซักผ้าบ่อยผิดปกติ",
+        "en": "Inspects the laundry room surprisingly often"
+      }
+    },
+    {
+      "id": "producer-kong",
+      "name": {
+        "th": "พี่ก้อง โปรดิวเซอร์",
+        "en": "Kong the Producer"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "โปรดิวเซอร์รายการสด กาแฟแก้วที่เจ็ดของวัน เรียกทุกหายนะว่า \"คอนเทนต์\"",
+        "en": "Producer of a live show, on his seventh coffee. Calls every disaster “content”"
+      },
+      "secret": {
+        "th": "กลัวความเงียบในรายการมากกว่าไฟไหม้",
+        "en": "Would rather have a fire on air than a silence"
+      }
+    }
+  ],
+  "meters": [],
+  "scenes": [
+    {
+      "id": "sparkle",
+      "name": {
+        "th": "แล็บ สี่โมงสิบ",
+        "en": "The lab, ten past four"
+      },
+      "backdrop": "backdrop.science-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึกที่ 0417 ตรวจพบอนุภาควิบวับ เกินมาตรฐานสี่สิบเท่า จบการรายงานค่ะ",
+            "en": "Log 0417. Sparkling particles detected. Forty times above the limit. End of report."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "robot-labby",
+                "spot": "back-left"
+              }
+            ],
+            "card": {
+              "th": "16:10 น. ก่อนออกอากาศ 1 ชั่วโมง 50 นาที",
+              "en": "16:10. On air in 1 hour 50 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนบอกล้างมือแล้วไง! เมื่อคืนเราสลับไปแค่ขวดเดียวเองนะ",
+            "en": "You said you’d washed your hands! We only swapped ONE bottle!"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ซ้อมกับกระจก) สวัสดีครับ ผมดอกเตอร์ปฐพี... ไม่เอา... สวัสดีครับ! ผมอยู่ในนี้!",
+            "en": "(rehearsing at the mirror) Good evening, I’m Dr. Pathawee... No... Hello! I’m in here!"
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมต้อง \"ผมอยู่ในนี้\" ล่ะครับ",
+            "en": "Why “I’m in here”, sir?"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดันแว่น ไม่ตอบ) ...แขนเสื้อคุณครับ ตามหลักวิทยาศาสตร์แล้ว ไม่ควรวิบวับ",
+            "en": "(pushes up his glasses and does not answer) ...Your sleeve. Scientifically speaking, it ought not to sparkle."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดร.ปฐพีหยิบคีมขึ้นมา ทุกสายตาอยู่ที่แขนเสื้อคุณ",
+          "en": "Dr. Pathawee picks up his tweezers. Everybody is looking at your sleeve."
+        },
+        "options": [
+          {
+            "id": "sweat",
+            "label": {
+              "th": "เหงื่อคนขยัน มันตกผลึก",
+              "en": "It’s the sweat of hard work. It has crystallised"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "เหงื่อตกผลึกเป็นเกลือครับ ...นี่สีเงิน หกเหลี่ยม ตัดด้วยเครื่อง",
+                "en": "Sweat crystallises into salt. ...This is silver, has six sides and was cut by a machine."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-film",
+            "label": {
+              "th": "ฟิล์มเป็นก่อน ติดกันทางอากาศ",
+              "en": "Film had it first. It’s going round"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย! ...แผนสำรองข้อหนึ่ง คือไม่ขายกันนะ!",
+                "en": "HEY! ...Plan B, point one, was that we don’t sell each other!"
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "looks-dear",
+            "label": {
+              "th": "สเปรย์รุ่นใหม่ ตรวจคราบได้ แถมดูแพง",
+              "en": "It’s the new spray. It finds stains AND looks expensive"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "แล็บนี้ไม่มีงบสำหรับคำว่า \"ดูแพง\" ครับ",
+                "en": "This laboratory has no budget for “looks expensive”."
+              },
+              "who": "doctor-pathawee",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "doctor-pathawee",
+          "believed": {
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "น่าเชื่อ... ร้อยละหกสิบสองครับ ที่เหลือผมจะดูด้วยไฟยูวี",
+                "en": "I find that... sixty-two per cent plausible. For the rest I have a UV lamp."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "ปากคนโกหกได้ครับ แขนเสื้อโกหกไม่ได้ ปิดไฟ",
+                "en": "People can lie. Sleeves cannot. Lights off, please."
+              },
+              "who": "doctor-pathawee",
+              "pose": "shocked-rage"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lamp",
+      "name": {
+        "th": "ปิดไฟ เปิดยูวี",
+        "en": "Lights off, lamp on"
+      },
+      "backdrop": "backdrop.science-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกการสัมผัสทิ้งร่องรอยครับ แตะประตู แตะแก้ว แตะกัน แสงนี้ไม่เคยเกรงใจใคร",
+            "en": "Every touch leaves a trace. On a door, on a glass, on each other. This lamp has never spared anybody’s feelings."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "shutter",
+                "at": 0.1
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ในความมืด ทุกคนมีรอยมือเรืองแสงติดอยู่ ฟิล์มมีรอบปาก แล็บบี้มีรอบเอว ป้าใสที่เพิ่งเข้ามาเอาถังขยะ มีเต็มฝ่ามือขวา",
+            "en": "In the dark everybody glows. Film has it round his mouth. Labby has it round her waist. Auntie Sai, who only came in for the bin, has it all over her right palm."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-sai",
+                "spot": "far-right"
+              },
+              {
+                "who": "robot-labby",
+                "spot": "back-left"
+              },
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "ms": 6400
+          }
+        },
+        {
+          "say": {
+            "th": "รอบเอวของดิฉันเกิดจากการเต้นรำกับเครื่องดูดฝุ่น เวลาตีสองถึงตีสาม จบการรายงานค่ะ",
+            "en": "The marks round my waist result from dancing with the vacuum cleaner between two and three in the morning. End of report."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของป้านี่... ราวบันไดจ้ะ ราวบันไดมัน... วิบวับ",
+            "en": "Mine is off the... banister. It’s a very... sparkly banister."
+          },
+          "who": "auntie-sai",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ราวบันไดไม่บีบมือตอบครับ รอยนี้มีนิ้วทับอยู่ห้านิ้ว",
+            "en": "Banisters do not squeeze back, Auntie. There are five fingers on top of yours."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) มันลามไปทั้งตึกแล้ว ของจริงฉันซ่อนไว้ในตู้เย็น ไปเอากลับมาสลับก่อนเขาขึ้นรถ!",
+            "en": "(whispering) It’s all over the building. I hid the real bottle in the fridge. We swap it back before he gets in the van!"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดร.ปฐพีให้เวลาสามสิบนาที หาต้นตอของกากเพชรให้เจอ",
+          "en": "Dr. Pathawee gives you thirty minutes to find where the glitter is coming from."
+        },
+        "options": [
+          {
+            "id": "to-fridge",
+            "label": {
+              "th": "ไปตู้เย็นกับฟิล์ม ก่อนที่ปากมันจะเรืองแสงกว่านี้",
+              "en": "The fridge, with Film, before his mouth glows any brighter"
+            },
+            "next": "pantry",
+            "reply": {
+              "say": {
+                "th": "(เช็ดปาก) ไม่ใช่อย่างที่คิดนะ!",
+                "en": "(wiping his mouth) It’s not what you think!"
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "to-laundry",
+            "label": {
+              "th": "ไปห้องซักผ้ากับป้าใส เสื้อทุกตัวต้องผ่านที่นั่น",
+              "en": "The laundry, with Auntie Sai. Every coat goes through there"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "ได้จ้ะ... เดินคนละฝั่งราวบันไดนะ",
+                "en": "All right, dear... You take the other side of the stairs."
+              },
+              "who": "auntie-sai",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "coat-back",
+          "asset": "prop.uv-lamp",
+          "name": {
+            "th": "หลังเสื้อกาวน์ของ ดร.",
+            "en": "The back of the doctor’s coat"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มีรอยเล็กๆ สองรอยเรืองแสงอยู่ต่ำกว่าเอว กากเพชรตรงนั้นไม่ใช่หกเหลี่ยมสีเงิน มันเป็นรูปดาว สีชมพู",
+            "en": "Two small marks glow on it, below the waist. The glitter there is not silver and six-sided. It is pink, and shaped like stars"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "name": {
+        "th": "ตู้เย็นแล็บ",
+        "en": "The lab fridge"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "(คุ้ยตู้เย็น) ตัวอย่างดิน ตัวอย่างน้ำ โยเกิร์ต... ห้ามสลับสามอย่างนี้นะ เคยแล้ว",
+            "en": "(digging through the fridge) Soil sample, water sample, yoghurt... Never mix those three up. I have."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบปากแกมาจากไหน",
+            "en": "What’s that round your mouth?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มีข้าวกล่องอยู่ในนี้ทุกเช้า แครอตตัดเป็นรูปดาว แล้วก็อยู่จนเย็นทุกวัน ไม่มีใครมาเอา! ฉันกลัวมันเสีย!",
+            "en": "...There’s a lunch box in here every morning. Carrots cut into stars. And every evening it’s still there. Nobody comes for it! I didn’t want it to go off!"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กี่วันแล้ว",
+            "en": "How long has this been going on?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "สิบเก้า ...อร่อยทุกวันเลยนะ เหมือนคนทำตั้งใจให้ใครสักคน",
+            "en": "Nineteen days. ...It’s good, too. As if somebody was making it for somebody."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นล่างสุดที่ฟิล์มซ่อนขวดจริงไว้ ว่างเปล่า มีแต่รอยวงกลมของก้นขวด",
+            "en": "On the bottom shelf, where Film hid the real bottle, there is only the ring it has left."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "ask",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนสำรองข้อสอง... คือไม่มีข้อสอง",
+            "en": "Plan B, point two... There is no point two."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใครสักคนหยิบขวดจริงไปแล้ว",
+          "en": "Somebody has taken the real bottle."
+        },
+        "options": [
+          {
+            "id": "confess-film",
+            "label": {
+              "th": "แกต้องบอกเจ้าของข้าวกล่องนะ",
+              "en": "You have to tell whoever makes that lunch"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "บอกว่าอะไร \"ขอบคุณที่เลี้ยงมาสิบเก้าวัน\" เหรอ",
+                "en": "And say what? “Thanks for bringing me up these nineteen days”?"
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-carrot",
+            "label": {
+              "th": "(กินแครอตรูปดาวหนึ่งชิ้น) หลักฐานต้องตรวจสอบ",
+              "en": "(eat one carrot star) Evidence has to be examined"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "ใช่ไหมล่ะ! ...หวานเนอะ",
+                "en": "You see? ...Sweet, isn’t it."
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "crayon-date",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินข้างตู้เย็น",
+            "en": "The calendar by the fridge"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "วันนี้ถูกวงด้วยสีเทียนสีชมพู วงใหญ่จนกินไปถึงวันพรุ่งนี้ เขียนว่า \"6 โมงเย็น!!!\"",
+            "en": "Today has a ring round it in pink crayon, so big that it takes in tomorrow. It says “6 O’CLOCK!!!”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": {
+        "th": "ห้องซักผ้าชั้นใต้ดิน",
+        "en": "The laundry in the basement"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "เสื้อกาวน์ป้ารู้จักทุกตัวจ้ะ ตัวนี้ฟิล์ม ซอสพริก ตัวนี้เธอ กาวกับความลับ",
+            "en": "I know all the coats, dear. This one’s Film: chilli sauce. This one’s yours: glue, and secrets."
+          },
+          "who": "auntie-sai",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-sai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วของ ดร. ล่ะ",
+            "en": "And the doctor’s?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลกจ้ะ คนที่ล้างมือวันละสี่สิบรอบ ไม่ส่งเสื้อมาซักสิบเก้าวันแล้ว",
+            "en": "Now that’s odd. A man who washes his hands forty times a day, and he hasn’t sent me that coat for nineteen days."
+          },
+          "who": "auntie-sai",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าขอไปสามรอบ เขาบอกว่าเป็นการทดลอง ป้าถามว่าทดลองอะไร เขาบอกว่า... \"ดูว่ามันจะอยู่ได้นานแค่ไหน\"",
+            "en": "I’ve asked three times. It’s an experiment, he says. What kind of experiment? “To see how long it lasts,” he says."
+          },
+          "who": "auntie-sai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หน้าเข้ามา) ใส... อ้าว ผม... มาตรวจเครื่องซักผ้าครับ",
+            "en": "(puts his head in) Sai... Ah. I am... inspecting the washing machines."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "stand": [
+              {
+                "who": "director",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรวจแล้วเมื่อเช้าค่ะท่าน",
+            "en": "You inspected them this morning, sir."
+          },
+          "who": "auntie-sai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ต้องตรวจซ้ำครับ",
+            "en": "...One has to be thorough."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "director",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าใสหันไปพับผ้าที่พับแล้ว ฝ่ามือขวายังวิบวับอยู่",
+          "en": "Auntie Sai begins to fold things that are already folded. Her right palm is still sparkling."
+        },
+        "options": [
+          {
+            "id": "banister-tie",
+            "label": {
+              "th": "ราวบันไดนี่... ผูกเนกไทด้วยเหรอ",
+              "en": "This banister of yours... does it wear a tie?"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนต้องจับเครื่องซักผ้า) อย่าไปบอกใครนะ ราวบันไดขี้อาย",
+                "en": "(laughs so much that she has to hold on to a machine) Don’t tell anyone. It’s a shy banister."
+              },
+              "who": "auntie-sai",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "good-for-you",
+            "label": {
+              "th": "เห็นแค่เครื่องซักผ้าที่ได้รับการดูแลดีมาก",
+              "en": "All I saw was some very well looked-after washing machines"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "ปากดีนะเรา ...ขอบใจจ้ะ",
+                "en": "You’ve got a tongue on you. ...Thank you, dear."
+              },
+              "who": "auntie-sai",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "strawberry",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ผ้าเช็ดหน้าของ ดร.",
+            "en": "The doctor’s handkerchief"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ผ้าของคนที่ใช้แต่น้ำยาฆ่าเชื้อ แต่มีกลิ่นแชมพูสตรอว์เบอร์รี แบบขวดที่มีรูปหมีอยู่ข้างหน้า",
+            "en": "He uses nothing but disinfectant. This smells of strawberry shampoo, the sort that comes in a bottle with a bear on it"
+          },
+          "flat": true,
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "bag",
+      "name": {
+        "th": "ห้องเก็บหลักฐาน",
+        "en": "The evidence store"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "แล็บบี้ขอรายงานเพิ่ม มีวัตถุอื่นที่วิบวับในตึกนี้ บันทึกที่ 0398 สิบเก้าวันก่อนค่ะ",
+            "en": "A further report. There is something else in this building that sparkles. Log 0398, nineteen days ago."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "robot-labby",
+                "spot": "left"
+              },
+              {
+                "who": "intern-film",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเก้า... เราเพิ่งก่อเรื่องเมื่อคืนนะ",
+            "en": "Nineteen... But we only did it last night."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "who": "intern-film",
+          "say": {
+            "th": "หน้าแล็บยังแก้ตัวอยู่เลยว่า \"{lie}\" แต่พอเปิดไฟม่วงปุ๊บ กากเพชรเรืองแสงเต็มห้องหลักฐานเลย!",
+            "en": "Outside you blamed \"{lie}\", and under UV the whole evidence room glows like a disco!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ไฟยูวี กล่องบริจาคห้องสมุดของโรงเรียนแห่งหนึ่งเรืองแสงขึ้นมา ข้างๆ กันมีผ้ากันเปื้อนของแม่ครัว เรืองแสงเหมือนกัน ดาว สีชมพู",
+            "en": "Under the lamp a school’s library donation box begins to glow. Beside it lies a cook’s apron, glowing just the same. Stars. Pink ones."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "ms": 6400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านรายงาน) \"อนุภาคบนกล่องตรงกับบนผ้ากันเปื้อน\" ...เขาใช้แผ่นนี้บอกว่าป้าแต๋วแม่ครัวขโมยเงินห้องสมุดเด็ก ขึ้นศาลวันจันทร์",
+            "en": "(reads the report) “Particles on the box match those on the apron.” ...This is how they know that the school cook stole the library money. She’s in court on Monday."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "ms": 6600,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครเซ็น",
+            "en": "Who signed it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดร.ปฐพี ...เขาตรวจสองชิ้นนี้เอง วันเดียวกัน ใส่เสื้อตัวเดียวกัน",
+            "en": "Dr. Pathawee. ...He examined both things himself. The same day. In the same coat."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แล็บบี้กะพริบไฟ เหมือนมีอะไรอยากรายงานแต่ไม่มีใครถาม",
+          "en": "Labby is blinking, like somebody with a report that nobody has asked for."
+        },
+        "options": [
+          {
+            "id": "visitor",
+            "label": {
+              "th": "(พับรายงานใส่กระเป๋า) แล็บบี้ วันนั้นมีใครมาที่แล็บบ้าง",
+              "en": "(pocket the report) Labby, who came to the lab that day?"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "ผู้มาเยือนหนึ่งคน ส่วนสูงหนึ่งเมตรสิบ ดร.ขอให้ไม่บันทึก ดิฉันจึงบันทึกว่า ไม่ได้บันทึกค่ะ",
+                "en": "One visitor. Height: one metre ten. The doctor asked me not to log it. I have therefore logged that I did not."
+              },
+              "who": "robot-labby",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-copy",
+            "label": {
+              "th": "ถ่ายสำเนารายงานไว้ก่อน เผื่อขวดไม่ใช่เรื่องใหญ่ที่สุดของวันนี้",
+              "en": "Copy that report. The bottle may not be our worst problem today"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "แผนสำรองข้อสาม... ข้อนี้ฉันไม่อยากมีเลย",
+                "en": "Plan B, point three... I wish there wasn’t one."
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "two-glitters",
+          "asset": "prop.magnifier",
+          "name": {
+            "th": "กากเพชรสองเม็ด",
+            "en": "Two grains of glitter"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "เม็ดจากแขนเสื้อคุณ หกเหลี่ยม สีเงิน ร้านเครื่องเขียน เม็ดจากกล่องบริจาค รูปดาว สีชมพู ขอบเบี้ยวเหมือนตัดด้วยกรรไกรเด็ก",
+            "en": "From your sleeve: silver, six-sided, from a stationer’s. From the box: a pink star, a little crooked, as if cut out with child’s scissors"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "noodles",
+      "name": {
+        "th": "บะหมี่ก่อนออกกล้อง",
+        "en": "Noodles before the show"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "เขาว่าอย่ากินก่อนออกกล้อง แต่กระเพาะผมร้องหกสิบเดซิเบลครับ นั่งสิ ผมเลี้ยง",
+            "en": "They say one shouldn’t eat before a broadcast. But my stomach is at sixty decibels. Do sit down. It’s on me."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "right"
+              },
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "16:55 น.",
+              "en": "16:55"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหั่นแครอตใส่ชามให้ทั้งสามคนโดยไม่ได้มอง ทุกชิ้นออกมาเป็นรูปดาว",
+            "en": "He slices a carrot into all three bowls without looking at what he is doing. Every slice comes out as a star."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ช้อนค้าง) ...ดร. ทำข้าวกล่องเองเหรอครับ",
+            "en": "(his spoon stops in mid-air) ...Do you make lunch boxes, sir?"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำเผื่อครับ เผื่อมีคนมาอีก ตอนเย็นมันหายไปทุกวัน ผมก็... สบายใจดี",
+            "en": "I make one in case. In case somebody comes back. It’s always gone by evening, so that’s... rather nice."
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สำลักบะหมี่)",
+            "en": "(chokes on his noodles)"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "sound": "cough",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถามหน่อยครับ เวลามองกล้อง ต้องมองตรงไหน... คนที่อยู่อีกฝั่งถึงจะรู้สึกว่าเรามองเขา",
+            "en": "May I ask you something? When one looks at a camera... where must one look, so that the person on the other side feels it’s them?"
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาวางตะเกียบลงขนานกันเป๊ะ แล้วรอคำตอบเหมือนรอผลแล็บ",
+          "en": "He lays down his chopsticks, exactly parallel, and waits as he would for a result."
+        },
+        "options": [
+          {
+            "id": "look-late",
+            "label": {
+              "th": "มองช้าๆ เหมือนเขานั่งใกล้จอเกินไปทุกวัน",
+              "en": "Slowly. As if they always sit too close to the screen"
+            },
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "...เขานั่งใกล้จอจริงๆ ครับ แม่เขาบ่นทุกวัน",
+                "en": "...She does. Her mother is always telling her."
+              },
+              "who": "doctor-pathawee",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wave",
+            "label": {
+              "th": "โบกมือไปเลย คนที่รู้ว่าเราโบกให้ เขารู้เอง",
+              "en": "Just wave. Whoever it’s for will know"
+            },
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "(โบกมือให้ขวดน้ำปลา) แบบนี้หรือครับ... องศามันได้ไหม",
+                "en": "(waves at the fish sauce) Like this?... Is that a good angle?"
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-is-it",
+            "label": {
+              "th": "ใครอยู่อีกฝั่ง",
+              "en": "Who is on the other side?"
+            },
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "ผู้ชมครับ ...หนึ่งคน",
+                "en": "The audience. ...Of one."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "doctor-pathawee",
+          "believed": {
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "(จดใส่สมุดเล่มเล็ก) \"ให้มองเหมือน...\" ขอบคุณครับ ไม่มีในตำราเลย",
+                "en": "(writes it in a small notebook) “Look as if...” Thank you. That isn’t in any textbook."
+              },
+              "who": "doctor-pathawee",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "desk",
+            "reply": {
+              "say": {
+                "th": "ไม่ใช่วิทยาศาสตร์เลยครับ ...แต่จะลองดู",
+                "en": "That is not science at all. ...But I shall try it."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "desk",
+      "name": {
+        "th": "โต๊ะทำงานของ ดร.",
+        "en": "The doctor’s desk"
+      },
+      "backdrop": "backdrop.science-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "เขาไปผูกเนกไท เรามีสองนาที กระเป๋าสาธิตอยู่บนโต๊ะ ...ขวดหน้าตาเหมือนกันสองขวดเลย!",
+            "en": "He’s gone to do his tie. We’ve two minutes. There’s his case... with TWO bottles in it! They look the same!"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "17:20 น.",
+              "en": "17:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนโต๊ะที่เป็นระเบียบที่สุดในตึก มีของอยู่ชิ้นเดียวที่วางเอียง เป็นภาพวาดสีเทียน",
+            "en": "On the tidiest desk in the building only one thing lies crooked. It is a drawing in crayon."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วโทรศัพท์ข้างภาพก็สว่างขึ้น",
+            "en": "Then the phone next to it lights up."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านแล้วค่อยๆ นั่งลง) ...เขาบอกลูกว่าที่ไม่ได้กลับบ้าน เพราะอยู่ในทีวี",
+            "en": "(reads it, and slowly sits down) ...He’s told his little girl he can’t come home because he lives in the television."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "ms": 5200,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วตอนนี้เธอกับเพื่อนทั้งห้อง นั่งรอดูอยู่ที่หอประชุม",
+            "en": "And tonight she’s got her whole class in the school hall, watching."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดาวสีชมพู...",
+            "en": "The pink stars..."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงฝีเท้ากลับมาแล้ว สองขวดเหมือนกันทุกอย่าง",
+          "en": "His steps are coming back. The two bottles look exactly alike."
+        },
+        "options": [
+          {
+            "id": "shake-both",
+            "label": {
+              "th": "(เขย่าทั้งสองขวดฟัง) ขวดซ้ายมันซ่า ขวดขวามันกรุ๊งกริ๊ง",
+              "en": "(shake both, and listen) The left one fizzes. The right one jingles"
+            },
+            "next": "studio",
+            "reply": {
+              "say": {
+                "th": "เอาขวดกรุ๊งกริ๊งออก! เร็ว! ...ขวาของใคร!",
+                "en": "Take out the jingly one! Quick! ...WHOSE right?"
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "leave-bottles",
+            "label": {
+              "th": "ไม่แตะ แตะอะไรวันนี้ วิบวับหมดทุกอย่าง",
+              "en": "Leave them. Everything we touch today starts to sparkle"
+            },
+            "next": "studio",
+            "reply": {
+              "say": {
+                "th": "นี่เป็นครั้งแรกที่เธอพูดถูกทั้งประโยค",
+                "en": "That’s the first whole sentence you’ve ever got right."
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "drawing",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "ภาพวาดสีเทียน",
+            "en": "The crayon drawing"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ผู้ชายใส่แว่น อยู่ในกรอบสี่เหลี่ยมที่มีเสาอากาศ รอบๆ ติดกากเพชรรูปดาวสีชมพู เขียนว่า \"พ่ออยู่ในนี้\"",
+            "en": "A man in glasses, inside a box with an aerial. All round him are pink stars of glitter. It says: “PAPA IS IN HERE”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        },
+        {
+          "id": "his-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "โทรศัพท์ของ ดร.",
+            "en": "The doctor’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "ปฐพี",
+              "en": "Pathawee"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แม่ของขวัญ",
+                  "en": "Kwan’s mum"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ขวัญชวนเพื่อนทั้งห้องมาดูที่หอประชุมโรงเรียน บอกทุกคนว่าพ่อไม่ได้หายไปไหน พ่ออยู่ในทีวี",
+                      "en": "Kwan has got her whole class into the school hall to watch. She tells everybody you haven’t gone anywhere, you’re in the television"
+                    },
+                    "at": "17:19"
+                  },
+                  {
+                    "text": {
+                      "th": "ฉันไม่ได้แก้ให้นะ คุณเป็นคนพูดไว้ คุณจัดการเอง",
+                      "en": "I haven’t put her right. You told her that. It’s yours to sort out"
+                    },
+                    "at": "17:19"
+                  },
+                  {
+                    "text": {
+                      "th": "เธอถามว่ากากเพชรที่กอดไว้วันนั้นยังติดอยู่ไหม",
+                      "en": "She wants to know if the glitter is still on, from when she hugged you"
+                    },
+                    "at": "17:20"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "name": {
+        "th": "สตูดิโอข่าว อีกสิบนาที",
+        "en": "The studio, ten minutes to go"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ดอกเตอร์! หล่อ! แข็งไปนิด แต่คนชอบ เขาเรียกของจริง!",
+            "en": "Doctor! Gorgeous! A bit stiff, but they love that. It’s authentic!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "centre"
+              },
+              {
+                "who": "doctor-pathawee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "17:50 น.",
+              "en": "17:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อัตราการเต้นหัวใจผมหนึ่งร้อยสามสิบครับ เป็นค่าของกระต่าย",
+            "en": "My heart rate is a hundred and thirty. That is what a rabbit has."
+          },
+          "who": "doctor-pathawee",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเป็นแขกในรายการ จะยืนตรงนี้ ไม่แตะอะไรทั้งนั้น",
+            "en": "I am the guest. I shall stand here, and I shall not touch anything."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "director",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันเห็นขวดในกระเป๋าไม่ตรงกับบันทึก จึงสลับให้ถูกต้องแล้วค่ะ จบการรายงาน",
+            "en": "I observed that the bottles in the case did not match my log. I have corrected them. End of report."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "robot-labby",
+                "spot": "far-right"
+              },
+              {
+                "who": "producer-kong",
+                "spot": "away"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "correct",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สลับ... จากก่อนหรือหลังเรา",
+            "en": "Corrected them... before us, or after us?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คำว่า \"ก่อน\" ต้องการรายละเอียดเพิ่มเติมค่ะ",
+            "en": "“Before” requires further detail."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟแดงเริ่มกะพริบ อีกหนึ่งนาที ดร.ปฐพีมองหากล้อง แล้วจัดปกเสื้อกาวน์ตัวที่ไม่ยอมซัก",
+            "en": "A red light starts to blink. One minute. Dr. Pathawee looks for the camera, and straightens the coat that he will not wash."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 5000
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณอยู่ใกล้พอจะพูดกับเขาได้อีกประโยคเดียว",
+          "en": "You are near enough to say one more thing to him."
+        },
+        "options": [
+          {
+            "id": "good-luck",
+            "label": {
+              "th": "มองกล้องสองนะ ตัวนั้นคนนั่งใกล้จอชอบดู",
+              "en": "Camera two. That’s the one for people who sit too close"
+            },
+            "next": "onair",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้า สูดหายใจ) ...กล้องสอง",
+                "en": "(nods, and takes a breath) ...Camera two."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "warn-spray",
+            "label": {
+              "th": "ดร. ขวดนั้นอาจจะ... วิบวับนิดหน่อย",
+              "en": "Doctor, that bottle may be... a tiny bit sparkly"
+            },
+            "next": "onair",
+            "reply": {
+              "say": {
+                "th": "นิดหน่อยคือกี่เปอร์เซ็นต์ครับ!",
+                "en": "WHAT PERCENTAGE is a tiny bit?"
+              },
+              "who": "doctor-pathawee",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "onair",
+      "name": {
+        "th": "ออนแอร์",
+        "en": "On air"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีครับ! ผม... (โบกมือเล็กๆ ระดับอก) ...อยู่ในนี้ครับ",
+            "en": "Good evening! I’m... (a very small wave, at chest height) ...in here."
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "centre"
+              },
+              {
+                "who": "director",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            },
+            "card": {
+              "th": "ออนแอร์",
+              "en": "ON AIR"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราจะพ่นลงบนคราบที่ตามองไม่เห็น แล้วปิดไฟครับ",
+            "en": "We spray the stain that cannot be seen, and turn off the light."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรวด",
+            "en": "PFFFFT."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "confetti",
+                "power": "strong"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "magic",
+                "power": "strong"
+              }
+            ],
+            "mood": "dark",
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กากเพชรลอยเต็มสตูดิโอ แล้วไฟยูวีก็ติด คนทั้งประเทศเห็นว่าใครจับมือใคร บนมือท่านอธิบดีมีรอยห้านิ้วของป้าใส",
+            "en": "Glitter fills the studio. Then the lamp comes on, and the whole country can see who has been holding whose hand. The Director-General is wearing all five fingers of Auntie Sai."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 6600
+          }
+        },
+        {
+          "say": {
+            "th": "...ราวบันไดครับ",
+            "en": "...A banister."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอใหญ่ข้างหลัง ดร.ปฐพีเห็นหลังตัวเอง มือเล็กๆ สองข้าง สีชมพู กำลังเรืองแสงอยู่ตรงเอว",
+            "en": "And on the big screen Dr. Pathawee sees his own back. Two small hands, in pink, are shining at his waist."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังอยู่",
+            "en": "...Still there."
+          },
+          "who": "doctor-pathawee",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตัดโฆษณา! สองนาที! ...นี่มันคอนเทนต์!",
+            "en": "CUT TO ADS! Two minutes! ...This is CONTENT!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "action",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ก้องยื่นไมค์มาทางคุณ \"ใครก็ได้! พูดอะไรก็ได้! อย่าให้เงียบ!\"",
+          "en": "Kong pushes a microphone at you. “Anybody! Anything! Just no SILENCE!”"
+        },
+        "options": [
+          {
+            "id": "festive",
+            "label": {
+              "th": "แล็บเราเชื่อว่าความจริงควรสวยด้วย",
+              "en": "At our lab we believe the truth should also look nice"
+            },
+            "next": "adbreak",
+            "reply": {
+              "say": {
+                "th": "เขียนใส่เสื้อขายได้เลย!",
+                "en": "Put that on a T-shirt!"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "pull-aside",
+            "label": {
+              "th": "(ดึง ดร.ปฐพีไปหลังฉาก) ขอสองนาทีนี้",
+              "en": "(pull Dr. Pathawee behind the set) We need these two minutes"
+            },
+            "next": "adbreak",
+            "reply": {
+              "say": {
+                "th": "หนึ่งนาทีห้าสิบห้าวิ!",
+                "en": "One minute fifty-FIVE!"
+              },
+              "who": "producer-kong",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "producer-kong",
+          "believed": {
+            "next": "adbreak",
+            "reply": {
+              "say": {
+                "th": "ดีมาก! คนดูขึ้นสามเท่า! ห้ามใครล้างตัว!",
+                "en": "LOVE it! Three times the viewers! NOBODY take a shower!"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "adbreak",
+            "reply": {
+              "say": {
+                "th": "ไม่รู้เรื่องเลย แต่จังหวะดี!",
+                "en": "Didn’t get a word. Great timing, though!"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "adbreak",
+      "name": {
+        "th": "หลังฉาก ระหว่างโฆษณา",
+        "en": "Behind the set, during the ads"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "สีเงินหกเหลี่ยมเป็นของคุณ ผมรู้ตั้งแต่สี่โมงสิบแล้วครับ",
+            "en": "The silver ones, with six sides, are yours. I have known since ten past four."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "เหลือ 1:40",
+              "en": "1:40 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมไม่ว่าอะไร",
+            "en": "Why didn’t you say anything?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ก็... พอทุกคนวิบวับ ของผมก็ไม่แปลก (หัวเราะเบาๆ) วันนี้ผมเลยใส่ตัวนี้ออกมาได้",
+            "en": "Well... once everybody sparkled, I did not look strange. (a small laugh) I could wear this one out of doors."
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายังไม่รู้ว่าดาวพวกนั้นไปอยู่ที่ไหนมาอีกบ้าง สำเนารายงานพับอยู่ในกระเป๋าคุณ เซ็นชื่อเขา",
+            "en": "He does not know where else those stars have been. The report is folded up in your pocket, with his name on it."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["pull"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กทั้งห้องกำลังดูอยู่ครับ ผมทำได้ดีไหม",
+            "en": "There’s a whole class watching. Was I all right?"
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกหนึ่งนาที เขาจะต้องกลับไปยืนหน้ากล้อง",
+          "en": "In one minute he has to be in front of that camera again."
+        },
+        "options": [
+          {
+            "id": "tell-cook",
+            "label": {
+              "th": "ดีมาก... แต่ดาวของขวัญ ไปอยู่บนกล่องบริจาคกับผ้ากันเปื้อนของแม่ครัวด้วย",
+              "en": "You were. But Kwan’s stars also got on to a donation box, and a cook’s apron"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "(อ่านรายงานของตัวเอง ช้ามาก) ...ผมกอดหลักฐาน",
+                "en": "(reads his own report, very slowly) ...I hugged the evidence."
+              },
+              "who": "doctor-pathawee",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "how-long-now",
+            "label": {
+              "th": "รอยข้างหลังสูงแค่เอว... สิบเก้าวันแล้วที่เสื้อตัวนี้ไม่ได้ซัก",
+              "en": "Those hands only reach your waist... And that coat hasn’t been washed for nineteen days"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "ซักแล้วมันจะหายไปนี่ครับ (เงียบ) ...วันนั้นผมตรวจอะไรไปบ้าง",
+                "en": "If I wash it, it’s gone. (silence) ...What did I examine, that day?"
+              },
+              "who": "doctor-pathawee",
+              "pose": "facepalm-done"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["coat-back"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "all-mine",
+            "label": {
+              "th": "กากเพชรทั้งหมดเป็นของฉันเอง สีชมพูด้วย เดี๋ยวฉันออกไปบอกเขา",
+              "en": "All of it was me. The pink as well. I’ll go out there and say so"
+            },
+            "next": "blame",
+            "reply": {
+              "say": {
+                "th": "แต่สีชมพูมัน...",
+                "en": "But the pink is..."
+              },
+              "who": "doctor-pathawee",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "smile-now",
+            "label": {
+              "th": "ดีมาก ยิ้มแบบเมื่อกี้อีกที เรื่องอื่นไว้ทีหลัง",
+              "en": "You were great. Smile like that again. The rest can wait"
+            },
+            "next": "smile",
+            "reply": {
+              "say": {
+                "th": "เรื่องอื่น... มีเรื่องอื่นด้วยหรือครับ",
+                "en": "The rest... Is there a rest?"
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "doctor-pathawee",
+          "believed": {
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "(มองดาวเม็ดหนึ่งบนปลายนิ้วตัวเอง) ...แปลว่ามันไปได้ไกลกว่าที่ผมคิด เอารายงานมาให้ผมดูครับ",
+                "en": "(looks at a single star on his fingertip) ...Then it has travelled further than I thought. Show me that report."
+              },
+              "who": "doctor-pathawee",
+              "pose": "facepalm-done"
+            }
+          },
+          "doubted": {
+            "next": "smile",
+            "reply": {
+              "say": {
+                "th": "คุณพูดเร็วไปครับ ไว้หลังรายการนะ",
+                "en": "You’re speaking too fast. After the show, please."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "truth",
+      "name": {
+        "th": "กลับมาออนแอร์",
+        "en": "Back on air"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองกล้องสอง) ผมขอแก้รายงานฉบับหนึ่งครับ รายงานของผมเอง",
+            "en": "(looks at camera two) I have to correct a report. It is one of mine."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "centre"
+              },
+              {
+                "who": "director",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเขียนว่าแม่ครัวโรงเรียนคนหนึ่งขโมยเงิน เพราะมีกากเพชรติดอยู่ กากเพชรนั้นมาจากเสื้อผม",
+            "en": "I wrote that a school cook had stolen money, because of some glitter. That glitter came from my coat."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5600,
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดอกเตอร์... พูดแบบนี้ ผมต้องพักงานคุณนะ",
+            "en": "Doctor... if you say that, I shall have to suspend you."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ ตามหลักวิทยาศาสตร์แล้ว ต้องพักครับ",
+            "en": "Yes. Scientifically speaking, you must."
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วก็ ผมไม่ได้อยู่ในนี้ครับ ไม่มีใครอยู่ในนี้ ผมอยู่ห่างไปแค่สองจังหวัด แล้วก็ไม่ขับรถไปเอง",
+            "en": "...And I’m not in here. Nobody lives in here. I am two provinces away. I just haven’t been driving over."
+          },
+          "who": "doctor-pathawee",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 6400,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลืมกาแฟในมือ) ...ไม่ต้องตัด ปล่อยเงียบไป",
+            "en": "(has forgotten his coffee) ...Don’t cut. Let it be quiet."
+          },
+          "who": "producer-kong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงดับลง เขายังยืนอยู่ที่เดิม เหมือนไม่รู้ว่าออกจากทีวีทางไหน",
+          "en": "The red light goes out. He stays where he is, like a man who does not know the way out of a television."
+        },
+        "options": [
+          {
+            "id": "drive-now",
+            "label": {
+              "th": "โรงเรียนขวัญเลิกงานสองทุ่ม ฟิล์มสตาร์ตรถแล้ว",
+              "en": "The party at Kwan’s school goes on till eight. Film has started the car"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "สองจังหวัด... หกสิบเก้ากิโลเมตรครับ ผมวัดไว้นานแล้ว",
+                "en": "Two provinces... Sixty-nine kilometres. I measured it long ago."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cook-first",
+            "label": {
+              "th": "โทรหาป้าแต๋วก่อน เขายังไม่รู้ว่าเขาไม่ได้ทำ",
+              "en": "Ring the cook first. She hasn’t heard yet that she didn’t do it"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ถูกครับ ...แต่ช้าไปสิบเก้าวัน",
+                "en": "Correct. ...And nineteen days late."
+              },
+              "who": "doctor-pathawee",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blame",
+      "name": {
+        "th": "จำเลยหน้ากล้อง",
+        "en": "The accused, on camera"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "และนี่คือเด็กฝึกงานผู้ก่อเหตุครับ! ...พูดใกล้ไมค์หน่อย สารภาพให้ชัด!",
+            "en": "And HERE is the intern who did it! ...Nearer the mike, please! We want a CLEAR confession!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              },
+              {
+                "who": "doctor-pathawee",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กากเพชรทุกเม็ดในแล็บเป็นของฉัน ทั้งบนโต๊ะ บนกล่องบริจาค บนผ้ากันเปื้อน รายงานฉบับนั้นใช้ไม่ได้",
+            "en": "Every grain in that lab is mine. On the desk, on the donation box, on the apron. That report is worthless."
+          },
+          "who": "you",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลว่าแม่ครัวคนนั้น... ไม่เกี่ยว",
+            "en": "Which means that the cook... had nothing to do with it."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "director",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อความไม่ตรงกับบันทึกที่ 0398 กากเพชรสีชมพูเข้ามาก่อนเด็กฝึกงาน สิบ...",
+            "en": "This does not agree with log 0398. The pink glitter arrived before the intern, by eight..."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "robot-labby",
+                "spot": "far-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดร.ปฐพีมองคุณจากหลังเวที ส่ายหน้าช้าๆ เขากำลังจะเดินออกมา",
+            "en": "From the back of the set Dr. Pathawee looks at you, and slowly shakes his head. He is about to step forward."
+          },
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แล็บบี้อ้าปากจะพูดต่อ ออกอากาศทั่วประเทศ",
+          "en": "Labby is about to go on, live, to the whole country."
+        },
+        "options": [
+          {
+            "id": "ask-dance",
+            "label": {
+              "th": "แล็บบี้... เต้นรำกันไหม",
+              "en": "Labby... may I have this dance?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ไม่เคยมีใครขอค่ะ (วางเครื่องบันทึกลง)",
+                "en": "...Nobody has ever asked. (puts down her logbook)"
+              },
+              "who": "robot-labby",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "let-him",
+            "label": {
+              "th": "(หลบให้ ดร.ปฐพีเดินมาที่ไมค์) เชิญ",
+              "en": "(step aside, and leave him the microphone) After you"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "คนนี้โกหกครับ ...เป็นคนที่โกหกได้ใจดีที่สุดที่ผมเคยรับเข้าทำงาน",
+                "en": "This person is lying. ...Never have I hired a kinder liar."
+              },
+              "who": "doctor-pathawee",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hold-the-line",
+            "label": {
+              "th": "หุ่นยนต์จำผิด ฉันเลวมานานกว่านั้น",
+              "en": "The robot’s got it wrong. I’ve been bad for longer than that"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "พรุ่งนี้ไม่ต้องมาฝึกงานแล้วนะ",
+                "en": "You need not come in tomorrow."
+              },
+              "who": "director",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "smile",
+      "name": {
+        "th": "ปิดรายการ",
+        "en": "The end of the show"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "และนี่คือวิทยาศาสตร์ครับ! ผมอยู่ในนี้ทุกวัน!",
+            "en": "And THAT is science! I’m in here every day!"
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "mood": "clear",
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "centre"
+              },
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สุดยอด! ได้รายการประจำทุกเสาร์! เซ็นตรงนี้!",
+            "en": "AMAZING! You’ve got your own show! Every Saturday! Sign here!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกเสาร์... (ปากกาค้าง) วันเสาร์เป็นวันที่ผม... ควรจะไปหาคนคนหนึ่งครับ",
+            "en": "Every Saturday... (the pen stops) Saturday is the day I’m... meant to visit somebody."
+          },
+          "who": "doctor-pathawee",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) วันจันทร์ป้าแต๋วขึ้นศาลนะ",
+            "en": "(whispering) The cook’s in court on Monday, you know."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กากเพชรตกลงบนสัญญา เม็ดหนึ่งเป็นดาว สีชมพู",
+            "en": "Glitter settles on the contract. One grain of it is a star. It is pink."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สำเนารายงานยังพับอยู่ในกระเป๋าคุณ",
+          "en": "The copy of that report is still in your pocket."
+        },
+        "options": [
+          {
+            "id": "late-truth",
+            "label": {
+              "th": "(วางรายงานทับสัญญา) อ่านอันนี้ก่อนเซ็น",
+              "en": "(put the report on top of the contract) Read this before you sign"
+            },
+            "next": "truth",
+            "reply": {
+              "say": {
+                "th": "...ดาว (วางปากกา) พี่ก้องครับ ขอไมค์อีกสามนาที",
+                "en": "...Stars. (puts down the pen) Kong, may I have that microphone for three more minutes?"
+              },
+              "who": "doctor-pathawee",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "monday-later",
+            "label": {
+              "th": "วันจันทร์ค่อยว่ากัน วันนี้วันดีของเขา",
+              "en": "Let’s leave it until Monday. This is his big day"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...วันจันทร์ก็วันของป้าแต๋ว",
+                "en": "...Monday’s hers."
+              },
+              "who": "intern-film",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parking",
+      "name": {
+        "th": "ลานจอดรถใต้สถานี",
+        "en": "The car park under the studio"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าใสยืนรออยู่ข้างรถของท่านอธิบดี ในชุดที่ไม่ใช่ชุดทำงาน",
+            "en": "By the Director-General’s car stands Auntie Sai. She is not in her working clothes."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "romantic",
+            "shots": ["pan"],
+            "ms": 4200,
+            "card": {
+              "th": "19:05 น.",
+              "en": "19:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งประเทศเห็นแล้ว ...ไม่ต้องเดินคนละฝั่งบันไดแล้วนะ",
+            "en": "Well, the whole country has seen it. ...So we needn’t use different sides of the stairs."
+          },
+          "who": "director",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "director",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นมือขวาให้) ช้าไปสี่ปีค่ะ ท่าน",
+            "en": "(gives him her right hand) Only four years late. Sir."
+          },
+          "who": "auntie-sai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-sai",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขึ้นรถ! แผนหลัก! วันนี้ฉันมีแผนหลักแล้ว!",
+            "en": "Get in! Plan A! I’ve finally got a plan A!"
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "music": "action",
+            "sounds": [
+              {
+                "id": "horn"
+              }
+            ],
+            "stand": [
+              {
+                "who": "intern-film",
+                "spot": "right"
+              },
+              {
+                "who": "director",
+                "spot": "away"
+              },
+              {
+                "who": "auntie-sai",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งเบาะหลัง กอดกระเป๋า) ผมเป็นพ่อที่แก้ตัวเก่งที่สุดในสองจังหวัดครับ... ไม่ใช่ตำแหน่งที่น่าภูมิใจ",
+            "en": "(in the back, hugging his bag) I am the best father in two provinces at making excuses... It is not a title to be proud of."
+          },
+          "who": "doctor-pathawee",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "hall"
+      }
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "หอประชุมโรงเรียน สองทุ่มสิบห้า",
+        "en": "The school hall, a quarter past eight"
+      },
+      "backdrop": "backdrop.graduation-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "งานเลิกแล้ว เก้าอี้ว่างหมด บนเวทียังมีทีวีเครื่องหนึ่งเปิดทิ้งไว้ เด็กหญิงตัวเล็กนั่งใกล้จอเกินไป หันหลังให้ประตู",
+            "en": "It is over. The chairs are empty. On the stage a television has been left on. A small girl sits much too close to it, with her back to the door."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 7000,
+            "card": {
+              "th": "69 กิโลเมตร",
+              "en": "69 kilometres"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดที่ประตู) ถ้าเดินเข้าไป... แปลว่าผมไม่เคยอยู่ในทีวี",
+            "en": "(stops at the door) If I walk in there... it means I never was in the television."
+          },
+          "who": "doctor-pathawee",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "doctor-pathawee",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "doctor-pathawee",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.7,
+                    "x": 6,
+                    "y": 0,
+                    "size": 92
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ใช่ไงครับ ดร.",
+            "en": "Well, no, sir. You weren’t."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "intern-film",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมอธิบายกากเพชรได้ทุกเม็ด อันนี้... ไม่มีคำอธิบาย ช่วยคิดให้หน่อยได้ไหมครับ",
+            "en": "I can explain every grain of glitter there is. This I can’t explain. Would you help me think of something?"
+          },
+          "who": "doctor-pathawee",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาถามคุณ เพราะคุณเป็นคนแถเก่งที่สุดที่เขารู้จัก",
+          "en": "He is asking you, because you are the best he knows at this."
+        },
+        "options": [
+          {
+            "id": "let-out",
+            "label": {
+              "th": "บอกว่าทีวีปล่อยพ่อออกมาแล้ว เพราะพ่อพูดความจริงหมดแล้ว",
+              "en": "Say they let you out. You had finished telling the truth"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...อันนี้จริงเกือบทั้งประโยคเลยครับ",
+                "en": "...That is very nearly true all the way through."
+              },
+              "who": "doctor-pathawee",
+              "pose": "roast-laugh"
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["drive-now"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "no-excuse",
+            "label": {
+              "th": "อันนี้ไม่ต้องแถ บอกว่า \"พ่อโกหก แล้วพ่อก็มาแล้ว\"",
+              "en": "No excuse for this one. Say, “I told you a lie. And now I’m here”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สั้นจังครับ",
+                "en": "That’s very short."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "just-coat",
+            "label": {
+              "th": "(ช่วยเขาหันหลังให้ประตู) ไม่ต้องพูด ให้เธอวัดดู",
+              "en": "(turn him round, with his back to the door) Don’t say anything. Let her measure"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เข้าใจช้าๆ แล้วยืนนิ่งมาก)",
+                "en": "(understands, slowly, and stands very still)"
+              },
+              "who": "doctor-pathawee",
+              "pose": "roast-laugh"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["coat-back"]
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "doctor-pathawee",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "จำไว้แล้วครับ (สูดหายใจ) อัตราการเต้นหัวใจ... กระต่ายสองตัว",
+                "en": "I have it. (takes a breath) Heart rate... two rabbits."
+              },
+              "who": "doctor-pathawee",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ผมว่าเธอไม่เชื่อหรอกครับ ...แต่ผมจะเข้าไปอยู่ดี",
+                "en": "I don’t think she’ll believe that. ...But I’m going in all the same."
+              },
+              "who": "doctor-pathawee",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "doctor-pathawee",
+    "backdrop": "backdrop.news-studio"
+  },
+  "endings": [
+    {
+      "id": "one-metre-twelve",
+      "title": {
+        "th": "หนึ่งเมตรสิบสอง",
+        "en": "One Metre Twelve"
+      },
+      "text": {
+        "th": "เสียงฝีเท้าเล็กๆ วิ่งมาจากข้างหลัง แล้วมีมือสองข้างกอดหมับเข้าที่เสื้อกาวน์ รอยใหม่ทาบบนรอยเก่า ไม่ตรงกัน มันสูงขึ้นสองเซนติเมตร ดร.ปฐพีจดค่านี้ลงสมุดคืนนั้น แล้วส่งเสื้อไปซักเป็นครั้งแรก",
+        "en": "Small feet come running up behind him, and two hands grab hold of the coat. The new marks lie over the old ones and do not match. They are two centimetres higher. That night Dr. Pathawee writes the figure down. Then, for the first time, he sends the coat to be washed."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ซักให้แล้วนะจ๊ะ ...แต่ป้าเว้นข้างหลังไว้",
+            "en": "I’ve washed it for you, dear. ...All but the back."
+          },
+          "who": "auntie-sai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["just-coat"]
+      },
+      "backdrop": "backdrop.graduation-hall"
+    },
+    {
+      "id": "let-out-of-the-tv",
+      "title": {
+        "th": "ทีวีปล่อยออกมาแล้ว",
+        "en": "They Let Him Out"
+      },
+      "text": {
+        "th": "ขวัญเดินไปดูหลังทีวีเพื่อหาประตู ไม่เจอ เธอบอกพ่อว่าไม่เป็นไร ถ้าเขาจับเข้าไปอีก ให้โบกมือระดับอกแบบเมื่อกี้ เธอจะรู้ แล้วจะเอาคีมไปช่วย ดร.ปฐพีถูกพักงานสามเดือน มีวันเสาร์อยู่สิบสามวัน",
+        "en": "Kwan goes to look for the door at the back of the television. There isn’t one. Never mind, she tells him: if they ever put him in there again he is to wave like that, quite small, and she’ll come with the pliers. Dr. Pathawee is suspended for three months. They contain thirteen Saturdays."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีครับ... ผมอยู่ตรงนี้",
+            "en": "Hello... I’m out here."
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["let-out"]
+      },
+      "backdrop": "backdrop.graduation-hall"
+    },
+    {
+      "id": "no-stars",
+      "title": {
+        "th": "ไม่มีดาวเลย",
+        "en": "No Stars at All"
+      },
+      "text": {
+        "th": "เด็กฟังจนจบ แล้วบอกว่ารู้ตั้งนานแล้ว ทีวีมันบางเกินไป พ่ออ้วนกว่านั้น วันจันทร์ป้าแต๋วไม่ต้องขึ้นศาล วันอังคารเธอส่งข้าวกล่องมาที่แล็บสามกล่อง แครอตหั่นเป็นวงกลมธรรมดา ฟิล์มกินหมดแล้วบอกว่า อันนี้ของเขาจริงๆ",
+        "en": "The child hears him out. Then she says she has known for ages: the telly is much too thin, and Dad isn’t. On Monday the cook does not go to court. On Tuesday she sends the lab three lunch boxes. The carrots in them are cut into plain rounds. Film eats his up, and says that this time it really was for him."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "มีชื่อฉันเขียนไว้ด้วย ดูสิ... สะกดผิด แต่ของฉัน",
+            "en": "It’s got my name on. Look... Spelt wrong. But it’s mine."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["no-excuse"]
+      },
+      "backdrop": "backdrop.canteen"
+    },
+    {
+      "id": "waltz",
+      "title": {
+        "th": "บันทึกที่ 0419",
+        "en": "Log 0419"
+      },
+      "text": {
+        "th": "คนดูทั้งประเทศได้เห็นหุ่นยนต์กับเด็กฝึกงานเต้นรำกลางกากเพชรสี่นาทีเต็ม ไม่มีใครจำรายงานฉบับไหนได้อีก รวมทั้งศาล ซึ่งยกฟ้องป้าแต๋วเพราะหลักฐาน \"วิบวับเกินมาตรฐาน\" ส่วน ดร.ปฐพีออกจากตึกไปตั้งแต่นาทีที่สอง ตอนที่ไม่มีกล้องตัวไหนมองเขา ถึงโรงเรียนขวัญก่อนไฟดับ",
+        "en": "For four minutes the nation watches a robot and an intern waltz through glitter. After that nobody can remember any report, so the court lets the cook go. Dr. Pathawee slips out in the second minute, when no camera is on him, and reaches Kwan’s school before they turn out the lights."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้เข้าร่วมสองคน เหยียบเท้าสิบเอ็ดครั้ง... ขอไม่จบการรายงานค่ะ",
+            "en": "Participants: two. Feet trodden on: eleven times... I would rather not end this report."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "mood": "neon",
+            "music": "romantic",
+            "shots": ["sway"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["ask-dance"]
+      },
+      "backdrop": "backdrop.science-lab"
+    },
+    {
+      "id": "longer-than-that",
+      "title": {
+        "th": "เลวมานานกว่านั้น",
+        "en": "Bad for Longer Than That"
+      },
+      "text": {
+        "th": "คุณเก็บของออกจากแล็บในกล่องใบเดียว ในกล่องมีจดหมายแนะนำตัวหนึ่งฉบับ ยาวหกหน้า มีทศนิยม ข้อสุดท้ายเขียนว่า \"ผู้ถือจดหมายนี้โกหกผมหนึ่งครั้ง ผมได้กลับบ้านเพราะเรื่องนั้น\"",
+        "en": "You carry your things out of the lab in one box. There is a letter of reference in it, six pages long, with decimals. The last point says: “The bearer has lied to me once. I got home because of it.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึกที่ 0420 เด็กฝึกงานลาออก ห้องแล็บสะอาดขึ้นร้อยละเก้าสิบ ...ไม่มีใครชอบค่ะ",
+            "en": "Log 0420. The intern has left. The lab is ninety per cent cleaner. ...Nobody likes it."
+          },
+          "who": "robot-labby",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["hold-the-line"]
+      },
+      "backdrop": "backdrop.science-lab"
+    },
+    {
+      "id": "monday",
+      "title": {
+        "th": "วันจันทร์",
+        "en": "Monday"
+      },
+      "text": {
+        "th": "รายการใหม่ของ ดร.ปฐพีเรตติ้งดี เด็กคนหนึ่งนั่งดูใกล้จอเกินไปทุกวันเสาร์ วันจันทร์ป้าแต๋วขึ้นศาล ใส่เสื้อตัวที่ดีที่สุด บนปกเสื้อมีดาวสีชมพูเม็ดหนึ่งที่ซักเท่าไหร่ก็ไม่ออก",
+        "en": "Dr. Pathawee’s new show does well. Every Saturday a child sits watching it, much too close to the screen. On Monday the cook goes to court in her best blouse. On its collar is one pink star that will not wash out."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "แผนสำรองข้อสี่... คือเราควรพูดตั้งแต่วันเสาร์",
+            "en": "Plan B, point four... was to have said something on Saturday."
+          },
+          "who": "intern-film",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["monday-later"]
+      },
+      "backdrop": "backdrop.courtroom"
+    },
+    {
+      "id": "two-rabbits",
+      "title": {
+        "th": "กระต่ายสองตัว",
+        "en": "Two Rabbits"
+      },
+      "text": {
+        "th": "ดร.ปฐพีเดินเข้าไปพร้อมประโยคของคุณ พูดได้ครึ่งเดียวก็จำไม่ได้ เลยนั่งลงบนพื้นข้างๆ เธอ ใกล้จอเกินไปทั้งสองคน ตอนนั้นทีวีกำลังฉายซ้ำ ผู้ชายในจอโบกมือระดับอก ขวัญโบกตอบเขา แล้วยื่นขนมให้คนที่นั่งข้างๆ",
+        "en": "Dr. Pathawee goes in with the sentence you gave him. Halfway through he forgets it, so he sits down on the floor next to her, both of them much too close to the screen. They are showing it again. The man on the television gives his small wave. Kwan waves back at him. Then she offers a crisp to the one beside her."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...เขาดูตื่นเต้นนะครับ คนในนั้น",
+            "en": "...He looks nervous, that man in there."
+          },
+          "who": "doctor-pathawee",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.graduation-hall"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กากเพชร",
+        "en": "glitter"
+      },
+      {
+        "th": "สเปรย์",
+        "en": "spray"
+      },
+      {
+        "th": "วิทยาศาสตร์",
+        "en": "science"
+      },
+      {
+        "th": "เสื้อกาวน์",
+        "en": "coat"
+      },
+      {
+        "th": "ออนแอร์",
+        "en": "on air"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แกล้ง",
+        "en": "prank"
+      },
+      {
+        "th": "คลิปตลก",
+        "en": "joke"
+      },
+      {
+        "th": "ล้อเล่น",
+        "en": "kidding"
+      },
+      {
+        "th": "ไม่รู้",
+        "en": "no idea"
+      },
+      {
+        "th": "บังเอิญ",
+        "en": "accident"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "one-metre-twelve": {
+      "th": "กากเพชรอยู่สูงจากพื้นเท่าไหร่ ลองดูข้างหลังใครบางคน",
+      "en": "How high above the floor was the glitter? Look behind somebody"
+    },
+    "let-out-of-the-tv": {
+      "th": "หาข้ออ้างให้พ่อคนหนึ่ง ที่จริงเกือบทั้งประโยค",
+      "en": "Find a father an excuse that is almost true"
+    },
+    "no-stars": {
+      "th": "บางเรื่องสั้นจนไม่ต้องแถ",
+      "en": "Some things are too short to need an excuse"
+    },
+    "waltz": {
+      "th": "มีคนไม่เคยถูกชวนเต้นรำเลย",
+      "en": "Somebody has never been asked to dance"
+    },
+    "longer-than-that": {
+      "th": "รับไว้คนเดียวให้ถึงที่สุด แม้แต่หุ่นยนต์ก็เปลี่ยนใจคุณไม่ได้",
+      "en": "Take all of it on yourself, whatever the robot says"
+    },
+    "monday": {
+      "th": "รอไว้ก่อน แล้วดูว่าใครเป็นคนจ่าย",
+      "en": "Put it off, and see who pays"
+    },
+    "two-rabbits": {
+      "th": "ให้คำของคุณเองกับเขา ตรงหน้าประตูหอประชุม",
+      "en": "Lend him words of your own at the door of the hall"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-weather-forecast-prop",
+    "line": {
+      "th": "กากเพชรเม็ดสุดท้ายตกอยู่ในสตูดิโอข่าว พรุ่งนี้เช้ามันจะไปอยู่บนแผนที่อากาศ ตรงจังหวัดที่ไม่เคยมีหิมะ",
+      "en": "The last grain of glitter is still in that studio. In the morning it will be on the weather map, over a province that has never seen snow"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "intern-film",
+      "ask": {
+        "th": "ก่อนดร.ปฐพีปิดไฟส่องลูมินอล บอกหน่อย ผงวิบวับบนแขนเสื้อมันมาจากไหน",
+        "en": "Before Dr. Pathawee turns on the UV light—where did that sleeve glitter come from?"
+      },
+      "ideas": [
+        {
+          "th": "เดินเฉียดป้ายงานวัดหน้าซอย",
+          "en": "brushed a temple-fair banner outside"
+        },
+        {
+          "th": "น้องสาวทำการ์ดวันเกิดแล้วปลิวมาติด",
+          "en": "drifted from my sister’s birthday card"
+        },
+        {
+          "th": "ฝุ่นกระดาษจากเครื่องถ่ายเอกสารใหม่",
+          "en": "sparkle dust from the new copier"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

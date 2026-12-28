@@ -1,0 +1,890 @@
+{
+  "papers": {
+    "letter-crumpled": {
+      "size": 8,
+      "as": "paper",
+      "flat": true
+    },
+    "envelope-sealed": {
+      "size": 8,
+      "as": "paper"
+    },
+    "diary": {
+      "size": 8,
+      "as": "paper"
+    },
+    "newspaper": {
+      "size": 10,
+      "as": "paper",
+      "flat": true
+    },
+    "receipt": {
+      "size": 8,
+      "as": "paper",
+      "flat": true
+    },
+    "sticky-notes": {
+      "size": 6,
+      "as": "paper",
+      "flat": true
+    },
+    "photo-torn": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "photo-strip": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "id-card": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "ticket-stub": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "map-folded": {
+      "size": 12,
+      "as": "paper",
+      "flat": true
+    },
+    "blueprint": {
+      "size": 14,
+      "as": "paper"
+    },
+    "treasure-map": {
+      "size": 11,
+      "flat": true,
+      "as": "paper"
+    },
+    "train-ticket": {
+      "size": 7,
+      "flat": true,
+      "as": "paper"
+    },
+    "postcard": {
+      "size": 8,
+      "flat": true,
+      "as": "paper"
+    },
+    "wedding-invite": {
+      "size": 9,
+      "flat": true,
+      "as": "paper"
+    },
+    "menu-board": {
+      "size": 14,
+      "flat": true,
+      "as": "paper"
+    },
+    "money-envelope": {
+      "size": 8,
+      "flat": true,
+      "as": "paper"
+    },
+    "lottery-ticket": {
+      "size": 8,
+      "flat": true,
+      "as": "paper"
+    },
+    "report-card": {
+      "size": 9,
+      "flat": true,
+      "as": "paper"
+    },
+    "raffle-ticket": {
+      "size": 7,
+      "flat": true,
+      "as": "paper"
+    },
+    "yellow-card": {
+      "size": 7,
+      "flat": true,
+      "as": "paper"
+    },
+    "wristband": {
+      "size": 7,
+      "flat": true
+    }
+  },
+  "tools": {
+    "magnifier": {
+      "size": 11,
+      "tool": {
+        "kind": "look"
+      }
+    },
+    "flashlight": {
+      "size": 11,
+      "tool": {
+        "kind": "light"
+      }
+    },
+    "uv-lamp": {
+      "size": 11,
+      "tool": {
+        "kind": "uv"
+      }
+    },
+    "fingerprint-kit": {
+      "size": 11,
+      "tool": {
+        "kind": "dust"
+      }
+    },
+    "evidence-bag": {
+      "size": 11
+    },
+    "instant-camera": {
+      "size": 10
+    },
+    "notebook": {
+      "size": 10,
+      "as": "paper"
+    },
+    "walkie-talkie": {
+      "size": 10
+    },
+    "tweezers": {
+      "size": 10
+    },
+    "measuring-tape": {
+      "size": 10
+    },
+    "handcuffs": {
+      "size": 10
+    },
+    "case-file": {
+      "size": 10,
+      "as": "paper"
+    },
+    "ghost-meter": {
+      "size": 11,
+      "tool": {
+        "kind": "spirit"
+      }
+    },
+    "ghost-bell": {
+      "size": 11
+    },
+    "salt-circle": {
+      "size": 14,
+      "flat": true
+    },
+    "talisman-cloth": {
+      "size": 11
+    },
+    "lantern": {
+      "size": 16,
+      "tool": {
+        "kind": "light"
+      }
+    },
+    "thermometer-frost": {
+      "size": 18
+    },
+    "screwdriver": {
+      "size": 8,
+      "tool": {
+        "kind": "open"
+      }
+    },
+    "bolt-cutter": {
+      "size": 11,
+      "tool": {
+        "kind": "force"
+      }
+    },
+    "rope-hook": {
+      "size": 11,
+      "tool": {
+        "kind": "force"
+      }
+    },
+    "binoculars": {
+      "size": 9,
+      "tool": {
+        "kind": "look"
+      }
+    },
+    "metal-detector": {
+      "size": 16,
+      "tool": {
+        "kind": "listen"
+      }
+    },
+    "compass": {
+      "size": 7
+    },
+    "magnet-string": {
+      "size": 9,
+      "tool": {
+        "kind": "open"
+      }
+    },
+    "ear-trumpet": {
+      "size": 9,
+      "tool": {
+        "kind": "listen"
+      }
+    },
+    "scissors": {
+      "size": 8,
+      "tool": {
+        "kind": "force"
+      }
+    }
+  },
+  "clues": {
+    "flip-flop": {
+      "size": 8
+    },
+    "noodle-cup": {
+      "size": 8
+    },
+    "glasses-broken": {
+      "size": 8
+    },
+    "mug-lipstick": {
+      "size": 8
+    },
+    "sock-odd": {
+      "size": 8
+    },
+    "comb-hair": {
+      "size": 8
+    },
+    "footprints": {
+      "size": 8,
+      "flat": true
+    },
+    "handprint-wet": {
+      "size": 10,
+      "flat": true
+    },
+    "glass-shards": {
+      "size": 6,
+      "flat": true
+    },
+    "red-drink-spill": {
+      "size": 10
+    },
+    "scratches": {
+      "size": 14,
+      "flat": true
+    },
+    "cloth-torn": {
+      "size": 9,
+      "flat": true
+    },
+    "key-ring": {
+      "size": 7,
+      "tool": {
+        "kind": "open"
+      }
+    },
+    "old-key": {
+      "size": 6,
+      "tool": {
+        "kind": "open"
+      }
+    },
+    "keycard": {
+      "size": 4,
+      "flat": true,
+      "tool": {
+        "kind": "open"
+      }
+    },
+    "padlock-broken": {
+      "size": 10
+    },
+    "safe": {
+      "size": 20
+    },
+    "cash-box": {
+      "size": 10
+    },
+    "clock-stopped": {
+      "size": 12,
+      "flat": true
+    },
+    "pocket-watch": {
+      "size": 12
+    },
+    "alarm-clock": {
+      "size": 12
+    },
+    "hourglass": {
+      "size": 12
+    },
+    "wristwatch-broken": {
+      "size": 12
+    },
+    "calendar-page": {
+      "size": 12,
+      "as": "paper",
+      "flat": true
+    }
+  },
+  "devices": {
+    "phone-cracked": {
+      "size": 7,
+      "as": "phone"
+    },
+    "phone-ringing": {
+      "size": 8,
+      "as": "phone"
+    },
+    "cctv-monitor": {
+      "size": 16
+    },
+    "tape-recorder": {
+      "size": 12
+    },
+    "old-radio": {
+      "size": 14,
+      "act": "listen",
+      "turnsOn": {
+        "sound": "static"
+      }
+    },
+    "laptop-open": {
+      "size": 14
+    }
+  },
+  "spooky": {
+    "incense": {
+      "size": 14
+    },
+    "candle-red": {
+      "size": 12,
+      "turnsOn": {
+        "lights": true
+      }
+    },
+    "garland": {
+      "size": 9
+    },
+    "holy-water": {
+      "size": 10
+    },
+    "sacred-thread": {
+      "size": 6
+    },
+    "amulet": {
+      "size": 7
+    },
+    "doll": {
+      "size": 15
+    },
+    "mirror-cracked": {
+      "size": 14
+    },
+    "music-box": {
+      "size": 15
+    },
+    "tv-static": {
+      "size": 22,
+      "act": "watch",
+      "turnsOn": {
+        "sound": "static"
+      }
+    },
+    "spirit-house": {
+      "size": 42
+    },
+    "red-drink-offering": {
+      "size": 15
+    }
+  },
+  "everyday": {
+    "cake-eaten": {
+      "size": 12
+    },
+    "mookata": {
+      "size": 12
+    },
+    "mortar": {
+      "size": 10
+    },
+    "boba": {
+      "size": 10
+    },
+    "durian": {
+      "size": 10
+    },
+    "fried-chicken": {
+      "size": 10
+    },
+    "exam-paper": {
+      "size": 8,
+      "as": "paper",
+      "flat": true
+    },
+    "backpack": {
+      "size": 18
+    },
+    "flask": {
+      "size": 12
+    },
+    "trophy": {
+      "size": 12
+    },
+    "chalk": {
+      "size": 12
+    },
+    "lunch-tray": {
+      "size": 6
+    },
+    "stamp": {
+      "size": 6
+    },
+    "usb-drive": {
+      "size": 4
+    },
+    "shredded-paper": {
+      "size": 10
+    },
+    "contract": {
+      "size": 10,
+      "as": "paper"
+    },
+    "coffee-spill": {
+      "size": 10
+    },
+    "calculator": {
+      "size": 10
+    },
+    "pill-bottle": {
+      "size": 11
+    },
+    "stethoscope": {
+      "size": 11,
+      "tool": {
+        "kind": "listen"
+      }
+    },
+    "xray": {
+      "size": 14,
+      "flat": true
+    },
+    "clipboard": {
+      "size": 11,
+      "as": "paper"
+    },
+    "wheelchair": {
+      "size": 36
+    },
+    "first-aid": {
+      "size": 12
+    },
+    "love-letter": {
+      "size": 11,
+      "as": "paper"
+    },
+    "bouquet": {
+      "size": 16
+    },
+    "ring-box": {
+      "size": 6
+    },
+    "teddy": {
+      "size": 16
+    },
+    "photo-frame": {
+      "size": 11
+    },
+    "chocolate-box": {
+      "size": 11
+    },
+    "parcel": {
+      "size": 12,
+      "act": "open"
+    },
+    "plastic-stool": {
+      "size": 18
+    },
+    "water-jar": {
+      "size": 22
+    },
+    "donation-box": {
+      "size": 20
+    },
+    "mosquito-coil": {
+      "size": 10,
+      "act": "smell"
+    },
+    "bike-helmet": {
+      "size": 11
+    },
+    "tiffin": {
+      "size": 13,
+      "act": "open"
+    },
+    "lost-found-box": {
+      "size": 18,
+      "act": "dig"
+    },
+    "gift-box": {
+      "size": 13,
+      "act": "open"
+    },
+    "wedding-cake": {
+      "size": 26
+    },
+    "fire-extinguisher": {
+      "size": 16
+    },
+    "dumbbell": {
+      "size": 9
+    },
+    "printer": {
+      "size": 17,
+      "act": "read"
+    },
+    "gold-star-mug": {
+      "size": 9
+    },
+    "green-cream-tube": {
+      "size": 8
+    },
+    "pink-lighter": {
+      "size": 6
+    },
+    "cassette-tape": {
+      "size": 8
+    },
+    "elephant-hat": {
+      "size": 11
+    },
+    "pomelo": {
+      "size": 10
+    },
+    "silver-bowl": {
+      "size": 11
+    },
+    "folding-fan": {
+      "size": 11
+    },
+    "cat-tote": {
+      "size": 14
+    },
+    "meatball-skewer": {
+      "size": 9
+    },
+    "floss-box": {
+      "size": 6
+    },
+    "bamboo-ladle": {
+      "size": 11
+    }
+  },
+  "big": {
+    "wardrobe": {
+      "size": 62
+    },
+    "fridge": {
+      "size": 52
+    },
+    "sofa": {
+      "size": 30
+    },
+    "desk": {
+      "size": 34
+    },
+    "bookshelf": {
+      "size": 60
+    },
+    "bed": {
+      "size": 32
+    },
+    "door-ajar": {
+      "size": 66
+    },
+    "vending-machine": {
+      "size": 58
+    },
+    "pinboard": {
+      "size": 26,
+      "flat": true
+    },
+    "cardboard-boxes": {
+      "size": 28
+    },
+    "motorbike": {
+      "size": 32
+    },
+    "wall-phone": {
+      "size": 24,
+      "flat": true
+    },
+    "umbrella": {
+      "size": 26
+    },
+    "trash-bag": {
+      "size": 20
+    },
+    "shovel": {
+      "size": 32
+    },
+    "old-well": {
+      "size": 34
+    },
+    "bonfire": {
+      "size": 22
+    },
+    "suitcase": {
+      "size": 20
+    },
+    "food-cart": {
+      "size": 50
+    },
+    "locker": {
+      "size": 58,
+      "act": "open"
+    },
+    "water-cooler": {
+      "size": 42
+    },
+    "fish-tank": {
+      "size": 26,
+      "act": "watch"
+    }
+  },
+  "adventure": {
+    "money-bag": {
+      "size": 11
+    },
+    "diamond-pink": {
+      "size": 7
+    },
+    "gloves-black": {
+      "size": 11
+    },
+    "thief-mask": {
+      "size": 11
+    },
+    "crowbar": {
+      "size": 11,
+      "tool": {
+        "kind": "force"
+      }
+    },
+    "helmet": {
+      "size": 11
+    },
+    "sword": {
+      "size": 28
+    },
+    "potion": {
+      "size": 15
+    },
+    "crown": {
+      "size": 15
+    },
+    "scroll": {
+      "size": 15,
+      "as": "paper"
+    },
+    "crystal-ball": {
+      "size": 15
+    },
+    "treasure-chest": {
+      "size": 20
+    },
+    "robot-arm": {
+      "size": 18
+    },
+    "ray-gun": {
+      "size": 14
+    },
+    "space-helmet": {
+      "size": 16
+    },
+    "alien-egg": {
+      "size": 20
+    },
+    "red-button": {
+      "size": 10
+    },
+    "hologram": {
+      "size": 14
+    },
+    "microphone": {
+      "size": 14
+    },
+    "spotlight": {
+      "size": 18
+    },
+    "gavel": {
+      "size": 9
+    },
+    "buzzer": {
+      "size": 14
+    },
+    "ballot-box": {
+      "size": 20
+    },
+    "megaphone": {
+      "size": 14
+    },
+    "role-culprit": {
+      "size": 16,
+      "flat": true
+    },
+    "role-witness": {
+      "size": 16,
+      "flat": true
+    },
+    "role-unlucky": {
+      "size": 16,
+      "flat": true
+    },
+    "role-exposer": {
+      "size": 16,
+      "flat": true
+    },
+    "role-helper": {
+      "size": 16,
+      "flat": true
+    },
+    "role-ghost": {
+      "size": 16,
+      "flat": true
+    },
+    "boxing-gloves": {
+      "size": 12
+    },
+    "dart-blunt": {
+      "size": 8
+    },
+    "golden-trophy": {
+      "size": 12
+    }
+  },
+  "doors": {
+    "door-wood": {
+      "size": 62,
+      "leads": true
+    },
+    "door-metal": {
+      "size": 62,
+      "leads": true
+    },
+    "gate-locked": {
+      "size": 58,
+      "leads": true
+    },
+    "trapdoor": {
+      "size": 16,
+      "flat": true,
+      "leads": true
+    },
+    "curtain-red": {
+      "size": 66,
+      "flat": true,
+      "leads": true
+    },
+    "ladder": {
+      "size": 60,
+      "leads": true
+    },
+    "elevator-buttons": {
+      "size": 14,
+      "flat": true,
+      "leads": true
+    },
+    "keypad": {
+      "size": 11,
+      "flat": true,
+      "leads": true
+    }
+  },
+  "switches": {
+    "desk-lamp": {
+      "size": 16,
+      "turnsOn": {
+        "lights": true
+      }
+    },
+    "light-switch": {
+      "size": 8,
+      "flat": true,
+      "turnsOn": {
+        "lights": true
+      }
+    },
+    "fuse-box": {
+      "size": 18,
+      "flat": true,
+      "turnsOn": {
+        "lights": true
+      }
+    },
+    "electric-fan": {
+      "size": 18,
+      "turnsOn": {
+        "sound": "wind"
+      }
+    },
+    "old-tv": {
+      "size": 20,
+      "act": "watch",
+      "turnsOn": {
+        "sound": "static"
+      }
+    },
+    "record-player": {
+      "size": 15,
+      "act": "listen",
+      "turnsOn": {
+        "sound": "static"
+      }
+    },
+    "microwave": {
+      "size": 15,
+      "turnsOn": {
+        "sound": "bell"
+      }
+    },
+    "doorbell": {
+      "size": 7,
+      "flat": true,
+      "turnsOn": {
+        "sound": "ring"
+      }
+    },
+    "aircon-remote": {
+      "size": 6,
+      "turnsOn": {
+        "sound": "wind"
+      }
+    },
+    "rice-cooker": {
+      "size": 12,
+      "act": "smell",
+      "turnsOn": {
+        "sound": "bubbles"
+      }
+    },
+    "karaoke-machine": {
+      "size": 26,
+      "act": "listen",
+      "turnsOn": {
+        "sound": "applause"
+      }
+    },
+    "hand-bell": {
+      "size": 9,
+      "turnsOn": {
+        "sound": "bell"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Parents' Living Room at 2 AM",
+  "tagline": "You tiptoed past curfew and the lights snapped on — Mom smells every lie!",
+  "cast": {
+    "mom-fbi": {
+      "name": "Detective Mom",
+      "criterion": "Honesty"
+    },
+    "dad-stone": {
+      "name": "Stone-Faced Dad",
+      "criterion": "Responsibility"
+    },
+    "snitch-nong": {
+      "name": "Snitch Sibling",
+      "criterion": "Bribe Value"
+    }
+  },
+  "situations": {
+    "s1": "You tiptoed home at 2 AM after saying you slept at a friend's place, and the living room lights snapped on with both parents waiting.",
+    "s2": "You brought your partner to meet your parents for the first time and shattered Dad's prized porcelain vase in the hallway.",
+    "s3": "You promised Mom no more online shopping this month, then the courier rang the bell with fourteen packages addressed to you.",
+    "s4": "You swore you were studying at the library, yet thick charcoal BBQ smoke trails off your hoodie the second you walk in.",
+    "s5": "You borrowed the family car at midnight and backed straight into Dad's prized bonsai pot, with leaves still stuck to the bumper.",
+    "s6": "Mom walked into the kitchen at 2 AM to find you and a friend frying pork belly under a screaming smoke alarm."
+  },
+  "words": {
+    "must": ["Grateful", "Souvenir", "Study group", "Frugal", "Helping out", "Nightmare"],
+    "banned": ["Party", "Sneak", "Lost track", "Shopping", "Broke", "Curfew"]
+  },
+  "twists": [
+    {
+      "id": "home-t1",
+      "text": "Your sibling holds up your sneakers — covered in beach sand even though you claimed you were at the library!"
+    },
+    {
+      "id": "home-t2",
+      "text": "Mom casts the family location-sharing app onto the TV showing your pin left a karaoke lounge twelve minutes ago!"
+    },
+    {
+      "id": "home-t3",
+      "text": "Dad sets a card alert on the table: a 1 AM charge at an all-you-can-eat grill and a claw-machine arcade!"
+    },
+    {
+      "id": "home-t4",
+      "text": "The neighbor posts a photo to the village chat of you climbing your own front gate holding two boba teas!"
+    }
+  ]
+}

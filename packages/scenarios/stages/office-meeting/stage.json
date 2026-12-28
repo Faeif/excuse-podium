@@ -18,5 +18,21 @@
       "asset": "cast.office-meeting.vip-client"
     }
   ],
-  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"]
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "office-meeting",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "office-meeting",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
 }

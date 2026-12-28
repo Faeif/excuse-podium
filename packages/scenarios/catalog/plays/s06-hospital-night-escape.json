@@ -1,0 +1,3206 @@
+{
+  "title": {
+    "th": "พยาบาลผีพาไปกายภาพที่ตลาดนัด",
+    "en": "The Ghost Nurse Took Me to Physio at the Night Market"
+  },
+  "tagline": {
+    "th": "เธอถามแค่ว่าไปไหนมา คำตอบต้องเล่าถอยหลัง",
+    "en": "She only asked where you had been. The answer has to be told backwards"
+  },
+  "synopsis": {
+    "th": "คุณย่องกลับเข้าวอร์ดตอนตีสอง ในชุดคนไข้ที่หอมกลิ่นเตาถ่าน หัวหน้าพยาบาลนั่งรออยู่บนเตียงคุณ พร้อมถุงลูกชิ้นที่คุณทำตก",
+    "en": "You tiptoe back into the ward at two, in pyjamas that smell of charcoal. The head nurse is sitting on your bed with the bag you dropped."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "nurse-wan",
+      "name": {
+        "th": "หัวหน้าวันเพ็ญ",
+        "en": "Head Nurse Wanpen"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "หัวหน้าเวรดึก ใส่สูทตรวจการทับชุดขาว เรียกคนไข้ด้วยเลขเตียง พูดเร็วเหมือนอ่านใบสั่งยา สามสิบสามปีไม่เคยพลาดสักเตียง",
+        "en": "Runs the night shift, blazer over her whites. Calls people by bed number and talks as fast as a prescription. Thirty-three years without missing a bed"
+      },
+      "secret": {
+        "th": "ตอนเป็นนักเรียนพยาบาล เธอเคยเขียนในบันทึกเวรว่าคนไข้เดินแล้ว ทั้งที่เขาไม่ได้เดิน",
+        "en": "As a trainee she once wrote in the ward book that a patient had walked. He had not"
+      }
+    },
+    {
+      "id": "ally-uncle-chuan",
+      "name": {
+        "th": "ลุงชวน เตียงแปด",
+        "en": "Uncle Chuan, Bed Eight"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "เจ้าของร้านชำ หอบลูกคิดกับสมุดบัญชีมานอนโรงพยาบาลด้วย ลงบัญชีทุกอย่างรวมทั้งน้ำใจ",
+        "en": "A shopkeeper who brought his abacus and ledger to hospital. Enters everything in the books, kindness included"
+      },
+      "secret": {
+        "th": "ปี 2536 เขานอนเตียงนี้ และเห็นคนนั่งเขียนบันทึกเวรด้วยปากกาแดงทั้งคืน",
+        "en": "In 1993 he lay in this same bed, and saw somebody write in the ward book all night with a red pen"
+      }
+    },
+    {
+      "id": "gossip-nurse-bow",
+      "name": {
+        "th": "น้องโบว์ พยาบาลจบใหม่",
+        "en": "Bow the Rookie Nurse"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "เชื่อเรื่องผีทุกเรื่อง และส่งต่อทุกเรื่องเข้ากลุ่มแชตพยาบาลทั้งตึกภายในสิบวินาที",
+        "en": "Believes every ghost story and has it in the hospital group chat within ten seconds"
+      },
+      "secret": {
+        "th": "เห็นคุณเดินออกไปตั้งแต่ห้าทุ่มกว่า แต่ไม่ได้รายงาน เพราะคุณดูมีความสุข",
+        "en": "Saw you leave before midnight and did not report it, because you looked happy"
+      }
+    },
+    {
+      "id": "sister-phikul",
+      "name": {
+        "th": "พี่พิกุล",
+        "en": "Sister Phikul"
+      },
+      "portrait": "character.head-nurse",
+      "about": {
+        "th": "พยาบาลหมวกขาวแบบที่เลิกใช้ไปแล้ว พูดคำเดียวพอ หน้าดุตลอดเวลาแม้ตอนหัวเราะ",
+        "en": "A nurse in the kind of cap nobody wears now. One word is enough for her. Looks stern even when she laughs"
+      },
+      "secret": {
+        "th": "คืนนั้นเธอไม่ได้เดินไปดูเตียงเจ็ดเอง เธอเชื่อสมุด",
+        "en": "That night she did not go and look at bed seven herself. She believed the book"
+      }
+    },
+    {
+      "id": "vendor-tim",
+      "name": {
+        "th": "เจ๊ติ๋ม ลูกชิ้นปิ้ง",
+        "en": "Tim of the Meatball Stall"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "ขายของปิ้งหลังโรงพยาบาลมาสองรุ่น ลดห้าบาทให้คนใส่ชุดคนไข้",
+        "en": "Second generation at the grill behind the hospital. Five baht off for anyone in hospital pyjamas"
+      },
+      "secret": {
+        "th": "ทุกปีคืนนี้มีคนจ่ายด้วยแบงก์รุ่นเก่า เธอไม่เคยถาม",
+        "en": "Every year on this night somebody pays her with an old banknote. She has never asked"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "หัวหน้าใจอ่อน",
+        "en": "Wanpen softens"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่ออ่านให้ออกว่าหัวหน้าห่วงใคร",
+        "en": "Rises when you see whom the head nurse worries about"
+      }
+    },
+    {
+      "id": "rumour",
+      "label": {
+        "th": "ข่าวลือทั้งตึก",
+        "en": "Hospital gossip"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อทั้งตึกได้เรื่องไปเล่า",
+        "en": "Rises when the ward gets a story to tell"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bed",
+      "name": {
+        "th": "เตียงเจ็ด",
+        "en": "Bed seven"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟวอร์ดเปิดอยู่ดวงเดียว มันส่องเตียงของคุณพอดี และมีคนนั่งอยู่บนนั้นแล้ว",
+            "en": "One lamp is on in the ward. It happens to be the one over your bed, and somebody is already sitting there."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4200,
+            "card": {
+              "th": "02:14 น.",
+              "en": "2:14 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เตียงเจ็ด กลับมาแล้วเหรอคะ เชิญค่ะ เตียงยังอุ่น ดิฉันนั่งรอมาสิบสี่นาที",
+            "en": "Bed Seven. Back so soon? Do come in. It’s still warm. I have been sitting on it for fourteen minutes."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่ไปเข้าห้องน้ำมา",
+            "en": "I only went to the toilet."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องน้ำเรามีเตาถ่านด้วยเหรอคะ",
+            "en": "Our toilets have a charcoal grill, do they?"
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอยกถุงใบหนึ่งขึ้น ข้างในมีลูกชิ้นหนึ่งไม้ เหลืออยู่สามลูก ยามเก็บได้หน้าประตูหลัง",
+            "en": "She holds up a bag. Inside is one skewer with three meatballs left on it. The guard found it by the back gate."
+          },
+          "stage": {
+            "show": "prop.evidence-bag",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับข้อมือคุณ นับชีพจร) ร้อยยี่สิบ... วิ่งมา หรือโกหกอยู่คะ",
+            "en": "(takes your wrist and counts) A hundred and twenty... Were you running, or are you lying?"
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิ้วเธอยังอยู่บนชีพจร คำตอบทุกคำจะเต้นออกมา",
+          "en": "Her fingers are still on your pulse. She will feel every word."
+        },
+        "options": [
+          {
+            "id": "at-physio",
+            "label": {
+              "th": "ไปทำกายภาพมา มีพี่พยาบาลพาไป",
+              "en": "I was at physio. One of your nurses took me"
+            },
+            "next": "bow",
+            "reply": {
+              "say": {
+                "th": "กายภาพปิดสี่โมงเย็นค่ะ ...พยาบาลคนไหน",
+                "en": "Physio closes at four. ...Which nurse?"
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "not-mine",
+            "label": {
+              "th": "ถุงนั่นไม่ใช่ของฉันนะ มีคนฝากมา",
+              "en": "That bag isn’t mine. I’m only carrying it for somebody"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "ใครคะ ที่ฝากของกินไว้กับคนไข้ ตอนตีสอง",
+                "en": "And who hands a patient a parcel of food at two in the morning?"
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fire-drill",
+            "label": {
+              "th": "ทดสอบทางหนีไฟให้ ใช้ได้ดี แต่ป้ายเก่าไปหน่อย",
+              "en": "I was testing your fire exit. Works fine. The sign’s a bit old"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "งั้นคืนนี้ดิฉันขอทดสอบรั้วเตียงบ้างนะคะ",
+                "en": "Then tonight I shall test the bed rails."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "nurse-wan",
+          "believed": {
+            "next": "bow",
+            "reply": {
+              "say": {
+                "th": "(ปล่อยข้อมือ) ชีพจรลดลงแล้วค่ะ ...พูดต่อ",
+                "en": "(lets go of your wrist) Your pulse is coming down. ...Go on."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "ร้อยสามสิบแล้วค่ะ เริ่มใหม่ ก่อนหน้านี้สิบนาที คุณอยู่ที่ไหน",
+                "en": "A hundred and thirty now. Start again. Ten minutes ago, where were you?"
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "bag",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ถุงที่ตกหน้าประตูหลัง",
+            "en": "The bag from the back gate"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลูกชิ้นสามลูก น้ำจิ้มมัดแยก และกระดาษเช็ดปากพับเป็นสามเหลี่ยมเรียบกริบ แบบพับมุมผ้าปูเตียง คนหิวไม่พับแบบนี้",
+            "en": "Three meatballs, sauce tied up separately, and a paper napkin folded with perfect hospital corners. Hungry people do not fold like that"
+          },
+          "act": "open"
+        },
+        {
+          "id": "sheet",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "แผ่นกายภาพปลายเตียง",
+            "en": "The physio sheet on your bed"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "วันที่ 1 ถึงวันที่ 19 เขียนเหมือนกันหมด \"เดินแล้ว 20 ก้าว\" ปากกาด้ามเดียวกัน ลายมือเดียวกัน ลายมือคุณ",
+            "en": "Day 1 to day 19, all the same: “Walked, 20 steps.” The same pen, the same handwriting. Yours"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "ซอยหลังโรงพยาบาล",
+        "en": "The lane behind the hospital"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณวิ่งอยู่ในซอย รองเท้าแตะหายไปข้างหนึ่ง คุณไม่ได้วิ่งมานานจนลืมไปแล้ว ว่าตัวเองเป็นคนหัวเราะตอนวิ่ง",
+            "en": "You are running down the lane, one slipper gone. It is so long since you ran that you had forgotten: you laugh when you do it."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "playful",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "01:58 น. · สิบหกนาทีก่อน",
+              "en": "1:58 AM · sixteen minutes earlier"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช้าลงหน่อย เข่านั่นไม่ใช่ของเช่า",
+            "en": "Slow down. That knee isn’t rented."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "sister-phikul",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ใครบอกให้รีบล่ะ",
+            "en": "Well, who told me to hurry?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "sound": "laugh",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสองเขาตรวจเตียง ไม่เคยสายแม้แต่นาทีเดียว ...ฉันสอนมาเอง",
+            "en": "She does her round at two. She has never once been a minute late. ...I taught her that."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นถุงให้ ตรงประตู) ไม้นี้ไม่ใช่ของเธอ ห้ามกิน ฉันนับไว้แล้ว",
+            "en": "(holds out a bag at the gate) This one isn’t yours. No nibbling. I’ve counted them."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bow"
+      },
+      "things": [
+        {
+          "id": "slipper",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าแตะที่หลุด",
+            "en": "The lost slipper"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "พื้นซอยเปียก มีรอยเท้าวิ่งมาจากตลาดแค่คู่เดียว ทั้งที่มากันสองคน",
+            "en": "The lane is wet. One pair of footprints comes running from the market. There were two of you"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "name": {
+        "th": "พยานปากแรก",
+        "en": "The first witness"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "จริงเหรอคะ! กลับมาแล้วจริงเหรอคะ! โบว์เห็นกับตาเลย ตรงบันไดหนีไฟ ห้าทุ่มกว่า—",
+            "en": "It’s true? You’re really back? I saw it with my own eyes, on the fire stairs, before midnight—"
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-nurse-bow",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "sound": "gasp"
+            },
+            "card": {
+              "th": "02:25 น.",
+              "en": "2:25 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นแล้วทำไมไม่รายงานคะ",
+            "en": "You saw it. And did not report it?"
+          },
+          "who": "nurse-wan",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็มีพี่พยาบาลพาไปนี่คะ ใส่หมวกขาว ปีกแข็งๆ แบบในรูปเก่า... โบว์นึกว่ามีกองละคร",
+            "en": "But there was a nurse with them! In a white cap, a stiff one, like in the old photos... I thought they were filming something."
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปากกาของวันเพ็ญหยุดกลางคำ โรงพยาบาลนี้เลิกใช้หมวกมาสิบเก้าปีแล้ว",
+            "en": "Wanpen’s pen stops in the middle of a word. This hospital gave up caps nineteen years ago."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พิมพ์ไม่หยุด) ในกลุ่มถามว่ามีเท้าไหมคะ",
+            "en": "(typing without a pause) The group wants to know if she had feet."
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "typing"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เตียงเจ็ด... คำแรกที่เขาพูดกับคุณ คือคำว่าอะไรคะ",
+            "en": "Bed Seven... The first word she said to you. What was it?"
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอไม่ได้จดแล้ว เธอรอ",
+          "en": "She is not writing any more. She is waiting."
+        },
+        "options": [
+          {
+            "id": "said-up",
+            "label": {
+              "th": "\"ลุก\" คำเดียวเลย",
+              "en": "“Up.” Just that"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนาน) ...ไม่มีหางเสียงด้วยใช่ไหมคะ",
+                "en": "(a long silence) ...And no “please”, I suppose."
+              },
+              "who": "nurse-wan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "clean-shoes",
+            "label": {
+              "th": "ฝากบอกในกลุ่ม มีเท้า รองเท้าขาว สะอาดกว่าพื้นวอร์ดอีก",
+              "en": "Tell the group: yes, feet. White shoes. Cleaner than your floor"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "กรี๊ดกันทั้งตึกแล้วค่ะ! ห้องคลอดถามว่าเบอร์อะไร",
+                "en": "The whole building’s screaming! Maternity wants to know what size!"
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "old-money",
+            "label": {
+              "th": "เขาจ่ายค่าของปิ้งด้วยแบงก์ที่เลิกใช้ไปแล้ว",
+              "en": "She paid for the food with a banknote nobody uses any more"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "...ของปิ้งกี่ไม้คะ",
+                "en": "...How many skewers?"
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "rumour": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stall",
+      "name": {
+        "th": "คิวหน้าเตาถ่าน",
+        "en": "The queue at the grill"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ชุดคนไข้! ลดห้าบาท! ป่วยจริงหรือแต่งแฟนซีจ๊ะ",
+            "en": "Hospital pyjamas! Five baht off! Really ill, dear, or is it fancy dress?"
+          },
+          "who": "vendor-tim",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "vendor-tim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            },
+            "card": {
+              "th": "01:30 น. · ก่อนหน้านั้นอีก",
+              "en": "1:30 AM · before that"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต่อแถว หลังตรง ห้ามพิงรถเข็นเขา ท่าที่สี่ ยืนสิบนาที",
+            "en": "In line. Back straight. No leaning on the cart. Exercise four: standing, ten minutes."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่มันก็แค่รอคิวซื้อของกินไม่ใช่เหรอ",
+            "en": "Isn’t this just queuing for food?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนเขาทำกายภาพกันทุกวันแหละ แค่ไม่มีใครบอกว่าทำอยู่",
+            "en": "Everybody does physio every day. It’s just that nobody has told them."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามไม้ ของคนนี้ไม้ ของฉันไม้... อีกไม้ ของเด็กเวรดึก รายนั้นไม่เคยกินข้าวเย็น",
+            "en": "Three skewers. One for this one, one for me... And one for the girl on nights. That one never has any dinner."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ๊ติ๋มมองที่ว่างข้างๆ คุณ มองอยู่นาน แล้วตักน้ำจิ้มเพิ่มให้ ไม่ถามอะไรเลย",
+            "en": "Tim looks at the empty space beside you. She looks for quite a while. Then she adds more sauce, and asks nothing."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chuan"
+      },
+      "things": [
+        {
+          "id": "till",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "กล่องเงินของเจ๊ติ๋ม",
+            "en": "Tim’s cash box"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ช่องในสุดมีแบงก์สิบรุ่นเก่า เรียงซ้อนกันสามสิบสองใบ เทปกาวเขียนว่า \"คืนเดียวกันทุกปี ห้ามใช้ ห้ามถาม\"",
+            "en": "In the last slot are thirty-two old ten-baht notes, stacked. On a strip of tape: “Same night every year. Don’t spend. Don’t ask”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "chuan",
+      "name": {
+        "th": "เตียงแปดมีเรื่องร้องเรียน",
+        "en": "Bed eight has a complaint"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ม่านเตียงแปดเปิดออก สมุดบัญชีโผล่มาก่อน แล้วค่อยมีคนตามมา",
+            "en": "The curtain of bed eight slides open. First comes a ledger, and then, behind it, a person."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pan"],
+            "card": {
+              "th": "02:40 น.",
+              "en": "2:40 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้าครับ ผมขอแจ้งของหาย ข้าวเหนียวมะม่วงหนึ่งห่อ ฝากเตียงเจ็ดซื้อ ยังไม่ได้รับครับ",
+            "en": "Sister, I wish to report a loss. One mango sticky rice, ordered through Bed Seven. Not delivered."
+          },
+          "who": "ally-uncle-chuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-uncle-chuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "who": "gossip-nurse-bow",
+          "say": {
+            "th": "เมื่อกี้หน้าวอร์ดยังอ้างว่า \"{lie}\" แต่กลิ่นลูกชิ้นปิ้งตลาดนัดลอยฟุ้งทั้งเตียงแปดเลย!",
+            "en": "Earlier you claimed \"{lie}\", while night-market meatball skewers scent the entire ward!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงชวนคะ เช้านี้ลุงผ่าตัด กินไม่ได้ค่ะ",
+            "en": "Uncle Chuan. You have your operation this morning. You can’t eat."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้กินครับ ใช้หนี้ ...ผมเคยนอนเตียงนี้ ปีสามหก สมัยนั้นก็มีพยาบาลหมวกขาวเดินเวรดึก",
+            "en": "It isn’t to eat. It’s to pay a debt. ...I was in this bed once before, in ’93. There was a nurse in a white cap on nights then, too."
+          },
+          "who": "ally-uncle-chuan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เร็วมาก) ไม่มีใครถามค่ะลุง",
+            "en": "(very fast) Nobody asked you, Uncle."
+          },
+          "who": "nurse-wan",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "annoyed"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท้องใครสักคนร้องลั่นวอร์ด ทุกคนมองหน้ากัน วันเพ็ญมองแฟ้ม",
+            "en": "Somebody’s stomach growls, right across the ward. They all look at each other. Wanpen looks at her file."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้ายังไม่ได้กินข้าวเย็นค่ะ ...ข้าวเที่ยงด้วย",
+            "en": "She hasn’t had her dinner. ...Or her lunch."
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nurse-bow",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "วันเพ็ญเคาะปากกา ก่อนจะไปต่อแถว คุณทำอะไรอยู่",
+          "en": "Wanpen taps her pen. And before you stood in that queue, what were you doing?"
+        },
+        "options": [
+          {
+            "id": "ring-toss",
+            "label": {
+              "th": "โยนห่วง ขาเดียว ได้หมีมาตัวหนึ่งด้วย",
+              "en": "Ring toss. On one leg. I won a bear"
+            },
+            "next": "ring",
+            "reply": {
+              "say": {
+                "th": "ขาไหนคะ",
+                "en": "Which leg?"
+              },
+              "who": "nurse-wan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 1,
+              "rumour": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dancing",
+            "label": {
+              "th": "รำวงกับคนทั้งตลาด เข่ายังขำอยู่เลย",
+              "en": "Dancing, with the whole market. My knee’s still laughing"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "ห้องฉุกเฉินขอคลิปค่ะ!",
+                "en": "Casualty wants a video!"
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "eat-first",
+            "label": {
+              "th": "เล่าให้ฟังก็ได้ ถ้าหัวหน้ากินอะไรสักคำก่อน",
+              "en": "I’ll tell you, if you eat something first. One bite"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "ดิฉันไม่รับสินบนที่มีน้ำจิ้มค่ะ",
+                "en": "I do not take bribes that come with sauce."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ledger",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดบัญชีลุงชวน",
+            "en": "Uncle Chuan’s ledger"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้าเหลืองกรอบ ปี 2536 \"เตียง 7 แบ่งข้าวเหนียวมะม่วงให้ผมครึ่งห่อ ถามว่าเท่าไหร่ เขาว่าพรุ่งนี้ค่อยจ่าย\" ช่องจ่ายแล้วยังว่าง",
+            "en": "A yellow page, 1993: “Bed 7 gave me half his mango sticky rice. I asked how much. He said, pay me tomorrow.” The column “paid” is empty"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "name": {
+        "th": "ซุ้มโยนห่วง",
+        "en": "The ring toss"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่าที่สาม ทรงตัวขาเดียว ขาข้างที่กลัวนั่นแหละ",
+            "en": "Exercise three. Balance, one leg. Yes, the one you’re afraid of."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "festival",
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "01:05 น. · ก่อนหน้านั้นอีก",
+              "en": "1:05 AM · before that"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห่วงแรกลงหม้อก๋วยเตี๋ยวแผงข้างๆ ห่วงที่สองคล้องหูคนขาย",
+            "en": "The first ring lands in the noodle pot next door. The second goes over the stallholder’s ear."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "at": 0.3
+              },
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "shots": ["whip"]
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันไม่ได้ขำ ฉันไอ",
+            "en": "...I am not laughing. That was a cough."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วถ้าล้มล่ะ",
+            "en": "And what if I fall?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอคิดว่าฉันมายืนตรงนี้ทำไม",
+            "en": "What do you suppose I’m standing here for?"
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห่วงที่สามคล้องคอตุ๊กตาหมี คุณเพิ่งรู้ตัวว่ายืนขาเดียวอยู่ตั้งนานแล้ว",
+            "en": "The third ring drops over a teddy bear’s head. Only now do you notice how long you have been standing on that leg."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct"
+              }
+            ],
+            "music": "triumph",
+            "shots": ["rise"],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chart"
+      },
+      "things": [
+        {
+          "id": "bear",
+          "asset": "prop.teddy",
+          "name": {
+            "th": "ตุ๊กตาหมีรางวัล",
+            "en": "The bear you won"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ท้องหมีมีเสียงกรุ๊งกริ๊งทุกครั้งที่ขยับ คุณเดินไปทางไหนมันก็ดังไปทางนั้น พี่พิกุลบอกว่าดี จะได้รู้ว่าอยู่ตรงไหน",
+            "en": "There is a bell in its tummy. It rings at every step you take. Sister Phikul says good, now she can hear where you are"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "dance",
+      "name": {
+        "th": "ลานรำวงท้ายตลาด",
+        "en": "The dance floor behind the market"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ลำโพงเปิดเพลงรำวง คนขายปลาหมึกรำกับคนขายรองเท้า ไม่มีใครมองชุดคนไข้ของคุณเลย",
+            "en": "Loudspeakers play a ramwong. The squid man is dancing with the shoe lady. Nobody gives your pyjamas a second look."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "festival",
+            "shots": ["sway", "rise"],
+            "ms": 4600,
+            "card": {
+              "th": "01:05 น. · ก่อนหน้านั้นอีก",
+              "en": "1:05 AM · before that"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่าที่สาม ก้าวข้าง ย่อ ก้าวข้าง ...อย่ามองเท้า มันไม่หนีไปไหนหรอก",
+            "en": "Exercise three: step to the side, dip, step to the side. ...Don’t look at your feet. They’re not going to run away."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "sister-phikul",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": -3
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -6,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 3
+                  },
+                  {
+                    "at": 1,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รำเก่งนี่ พี่พยาบาล",
+            "en": "You’re good at this, Sister."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวรดึกสมัยก่อนไม่มีมือถือ เด็กฝึกงานง่วง ฉันก็พารำรอบเตียง ...ผิดระเบียบ",
+            "en": "There were no phones on nights in my day. When my trainee got sleepy, I danced her round the beds. ...Against regulations."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใต้ไฟราว เงาคุณรำอยู่ข้างที่ว่าง มันรำเต็มที่ เหมือนไม่รู้ว่าตัวเองรำคนเดียว",
+            "en": "Under the fairy lights your shadow dances next to an empty place. It is giving its all, as if it did not know that it was alone."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["drop"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ) เข่าไม่เจ็บเลยอะ",
+            "en": "(out of breath) My knee doesn’t hurt at all."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็บสิ แค่มันไม่ใช่เรื่องใหญ่ที่สุดแล้ว",
+            "en": "Of course it hurts. It just isn’t the biggest thing any more."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chart"
+      }
+    },
+    {
+      "id": "chart",
+      "name": {
+        "th": "ห้องพยาบาล",
+        "en": "The nurses’ room"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "บนโต๊ะมีกาแฟเย็นชืดสามแก้ว ไม่มีแก้วไหนถูกดื่มเกินสองอึก วันเพ็ญวางแผ่นกายภาพของคุณลงตรงกลาง",
+            "en": "On the desk stand three cups of cold coffee, none of them drunk beyond the second sip. Wanpen lays your physio sheet down between them."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["pan"],
+            "ms": 4600,
+            "card": {
+              "th": "02:55 น.",
+              "en": "2:55 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันที่หนึ่ง เดินแล้วยี่สิบก้าว วันที่สอง ยี่สิบก้าว... วันที่สิบเก้า ยี่สิบก้าว",
+            "en": "Day one: walked, twenty steps. Day two: twenty steps... Day nineteen: twenty steps."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวใจคนเรายังเต้นไม่เท่ากันสักวันเลยค่ะ",
+            "en": "Not even a heart does the same number every day."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขียนเองหมดเลย",
+            "en": "...I wrote all of those myself."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้เป็นคืนแรก ที่คุณลุกจากเตียงใช่ไหมคะ",
+            "en": "Tonight was the first time you ever left that bed. Wasn’t it?"
+          },
+          "who": "nurse-wan",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษในมือเธอสั่นนิดเดียว ไม่ใช่เพราะโกรธ",
+            "en": "The paper is trembling in her hand, just a little. It is not anger."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธออยากรู้จริงๆ ว่าทำไมคนเราถึงเขียนคำว่า \"เดินแล้ว\"",
+          "en": "She really wants to know what makes a person write “walked”."
+        },
+        "options": [
+          {
+            "id": "your-smile",
+            "label": {
+              "th": "ก็เห็นหัวหน้ายิ้มทุกทีที่อ่าน",
+              "en": "You smiled every time you read it"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "...ดิฉันไม่ได้ยิ้มค่ะ ดิฉันตรวจตัวสะกด",
+                "en": "...I was not smiling. I was checking the spelling."
+              },
+              "who": "nurse-wan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "always-tomorrow",
+            "label": {
+              "th": "กะว่าพรุ่งนี้จะเดินจริง คิดแบบนี้ทุกวัน",
+              "en": "I was really going to do it tomorrow. I thought so every day"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(ลุกพรวด) อย่าพูดคำนั้นในวอร์ดดิฉันค่ะ",
+                "en": "(on her feet) Not that word. Not on my ward."
+              },
+              "who": "nurse-wan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "do-the-sum",
+            "label": {
+              "th": "เอาก้าวคืนนี้หารสิบเก้าวันสิ เกินยี่สิบทุกวันเลยนะ",
+              "en": "Take tonight’s steps and divide by nineteen. It’s well over twenty a day"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "คิดเลขถูกด้วยค่ะหัวหน้า!",
+                "en": "The sum’s right, too, ma’am!"
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "nurse-wan",
+          "believed": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ ดิฉันเคยได้ยินคำตอบนี้ จากคนที่ดิฉันรู้จักดี",
+                "en": "...Yes. I have heard that answer before. From somebody I know very well."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ดิฉันอ่านคำโกหกแบบนี้ออกค่ะ ดีกว่าใครทั้งตึก",
+                "en": "I can read that sort of lie. Better than anybody in this building."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปถ่ายหลังแก้วกาแฟ",
+            "en": "The photo behind the cups"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "พยาบาลหมวกขาวสองคนยืนไหล่ชนกัน คนหนึ่งยิ้มกว้าง คนหนึ่งหน้าดุ ใต้รูปเขียนว่า \"เวรดึก 2536 พี่พิกุลกับน้องวัน\" กระจกเช็ดจนใส",
+            "en": "Two nurses in white caps, shoulder to shoulder. One beams, one scowls. “Nights, 1993. Phikul and little Wan.” The glass has been polished until it shines"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ ขั้นที่สิบแปด",
+        "en": "The fire stairs, step eighteen"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "บันไดหนีไฟมีสามสิบหกขั้น คุณนั่งอยู่ขั้นที่สิบแปด และตัดสินใจแล้วว่าจะอยู่ตรงนี้ไปตลอดชีวิต",
+            "en": "There are thirty-six steps on the fire stairs. You are sitting on the eighteenth, and have decided to live there."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "sad",
+            "shots": ["drop"],
+            "ms": 4800,
+            "card": {
+              "th": "00:20 น. · ก่อนหน้านั้นอีก",
+              "en": "12:20 AM · before that"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอแล้ว ขึ้นก็ไม่ไหว ลงก็ไม่ไหว",
+            "en": "That’s it. I can’t go up. I can’t go down."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลงข้างๆ) งั้นนั่ง ...ฉันก็ไม่ได้นั่งมานานแล้ว",
+            "en": "(sits down beside you) Then we’ll sit. ...It’s a long time since I sat down."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เตียงเจ็ดเคยมีเด็กหนุ่มคนหนึ่ง ผ่าขาเหมือนเธอ ตลกมาก ทุกคืนเขาบอกว่า พรุ่งนี้เดินแน่",
+            "en": "There was a young man in bed seven once. His leg, like you. So funny. Every night he said: tomorrow, promise."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาเดินไหม",
+            "en": "And did he?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขาไม่มีพรุ่งนี้",
+            "en": "...He didn’t get a tomorrow."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบแปดขั้นแล้วนะ ไม่มีใครมาเอาคืนได้ จะขึ้นหรือลงก็ไกลเท่ากัน ...แต่ข้างล่างมีของปิ้ง",
+            "en": "That’s eighteen steps. Nobody can take those off you. It’s as far up as it is down. ...But down there, there’s a grill."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "old-wing"
+      },
+      "things": [
+        {
+          "id": "hanky",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ผ้าเช็ดหน้าบนขั้นบันได",
+            "en": "A handkerchief on the step"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เธอปูไว้ให้คุณนั่งก่อนที่คุณจะบอกว่าเหนื่อย กลิ่นแป้งเด็กกับยาฆ่าเชื้อ แบบที่โรงพยาบาลเลิกใช้ไปนานแล้ว",
+            "en": "She had spread it for you before you said that you were tired. It smells of baby powder and a disinfectant no hospital has used for years"
+          },
+          "flat": true,
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "old-wing",
+      "name": {
+        "th": "ตึกเก่า ปิดมาสิบปี",
+        "en": "The old wing, closed for ten years"
+      },
+      "backdrop": "backdrop.abandoned-hospital",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึกเวรเก่าอยู่ตึกนี้ค่ะ ถ้าคืนนี้มีพยาบาลพาคุณไปจริง เขาต้องลงชื่อไว้",
+            "en": "The old ward books are kept over here. If a nurse really took you out tonight, she will have signed for it."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "03:10 น.",
+              "en": "3:10 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทางเดินยาวสี่สิบเมตร ไม่มีใครเข็นคุณ คุณเพิ่งนึกได้ตอนเดินมาครึ่งทาง",
+            "en": "The corridor is forty metres long. Nobody is pushing you. You are halfway down before you notice."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้าคะ... เราเดินกันมาสามคนใช่ไหมคะ",
+            "en": "Ma’am... There are three of us walking, aren’t there?"
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nurse-bow",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนหยุด เสียงรองเท้าพื้นยางเดินต่ออีกสี่ก้าว แล้วหยุดบ้าง อย่างมีมารยาท",
+            "en": "Everybody stops. A pair of rubber soles walks on for four more steps, and then stops as well, politely."
+          },
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ในกลุ่มบอกให้วิ่งค่ะ",
+            "en": "...The group says run."
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้ามวิ่งในโรงพยาบาลค่ะ ...เขาสอนไว้",
+            "en": "No running in the hospital. ...She taught me that."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สุดทางเดินมีประตูห้องเก็บเอกสาร กับรถเข็นคันหนึ่ง มันหันหน้ามาทางคุณ",
+          "en": "At the far end is the door of the record room. And a wheelchair, facing you."
+        },
+        "options": [
+          {
+            "id": "take-my-arm",
+            "label": {
+              "th": "โบว์ เกาะแขนไว้ เดี๋ยวเดินนำเอง",
+              "en": "Bow, take my arm. I’ll go first"
+            },
+            "next": "records",
+            "reply": {
+              "say": {
+                "th": "คนไข้พยุงพยาบาล... จริงเหรอคะเนี่ย",
+                "en": "A patient holding up a nurse... Is this really happening?"
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "not-tonight",
+            "label": {
+              "th": "ขอบใจนะรถเข็น คืนนี้ไม่นั่ง",
+              "en": "Thanks, wheelchair. Not tonight"
+            },
+            "next": "records",
+            "reply": {
+              "say": {
+                "th": "มันถอยไปหนึ่งคืบค่ะ!! พิมพ์ไม่ทันแล้ว!",
+                "en": "It rolled BACK! I can’t type fast enough!"
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "good-evening",
+            "label": {
+              "th": "สวัสดี เดินมาเองนะ ไม่ได้ให้ใครอุ้ม",
+              "en": "Good evening. I walked here, just so you know"
+            },
+            "next": "records",
+            "reply": {
+              "say": {
+                "th": "ไฟทางเดินติดขึ้นมาหนึ่งดวง ดวงที่อยู่เหนือหัวคุณพอดี",
+                "en": "One lamp comes on in the corridor. It is the one just above your head."
+              }
+            },
+            "change": {
+              "trust": 1,
+              "rumour": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "chair",
+          "asset": "prop.wheelchair",
+          "name": {
+            "th": "รถเข็นที่หันหน้ามา",
+            "en": "The wheelchair that faces you"
+          },
+          "x": 82,
+          "y": 91,
+          "size": 19,
+          "note": {
+            "th": "พนักพิงเย็น แต่ด้ามจับอุ่น เหมือนมีคนเพิ่งเข็นมารอ เผื่อว่าคุณจะไม่ไหว",
+            "en": "The seat is cold but the handles are warm, as if somebody had just wheeled it here, in case you could not manage"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "name": {
+        "th": "ห้องเก็บเอกสาร",
+        "en": "The record room"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ปีสามหก... (หยิบถูกเล่มโดยไม่ต้องหา)",
+            "en": "1993... (takes down the right book without having to look for it)"
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"เตียงเจ็ด เดินแล้ว 10 ก้าว\" ลายมือเด็กๆ ตั้งใจมาก ลงชื่อ นักเรียนพยาบาล วันเพ็ญ",
+            "en": "“Bed seven. Walked, 10 steps.” A young, careful handwriting. Signed: Wanpen, student nurse."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาไม่ได้เดินค่ะ",
+            "en": "He did not walk."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาขอ เขาเหนื่อย เขาบอก \"พรุ่งนี้นะพี่วัน\" ดิฉันสงสาร... เลยเขียนให้ แล้วปล่อยให้เขานอน",
+            "en": "He begged me. He was so tired. “Tomorrow, Wan.” I was sorry for him... So I wrote it down for him, and let him sleep."
+          },
+          "who": "nurse-wan",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วตอนเช้าล่ะคะ",
+            "en": "...And in the morning?"
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nurse-bow",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนเช้า ดิฉันก็กลายเป็นพยาบาลที่ไม่เคยพลาดเตียงไหนอีกเลยค่ะ",
+            "en": "In the morning I became a nurse who has never missed a bed since."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่พิกุลมาเห็นหน้านี้ แล้วก็ย้ายไป ไม่ลาดิฉันสักคำ ...สมควรแล้วค่ะ",
+            "en": "Sister Phikul saw this page. And then she was gone, without a word to me. ...I deserved it."
+          },
+          "who": "nurse-wan",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอปิดสมุด เธอไม่ได้ขอให้ใครปลอบ",
+          "en": "She shuts the book. She is not asking to be comforted."
+        },
+        "options": [
+          {
+            "id": "red-line",
+            "label": {
+              "th": "เปิดอีกที บรรทัดล่าง หมึกแดง อ่านดังๆ",
+              "en": "Open it again. The bottom line, the red one. Read it out"
+            },
+            "next": "first",
+            "reply": {
+              "say": {
+                "th": "\"ฉันสั่งให้เขาพักเอง... พิกุล\" ...ไม่ใช่ค่ะ พี่ไม่ได้สั่ง พี่ไม่ได้สั่งเลย",
+                "en": "“Rest, on my orders... Phikul.” ...No. You gave no such order. You never did."
+              },
+              "who": "nurse-wan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["red-ink"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "buys-dinner",
+            "label": {
+              "th": "คนที่เกลียดกัน เขาไม่ซื้อของกินฝากหรอก",
+              "en": "People who despise you don’t send you dinner"
+            },
+            "next": "first",
+            "reply": {
+              "say": {
+                "th": "...สามลูกนั้น ของดิฉันเหรอคะ",
+                "en": "...Those three. They were for me?"
+              },
+              "who": "nurse-wan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "same-lie",
+            "label": {
+              "th": "ฉันก็เขียนแบบนี้ตั้งสิบเก้าวัน แต่คืนนี้มีคนมาตามให้ลุก",
+              "en": "I wrote the same lie for nineteen days. But somebody came to get me up"
+            },
+            "next": "first",
+            "reply": {
+              "say": {
+                "th": "(มองขาคุณ ไม่ได้มองแฟ้ม) ...ค่ะ คืนนี้มีคนมา",
+                "en": "(looks at your legs, not at the file) ...Yes. Tonight somebody came."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "two-hundred-votes",
+            "label": {
+              "th": "กลุ่มแชตโหวตให้อภัยแล้ว สองร้อยเสียง",
+              "en": "The group chat has voted. Two hundred say you’re forgiven"
+            },
+            "next": "first",
+            "reply": {
+              "say": {
+                "th": "สองร้อยสี่ค่ะ รปภ. ก็โหวต",
+                "en": "Two hundred and four. Security voted too."
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 5
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "nurse-wan",
+          "believed": {
+            "next": "first",
+            "reply": {
+              "say": {
+                "th": "...พูดเหมือนเขาเลยค่ะ เขาก็ชอบพูดสั้นๆ แบบนี้",
+                "en": "...You sound like her. She never used many words either."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "first",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ แต่สมุดเขียนไว้แล้ว",
+                "en": "Thank you. But it is in the book."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "ward-book",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "บันทึกเวร ปี 2536",
+            "en": "The ward book of 1993"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ทุกหน้าลงชื่อครบ มีหน้าเดียวที่กระดาษย่น เหมือนเคยเปียกแล้วแห้ง ตรงขอบล่างมีหมึกสีแดงซึมออกมา",
+            "en": "Every page is signed. One of them is wrinkled, as if it had been wet and dried again. At the bottom edge something red has soaked through"
+          },
+          "as": "paper",
+          "hidden": {
+            "gives": "red-ink",
+            "hint": {
+              "th": "ขอบล่างของหน้านั้นพับทบอยู่ คลี่ดูสิ",
+              "en": "The bottom of that page has been folded under. Unfold it"
+            }
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "name": {
+        "th": "ห้าทุ่มสี่สิบ",
+        "en": "Twenty to twelve"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "เรื่องทั้งหมดเริ่มตรงนี้ คุณนอนลืมตาอยู่บนเตียงเจ็ด ฟังลุงชวนนับเงินในฝัน",
+            "en": "This is where it all began. You are lying awake in bed seven, listening to Uncle Chuan count money in his sleep."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "ms": 4800,
+            "card": {
+              "th": "23:40 น. · คืนนี้เริ่มตรงนี้",
+              "en": "11:40 PM · where tonight began"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุก",
+            "en": "Up."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พรุ่งนี้ได้ไหม",
+            "en": "...Can’t it be tomorrow?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอไม่ตอบ เธอยื่นแขนให้เกาะ แล้วคุณก็เห็นว่าแขนนั้นสั่น",
+            "en": "She does not answer. She holds out her arm for you to take, and you see that it is shaking."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นฉันไม่ได้เดินมาดูเอง ฉันเชื่อสมุด",
+            "en": "That night I didn’t come to look for myself. I believed the book."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้เลยมาดู",
+            "en": "So tonight I came to look."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พื้นเย็น เท้าคุณยังไม่แตะ",
+          "en": "The floor is cold. Your feet have not touched it yet."
+        },
+        "options": [
+          {
+            "id": "if-i-fall",
+            "label": {
+              "th": "กลัวล้ม แล้วไม่มีใครมา",
+              "en": "I’m scared I’ll fall and nobody will come"
+            },
+            "next": "supper",
+            "reply": {
+              "say": {
+                "th": "ก็มาแล้วนี่ไง",
+                "en": "I came, didn’t I?"
+              },
+              "who": "sister-phikul",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "food-at-the-end",
+            "label": {
+              "th": "ลุกก็ได้ แต่ปลายทางต้องมีของกิน",
+              "en": "All right. But there has to be food at the end of it"
+            },
+            "next": "supper",
+            "reply": {
+              "say": {
+                "th": "ต่อรองเป็น ดี คนที่ยังต่อรอง คือคนที่ยังอยากได้อะไรอยู่",
+                "en": "You bargain. Good. People who bargain still want something."
+              },
+              "who": "sister-phikul",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 2,
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-step",
+            "label": {
+              "th": "ก้าวเดียวนะ ก้าวเดียวจริงๆ",
+              "en": "One step. I mean it. One"
+            },
+            "next": "supper",
+            "reply": {
+              "say": {
+                "th": "ตกลง ก้าวเดียว ...เดี๋ยวค่อยว่ากันก้าวต่อก้าว",
+                "en": "Agreed. One step. ...We’ll discuss the others one at a time."
+              },
+              "who": "sister-phikul",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "supper",
+      "name": {
+        "th": "ปลายเตียงเจ็ด",
+        "en": "At the foot of bed seven"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่มีใครกลับไปนอน วันเพ็ญนั่งอยู่ปลายเตียงคุณ ถุงใบนั้นวางอยู่บนตัก",
+            "en": "Nobody has gone back to bed. Wanpen sits at the foot of yours. The bag is on her lap."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "04:30 น.",
+              "en": "4:30 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินเถอะครับหัวหน้า ปีนั้นผมเห็นเขานั่งเขียนสมุด ปากกาแดง ร้องไห้ไปด้วย พึมพำอยู่คำเดียว \"เด็กมันไม่ผิด\" ผมไม่รู้ว่าเด็กไหน จนคืนนี้",
+            "en": "Eat it, Sister. I saw her that year, writing in the book in red, and crying. “It’s not the girl’s fault,” she kept saying. I never knew which girl. Until tonight."
+          },
+          "who": "ally-uncle-chuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-uncle-chuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กัดหนึ่งคำ) ...เย็นชืดเลยค่ะ",
+            "en": "(takes a bite) ...It’s stone cold."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคี้ยว น้ำตาไหล) ...น้ำจิ้มเผ็ดไปค่ะ",
+            "en": "(chewing, tears running down) ...The sauce is too hot."
+          },
+          "who": "nurse-wan",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "sound": "sniffle",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คว่ำมือถือ) ...เรื่องนี้ โบว์ไม่เห็นอะไรเลยค่ะ",
+            "en": "(puts her phone face down) ...I didn’t see any of this."
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nurse-bow",
+                "spot": "left"
+              },
+              {
+                "who": "sister-phikul",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหลืออีกสองลูก ลมพัดม่านริมหน้าต่างไหว ทั้งที่หน้าต่างปิด",
+            "en": "Two left. The curtain by the window stirs, although the window is shut."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "effects": [],
+            "ms": 4000
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "วันเพ็ญมองสองลูกที่เหลือ แล้วมองคุณ",
+          "en": "Wanpen looks at the two that are left, and then at you."
+        },
+        "options": [
+          {
+            "id": "leave-one",
+            "label": {
+              "th": "วางไว้ริมหน้าต่างลูกหนึ่งสิ",
+              "en": "Put one on the window sill"
+            },
+            "next": "handover",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... เวรดึกกินไม่เคยตรงเวลา",
+                "en": "Yes... Nobody eats on time on nights."
+              },
+              "who": "nurse-wan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "chuan-gets-stick",
+            "label": {
+              "th": "แบ่งกันคนละลูก ส่วนลุงชวนเอาไม้ไป",
+              "en": "One each. Uncle Chuan can have the stick"
+            },
+            "next": "handover",
+            "reply": {
+              "say": {
+                "th": "ผมลงบัญชีไว้นะครับ รับไม้หนึ่งอัน",
+                "en": "Entered in the books: one stick, received with thanks."
+              },
+              "who": "ally-uncle-chuan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1,
+              "rumour": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "whole-ward",
+            "label": {
+              "th": "พรุ่งนี้พาไปทั้งวอร์ดเลยไหม ใส่ชุดคนไข้ลดห้าบาทนะ",
+              "en": "Shall we take the whole ward tomorrow? It’s five baht off in pyjamas"
+            },
+            "next": "handover",
+            "reply": {
+              "say": {
+                "th": "สามสิบเตียงลงชื่อแล้วค่ะ!",
+                "en": "Thirty beds have signed up already!"
+              },
+              "who": "gossip-nurse-bow",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-book",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "บันทึกเวรเล่มเก่า",
+            "en": "The old ward book"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "เธอหอบมันกลับมาด้วยโดยไม่รู้ตัว หน้าที่ย่นยังอยู่ข้างใน และขอบล่างของหน้านั้นหนากว่าหน้าอื่น",
+            "en": "She has carried it back with her without noticing. The wrinkled page is still there, and its bottom edge is thicker than the others"
+          },
+          "as": "paper",
+          "hidden": {
+            "gives": "red-ink",
+            "hint": {
+              "th": "ขอบกระดาษพับซ้อนอยู่ คลี่ดูสิ",
+              "en": "The edge has been folded under. Unfold it"
+            }
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "handover",
+      "name": {
+        "th": "ก่อนเปลี่ยนเวร",
+        "en": "Before the shift changes"
+      },
+      "backdrop": "backdrop.hospital-ward",
+      "lines": [
+        {
+          "say": {
+            "th": "ฟ้าเริ่มสว่าง สมุดเล่มของคืนนี้เปิดอยู่บนโต๊ะข้างเตียง บรรทัดของเตียงเจ็ดยังว่าง",
+            "en": "It is getting light. Tonight’s ward book lies open on the bedside table. The line for bed seven is still blank."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 4400,
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "back-right"
+              }
+            ],
+            "card": {
+              "th": "05:50 น.",
+              "en": "5:50 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบสามปี ดิฉันไม่เคยเว้นบรรทัดว่างค่ะ",
+            "en": "In thirty-three years I have never left a line blank."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บัญชีผมก็ไม่เคยครับ ...มีอยู่ช่องเดียว",
+            "en": "Nor have I, in mine. ...Except for one."
+          },
+          "who": "ally-uncle-chuan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-uncle-chuan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนไข้เขียนสมุดนี้เองไม่ได้ แต่บอกดิฉันได้ ...ให้เขียนว่าอะไรคะ",
+            "en": "A patient may not write in this book. But you can tell me. ...What shall I put?"
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังเธอ ใครคนหนึ่งเขย่งปลายเท้า ชะโงกอ่านข้ามไหล่",
+            "en": "Behind her somebody goes up on tiptoe, to read over her shoulder."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาแตะกระดาษแล้ว",
+          "en": "The pen is on the paper."
+        },
+        "options": [
+          {
+            "id": "her-name-too",
+            "label": {
+              "th": "เตียงเจ็ด เดินแล้ว สองพันก้าว ผู้ดูแล พิกุล",
+              "en": "Bed seven. Walked, two thousand steps. Nurse in charge: Phikul"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียนช้ามาก ทีละตัว) ...เขาเดินแล้วจริงๆ ค่ะพี่ ดิฉันเดินไปดูเองแล้ว",
+                "en": "(writes very slowly, letter by letter) ...This one really walked, Sister. I went and looked."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": -2
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nineteen-and-one",
+            "label": {
+              "th": "สิบเก้าวันไม่ได้เดิน คืนนี้เดิน",
+              "en": "Nineteen days: did not walk. Tonight: walked"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สั้นดีค่ะ ไม่มีคำผิด ไม่มีคำโกหก",
+                "en": "Short. No mistakes in it, and no lies."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "every-friday",
+            "label": {
+              "th": "กายภาพนอกสถานที่ ได้ผลดี ขอทำซ้ำทุกวันศุกร์",
+              "en": "Physio, off site. Good results. To be repeated every Friday"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ทุกวันศุกร์... ศุกร์ตลาดเขาเปิดกี่โมงคะ",
+                "en": "Every Friday... What time does the market open on Fridays?"
+              },
+              "who": "nurse-wan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "slept-well",
+            "label": {
+              "th": "หลับสบายทั้งคืน ไม่มีอะไรเกิดขึ้น",
+              "en": "Slept soundly all night. Nothing to report"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ เขียนง่ายดีนะคะ แบบนี้",
+                "en": "...Very well. It is so easy to write, isn’t it?"
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -6,
+              "rumour": -4
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "nurse-wan",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียนตามทุกคำ) ค่ะ อ่านแล้วเห็นภาพเลย",
+                "en": "(writes down every word) Yes. Reading that, one can see it."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ดิฉันจะเว้นไว้ก่อนค่ะ บรรทัดนี้ขอของจริง",
+                "en": "I shall leave it blank for now. This line has to be true."
+              },
+              "who": "nurse-wan",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "red-ink",
+      "asset": "prop.letter-crumpled",
+      "name": {
+        "th": "ขอบกระดาษที่พับไว้",
+        "en": "The folded edge of the page"
+      },
+      "note": {
+        "th": "หมึกแดง ลายมือแข็งๆ \"ฉันสั่งให้เตียงเจ็ดพักเอง นักเรียนวันเพ็ญทำตามคำสั่ง ฉันรับผิดชอบทั้งหมด พิกุล\" ใต้นั้นดินสอจางๆ \"อย่าให้เด็กรู้ เดี๋ยวเลิกเป็นพยาบาล\"",
+        "en": "In red, in a stiff hand: “I ordered bed seven to rest. Student nurse Wanpen obeyed. The responsibility is mine alone. Phikul.” Under it, in faint pencil: “Don’t let the girl find out. She would give up nursing”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "sister-phikul",
+    "backdrop": "backdrop.night-market"
+  },
+  "endings": [
+    {
+      "id": "end-of-shift",
+      "title": {
+        "th": "ส่งเวร",
+        "en": "End of Shift"
+      },
+      "text": {
+        "th": "พยาบาลหมวกขาวอ่านบรรทัดนั้นจบ ติดกิ๊บหมวกให้ตรง แล้วเดินออกไปทางบันไดหนีไฟ เสียงรองเท้าพื้นยางดังไปตามทาง ไม่ได้หยุดรอใครอีก วันเพ็ญยืนตรงอยู่จนประตูปิดสนิท",
+        "en": "The nurse in the white cap reads the line to the end, sets her cap straight, and leaves by the fire stairs. The rubber soles go off down the corridor and wait for nobody. Wanpen stands to attention until the door has shut."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "เตียงเจ็ดเดินแล้ว เตียงแปดค้างรับข้าวเหนียวหนึ่งห่อ ...ฝากด้วยนะ วัน",
+            "en": "Bed seven has walked. Bed eight is owed one sticky rice. ...They’re yours, Wan."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "sad",
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "back"
+              },
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับเวรค่ะ พี่",
+            "en": "I have the ward, Sister."
+          },
+          "who": "nurse-wan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["her-name-too"]
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "friday-physio",
+      "title": {
+        "th": "กายภาพทุกวันศุกร์",
+        "en": "Physio Every Friday"
+      },
+      "text": {
+        "th": "วันศุกร์ คนไข้สามสิบเตียงในชุดลายเดียวกัน เดินแถวเรียงหนึ่งเข้าตลาดนัด เจ๊ติ๋มลดให้คนละห้าบาทจนเกือบเจ๊ง ผลตรวจทั้งวอร์ดดีขึ้นจนหมอขอไปดูงาน",
+        "en": "On Friday thirty patients in matching pyjamas march into the night market in single file. At five baht off each, Tim is nearly ruined. The whole ward improves so much that the doctors ask to come along and study it."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "หัวหน้าคะ ในกลุ่มถามว่า ยืนต่อคิวลูกชิ้น นับเป็นท่าที่เท่าไหร่คะ",
+            "en": "Ma’am, the group’s asking: queuing for meatballs, which exercise is that?"
+          },
+          "who": "gossip-nurse-bow",
+          "pose": "neutral",
+          "stage": {
+            "music": "festival",
+            "stand": [
+              {
+                "who": "gossip-nurse-bow",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากยังเคี้ยวอยู่) นับเป็นข้าวเย็นค่ะ",
+            "en": "(with her mouth full) That one is called dinner."
+          },
+          "who": "nurse-wan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "rumour",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "hang-it-on-the-door",
+      "title": {
+        "th": "ข้าวเย็นของเวรดึก",
+        "en": "Dinner for the Night Shift"
+      },
+      "text": {
+        "th": "คุณเดินออกทางประตูหน้า ด้วยขาตัวเอง หลังจากนั้นทุกวันศุกร์ ราวตีสอง มีถุงลูกชิ้นมาแขวนที่ลูกบิดห้องพยาบาล หนึ่งไม้ เหลือครบทุกลูก กระดาษเช็ดปากพับมุมเรียบกริบ",
+        "en": "You leave by the front door, on your own two legs. After that, every Friday around two, a bag hangs on the door handle of the nurses’ room. One skewer, nothing missing, and a napkin with perfect hospital corners."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผ่านประตู) เตียงเจ็ดคะ... คุณออกจากโรงพยาบาลไปแล้ว ไม่ต้องย่องก็ได้ค่ะ",
+            "en": "(through the door) Bed Seven... You’ve been discharged. You needn’t tiptoe any more."
+          },
+          "who": "nurse-wan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "nurse-wan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.nurse-room"
+    },
+    {
+      "id": "honest-numbers",
+      "title": {
+        "th": "สี่สิบสามก้าว",
+        "en": "Forty-Three Steps"
+      },
+      "text": {
+        "th": "แผ่นกายภาพแผ่นใหม่ไม่มีเลขซ้ำกันเลย สี่สิบสาม ห้าสิบเอ็ด สามสิบแปด วันที่ขี้เกียจ หกสิบ วันเพ็ญเดินข้างๆ ทุกก้าว ปากบอกว่ามาตรวจพื้น",
+        "en": "On the new physio sheet no number comes twice. Forty-three. Fifty-one. Thirty-eight, a lazy day. Sixty. Wanpen walks beside you for every step. She says she is inspecting the floor."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เตียงเจ็ด ค้างข้าวเหนียวมะม่วงผมหนึ่งห่อนะครับ ผมรอได้ แต่ดอกเบี้ยมันรอไม่ได้",
+            "en": "Bed Seven, you owe me one mango sticky rice. I can wait. The interest can’t."
+          },
+          "who": "ally-uncle-chuan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-uncle-chuan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.hospital-ward"
+    },
+    {
+      "id": "bed-rails",
+      "title": {
+        "th": "รั้วเตียงสองข้าง",
+        "en": "Rails on Both Sides"
+      },
+      "text": {
+        "th": "รั้วเตียงยกขึ้นทั้งสองข้าง แผ่นกายภาพวันที่ยี่สิบเขียนว่า \"เดินแล้ว 20 ก้าว\" วันเพ็ญอ่านแล้วไม่ยิ้ม ห้าทุ่มสี่สิบคืนนั้น ผ้าห่มของคุณค่อยๆ เลื่อนลงไปปลายเตียงเอง",
+        "en": "The rails go up on both sides of your bed. Day twenty of the sheet says: “Walked, 20 steps.” Wanpen reads it and does not smile. That night, at twenty to twelve, your blanket slides slowly down to the foot of the bed by itself."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุก",
+            "en": "Up."
+          },
+          "who": "sister-phikul",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sister-phikul",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.hospital-ward"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กายภาพ",
+        "en": "physio"
+      },
+      {
+        "th": "บันทึกเวร",
+        "en": "ward book"
+      },
+      {
+        "th": "หมวกพยาบาล",
+        "en": "cap"
+      },
+      {
+        "th": "เตียงเจ็ด",
+        "en": "bed seven"
+      },
+      {
+        "th": "รุ่นพี่",
+        "en": "Sister"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ลูกชิ้น",
+        "en": "meatball"
+      },
+      {
+        "th": "หนี",
+        "en": "escape"
+      },
+      {
+        "th": "ตลาดนัด",
+        "en": "market"
+      },
+      {
+        "th": "หิว",
+        "en": "hungry"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "end-of-shift": {
+      "th": "บันทึกเวรหน้าหนึ่งมีคนพับไว้ และคืนนี้มีบรรทัดว่างอยู่หนึ่งบรรทัด",
+      "en": "Somebody folded a page of the ward book, and tonight there is one blank line"
+    },
+    "friday-physio": {
+      "th": "ให้ข่าวลือเดินเร็วกว่าคนไข้",
+      "en": "Let the gossip walk faster than the patients"
+    },
+    "hang-it-on-the-door": {
+      "th": "ทำให้คนที่ดูแลทุกคน ยอมให้ใครดูแลบ้าง",
+      "en": "Get the one who looks after everybody to let somebody look after her"
+    },
+    "honest-numbers": {
+      "th": "ให้ตัวเลขเป็นของจริง แม้มันจะน้อย",
+      "en": "Let the number be a real one, even a small one"
+    },
+    "bed-rails": {
+      "th": "เขียนสิ่งที่ง่ายที่สุดลงไป",
+      "en": "Have them write down whatever is easiest"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-pharmacy-awkward-cart",
+    "line": {
+      "th": "ขาคุณเดินไปร้านยาเองได้แล้ว ใบสั่งยามีสี่รายการ รายการที่สี่ คุณภาวนาขอให้ไม่มีใครต่อแถวข้างหลัง",
+      "en": "You can walk to the pharmacy yourself now. There are four things on the prescription. For the fourth, you pray that nobody is behind you"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-nurse-bow",
+      "ask": {
+        "th": "ก่อนหัวหน้าวันเพ็ญจะตรวจเตียง ตกลงเมื่อกี้แอบหายจากวอร์ดไปไหนมา",
+        "en": "Before Head Nurse Wan checks the ward—where did you sneak off to?"
+      },
+      "ideas": [
+        {
+          "th": "เดินไปกดน้ำอุ่นหน้าลิฟต์เฉยๆ",
+          "en": "just grabbing warm water by the lift"
+        },
+        {
+          "th": "หลงทางตอนเดินหาห้องน้ำปลายตึก",
+          "en": "got lost looking for the far restroom"
+        },
+        {
+          "th": "ออกไปยืดเส้นยืดสายตรงระเบียง",
+          "en": "stretching my legs on the balcony"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

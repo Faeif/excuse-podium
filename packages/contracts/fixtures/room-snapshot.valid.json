@@ -3,6 +3,8 @@
   "mode": "party",
   "locale": "th",
   "stageId": "classroom-r301",
+  "situationId": "s3",
+  "twistId": "t02",
   "phase": "LOBBY",
   "seq": 1,
   "serverNow": 1797768000000,
@@ -21,7 +23,8 @@
       "role": "defendant",
       "displayName": "บีม",
       "connected": true,
-      "avatarId": "cast.classroom.ajarn-pae"
+      "avatarId": "cast.classroom.ajarn-pae",
+      "wantsStage": true
     },
     {
       "id": "p_jury1",
@@ -32,8 +35,24 @@
     }
   ],
   "activeDefendantSeat": null,
+  "readyPlayerIds": [],
+  "sabotageRound": 0,
+  "challengeRound": 0,
+  "challengeSelections": [],
+  "recordingSeats": [],
+  "believabilityPole": 0,
   "sabotageCards": [],
-  "scores": [],
+  "scores": [
+    {
+      "playerId": "p_def1",
+      "aiScore": 640,
+      "crowdScore": 720,
+      "totalScore": 652,
+      "mysteryHidden": false,
+      "titles": ["เทพข้ออ้าง"]
+    }
+  ],
+  "episodeRun": null,
   "rules": {
     "defendantsPerRound": 3,
     "seconds": {
@@ -49,6 +68,7 @@
       "mustSay": 3,
       "banned": -3,
       "challenge": 5,
+      "snipeBonus": 200,
       "predictCorrect": 300,
       "juryTop": [300, 200, 100]
     },
@@ -64,7 +84,13 @@
     "scoring": {
       "aiWeight": 0.85,
       "crowdWeight": 0.15,
-      "runoffGap": 3
+      "crowdPriorVotes": 4,
+      "runoffGap": 30,
+      "inputMultipliers": {
+        "voice": 1.0,
+        "text": 0.9,
+        "choice": 0.6
+      }
     }
   }
 }

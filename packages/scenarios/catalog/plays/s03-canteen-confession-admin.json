@@ -1,0 +1,3218 @@
+{
+  "title": {
+    "th": "โรงอาหาร: โพสต์ที่ 413 หายไปไหน",
+    "en": "The Canteen: What Happened to Number 413"
+  },
+  "tagline": {
+    "th": "คุณเก็บความลับให้คนทั้งมหาลัย มีอยู่ข้อหนึ่งที่เป็นของคุณเอง",
+    "en": "You keep the whole campus’s secrets. One of them is about you"
+  },
+  "synopsis": {
+    "th": "คุณคือแอดมินเพจสารภาพรักที่ไม่มีใครรู้ จนชานมไข่มุกแก้วหนึ่งมานั่งตรงข้าม ทุ่มตรงคืนนี้ดีเจจะประกาศชื่อคุณ เว้นแต่คุณจะขายความลับของคนอื่นหนึ่งข้อ",
+    "en": "Nobody knows you run the confession page, until now. At seven tonight the campus DJ will say your name on air, unless you sell her somebody else’s secret."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "dj-mint",
+      "name": {
+        "th": "ดีเจมิ้นท์ เสียงตามสาย",
+        "en": "DJ Mint"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "เสียงที่ทั้งมหาลัยรู้จัก พูดกับช็อกโกแลตในมือ ทำเสียงประกอบเอง \"ช่วงนี้ห้ามกดเปลี่ยนคลื่นนะคะ\"",
+        "en": "The voice the whole campus knows. Talks through her chocolate, does her own sound effects. “Don’t you touch that dial”"
+      },
+      "secret": {
+        "th": "คืนนี้เป็นรายการสุดท้าย พรุ่งนี้เขาจะมาถอดลำโพง",
+        "en": "Tonight is her last show. Tomorrow they take the loudspeakers down"
+      }
+    },
+    {
+      "id": "boss-street",
+      "name": {
+        "th": "บอส สายฟัง",
+        "en": "Boss the Listener"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "เพื่อนสนิทคุณ ใส่หูฟังตลอด พูดช้า ลงท้ายว่า \"ป่ะ\" รู้ทุกเรื่องที่ไม่ควรรู้",
+        "en": "Your best friend. Always in headphones, slow to speak, ends on “innit”, and knows everything he shouldn’t"
+      },
+      "secret": {
+        "th": "หูฟังของเขาไม่เคยเปิดเพลง",
+        "en": "There has never been any music in those headphones"
+      }
+    },
+    {
+      "id": "chompoo-boba",
+      "name": {
+        "th": "ชมพู่ ชานมไข่มุก",
+        "en": "Chompoo the Boba Fiend"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "ข่าวเดินทางเร็วกว่าแสงถ้าผ่านเธอ \"จริงป่ะเนี่ย ตายแล้ว\" ส่งก่อน คิดทีหลัง",
+        "en": "News travels faster than light if it goes through her. “No WAY. I’m dead.” Sends first, thinks later"
+      },
+      "secret": {
+        "th": "ไม่เคยนั่งกินข้าวคนเดียว เพราะไม่เคยมาโดยไม่มีข่าว",
+        "en": "She has never eaten alone, because she has never come without news"
+      }
+    },
+    {
+      "id": "auntie-kai",
+      "name": {
+        "th": "ป้าไก่ ข้าวมันไก่",
+        "en": "Auntie Kai, Chicken Rice"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ขายข้าวมันไก่ กลางวันในโรงอาหาร กลางคืนที่ตลาด ทักทุกคนด้วยคำเดียวกัน",
+        "en": "Sells chicken rice: the canteen by day, the market by night. Greets everybody with the same words"
+      },
+      "secret": {
+        "th": "รู้จักเด็กทั้งมหาลัยจากของที่เขาเขี่ยไว้ข้างจาน",
+        "en": "Knows every student on campus by what they leave at the side of the plate"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "kept",
+      "label": {
+        "th": "ความลับที่ยังเก็บไว้ได้",
+        "en": "Secrets still kept"
+      },
+      "start": 3,
+      "goal": 7,
+      "look": "secret",
+      "about": {
+        "th": "ลงเมื่อชี้ตัวใคร ขึ้นเมื่อถามไถ่แทน",
+        "en": "Falls when you point at somebody, rises when you ask after them"
+      }
+    },
+    {
+      "id": "ears",
+      "label": {
+        "th": "คนฟัง (ร้อย)",
+        "en": "Listeners (hundreds)"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อพูดใส่ไมค์ให้ทั้งโรงอาหารหัน",
+        "en": "Rises when the whole canteen turns to listen"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "pearl",
+      "name": {
+        "th": "โรงอาหารกลาง",
+        "en": "The central canteen"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ไข่มุกเม็ดหนึ่งหยุดค้างอยู่กลางหลอด เพราะชมพู่ลืมดูด เพราะเธอเพิ่งเห็นหน้าจอมือถือคุณ",
+            "en": "A single pearl has stopped halfway up the straw. Chompoo has forgotten to suck, because she has just seen your phone."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "message",
+                "at": 0.1
+              }
+            ],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "chompoo-boba",
+                "spot": "right"
+              },
+              {
+                "who": "boss-street",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "17:05 น.",
+              "en": "17:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...จริงป่ะเนี่ย",
+            "en": "...No WAY."
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอ: \"คุณคือแอดมิน มอเราแอบบอก ข้อความใหม่ 3 ข้อความ\"",
+            "en": "On the screen: “You are the admin of CAMPUS WHISPERS. 3 new messages.”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "ชมพู่ อย่าเพิ่ง...",
+            "en": "Chompoo, don’t..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส่งไปแล้ว",
+            "en": "I’ve sent it."
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ถอดหูฟัง) สี่กลุ่มป่ะ กลุ่มวอลเลย์ด้วย",
+            "en": "(headphones on) Four groups, innit. She did the volleyball lot as well."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชมพู่ยังถือนิ้วค้างอยู่เหนือปุ่ม \"ส่งต่อ\" อีกปุ่มหนึ่ง",
+          "en": "Chompoo’s finger is still hanging over one more button that says “Forward”."
+        },
+        "options": [
+          {
+            "id": "report",
+            "label": {
+              "th": "ฉันกำลังกดรีพอร์ตมันอยู่ต่างหาก",
+              "en": "I was only reporting it"
+            },
+            "next": "wave",
+            "reply": {
+              "say": {
+                "th": "เห็นป่ะ มันรีพอร์ตทุกวันเลย ตั้งแต่สองทุ่มถึงตีสอง",
+                "en": "See? They report it every day. From eight till two in the morning."
+              },
+              "who": "boss-street",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cousin",
+            "label": {
+              "th": "มือถือญาติ ฉันแค่ถือให้",
+              "en": "It’s my cousin’s phone. I’m just holding it"
+            },
+            "next": "wave",
+            "reply": {
+              "say": {
+                "th": "ตายแล้ว ญาติเธอหน้าเหมือนเธอในรูปล็อกจอเลย!",
+                "en": "I’m DEAD. Your cousin looks exactly like you on the lock screen!"
+              },
+              "who": "chompoo-boba",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ears": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-del",
+            "label": {
+              "th": "ลบได้ไหม แค่คืนนี้คืนเดียว",
+              "en": "Can you take it back? Only for tonight?"
+            },
+            "next": "wave",
+            "reply": {
+              "say": {
+                "th": "ลบได้... (ดูจอ) อ่านแล้วสองร้อยสิบสี่คน",
+                "en": "I can... (looks) Two hundred and fourteen people have read it."
+              },
+              "who": "chompoo-boba",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kept": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "chompoo-boba",
+          "believed": {
+            "next": "wave",
+            "reply": {
+              "say": {
+                "th": "อ๋อออ... เดี๋ยวส่งแก้ให้! (ส่ง) อุ๊ย ส่งผิดกลุ่ม เป็นห้าแล้ว",
+                "en": "Ohhh... I’ll send a correction! (sends) Oops. Wrong group. That’s five."
+              },
+              "who": "chompoo-boba",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kept": 2
+            }
+          },
+          "doubted": {
+            "next": "wave",
+            "reply": {
+              "say": {
+                "th": "ฟังไม่ขึ้นอ่ะ แต่เราชอบป่ะ",
+                "en": "Nobody’s buying that. I liked it, though."
+              },
+              "who": "boss-street",
+              "pose": "neutral"
+            },
+            "change": {
+              "ears": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "page",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "notes": [
+              {
+                "title": {
+                  "th": "กฎของแอดมิน",
+                  "en": "Admin’s rules"
+                },
+                "text": {
+                  "th": "1. ไม่บอกใครว่าใครเขียน 2. แก้คำผิดให้ทุกโพสต์ จะได้ไม่มีใครจำสำนวนได้ 3. ไม่บอกใคร",
+                  "en": "1. Tell nobody who wrote what. 2. Correct the spelling, so that nobody is known by it. 3. Tell nobody"
+                }
+              }
+            ],
+            "chats": [
+              {
+                "with": {
+                  "th": "มอเราแอบบอก",
+                  "en": "Campus Whispers"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "#412 ถึงคนยืมร่มคันเหลือง ไม่ต้องคืนก็ได้ แต่ขอเห็นหน้าอีกที",
+                      "en": "#412 To whoever borrowed my yellow umbrella: keep it. I’d just like to see you again"
+                    }
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "#414 ถึงโต๊ะข้างๆ ในห้องสมุด เธอกรน",
+                      "en": "#414 To the next desk in the library: you snore"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "แอดคะ เลข 413 หายไปไหน",
+                      "en": "Admin, where’s number 413?"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "ลือกันว่า 413 มีคำสาป",
+                      "en": "They say 413 is cursed"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "wave",
+      "name": {
+        "th": "ข่าวเดินทาง",
+        "en": "News on the move"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ติ๊ง ติ๊ง ติ๊งๆๆ มือถือในโรงอาหารดังไล่กันจากร้านส้มตำไปถึงคิวข้าวมันไก่ แล้วทุกคนก็หันมา ทีละโต๊ะ",
+            "en": "Ping. Ping. Ping-ping-ping. It runs from phone to phone, from the papaya salad to the chicken rice, and then they all turn round, one table at a time."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "message",
+                "at": 0.1
+              },
+              {
+                "id": "message",
+                "at": 0.25
+              },
+              {
+                "id": "message",
+                "power": "strong",
+                "at": 0.4
+              }
+            ],
+            "ms": 5400,
+            "stand": [
+              {
+                "who": "boss-street",
+                "spot": "left"
+              },
+              {
+                "who": "chompoo-boba",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ข้ามเคาน์เตอร์) กินข้าวยังลูก หน้าซีดเชียว",
+            "en": "(across the counter) Have you eaten, dear? You’re as white as my rice."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-kai",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากลำโพงทุกตัว) ตื๊ดๆๆ! ช่วงนี้ห้ามกดเปลี่ยนคลื่นนะคะ! มีข่าวมาถึงดิฉันค่ะ!",
+            "en": "(from every loudspeaker) Beep-beep-BEEP! Don’t you touch that dial! News has just reached me!"
+          },
+          "who": "dj-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "at": 0.05
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "through": "radio",
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "dj-mint",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 150,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 150,
+                    "y": 0,
+                    "size": 90
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงมันใกล้ขึ้นเรื่อยๆ ป่ะ",
+            "en": "That voice is getting closer, innit."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินเข้ามา ถือไมค์ไร้สาย) ใกล้มากค่ะ... โต๊ะนี้เลย",
+            "en": "(walking in with a wireless mic) Very close... It’s this very table."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "spot",
+                "at": 0.3
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุ่มตรงคืนนี้ รายการสุดท้ายของคลื่นเรา ดิฉันจะประกาศชื่อแอดมินค่ะ",
+            "en": "At seven tonight, on the last show this station will ever have, I shall say the admin’s name."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "dramatic",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์อยู่ห่างปากคุณหนึ่งคืบ ลำโพงทุกตึกได้ยินคุณหายใจ",
+          "en": "The mic is a hand’s breadth from your mouth. Every building can hear you breathe."
+        },
+        "options": [
+          {
+            "id": "order",
+            "label": {
+              "th": "(ใส่ไมค์) ข้าวมันไก่หนึ่ง ไม่หนัง",
+              "en": "(into the mic) One chicken rice, please. No skin"
+            },
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "(ตะโกน) หนึ่ง ไม่หนัง ได้จ้ะ! ใครเอาอีก!",
+                "en": "(shouting) One, no skin! Coming up! Anybody else!"
+              },
+              "who": "auntie-kai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ears": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "last-why",
+            "label": {
+              "th": "ทำไมถึงเป็นรายการสุดท้าย",
+              "en": "Why is it the last show?"
+            },
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "(ปิดไมค์แวบหนึ่ง) ...เขาจะเอาลำโพงไปขายค่ะ (เปิดไมค์) เสียงตอบรับดีมากค่ะ!",
+                "en": "(mic off, just for a moment) ...They’re selling the loudspeakers. (mic on) What a wonderful response!"
+              },
+              "who": "dj-mint",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kept": 1,
+              "ears": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-told",
+            "label": {
+              "th": "ถ้าฉันเป็นแอดมินจริง ฉันจะนั่งกินข้าวกับชมพู่เหรอ",
+              "en": "If I were the admin, would I have lunch with Chompoo?"
+            },
+            "next": "deal",
+            "reply": {
+              "say": {
+                "th": "...อันนี้มีเหตุผลนะ ตายแล้ว เจ็บด้วย",
+                "en": "...That does make sense. I’m dead. Also, ouch."
+              },
+              "who": "chompoo-boba",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kept": 1,
+              "ears": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deal",
+      "name": {
+        "th": "ข้อเสนอ ปิดไมค์",
+        "en": "An offer, mic off"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ดีเจมิ้นท์นั่งลงตรงข้ามคุณ เธอปิดไมค์ แล้วเสียงเธอก็เล็กลงเหลือครึ่งเดียว",
+            "en": "DJ Mint sits down across from you. She turns the mic off, and her voice shrinks to half its size."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "shots": ["pull"],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "near"
+              },
+              {
+                "who": "chompoo-boba",
+                "spot": "far-right"
+              },
+              {
+                "who": "boss-street",
+                "spot": "far-left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันลืมชื่อเธอได้นะคะ... แลกกับชื่อเดียว ใครเขียนโพสต์ 507",
+            "en": "I could forget your name... in exchange for one other. Who wrote number 507?"
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก้วชานมที่โต๊ะข้างๆ หยุดส่งเสียงดูด",
+            "en": "At the next table a straw stops slurping."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "effects": [],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าไม่บอกล่ะ",
+            "en": "And if I don’t?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ทุ่มตรงค่ะ (กัดช็อกโกแลต) ...เธอมีเวลาคิดเท่ากับหนึ่งแท่ง",
+            "en": "Then seven o’clock. (bites her chocolate) ...You have until I’ve finished this bar."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "507 เป็นของชมพู่ คุณรู้ เพราะเธอเป็นคนเดียวในมหาลัยที่พิมพ์ \"ตายแล้ววว\" มี ว สามตัว",
+          "en": "Number 507 is Chompoo’s. You know, because nobody else on campus spells “deaddd” with four d’s. Ten minutes ago she gave YOU away."
+        },
+        "options": [
+          {
+            "id": "keep-507",
+            "label": {
+              "th": "ฉันไม่รู้จัก 507 รู้จักแต่ข้าวมันไก่",
+              "en": "I don’t know any 507. I only know chicken rice"
+            },
+            "next": "exit",
+            "reply": {
+              "say": {
+                "th": "(มองคุณอยู่นาน แล้วเก็บช็อกโกแลตที่เหลือ) ...ทุ่มตรงนะคะ",
+                "en": "(looks at you for some time, and puts the rest of the bar away) ...Seven o’clock, then."
+              },
+              "who": "dj-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "give-507",
+            "label": {
+              "th": "(ชี้ไปที่แก้วชานม) คนนั้นไง",
+              "en": "(point at the milk tea) Her. Over there"
+            },
+            "next": "exit",
+            "reply": {
+              "say": {
+                "th": "(ไม่ได้จด) ...อ๋อ ค่ะ (เธอดูเหมือนคนทำของหาย)",
+                "en": "(she does not write it down) ...I see. (she looks like somebody who has lost something)"
+              },
+              "who": "dj-mint",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kept": -4,
+              "ears": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "why-507",
+            "label": {
+              "th": "มีตั้งหกร้อยข้อ ทำไมต้อง 507",
+              "en": "There are six hundred of them. Why 507?"
+            },
+            "next": "exit",
+            "reply": {
+              "say": {
+                "th": "สุ่มค่ะ (เร็วไปนิด) ...ดิฉันสนใจว่าเธอจะตอบยังไงมากกว่า",
+                "en": "At random. (a little too fast) ...I was more interested in how you’d answer."
+              },
+              "who": "dj-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "dj-mint",
+          "believed": {
+            "next": "exit",
+            "reply": {
+              "say": {
+                "th": "พูดเก่ง... เสียงดีด้วย น่าเสียดายที่ฉันเหลือแค่คืนเดียว",
+                "en": "You talk well... Nice voice, too. A pity I’ve only one night left."
+              },
+              "who": "dj-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kept": 1,
+              "ears": 1
+            }
+          },
+          "doubted": {
+            "next": "exit",
+            "reply": {
+              "say": {
+                "th": "ทุ่มตรงค่ะ",
+                "en": "Seven o’clock."
+              },
+              "who": "dj-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "ears": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "post-507",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "โพสต์ 507 ที่ชมพู่เพิ่งขยำ",
+            "en": "Number 507, crumpled just now"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"507: ถ้าวันไหนไม่มีข่าวมาเล่า จะยังมีใครนั่งด้วยไหม ตายแล้ววว ไม่ต้องลงก็ได้แอด\"",
+            "en": "“507: If one day I had no news to tell, would anybody still sit with me? I’m deaddd. No need to post this, admin”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "name": {
+        "th": "เลือกทางหนี",
+        "en": "Which way out"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลุกขึ้น) เรามีแผนป่ะ แต่ต้องไปที่เงียบๆ",
+            "en": "(getting up) I’ve got a plan, innit. But somewhere quiet."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "stand": [
+              {
+                "who": "boss-street",
+                "spot": "left"
+              },
+              {
+                "who": "chompoo-boba",
+                "spot": "away"
+              },
+              {
+                "who": "dj-mint",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            },
+            "card": {
+              "th": "17:30 น.",
+              "en": "17:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยัดห่อข้าวใส่มือคุณ) เอาไปกินด้วยลูก หนีตอนท้องว่างมันวิ่งไม่ออก",
+            "en": "(pushing a parcel of rice into your hands) Take this, dear. Nobody runs well on an empty stomach."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-kai",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ประตูอีกฝั่ง ชานมแก้วหนึ่งเดินหายขึ้นบันไดไปคนเดียว ไม่มีใครนั่งข้างเธอ เธอไม่ได้ดูมือถือด้วยซ้ำ",
+            "en": "At the other door a cup of milk tea is going up the stairs alone. She isn’t even looking at her phone."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือเวลาชั่วโมงครึ่ง",
+          "en": "An hour and a half left."
+        },
+        "options": [
+          {
+            "id": "with-boss",
+            "label": {
+              "th": "ไปฟังแผนของบอส",
+              "en": "Hear Boss’s plan"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "แผนดีมาก มีข้อเสียข้อเดียว คือเราคิดเอง",
+                "en": "It’s a great plan. The only thing wrong with it is that I thought of it."
+              },
+              "who": "boss-street",
+              "pose": "neutral"
+            },
+            "change": {
+              "ears": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "with-chompoo",
+            "label": {
+              "th": "ตามชมพู่ขึ้นไป",
+              "en": "Go after Chompoo"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "เออ ไปเหอะ แผนเรามันรอได้ มันโง่อยู่แล้ว",
+                "en": "Yeah, go on. My plan will keep. It’s stupid anyway."
+              },
+              "who": "boss-street",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "name": {
+        "th": "ห้องสมุด ชั้นที่ไม่มีใครมา",
+        "en": "The library, a row nobody visits"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถอดหูฟัง วางบนโต๊ะ) ลองฟังป่ะ",
+            "en": "(takes off his headphones and puts them on the table) Have a listen."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "boss-street",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "17:40 น.",
+              "en": "17:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเอาแนบหู ไม่มีเพลง ไม่มีอะไรเลย มีแต่เสียงคนข้างหลังกระซิบว่าอยากกลับบ้าน",
+            "en": "You hold them to your ear. There is no music. There is nothing at all, only somebody behind you whispering that they want to go home."
+          },
+          "stage": {
+            "shots": ["blur"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "who": "dj-mint",
+          "say": {
+            "th": "เมื่อเช้ายังยืนยันเสียงแข็งว่า \"{lie}\" แต่โพสต์ 413 ถูกพิมพ์จากเครื่องนี้เป๊ะเลย!",
+            "en": "This morning you swore \"{lie}\", yet draft 413 came straight from this device!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใส่หูฟังแล้วคนเขาจะพูดกันปกติป่ะ... เรารู้เรื่องแกตั้งแต่คืนที่สามแล้ว แกพิมพ์แรง",
+            "en": "If you’ve got headphones on, people just talk, innit... I’ve known about you since your third night. You type really loud."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองปี แล้วไม่บอกฉันเนี่ยนะ",
+            "en": "Two YEARS? And you never told me?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็แกดูเหมือนไม่อยากให้ใครรู้ เราเลยเก็บให้... ความลับของคนเก็บความลับอ่ะ มันไม่มีใครเก็บให้ป่ะ",
+            "en": "You looked like you didn’t want it known. So I kept it... Who else is going to keep a secret for the one who keeps them all?"
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แผนของบอส: ทุ่มตรง เขาจะโทรเข้ารายการ แล้วบอกว่าเขาคือแอดมิน",
+          "en": "Boss’s plan: at seven he rings the show, and says that HE is the admin."
+        },
+        "options": [
+          {
+            "id": "boss-yes",
+            "label": {
+              "th": "แกพิมพ์หนึ่งย่อหน้าใช้เวลาสี่วัน ใครจะเชื่อ",
+              "en": "It takes you four days to type a paragraph. Who’d believe it?"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "ก็บอกว่าเป็นสไตล์ป่ะ",
+                "en": "I’ll say it’s my style, innit."
+              },
+              "who": "boss-street",
+              "pose": "neutral"
+            },
+            "change": {
+              "ears": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "boss-no",
+            "label": {
+              "th": "ไม่ต้องรับแทนหรอก แค่อยู่ในสายก็พอ",
+              "en": "You don’t have to take the blame. Just be on the line"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "ได้ เราอยู่ในสายเก่งมาก ถามแม่เราดิ",
+                "en": "I can do that. I’m brilliant at being on the line. Ask my mum."
+              },
+              "who": "boss-street",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "headphones-sound",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "เสียงที่บอสได้ยิน",
+            "en": "What Boss hears"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ตั้งใจฟังดีๆ ลำโพงเก่าของห้องสมุดเปิดรายการมิ้นท์ค้างไว้เบาๆ เธอถามคนฟังว่า \"วันนี้เป็นยังไงบ้างคะ\" แล้วเว้นไว้ให้ตอบ ไม่มีใครตอบ",
+            "en": "Listen hard. The old library speaker has been left on, very low. Mint asks her listeners: “How was your day?” She leaves a gap for the answer. Nobody answers"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้าตึกห้า",
+        "en": "The roof of Building 5"
+      },
+      "backdrop": "backdrop.rooftop-building-5",
+      "lines": [
+        {
+          "say": {
+            "th": "ชมพู่นั่งข้างราวกั้น แก้วชานมยังเต็มอยู่ เป็นครั้งแรกที่คุณเห็นมันเต็ม",
+            "en": "Chompoo is sitting by the railing. Her cup is full. You have never seen it full before."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "chompoo-boba",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "17:40 น.",
+              "en": "17:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอรู้ตั้งนานแล้วใช่ไหม ว่า 507 เป็นของเรา",
+            "en": "You’ve known all along that 507 was mine, haven’t you?"
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่ ว ตัวที่สาม",
+            "en": "Since the fourth D."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะทั้งน้ำตา) ตายแล้ว... แล้วเธอยังแก้คำผิดให้เราอีก",
+            "en": "(laughing, with wet eyes) I’m dead... And you’d still corrected my spelling."
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บอกมิ้นท์ไปเลย เอาชื่อเราไป เราขายเธอก่อน มันแฟร์ดี",
+            "en": "Tell her. Give her my name. I sold you first. It’s only fair."
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือถือของเธอคว่ำอยู่บนพื้น เธอไม่ได้แตะมันมาสิบนาที นี่คือสถิติโลก",
+          "en": "Her phone is lying face down. She hasn’t touched it for ten minutes. It must be a world record."
+        },
+        "options": [
+          {
+            "id": "sit-here",
+            "label": {
+              "th": "(นั่งลงข้างๆ) วันนี้มีข่าวอะไรบ้าง... ไม่มีก็ได้นะ",
+              "en": "(sit down next to her) So what’s the news?... It’s fine if there isn’t any"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "...ไม่มีเลย (ดูดไข่มุกหนึ่งเม็ด) เงียบดีเนอะ",
+                "en": "...None at all. (sucks up a single pearl) Quiet, isn’t it? It’s nice."
+              },
+              "who": "chompoo-boba",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kept": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "use-power",
+            "label": {
+              "th": "ไม่ขาย แต่ขอยืมนิ้วเธอหน่อย สี่กลุ่มเมื่อกี้",
+              "en": "I’m not selling. But I could use that finger of yours. All four groups"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(คว้ามือถือ) ให้ส่งอะไร เร็ว! เรามีสิบเอ็ดกลุ่ม!",
+                "en": "(grabs the phone) What do I send? Quick! I’ve actually got ELEVEN!"
+              },
+              "who": "chompoo-boba",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ears": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "ข้างสนาม ก่อนฟ้ามืด",
+        "en": "By the field, before dark"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณนั่งคนเดียว ห่อข้าวมันไก่ยังอุ่นอยู่บนตัก ในมือถือมีข้อความใหม่สามร้อยข้อความ ทุกข้อความถามคำเดียวกัน: \"แอดมินคือเธอเหรอ\"",
+            "en": "You are alone. The chicken rice is still warm on your lap. There are three hundred new messages, and they all ask the same thing: “Is it you?”"
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 5600,
+            "card": {
+              "th": "18:10 น.",
+              "en": "18:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลื่อนหนีลงไปข้างล่างสุด โฟลเดอร์ \"ร่าง\")",
+            "en": "(scroll away from them all, right down to the bottom: “Drafts”)"
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ในนั้นมีอยู่ข้อเดียว เลข 413 ไม่เคยลง ไม่เคยลบ คุณเปิดอ่านบ่อยกว่าทุกข้อที่ลงไปแล้วรวมกัน",
+            "en": "There is only one in there. Number 413. Never posted, never deleted. You have read it more often than all the others together."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ของคนอื่นน่ะส่งต่อได้หมด",
+            "en": "...I can pass on everyone else’s."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "that-night"
+      },
+      "things": [
+        {
+          "id": "draft-413",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "ร่างที่ 413",
+            "en": "Draft 413"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ถึงแอดมิน ฉันพูดกับคนเป็นพันทุกวัน เมื่อคืนมีคนถามฉันกลับเป็นครั้งแรก ฉันลุกไปกินข้าวแล้วนะ ขอบคุณ อยากบอกดังๆ สักวัน\"",
+            "en": "“To the admin. I talk to a thousand people every day. Last night, for the first time, one of them asked ME something. I did get up and eat. Thank you. One day I’d like to say it out loud.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "that-night",
+      "name": {
+        "th": "สองปีก่อน เที่ยงคืนเจ็ดนาที",
+        "en": "Two years ago, seven past midnight"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เพจเป็นของคุณมาสามคืน คุณนั่งแก้คำผิดให้คนที่อกหัก เปลี่ยน \"คิดถึงงง\" เป็น \"คิดถึง\" จะได้ไม่มีใครจับได้",
+            "en": "You have had the page for three nights. You are correcting the spelling of the broken-hearted: “I misss you” to “I miss you”, so that nobody will be found out."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "ms": 5600,
+            "card": {
+              "th": "00:07 น.",
+              "en": "00:07"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ติ๊ง มีคนกำลังพิมพ์ แล้วลบ พิมพ์ แล้วลบ สิบเก้ารอบ ไม่มีสักคำส่งมาถึงคุณ",
+            "en": "Ping. Somebody is typing. And deletes it. Types. Deletes. Nineteen times. Not one word of it gets to you."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft",
+                "at": 0.05
+              },
+              {
+                "id": "typing",
+                "at": 0.3
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองจุดสามจุดกะพริบ) ...จะตอบอะไรดีวะ",
+            "en": "(watching the three dots) ...What do I even say?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเปิดโน้ตที่แอดมินคนก่อนทิ้งไว้ให้พร้อมรหัสผ่าน แล้วพิมพ์ตามนั้น สามคำ",
+            "en": "You open the note that the last admin left you along with the password, and you type what it says. Three words."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "\"กินข้าวยัง\" จุดสามจุดหยุดไปหนึ่งนาทีเต็ม แล้วคำตอบก็มา คำแรกของทั้งคืน: \"...ยัง\"",
+            "en": "“Have you eaten?” The dots stop for a whole minute. Then an answer comes, the first word all night: “...no.”"
+          },
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft",
+                "at": 0.85
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "market"
+      },
+      "things": [
+        {
+          "id": "handover",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โน้ตของแอดมินคนก่อน",
+            "en": "The last admin’s note"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"รหัสอยู่ข้างล่าง แก้คำผิดให้เขาด้วย ถ้าไม่รู้จะตอบอะไร ให้ถามว่ากินข้าวยัง ปล. ขอโทษนะ ตัวหนังสือเปื้อนน้ำจิ้ม\"",
+            "en": "“Password below. Correct their spelling. If you don’t know what to say, ask if they have eaten. P.S. Forgive the sauce on this.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "name": {
+        "th": "ตลาดหลังมอ",
+        "en": "The market behind campus"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าว มาอีกแล้ว! กินข้าวยังลูก... ห่อเมื่อเย็นยังไม่แกะเลยนี่",
+            "en": "You again! Have you eaten, dear?... You haven’t even opened the parcel I gave you."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-kai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "18:30 น.",
+              "en": "18:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า... เคยมีใครมากินข้าวตอนเที่ยงคืนครึ่งไหม สองปีก่อน",
+            "en": "Auntie... did anyone ever come to eat here at half past midnight? Two years ago?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โอ๊ย จำแม่น! มายืนร้องไห้ใส่ไก่ป้า บอกว่ามีคนถามว่ากินข้าวยัง... กินไปสองจาน ไม่หนัง",
+            "en": "Oh, I remember that one! Stood there weeping all over my chickens. Said somebody had asked if she’d eaten... Then she had two plates. No skin."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าตาเป็นยังไง",
+            "en": "What did she look like?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าน่ะป้าไม่ได้ดู ป้าดูไก่... จำได้แต่เสียง เพราะเหมือนวิทยุเลย",
+            "en": "I wasn’t looking at her face, dear, I was looking at the chicken... I remember the voice, though. Lovely. Like the wireless."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าไก่ชี้กระป๋องใบหนึ่งข้างเขียง มีเหรียญเต็ม แล้วสับไก่ต่อ เหมือนไม่ได้พูดอะไรสำคัญ",
+            "en": "Auntie Kai nods at a tin full of coins next to her chopping board, and goes on chopping, as if she had said nothing of any importance."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin",
+                "at": 0.2
+              }
+            ],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกยี่สิบห้านาทีจะทุ่ม ห้องส่งอยู่ชั้นสี่ มีสองทาง",
+          "en": "Twenty-five minutes to seven. The studio is on the fourth floor. There are two ways in."
+        },
+        "options": [
+          {
+            "id": "back-way",
+            "label": {
+              "th": "ไปหาตู้ไฟ ไม่มีไฟ ก็ไม่มีรายการ",
+              "en": "Find the fuse box. No power, no show"
+            },
+            "next": "fuse",
+            "reply": {
+              "say": {
+                "th": "เอาไฟฉายป้าไป แล้วเอาน้ำซุปไปด้วย เผื่อหนาว",
+                "en": "Take my torch, dear. And take some soup, in case it’s cold."
+              },
+              "who": "auntie-kai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ears": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "front-way",
+            "label": {
+              "th": "ขึ้นไปหามิ้นท์ตรงๆ ก่อนรายการเริ่ม",
+              "en": "Go straight up to Mint, before it starts"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "ดีลูก ถือข้าวไปด้วยสองห่อ คุยกันตอนหิวมันพาลทะเลาะ",
+                "en": "Good. Take two parcels. People who talk hungry end up quarrelling."
+              },
+              "who": "auntie-kai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kept": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tin",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "กระป๋องข้างเขียง",
+            "en": "The tin by the chopping board"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ก้นกระป๋องมีกระดาษแปะ: \"ค่าข้าวของคนถัดไปที่ยังไม่ได้กิน\" มีคนหยอดทุกวันที่ 13 มีเปลือกช็อกโกแลตปนอยู่ในเหรียญ",
+            "en": "A label says: “For the next one who hasn’t eaten.” Somebody adds to it on the 13th of every month. There is a chocolate wrapper in among the coins"
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "fuse",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "บอสยืนอยู่หน้าตู้ไฟแล้ว ถือคีมกลับด้าน",
+            "en": "Boss has got to the fuse box before you. He is holding the pliers the wrong way round."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "action",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "ms": 4200,
+            "stand": [
+              {
+                "who": "boss-street",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "18:45 น.",
+              "en": "18:45"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สายแดงหรือสายน้ำเงินป่ะ... ในหนังเขาตัดสายแดงป่ะ",
+            "en": "Red wire or blue wire?... In films they do the red one, innit."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในหนังนั่นมันระเบิด",
+            "en": "In films it’s a BOMB."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แป๊ก! ไฟดับจริง ดับที่ห้องน้ำอาจารย์ชั้นสอง มีเสียงคนร้อง \"เฮ้ย\" ยาวมาก",
+            "en": "Click! The lights do go out: in the staff toilets, on the second floor. There is one very long “Heyyy!”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "...ฟังนั่นดิ (ชี้ขึ้นไปข้างบน) มิ้นท์ซ้อมพูดอยู่ เสียงมันไม่เหมือนคนจะแฉใครเลยป่ะ",
+            "en": "...Listen. (pointing up) That’s Mint, rehearsing. Doesn’t sound like someone who’s out to get anybody, does it?"
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "onair"
+      },
+      "things": [
+        {
+          "id": "vent",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "เสียงที่ลอดลงมาตามท่อ",
+            "en": "A voice coming down the pipe"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"...สวัสดีค่ะ คือว่า... ไม่ใช่ เอาใหม่ ...ขอบ... ขอบคุ... โอ๊ย พูดมาพันกว่าชั่วโมง คำเดียวเนี่ย พูดไม่ออก\"",
+            "en": "“...Good evening. The thing is... No. Again. ...Th... Tha... Oh, for heaven’s sake! A thousand hours on air, and I can’t get ONE word out.”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หน้าห้องส่ง ชั้นสี่",
+        "en": "Outside the studio, fourth floor"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดงเหนือประตูยังไม่ติด บนพื้นมีเปลือกช็อกโกแลตเรียงเป็นแถว เหมือนคนที่เดินวนมาทั้งบ่าย",
+            "en": "The red lamp over the door is still dark. On the floor there is a row of chocolate wrappers, as if somebody had been pacing here all afternoon."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "ms": 4800,
+            "card": {
+              "th": "18:45 น.",
+              "en": "18:45"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลังประตู เสียงเล็ก) ...สวัสดีค่ะ คือว่า... ไม่ใช่ เอาใหม่",
+            "en": "(behind the door, in a small voice) ...Good evening. The thing is... No. Again."
+          },
+          "who": "dj-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "back-right"
+              }
+            ],
+            "shots": ["shade"],
+            "voice": {
+              "tone": "hesitant",
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคาะ) มิ้นท์... เอาข้าวมาให้",
+            "en": "(knock) Mint... I’ve brought you some food."
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดประตูแค่คืบ มองห่อข้าว นานมาก) ...ไม่หนังหรือเปล่าคะ",
+            "en": "(opens the door a hand’s breadth and looks at the parcel for a very long time) ...Is it without skin?"
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าไก่จำได้",
+            "en": "Auntie Kai remembers."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สองนาทีออกอากาศค่ะ เข้ามาสิ",
+            "en": "...Two minutes to air. You’d better come in."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "onair"
+      },
+      "things": [
+        {
+          "id": "script",
+          "asset": "prop.shredded-paper",
+          "name": {
+            "th": "สคริปต์ในถังขยะ",
+            "en": "The script in the bin"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ฉีกไปสิบเก้าแผ่น ทุกแผ่นเขียนบรรทัดแรกเหมือนกัน \"ถึงคนที่ถามฉันคืนนั้น\"",
+            "en": "Nineteen torn sheets. Every one of them begins with the same line: “To the person who asked me, that night”"
+          },
+          "as": "paper",
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "onair",
+      "name": {
+        "th": "ออกอากาศ",
+        "en": "On the air"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่วงนี้ห้ามกดเปลี่ยนคลื่นนะคะ... เพราะพรุ่งนี้จะไม่มีคลื่นให้เปลี่ยนแล้วค่ะ",
+            "en": "Don’t you touch that dial... because from tomorrow there won’t be a dial."
+          },
+          "who": "dj-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "static",
+            "mood": "night",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "static",
+                "at": 0.05
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            },
+            "card": {
+              "th": "19:00 น. รายการสุดท้าย",
+              "en": "19:00, the last show"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟแดงติด นอกหน้าต่าง คนเริ่มมายืนใต้ลำโพงทุกต้น ถือแก้ว ถือจาน ไม่มีใครเดินผ่าน",
+            "en": "The red lamp goes on. Outside, people are gathering under every loudspeaker with their cups and plates. Nobody walks past."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่นั่งข้างดิฉันตอนนี้ เก็บความลับของพวกคุณไว้หกร้อยข้อค่ะ และในสามวินาที...",
+            "en": "The person sitting next to me has kept six hundred of your secrets. And in three seconds..."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll",
+                "at": 0.5
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กริ๊งงง สายโทรเข้า ทั้งสิบสองช่องกะพริบพร้อมกัน ไม่เคยเกิดขึ้นมาก่อนในประวัติศาสตร์ของคลื่นนี้",
+            "en": "Rrring. All twelve lines light up at once. This has never happened in the history of the station."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มิ้นท์มองแผงไฟ มองคุณ ไมค์ยังเปิดอยู่ คนทั้งมหาลัยรอฟังเสียงใครก็ได้",
+          "en": "Mint looks at the lights, then at you. The mic is live. The whole campus is waiting for somebody to speak."
+        },
+        "options": [
+          {
+            "id": "take-call",
+            "label": {
+              "th": "รับสายก่อนสิ เขารอนานแล้ว",
+              "en": "Answer them. They’ve been waiting long enough"
+            },
+            "next": "i-am",
+            "reply": {
+              "say": {
+                "th": "...ไม่เคยมีใครโทรมาเลยค่ะ สองปี (มือสั่น กดรับ)",
+                "en": "...Nobody’s ever rung. Not in two years. (her hand shakes as she presses the button)"
+              },
+              "who": "dj-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ears": 2,
+              "kept": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-self",
+            "label": {
+              "th": "(ใส่ไมค์) สวัสดี ฉันคือคนที่แก้คำผิดให้พวกคุณ",
+              "en": "(into the mic) Hello. I’m the one who corrects your spelling"
+            },
+            "next": "i-am",
+            "reply": {
+              "say": {
+                "th": "(ลืมเสียงประกอบ) ...ฉันยังไม่ได้พูดชื่อเลยนะคะ",
+                "en": "(forgets her sound effects) ...I hadn’t said your name yet."
+              },
+              "who": "dj-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ears": 3,
+              "kept": -1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "weather",
+            "label": {
+              "th": "(ใส่ไมค์) พยากรณ์อากาศ: คืนนี้มีความลับเป็นหย่อมๆ",
+              "en": "(into the mic) The weather: scattered secrets tonight, clearing by morning"
+            },
+            "next": "i-am",
+            "reply": {
+              "say": {
+                "th": "(หลุดขำออกอากาศ) เอ่อ... และมีลมแรงจากโต๊ะชานมค่ะ",
+                "en": "(laughs on air) Er... with strong winds from the milk tea table."
+              },
+              "who": "dj-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ears": 3,
+              "kept": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "dj-mint",
+          "believed": {
+            "next": "i-am",
+            "reply": {
+              "say": {
+                "th": "...เสียงแบบนี้ต้องมีรายการของตัวเองค่ะ เดี๋ยวนะ มีสายเข้า",
+                "en": "...A voice like that ought to have its own show. One moment, there’s a caller."
+              },
+              "who": "dj-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ears": 3
+            }
+          },
+          "doubted": {
+            "next": "i-am",
+            "reply": {
+              "say": {
+                "th": "ตื๊ด! หมดเวลาค่ะ... รับสายแรกก่อนแล้วกัน",
+                "en": "Beep! Time’s up... Let’s take the first caller."
+              },
+              "who": "dj-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "ears": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "i-am",
+      "name": {
+        "th": "สิบสองสาย",
+        "en": "Twelve callers"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(ในสาย) ฮัลโหล... เราเป็นแอดมินเองป่ะ",
+            "en": "(on the line) Hello... I’m the admin, innit."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "left"
+              },
+              {
+                "who": "boss-street",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณพิมพ์วันละกี่โพสต์คะ",
+            "en": "And how many posts do you type a day?"
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดือนละครึ่ง",
+            "en": "Half of one. A month."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อีกสาย) ฉันต่างหากแอดมิน! และ 507 ก็ของฉัน! ฉันพูดเอง! ตายแล้ว ฉันพูดออกอากาศ!",
+            "en": "(another line) No, I’M the admin! And 507 was me! I’m telling you myself! I’m DEAD, I said it on AIR!"
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-street",
+                "spot": "away"
+              },
+              {
+                "who": "chompoo-boba",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "excited",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สายที่สี่ ชมรมวอลเลย์ สายที่ห้า ยามหน้าประตู สายที่เก้า คนที่กรนในห้องสมุด ทุกคนเป็นแอดมินหมดเลย",
+            "en": "Line four: the volleyball club. Line five: the man at the gate. Line nine: the one who snores in the library. Every one of them is the admin."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "at": 0.1
+              },
+              {
+                "id": "ring",
+                "at": 0.5
+              }
+            ],
+            "shots": ["cuts"],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "(สายสุดท้าย มีเสียงสับไก่) ป้าเองจ้ะ แอดมิน",
+            "en": "(the last line, over the sound of chopping) It’s me, dears. I’m the admin."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "chompoo-boba",
+                "spot": "away"
+              },
+              {
+                "who": "auntie-kai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนทั้งมหาลัยหัวเราะพร้อมกัน ได้ยินถึงชั้นสี่โดยไม่ต้องใช้ลำโพง",
+            "en": "The whole campus laughs. You can hear it on the fourth floor without any loudspeakers."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "at": 0.3
+              }
+            ],
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "slip"
+      }
+    },
+    {
+      "id": "slip",
+      "name": {
+        "th": "โพสต์ที่หายไป",
+        "en": "The missing number"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "น่ารักกันจังเลยนะคะ... (หยุดยิ้ม) ลงให้ทุกคนเลย หกร้อยข้อ ยกเว้นข้อเดียว",
+            "en": "Aren’t you all sweet... (stops smiling) It posts everybody’s. Six hundred of them. All but one."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "412 แล้วก็ 414 ดิฉันเปิดดูทุกคืนค่ะ สองปี... นึกว่ามันไร้สาระมาก จนแอดมินไม่กล้าลง",
+            "en": "412, and then 414. I’ve looked every night for two years... I thought it must have been too silly to put up."
+          },
+          "who": "dj-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็แค่จะบอกว่า... มีคนถามว่ากินข้าวยัง แล้วฉันก็... (หยุดพูด)",
+            "en": "I only wanted to say... that somebody asked me if I’d eaten, and I... (stops)"
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามคำนั้นไม่เคยอยู่ในโพสต์ไหน มันอยู่ในมือถือสองเครื่องในโลก เครื่องหนึ่งอยู่ในมือคุณ",
+            "en": "Those words were never in any post. There are two phones in the world that hold them. One of them is in your hand."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 6000,
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์ยังเปิดอยู่ มิ้นท์จ้องโต๊ะ คนฟังพันคนเงียบไปพร้อมกัน",
+          "en": "The mic is still live. Mint is staring at the desk. A thousand listeners have gone quiet."
+        },
+        "options": [
+          {
+            "id": "type-it",
+            "label": {
+              "th": "(พิมพ์ในมือถือเงียบๆ: \"กินข้าวยัง\")",
+              "en": "(say nothing. Type: “Have you eaten?”)"
+            },
+            "next": "mic-off",
+            "reply": {
+              "say": {
+                "th": "(ติ๊ง มือถือเธอสว่าง เธออ่าน แล้วเอามือปิดไมค์) ...ยัง",
+                "en": "(ping: her phone lights up. She reads it, and covers the mic with her hand) ...No."
+              },
+              "who": "dj-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kept": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-draft",
+            "label": {
+              "th": "413 ไม่ได้หาย มันส่งถึงฉัน ฉันเลยไม่รู้จะส่งต่อให้ใคร",
+              "en": "413 isn’t lost. It was for me. I didn’t know who to pass it on to"
+            },
+            "next": "mic-off",
+            "reply": {
+              "say": {
+                "th": "(ปิดไมค์ มือสั่น) ...เธออ่านแล้วเหรอ",
+                "en": "(switches off the mic, her hand shaking) ...You’ve read it?"
+              },
+              "who": "dj-mint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "kept": 1,
+              "ears": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "song",
+            "label": {
+              "th": "(ใส่ไมค์) ขอเพลงให้คนที่ยังไม่ได้กินข้าวหนึ่งเพลง",
+              "en": "(into the mic) Could we have a song, for anybody who hasn’t eaten yet?"
+            },
+            "next": "mic-off",
+            "reply": {
+              "say": {
+                "th": "(เปิดเพลง ปิดไมค์ ไม่กล้าหันมา) ...เมื่อกี้เธอว่าอะไรนะ",
+                "en": "(plays one, turns off the mic, and doesn’t dare look round) ...What did you say just now?"
+              },
+              "who": "dj-mint",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "kept": 1,
+              "ears": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mic-off",
+      "name": {
+        "th": "ปิดไมค์",
+        "en": "Mic off"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟแดงดับ นอกหน้าต่าง คนทั้งมหาลัยฟังเพลงเก่าเพลงหนึ่งด้วยกัน ในห้องมีแค่เสียงช็อกโกแลตถูกหักครึ่ง",
+            "en": "The red lamp goes out. Outside, the whole campus is listening to an old song together. In here there is only the snap of a chocolate bar being broken in two."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["rise"],
+            "ms": 5600,
+            "stand": [
+              {
+                "who": "dj-mint",
+                "spot": "near"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเล็ก ไม่มีเสียงประกอบ) ฉันพูดคนเดียวในห้องนี้มาสองปี ถามทุกวันว่าวันนี้เป็นยังไงบ้าง... ไม่มีไมค์ตัวไหนส่งเสียงกลับมาได้เลย",
+            "en": "(small voice, no sound effects) Two years I’ve sat in here talking to myself. Every day I ask how your day was... There’s no such thing as a mic that answers."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ขอซื้อความลับเมื่อเย็น... ฉันแค่อยากรู้ว่าคนคนนั้น จะขายไหม",
+            "en": "When I tried to buy that secret off you... I only wanted to know if that person would sell."
+          },
+          "who": "dj-mint",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วที่จะประกาศชื่อล่ะ",
+            "en": "And saying my name on air?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเหลือไมค์อีกชั่วโมงเดียว... อยากพูดขอบคุณใครสักคน ให้มันดังๆ สักครั้ง",
+            "en": "I’ve got one hour of microphone left... I wanted to thank somebody, just once, really loudly."
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หิวไหม",
+            "en": "...Are you hungry?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "rice"
+      },
+      "things": [
+        {
+          "id": "mint-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของมิ้นท์",
+            "en": "Mint’s phone"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "มิ้นท์",
+              "en": "Mint"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แอดมิน มอเราแอบบอก",
+                  "en": "Admin, Campus Whispers"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "กินข้าวยัง",
+                      "en": "Have you eaten?"
+                    },
+                    "at": "00:09"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "...ยัง",
+                      "en": "...no"
+                    },
+                    "at": "00:10"
+                  },
+                  {
+                    "text": {
+                      "th": "ข้าวมันไก่หลังมอ ปิดตีหนึ่ง",
+                      "en": "The chicken rice behind campus is open till one"
+                    },
+                    "at": "00:10"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ไปแล้วนะ",
+                      "en": "I’m going"
+                    },
+                    "at": "00:12"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "ปักหมุดไว้",
+                  "en": "Pinned"
+                },
+                "text": {
+                  "th": "เปิดอ่านก่อนออกอากาศทุกวัน",
+                  "en": "Read this before every show"
+                }
+              }
+            ]
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "name": {
+        "th": "ข้าวมันไก่ สองจาน",
+        "en": "Chicken rice for two"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "กินข้าวยังลูก! สองคนเลยนะวันนี้!",
+            "en": "Have you eaten, dears? Two of you tonight!"
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-kai",
+                "spot": "back-left"
+              },
+              {
+                "who": "dj-mint",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "20:15 น.",
+              "en": "20:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังค่ะป้า ไม่หนังนะคะ",
+            "en": "...Not yet, Auntie. No skin, please."
+          },
+          "who": "dj-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากโต๊ะข้างหลัง) เราก็ยังป่ะ ไม่มีใครถามเราเลย",
+            "en": "(from the table behind) I haven’t either, innit. Not that anybody asked."
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-street",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าวางจานแรกลงตรงหน้ามิ้นท์ เธอกินไปสามคำโดยไม่ทำเสียงประกอบเลย",
+            "en": "The first plate goes down in front of Mint. She eats three spoonfuls without a single sound effect."
+          },
+          "stage": {
+            "music": "chill",
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "(เคี้ยว) แล้ว... 413 น่ะ จะทำยังไงกับมัน",
+            "en": "(chewing) So... that 413. What are you going to do with it?"
+          },
+          "who": "dj-mint",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ร่างที่ 413 ยังเปิดอยู่ในมือถือคุณ ข้างๆ น้ำจิ้ม มีปุ่มสองปุ่ม",
+          "en": "Draft 413 is open on your phone, next to the sauce. There are two buttons under it."
+        },
+        "options": [
+          {
+            "id": "post-it",
+            "label": {
+              "th": "(ยื่นมือถือให้มิ้นท์) เธอกดเองเลย",
+              "en": "(hold out the phone) You press it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(นิ้วเปื้อนน้ำจิ้ม กดลงไป) ...ไปแล้ว",
+                "en": "(presses it, with sauce on her finger) ...It’s gone."
+              },
+              "who": "dj-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ears": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "join",
+            "label": {
+              "th": "พรุ่งนี้เธอไม่มีไมค์แล้ว... พิมพ์เก่งไหม",
+              "en": "You won’t have a mic tomorrow... How’s your typing?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เก่งค่ะ พิมพ์แล้วลบ สิบเก้ารอบต่อคืน",
+                "en": "Excellent. I can type and delete nineteen times a night."
+              },
+              "who": "dj-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kept": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "aunt-pass",
+            "label": {
+              "th": "(ดมโน้ตเก่า แล้วดมน้ำจิ้ม) ...ป้าไก่ รหัสเพจนี่ใครตั้ง",
+              "en": "(smell the old note, then the sauce) ...Auntie Kai. Who set the password?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มีดหยุดกลางเขียง) ...อุ๊ย เปื้อนเหรอ",
+                "en": "(the knife stops in mid-air) ...Oh dear. Did I get some on it?"
+              },
+              "who": "auntie-kai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "kept": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["handover"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "leave-gap",
+            "label": {
+              "th": "ปล่อยให้มันหายไปแบบนั้นแหละ คนที่ต้องอ่านอ่านแล้ว",
+              "en": "Leave the gap. Whoever needed to read it has"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...งั้นขอพูดตรงนี้แล้วกัน (เบามาก) ขอบคุณนะ",
+                "en": "...Then I’ll say it here. (very softly) Thank you."
+              },
+              "who": "dj-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "dj-mint",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เสียงเธอตอนพูดเรื่องนี้... น่าจะได้ออกอากาศนะ",
+                "en": "The way you say that... It ought to have been on the air."
+              },
+              "who": "dj-mint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ears": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "กินก่อนเถอะ เดี๋ยวเย็น",
+                "en": "Eat first. It’s getting cold."
+              },
+              "who": "dj-mint",
+              "pose": "neutral"
+            },
+            "change": {
+              "kept": -1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "dj-mint",
+    "backdrop": "backdrop.canteen"
+  },
+  "endings": [
+    {
+      "id": "sold",
+      "title": {
+        "th": "เพจที่ไม่มีใครเขียนถึง",
+        "en": "The Page Nobody Writes To"
+      },
+      "text": {
+        "th": "ไม่มีใครประกาศชื่อคุณ ไม่จำเป็นด้วย เช้าวันต่อมาทุกคนรู้ว่าแอดมินขายเบอร์ 507 ไปแล้ว ข้อความใหม่: 0 ชมพู่ยังนั่งโต๊ะเดิม เธอไม่ส่งข่าวให้ใครอีก และเก้าอี้ข้างเธอก็ว่างจริงๆ",
+        "en": "Nobody ever says your name on air. Nobody needs to. By morning they all know that the admin sold number 507. New messages: 0. Chompoo still sits at the same table. She sends no more news, and the chair beside her really is empty."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่มีข่าวหรอก... นั่งได้นะ ถ้าจะนั่ง",
+            "en": "I haven’t any news... You can sit down. If you want."
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "clear",
+            "music": "sad",
+            "ms": 4600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "kept",
+            "max": 5
+          }
+        ],
+        "picked": ["give-507"]
+      },
+      "backdrop": "backdrop.canteen"
+    },
+    {
+      "id": "first-admin",
+      "title": {
+        "th": "แอดมินคนแรก",
+        "en": "The First Admin"
+      },
+      "text": {
+        "th": "ป้าไก่เปิดเพจนี้เมื่อแปดปีก่อน เพราะเด็กๆ ชอบมายืนเงียบหน้าร้านแล้วสั่งแค่น้ำเปล่า พอตาเริ่มมองจอไม่ไหวก็ฝากรหัสไว้กับคนที่ไม่เคยเหลือข้าวติดจาน เมื่อเย็นป้าพูดออกอากาศแล้วนะ ไม่มีใครฟังเอง",
+        "en": "Auntie Kai started the page eight years ago, because students kept standing at her stall in silence and ordering only water. When the screen got too small for her eyes she passed the password to somebody who always finished their rice. She did say so on air. It isn’t her fault that you all laughed."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ก็ป้าถามทุกคนแหละลูก แค่บางคนมันอยู่ไกลเคาน์เตอร์",
+            "en": "I ask everybody, dear. It’s only that some of them are a long way from the counter."
+          },
+          "who": "auntie-kai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["aunt-pass"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "number-413",
+      "title": {
+        "th": "413",
+        "en": "413"
+      },
+      "text": {
+        "th": "\"413: ถึงแอดมิน กินแล้วนะ\" คืนนั้นมีคนมาตอบข้างใต้แปดร้อยกว่าคน ไม่มีใครถามว่าใครเขียน ทุกคนพิมพ์คำเดียวกันว่า \"ยัง\" ป้าไก่ปิดร้านตีสี่",
+        "en": "“413: To the admin. I did eat.” More than eight hundred people answer it that night. Nobody asks who wrote it. They all type the same thing: “I haven’t.” Auntie Kai closes at four in the morning."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "โพสต์นี้พิมพ์ผิดป่ะ แกไม่แก้เหรอ",
+            "en": "There’s a typo in this one, innit. Aren’t you going to fix it?"
+          },
+          "who": "boss-street",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่แก้",
+            "en": "No."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["post-it"]
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "two-admins",
+      "title": {
+        "th": "แอดมินกะดึก",
+        "en": "The Night Shift"
+      },
+      "text": {
+        "th": "เขามาถอดลำโพงตอนแปดโมงเช้า มิ้นท์ขอไว้หนึ่งตัว ตั้งไว้ในห้องคุณ คุณแก้คำผิด เธออ่านออกเสียงให้ฟังก่อนลงทุกข้อ ทำเสียงประกอบเองด้วย เพื่อนบ้านร้องเรียนสองครั้ง ครั้งที่สามเขาขอเพลง",
+        "en": "They come for the loudspeakers at eight in the morning. Mint keeps one. It stands in your room now. You correct the spelling. She reads each one out before it goes up, with sound effects. The neighbours complain twice. The third time they ask for a song."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ตื๊ดๆ! ข้อ 612 ค่ะ... โอ๊ย คนนี้น่าสงสาร กินข้าวยังเนี่ย",
+            "en": "Beep-beep! Number 612... Oh, poor thing. Has this one eaten?"
+          },
+          "who": "dj-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["join"]
+      },
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "all-admins",
+      "title": {
+        "th": "แอดมินสองร้อยสิบสี่คน",
+        "en": "Two Hundred and Fourteen Admins"
+      },
+      "text": {
+        "th": "มหาลัยตั้งกรรมการสอบหาตัวแอดมิน มีคนมามอบตัวสองร้อยสิบสี่คน รวมทั้งประธานกรรมการ บอสให้การนานสี่ชั่วโมงได้ใจความครึ่งประโยค เรื่องจึงถูกปิด และลำโพงก็ยังอยู่ เพราะคนฟังเยอะเกินกว่าจะถอด",
+        "en": "The university sets up a committee to find the admin. Two hundred and fourteen people turn themselves in, among them the chairman. Boss testifies for four hours and gets through half a sentence. The case is closed. The loudspeakers stay up: too many people are listening."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตายแล้ว! เราเพิ่งนับ ในห้องนี้มีคนที่ไม่ใช่แอดมินแค่คนเดียว... แมว!",
+            "en": "I’m DEAD! I’ve just counted. There’s only one in this room who ISN’T the admin... The cat!"
+          },
+          "who": "chompoo-boba",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "ears",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.canteen"
+    },
+    {
+      "id": "the-gap",
+      "title": {
+        "th": "ระหว่าง 412 กับ 414",
+        "en": "Between 412 and 414"
+      },
+      "text": {
+        "th": "ช่องว่างนั้นยังอยู่ คนยังลือกันว่าเป็นคำสาป ทุกวันที่สิบสาม มีคนหยอดเหรียญลงกระป๋องข้างเขียงสองคน เดินมาคนละทาง สั่งเหมือนกันว่า ไม่หนัง",
+        "en": "The gap is still there, and they still say it is cursed. On the thirteenth of every month two people drop coins into the tin by the chopping board. They come from different directions, and order the same thing: no skin."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "วันนี้... เป็นยังไงบ้าง",
+            "en": "So... how was your day?"
+          },
+          "who": "dj-mint",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มีเรื่องเล่าเยอะมาก) ...นั่งก่อนสิ",
+            "en": "(there is a lot to tell) ...Sit down."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.night-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "แอดมิน",
+        "en": "admin"
+      },
+      {
+        "th": "ข้าวมันไก่",
+        "en": "chicken rice"
+      },
+      {
+        "th": "ความลับ",
+        "en": "secret"
+      },
+      {
+        "th": "ไมค์",
+        "en": "mic"
+      },
+      {
+        "th": "คนฟัง",
+        "en": "listeners"
+      }
+    ],
+    "banned": [
+      {
+        "th": "เพจ",
+        "en": "page"
+      },
+      {
+        "th": "ซุบซิบ",
+        "en": "gossip"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "นินทา",
+        "en": "rumour"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "sold": {
+      "th": "ความลับข้อเดียวก็พอจะซื้อความเงียบได้ทั้งเพจ",
+      "en": "One secret is enough to buy a great deal of silence"
+    },
+    "first-admin": {
+      "th": "มีคนสารภาพออกอากาศตรงๆ แล้วทุกคนหัวเราะ โน้ตเก่าใบหนึ่งยังมีกลิ่น",
+      "en": "Somebody told the plain truth on air, and everyone laughed. An old note still smells of it"
+    },
+    "number-413": {
+      "th": "ให้คนเขียนเป็นคนกดเอง",
+      "en": "Let the writer press the button"
+    },
+    "two-admins": {
+      "th": "คนที่เสียไมค์ไป อาจพิมพ์เก่ง",
+      "en": "Somebody who has lost her mic may be good at typing"
+    },
+    "all-admins": {
+      "th": "ให้คนทั้งมหาลัยอยากฟังต่อ",
+      "en": "Make the whole campus want to keep listening"
+    },
+    "the-gap": {
+      "th": "บางข้อไม่ต้องลงก็ถึง",
+      "en": "Some messages arrive without being posted"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-reply-all-haircut-roast",
+    "line": {
+      "th": "ติ๊ง ข้อความใหม่เข้าเพจ: \"แอดช่วยด้วย เราเพิ่งวิจารณ์ทรงผมหัวหน้า แล้วกดตอบกลับทุกคน ทั้งบริษัท\"",
+      "en": "Ping. A new message: “Admin, help. I just wrote what I think of my boss’s haircut and hit Reply All. The WHOLE company.”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "dj-mint",
+      "ask": {
+        "th": "คนทั้งคณะสงสัยแอดมินเพจลับแล้ว เมื่อคืนตอนตีหนึ่งคุณหายไปไหนมา",
+        "en": "Everyone suspects the secret-page admin. Where were you at 1 AM?"
+      },
+      "ideas": [
+        {
+          "th": "หลับตั้งแต่สามทุ่มมือถือปิดเครื่อง",
+          "en": "asleep since nine, phone switched off"
+        },
+        {
+          "th": "นั่งต้มมาม่าดูคลิปแมวในหอ",
+          "en": "eating noodles watching cat clips in my dorm"
+        },
+        {
+          "th": "ซ้อมอ่านหนังสือสอบกลางภาค",
+          "en": "studying hard for midterms"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

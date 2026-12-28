@@ -1,0 +1,3147 @@
+{
+  "title": {
+    "th": "ไหมขัดฟันในตำนาน",
+    "en": "The Legendary Floss"
+  },
+  "tagline": {
+    "th": "หมอถามว่าใช้ทุกคืนไหม เหงือกคุณตอบก่อน",
+    "en": "The dentist asks if you floss every night, and your gums answer first"
+  },
+  "synopsis": {
+    "th": "คุณขายไหมขัดฟัน แต่ไม่เคยใช้ หมอถามว่าใช้ทุกคืนไหม คุณตอบว่าทุกคืน เลือดออกบนจอใหญ่ทันที แล้วอีกยี่สิบนาที คุณต้องสาธิตสดต่อหน้าคนทั้งห้าง",
+    "en": "You sell floss and have never used it. “Every night,” you tell the dentist, and your gums start to bleed on the big screen. In twenty minutes you must show the whole mall how it’s done."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "dr-pimpan",
+      "name": {
+        "th": "หมอพิมพ์พรรณ",
+        "en": "Dr. Pimpan"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "หมอฟันที่จำฟันคนไข้ได้ทุกซี่ แต่จำหน้าไม่ได้ พูดเหมือนนักสืบ ยิ้มหวานที่สุดตอนรู้ว่าคุณโกหก",
+        "en": "Knows every tooth of every patient, and nobody’s face. Talks like a detective, and smiles sweetest when she knows that you are lying"
+      },
+      "secret": {
+        "th": "ฮัมเพลงตอนกรอฟัน และไม่รู้ตัว",
+        "en": "Hums while she drills, and does not know it"
+      }
+    },
+    {
+      "id": "ally-nampueng",
+      "name": {
+        "th": "น้ำผึ้ง หน้าเคาน์เตอร์",
+        "en": "Nampueng at the desk"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "ผู้ช่วยหน้าเคาน์เตอร์ ประกาศทุกเรื่องออกไมค์ รวมทั้งเรื่องที่ไม่ควรประกาศ",
+        "en": "Runs the desk. Announces everything over the microphone, including what she shouldn’t"
+      },
+      "secret": {
+        "th": "ลงบัญชีไหมขัดฟันสามสิบกล่องว่า \"ของใช้คลินิก\" เพราะไม่รู้จะเขียนว่าอะไร",
+        "en": "Has entered thirty boxes of floss as “supplies”, because she did not know what else to write"
+      }
+    },
+    {
+      "id": "gossip-auntie-jum",
+      "name": {
+        "th": "ป้าจุ๋ม ห้องรอคิว",
+        "en": "Auntie Jum of the waiting room"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "มาทุกวันอังคาร ไม่เคยมีนัด บอกว่ามาตากแอร์ รู้วิธีโกหกหมอฟันสิบเจ็ดวิธี",
+        "en": "Comes every Tuesday, never with an appointment. She says it is for the air conditioning. Knows seventeen ways to lie to a dentist"
+      },
+      "secret": {
+        "th": "นั่งเก้าอี้ตัวเดิม ตัวที่ติดผนังห้องทำฟัน",
+        "en": "Always takes the same chair, the one against the surgery wall"
+      }
+    },
+    {
+      "id": "nurse-orn",
+      "name": {
+        "th": "พยาบาลอร",
+        "en": "Nurse Orn"
+      },
+      "portrait": "character.head-nurse",
+      "about": {
+        "th": "หัวหน้าพยาบาล อดีตพยาบาลทหาร พูดเรียบๆ แต่เจ็บทุกคำ",
+        "en": "Head nurse, once an army nurse. Speaks flatly and never misses"
+      },
+      "secret": {
+        "th": "รู้เรื่องสามสิบกล่อง และรอให้หมอพูดเองมาสองปีครึ่ง",
+        "en": "Knows about the thirty boxes. For two and a half years she has waited for the doctor to mention them"
+      }
+    },
+    {
+      "id": "dad-somsak",
+      "name": {
+        "th": "พ่อสมศักดิ์",
+        "en": "Dad Somsak"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "พันโทเกษียณ พูดเป็นคำสั่ง ตั้งแต่ถอนฟันซี่นั้นไป กลายเป็นคนรักไหมขัดฟันที่สุดในจังหวัด",
+        "en": "A retired lieutenant colonel who talks in orders. Since they pulled that tooth nobody in the province loves floss more"
+      },
+      "secret": {
+        "th": "ขัดฟันวันละสามเวลา หน้ารูปภรรยา",
+        "en": "Flosses three times a day, in front of his wife’s photograph"
+      }
+    },
+    {
+      "id": "gossip-tonkla",
+      "name": {
+        "th": "น้องต้นกล้า",
+        "en": "Tonkla"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "น้องชายแฟนคุณ พากย์ทุกอย่างเหมือนถ่ายคลิป",
+        "en": "Your sweetheart’s little brother. Narrates everything like a video"
+      },
+      "secret": {
+        "th": "ถ่ายสดอยู่ตลอด เพราะกลัวพลาดตอนที่คนยิ้มจริงๆ",
+        "en": "Is always live. He is afraid of missing the moment when somebody really smiles"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "gums",
+      "label": {
+        "th": "เหงือกมัดตัว",
+        "en": "The evidence bleeds"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อโกหกหมอเพิ่ม",
+        "en": "Rises with every new lie to the dentist"
+      }
+    },
+    {
+      "id": "tune",
+      "label": {
+        "th": "เพลงที่ร้องไม่จบ",
+        "en": "The unfinished song"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อฟังหมอ มากกว่าฟังตัวเอง",
+        "en": "Rises when you listen to the doctor, not to yourself"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "question",
+      "name": {
+        "th": "คำถาม",
+        "en": "The question"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "คำถามเดียวค่ะ ใช้ไหมขัดฟันทุกคืนไหมคะ",
+            "en": "Only one question. Do you floss every night?"
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "card": {
+              "th": "วันอังคาร 10:00 น.",
+              "en": "Tuesday, 10 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อุก อืน",
+            "en": "Ewy ight."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ทุกคืน\" (เขียน) ดีมากค่ะ (แตะเหงือกคุณเบาๆ หนึ่งครั้ง)",
+            "en": "“Every night.” (writes it down) Very good. (touches your gum once, very lightly)"
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอใหญ่ เหงือกของคุณสูงสองเมตร เลือดหนึ่งหยดไหลลงมาช้าๆ เหมือนตอนจบของหนังฆาตกรรม",
+            "en": "Your gums are two metres high on the big screen. One drop of blood runs down, slowly, as at the end of a murder film."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "bang"
+              }
+            ],
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมอยิ้มหวานขึ้น นั่นไม่ใช่สัญญาณที่ดี",
+          "en": "Her smile grows sweeter. That is not a good sign."
+        },
+        "options": [
+          {
+            "id": "excited",
+            "label": {
+              "th": "เหงือกมันดีใจที่ได้เจอหมอ",
+              "en": "They’re just happy to see you"
+            },
+            "next": "crime",
+            "reply": {
+              "say": {
+                "th": "ดีใจทั้งแปดซี่เลยค่ะ (จด) \"มีพยานแปดปาก\"",
+                "en": "All eight of them. (writes) “Eight witnesses.”"
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tonight",
+            "label": {
+              "th": "ทุกคืน... ที่จำได้",
+              "en": "Every night... that I can remember"
+            },
+            "next": "crime",
+            "reply": {
+              "say": {
+                "th": "แล้วจำได้กี่คืนคะ",
+                "en": "And how many do you remember?"
+              },
+              "who": "dr-pimpan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "gums": 1
+            },
+            "tone": "dodge"
+          },
+          {
+            "id": "never",
+            "label": {
+              "th": "ไม่เคยเลย ฉันขายอย่างเดียว",
+              "en": "Never. I only sell it"
+            },
+            "next": "crime",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุด) ...ยี่สิบสองคนต่อวัน สิบเอ็ดปี คุณเป็นคนแรกที่พูดค่ะ",
+                "en": "(her pen stops) ...Twenty-two a day, for eleven years. You’re the first who has ever said so."
+              },
+              "who": "dr-pimpan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crime",
+      "name": {
+        "th": "ที่เกิดเหตุ",
+        "en": "The scene of the crime"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้เสียหาย ฟันกรามซ้ายล่าง อายุราวยี่สิบปี เวลาเกิดเหตุ มื้อเย็นวันพฤหัส ผู้ต้องสงสัยยังอยู่ในที่เกิดเหตุ",
+            "en": "The victim: lower left molar, about twenty years old. Time of the incident: Thursday’s dinner. The suspect is still at the scene."
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "shots": ["closer"],
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คีบขึ้นส่องไฟ) ผักบุ้งค่ะ",
+            "en": "(holds it up to the light with tweezers) Morning glory."
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือถุงซิปรอ) หลักฐานชิ้นที่หนึ่งค่ะหมอ",
+            "en": "(is waiting with a plastic bag) Exhibit one, Doctor."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอเริ่มกรอหินปูน เสียงเครื่องดังหวี่ แต่ใต้เสียงนั้นมีอีกเสียง เบาๆ หมอฮัมเพลงนับเลขอยู่ \"...หก เจ็ด แปด ซ้ายสุด...\"",
+            "en": "She begins to clean. The machine whines. But under the whine there is something else. She is humming, very softly, a counting song. “...six, seven, eight, round the bend...”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["pull"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เพลงหยุดพร้อมเครื่อง เธอมองคุณเหมือนไม่ได้ฮัมอะไรเลย",
+          "en": "The song stops with the machine. She looks at you as if she had not made a sound."
+        },
+        "options": [
+          {
+            "id": "what-song",
+            "label": {
+              "th": "เพลงเมื่อกี้เพลงอะไร เพราะดี",
+              "en": "What was that song? It’s nice"
+            },
+            "next": "waiting",
+            "reply": {
+              "say": {
+                "th": "เพลงอะไรคะ (จริงจัง) หมอไม่ได้ร้องเพลง",
+                "en": "What song? (in earnest) I wasn’t singing."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "framed",
+            "label": {
+              "th": "ผักบุ้งนั่นไม่ใช่ของฉัน มีคนใส่ร้าย",
+              "en": "It isn’t mine. I’ve been framed"
+            },
+            "next": "waiting",
+            "reply": {
+              "say": {
+                "th": "หลักฐานชิ้นที่สอง ข้าวเหนียวค่ะ",
+                "en": "Exhibit two. Sticky rice."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "confess-friday",
+            "label": {
+              "th": "รับสารภาพ ลดโทษไหม",
+              "en": "If I confess, will you go easy on me?"
+            },
+            "next": "waiting",
+            "reply": {
+              "say": {
+                "th": "ลดให้ค่ะ จากอุดสองซี่ เหลือซี่ครึ่ง",
+                "en": "I will. Instead of two fillings, one and a half."
+              },
+              "who": "dr-pimpan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "gums": 1,
+              "tune": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "dr-pimpan",
+          "believed": {
+            "next": "waiting",
+            "reply": {
+              "say": {
+                "th": "...คุณพูดตรงดีค่ะ (ถอดถุงมือช้าๆ) พักสิบนาที เดี๋ยวหมอเรียก",
+                "en": "...You’re very straightforward. (takes her gloves off slowly) Have ten minutes’ rest. I’ll call you."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 3
+            }
+          },
+          "doubted": {
+            "next": "waiting",
+            "reply": {
+              "say": {
+                "th": "คำให้การขัดกับเหงือกค่ะ ไปนั่งคิดในห้องรอสิบนาที",
+                "en": "Your statement contradicts your gums. Sit in the waiting room for ten minutes and think it over."
+              },
+              "who": "dr-pimpan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "gums": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "screen",
+          "asset": "prop.xray",
+          "name": {
+            "th": "ฟิล์มฟันคุณ",
+            "en": "Your X-ray"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "มีคนวาดวงกลมสีแดงไว้สิบเอ็ดวง ข้างวงสุดท้ายเขียนว่า \"เสียใจด้วย\"",
+            "en": "Somebody has drawn eleven red circles on it. Next to the last it says: “My condolences”"
+          },
+          "flat": true,
+          "act": "look"
+        },
+        {
+          "id": "bag",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "หลักฐานชิ้นที่หนึ่ง",
+            "en": "Exhibit one"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ดมแล้วยังรู้เลยว่าร้านไหน",
+            "en": "One sniff, and you know which restaurant"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "name": {
+        "th": "ห้องรอคิว",
+        "en": "The waiting room"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "มานั่งนี่ หนู โกหกว่าไงไป \"ทุกคืน\" ใช่ไหม โธ่ มือใหม่",
+            "en": "Sit here, dear. What did you say? “Every night”? Oh, a beginner."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-auntie-jum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้องบอกว่า \"เกือบทุกคืน\" หมอจะเถียงไม่ออก วิธีที่หนึ่งในสิบเจ็ดวิธี",
+            "en": "You say “almost every night”. There’s nothing they can say to that. That’s number one of seventeen."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้านัดกี่โมง",
+            "en": "When’s your appointment?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีนัด มาตากแอร์ (ขยับเก้าอี้ชิดผนัง) ทุกวันอังคาร",
+            "en": "I haven’t got one. I come for the cool air. (moves her chair closer to the wall) Every Tuesday."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลังผนัง เครื่องกรอฟันเริ่มดังอีกครั้ง ป้าจุ๋มหยุดพูดทันที",
+          "en": "Behind the wall the drill starts up again. Auntie Jum stops in the middle of a word."
+        },
+        "options": [
+          {
+            "id": "listen-too",
+            "label": {
+              "th": "(เงียบ แล้วแนบหูกับผนังด้วย)",
+              "en": "(says nothing, and puts an ear to the wall, too)"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "...ได้ยินไหม (กระซิบ) สิบเก้า ยี่สิบ เลี้ยวขวา",
+                "en": "...Can you hear it? (whispers) Nineteen, twenty, turn to the right."
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 4
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "teach-me",
+            "label": {
+              "th": "สอนวิธีที่สองหน่อย",
+              "en": "Teach me number two"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "กินน้ำแดงก่อนมา เลือดจะได้ไม่เห็น",
+                "en": "Drink something red before you come. Then nobody sees the blood."
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "gums": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "aircon",
+            "label": {
+              "th": "แอร์ที่นี่เสียไม่ใช่เหรอ",
+              "en": "Isn’t the air conditioning broken?"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "(มองแอร์ที่มีป้าย \"เสีย\" แปะอยู่) ...ป้าชอบแอร์เสีย",
+                "en": "(looks at the sign: “Out of order”) ...I like it that way."
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tune": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "register",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดลงชื่อผู้มารอ",
+            "en": "The visitors’ book"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ชื่อเดียวกันทุกวันอังคาร สองปีครึ่ง ช่อง \"มาพบใคร\" ปล่อยว่างไว้ทุกครั้ง",
+            "en": "The same name every Tuesday, for two and a half years. Under “to see” it is blank, each time"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "name": {
+        "th": "ประกาศ ประกาศ",
+        "en": "An announcement"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(ออกไมค์ทั้งห้าง) ขอเชิญชมสาธิตไหมขัดฟันสด ที่ฟู้ดคอร์ตชั้นล่าง อีกยี่สิบนาทีค่ะ!",
+            "en": "(over every loudspeaker in the mall) Come and see a live flossing demonstration! At the food court, in twenty minutes!"
+          },
+          "who": "ally-nampueng",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "chime"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-nampueng",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นายแบบของเรา ผู้เชี่ยวชาญที่ขายมาแล้วสี่พันม้วน และใช้ทุกคืน!",
+            "en": "And our model is an expert, who has sold four thousand rolls, and flosses every single night!"
+          },
+          "who": "ally-nampueng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "beams"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอชี้มาที่คุณ ป้าจุ๋มขยับเก้าอี้หนีไปหนึ่งตัว",
+            "en": "She is pointing at you. Auntie Jum moves one chair further away."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์ยังเปิดอยู่ ทั้งห้างได้ยินคุณหายใจ",
+          "en": "The microphone is still on. The whole mall can hear you breathing."
+        },
+        "options": [
+          {
+            "id": "proud",
+            "label": {
+              "th": "(คว้าไมค์) เดี๋ยวเจอกันทุกคน!",
+              "en": "(grabs the microphone) See you there, everybody!"
+            },
+            "next": "files",
+            "reply": {
+              "say": {
+                "th": "มีคนจองโต๊ะหน้าแล้วค่ะ สองร้อยคน!",
+                "en": "The front tables are taken! Two hundred people!"
+              },
+              "who": "ally-nampueng",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "gums": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "find-box",
+            "label": {
+              "th": "ขอไปหยิบไหมในห้องเก็บของก่อน",
+              "en": "I’ll just fetch some floss from the store"
+            },
+            "next": "store",
+            "reply": {
+              "say": {
+                "th": "ห้องนั้นหมอห้ามเข้านะคะ ...แต่กุญแจอยู่ในลิ้นชักค่ะ",
+                "en": "The doctor doesn’t let anybody in there. ...The key’s in the drawer."
+              },
+              "who": "ally-nampueng",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 2
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "fake-faint",
+            "label": {
+              "th": "(ล้มลงช้าๆ) โอ๊ย เหงือก",
+              "en": "(sinks slowly to the floor) Oh, my gums"
+            },
+            "next": "files",
+            "reply": {
+              "say": {
+                "th": "(เสียงจากประตู) พลทหาร! ลุก!",
+                "en": "(a voice from the door) Private! On your feet!"
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "store",
+      "name": {
+        "th": "ห้องเก็บของ",
+        "en": "The store room"
+      },
+      "backdrop": "backdrop.attic",
+      "lines": [
+        {
+          "say": {
+            "th": "บนชั้นมีไหมขัดฟันเรียงกันสามสิบกล่อง ยี่ห้อของคุณเอง ไม่มีกล่องไหนถูกแกะ ฝุ่นหนาไม่เท่ากัน เหมือนวงปีของต้นไม้",
+            "en": "Thirty boxes of floss stand in a row on the shelf. They are your own brand. Not one has been opened. The dust on them is thicker and thinner, like the rings of a tree."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่ข้างหลังคุณตั้งแต่เมื่อไรไม่รู้) เดือนละกล่องค่ะ ทุกวันที่เก้า",
+            "en": "(has been standing behind you for some time) One a month. Always on the ninth."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "who": "ally-nampueng",
+          "say": {
+            "th": "เมื่อกี้ยังมั่นใจตอบว่า \"{lie}\" แต่ในห้องเก็บของหมอมีไหมขัดฟันยังไม่แกะอีกสามสิบกล่อง!",
+            "en": "At reception you swore \"{lie}\", yet Dr. Pimpan has thirty unopened boxes hidden back here!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอไม่ได้ใช้เลยเหรอ",
+            "en": "She doesn’t use it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนไข้ถามอะไรฉันก็ตอบค่ะ แต่เรื่องนี้ ฉันรอให้หมอพูดเอง",
+            "en": "I’ll answer any question a patient asks. But this one I’m leaving for her."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างล่างมีคนเริ่มตบมือเป็นจังหวะแล้ว",
+          "en": "Downstairs they have begun to clap in time."
+        },
+        "options": [
+          {
+            "id": "gotcha",
+            "label": {
+              "th": "งั้นหมอก็โกหกเหมือนกัน!",
+              "en": "So she’s a liar, too!"
+            },
+            "next": "drill",
+            "reply": {
+              "say": {
+                "th": "ค่ะ (นิ่ง) คุณดูดีใจนะคะ",
+                "en": "Yes. (a pause) You look very pleased about it."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 1
+            },
+            "tone": "blame"
+          },
+          {
+            "id": "ninth",
+            "label": {
+              "th": "วันที่เก้า... วันอะไร",
+              "en": "The ninth... What day is that?"
+            },
+            "next": "drill",
+            "reply": {
+              "say": {
+                "th": "วันที่บ้านเขาเหลือแก้วแปรงฟันใบเดียวค่ะ",
+                "en": "The day there was only one toothbrush mug left in that house."
+              },
+              "who": "nurse-orn",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "take-one",
+            "label": {
+              "th": "(หยิบกล่องล่าสุด ไม่มีฝุ่น) ขอยืมกล่องนี้",
+              "en": "(takes the newest, without any dust) I’ll borrow this one"
+            },
+            "next": "drill",
+            "reply": {
+              "say": {
+                "th": "เอาไปเถอะค่ะ มันอยากถูกแกะ",
+                "en": "Do. It would like to be opened."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "oldest",
+          "asset": "prop.ring-box",
+          "name": {
+            "th": "กล่องที่หนึ่ง",
+            "en": "Box number one"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ฝุ่นหนาที่สุด บนฝาเขียนด้วยปากกา \"คืนนี้เริ่ม\" กล่องที่สองเขียนว่า \"คืนนี้จริงๆ\" ตั้งแต่กล่องที่เจ็ดไม่ได้เขียนแล้ว",
+            "en": "It has the thickest dust. On the lid it says in ink: “Starting tonight”. On the second: “Tonight, really”. From the seventh on, there is nothing"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "name": {
+        "th": "ตู้แฟ้ม",
+        "en": "The filing cabinet"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "(พยุงคุณด้วยมือข้างเดียว) ก่อนรบ ต้องรู้จักข้าศึก! อร! เอาแฟ้มมา!",
+            "en": "(holds you up with one hand) Before a battle, know your enemy! Orn! The files!"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนไข้เก้าพันแฟ้มค่ะ ทุกแฟ้มเขียนว่า \"ใช้ทุกคืน\" (หยุด) มีแฟ้มเดียวที่ช่องนั้นว่าง",
+            "en": "Nine thousand files. They all say “flosses every night”. (a pause) There’s only one where that line is empty."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "right"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าแฟ้มเขียนว่า \"พิมพ์พรรณ\" มาตรวจครั้งสุดท้าย วันที่เก้า สองปีครึ่งก่อน ผู้ตรวจ ลายเซ็นตัวกลมๆ แล้วไม่มีใครตรวจเธออีกเลย",
+            "en": "On the cover it says “Pimpan”. Last seen: the ninth, two and a half years ago. The dentist signed in round letters. Nobody has looked at her teeth since then."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พ่อสมศักดิ์ถอดหมวก แล้วก็ใส่กลับ เพราะไม่รู้ว่าควรถอดไหม",
+          "en": "Dad takes off his cap. Then he puts it back on. He is not sure if he should have."
+        },
+        "options": [
+          {
+            "id": "who-signed",
+            "label": {
+              "th": "ใครเป็นคนเซ็น",
+              "en": "Who signed it?"
+            },
+            "next": "drill",
+            "reply": {
+              "say": {
+                "th": "หมอคนแรกของคลินิกนี้ค่ะ ...พ่อเขา",
+                "en": "The first dentist this clinic ever had. ...Her father."
+              },
+              "who": "nurse-orn",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "blackmail",
+            "label": {
+              "th": "เอาแฟ้มนี้ไปแลกกับการไม่ต้องขึ้นเวทีได้ไหม",
+              "en": "Could I trade this for not going on stage?"
+            },
+            "next": "drill",
+            "reply": {
+              "say": {
+                "th": "พลทหาร! นั่นเรียกว่าแบล็กเมล์! ...ได้ผลไหม",
+                "en": "Private! That’s blackmail! ...Does it work?"
+              },
+              "who": "dad-somsak",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "gums": 2
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "put-back",
+            "label": {
+              "th": "(เก็บแฟ้มกลับที่เดิมเบาๆ)",
+              "en": "(puts it back, gently)"
+            },
+            "next": "drill",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าหนึ่งครั้ง) ...ขอบคุณค่ะ",
+                "en": "(nods, once) ...Thank you."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 2
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drill",
+      "name": {
+        "th": "หลักสูตรเร่งรัดสิบนาที",
+        "en": "The ten-minute course"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "พลทหาร! ไหมหนึ่งเส้น! ยาวเท่าศอก! พันนิ้วกลาง! ใครพันนิ้วโป้ง วิดพื้น!",
+            "en": "Private! One piece of floss! Length of your forearm! Round the middle fingers! Anybody who uses a thumb: press-ups!"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองนาทีแรก คุณมัดนิ้วตัวเองติดกัน นาทีที่สี่ มัดติดกับราวบันได นาทีที่หก ต้นกล้ามาช่วยแก้แล้วติดไปด้วย",
+            "en": "In the first two minutes you tie your own fingers together. By the fourth you are tied to the banister. In the sixth Tonkla comes to help, and is tied up, too."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับทุกคน ตอนนี้ผมติดอยู่กับผู้เชี่ยวชาญครับ ติดจริงๆ",
+            "en": "Hello, everybody. I’m here with the expert. We’re very attached."
+          },
+          "who": "gossip-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบาลง ขณะแกะปม) ฉันทำหน้ารูปแม่เขาทุกคืน ทำคนเดียวมันนาน สองนาทีเหมือนสองชั่วโมง",
+            "en": "(more quietly, while he undoes the knot) I do it in front of my wife’s photo, every night. It’s long when you’re on your own. Two minutes feel like two hours."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปมหลุดแล้ว เหลืออีกสี่นาที",
+          "en": "The knot comes undone. You have four minutes."
+        },
+        "options": [
+          {
+            "id": "salute",
+            "label": {
+              "th": "(ตะเบ๊ะ) พร้อมรบ!",
+              "en": "(salutes) Ready for battle!"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ฟันซ้ายล่างยังไม่พร้อม แต่ใจได้!",
+                "en": "Your lower left isn’t. But I like your spirit!"
+              },
+              "who": "dad-somsak",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "gums": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "two-people",
+            "label": {
+              "th": "ถ้ามีคนทำด้วยกัน จะสั้นลงไหม",
+              "en": "Is it shorter if there are two of you?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(พับไหมเก็บใส่กระเป๋าอก) สั้นเกินไป พลทหาร สั้นเกินไป",
+                "en": "(folds the floss into his breast pocket) Too short, Private. Too short."
+              },
+              "who": "dad-somsak",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "swap",
+            "label": {
+              "th": "พ่อขึ้นแทนได้ไหม",
+              "en": "Couldn’t you go on instead?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "นายพลไม่รบแทนพลทหาร ...ฉันเป็นแค่พันโทด้วย",
+                "en": "A general doesn’t fight a private’s battles. ...And I’m only a lieutenant colonel."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ในลิฟต์ สี่คน เงียบมาก",
+        "en": "Four people in a lift, very quiet"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ในลิฟต์มีหมอ คุณ ต้นกล้า และป้าจุ๋มที่รีบเอาป้ายกระดาษบังหน้า ไม่มีใครพูดอะไรตั้งแต่ชั้นสี่",
+            "en": "In the lift are the doctor, you, Tonkla, and Auntie Jum, who has quickly put a paper sign in front of her face. Nobody has spoken since the fourth floor."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "quiet",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "chime"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-auntie-jum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองช่องว่างใต้ป้าย เห็นแค่ปาก) ...ฟันกรามล่างสวยมากค่ะ คุ้นๆ เคยเป็นคนไข้หมอไหมคะ",
+            "en": "(can see nothing but a mouth below the sign) ...What a lovely lower molar. I know it from somewhere. Were you ever a patient of mine?"
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงต่ำผิดปกติ) ไม่เคย ฉันเป็น... ช่างแอร์",
+            "en": "(in a strangely deep voice) Never. I’m... the air-conditioning man."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์เปิดเพลงบรรเลง หมอฮัมทับไปอีกเพลงโดยไม่รู้ตัว หลังป้ายกระดาษ ป้าจุ๋มหลับตา",
+            "en": "The lift plays some music. Without knowing it the doctor hums another tune over it. Behind her paper sign Auntie Jum closes her eyes."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชั้นสาม ชั้นสอง ต้นกล้ามองคุณ คุณมองป้า ป้าส่ายหน้า",
+          "en": "Third floor. Second. Tonkla looks at you. You look at Auntie Jum. She shakes her head."
+        },
+        "options": [
+          {
+            "id": "keep-secret",
+            "label": {
+              "th": "(ยืนบังป้าให้) แอร์ชั้นล่างร้อนนะ ต้องซ่อมด่วน",
+              "en": "(moves in front of her) It’s hot downstairs. You’d better hurry"
+            },
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ...ขอบใจลูก ป้าติดเธอวิธีนึง",
+                "en": "(whispers) ...Bless you. I owe you one of my seventeen."
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "same-teeth",
+            "label": {
+              "th": "ฟันหมอกับฟันช่างแอร์เหมือนกันเลย",
+              "en": "You’ve got the same teeth, you two"
+            },
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "ฟันแบบนี้ถ่ายทอดทางพันธุกรรมค่ะ (ลิฟต์เปิด) ...ช่างแอร์ชื่ออะไรนะคะ",
+                "en": "Teeth like that run in a family. (the doors open) ...What did you say your name was?"
+              },
+              "who": "dr-pimpan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tune": 2,
+              "gums": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "press-up",
+            "label": {
+              "th": "(กดปุ่มชั้นบนสุด) ลืมของ!",
+              "en": "(presses the top floor) I forgot something!"
+            },
+            "next": "court",
+            "reply": {
+              "say": {
+                "th": "คนดูสดบอกว่ากดไม่ทันแล้วครับ",
+                "en": "The people watching say that it’s too late."
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 2
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "court",
+      "name": {
+        "th": "ฟู้ดคอร์ต คนเต็ม",
+        "en": "The food court, full"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "สองร้อยคนวางช้อน มีเวที มีป้ายผ้า มีฟันจำลองสูงเท่าคน และมีแม่ค้าส้มตำที่เริ่มขายป๊อปคอร์น",
+            "en": "Two hundred people have put down their spoons. There is a stage, a banner and a tooth the size of a man. The papaya salad stall has begun to sell popcorn."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "เที่ยงตรง",
+              "en": "Noon"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอเสียงปรบมือให้คนที่ไม่เคยพลาดแม้แต่คืนเดียวค่ะ!!",
+            "en": "A big hand for somebody who has never missed a single night!"
+          },
+          "who": "ally-nampueng",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-nampueng",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โต๊ะหน้า ชูป้าย \"วิธีที่ 17\")",
+            "en": "(in the front row, holds up a sign: “Number 17!”)"
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-auntie-jum",
+                "spot": "right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...วิธีที่ 17 คืออะไรนะ",
+            "en": "...What was number seventeen?"
+          },
+          "who": "you",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟส่องหน้า กล้องซูมเหงือก ป้าจุ๋มพลิกป้าย ด้านหลังเขียนว่า \"พูดความจริง\"",
+          "en": "A spotlight, and a camera on your gums. Auntie Jum turns her sign round. On the back it says: “Tell the truth”."
+        },
+        "options": [
+          {
+            "id": "seventeen",
+            "label": {
+              "th": "(หายใจลึก) ฉันขายมาสี่พันม้วน ไม่เคยใช้เลยสักคืน",
+              "en": "(takes a deep breath) I’ve sold four thousand rolls. I’ve never used one"
+            },
+            "next": "show",
+            "reply": {
+              "say": {
+                "th": "เงียบไปสามวินาที แล้วลุงโต๊ะสิบสองก็พูดขึ้นว่า \"ผมก็ซื้อไว้มัดถุงแกง\"",
+                "en": "Three seconds of silence. Then an old man at table twelve says: “I use mine to tie up bags of curry.”"
+              }
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "legend",
+            "label": {
+              "th": "ทุกคืน! บางคืนสองรอบ! ในฝันอีกรอบ!",
+              "en": "Every night! Some nights twice! And once more in my dreams!"
+            },
+            "next": "show",
+            "reply": {
+              "say": {
+                "th": "คนดูสดแปดพันแล้วครับ เหงือกเลือดออกอยู่ครับ",
+                "en": "We’ve got eight thousand watching. Your gums are bleeding."
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 4
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "doctor-first",
+            "label": {
+              "th": "ของแบบนี้ ต้องให้หมอทำให้ดูก่อน",
+              "en": "Surely the doctor should go first"
+            },
+            "next": "show",
+            "reply": {
+              "say": {
+                "th": "(มือที่ถือไหมหยุดกลางอากาศ) ...หมอเหรอคะ",
+                "en": "(her hand stops in mid-air) ...Me?"
+              },
+              "who": "dr-pimpan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tune": 2,
+              "gums": 1
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stall",
+          "asset": "prop.mortar",
+          "name": {
+            "th": "ครกแม่ค้าส้มตำ",
+            "en": "The papaya salad mortar"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ตำเป็นจังหวะเดียวกับที่คนตบมือ ใครสักคนควรให้เขาออกเทป",
+            "en": "It pounds in time with the clapping. Somebody should give that woman a record deal"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "name": {
+        "th": "สาธิตสด",
+        "en": "The demonstration"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "จับไหมแบบนี้ค่ะ สอดเบาๆ แล้วก็... (หยุด) แล้วก็...",
+            "en": "You hold it like this. Slide it in gently, and then... (stops) And then..."
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหมหลุดจากนิ้วเธอสองครั้ง คนที่ถอนฟันมาเก้าพันซี่ จับด้ายเส้นเดียวไม่อยู่",
+            "en": "Twice it slips from her fingers. She has pulled nine thousand teeth, and cannot hold on to a thread."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "sad",
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อให้มือหยุดสั่น เธอเริ่มฮัมเพลง คราวนี้ไม่มีเสียงเครื่องกลบ ไมค์จับได้ชัดทั้งห้าง \"...ยี่สิบเก้า สามสิบ สามสิบเอ็ด...\"",
+            "en": "To steady her hand she begins to hum. This time there is no drill to hide it. The microphone carries it through the whole mall. “...twenty-nine, thirty, thirty-one...”"
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["pull"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเพลงก็หยุด ขาดไปหนึ่งซี่ ที่โต๊ะหน้า ป้าจุ๋มขยับปากคำสุดท้าย แต่ไม่มีเสียง",
+            "en": "Then it stops. One tooth is missing. In the front row Auntie Jum’s lips move to the last word. No sound comes out."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สองร้อยคนเงียบ หมอยืนถือด้ายเส้นเดียว ไม่รู้จะวางตรงไหน",
+          "en": "Two hundred people are silent. The doctor stands there with a piece of thread, and does not know where to put it."
+        },
+        "options": [
+          {
+            "id": "hold-end",
+            "label": {
+              "th": "(จับปลายไหมอีกข้าง) ไหมเส้นนี้ยาวพอสำหรับสองคน",
+              "en": "(takes the other end) This one’s long enough for two"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(มองปลายไหมในมือคุณนานมาก) ...ขอโทษนะคะทุกคน พักห้านาทีค่ะ",
+                "en": "(looks at your end of it for a long time) ...I’m sorry, everybody. We’ll have a five-minute break."
+              },
+              "who": "dr-pimpan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "distract",
+            "label": {
+              "th": "(ล้มทับฟันจำลอง) โครม!!",
+              "en": "(falls on the giant tooth) CRASH!"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ ตอนก้มมาพยุงคุณ) ...ขอบคุณค่ะ",
+                "en": "(whispers, as she bends down to help you up) ...Thank you."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 1,
+              "tune": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "you-dont",
+            "label": {
+              "th": "หมอ... หมอไม่เคยใช้เหมือนกันใช่ไหม (ไมค์เปิดอยู่)",
+              "en": "You’ve never used it either, have you? (the microphone is on)"
+            },
+            "next": "benches",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มหวานที่สุด) ใช้ทุกคืนค่ะ (วางไหม แล้วเดินลงเวที)",
+                "en": "(her sweetest smile) Every night. (puts the floss down, and leaves the stage)"
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 2,
+              "tune": -1
+            },
+            "tone": "blame"
+          }
+        ],
+        "say": {
+          "to": "dr-pimpan",
+          "believed": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ...ขอหมอห้านาทีนะคะ",
+                "en": "(nods slowly) ...Give me five minutes, please."
+              },
+              "who": "dr-pimpan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 3
+            }
+          },
+          "doubted": {
+            "next": "benches",
+            "reply": {
+              "say": {
+                "th": "การสาธิตจบแล้วค่ะ (เสียงเรียบ) เชิญทานข้าวต่อ",
+                "en": "That is the end of the demonstration. (evenly) Please go on with your lunch."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "benches",
+      "name": {
+        "th": "โต๊ะหน้า",
+        "en": "The front table"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองตามหมอไป) ...ดื้อเหมือนพ่อมันไม่มีผิด",
+            "en": "(looks after the doctor) ...Stubborn. Just like her father."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-auntie-jum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าเป็น...",
+            "en": "You’re her..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่มัน (จุ๊ปาก) มันไม่รู้หรอกว่าป้ามา มันจำฟันได้ แต่จำหน้าใครไม่เคยได้ ป้าเลยไม่เคยยิ้มให้มันเห็นเลย",
+            "en": "Her mother. (puts a finger to her lips) She doesn’t know I come. She knows teeth, never faces. So I take care not to smile."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["hand"],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจุ๋มเก็บป้าย \"วิธีที่ 17\" ใส่ถุงผ้า",
+          "en": "Auntie Jum puts the sign back in her bag."
+        },
+        "options": [
+          {
+            "id": "why-hide",
+            "label": {
+              "th": "แล้วทำไมไม่บอกหมอว่ามา",
+              "en": "Why don’t you tell her that you’re here?"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "ถ้ามันรู้ มันจะเลิกฮัม มันคิดว่าป้าหายแล้ว ป้าก็คิดว่ามันหายแล้ว ใครจะกล้าเริ่มก่อนล่ะลูก",
+                "en": "She’d stop humming. She thinks I’m over it. I thought she was. Who’d want to be the first to start, dear?"
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 4
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "last-word",
+            "label": {
+              "th": "คำสุดท้ายของเพลงคืออะไร",
+              "en": "What’s the last word of that song?"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "สามสิบสอง ...ท่อนนั้นของพ่อมัน",
+                "en": "Thirty-two. ...That was her dad’s line."
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 4
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "drag",
+            "label": {
+              "th": "(จูงมือป้า) ไปด้วยกันเดี๋ยวนี้เลย",
+              "en": "(takes her hand) You’re coming with me"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยว! ป้ายังไม่ได้แปรงฟัน!",
+                "en": "Wait! I haven’t brushed!"
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tune": 2,
+              "gums": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หน้าประตูห้องพักหมอ",
+        "en": "Outside the doctor’s door"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "คลินิกปิดไฟแล้ว แต่จอใหญ่ยังเปิดค้าง เหงือกของคุณส่องแสงสีชมพูไปทั้งห้อง มีคนมายืนออกันหน้าประตูห้องพักหมอ",
+            "en": "The clinic is dark, but the big screen is still on. Your gums light up the whole room in pink. A small crowd has gathered at the doctor’s door."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พังประตู! นับสาม!",
+            "en": "Break it down! On three!"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "dad-somsak",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 22,
+                    "y": 6,
+                    "size": 86
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 34,
+                    "y": 6,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.75,
+                    "x": 26,
+                    "y": 6,
+                    "size": 86
+                  },
+                  {
+                    "at": 1,
+                    "x": 24,
+                    "y": 6,
+                    "size": 86
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูไม่ได้ล็อกค่ะ",
+            "en": "It isn’t locked."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครขยับ ทุกคนมองลูกบิด แล้วทุกคนก็มองคุณ ข้างในมีเสียงก๊อกน้ำเปิด แล้วปิด แล้วเปิด",
+            "en": "Nobody moves. They all look at the handle. Then they all look at you. Inside, a tap is turned on, and off, and on again."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป๊อปคอร์นหยุดเคี้ยว",
+          "en": "The popcorn has stopped crunching."
+        },
+        "options": [
+          {
+            "id": "knock",
+            "label": {
+              "th": "(เคาะเบาๆ) ขอตรวจฟันหน่อย ไม่มีนัด",
+              "en": "(knocks softly) I’d like my teeth looked at. I haven’t got an appointment"
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "(จากข้างใน) ...เข้ามาสิคะ",
+                "en": "(from inside) ...Come in, then."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "send-away",
+            "label": {
+              "th": "ทุกคน ไปปิดจอนั่นก่อนเถอะ แล้วไปกินข้าว",
+              "en": "Everybody: turn that screen off, and go and eat"
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "(ปิดไลฟ์) ...ผมก็ปิดครับ อันนี้ไม่ใช่คลิป",
+                "en": "(ends his stream) ...I’m off, too. This one isn’t for the internet."
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "count-three",
+            "label": {
+              "th": "หนึ่ง สอง...",
+              "en": "One, two..."
+            },
+            "next": "behind",
+            "reply": {
+              "say": {
+                "th": "สาม! (ประตูเปิดเอง เขาพุ่งผ่านไปถึงอ่างล้างมือ) ...ขออภัยครับหมอ",
+                "en": "THREE! (the door opens by itself; he flies past, and ends up at the basin) ...I beg your pardon, Doctor."
+              },
+              "who": "dad-somsak",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "gums": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "behind",
+      "name": {
+        "th": "ห้องพักหมอ",
+        "en": "The doctor’s room"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "บนอ่างล้างมือมีกระจกหนึ่งบาน แก้วแปรงฟันสองใบ ใบหนึ่งเปียก อีกใบแห้งสนิท ข้างในมีไหมขัดฟันเส้นหนึ่ง เก่าจนเหลือง",
+            "en": "Over the basin there is one mirror, with two toothbrush mugs beneath it. One is wet. The other is bone dry, and in it lies a single thread of floss, yellow with age."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "quiet",
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ้านหมอ ขัดฟันเป็นงานสองคนค่ะ สามทุ่มตรง พ่อยืนซ้าย หมอยืนขวา ร้องเพลงบ้าๆ เพลงนึง หนึ่งถึงสามสิบสอง",
+            "en": "In our house it was a job for two. Nine o’clock sharp. Dad on the left, I on the right. We sang a silly song, from one to thirty-two."
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเสียวันที่เก้า หมอซื้อกล่องใหม่ทุกเดือน บอกตัวเองว่าคืนนี้เริ่ม แล้วพอยืนหน้ากระจก... มันเหลือที่ว่างข้างซ้ายเยอะมากเลยค่ะ",
+            "en": "He died on the ninth. Every month I buy a new box, and tell myself: tonight. And then I stand here... and there’s such a lot of room on the left."
+          },
+          "who": "dr-pimpan",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็ดตา หยิบแฟ้ม) อย่าบอกคนไข้หมอนะคะ หมอดุเขาไว้เยอะ",
+            "en": "(wipes her eyes, and picks up your file) Don’t tell my patients. I’ve told such a lot of them off."
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอรอให้คุณพูดอะไรสักอย่าง ปากกาอยู่เหนือช่อง \"ใช้ไหมขัดฟัน\"",
+          "en": "She is waiting for you to say something. Her pen hovers over the line “flosses”."
+        },
+        "options": [
+          {
+            "id": "not-scold",
+            "label": {
+              "th": "ยี่สิบสองคนต่อวัน ไม่มีใครถามหมอกลับเลยเหรอ",
+              "en": "Twenty-two a day, and nobody ever asked you?"
+            },
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "(ส่ายหน้า) ...ปากเขาอ้าอยู่ค่ะ",
+                "en": "(shakes her head) ...They had their mouths open."
+              },
+              "who": "dr-pimpan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "me-too",
+            "label": {
+              "th": "ฉันขายมาสามปี ไม่กล้าแกะเหมือนกัน กลัวรู้ว่ามันแย่แค่ไหน",
+              "en": "Three years I’ve sold it, and I never dared to open one. I was afraid of what I’d find"
+            },
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "แย่มากค่ะ (หยุด) ...ของหมอก็คงเหมือนกัน",
+                "en": "It’s very bad. (a pause) ...So is mine, I suppose."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "be-the-face",
+            "label": {
+              "th": "หมอพักเถอะ เวทีนี้ฉันจัดการเอง",
+              "en": "You have a rest. I’ll take care of the stage"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คุณยังเลือดออกอยู่เลยค่ะ",
+                "en": "You’re still bleeding."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 4
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "dr-pimpan",
+          "believed": {
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "(วางปากกา) ...นานแล้วที่ไม่มีใครฟังหมอจนจบประโยคค่ะ",
+                "en": "(puts down her pen) ...It’s a long time since anybody let me finish a sentence."
+              },
+              "who": "dr-pimpan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 3
+            }
+          },
+          "doubted": {
+            "next": "mirror",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนข้างกล่องเลยค่ะ ...แต่ก็ขอบคุณ",
+                "en": "You sound like the back of the box. ...But thank you."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "song",
+          "asset": "prop.scroll",
+          "name": {
+            "th": "กระดาษข้างกระจก",
+            "en": "A paper by the mirror"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ลายมือผู้ชาย ตัวกลมๆ \"เพลงสามสิบสองซี่\" ท่อนสุดท้ายเขียนไว้สองบรรทัด บรรทัดบน \"พ่อ: สามสิบสอง!\" บรรทัดล่าง \"ถ้าพ่อไม่อยู่: ให้แม่ร้อง\"",
+            "en": "A man’s round handwriting: “The Song of the Thirty-Two”. The end has two lines. “Dad: thirty-two!” And below: “If Dad’s away: Mum”"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "mirror",
+      "name": {
+        "th": "ที่ว่างข้างซ้าย",
+        "en": "The room on the left"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(ออกไมค์) คุณหมอคะ คนยังไม่กลับเลยค่ะ เขานั่งรอกันเงียบๆ ...หนูว่าเขาเป็นห่วง",
+            "en": "(over the loudspeaker) Doctor? Nobody’s gone home. They’re just sitting there, very quietly. ...I think they’re worried."
+          },
+          "who": "ally-nampueng",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอยืนอยู่หน้ากระจก กล่องที่สามสิบอยู่ในมือ นิ้วโป้งวางอยู่บนฝา ข้างซ้ายของเธอยังว่าง",
+            "en": "The doctor stands at the mirror with box number thirty in her hand. Her thumb is on the lid. On her left there is still nobody."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "pulse",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สองนาทีเองนะคะ",
+            "en": "...It’s only two minutes."
+          },
+          "who": "dr-pimpan",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใครจะยืนตรงนั้น",
+          "en": "Who is going to stand there?"
+        },
+        "options": [
+          {
+            "id": "stand-left",
+            "label": {
+              "th": "(ไปยืนข้างซ้าย) สอนฉันหน่อย ตั้งแต่ซี่ที่หนึ่ง",
+              "en": "(goes and stands on her left) Teach me. From number one"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(แกะฝากล่อง เสียงดังแกร๊ก) ...อ้าปากค่ะ",
+                "en": "(the lid clicks open) ...Open wide."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "tune": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "bring-jum",
+            "label": {
+              "th": "(เปิดประตู) ป้าจุ๋ม ท่อนสุดท้ายเป็นของป้า",
+              "en": "(opens the door) Auntie Jum. The last line is yours"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยืนอยู่หน้าประตูอยู่แล้ว ถือถุงผ้าสองมือ) ...",
+                "en": "(has been at the door all along, clutching her bag) ..."
+              },
+              "who": "gossip-auntie-jum",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "tune": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["song"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-public",
+            "label": {
+              "th": "ออกไปบอกทุกคนเถอะ ฉันจะพูดก่อน",
+              "en": "Let’s go out and tell them. I’ll go first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ทั้งห้างเลยเหรอคะ",
+                "en": "...The entire mall?"
+              },
+              "who": "dr-pimpan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tune": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "write-it",
+            "label": {
+              "th": "(ชี้ที่แฟ้ม) เขียนไปเถอะ \"ทุกคืน\" เราไม่ต้องพูดเรื่องนี้กันอีก",
+              "en": "(points at the file) Just write “every night”. We need never mention it again"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียน) ...ดีมากค่ะ",
+                "en": "(writes it down) ...Very good."
+              },
+              "who": "dr-pimpan",
+              "pose": "neutral"
+            },
+            "change": {
+              "gums": 2,
+              "tune": -3
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "dr-pimpan",
+    "backdrop": "backdrop.dental-clinic"
+  },
+  "follows": {
+    "story": "s08-fake-dentist-son-in-law",
+    "title": {
+      "th": "หมอฟันกำมะลอของพันโท",
+      "en": "The Colonel’s Fake Dentist"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "first-patient",
+        "title": {
+          "th": "คนไข้คนแรก",
+          "en": "Her First Patient"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "สองเดือนผ่านไป พ่อสมศักดิ์มาก่อนเวลานัดทุกครั้ง บางครั้งก่อนคลินิกเปิดสองชั่วโมง พยาบาลอรเอาเก้าอี้ออกมาวางให้เขาหน้าประตู วันนี้มีเก้าอี้เพิ่มอีกตัว เขียนชื่อคุณ",
+              "en": "Two months have passed. Dad Somsak is early for every appointment, sometimes two hours before they open. Nurse Orn puts a chair out for him. Today there are two. The other has your name on it."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "dad-413",
+        "title": {
+          "th": "คลิปที่ 413",
+          "en": "Clip No. 413"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "สองเดือนผ่านไป ต้นกล้ามีคลิปพ่อยิ้มเห็นฟันแล้วสี่สิบเอ็ดคลิป พ่อเริ่มรู้มุมกล้อง วันนี้ทั้งคู่ลากคุณมาคลินิก \"ถึงตาคนขายแล้ว\"",
+              "en": "Two months have passed. By now Tonkla has forty-one clips of Dad smiling, teeth and all. Dad has begun to know his best side. Today they have dragged you to the clinic. “It’s the salesman’s turn.”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "twelve-patients",
+        "title": {
+          "th": "คนไข้สิบสองคน วันจันทร์",
+          "en": "Twelve Patients, Monday"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "สองเดือนผ่านไป นายทหารเกษียณสิบสองนายยังเข้าแถวหน้าบ้านคุณทุกวันจันทร์ คุณสอนพวกเขาใช้ไหมจากรูปหลังกล่อง วันนี้หนึ่งในนั้นถามว่า \"แล้วเหงือกหมอล่ะครับ\"",
+              "en": "Two months have passed. Every Monday twelve retired officers still line up at your door. You teach them from the picture on the back of the box. Today one of them asked: “And how are your own gums, Doctor?”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["rise"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "kitchen-door",
+        "title": {
+          "th": "คนในบ้านเข้าทางครัว",
+          "en": "Family Uses the Kitchen Door"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "สองเดือนผ่านไป คุณเข้าทางครัวจนหมาเลิกเห่า วันอาทิตย์ที่แล้วพ่อถามกลางโต๊ะ \"ขายมากี่ปี ใช้มากี่ม้วน\" ทั้งบ้านเงียบ แล้วพ่อก็จองคิวหมอให้คุณ",
+              "en": "Two months have passed. You use the kitchen door, and even the dog has stopped barking. Last Sunday Dad asked at dinner: “How many years have you sold it? How many have you used?” Nobody spoke. Then he booked you an appointment."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "chill",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "one-roll",
+        "title": {
+          "th": "หนึ่งม้วน ส่งธรรมดา",
+          "en": "One Roll, Standard Delivery"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "สองเดือนผ่านไป พลทหารสมศักดิ์สั่งไหมจากร้านคุณเดือนละม้วน หมายเหตุเดือนนี้เขียนว่า \"ไม่เจ็บแล้ว จองคิวหมอไว้ให้คุณ วันอังคาร ห้ามหนี ฉันรู้ทุกทางออก\"",
+              "en": "Two months have passed. Private Somsak orders one roll a month from you. This month’s remarks: “Doesn’t hurt now. Have booked you in for Tuesday. Don’t run. I know every exit.”"
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "quiet",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "คุณขายไหมขัดฟันมาสามปี ม้วนละ 39 บาท ขายดีมาก วันนี้พ่อของแฟนจองคิวหมอฟันให้คุณ เป็นครั้งแรกในรอบหลายปี",
+              "en": "You have been selling floss for three years, at 39 baht a roll. It sells very well. Today your sweetheart’s dad has booked you in at the dentist’s. It is your first visit in years."
+            },
+            "stage": {
+              "mood": "clear",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "thirty-two",
+      "title": {
+        "th": "สามสิบสอง",
+        "en": "Thirty-Two"
+      },
+      "text": {
+        "th": "ป้าจุ๋มไปยืนข้างซ้าย ไม่มีใครพูดอะไร หมอเริ่มฮัม แม่ร้องตามเสียงแตกๆ ไมค์หน้าเคาน์เตอร์เปิดค้างอยู่ ทั้งห้างจึงได้ยินคนสองคนนับฟันไปจนถึงสามสิบเอ็ด แล้วเงียบ แล้วคนสองร้อยคนที่ฟู้ดคอร์ตก็ตะโกนพร้อมกัน",
+        "en": "Auntie Jum goes and stands on the left. Nobody says a word. The doctor hums, and her mother joins in with a cracked voice. The microphone at the desk is on, so all the mall hears two people count to thirty-one, and stop. Then two hundred voices shout the last number."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...แม่ ฟันกรามซี่นี้ หมอจำได้",
+            "en": "...Mum. I know that molar."
+          },
+          "who": "dr-pimpan",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dr-pimpan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกว้าง เห็นฟันทุกซี่ ครั้งแรกในรอบสองปีครึ่ง) มาทุกวันอังคารเลยลูก",
+            "en": "(smiles, with every tooth she has, for the first time in two and a half years) I’ve been here every Tuesday."
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-auntie-jum",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็ดตา ส่องไฟ) ...แม่ ใช้ไหมขัดฟันทุกคืนไหมคะ",
+            "en": "(wipes her eyes, and takes up the lamp) ...And do you floss every night, Mum?"
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bring-jum"]
+      },
+      "backdrop": "backdrop.nurse-room"
+    },
+    {
+      "id": "nine-sharp",
+      "title": {
+        "th": "สามทุ่มตรง",
+        "en": "Nine O’Clock Sharp"
+      },
+      "text": {
+        "th": "วันนั้นคุณใช้ไหมขัดฟันครั้งแรกในชีวิต ใช้เวลาสี่สิบนาที เลือดออกสิบเอ็ดซี่ ตั้งแต่นั้นมา ทุกคืนสามทุ่มตรง มือถือคุณดัง ปลายสายไม่พูดอะไร มีแค่เสียงฮัมเพลง คุณยืนข้างซ้ายของจอ นับไปด้วยกัน พอถึงสามสิบสอง คุณเป็นคนตะโกน",
+        "en": "That day you flossed for the first time in your life. It took forty minutes, and eleven teeth bled. Since then your phone rings every night at nine. Nobody speaks. There is only somebody humming. You stand on the left of the screen, and count along. The last number is yours to shout."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ในจอ ฟองเต็มปาก) อื้อ อิบ อ๊อง",
+            "en": "(on the screen, with foam round her mouth) Irty-oo."
+          },
+          "who": "dr-pimpan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาในจอ) พลทหาร! ขยับไปอีก! ฉันก็จะเข้าด้วย!",
+            "en": "(appears on the screen as well) Private! Move up! I’m joining in!"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดือนต่อมา วันที่เก้า น้ำผึ้งลงบัญชีว่า \"ไหมขัดฟัน หนึ่งกล่อง (หมดแล้ว)\" เธอวาดดาวไว้ข้างๆ",
+            "en": "On the ninth of the next month Nampueng wrote in her books: “Floss, one box (used up)”. She drew a star next to it."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["stand-left"]
+      },
+      "backdrop": "backdrop.nurse-room"
+    },
+    {
+      "id": "amnesty",
+      "title": {
+        "th": "นิรโทษกรรมทั้งห้าง",
+        "en": "The Great Amnesty"
+      },
+      "text": {
+        "th": "คุณพูดก่อน หมอพูดตาม เสียงสั่นทั้งคู่ แล้วหมอถามว่า \"ใครเคยโกหกหมอฟันบ้างคะ ยกมือ\" มือสี่ร้อยข้างยกขึ้น เพราะบางคนยกสองมือ หมอยกของตัวเองด้วย บ่ายนั้นคลินิกแจกใบรับรองว่า \"เคยโกหก หายแล้ว\" แถวยาวไปถึงลานจอดรถ",
+        "en": "You spoke first, and then the doctor, both with trembling voices. “Who here has ever lied to a dentist?” she asked. Four hundred hands went up; some used both. So did hers. That afternoon the clinic gave out certificates: “Used to lie. Better now.” The queue reached the car park."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คนดูสดสองแสนครับ ...ทุกคนพิมพ์คำเดียวกันหมดเลย \"ผมด้วย\"",
+            "en": "Two hundred thousand are watching. ...They’re all typing the same thing: “Me, too.”"
+          },
+          "who": "gossip-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "effects": [
+              {
+                "id": "comments",
+                "power": "strong"
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นใบรับรองใบที่หนึ่งให้หมอ) รอมาสองปีครึ่งค่ะ",
+            "en": "(hands the doctor certificate number one) I’ve waited two and a half years for this."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากท้ายแถว) เอ้า ป้าขอด้วยใบนึง! เรื่องแอร์!",
+            "en": "(from the end of the queue) I’ll have one, too! It’s about the air conditioning!"
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["go-public"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "face-of-floss",
+      "title": {
+        "th": "หน้าตาของไหมขัดฟัน",
+        "en": "The Face of Floss"
+      },
+      "text": {
+        "th": "คุณกลับขึ้นเวที เลือดออก น้ำตาไหล และไม่หยุดยิ้ม คลิปนั้นมีคนดูสิบเก้าล้าน เดือนต่อมาเหงือกคุณขึ้นป้ายบนทางด่วน สูงสิบสองเมตร ใต้ภาพเขียนว่า \"ก่อนใช้\" คุณขอดูภาพ \"หลังใช้\" เขาบอกว่ารอคุณอยู่",
+        "en": "You went back on stage, bleeding, weeping, and never once stopped smiling. Nineteen million people have seen it. A month later your gums were on a billboard over the expressway, twelve metres high. It says: “Before”. You asked to see “After”. They told you that they were waiting for it."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนตะเบ๊ะใต้ป้าย) สวยงามมาก พลทหาร เห็นตั้งแต่ด่านเก็บเงิน",
+            "en": "(salutes the billboard) Magnificent, Private. You can see it from the toll gate."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกค้าโทรมาถามว่าคุณยังมีชีวิตอยู่ไหมค่ะ",
+            "en": "People keep ringing up to ask if you’re still alive."
+          },
+          "who": "ally-nampueng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ข้อความ) เวทีวันนั้น ขอบคุณนะคะ นัดครั้งหน้าวันที่เก้า หมอมีเรื่องจะเล่า",
+            "en": "(a message) Thank you for that day. Your next appointment is on the ninth. There’s something I’d like to tell you."
+          },
+          "who": "dr-pimpan",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["be-the-face"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "very-good",
+      "title": {
+        "th": "ดีมากค่ะ",
+        "en": "Very Good"
+      },
+      "text": {
+        "th": "ในแฟ้มคุณเขียนว่า \"ใช้ทุกคืน\" ในแฟ้มหมอก็คงเขียนเหมือนกัน วันที่เก้าเดือนถัดมา ร้านคุณมีออเดอร์ใหม่ ไหมขัดฟันหนึ่งกล่อง กล่องที่สามสิบเอ็ด วันอังคาร ป้าจุ๋มขยับเก้าอี้ชิดผนัง วันนี้ไม่มีเสียงฮัม",
+        "en": "Your file says: “Every night”. Hers would say the same. On the ninth of the next month there is an order in your shop: one box of floss. It is number thirty-one. On Tuesday Auntie Jum moves her chair up to the wall. There is no humming today."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(แนบหูกับผนัง) ...เครื่องเสียหรือเปล่าหนู",
+            "en": "(her ear to the wall) ...Is the machine broken, dear?"
+          },
+          "who": "gossip-auntie-jum",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-auntie-jum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้เสียค่ะ หมอแค่เงียบไป",
+            "en": "No. She’s just gone quiet."
+          },
+          "who": "ally-nampueng",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มเขียนบนกล่องที่สามสิบเอ็ด ก่อนส่ง) \"งานนี้ใช้สองคน โทรมานะ\"",
+            "en": "(writes on box thirty-one, before sending it off) “This is a job for two. Ring me.”"
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.nurse-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไหมขัดฟัน",
+        "en": "floss"
+      },
+      {
+        "th": "เหงือก",
+        "en": "gums"
+      },
+      {
+        "th": "ทุกคืน",
+        "en": "every night"
+      },
+      {
+        "th": "สามสิบสอง",
+        "en": "thirty-two"
+      },
+      {
+        "th": "เพลง",
+        "en": "song"
+      },
+      {
+        "th": "กระจก",
+        "en": "mirror"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ฟันปลอม",
+        "en": "dentures"
+      },
+      {
+        "th": "จัดฟัน",
+        "en": "braces"
+      },
+      {
+        "th": "ยาสีฟัน",
+        "en": "toothpaste"
+      },
+      {
+        "th": "ประกันสังคม",
+        "en": "insurance"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "thirty-two": {
+      "th": "อ่านเนื้อเพลงข้างกระจก แล้วเปิดประตูให้คนที่ยังไม่ได้ร้อง",
+      "en": "Read the words beside the mirror, and open the door for whoever has not sung yet"
+    },
+    "nine-sharp": {
+      "th": "ไปยืนตรงที่ว่าง",
+      "en": "Stand where the empty space is"
+    },
+    "amnesty": {
+      "th": "พูดความจริงออกไมค์ แล้วให้หมอพูดด้วย",
+      "en": "Tell the truth into the microphone, and let the doctor do the same"
+    },
+    "face-of-floss": {
+      "th": "รับทั้งเวทีไว้คนเดียว",
+      "en": "Take the whole stage on your own"
+    },
+    "very-good": {
+      "th": "บางครั้งโกหกเพื่อให้สบายใจ ก็ไม่มีใครสบายใจ",
+      "en": "Sometimes a lie to spare everybody spares nobody"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-cinema-spoiler-tribunal",
+    "line": {
+      "th": "ฟันสะอาดแล้ว คุณให้รางวัลตัวเองด้วยหนังหนึ่งเรื่อง สิบนาทีต่อมาคุณเผลอพูดตอนจบออกมาดังๆ ไฟในโรงหนังสว่างขึ้น",
+      "en": "Your teeth are clean, and you treat yourself to a film. Ten minutes later you say the ending out loud. The lights go up in the cinema"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-nampueng",
+      "ask": {
+        "th": "ก่อนเข้าห้องตรวจฟัน หมอพิมพ์พรรณฝากถามว่าหกเดือนที่ผ่านมาใช้ไหมขัดฟันบ่อยแค่ไหน",
+        "en": "Before stepping into the dentist’s chair—how often did you floss these six months?"
+      },
+      "ideas": [
+        {
+          "th": "ขัดทุกเช้าเย็นไม่เคยเว้นสักวัน",
+          "en": "morning and night, never missed a day"
+        },
+        {
+          "th": "พกไหมขัดฟันติดกระเป๋าทุกมื้อ",
+          "en": "carry floss after every single meal"
+        },
+        {
+          "th": "เพิ่งหมดกล่องที่สามเมื่อคืนนี้เอง",
+          "en": "finished my third box just last night"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

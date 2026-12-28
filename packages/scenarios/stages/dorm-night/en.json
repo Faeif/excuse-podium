@@ -1,0 +1,56 @@
+{
+  "title": "The Dorm at Midnight",
+  "tagline": "Roommate drama and missing things",
+  "cast": {
+    "ton": {
+      "name": "Ton, the Owner",
+      "criterion": "Belief"
+    },
+    "jay": {
+      "name": "Jay, Dorm Detective",
+      "criterion": "Suspicion"
+    },
+    "somjeed": {
+      "name": "Somjeed, the Talking Cat",
+      "criterion": "Laughs"
+    }
+  },
+  "situations": {
+    "s1": "Caught at 2 a.m. eating the last piece of fried chicken from the fridge, with chili sauce still on your chin",
+    "s2": "3,500 baht is missing from the club fund, and a barbecue receipt just turned up under your bed",
+    "s3": "You borrowed your roommate's favourite shirt without asking and spilled a huge splash of mala soup on it",
+    "s4": "You cooked at 3 a.m., filled the room with smoke, and the fire alarm woke the whole dorm",
+    "s5": "A friend asked you to pick up an important parcel. You opened it to have a look and broke what was inside",
+    "s6": "Your roommate comes home to a room that looks like a storm hit it, after you promised to clean it",
+    "s7": "You used up your friend's expensive face cream and refilled the jar with water and body lotion!"
+  },
+  "words": {
+    "must": [
+      "the cat ate it",
+      "evaporated",
+      "for my health",
+      "protein",
+      "sponsor",
+      "helped wash it"
+    ],
+    "banned": ["hungry", "delicious", "sorry", "barbecue", "secretly", "broken"]
+  },
+  "twists": [
+    {
+      "id": "dorm-t1",
+      "text": "Somjeed the cat just dragged the evidence bag out from under your bed!"
+    },
+    {
+      "id": "dorm-t2",
+      "text": "The dorm landlady just knocked asking who ran out for a 2 a.m. food delivery"
+    },
+    {
+      "id": "dorm-t3",
+      "text": "Hallway CCTV caught someone wearing your exact mismatched slippers!"
+    },
+    {
+      "id": "dorm-t4",
+      "text": "A strong cloud of spicy sauce just wafted out of the hoodie you tried to hide"
+    }
+  ]
+}

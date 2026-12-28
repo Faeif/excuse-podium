@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "s04-ceo-massage-chair-nap",
+    "episodeNumber": 31,
+    "seasonId": "s04-office-startup",
+    "flagship": true,
+    "titleTh": "เก้าอี้นวดท่านประธาน: หลับลึกห้องผู้บริหาร",
+    "titleEn": "The Chairman's Massage Chair: Deep Sleep in the CEO Suite",
+    "hookTh": "แค่จะเอาเอกสารไปวางให้ท่านประธาน แต่เก้าอี้นวดหมื่นห้ามันเรียกชื่อคุณ ตื่นมาอีกทีท่านยืนจ้องอยู่ปลายเท้าพร้อมแก้วกาแฟ",
+    "hookEn": "You only came to drop off a file, but the CEO's luxury massage chair called your name. You wake up with the CEO standing at your feet, coffee in hand.",
+    "tropeInspirationTh": "ซีรีส์ออฟฟิศพนักงานตัวเล็กเผลอทำเรื่องใหญ่ต่อหน้าประธาน",
+    "tropeInspirationEn": "Office drama where the lowly employee blunders in front of the big boss",
+    "difficulty": 3,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.ceo-office",
+    "secondaryBackdropId": "backdrop.company-meeting-room",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเมตตาท่านประธาน",
+      "primaryLabelEn": "Chairman's Mercy",
+      "secondaryLabelTh": "ข่าวลือทั้งตึก",
+      "secondaryLabelEn": "Office Rumor Heat",
+      "startPrimary": 40,
+      "startSecondary": 35,
+      "initialStatusTh": "ท่านประธานยืนถือกาแฟเงียบกริบปลายเท้าคุณ",
+      "initialStatusEn": "The CEO stands silently at your feet with coffee"
+    },
+    "cast": [
+      {
+        "id": "chairman-wiwat",
+        "role": "lead",
+        "nameTh": "ท่านประธานวิวัฒน์",
+        "nameEn": "Chairman Wiwat",
+        "titleTh": "ประธานกรรมการบริหาร บริษัทเมฆาโฮลดิ้ง",
+        "titleEn": "CEO of Mekha Holdings",
+        "assetId": "character.chairman",
+        "personalityTh": "นิ่ง สุขุม ไม่เคยขึ้นเสียง แต่ความเงียบของท่านทำให้ผู้จัดการฝ่ายขายเคยลาออกมาแล้วสามคน",
+        "personalityEn": "Calm and composed, never raises his voice, yet his silences have made three sales managers resign",
+        "speechStyleTh": "พูดช้า ประโยคสั้น ชอบถามคำถามที่ไม่มีคำตอบถูก แล้วจิบกาแฟรอ",
+        "speechStyleEn": "Speaks slowly in short sentences, asks questions with no right answer, then sips coffee and waits",
+        "catchphraseTh": "ผมไม่ได้โกรธนะ ผมแค่อยากเข้าใจ",
+        "catchphraseEn": "I'm not angry. I just want to understand.",
+        "relationshipTh": "เจ้าของเก้าอี้นวดและเจ้าของเงินเดือนคุณ",
+        "relationshipEn": "Owner of the chair and of your salary",
+        "secretTipTh": "ท่านปวดหลังเรื้อรังและแอบอยากรู้ว่าเก้าอี้ตัวนี้คุ้มไหม ถ้าแถเป็นรีวิวสุขภาพหลังจะได้ใจท่าน",
+        "secretTipEn": "He has chronic back pain and secretly wonders if the chair was worth it; frame your nap as an ergonomic review",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-poon",
+        "role": "ally",
+        "nameTh": "ปูน ฝ่ายไอที",
+        "nameEn": "Poon from IT",
+        "titleTh": "ไอทีซัพพอร์ตผู้รู้รหัสผ่านทุกเครื่อง",
+        "titleEn": "IT Support Who Knows Every Password",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "ง่วงตลอดกาล แต่ไหวพริบไวมากเวลาต้องกู้สถานการณ์ เคยรีสตาร์ทเซิร์ฟเวอร์ทั้งที่หลับตา",
+        "personalityEn": "Permanently drowsy but razor-quick in a crisis; once restarted a server with his eyes closed",
+        "speechStyleTh": "พูดเสียงเบาเนิบๆ ใช้ศัพท์ไอทีมั่วๆ ให้ฟังดูน่าเชื่อ เช่น อัปเดตเฟิร์มแวร์หลัง",
+        "speechStyleEn": "Murmurs lazily and throws around fake IT jargon like 'spinal firmware update' to sound credible",
+        "catchphraseTh": "เดี๋ยวผมรีบูตให้ครับ ทั้งเครื่องทั้งสถานการณ์",
+        "catchphraseEn": "I'll reboot it for you. The machine and the situation.",
+        "relationshipTh": "เพื่อนร่วมก๊วนงีบห้องเซิร์ฟเวอร์",
+        "relationshipEn": "Your server-room napping buddy",
+        "secretTipTh": "ให้ปูนอ้างว่าเก้าอี้นวดต้องมีคนนั่งทดสอบหลังอัปเดตซอฟต์แวร์ เขาพร้อมเล่นตามเต็มที่",
+        "secretTipEn": "Have Poon claim the chair needed a human test after a software update; he will play along fully",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-nok",
+        "role": "gossip",
+        "nameTh": "พี่นก เลขาฯ",
+        "nameEn": "Nok the Secretary",
+        "titleTh": "เลขาฯ หน้าห้องผู้ส่งข่าวไวกว่าอีเมล",
+        "titleEn": "Front-Desk Secretary Faster Than Email",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "ยิ้มหวานตลอดเวลา จำได้ว่าใครเข้าออกห้องประธานกี่โมง และเล่าต่อให้ทั้งตึกฟังก่อนพักเที่ยง",
+        "personalityEn": "Always sweetly smiling, logs who enters the CEO suite and when, and briefs the whole building before lunch",
+        "speechStyleTh": "ลงท้ายค่าาาลากเสียง ชอบเปิดประโยคว่า ไม่ได้อยากเล่านะ แต่ว่า...",
+        "speechStyleEn": "Drags out her polite endings and always opens with 'I'm not one to gossip, but...'",
+        "catchphraseTh": "พี่ไม่ได้พูดนะคะ พี่แค่เห็นค่าาา",
+        "catchphraseEn": "I didn't say anything, darling. I just saw it.",
+        "relationshipTh": "คนเปิดประตูให้คุณเข้าห้องประธาน",
+        "relationshipEn": "The one who let you into the CEO suite",
+        "secretTipTh": "พี่นกกลัวโดนถามว่าทำไมปล่อยคุณเข้าห้องคนเดียว ถ้าดึงเธอมาร่วมรับผิดชอบเธอจะช่วยเงียบ",
+        "secretTipEn": "Nok fears being asked why she let you in alone; make her complicit and she will keep quiet",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "การประชุมบอร์ดถูกย้ายมาห้องประชุมใหญ่ด่วน และนาฬิกาอัจฉริยะของท่านประธานบันทึกเสียงกรนของคุณ 40 นาที เปิดลำโพงกลางที่ประชุมโดยไม่ตั้งใจ",
+    "plotTwistEn": "The board meeting moves to the main conference room, and the CEO's smartwatch accidentally plays your 40-minute snore recording through the speakers.",
+    "carryOverItemTh": "รีโมตเก้าอี้นวดโหมดหลับลึก",
+    "carryOverItemEn": "Massage Chair Remote on Deep Sleep Mode",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.ceo-office",
+        "locationHeaderTh": "ห้องท่านประธาน ชั้น 32 บ่ายสามโมง",
+        "locationHeaderEn": "CEO Suite, 32nd Floor, 3 PM",
+        "narrationTh": "ไฟห้องสลัว เก้าอี้นวดหนังสีครีมยังสั่นเบาๆ ในโหมดหลับลึก คุณลืมตาขึ้นมาเห็นรองเท้าหนังขัดเงาคู่หนึ่ง ไล่สายตาขึ้นไปเจอท่านประธานวิวัฒน์ถือแก้วกาแฟ มองคุณเหมือนมองกราฟยอดขายที่ตกสามไตรมาสติด",
+        "narrationEn": "The lights are dim. The cream leather massage chair still hums in deep-sleep mode. You open your eyes to polished leather shoes, then look up at Chairman Wiwat holding a coffee, staring at you like a sales chart that dropped three quarters in a row.",
+        "leadLineTh": "สวัสดีครับ... นอนสบายไหม ผมไม่ได้โกรธนะ ผมแค่อยากเข้าใจว่าทำไมแฟ้มงบประมาณถึงอยู่บนพื้น แต่คุณอยู่บนเก้าอี้ผม",
+        "leadLineEn": "Good afternoon... Comfortable? I'm not angry. I just want to understand why the budget file is on the floor while you are in my chair.",
+        "choices": [
+          {
+            "id": "c1-review",
+            "labelTh": "บอกว่ากำลังทดสอบเก้าอี้ให้ฝ่ายสวัสดิการว่าคุ้มซื้อให้พนักงานไหม",
+            "labelEn": "Say you were testing the chair for HR to see if staff should get one",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-faint",
+            "labelTh": "ทำทีเวียนหัวว่าน้ำตาลตกเพราะทำงานข้ามคืนจนเป็นลม",
+            "labelEn": "Act dizzy and claim you fainted from low blood sugar after an all-nighter",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-meditate",
+            "labelTh": "อ้างว่ากำลังทำสมาธิแบบซีอีโอซิลิคอนวัลเลย์เพื่อคิดแผนธุรกิจ",
+            "labelEn": "Claim you were doing Silicon Valley CEO meditation to plan strategy",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.ceo-office",
+        "locationHeaderTh": "หน้าห้องประธาน ฝ่ายเลขาฯ",
+        "locationHeaderEn": "Outside the CEO Suite, Secretary Desk",
+        "narrationTh": "พี่นกแอร์โผล่หน้าเข้ามาพร้อมรอยยิ้มหวานเกินจำเป็น มือถือของเธอเปิดกลุ่มไลน์ฝ่ายบริหารค้างไว้ ปูนจากฝ่ายไอทีเดินตามมาแบบงัวเงีย หอบสายแลนพันคอเหมือนพวงมาลัย",
+        "narrationEn": "Nok peeks in with an unnecessarily sweet smile, the executive LINE group open on her phone. Poon from IT shuffles in behind her, half asleep, a LAN cable draped around his neck like a garland.",
+        "leadLineTh": "คุณนกบอกผมว่าคุณเข้ามาตั้งแต่บ่ายโมงห้านาที ตอนนี้บ่ายสาม สองชั่วโมงนี่ทดสอบอะไรครับ หลังหรือความอดทนผม",
+        "leadLineEn": "Nok tells me you came in at 1:05. It is now 3 PM. What exactly were you testing for two hours? The chair, or my patience?",
+        "choices": [
+          {
+            "id": "c2-it",
+            "labelTh": "ส่งซิกให้ปูนอ้างว่าเก้าอี้ต้องทดสอบหลังอัปเดตเฟิร์มแวร์",
+            "labelEn": "Signal Poon to say the chair needed a test after a firmware update",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-nok",
+            "labelTh": "ลากพี่นกเข้ามาว่าเธอเป็นคนแนะนำให้ลองนั่งเอง",
+            "labelEn": "Drag Nok in by saying she suggested you try the chair",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ บอร์ดบริหาร",
+        "locationHeaderEn": "Main Conference Room, Board Meeting",
+        "narrationTh": "พล็อตทวิสต์! บอร์ดย้ายประชุมด่วนมาห้องใหญ่ ท่านประธานกดนาฬิกาเพื่อเปิดสไลด์ แต่ลำโพงกลางห้องกลับดังเสียงกรนครืดคราดยาวสี่สิบนาที กรรมการทุกคนหันมามองคุณที่ยืนถือแฟ้มอยู่หลังห้อง",
+        "narrationEn": "Plot twist! The board relocates to the main room. The CEO taps his watch to start the slides, but the ceiling speakers blast forty minutes of thunderous snoring. Every director turns to you, holding the file at the back.",
+        "leadLineTh": "เสียงนี้... นาฬิกาผมบันทึกการนอนในห้องผมไว้ครับ ผมอยากให้คุณอธิบายให้กรรมการฟัง ว่ามันคืออะไร",
+        "leadLineEn": "This sound... my watch logged the sleep in my office. I would like you to explain to the board what this is.",
+        "choices": [
+          {
+            "id": "c3-data",
+            "labelTh": "ประกาศว่านี่คือข้อมูลวิจัยการนอนของพนักงานที่คุณเก็บมาเสนอบอร์ด",
+            "labelEn": "Announce it is employee sleep research data you prepared for the board",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-ai",
+            "labelTh": "บอกว่าเป็นเสียงทดสอบระบบสั่งงานด้วยเสียงที่ฝ่ายไอทียังจูนไม่เสร็จ",
+            "labelEn": "Say it is a voice-command system test that IT has not finished tuning",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-honest",
+            "labelTh": "ยอมรับครึ่งเดียวว่าเผลอหลับเพราะเก้าอี้ดีจนอยากให้ทุกคนได้นั่ง",
+            "labelEn": "Half-confess you dozed because the chair is so good everyone deserves one",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ ช่วงลงมติ",
+        "locationHeaderEn": "Main Conference Room, Time to Vote",
+        "narrationTh": "กรรมการหญิงอาวุโสหัวเราะคิกจนต้องเอาแฟ้มบังหน้า อีกคนจดอะไรบางอย่างลงสมุดอย่างจริงจัง พี่นกแอร์พิมพ์ไลน์รัวจนเล็บกระทบจอดังแต๊กๆ ปูนแอบยกนิ้วโป้งจากมุมห้อง",
+        "narrationEn": "A senior director giggles behind her folder. Another writes something down very seriously. Nok types so fast her nails clack on the screen, and Poon flashes a thumbs-up from the corner.",
+        "leadLineTh": "กรรมการบางท่านอยากรู้ราคาเก้าอี้ บางท่านอยากรู้ชื่อคุณ คุณมีหนึ่งประโยคก่อนผมจะตัดสินใจว่าจะจำคุณแบบไหน",
+        "leadLineEn": "Some directors want the chair's price. Others want your name. You have one sentence before I decide how to remember you.",
+        "choices": [
+          {
+            "id": "c4-policy",
+            "labelTh": "เสนอนโยบายงีบยี่สิบนาทีเพิ่มประสิทธิภาพงาน แล้วขอเป็นหัวหน้าโครงการ",
+            "labelEn": "Pitch a 20-minute power-nap policy and volunteer to lead it",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-sorry",
+            "labelTh": "ไหว้ขอโทษท่านประธานแล้วสัญญาว่าจะนวดหลังให้ท่านแทนเก้าอี้",
+            "labelEn": "Bow in apology and offer to massage his back yourself instead",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "บทสรุปห้องประชุมบอร์ด",
+        "locationHeaderEn": "Boardroom Verdict",
+        "narrationTh": "ห้องเงียบลงจนได้ยินเสียงแอร์ ท่านประธานวางแก้วกาแฟลงช้าๆ ชะตากรรมของคุณในบริษัทนี้แขวนอยู่กับคำแถที่เพิ่งพูดออกไป",
+        "narrationEn": "The room goes quiet enough to hear the air conditioning. The CEO sets down his coffee slowly. Your future here hangs on the excuse you just made.",
+        "leadLineTh": "ผมตัดสินใจแล้วครับ... เรื่องของคุณ ผมจะจัดการแบบนี้",
+        "leadLineEn": "I have decided... Here is how I will handle you.",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ทูตสุขภาพหลังประจำองค์กร",
+        "titleEn": "Corporate Back-Health Ambassador",
+        "epilogueTh": "บอร์ดอนุมัติงบซื้อเก้าอี้นวดให้ทุกชั้น ท่านประธานแต่งตั้งคุณเป็นหัวหน้าโครงการพักผ่อนอย่างมีประสิทธิภาพ พร้อมสิทธิ์งีบในห้องท่านสัปดาห์ละครั้ง",
+        "epilogueEn": "The board approves massage chairs for every floor. The CEO appoints you head of the Productive Rest Program, with permission to nap in his office once a week.",
+        "badgeTh": "หัวหน้าฝ่ายงีบ",
+        "badgeEn": "Chief Nap Officer",
+        "secret": false,
+        "unlockHintTh": "รักษาความเมตตาท่านประธานให้สูงด้วยข้ออ้างที่เป็นประโยชน์ต่อบริษัท",
+        "unlockHintEn": "Keep Chairman's Mercy high with excuses that benefit the company"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตำนานเสียงกรนชั้น 32",
+        "titleEn": "Legend of the 32nd-Floor Snore",
+        "epilogueTh": "ไม่มีใครเชื่อเรื่องวิจัยสักคน แต่คลิปเสียงกรนถูกตัดเป็นริงโทนประจำบริษัท คุณรอดเพราะดังเกินกว่าจะไล่ออก",
+        "epilogueEn": "Nobody believes the research story, but your snore becomes the company's official ringtone. You survive because you are too famous to fire.",
+        "badgeTh": "ริงโทนมีชีวิต",
+        "badgeEn": "Living Ringtone",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ข่าวลือทั้งตึกพุ่งสูงแม้ท่านประธานจะยังไม่เชื่อ",
+        "unlockHintEn": "Let Office Rumor Heat soar even while the Chairman stays unconvinced"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ตื่นมาเจอซองขาว",
+        "titleEn": "Woke Up to a Resignation Letter",
+        "epilogueTh": "ปูนเผลอพูดว่าห้องเซิร์ฟเวอร์ก็มีที่นอนนะ ทั้งห้องหันไปมอง ท่านประธานยิ้มบางๆ แล้วยื่นซองขาวให้คุณกับปูนคนละซอง",
+        "epilogueEn": "Poon blurts out that the server room has a bed too. Everyone turns. The CEO smiles faintly and hands you and Poon one white envelope each.",
+        "badgeTh": "หลับยาวไม่ต้องตื่น",
+        "badgeEn": "Permanent Day Off",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งความเมตตาและข่าวลือดิ่งลงพร้อมกัน",
+        "unlockHintEn": "Let both Chairman's Mercy and Rumor Heat collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่หูเก้าอี้นวดท่านประธาน",
+        "titleEn": "The Chairman's Massage Buddy",
+        "epilogueTh": "ท่านประธานสารภาพกลางบอร์ดว่าตัวเองก็แอบหลับบนเก้าอี้ตัวนี้ทุกบ่าย นาฬิกาบันทึกเสียงกรนสองคนสลับกัน ตั้งแต่วันนั้นคุณได้นัดงีบคู่กับท่านทุกวันศุกร์",
+        "epilogueEn": "The CEO confesses to the board that he also naps in that chair every afternoon; the watch recorded two snorers taking turns. Since then you share a Friday nap slot with him.",
+        "badgeTh": "เพื่อนงีบระดับบอร์ด",
+        "badgeEn": "Board-Level Nap Buddy",
+        "secret": true,
+        "unlockHintTh": "ยอมรับว่าเก้าอี้ดีจนอยากให้ทุกคนได้นั่ง แล้วชวนท่านประธานคุยเรื่องปวดหลัง",
+        "unlockHintEn": "Admit the chair is too good not to share, then ask the CEO about his back pain"
+      }
+    ],
+    "situationsTh": [
+      "เก้าอี้นวดยังสั่นโหมดหลับลึกตอนท่านประธานเดินเข้าห้อง",
+      "แฟ้มงบประมาณไตรมาสสี่หล่นกระจายอยู่บนพรมห้องผู้บริหาร",
+      "พี่นกแอร์ส่งรูปคุณนอนอ้าปากเข้ากลุ่มไลน์ผู้บริหารไปแล้ว",
+      "นาฬิกาท่านประธานเปิดเสียงกรนของคุณกลางที่ประชุมบอร์ด"
+    ],
+    "situationsEn": [
+      "The massage chair is still on deep-sleep mode when the CEO walks in",
+      "The Q4 budget file is scattered across the executive carpet",
+      "Nok already posted a photo of you sleeping open-mouthed to the executive LINE group",
+      "The CEO's watch plays your snoring in the middle of the board meeting"
+    ],
+    "words": {
+      "must": ["เก้าอี้นวด", "ประสิทธิภาพ", "สุขภาพหลัง", "งบประมาณ", "บอร์ด"],
+      "banned": ["หลับ", "ง่วง", "นอน", "ขี้เกียจ", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "If the player claims a medical faint, the CEO calmly calls the company nurse; make the nurse ask why the chair is set to 'deep sleep'.",
+      "The CEO secretly naps in the same chair daily; any excuse about back pain or chair quality softens him noticeably.",
+      "Nok only spreads the story if she feels blamed; making her complicit early lowers Rumor Heat."
+    ]
+  },
+  {
+    "id": "s04-shark-pitch-ai-intern",
+    "episodeNumber": 32,
+    "seasonId": "s04-office-startup",
+    "flagship": true,
+    "titleTh": "ฉลามแตกตื่น: แอป AI ที่มีคนพิมพ์อยู่ข้างหลัง",
+    "titleEn": "Shark Panic: The AI App With a Human Typing Behind It",
+    "hookTh": "พิตช์สดออกทีวีหาเงินสิบล้าน แอปแชตบอท AI ของคุณตอบเก่งมาก จนจอแบ็กสเตจหลุดภาพเด็กฝึกงานนั่งพิมพ์คำตอบเองทุกข้อความ",
+    "hookEn": "Pitching live on TV for ten million baht, your 'AI chatbot' answers brilliantly, until a backstage feed shows your intern typing every reply by hand.",
+    "tropeInspirationTh": "รายการเรียลลิตี้ผู้ประกอบการพิตช์ขอทุนกับนักลงทุนสายโหด",
+    "tropeInspirationEn": "Reality TV entrepreneur pitch show with ruthless investors",
+    "difficulty": 4,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.startup-stage",
+    "secondaryBackdropId": "backdrop.news-studio",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อมั่นนักลงทุน",
+      "primaryLabelEn": "Investor Confidence",
+      "secondaryLabelTh": "กระแสโซเชียล",
+      "secondaryLabelEn": "Social Buzz",
+      "startPrimary": 50,
+      "startSecondary": 40,
+      "initialStatusTh": "นักลงทุนสามคนจ้องจอแชตบอทแบบไม่กะพริบ",
+      "initialStatusEn": "Three investors stare at the chatbot screen unblinking"
+    },
+    "cast": [
+      {
+        "id": "vc-thanya",
+        "role": "lead",
+        "nameTh": "คุณธัญญ่า ทุนหนา",
+        "nameEn": "Thanya Deep-Pockets",
+        "titleTh": "นักลงทุนร่วมทุนเจ้าของเงินสิบล้าน",
+        "titleEn": "Venture Capitalist Holding the Ten Million",
+        "assetId": "cast.office-meeting.vip-client.neutral",
+        "personalityTh": "ฉลาด เย็นชา ชอบตัวเลขมากกว่าคน แต่แพ้สตาร์ทอัปที่กล้าพลิกเกมต่อหน้ากล้อง",
+        "personalityEn": "Sharp and icy, prefers numbers over people, but melts for founders who boldly flip the game on camera",
+        "speechStyleTh": "พูดภาษาอังกฤษปนไทยแบบนักลงทุน ชอบถามว่า เบิร์นเรตเท่าไหร่ แล้วเคาะปากกาสามที",
+        "speechStyleEn": "Mixes English business jargon into Thai, always asks about burn rate and taps her pen three times",
+        "catchphraseTh": "สตอรี่ดีมาก แต่ฉันลงทุนในตัวเลข ไม่ใช่นิยาย",
+        "catchphraseEn": "Lovely story. But I invest in numbers, not fiction.",
+        "relationshipTh": "นักลงทุนที่คุณต้องพิชิตให้ได้",
+        "relationshipEn": "The investor you must win over",
+        "secretTipTh": "ธัญญ่าเคยลงทุนในสตาร์ทอัปที่ใช้คนทำงานแทนระบบช่วงแรก ถ้าแถว่าเป็นกลยุทธ์ทดสอบตลาดเธอจะเข้าใจ",
+        "secretTipEn": "Thanya once backed a startup that used humans before automating; frame it as a market-validation strategy",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-gap",
+        "role": "ally",
+        "nameTh": "แก๊ป เด็กฝึกงาน",
+        "nameEn": "Gap the Intern",
+        "titleTh": "เด็กฝึกงานผู้เป็นปัญญาประดิษฐ์ตัวจริง",
+        "titleEn": "Intern Who Is the Actual AI",
+        "assetId": "cast.dorm-night.jay.neutral",
+        "personalityTh": "พิมพ์เร็วนาทีละร้อยยี่สิบคำ ซื่อจนน่าตกใจ เชื่อจริงๆ ว่าตัวเองคือฟีเจอร์เบต้า",
+        "personalityEn": "Types 120 words a minute and is shockingly earnest; truly believes he is a beta feature",
+        "speechStyleTh": "พูดเหมือนบอทตอบแชต สุภาพเกินเหตุ ลงท้ายทุกประโยคด้วย มีอะไรให้ช่วยอีกไหมครับ",
+        "speechStyleEn": "Talks like a chatbot, overly polite, ends every sentence with 'Is there anything else I can help with?'",
+        "catchphraseTh": "ระบบกำลังประมวลผลครับ ขอเวลาผมกินข้าวแป๊บ",
+        "catchphraseEn": "The system is processing. Please allow me to finish my lunch.",
+        "relationshipTh": "เด็กฝึกงานที่คุณจ่ายค่าข้าวแทนค่าเซิร์ฟเวอร์",
+        "relationshipEn": "Intern you pay in meals instead of server costs",
+        "secretTipTh": "ถ้าให้แก๊ปพูดผ่านไมค์ว่าเขาคือโมเดลมนุษย์รุ่นทดลอง เขาจะเล่นบทบอทได้เนียนจนคนดูเชื่อ",
+        "secretTipEn": "Let Gap announce himself as an experimental human-in-the-loop model; his bot act is eerily convincing",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-legal",
+        "role": "gossip",
+        "nameTh": "ทนายเพชร",
+        "nameEn": "Phet the Lawyer",
+        "titleTh": "ที่ปรึกษากฎหมายประจำรายการ",
+        "titleEn": "The Show's Legal Advisor",
+        "assetId": "character.shark-vc",
+        "personalityTh": "จับผิดทุกตัวอักษรในสัญญา ชอบโพสต์ทวีตวิจารณ์ผู้เข้าแข่งขันทันทีที่ออกอากาศจบ",
+        "personalityEn": "Scrutinizes every letter of every contract and live-posts critiques of contestants the moment the show ends",
+        "speechStyleTh": "พูดเป็นข้อๆ ขึ้นต้นด้วย ข้อหนึ่ง ข้อสอง เสมอ ชอบยกกฎหมายคุ้มครองผู้บริโภคมาขู่",
+        "speechStyleEn": "Speaks in numbered points and loves quoting consumer protection law as a threat",
+        "catchphraseTh": "ข้อหนึ่ง นี่คือการโฆษณาเกินจริง ข้อสอง ผมจดไว้แล้ว",
+        "catchphraseEn": "Point one: false advertising. Point two: I have written it down.",
+        "relationshipTh": "ผู้ตรวจสอบที่อยากให้คุณตกรอบ",
+        "relationshipEn": "Auditor who wants you eliminated",
+        "secretTipTh": "ทนายเพชรอ่อนตรงที่สัญญาของรายการเองก็มีช่องโหว่ ถ้าถามกลับเรื่องเงื่อนไขพิตช์เขาจะชะงัก",
+        "secretTipEn": "Phet's weak spot: the show's own contract has loopholes; ask him about the pitch rules and he will stall",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "รายการข่าวช่องใหญ่ตัดเข้ามาถ่ายทอดสดทันทีเพราะแฮชแท็กติดเทรนด์ คุณถูกพาไปนั่งโต๊ะข่าวให้สัมภาษณ์สดว่า AI ของคุณคือคนหรือเครื่อง",
+    "plotTwistEn": "A major news channel cuts in live because the hashtag is trending, and you are seated at the news desk to explain on air whether your AI is a human or a machine.",
+    "carryOverItemTh": "คีย์บอร์ดกลไกที่ปุ่ม Enter สึก",
+    "carryOverItemEn": "Mechanical Keyboard with a Worn-Out Enter Key",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.startup-stage",
+        "locationHeaderTh": "เวทีพิตช์สตาร์ทอัป ถ่ายทอดสด",
+        "locationHeaderEn": "Startup Pitch Stage, Live Broadcast",
+        "narrationTh": "ไฟสปอตไลต์ร้อนจนเหงื่อซึมคอเสื้อ จอใหญ่โชว์แชตบอท 'น้องปัญญา' ตอบคำถามนักลงทุนได้ฉะฉานเป็นกลอน ทุกอย่างกำลังไปได้สวย จนจอมอนิเตอร์แบ็กสเตจถูกสลับขึ้นจอใหญ่ เห็นแก๊ปนั่งพิมพ์รัวพร้อมข้าวกะเพราข้างคีย์บอร์ด",
+        "narrationEn": "The spotlights are hot enough to soak your collar. The big screen shows your chatbot answering investors in perfect rhyme. All is well, until the backstage monitor gets switched onto the main screen, revealing Gap typing furiously beside a plate of basil chicken.",
+        "leadLineTh": "อืม... น่าสนใจ แชตบอทของคุณกินกะเพราไข่ดาวด้วยเหรอ ช่วยอธิบายเบิร์นเรตของข้าวกล่องหน่อยได้ไหม",
+        "leadLineEn": "Hmm... interesting. Your chatbot eats basil chicken with a fried egg? Would you explain the burn rate on those lunch boxes?",
+        "choices": [
+          {
+            "id": "c1-hybrid",
+            "labelTh": "ประกาศว่านี่คือระบบไฮบริดมนุษย์ร่วม AI ที่ล้ำกว่าบอททั่วไป",
+            "labelEn": "Announce it is a hybrid human-AI system more advanced than normal bots",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-training",
+            "labelTh": "บอกว่าแก๊ปกำลังสอนโมเดลแบบเรียลไทม์ ภาพที่เห็นคือช่วงเทรนนิ่ง",
+            "labelEn": "Say Gap is training the model in real time and this is the training phase",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-prank",
+            "labelTh": "หัวเราะแล้วบอกว่าเป็นมุกเปิดตัวที่ตั้งใจให้คนดูเซอร์ไพรส์",
+            "labelEn": "Laugh and claim it was a planned opening gag to surprise viewers",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.startup-stage",
+        "locationHeaderTh": "เวทีพิตช์ ช่วงซักค้าน",
+        "locationHeaderEn": "Pitch Stage, Cross-Examination",
+        "narrationTh": "ทนายเพชรลุกขึ้นพร้อมกระดาษโน้ต ขีดเส้นใต้คำว่าปัญญาประดิษฐ์ในสไลด์ของคุณสามเส้น แก๊ปที่หลังเวทียังพิมพ์ต่อไม่หยุดเพราะไม่มีใครบอกให้หยุด จอใหญ่ขึ้นข้อความว่า ขอบคุณที่ใช้บริการครับ",
+        "narrationEn": "Lawyer Phet stands with his notes, having underlined 'artificial intelligence' on your slide three times. Backstage, Gap keeps typing because nobody told him to stop. The big screen displays: Thank you for using our service.",
+        "leadLineTh": "ข้อหนึ่ง สไลด์คุณเขียนว่าระบบอัตโนมัติร้อยเปอร์เซ็นต์ ข้อสอง ผมเห็นคนกินข้าว ข้อสาม คุณจะแก้ตัวว่าอะไร",
+        "leadLineEn": "Point one: your slide says one hundred percent automated. Point two: I see a man eating rice. Point three: what is your excuse?",
+        "choices": [
+          {
+            "id": "c2-gapbot",
+            "labelTh": "ให้แก๊ปพูดผ่านไมค์ว่าเขาคือโมเดลมนุษย์รุ่นทดลอง",
+            "labelEn": "Let Gap announce over the mic that he is an experimental human model",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-contract",
+            "labelTh": "ถามทนายกลับว่ากติการายการห้ามใช้คนช่วยตรงไหน",
+            "labelEn": "Ask the lawyer which show rule forbids human assistance",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "สตูดิโอข่าวถ่ายทอดสดทั่วประเทศ",
+        "locationHeaderEn": "National Live News Studio",
+        "narrationTh": "พล็อตทวิสต์! แฮชแท็ก #AIกินกะเพรา ติดเทรนด์อันดับหนึ่ง ช่องข่าวใหญ่ตัดเข้ารายการสด คุณถูกพาเดินผ่านทางเชื่อมไปนั่งโต๊ะข่าว ไฟแดง ON AIR สว่างวาบ คุณธัญญ่าตามมานั่งเป็นแขกรับเชิญพร้อมปากกาในมือ",
+        "narrationEn": "Plot twist! #AIEatsBasil trends number one and a major news channel breaks in live. You are marched across the skybridge to the news desk. The red ON AIR light flashes, and Thanya follows as guest commentator, pen in hand.",
+        "leadLineTh": "ตอนนี้คนทั้งประเทศกำลังดูอยู่นะ ฉันให้โอกาสอีกครั้ง บอกคนดูว่าบริษัทคุณขายอะไรกันแน่ คนหรือเครื่อง",
+        "leadLineEn": "The whole country is watching now. I am giving you one more chance. Tell them what your company actually sells: people, or machines?",
+        "choices": [
+          {
+            "id": "c3-validate",
+            "labelTh": "อธิบายว่านี่คือการทดสอบตลาดก่อนสร้างระบบจริงแบบที่สตาร์ทอัปเก่งๆ ทำ",
+            "labelEn": "Explain it is market validation before building the real system",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-jobs",
+            "labelTh": "พลิกเป็นแคมเปญว่าแอปนี้สร้างงานให้คน ไม่ได้แย่งงานคน",
+            "labelEn": "Spin it as a campaign: this app creates human jobs instead of taking them",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-live",
+            "labelTh": "ท้าคนดูให้แชตเข้ามาสดๆ แล้วให้แก๊ปตอบโชว์ความเร็วออกอากาศ",
+            "labelEn": "Dare viewers to message live and let Gap answer on air to show his speed",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "โต๊ะข่าว ช่วงโทรศัพท์จากผู้ชม",
+        "locationHeaderEn": "News Desk, Viewer Call-In Segment",
+        "narrationTh": "สายผู้ชมโทรเข้ามาไม่หยุด ครึ่งหนึ่งอยากจ้างแก๊ป อีกครึ่งอยากฟ้องคุณ ทนายเพชรพิมพ์ทวีตรัวอยู่ข้างกล้องสาม แก๊ปโผล่หน้าเข้ามาในเฟรมแล้วถามว่ามีอะไรให้ช่วยอีกไหมครับ",
+        "narrationEn": "Viewer calls flood in: half want to hire Gap, half want to sue you. Phet live-tweets beside Camera Three. Gap pokes his head into frame asking if there is anything else he can help with.",
+        "leadLineTh": "เวลาเหลือสามสิบวินาทีก่อนตัดโฆษณา ฉันจะเซ็นเช็คหรือฉีกมันทิ้ง ขึ้นอยู่กับประโยคต่อไปของคุณ",
+        "leadLineEn": "Thirty seconds before the commercial break. Whether I sign this check or tear it up depends on your next sentence.",
+        "choices": [
+          {
+            "id": "c4-equity",
+            "labelTh": "เสนอหุ้นให้แก๊ปต่อหน้ากล้องในฐานะผู้ร่วมก่อตั้งฝ่าย AI",
+            "labelEn": "Offer Gap equity on camera as co-founder of the AI division",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-roadmap",
+            "labelTh": "กางแผนว่าเงินสิบล้านจะใช้สร้างระบบจริงภายในหกเดือน",
+            "labelEn": "Lay out how the ten million builds the real system within six months",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "บทสรุปสตูดิโอข่าว",
+        "locationHeaderEn": "News Studio Verdict",
+        "narrationTh": "ไฟ ON AIR ยังสว่าง กล้องซูมเข้าหน้าคุณธัญญ่าที่หมุนปากกาช้าๆ เหนือสมุดเช็ค ผลของการแถครั้งนี้กำลังออกอากาศให้คนทั้งประเทศเห็น",
+        "narrationEn": "The ON AIR light still glows. The camera zooms onto Thanya slowly twirling her pen over the checkbook. The result of your excuse is about to air nationwide.",
+        "leadLineTh": "โอเค ฉันตัดสินใจแล้ว และคนดูทั้งประเทศจะได้รู้พร้อมกันว่า...",
+        "leadLineEn": "Okay, I have decided, and the whole country will learn together that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "สตาร์ทอัปสายซื่อตรงได้ทุน",
+        "titleEn": "Honest Startup Gets Funded",
+        "epilogueTh": "คุณธัญญ่าเซ็นเช็คสิบล้านพร้อมเงื่อนไขให้สร้างระบบจริงในหกเดือน แก๊ปได้ตำแหน่งหัวหน้าฝ่ายข้อมูลพร้อมงบข้าวกล่องไม่จำกัด",
+        "epilogueEn": "Thanya signs the ten-million check on condition the real system ships in six months. Gap becomes Head of Data with an unlimited lunch budget.",
+        "badgeTh": "ผู้ก่อตั้งสายจริงใจ",
+        "badgeEn": "Earnest Founder",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อมั่นนักลงทุนด้วยแผนที่จับต้องได้",
+        "unlockHintEn": "Keep Investor Confidence high with a concrete plan"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "แอปไวรัลที่ไม่มีใครลงทุน",
+        "titleEn": "Viral App Nobody Funded",
+        "epilogueTh": "คุณไม่ได้ทุนสักบาท แต่ยอดดาวน์โหลดพุ่งล้านครั้งในคืนเดียว เพราะทุกคนอยากคุยกับแก๊ป จนเขาต้องจ้างเพื่อนอีกสิบคนมาพิมพ์ช่วย",
+        "epilogueEn": "You get zero funding, but a million downloads overnight because everyone wants to chat with Gap, who now hires ten friends to type with him.",
+        "badgeTh": "บอทมีชีวิตจิตใจ",
+        "badgeEn": "Bot With a Soul",
+        "secret": false,
+        "unlockHintTh": "ดันกระแสโซเชียลให้พุ่งแม้นักลงทุนจะยังลังเล",
+        "unlockHintEn": "Push Social Buzz to the top while investors hesitate"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "เช็คขาดกลางรายการ",
+        "titleEn": "Check Torn on Live TV",
+        "epilogueTh": "แก๊ปเผลอตอบแชตผู้ชมว่า ผมเหนื่อยแล้วครับ ขอกลับบ้าน ขึ้นจอใหญ่ คุณธัญญ่าฉีกเช็คเป็นสองท่อนต่อหน้ากล้อง ทนายเพชรทวีตว่า ข้อสาม จบ",
+        "epilogueEn": "Gap accidentally replies to a viewer on the big screen: 'I am tired, may I go home.' Thanya tears the check in half on camera, and Phet tweets: 'Point three: done.'",
+        "badgeTh": "ปัญญาประดิษฐ์หมดแรง",
+        "badgeEn": "Artificial Exhaustion",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งความเชื่อมั่นและกระแสโซเชียลตกพร้อมกัน",
+        "unlockHintEn": "Let Investor Confidence and Social Buzz both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ขบวนการแรงงานมนุษย์ลุกฮือ",
+        "titleEn": "The Human Workforce Uprising",
+        "epilogueTh": "แคมเปญสร้างงานของคุณจุดกระแสทั่วประเทศ บริษัทใหญ่หลายแห่งโทรมาขอเช่าทีมพิมพ์ของแก๊ป คุณธัญญ่าลงทุนเพิ่มเป็นสามเท่า และตั้งชื่อหมวดธุรกิจใหม่ว่า มนุษย์เป็นบริการ",
+        "epilogueEn": "Your job-creation campaign sparks a national movement. Big companies call to rent Gap's typing team. Thanya triples her investment and names a new sector: Humans-as-a-Service.",
+        "badgeTh": "ผู้บุกเบิกมนุษย์ในลูป",
+        "badgeEn": "Human-in-the-Loop Pioneer",
+        "secret": true,
+        "unlockHintTh": "พลิกข่าวฉาวให้เป็นแคมเปญสร้างงาน แล้วยกหุ้นให้คนที่นั่งพิมพ์",
+        "unlockHintEn": "Flip the scandal into a job-creation campaign, then give equity to the one doing the typing"
+      }
+    ],
+    "situationsTh": [
+      "จอแบ็กสเตจหลุดภาพเด็กฝึกงานพิมพ์คำตอบพร้อมข้าวกะเพรา",
+      "สไลด์ของคุณเขียนตัวโตว่าระบบอัตโนมัติร้อยเปอร์เซ็นต์",
+      "ทนายรายการขีดเส้นใต้คำว่าปัญญาประดิษฐ์สามเส้นต่อหน้ากล้อง",
+      "แฮชแท็กเรื่องแอปของคุณติดเทรนด์อันดับหนึ่งระหว่างออกอากาศ"
+    ],
+    "situationsEn": [
+      "The backstage feed leaks your intern typing answers next to a plate of basil chicken",
+      "Your slide says in huge letters: one hundred percent automated",
+      "The show's lawyer underlines 'artificial intelligence' three times on camera",
+      "A hashtag about your app hits number one while you are still on air"
+    ],
+    "words": {
+      "must": ["ไฮบริด", "ทดสอบตลาด", "นวัตกรรม", "ผู้ใช้งาน", "สเกล"],
+      "banned": ["หลอก", "โกหก", "มนุษย์พิมพ์", "ปลอม", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "Gap never breaks character as a bot unless the player calls him by his real name on air; then he panics and confesses everything.",
+      "Thanya secretly respects scrappy human-first prototypes; reward excuses framed as deliberate validation, not accidents.",
+      "If the player attacks the lawyer personally, Phet reads a clause of the show's contract that bans insulting staff."
+    ]
+  },
+  {
+    "id": "s04-interview-receptionist-ceo",
+    "episodeNumber": 33,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "สัมภาษณ์งานพลิกล็อก: พนักงานต้อนรับคนนั้นคือใคร",
+    "titleEn": "Interview Plot Twist: Who Was That Receptionist?",
+    "hookTh": "เรซูเม่คุณเขียนว่าพูดญี่ปุ่นคล่องและเคยบริหารทีมห้าสิบคน แถมเมื่อเช้ายังแซงคิวลิฟต์คุณป้าถือแฟ้มที่ล็อบบี้ไปแล้วอีกต่างหาก",
+    "hookEn": "Your résumé claims fluent Japanese and a 50-person team, and this morning you cut ahead of a lady with folders at the lobby elevator.",
+    "tropeInspirationTh": "ซีรีส์สัมภาษณ์งานที่ผู้สมัครแต่งเรซูเม่เกินจริงแล้วเจอกรรมตามทัน",
+    "tropeInspirationEn": "Job interview comedy where an inflated résumé meets instant karma",
+    "difficulty": 3,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.job-interview",
+    "secondaryBackdropId": "backdrop.ceo-office",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความน่าเชื่อถือผู้สมัคร",
+      "primaryLabelEn": "Candidate Credibility",
+      "secondaryLabelTh": "ความเอ็นดูกรรมการ",
+      "secondaryLabelEn": "Panel Amusement",
+      "startPrimary": 45,
+      "startSecondary": 30,
+      "initialStatusTh": "กรรมการกำลังอ่านเรซูเม่ข้อพูดญี่ปุ่นคล่อง",
+      "initialStatusEn": "The panel is reading your 'fluent Japanese' line"
+    },
+    "cast": [
+      {
+        "id": "hr-kanok",
+        "role": "lead",
+        "nameTh": "พี่กนก",
+        "nameEn": "Kanok",
+        "titleTh": "ผู้อำนวยการฝ่ายบุคคล",
+        "titleEn": "Director of Human Resources",
+        "assetId": "cast.case.janitor.neutral",
+        "personalityTh": "ยิ้มเป็นมิตรแต่สายตาสแกนโกหกได้แม่นกว่าเครื่องจับเท็จ สัมภาษณ์มาแล้วกว่าสามพันคน",
+        "personalityEn": "Friendly smile, but her gaze detects lies better than a polygraph; she has interviewed over three thousand people",
+        "speechStyleTh": "พูดสุภาพนุ่มนวล ชอบถามคำถามต่อยอดจากคำตอบของคุณเองทีละขั้นจนจนมุม",
+        "speechStyleEn": "Soft and polite, builds every question on your previous answer until you are cornered",
+        "catchphraseTh": "เล่าเพิ่มอีกนิดได้ไหมคะ พี่อยากเห็นภาพ",
+        "catchphraseEn": "Could you tell me a bit more? I want to picture it.",
+        "relationshipTh": "กรรมการสัมภาษณ์ผู้ถือชะตาคุณ",
+        "relationshipEn": "Interviewer holding your fate",
+        "secretTipTh": "คุณกนกวรรณชอบผู้สมัครที่ยอมรับจุดอ่อนแล้วโชว์วิธีแก้ ถ้าแปลงคำโกหกเป็นแผนพัฒนาตัวเองเธอจะให้คะแนน",
+        "secretTipEn": "She loves candidates who admit weaknesses with a fix; turn your lie into a self-improvement plan",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-mint",
+        "role": "ally",
+        "nameTh": "มิ้นท์ ผู้สมัครอีกคน",
+        "nameEn": "Mint, the Other Candidate",
+        "titleTh": "ผู้สมัครตำแหน่งเดียวกันที่ใจดีเกินไป",
+        "titleEn": "Rival Candidate Who Is Too Kind",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "ใจดี ขี้เกรงใจ พกขนมมาแจกทุกคนในห้องรอ เรียนภาษาญี่ปุ่นมาสามปีจริงๆ",
+        "personalityEn": "Kind and self-effacing, brought snacks for the whole waiting room, actually studied Japanese for three years",
+        "speechStyleTh": "พูดเบาๆ ติดหัวเราะเขินท้ายประโยค ชอบกระซิบให้กำลังใจว่า สู้ๆ นะ",
+        "speechStyleEn": "Speaks softly with a shy laugh, keeps whispering 'you've got this'",
+        "catchphraseTh": "ไม่เป็นไรนะ เดี๋ยวเราช่วยกันเอง",
+        "catchphraseEn": "It's okay, we'll figure it out together.",
+        "relationshipTh": "เพื่อนร่วมห้องรอที่อาจกลายเป็นคู่แข่ง",
+        "relationshipEn": "Waiting-room friend turned rival",
+        "secretTipTh": "มิ้นต์ยอมกระซิบประโยคญี่ปุ่นให้ ถ้าคุณชวนเธอเข้าทีมแทนที่จะแข่งกัน",
+        "secretTipEn": "Mint will whisper Japanese lines to you if you invite her onto your team instead of competing",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-krit",
+        "role": "gossip",
+        "nameTh": "กฤต ผู้ช่วยผู้บริหาร",
+        "nameEn": "Krit, Executive Assistant",
+        "titleTh": "ผู้สมัครสายแข่งขันจัด",
+        "titleEn": "Ultra-Competitive Candidate",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "จำทุกอย่างที่เกิดในล็อบบี้ได้ละเอียด และพร้อมใช้มันเหยียบคนอื่นขึ้นไป",
+        "personalityEn": "Remembers every lobby detail and is ready to use it to step on others",
+        "speechStyleTh": "พูดเร็ว ดันแว่นทุกครั้งก่อนแฉ ชอบพูดว่า ขออนุญาตเสริมนิดนึงครับ",
+        "speechStyleEn": "Talks fast, pushes up his glasses before every exposé, loves saying 'If I may add something'",
+        "catchphraseTh": "ขออนุญาตเสริมนิดนึงครับ ผมเห็นกับตา",
+        "catchphraseEn": "If I may add something, I saw it with my own eyes.",
+        "relationshipTh": "คู่แข่งที่เห็นคุณแซงคิวลิฟต์",
+        "relationshipEn": "Rival who saw you cut the elevator line",
+        "secretTipTh": "กฤตเองก็เขียนเรซูเม่เกินจริงเรื่องเคยฝึกงานต่างประเทศ ถามเขากลับเป็นภาษาอังกฤษเขาจะเงียบ",
+        "secretTipEn": "Krit inflated his own overseas internship; ask him a question in English and he will go silent",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คุณกนกวรรณพาคุณขึ้นไปพบประธานบริษัทเพื่อสัมภาษณ์รอบสุดท้าย และประธานคือคุณป้าถือแฟ้มที่คุณแซงคิวลิฟต์เมื่อเช้า เธอพูดญี่ปุ่นได้คล่องจริง",
+    "plotTwistEn": "HR takes you upstairs for the final round with the CEO, who turns out to be the lady you cut in front of at the elevator, and she truly speaks fluent Japanese.",
+    "carryOverItemTh": "เรซูเม่ที่มีรอยปากกาแดงวงไว้",
+    "carryOverItemEn": "Résumé Circled in Red Ink",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.job-interview",
+        "locationHeaderTh": "ห้องสัมภาษณ์งาน ชั้น 12",
+        "locationHeaderEn": "Interview Room, 12th Floor",
+        "narrationTh": "แอร์เย็นจนมือสั่น หรืออาจเป็นเพราะคุณกนกวรรณกำลังอ่านเรซูเม่คุณด้วยรอยยิ้มบางๆ นิ้วเธอหยุดอยู่ที่บรรทัดว่า ภาษาญี่ปุ่น ระดับเจ้าของภาษา มิ้นต์ที่นั่งรอข้างนอกโบกมือผ่านกระจกให้กำลังใจ",
+        "narrationEn": "The AC is so cold your hands shake, or maybe it is Kanokwan reading your résumé with a faint smile. Her finger stops at 'Japanese: native level.' Mint, waiting outside, waves encouragement through the glass.",
+        "leadLineTh": "น่าประทับใจมากเลยค่ะ ภาษาญี่ปุ่นระดับเจ้าของภาษา งั้นแนะนำตัวเป็นภาษาญี่ปุ่นให้พี่ฟังสักสองสามประโยคได้ไหมคะ",
+        "leadLineEn": "Very impressive. Native-level Japanese. Could you introduce yourself in Japanese for a few sentences?",
+        "choices": [
+          {
+            "id": "c1-anime",
+            "labelTh": "พูดญี่ปุ่นจากที่จำมาจากเพลงเปิดการ์ตูนแล้วทำหน้ามั่นใจ",
+            "labelEn": "Recite Japanese remembered from cartoon theme songs with total confidence",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-dialect",
+            "labelTh": "อ้างว่าคุณพูดสำเนียงชนบทญี่ปุ่นที่คนเมืองฟังไม่ออก",
+            "labelEn": "Claim you speak a rural Japanese dialect city people cannot understand",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-typo",
+            "labelTh": "บอกว่าพิมพ์ผิด ตั้งใจเขียนว่ากำลังเรียนระดับเจ้าของภาษา",
+            "labelEn": "Say it was a typo for 'studying toward native level'",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.job-interview",
+        "locationHeaderTh": "ห้องสัมภาษณ์ ช่วงคำถามประสบการณ์",
+        "locationHeaderEn": "Interview Room, Experience Questions",
+        "narrationTh": "กฤตถูกเรียกเข้ามาสัมภาษณ์กลุ่มพร้อมกัน เขาดันแว่นแล้วยิ้มแบบคนถือไพ่ตาย คุณกนกวรรณพลิกหน้าเรซูเม่ไปที่ข้อ บริหารทีมห้าสิบคน แล้วเงยหน้ามองคุณ",
+        "narrationEn": "Krit is called in for a joint session. He pushes up his glasses with the smile of a man holding a trump card. Kanokwan flips to 'managed a team of fifty' and looks up at you.",
+        "leadLineTh": "ทีมห้าสิบคนนี่ทีมอะไรคะ แล้วตอนเช้าที่ล็อบบี้ คุณกฤตบอกพี่ว่าเห็นอะไรบางอย่าง เล่าเพิ่มหน่อยได้ไหม",
+        "leadLineEn": "What kind of team was fifty people? And Krit mentioned he saw something in the lobby this morning. Could you tell me more?",
+        "choices": [
+          {
+            "id": "c2-guild",
+            "labelTh": "บอกว่าทีมห้าสิบคนคือกิลด์เกมออนไลน์ที่คุณเป็นหัวหน้ามาห้าปี",
+            "labelEn": "Explain the 50-person team is the online game guild you led for five years",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-english",
+            "labelTh": "ถามกฤตกลับเป็นภาษาอังกฤษเรื่องฝึกงานต่างประเทศของเขา",
+            "labelEn": "Ask Krit in English about his overseas internship",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.ceo-office",
+        "locationHeaderTh": "ห้องท่านประธาน สัมภาษณ์รอบสุดท้าย",
+        "locationHeaderEn": "CEO Office, Final Round",
+        "narrationTh": "พล็อตทวิสต์! คุณกนกวรรณพาคุณขึ้นลิฟต์ส่วนตัวไปห้องประธาน ประตูเปิดออก คุณป้าถือแฟ้มคนเดิมเมื่อเช้านั่งอยู่หลังโต๊ะไม้สัก ป้ายชื่อเขียนว่า ประธานเจ้าหน้าที่บริหาร เธอทักทายคุณเป็นภาษาญี่ปุ่นอย่างคล่องแคล่ว",
+        "narrationEn": "Plot twist! HR takes you up the private elevator to the CEO office. The doors open on the same folder-carrying lady from this morning, seated behind a teak desk under a nameplate that reads Chief Executive Officer. She greets you in flawless Japanese.",
+        "leadLineTh": "เช้านี้เราเจอกันแล้วนะ ตอนคุณรีบมากจนแซงคิวป้า ทีนี้ช่วยตอบป้าเป็นภาษาญี่ปุ่นหน่อย ว่าทำไมป้าควรรับคุณเข้าทำงาน",
+        "leadLineEn": "We met this morning, when you were in such a hurry you cut ahead of me. Now, answer me in Japanese: why should I hire you?",
+        "choices": [
+          {
+            "id": "c3-urgent",
+            "labelTh": "อ้างว่าที่รีบเพราะวิ่งไปช่วยคนเป็นลมที่ชั้นบน",
+            "labelEn": "Claim you rushed because you were running to help someone who fainted upstairs",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-confess",
+            "labelTh": "ยอมรับตรงๆ ว่าญี่ปุ่นยังไม่ได้ แต่ขอโอกาสเรียนพร้อมแผนชัดเจน",
+            "labelEn": "Admit your Japanese is weak and present a clear plan to learn it",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-mint",
+            "labelTh": "ขอให้มิ้นต์เข้ามาช่วยแปล แล้วเสนอว่าคุณสองคนทำงานเป็นทีมได้",
+            "labelEn": "Ask Mint to come translate and pitch the two of you as a team",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.ceo-office",
+        "locationHeaderTh": "ห้องท่านประธาน ช่วงคำถามสุดท้าย",
+        "locationHeaderEn": "CEO Office, Final Question",
+        "narrationTh": "ประธานพลิกเรซูเม่ที่มีรอยปากกาแดงวงไว้เต็มหน้า คุณกนกวรรณยืนกอดอกยิ้มอยู่ข้างประตู กฤตแอบมองลอดกระจกจากโถงทางเดิน มิ้นต์ถือขนมไว้ในมือรอส่งให้กำลังใจ",
+        "narrationEn": "The CEO flips through your résumé covered in red circles. Kanokwan stands smiling with arms crossed by the door. Krit peers through the hallway glass. Mint holds a snack, ready to cheer you on.",
+        "leadLineTh": "คำถามสุดท้าย ถ้าป้ารับคุณ แล้ววันหนึ่งคุณเจอคนแก่ถือแฟ้มหนักที่หน้าลิฟต์อีก คุณจะทำยังไง",
+        "leadLineEn": "Last question. If I hire you, and one day you meet an old lady with heavy folders at the elevator again, what will you do?",
+        "choices": [
+          {
+            "id": "c4-carry",
+            "labelTh": "ตอบว่าจะช่วยถือแฟ้มแล้วกดลิฟต์ให้ พร้อมขอโทษเรื่องเมื่อเช้าจริงจัง",
+            "labelEn": "Say you would carry her folders and hold the elevator, with a sincere apology",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-stairs",
+            "labelTh": "ตอบว่าจะเสนอสร้างลิฟต์ด่วนพิเศษสำหรับคนถือแฟ้มทั้งตึก",
+            "labelEn": "Say you would propose an express elevator for everyone carrying folders",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.ceo-office",
+        "locationHeaderTh": "บทสรุปห้องท่านประธาน",
+        "locationHeaderEn": "CEO Office Verdict",
+        "narrationTh": "ประธานปิดแฟ้มเรซูเม่ลงเบาๆ แล้วหันไปพยักหน้าให้คุณกนกวรรณ ผลสัมภาษณ์ของคุณจะออกมาในรูปแบบไหน ขึ้นอยู่กับสิ่งที่คุณแถไปทั้งหมดในวันนี้",
+        "narrationEn": "The CEO closes your résumé gently and nods to Kanokwan. How your interview ends depends on everything you improvised today.",
+        "leadLineTh": "ป้าตัดสินใจแล้วนะ คุณกนกวรรณ ช่วยแจ้งผลน้องเขาทีค่ะ",
+        "leadLineEn": "I have decided. Kanokwan, please give the candidate the result.",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "รับเข้าทำงานพร้อมคอร์สภาษา",
+        "titleEn": "Hired With a Language Course",
+        "epilogueTh": "ประธานรับคุณเข้าทำงานพร้อมส่งเรียนภาษาญี่ปุ่นฟรี เงื่อนไขเดียวคือต้องช่วยถือแฟ้มให้ป้าทุกเช้าวันจันทร์เป็นเวลาหนึ่งปี",
+        "epilogueEn": "The CEO hires you and sends you to Japanese classes for free. The only condition: carry her folders every Monday morning for a year.",
+        "badgeTh": "พนักงานใหม่สายสำนึกผิด",
+        "badgeEn": "Reformed New Hire",
+        "secret": false,
+        "unlockHintTh": "รักษาความน่าเชื่อถือให้สูงด้วยการยอมรับและเสนอแผนแก้",
+        "unlockHintEn": "Keep Credibility high by admitting faults and offering a plan"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ได้งานเพราะฮาไม่ไหว",
+        "titleEn": "Hired for Comic Relief",
+        "epilogueTh": "ไม่มีกรรมการคนไหนเชื่อคุณเลย แต่ประธานหัวเราะจนน้ำตาไหลกับภาษาญี่ปุ่นจากเพลงการ์ตูน จึงรับคุณเข้าฝ่ายกิจกรรมพนักงานแทน",
+        "epilogueEn": "No one believes a word, but the CEO laughs to tears at your cartoon-song Japanese and hires you for the employee events team instead.",
+        "badgeTh": "พิธีกรประจำงานเลี้ยง",
+        "badgeEn": "Official Party MC",
+        "secret": false,
+        "unlockHintTh": "ทำให้กรรมการเอ็นดูสูงแม้ความน่าเชื่อถือจะต่ำ",
+        "unlockHintEn": "Max out Panel Amusement while Credibility stays low"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ประตูลิฟต์ปิดใส่หน้า",
+        "titleEn": "Elevator Doors Close on You",
+        "epilogueTh": "มิ้นต์ตอบคำถามประธานเป็นภาษาญี่ปุ่นได้หมด ส่วนคุณเผลอพูดคำว่า สวัสดีตอนเย็น ตอนสิบโมงเช้า ประธานยิ้มแล้วกดลิฟต์ส่งคุณลงล็อบบี้ด้วยตัวเอง",
+        "epilogueEn": "Mint answers every question in Japanese, while you say 'good evening' at 10 AM. The CEO smiles and personally presses the elevator button to send you back to the lobby.",
+        "badgeTh": "สวัสดีตอนเย็นตอนเช้า",
+        "badgeEn": "Good Evening at Breakfast",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความน่าเชื่อถือและความเอ็นดูตกลงพร้อมกัน",
+        "unlockHintEn": "Let both Credibility and Panel Amusement collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่หูได้งานพร้อมกัน",
+        "titleEn": "Hired as a Duo",
+        "epilogueTh": "ประธานประทับใจที่คุณยกเครดิตให้มิ้นต์ จึงเปิดตำแหน่งใหม่ให้คุณสองคนเป็นทีมบุกตลาดญี่ปุ่น มิ้นต์พูด ส่วนคุณแถ ยอดขายไตรมาสแรกทะลุเป้า",
+        "epilogueEn": "Impressed that you shared credit with Mint, the CEO creates a new role for you both on the Japan expansion team. Mint speaks, you improvise, and first-quarter sales beat targets.",
+        "badgeTh": "ทีมแถสองภาษา",
+        "badgeEn": "Bilingual Bluff Squad",
+        "secret": true,
+        "unlockHintTh": "พามิ้นต์เข้าห้องซีอีโอไปด้วยกัน แล้วตอบเรื่องคุณป้าหอบแฟ้มให้ดี",
+        "unlockHintEn": "Bring Mint into the CEO office with you, then do right by the lady with the folders"
+      }
+    ],
+    "situationsTh": [
+      "เรซูเม่เขียนว่าพูดภาษาญี่ปุ่นระดับเจ้าของภาษาทั้งที่นับเลขได้ถึงสาม",
+      "เมื่อเช้าคุณแซงคิวลิฟต์คุณป้าถือแฟ้มหนักที่ล็อบบี้",
+      "ผู้สมัครคู่แข่งเห็นเหตุการณ์ที่ลิฟต์และพร้อมแฉกลางห้องสัมภาษณ์",
+      "ทีมห้าสิบคนในเรซูเม่จริงๆ คือกิลด์ในเกมออนไลน์"
+    ],
+    "situationsEn": [
+      "Your résumé says native-level Japanese though you can only count to three",
+      "This morning you cut ahead of a lady carrying heavy folders at the lobby elevator",
+      "A rival candidate saw the elevator incident and is ready to expose you",
+      "The 50-person team on your résumé is actually an online game guild"
+    ],
+    "words": {
+      "must": ["ภาวะผู้นำ", "ทีมเวิร์ก", "พัฒนาตัวเอง", "ประสบการณ์", "ทัศนคติ"],
+      "banned": ["โกหก", "ไม่รู้", "เกม", "แซงคิว", "อนิเมะ"]
+    },
+    "directorSecretNotes": [
+      "The CEO already knows about the elevator incident; outright denial lowers Credibility sharply, while a sincere apology raises it.",
+      "If the player asks Mint for help, she agrees only if offered a shared role, not just thanks.",
+      "Krit crumbles if asked anything in English; use this to defuse his exposé without the player attacking him personally."
+    ]
+  },
+  {
+    "id": "s04-reply-all-haircut-roast",
+    "episodeNumber": 34,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "กดตอบทุกคน: แซวทรงผมหัวหน้าในกลุ่มบริษัท",
+    "titleEn": "Reply-All Disaster: Roasting the Boss's Haircut Company-Wide",
+    "hookTh": "ตั้งใจส่งสติกเกอร์แซวทรงผมใหม่ของหัวหน้าให้เพื่อนสนิท แต่นิ้วลั่นส่งเข้ากลุ่มบริษัทสามร้อยคน และหัวหน้าขึ้นว่าอ่านแล้ว",
+    "hookEn": "You meant to send your best friend a sticker roasting the boss's new haircut, but it landed in the 300-person company group, and the boss has read it.",
+    "tropeInspirationTh": "ดราม่าแชตกลุ่มที่ส่งผิดห้องจนชีวิตพัง",
+    "tropeInspirationEn": "Group chat disaster where one wrong tap ruins a life",
+    "difficulty": 2,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.office-meeting",
+    "secondaryBackdropId": "backdrop.company-meeting-room",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "อารมณ์หัวหน้า",
+      "primaryLabelEn": "Boss's Mood",
+      "secondaryLabelTh": "ยอดรีแอ็กชันในกลุ่ม",
+      "secondaryLabelEn": "Group Chat Reactions",
+      "startPrimary": 45,
+      "startSecondary": 50,
+      "initialStatusTh": "ข้อความขึ้นว่าอ่านแล้ว 287 คนรวมหัวหน้า",
+      "initialStatusEn": "Read by 287 people, including the boss"
+    },
+    "cast": [
+      {
+        "id": "boss-somchai",
+        "role": "lead",
+        "nameTh": "หัวหน้าสมชาย",
+        "nameEn": "Boss Somchai",
+        "titleTh": "ผู้จัดการฝ่ายการตลาดผู้เพิ่งตัดผมทรงใหม่",
+        "titleEn": "Marketing Manager With a Brand-New Haircut",
+        "assetId": "character.gen-4c5c4c",
+        "personalityTh": "ใจดีแต่ขี้น้อยใจสุดๆ ทุ่มเงินห้าพันตัดผมกับช่างดังเพื่อพรีเซนต์ลูกค้าวันพรุ่งนี้",
+        "personalityEn": "Kind-hearted but deeply sensitive; spent five thousand baht on a celebrity stylist for tomorrow's client pitch",
+        "speechStyleTh": "พูดเสียงสั่นนิดๆ เวลาเสียใจ ชอบพูดอ้อมๆ ว่า พี่ไม่ได้คิดอะไรนะ แต่...",
+        "speechStyleEn": "His voice wobbles when hurt; he speaks indirectly with 'I'm not upset, but...'",
+        "catchphraseTh": "พี่ไม่ได้คิดอะไรนะ แต่พี่ส่องกระจกมาสามรอบแล้ว",
+        "catchphraseEn": "I'm not upset, but I have checked the mirror three times now.",
+        "relationshipTh": "หัวหน้าที่คุณเพิ่งแซวทั้งบริษัท",
+        "relationshipEn": "The boss you just roasted company-wide",
+        "secretTipTh": "หัวหน้าสมชายกังวลว่าทรงผมจะทำให้พรีเซนต์ล่ม ถ้าเปลี่ยนมุกให้เป็นคำชมเชิงกลยุทธ์ เขาจะใจอ่อนทันที",
+        "secretTipEn": "He fears the haircut will ruin his pitch; reframe the roast as strategic praise and he softens instantly",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-fah",
+        "role": "ally",
+        "nameTh": "ฟ้า เพื่อนซี้โต๊ะข้างๆ",
+        "nameEn": "Fah the Desk Neighbor",
+        "titleTh": "นักออกแบบกราฟิกเจ้าของสติกเกอร์ต้นเรื่อง",
+        "titleEn": "Graphic Designer Who Drew the Sticker",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "สายวิเคราะห์ใจเย็น วาดสติกเกอร์เก่ง และมีโฟลเดอร์สติกเกอร์ล้อทุกคนในออฟฟิศรวมถึงตัวเอง",
+        "personalityEn": "Calm and analytical, a gifted sticker artist with a folder roasting everyone in the office, herself included",
+        "speechStyleTh": "พูดเรียบๆ เหมือนอ่านรายงาน แต่แทรกมุกตายด้านจนคนฟังต้องหันกลับมามองอีกรอบ",
+        "speechStyleEn": "Flat report-like delivery with deadpan jokes that make people do a double take",
+        "catchphraseTh": "ใจเย็น เดี๋ยวเราทำให้มันดูเป็นแคมเปญ",
+        "catchphraseEn": "Stay calm. We'll make it look like a campaign.",
+        "relationshipTh": "คนที่คุณตั้งใจจะส่งสติกเกอร์ให้",
+        "relationshipEn": "The friend the sticker was meant for",
+        "secretTipTh": "ฟ้ามีสติกเกอร์ชุดเต็มที่ล้อทุกคน ถ้าปล่อยทั้งชุดเข้ากลุ่ม มุกของคุณจะกลายเป็นกิจกรรมสร้างทีม",
+        "secretTipEn": "Fah has a full set roasting everyone; release it all and your joke becomes a team-building activity",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-ploy",
+        "role": "gossip",
+        "nameTh": "พลอย แอดมินกลุ่ม",
+        "nameEn": "Ploy the Group Admin",
+        "titleTh": "แอดมินกลุ่มไลน์บริษัทผู้ถือปุ่มยกเลิก",
+        "titleEn": "Company LINE Admin Holding the Unsend Power",
+        "assetId": "cast.classroom-r301.gossip-queen.neutral",
+        "personalityTh": "แคปหน้าจอเร็วกว่าแสง เก็บหลักฐานแชตทุกดราม่าของบริษัทตั้งแต่ปีแรก",
+        "personalityEn": "Screenshots faster than light, and has archived every office chat drama since year one",
+        "speechStyleTh": "พิมพ์คุยมากกว่าพูด แต่ถ้าพูดจะมีคำว่า แคปไว้แล้วนะ ต่อท้ายทุกประโยค",
+        "speechStyleEn": "Prefers typing to talking; when she speaks, every sentence ends with 'already screenshotted'",
+        "catchphraseTh": "ลบได้ค่ะ แต่แคปไว้แล้วนะ",
+        "catchphraseEn": "You can unsend it, but I already screenshotted it.",
+        "relationshipTh": "แอดมินผู้ตัดสินว่าข้อความจะอยู่หรือไป",
+        "relationshipEn": "Admin deciding if the message stays",
+        "secretTipTh": "พลอยอยากได้ยอดคนแอคทีฟในกลุ่มเพื่อเลื่อนตำแหน่ง ถ้าทำให้ดราม่ากลายเป็นกิจกรรมกลุ่ม เธอจะเข้าข้างคุณ",
+        "secretTipEn": "Ploy needs group engagement numbers for her promotion; turn the drama into a group activity and she sides with you",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "หัวหน้าสมชายเรียกประชุมพนักงานทั้งชั้นด่วนในห้องประชุมใหญ่ แล้วฉายแชตกลุ่มขึ้นจอโปรเจกเตอร์ขนาดยักษ์ให้ทุกคนดูสติกเกอร์ของคุณพร้อมกัน",
+    "plotTwistEn": "Boss Somchai calls an emergency all-floor meeting in the big conference room and projects the group chat on the giant screen so everyone sees your sticker together.",
+    "carryOverItemTh": "สติกเกอร์หัวหน้าทรงสับปะรด",
+    "carryOverItemEn": "Pineapple-Haircut Boss Sticker",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมเล็กฝ่ายการตลาด",
+        "locationHeaderEn": "Marketing Team Huddle Room",
+        "narrationTh": "คุณเพิ่งกดส่งสติกเกอร์หัวหน้าทรงสับปะรดพร้อมข้อความว่า ทรงนี้ลูกค้าหนีแน่ เสียงแจ้งเตือนดังพร้อมกันทั้งชั้นเหมือนวงออร์เคสตรา คุณก้มดูจอ แล้วเห็นชื่อกลุ่มว่า บริษัท ทุกคน 300 คน ประตูห้องเปิดออก หัวหน้าสมชายเดินเข้ามาพร้อมผมทรงใหม่เป๊ะ",
+        "narrationEn": "You just sent a pineapple-haircut boss sticker captioned 'Clients will run from this.' Every phone on the floor chimes like an orchestra. You look down: the group is 'Company, Everyone, 300.' The door opens and Boss Somchai walks in, his new hair immaculate.",
+        "leadLineTh": "เอ่อ... พี่ไม่ได้คิดอะไรนะ แต่ทรงสับปะรดนี่หมายถึงพี่ใช่ไหม พี่เพิ่งตัดมาห้าพันเลยนะ",
+        "leadLineEn": "Um... I'm not upset, but the pineapple is me, isn't it? This haircut cost five thousand baht.",
+        "choices": [
+          {
+            "id": "c1-fruit",
+            "labelTh": "บอกว่าสับปะรดคือสัญลักษณ์ความโชคดีและทรงผมพี่คือมงคล",
+            "labelEn": "Say the pineapple is a symbol of luck and his haircut is auspicious",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-hacked",
+            "labelTh": "อ้างว่าไลน์โดนแฮก มีคนส่งข้อความแทนคุณ",
+            "labelEn": "Claim your LINE account was hacked and someone sent it for you",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-campaign",
+            "labelTh": "บอกว่าเป็นทีเซอร์แคมเปญการตลาดที่ใช้หน้าพี่เป็นพรีเซนเตอร์",
+            "labelEn": "Say it is a marketing teaser campaign starring him as the face",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมเล็ก ระหว่างแชตเด้งรัว",
+        "locationHeaderEn": "Huddle Room, Messages Exploding",
+        "narrationTh": "แชตกลุ่มเด้งรัวไม่หยุด มีคนส่งสติกเกอร์หัวเราะสี่สิบคน และมีคนถามว่าซื้อสติกเกอร์ได้ที่ไหน พลอยแอดมินพิมพ์ว่า แคปไว้แล้วนะ ฟ้าที่โต๊ะข้างๆ หยิบแท็บเล็ตขึ้นมาพร้อมโฟลเดอร์ชื่อ เผื่อฉุกเฉิน",
+        "narrationEn": "The group chat keeps exploding: forty laughing stickers, and someone asking where to buy the set. Ploy types 'already screenshotted.' Fah lifts her tablet, opening a folder named 'In Case of Emergency.'",
+        "leadLineTh": "คนในกลุ่มถามว่าใครวาด แล้วทำไมพี่ถึงมีใบไม้งอกบนหัว คุณช่วยอธิบายให้พี่เข้าใจหน่อย",
+        "leadLineEn": "People are asking who drew it and why there are leaves growing from my head. Help me understand.",
+        "choices": [
+          {
+            "id": "c2-fullset",
+            "labelTh": "ให้ฟ้าปล่อยสติกเกอร์ชุดเต็มที่ล้อทุกคนในออฟฟิศรวมตัวคุณเอง",
+            "labelEn": "Have Fah release the full set roasting everyone, you included",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-unsend",
+            "labelTh": "ขอให้พลอยกดยกเลิกข้อความแล้วแลกด้วยการช่วยงานเธอหนึ่งเดือน",
+            "labelEn": "Beg Ploy to unsend it in exchange for a month of helping her",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ ประชุมพนักงานด่วน",
+        "locationHeaderEn": "Main Conference Room, Emergency All-Hands",
+        "narrationTh": "พล็อตทวิสต์! หัวหน้าสมชายเรียกประชุมด่วนทั้งชั้น แชตกลุ่มถูกฉายขึ้นจอโปรเจกเตอร์ยาวสามเมตร สติกเกอร์สับปะรดขยายใหญ่จนเห็นเส้นผมทุกเส้น พนักงานกว่าห้าสิบคนกลั้นหัวเราะจนไหล่สั่น",
+        "narrationEn": "Plot twist! Somchai calls an emergency meeting for the whole floor. The chat is projected on a three-meter screen, the pineapple sticker so large every strand of hair is visible. Fifty employees shake from suppressed laughter.",
+        "leadLineTh": "พี่อยากให้ทุกคนได้ยินจากปากคุณเอง ว่าพรุ่งนี้พี่ต้องพรีเซนต์ลูกค้าใหญ่ ด้วยหัวแบบนี้ พี่ควรทำยังไง",
+        "leadLineEn": "I want everyone to hear it from you. Tomorrow I pitch our biggest client with this head. What should I do?",
+        "choices": [
+          {
+            "id": "c3-brand",
+            "labelTh": "เสนอว่าทรงนี้จำง่ายสุดๆ ใช้เป็นมาสคอตแคมเปญลูกค้าได้เลย",
+            "labelEn": "Pitch the haircut as unforgettable, perfect as the client campaign mascot",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-solidarity",
+            "labelTh": "ประกาศว่าคุณจะไปตัดทรงสับปะรดเหมือนพี่เพื่อไปพรีเซนต์ด้วยกัน",
+            "labelEn": "Announce you will get the same pineapple cut to pitch alongside him",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-blame",
+            "labelTh": "ชี้ไปที่ช่างตัดผมว่าเป็นคนผิด แล้วชวนทั้งห้องรีวิวร้านหนึ่งดาว",
+            "labelEn": "Blame the stylist and rally the room to leave the salon a one-star review",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ ช่วงโหวตกลางห้อง",
+        "locationHeaderEn": "Main Conference Room, Floor Vote",
+        "narrationTh": "พลอยเปิดโพลในกลุ่มถามว่าควรให้อภัยคุณไหม ตัวเลขวิ่งขึ้นลงเหมือนกราฟหุ้น ฟ้ายืนถือแท็บเล็ตพร้อมกดส่งสติกเกอร์ชุดสอง หัวหน้าสมชายลูบผมตัวเองเบาๆ ด้วยสายตาลังเล",
+        "narrationEn": "Ploy opens a group poll asking whether to forgive you. The numbers swing like a stock chart. Fah stands ready with sticker set two. Somchai gently touches his hair, eyes uncertain.",
+        "leadLineTh": "โพลยังสูสีอยู่ ก่อนพี่จะตัดสินใจ มีอะไรอยากพูดกับพี่ต่อหน้าทุกคนไหม",
+        "leadLineEn": "The poll is still close. Before I decide, is there anything you want to say to me in front of everyone?",
+        "choices": [
+          {
+            "id": "c4-speech",
+            "labelTh": "กล่าวชมหัวหน้าจากใจว่าเขาคือหัวหน้าที่ใจดีที่สุดในตึก",
+            "labelEn": "Give a heartfelt speech calling him the kindest boss in the building",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-sell",
+            "labelTh": "เสนอวางขายสติกเกอร์แล้วยกรายได้ให้กองทุนเลี้ยงข้าวทีม",
+            "labelEn": "Propose selling the stickers and donating the profit to the team lunch fund",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "บทสรุปห้องประชุมใหญ่",
+        "locationHeaderEn": "All-Hands Verdict",
+        "narrationTh": "จอโปรเจกเตอร์ค้างอยู่ที่สติกเกอร์สับปะรด ทุกสายตาจับจ้องไปที่หัวหน้าสมชายที่สูดหายใจลึก คำแถของคุณจะพาไปทางไหน กำลังจะได้รู้",
+        "narrationEn": "The projector freezes on the pineapple sticker. Every eye is on Somchai as he takes a deep breath. Where your excuse leads, you are about to find out.",
+        "leadLineTh": "โอเค ทุกคน พี่ตัดสินใจแล้ว เรื่องสติกเกอร์นี้...",
+        "leadLineEn": "Okay, everyone. I've decided. About this sticker...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ทีมสับปะรดพิชิตลูกค้า",
+        "titleEn": "Team Pineapple Wins the Client",
+        "epilogueTh": "หัวหน้าสมชายใส่ทรงผมใหม่ไปพรีเซนต์อย่างมั่นใจ ลูกค้าจำทีมคุณได้ตั้งแต่วินาทีแรกและเซ็นสัญญาทันที สติกเกอร์สับปะรดกลายเป็นโลโก้ทีม",
+        "epilogueEn": "Somchai pitches proudly with his new haircut. The client remembers your team instantly and signs on the spot. The pineapple sticker becomes the team logo.",
+        "badgeTh": "ทีมผลไม้นำโชค",
+        "badgeEn": "Lucky Fruit Squad",
+        "secret": false,
+        "unlockHintTh": "ทำให้อารมณ์หัวหน้าดีขึ้นด้วยการเปลี่ยนมุกเป็นคำชมเชิงกลยุทธ์",
+        "unlockHintEn": "Lift Boss's Mood by turning the roast into strategic praise"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "สติกเกอร์ขายดีที่สุดในประเทศ",
+        "titleEn": "Best-Selling Sticker in the Country",
+        "epilogueTh": "หัวหน้ายังน้อยใจอยู่ แต่สติกเกอร์ชุดเต็มของฟ้าหลุดออกนอกบริษัทจนขายดีอันดับหนึ่ง ทั้งออฟฟิศกลายเป็นคนดังแบบไม่ได้ตั้งใจ",
+        "epilogueEn": "The boss is still hurt, but Fah's full sticker set leaks outside the company and becomes the national bestseller. The whole office becomes accidentally famous.",
+        "badgeTh": "ศิลปินสติกเกอร์จำเป็น",
+        "badgeEn": "Accidental Sticker Artist",
+        "secret": false,
+        "unlockHintTh": "ปั่นยอดรีแอ็กชันในกลุ่มให้พุ่งแม้หัวหน้าจะยังไม่หายงอน",
+        "unlockHintEn": "Max Group Chat Reactions while the boss stays sulky"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนเตะออกจากกลุ่ม",
+        "titleEn": "Kicked From the Group",
+        "epilogueTh": "พลอยกดลบคุณออกจากกลุ่มบริษัทกลางที่ประชุม แจ้งเตือน ผู้ใช้ออกจากกลุ่ม เด้งขึ้นจอยักษ์ หัวหน้าสมชายหันหลังเดินออกไปพร้อมใส่หมวกแก๊ป",
+        "epilogueEn": "Ploy removes you from the company group mid-meeting. 'User has left the group' pops up on the giant screen, and Somchai walks out putting on a baseball cap.",
+        "badgeTh": "ผู้ใช้ออกจากกลุ่ม",
+        "badgeEn": "User Has Left the Group",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้อารมณ์หัวหน้าและรีแอ็กชันในกลุ่มดิ่งลงพร้อมกัน",
+        "unlockHintEn": "Let Boss's Mood and Group Reactions both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "วันตัดทรงสับปะรดแห่งชาติ",
+        "titleEn": "National Pineapple Haircut Day",
+        "epilogueTh": "คุณไปตัดทรงสับปะรดตามหัวหน้าจริงๆ ทั้งแผนกแห่ทำตาม รูปหมู่ทีมผมทรงเดียวกันไวรัลจนร้านตัดผมทั่วประเทศจัดโปรโมชันวันสับปะรด หัวหน้าสมชายได้ฉายาไอคอนแห่งปี",
+        "epilogueEn": "You actually get the pineapple cut, and the whole department follows. The matching team photo goes viral, salons nationwide launch Pineapple Day deals, and Somchai is crowned Icon of the Year.",
+        "badgeTh": "ผู้นำเทรนด์ทรงผม",
+        "badgeEn": "Haircut Trendsetter",
+        "secret": true,
+        "unlockHintTh": "ปล่อยสติกเกอร์ล้อทุกคนรวมตัวเอง แล้วประกาศไปตัดทรงเดียวกับหัวหน้า",
+        "unlockHintEn": "Release the stickers that roast everyone including you, then vow to get the boss's haircut"
+      }
+    ],
+    "situationsTh": [
+      "สติกเกอร์หัวหน้าทรงสับปะรดหลุดเข้ากลุ่มบริษัทสามร้อยคน",
+      "หัวหน้าเพิ่งจ่ายค่าตัดผมห้าพันเพื่อพรีเซนต์ลูกค้าพรุ่งนี้",
+      "แอดมินกลุ่มแคปหน้าจอไว้ก่อนคุณจะกดยกเลิกข้อความทัน",
+      "ทั้งออฟฟิศถามในกลุ่มว่าซื้อสติกเกอร์ชุดนี้ได้ที่ไหน"
+    ],
+    "situationsEn": [
+      "A pineapple-haircut sticker of your boss lands in the 300-person company group",
+      "The boss just paid five thousand baht for this haircut before tomorrow's client pitch",
+      "The group admin screenshotted it before you could unsend",
+      "The whole office is asking in the chat where to buy the sticker set"
+    ],
+    "words": {
+      "must": ["แคมเปญ", "สับปะรด", "แบรนดิ้ง", "มงคล", "ทีม"],
+      "banned": ["ส่งผิด", "ขอโทษ", "น่าเกลียด", "ล้อเล่น", "ลบ"]
+    },
+    "directorSecretNotes": [
+      "Claiming a hacked account makes Ploy publish the login log showing your own phone; avoid letting the player escape that way cheaply.",
+      "Somchai is not angry, only insecure; any genuine reassurance about tomorrow's pitch raises Boss's Mood more than flattery about looks.",
+      "If Fah's full sticker set is released, include a sticker of Ploy too, which instantly turns her into an ally."
+    ]
+  },
+  {
+    "id": "s04-q4-deck-cat-memes",
+    "episodeNumber": 35,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "สไลด์ไตรมาสสี่กลายเป็นแมว",
+    "titleEn": "The Q4 Deck Turned Into Cats",
+    "hookTh": "ลูกค้าวีไอพีบินมาฟังสรุปยอดไตรมาสสี่ แต่พอคุณกดสไลด์แรก จอยักษ์ขึ้นแมวส้มใส่แว่นพร้อมคำว่า ยอดขายเหรอ ไม่รู้จัก",
+    "hookEn": "A VIP client flew in for the Q4 results, but your first slide shows a ginger cat in sunglasses captioned 'Sales? Never heard of her.'",
+    "tropeInspirationTh": "คอมเมดี้พรีเซนต์งานพังต่อหน้าลูกค้าคนสำคัญ",
+    "tropeInspirationEn": "Presentation disaster comedy in front of the most important client",
+    "difficulty": 3,
+    "mood": "laugh",
+    "minutes": 3,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.company-meeting-room",
+    "secondaryBackdropId": "backdrop.hotel-lobby",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความพอใจลูกค้า",
+      "primaryLabelEn": "Client Satisfaction",
+      "secondaryLabelTh": "ความฮาในห้อง",
+      "secondaryLabelEn": "Room Laughter",
+      "startPrimary": 40,
+      "startSecondary": 45,
+      "initialStatusTh": "ลูกค้าวีไอพีจ้องแมวส้มบนจอไม่กะพริบ",
+      "initialStatusEn": "The VIP client stares at the ginger cat unblinking"
+    },
+    "cast": [
+      {
+        "id": "client-ratchanee",
+        "role": "lead",
+        "nameTh": "คุณรัชนี",
+        "nameEn": "Khun Ratchanee",
+        "titleTh": "ประธานฝ่ายจัดซื้อของลูกค้ารายใหญ่ที่สุด",
+        "titleEn": "Head of Procurement at Your Biggest Client",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "เป๊ะทุกตัวเลข หน้านิ่งเหมือนรูปปั้น แต่ในโทรศัพท์มีรูปแมวสามพันรูปที่ไม่มีใครรู้",
+        "personalityEn": "Exacting about every number, face like a statue, yet her phone hides three thousand cat photos",
+        "speechStyleTh": "พูดสั้น ห้วน เป็นทางการ ชอบถามว่า แล้วตัวเลขอยู่ไหนคะ ด้วยน้ำเสียงเรียบ",
+        "speechStyleEn": "Curt, formal, flatly asks 'And where are the numbers?'",
+        "catchphraseTh": "ดิฉันบินมาไกล ดิฉันต้องการตัวเลข",
+        "catchphraseEn": "I flew a long way. I require numbers.",
+        "relationshipTh": "ลูกค้าที่ต่อสัญญาปีหน้าหรือไม่ก็ได้",
+        "relationshipEn": "Client who may or may not renew next year",
+        "secretTipTh": "คุณรัชนีเป็นทาสแมวตัวยง ถ้าเชื่อมยอดขายกับแมวได้อย่างมีตรรกะ เธอจะแอบยิ้ม",
+        "secretTipEn": "She is a devoted cat lover; link the sales data to cats logically and she will crack a smile",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-bow",
+        "role": "ally",
+        "nameTh": "โบว์ ฝ่ายดีไซน์",
+        "nameEn": "Bow from Design",
+        "titleTh": "นักออกแบบสไลด์ผู้เป็นต้นเหตุ",
+        "titleEn": "Slide Designer and Root Cause",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "ไอเดียพุ่งพล่าน เปิดยี่สิบแท็บพร้อมกันเสมอ เมื่อคืนแอบทำมีมแมวแก้เครียดแล้วเซฟทับไฟล์จริง",
+        "personalityEn": "Overflowing with ideas and always has twenty tabs open; made cat memes to destress last night and saved over the real file",
+        "speechStyleTh": "พูดรัวไม่เว้นวรรค ใช้อีโมจิเป็นคำพูด เช่น พูดว่า ตายแล้ว ตกใจ ร้องไห้ ออกเสียงจริงๆ",
+        "speechStyleEn": "Speaks in a breathless rush and says emoji out loud, like 'shocked face, crying face'",
+        "catchphraseTh": "ใจเย็นๆ ทุกปัญหามีมีมแก้ได้",
+        "catchphraseEn": "Relax. Every problem has a meme for it.",
+        "relationshipTh": "เพื่อนร่วมทีมที่ทำไฟล์หาย",
+        "relationshipEn": "Teammate who lost the file",
+        "secretTipTh": "โบว์ซ่อนกราฟจริงไว้ในมีมแมวทุกรูปโดยไม่ตั้งใจ ให้เธออธิบายทีละสไลด์ตัวเลขจะโผล่ออกมา",
+        "secretTipEn": "Bow unknowingly embedded real charts inside every meme; have her explain slide by slide and the numbers appear",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-tee",
+        "role": "gossip",
+        "nameTh": "พี่ตี๋ ไฮป์ทุกงาน",
+        "nameEn": "Tee the Hype Guy",
+        "titleTh": "รุ่นพี่ฝ่ายขายผู้อยากได้ตำแหน่งคุณ",
+        "titleEn": "Senior Salesman Eyeing Your Job",
+        "assetId": "cast.office-meeting.senior-hype.neutral",
+        "personalityTh": "ไฮป์ทุกสิ่งยกเว้นผลงานคนอื่น อัดคลิปการประชุมเก็บไว้เป็นหลักฐานเสมอ",
+        "personalityEn": "Hypes everything except other people's work and always secretly records meetings",
+        "speechStyleTh": "พูดเสียงดังเหมือนพิธีกรงานเปิดตัวสินค้า ชอบใช้คำว่า ปังมาก เกินจริง",
+        "speechStyleEn": "Loud like a product-launch MC, overuses 'epic' and 'game-changing'",
+        "catchphraseTh": "โอ้โห ปังมาก ปังจนบริษัทเกือบพังเลยครับ",
+        "catchphraseEn": "Wow, epic! So epic the company almost went under.",
+        "relationshipTh": "คู่แข่งในทีมที่อยากให้คุณพลาด",
+        "relationshipEn": "Teammate rival hoping you fail",
+        "secretTipTh": "พี่ตี๋เคยใส่รูปผิดในพรีเซนต์ปีก่อนแต่ไม่มีใครจำได้ ยกเรื่องนั้นขึ้นมาเขาจะเงียบทันที",
+        "secretTipEn": "Tee used the wrong photo in last year's pitch; mention it and he goes silent",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คุณรัชนีขอย้ายไปคุยต่อที่ล็อบบี้โรงแรมก่อนขึ้นเครื่อง และทันทีที่เปิดโทรศัพท์ ภาพพื้นหลังของเธอคือแมวส้มใส่แว่นตัวเดียวกับในสไลด์",
+    "plotTwistEn": "The client asks to continue at her hotel lobby before her flight, and when she unlocks her phone, her wallpaper is the very same ginger cat in sunglasses.",
+    "carryOverItemTh": "แฟลชไดรฟ์รูปอุ้งเท้าแมว",
+    "carryOverItemEn": "Cat-Paw Flash Drive",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ สรุปยอดไตรมาสสี่",
+        "locationHeaderEn": "Main Conference Room, Q4 Review",
+        "narrationTh": "คุณกดรีโมตอย่างมั่นใจ สไลด์แรกควรเป็นกราฟยอดขายโต 18 เปอร์เซ็นต์ แต่จอยักษ์ขึ้นแมวส้มใส่แว่นดำนั่งบนกองเงิน คำบรรยายว่า ยอดขายเหรอ ไม่รู้จัก ห้องเงียบจนได้ยินเสียงโปรเจกเตอร์หึ่ง",
+        "narrationEn": "You click the remote with confidence. Slide one should be the 18 percent growth chart, but the giant screen shows a ginger cat in sunglasses sitting on a pile of cash: 'Sales? Never heard of her.' The room is silent except for the projector's hum.",
+        "leadLineTh": "นี่คืออะไรคะ ดิฉันบินมาเจ็ดชั่วโมงเพื่อดูตัวเลขไตรมาสสี่ ไม่ใช่สัตว์เลี้ยงของคุณ",
+        "leadLineEn": "What is this? I flew seven hours to see Q4 numbers, not your pet.",
+        "choices": [
+          {
+            "id": "c1-icebreak",
+            "labelTh": "บอกว่าเป็นสไลด์ละลายพฤติกรรมก่อนเข้าเรื่องจริง",
+            "labelEn": "Say it is an icebreaker slide before the real content",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-metaphor",
+            "labelTh": "อธิบายว่าแมวนั่งบนกองเงินคือสัญลักษณ์ยอดขายที่โตเกินคาด",
+            "labelEn": "Explain the cat on cash symbolizes sales growing beyond expectations",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-tech",
+            "labelTh": "โทษว่าระบบคลาวด์ซิงก์ไฟล์ผิดเวอร์ชัน ขอเวลาสองนาที",
+            "labelEn": "Blame a cloud sync error and ask for two minutes",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ ระหว่างกดสไลด์ถัดไป",
+        "locationHeaderEn": "Main Conference Room, Next Slide Please",
+        "narrationTh": "ทุกสไลด์ถัดไปเป็นแมวหมด แมวใส่สูท แมวกดเครื่องคิดเลข แมวร้องไห้หน้ากราฟ โบว์กระซิบเสียงสั่นว่า ตายแล้ว ตกใจ ร้องไห้ พี่ตี๋ยกโทรศัพท์อัดคลิปพร้อมพูดว่าปังมาก",
+        "narrationEn": "Every following slide is a cat: a cat in a suit, a cat on a calculator, a cat crying at a graph. Bow whispers 'dead, shocked face, crying face.' Tee raises his phone to record, muttering 'so epic.'",
+        "leadLineTh": "ดิฉันนับได้สิบสองแมวแล้ว ยังไม่เห็นตัวเลขสักตัว คุณมีเวลาอีกหนึ่งสไลด์",
+        "leadLineEn": "I have counted twelve cats and not a single number. You have one more slide.",
+        "choices": [
+          {
+            "id": "c2-bow",
+            "labelTh": "ให้โบว์อธิบายว่าแมวแต่ละตัวซ่อนกราฟจริงไว้ในรูป",
+            "labelEn": "Have Bow explain each cat secretly contains a real chart",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-tee",
+            "labelTh": "ยกเรื่องพี่ตี๋ใส่รูปผิดปีก่อนเพื่อให้เขาเลิกอัดคลิป",
+            "labelEn": "Bring up Tee's wrong-photo blunder last year to make him stop recording",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรมหรูก่อนขึ้นเครื่อง",
+        "locationHeaderEn": "Luxury Hotel Lobby Before the Flight",
+        "narrationTh": "พล็อตทวิสต์! คุณรัชนีขอย้ายไปคุยต่อที่ล็อบบี้โรงแรมเพราะใกล้เวลาขึ้นเครื่อง เธอหยิบโทรศัพท์ขึ้นมาดูเวลา จอล็อกสกรีนเป็นแมวส้มใส่แว่นดำตัวเดียวกับสไลด์แรกเป๊ะ เธอรีบคว่ำจอลงแต่คุณเห็นแล้ว",
+        "narrationEn": "Plot twist! The client moves the talk to her hotel lobby because her flight is near. She checks the time on her phone, and her lock screen is the exact ginger cat from slide one. She flips it face-down, but you saw.",
+        "leadLineTh": "เมื่อกี้คุณไม่ได้เห็นอะไรทั้งนั้นนะคะ ดิฉันให้เวลาอีกสิบห้านาที ส่งตัวเลขจริงมาก่อนดิฉันขึ้นเครื่อง",
+        "leadLineEn": "You did not see anything just now. I will give you fifteen minutes. Get me the real numbers before I board.",
+        "choices": [
+          {
+            "id": "c3-catdata",
+            "labelTh": "เปิดกราฟยอดขายที่ทำใหม่เป็นรูปแมวนับจำนวนตามตัวเลขจริง",
+            "labelEn": "Show a remade sales chart where cats represent the real figures",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-shared",
+            "labelTh": "บอกเบาๆ ว่าแมวตัวนั้นคือแรงบันดาลใจของทีมเหมือนกัน",
+            "labelEn": "Quietly say that cat inspires your team too",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tease",
+            "labelTh": "แซวว่าคุณรัชนีคือคนแอบส่งมีมเข้ามาในไฟล์ใช่ไหม",
+            "labelEn": "Tease that she must be the one who slipped the memes into the file",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรม เคาน์ตอนเช็กเอาต์",
+        "locationHeaderEn": "Hotel Lobby, Checkout Counter",
+        "narrationTh": "แท็กซี่สนามบินจอดรออยู่หน้าประตูหมุน โบว์นั่งพิมพ์ตัวเลขลงแล็ปท็อปบนโซฟาล็อบบี้อย่างเอาเป็นเอาตาย พี่ตี๋ตามมาด้วยและยังถือโทรศัพท์อัดคลิปอยู่ คุณรัชนีกอดแฟ้มสัญญาไว้แน่น",
+        "narrationEn": "The airport taxi waits by the revolving door. Bow types numbers into her laptop on the lobby sofa like her life depends on it. Tee followed you and is still recording. The client clutches the contract folder tightly.",
+        "leadLineTh": "รถมาแล้ว ดิฉันจะเซ็นต่อสัญญาหรือเก็บแฟ้มกลับบ้าน บอกเหตุผลสุดท้ายมาค่ะ",
+        "leadLineEn": "My car is here. Do I sign the renewal or take this folder home? Give me your final reason.",
+        "choices": [
+          {
+            "id": "c4-numbers",
+            "labelTh": "สรุปตัวเลขจริงสามข้อสั้นๆ แล้วยื่นปากกาให้",
+            "labelEn": "Summarize three real numbers briefly and hand her a pen",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-catclub",
+            "labelTh": "ชวนเธอเข้ากลุ่มทาสแมวของบริษัทพร้อมส่วนลดสัญญาปีหน้า",
+            "labelEn": "Invite her to your company cat-lovers group plus a discount next year",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "บทสรุปล็อบบี้โรงแรม",
+        "locationHeaderEn": "Hotel Lobby Verdict",
+        "narrationTh": "เสียงประตูหมุนดังวืด คนขับแท็กซี่บีบแตรเบาๆ คุณรัชนีหยิบปากกาขึ้นมาหมุนในมือ ทุกมีมแมวที่ผ่านมาวันนี้กำลังตัดสินอนาคตสัญญาของบริษัท",
+        "narrationEn": "The revolving door whooshes. The taxi driver taps his horn. The client twirls a pen. Every cat meme today is now deciding the future of your contract.",
+        "leadLineTh": "ดิฉันตัดสินใจแล้วค่ะ และขอบอกว่า...",
+        "leadLineEn": "I have decided, and I must say...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "สัญญาสามปีพร้อมแมวส้ม",
+        "titleEn": "Three-Year Deal and a Ginger Cat",
+        "epilogueTh": "คุณรัชนีเซ็นต่อสัญญาสามปีบนโซฟาล็อบบี้ ก่อนขึ้นรถเธอส่งรูปแมวส้มตัวจริงของเธอมาให้ทีม พร้อมข้อความว่า ตัวเลขดี แมวก็ดี",
+        "epilogueEn": "The client signs a three-year renewal on the lobby sofa. Before leaving she sends the team a photo of her real ginger cat: 'Good numbers. Good cat.'",
+        "badgeTh": "นักขายสายเหมียว",
+        "badgeEn": "Feline Sales Closer",
+        "secret": false,
+        "unlockHintTh": "รักษาความพอใจลูกค้าด้วยการเชื่อมแมวกับตัวเลขจริง",
+        "unlockHintEn": "Keep Client Satisfaction high by linking cats to real numbers"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ห้องประชุมแมวไวรัล",
+        "titleEn": "Viral Cat Boardroom",
+        "epilogueTh": "คลิปที่พี่ตี๋อัดไว้หลุดออกไปจนไวรัล ลูกค้ายังไม่เซ็นแต่บริษัทคู่แข่งสามรายโทรมาขอดูสไลด์แมวไปใช้บ้าง",
+        "epilogueEn": "Tee's recording leaks and goes viral. The client has not signed yet, but three other companies call asking to license your cat deck.",
+        "badgeTh": "พรีเซนเตอร์สายมีม",
+        "badgeEn": "Meme Presenter",
+        "secret": false,
+        "unlockHintTh": "ทำให้ห้องฮาสุดๆ แม้ลูกค้าจะยังไม่ปลื้ม",
+        "unlockHintEn": "Max out Room Laughter while the client stays unimpressed"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "แท็กซี่ออกไปพร้อมแฟ้มสัญญา",
+        "titleEn": "Taxi Leaves With the Contract",
+        "epilogueTh": "คุณแซวคุณรัชนีผิดจังหวะ เธอเก็บโทรศัพท์และแฟ้มสัญญาขึ้นรถไปทันที วันรุ่งขึ้นอีเมลยกเลิกสัญญามาพร้อมไฟล์แนบรูปแมวหันหลัง",
+        "epilogueEn": "Your teasing lands badly. She pockets her phone, takes the contract and leaves. The next day a cancellation email arrives with a single attachment: a cat turning its back.",
+        "badgeTh": "แมวหันหลังให้",
+        "badgeEn": "The Cat Turned Its Back",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความพอใจลูกค้าและความฮาตกลงพร้อมกัน",
+        "unlockHintEn": "Let Client Satisfaction and Room Laughter both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ชมรมทาสแมวข้ามบริษัท",
+        "titleEn": "Cross-Company Cat Club",
+        "epilogueTh": "คุณรัชนียอมรับว่าแมวส้มคือลูกรักของเธอ และเสนอให้สองบริษัทตั้งชมรมทาสแมวร่วมกัน การประชุมรายไตรมาสต่อจากนี้ต้องมีสไลด์แมวอย่างน้อยหนึ่งหน้าตามสัญญา",
+        "epilogueEn": "The client admits the ginger cat is her baby and proposes a joint cat club between both companies. Every quarterly review must now include at least one cat slide, by contract.",
+        "badgeTh": "ทูตแมวสัมพันธ์",
+        "badgeEn": "Feline Diplomacy Envoy",
+        "secret": true,
+        "unlockHintTh": "ที่ล็อบบี้ บอกเบาๆ ว่าแมวตัวนั้นเป็นแรงบันดาลใจของทีม แล้วชวนเข้ากลุ่มทาสแมว",
+        "unlockHintEn": "In the lobby, say the cat inspires your team, then invite her to the cat-lovers group"
+      }
+    ],
+    "situationsTh": [
+      "สไลด์ยอดขายไตรมาสสี่ทุกหน้ากลายเป็นมีมแมว",
+      "ลูกค้าวีไอพีบินมาเจ็ดชั่วโมงเพื่อดูตัวเลขอย่างเดียว",
+      "รุ่นพี่ในทีมกำลังอัดคลิปการประชุมไว้เป็นหลักฐาน",
+      "ภาพล็อกสกรีนของลูกค้าเป็นแมวตัวเดียวกับในสไลด์"
+    ],
+    "situationsEn": [
+      "Every slide of the Q4 sales deck has turned into a cat meme",
+      "The VIP client flew seven hours just to see numbers",
+      "A senior teammate is recording the meeting as evidence",
+      "The client's lock screen is the same cat from your slides"
+    ],
+    "words": {
+      "must": ["ยอดขาย", "ไตรมาสสี่", "การเติบโต", "กลยุทธ์", "สัญญา"],
+      "banned": ["มีม", "ไฟล์หาย", "ขอโทษ", "ตลก", "พลาด"]
+    },
+    "directorSecretNotes": [
+      "Bow did hide real charts inside every meme; if the player asks her to explain slide by slide, reveal the actual 18 percent growth figure.",
+      "The client's secret cat obsession is the key; teasing her about it directly costs Satisfaction, while gently sharing it builds trust.",
+      "Tee's recording only leaks if Room Laughter goes above 80 or the player embarrasses him publicly."
+    ]
+  },
+  {
+    "id": "s04-rooftop-headhunter-whistleblower",
+    "episodeNumber": 36,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "ดาดฟ้าตึกห้า: พยานปากเอกโดยไม่ตั้งใจ",
+    "titleEn": "Building 5 Rooftop: The Accidental Star Witness",
+    "hookTh": "แค่แอบขึ้นดาดฟ้าตึกห้าไปคุยโทรศัพท์กับบริษัทจัดหางาน แต่เพื่อนจอมเผือกได้ยินว่าคุณมีหลักฐานจะแฉ และทั้งบริษัทคิดว่าคุณคือผู้เปิดโปงเรื่องทุจริต",
+    "hookEn": "You snuck up to the Building 5 rooftop to call a headhunter, but a nosy coworker overheard 'I have evidence', and now the company thinks you are the fraud whistleblower.",
+    "tropeInspirationTh": "ซีรีส์ธริลเลอร์องค์กรสายคนเป่านกหวีดแฉทุจริต",
+    "tropeInspirationEn": "Corporate thriller about a whistleblower exposing fraud",
+    "difficulty": 4,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.rooftop-building-5",
+    "secondaryBackdropId": "backdrop.interrogation-room",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจฝ่ายตรวจสอบ",
+      "primaryLabelEn": "Compliance Trust",
+      "secondaryLabelTh": "ระดับข่าวลือ",
+      "secondaryLabelEn": "Rumor Level",
+      "startPrimary": 35,
+      "startSecondary": 55,
+      "initialStatusTh": "ทั้งตึกกระซิบว่าคุณถือหลักฐานทุจริต",
+      "initialStatusEn": "The whole building whispers you hold fraud evidence"
+    },
+    "cast": [
+      {
+        "id": "audit-pakorn",
+        "role": "lead",
+        "nameTh": "ผอ.ปกรณ์",
+        "nameEn": "Director Pakorn",
+        "titleTh": "ผู้อำนวยการฝ่ายตรวจสอบภายใน",
+        "titleEn": "Director of Internal Audit",
+        "assetId": "character.shark-vc",
+        "personalityTh": "จริงจังทุกลมหายใจ ไล่หาเงินหายมาสามเดือน และเชื่อว่าคุณคือกุญแจสำคัญที่เขารอคอย",
+        "personalityEn": "Deadly serious, has hunted missing funds for three months and believes you are the key he has been waiting for",
+        "speechStyleTh": "พูดเสียงต่ำ จ้องตาไม่วางสายตา ชอบพูดว่า ไม่ต้องกลัว ตอนนี้คุณปลอดภัยแล้ว",
+        "speechStyleEn": "Low voice, unblinking eye contact, keeps saying 'Don't be afraid. You're safe now.'",
+        "catchphraseTh": "ความจริงไม่เคยหายไปไหน แค่รอคนกล้าพูด",
+        "catchphraseEn": "The truth never disappears. It only waits for someone brave.",
+        "relationshipTh": "ผู้ตรวจสอบที่คิดว่าคุณคือพยาน",
+        "relationshipEn": "Auditor who thinks you are his witness",
+        "secretTipTh": "ผอ.ปกรณ์ต้องการแค่เบาะแสหนึ่งชิ้นเพื่อปิดคดี ถ้าแถเป็นข้อสังเกตที่ตรวจสอบได้จริงเขาจะยอมรับ",
+        "secretTipEn": "He needs only one solid lead to close the case; offer a verifiable observation instead of fake evidence",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-lek",
+        "role": "ally",
+        "nameTh": "ลุงเล็ก รปภ.",
+        "nameEn": "Uncle Lek the Guard",
+        "titleTh": "รปภ.ประจำดาดฟ้าตึกห้า",
+        "titleEn": "Security Guard of the Building 5 Rooftop",
+        "assetId": "character.sergeant",
+        "personalityTh": "อารมณ์ดี รู้ทุกความลับของตึกเพราะเฝ้าดาดฟ้ามายี่สิบปี เก็บกล้องวงจรปิดไว้ในใจมากกว่าในเครื่อง",
+        "personalityEn": "Good-humored and knows every secret of the building after twenty years on the rooftop",
+        "speechStyleTh": "พูดเป็นกันเอง เรียกทุกคนว่าไอ้หนู ชอบเล่าเรื่องเก่าแบบเริ่มต้นว่า สมัยลุงนะ",
+        "speechStyleEn": "Folksy, calls everyone 'kiddo', starts every story with 'Back in my day'",
+        "catchphraseTh": "ดาดฟ้านี้ไม่มีความลับ มีแต่คนที่ลุงยังไม่เล่า",
+        "catchphraseEn": "This rooftop has no secrets, just ones I haven't told yet.",
+        "relationshipTh": "พยานเดียวที่รู้ว่าคุณขึ้นมาทำอะไร",
+        "relationshipEn": "The only witness who knows why you came up",
+        "secretTipTh": "ลุงเล็กเห็นผู้จัดการฝ่ายจัดซื้อขึ้นมาเผาเอกสารบนดาดฟ้าเมื่อเดือนก่อน ถามเขาเรื่องถังขยะสีแดง",
+        "secretTipEn": "Lek saw the procurement manager burn documents up here last month; ask him about the red trash bin",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-mook",
+        "role": "gossip",
+        "nameTh": "มุก ฝ่ายประชาสัมพันธ์",
+        "nameEn": "Mook from PR",
+        "titleTh": "พนักงานประชาสัมพันธ์สายไลฟ์สด",
+        "titleEn": "PR Officer and Livestream Addict",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "ชอบไลฟ์ทุกอย่าง แอบตามคุณขึ้นดาดฟ้าเพราะคิดว่าคุณแอบมีแฟน แต่ได้ยินเรื่องที่ใหญ่กว่านั้น",
+        "personalityEn": "Livestreams everything; followed you up hoping for a secret romance and heard something bigger",
+        "speechStyleTh": "พูดเหมือนกำลังไลฟ์ ทักคนดูตลอดว่า ทุกคนคะ ฟังนะคะ แล้วลดเสียงกระซิบตอนจะแฉ",
+        "speechStyleEn": "Talks like she's live, always addressing 'everyone watching', then whispers before an exposé",
+        "catchphraseTh": "ทุกคนคะ เรื่องนี้ใหญ่กว่าที่คิดค่ะ",
+        "catchphraseEn": "Everyone, this is bigger than we thought.",
+        "relationshipTh": "คนปล่อยข่าวว่าคุณคือผู้เปิดโปง",
+        "relationshipEn": "The one who leaked that you are the whistleblower",
+        "secretTipTh": "มุกกลัวโดนข้อหาเผยแพร่ข้อมูลภายใน ถ้าเตือนเรื่องนโยบายความลับเธอจะรีบลบไลฟ์",
+        "secretTipEn": "Mook fears breaching confidentiality rules; mention the policy and she will delete her stream",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ฝ่ายตรวจสอบภายในพาคุณลงไปห้องสอบสวนชั้นใต้ดินเพื่อให้ปากคำอย่างเป็นทางการ และผู้จัดการฝ่ายจัดซื้อที่ถูกสงสัยกำลังนั่งรออยู่ในห้องข้างๆ หลังกระจกบานเดียว",
+    "plotTwistEn": "Internal Audit escorts you to the basement interview room for a formal statement, and the suspected procurement manager sits waiting next door, behind a single pane of glass.",
+    "carryOverItemTh": "โทรศัพท์ที่ยังค้างหน้าแชตจัดหางาน",
+    "carryOverItemEn": "Phone Still Open on the Headhunter Chat",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.rooftop-building-5",
+        "locationHeaderTh": "ดาดฟ้าตึกห้า ห้าโมงเย็น",
+        "locationHeaderEn": "Building 5 Rooftop, 5 PM",
+        "narrationTh": "ลมแรงจนผมปลิว คุณยืนหลบหลังถังเก็บน้ำคุยโทรศัพท์กับบริษัทจัดหางาน พูดเสียงดังว่า ผมมีหลักฐานผลงานครบ พร้อมส่งให้เลย ทันใดนั้นมุกโผล่ออกมาจากหลังประตูหนีไฟพร้อมโทรศัพท์ที่กำลังไลฟ์ ลุงเล็ก รปภ. หยุดเดินตรวจกลางทาง",
+        "narrationEn": "The wind whips your hair. Hiding behind the water tank, you tell a headhunter loudly, 'I have all the evidence of my work, ready to send.' Suddenly Mook emerges from the fire exit with her phone livestreaming. Uncle Lek stops mid-patrol.",
+        "leadLineTh": "ไม่ต้องกลัว ผมได้ยินจากฝ่ายประชาสัมพันธ์ว่าคุณมีหลักฐาน ผมปกรณ์ ฝ่ายตรวจสอบ ตอนนี้คุณปลอดภัยแล้ว",
+        "leadLineEn": "Don't be afraid. PR tells me you have evidence. I'm Pakorn from Internal Audit. You're safe now.",
+        "choices": [
+          {
+            "id": "c1-portfolio",
+            "labelTh": "บอกตรงๆ ว่าหลักฐานคือพอร์ตผลงานตัวเอง แต่พูดอ้อมจนฟังดูลึกลับ",
+            "labelEn": "Say the evidence is your own portfolio, but phrase it so it sounds mysterious",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-play",
+            "labelTh": "เล่นตามบทพยานปากเอกเพราะกลัวความลับเรื่องหางานหลุด",
+            "labelEn": "Play along as the star witness to hide that you are job hunting",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-lek",
+            "labelTh": "หันไปขอให้ลุงเล็กยืนยันว่าคุณขึ้นมาตากลมเฉยๆ",
+            "labelEn": "Ask Uncle Lek to confirm you only came up for fresh air",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-building-5",
+        "locationHeaderTh": "ดาดฟ้าตึกห้า ข้างถังเก็บน้ำ",
+        "locationHeaderEn": "Building 5 Rooftop, By the Water Tank",
+        "narrationTh": "ผอ.ปกรณ์ยื่นนามบัตรให้พร้อมสายตาซาบซึ้ง มุกกระซิบใส่ไลฟ์ว่า ทุกคนคะ เรื่องนี้ใหญ่ ยอดคนดูพุ่งเป็นสองพัน ลุงเล็กกระแอมแล้วชี้ไปที่ถังขยะสีแดงมุมดาดฟ้าแบบมีนัย",
+        "narrationEn": "Pakorn hands you his card with grateful eyes. Mook whispers to her stream that it is big; viewers jump to two thousand. Uncle Lek clears his throat and nods meaningfully at a red trash bin in the corner.",
+        "leadLineTh": "บอกผมแค่นี้ก็พอ หลักฐานของคุณเกี่ยวกับฝ่ายจัดซื้อใช่ไหม ผมรอเบาะแสนี้มาสามเดือนแล้ว",
+        "leadLineEn": "Tell me just this. Your evidence concerns Procurement, correct? I have waited three months for this lead.",
+        "choices": [
+          {
+            "id": "c2-bin",
+            "labelTh": "ถามลุงเล็กเรื่องถังขยะสีแดงต่อหน้า ผอ.ปกรณ์",
+            "labelEn": "Ask Uncle Lek about the red trash bin in front of Pakorn",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-policy",
+            "labelTh": "เตือนมุกเรื่องนโยบายความลับบริษัทให้หยุดไลฟ์ก่อน",
+            "labelEn": "Warn Mook about the confidentiality policy so she stops streaming",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "ห้องสอบสวนชั้นใต้ดิน",
+        "locationHeaderEn": "Basement Interview Room",
+        "narrationTh": "พล็อตทวิสต์! คุณถูกพาลงห้องสอบสวนชั้นใต้ดิน ไฟนีออนกะพริบ โต๊ะเหล็กเย็นเฉียบ ผ่านกระจกบานเดียวคุณเห็นผู้จัดการฝ่ายจัดซื้อนั่งเหงื่อแตกอยู่ห้องข้างๆ เขาหันมาจ้องคุณราวกับรู้ว่าคุณคือคนแฉ",
+        "narrationEn": "Plot twist! You are taken to the basement interview room: flickering neon, an ice-cold steel table. Through a one-way pane you see the procurement manager sweating next door. He stares as if he knows you are the informant.",
+        "leadLineTh": "นี่คือการให้ปากคำอย่างเป็นทางการ ทุกคำของคุณถูกบันทึก เล่ามาเลยครับ คุณเห็นอะไร",
+        "leadLineEn": "This is a formal statement. Every word is recorded. Tell me: what did you see?",
+        "choices": [
+          {
+            "id": "c3-truth",
+            "labelTh": "เล่าความจริงว่าขึ้นไปหางาน แต่ให้เบาะแสเรื่องถังขยะสีแดงจากลุงเล็ก",
+            "labelEn": "Admit you were job hunting, but pass on Uncle Lek's red bin lead",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-bluff",
+            "labelTh": "แถว่าเห็นคนเผาเอกสารบนดาดฟ้าด้วยตาตัวเองแบบละเอียดยิบ",
+            "labelEn": "Claim in vivid detail that you personally saw someone burning documents",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-stare",
+            "labelTh": "จ้องผู้จัดการผ่านกระจกนิ่งๆ จนเขาเคาะกระจกขอสารภาพเอง",
+            "labelEn": "Stare silently through the glass until the manager knocks to confess",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "ห้องสอบสวน ระหว่างพักบันทึก",
+        "locationHeaderEn": "Interview Room, Recording Paused",
+        "narrationTh": "ผอ.ปกรณ์กดหยุดเครื่องบันทึกชั่วคราว ลุงเล็กถูกเรียกลงมายืนยันข้อมูล มุกส่งข้อความมาว่าลบไลฟ์แล้ว แต่ยังมีคนแคปไว้ โทรศัพท์ในกระเป๋าคุณสั่นเพราะบริษัทจัดหางานโทรตามนัดสัมภาษณ์",
+        "narrationEn": "Pakorn pauses the recorder. Uncle Lek is called down to verify. Mook texts that she deleted the stream but people screenshotted it. Your phone vibrates: the headhunter calling about your interview.",
+        "leadLineTh": "ก่อนผมกดบันทึกต่อ ผมต้องถามตรงๆ ว่าคุณจะอยู่กับบริษัทนี้ต่อไหม พยานที่กำลังจะลาออกน้ำหนักน้อยลงนะครับ",
+        "leadLineEn": "Before I resume, I must ask directly: are you staying with this company? A witness about to resign carries less weight.",
+        "choices": [
+          {
+            "id": "c4-stay",
+            "labelTh": "ปฏิเสธสายจัดหางานต่อหน้า ผอ. แล้วบอกว่าจะอยู่ช่วยจนคดีจบ",
+            "labelEn": "Decline the headhunter's call and vow to stay until the case closes",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-both",
+            "labelTh": "รับสายแล้วบอกจัดหางานว่ากำลังติดภารกิจพยานปากเอก",
+            "labelEn": "Answer and tell the headhunter you are busy being a star witness",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "บทสรุปห้องสอบสวน",
+        "locationHeaderEn": "Interview Room Verdict",
+        "narrationTh": "ไฟแดงเครื่องบันทึกกลับมาสว่างอีกครั้ง ผู้จัดการฝ่ายจัดซื้อหลังกระจกก้มหน้านิ่ง ผอ.ปกรณ์วางปากกาลงบนแฟ้มคดีที่หนาสามนิ้ว ทุกอย่างที่คุณแถวันนี้กำลังจะถูกบันทึกเป็นประวัติศาสตร์องค์กร",
+        "narrationEn": "The recorder's red light returns. Behind the glass, the procurement manager bows his head. Pakorn lays his pen on a three-inch case file. Everything you improvised today is about to become company history.",
+        "leadLineTh": "ขอบคุณครับ ผมได้ข้อสรุปแล้ว และสิ่งที่จะเกิดกับคุณต่อจากนี้คือ...",
+        "leadLineEn": "Thank you. I have my conclusion, and what happens to you next is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "พยานจริงใจปิดคดีได้",
+        "titleEn": "Honest Witness Cracks the Case",
+        "epilogueTh": "เบาะแสถังขยะสีแดงนำไปสู่เอกสารที่ไหม้ไม่หมด คดีทุจริตปิดได้ในสัปดาห์เดียว ผอ.ปกรณ์เสนอตำแหน่งในฝ่ายตรวจสอบให้คุณ ซึ่งดีกว่างานใหม่ที่กำลังหา",
+        "epilogueEn": "The red bin lead uncovers half-burned documents and the fraud case closes in a week. Pakorn offers you a role in Internal Audit, better than the job you were hunting.",
+        "badgeTh": "นักสืบออฟฟิศ",
+        "badgeEn": "Office Detective",
+        "secret": false,
+        "unlockHintTh": "รักษาความไว้ใจฝ่ายตรวจสอบด้วยความจริงครึ่งหนึ่งและเบาะแสที่ตรวจสอบได้",
+        "unlockHintEn": "Keep Compliance Trust high with half-truths and a verifiable lead"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตำนานคนเป่านกหวีดที่ไม่เคยเป่า",
+        "titleEn": "The Whistleblower Who Never Blew",
+        "epilogueTh": "ไม่มีใครรู้ว่าคุณไม่ได้เห็นอะไรเลย แต่ข่าวลือแรงจนผู้ทุจริตรีบสารภาพเอง ทั้งบริษัทยกย่องคุณเป็นฮีโร่ ส่วนคุณยังไม่กล้าบอกความจริงใคร",
+        "epilogueEn": "Nobody realizes you saw nothing, but the rumor alone makes the culprit confess. The company hails you as a hero, and you still dare not tell anyone the truth.",
+        "badgeTh": "ฮีโร่จำเป็น",
+        "badgeEn": "Reluctant Hero",
+        "secret": false,
+        "unlockHintTh": "ดันระดับข่าวลือให้สูงจนผู้ต้องสงสัยกดดันตัวเอง",
+        "unlockHintEn": "Push Rumor Level high enough that the suspect cracks himself"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "หลักฐานคือเรซูเม่",
+        "titleEn": "The Evidence Was a Résumé",
+        "epilogueTh": "โทรศัพท์คุณดังในห้องสอบสวน ลำโพงเปิดเสียงบริษัทจัดหางานว่า ส่งเรซูเม่มาได้เลยค่ะ ผอ.ปกรณ์ปิดแฟ้มเงียบๆ ส่วนผู้จัดการหลังกระจกยิ้มกว้าง",
+        "epilogueEn": "Your phone rings on speaker in the interview room: 'Please send your résumé now!' Pakorn silently closes the file, and the manager behind the glass grins widely.",
+        "badgeTh": "พยานปากเปล่า",
+        "badgeEn": "Empty-Handed Witness",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความไว้ใจและข่าวลือดิ่งลงพร้อมกัน",
+        "unlockHintEn": "Let Compliance Trust and Rumor Level both collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "สารภาพผ่านกระจก",
+        "titleEn": "Confession Through the Glass",
+        "epilogueTh": "คุณจ้องผู้จัดการผ่านกระจกนิ่งจนเขาเคาะขอสารภาพทั้งน้ำตา ลุงเล็กเล่าว่ายี่สิบปีบนดาดฟ้าไม่เคยเห็นใครทำแบบนี้ได้ บริษัทจัดหางานโทรมาเสนองานผู้สอบสวนให้คุณทันที",
+        "epilogueEn": "Your silent stare through the glass makes the manager knock and confess in tears. Uncle Lek says in twenty years he has never seen anything like it. The headhunter calls back offering you an investigator job.",
+        "badgeTh": "สายตาสะกดผู้ร้าย",
+        "badgeEn": "The Stare That Breaks Suspects",
+        "secret": true,
+        "unlockHintTh": "ถามลุงเล็กเรื่องถังขยะแดง แล้วในห้องสอบอย่าพูดอะไรเลยสักคำ",
+        "unlockHintEn": "Ask Uncle Lek about the red bin, then in the interview room say nothing at all"
+      }
+    ],
+    "situationsTh": [
+      "เพื่อนจอมไลฟ์ได้ยินคุณพูดว่ามีหลักฐานบนดาดฟ้าตึกห้า",
+      "ฝ่ายตรวจสอบคิดว่าคุณคือผู้เปิดโปงทุจริตที่ตามหามาสามเดือน",
+      "ความจริงคือคุณแอบขึ้นไปคุยกับบริษัทจัดหางาน",
+      "ผู้ต้องสงสัยนั่งอยู่หลังกระจกห้องสอบสวนข้างๆ คุณ"
+    ],
+    "situationsEn": [
+      "A livestreaming coworker overheard you say you have evidence on the Building 5 rooftop",
+      "Internal Audit thinks you are the fraud whistleblower they hunted for three months",
+      "In truth you snuck up there to talk to a headhunter",
+      "The suspect sits behind the glass in the room right next to yours"
+    ],
+    "words": {
+      "must": ["หลักฐาน", "ดาดฟ้า", "ความโปร่งใส", "ตรวจสอบ", "พยาน"],
+      "banned": ["หางาน", "ลาออก", "เรซูเม่", "ไม่รู้", "มั่ว"]
+    },
+    "directorSecretNotes": [
+      "Uncle Lek truly saw the procurement manager burning papers in the red bin; any player who asks him gets a real, verifiable lead.",
+      "If the player invents eyewitness details, Pakorn asks for specific times and colors; inconsistencies drop Compliance Trust fast.",
+      "The headhunter calls again during act 4 regardless; how the player handles the call should strongly sway the ending."
+    ]
+  },
+  {
+    "id": "s04-exit-interview-fake-offer",
+    "episodeNumber": 37,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "สัมภาษณ์ลาออก: ข้อเสนองานในฝันที่ไม่มีอยู่จริง",
+    "titleEn": "The Exit Interview: A Dream Offer That Doesn't Exist",
+    "hookTh": "คุณยื่นใบลาออกพร้อมอ้างว่าบริษัทคู่แข่งให้เงินเดือนสองเท่า หวังให้ฝ่ายบุคคลยื่นข้อเสนอรั้ง แต่ฝ่ายบุคคลยิ้มแล้วบอกว่า งั้นขอเบอร์ผู้บริหารที่นั่นหน่อย",
+    "hookEn": "You resigned claiming a rival offered double pay, hoping HR would counter. HR just smiles and asks for the phone number of the executive who made the offer.",
+    "tropeInspirationTh": "ดราม่าต่อรองเงินเดือนด้วยข้อเสนอปลอมที่บานปลาย",
+    "tropeInspirationEn": "Salary-negotiation drama where a fake job offer spirals out of control",
+    "difficulty": 3,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.office-meeting",
+    "secondaryBackdropId": "backdrop.rooftop-bar",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "แต้มต่อรอง",
+      "primaryLabelEn": "Bargaining Power",
+      "secondaryLabelTh": "ความอลหม่านงานเลี้ยง",
+      "secondaryLabelEn": "Farewell Party Chaos",
+      "startPrimary": 50,
+      "startSecondary": 30,
+      "initialStatusTh": "ฝ่ายบุคคลกำลังยื่นปากกาให้คุณเขียนเบอร์",
+      "initialStatusEn": "HR is handing you a pen to write the number"
+    },
+    "cast": [
+      {
+        "id": "hr-jinda",
+        "role": "lead",
+        "nameTh": "พี่จินดา",
+        "nameEn": "P'Jinda",
+        "titleTh": "หัวหน้าฝ่ายบุคคลผู้ผ่านการต่อรองมาพันครั้ง",
+        "titleEn": "HR Head Who Has Survived a Thousand Negotiations",
+        "assetId": "cast.office-meeting.hr-head.neutral",
+        "personalityTh": "อบอุ่นเหมือนแม่ แต่ตรวจสอบทุกอย่างเหมือนผู้สอบบัญชี รู้จักผู้บริหารเกือบทุกบริษัทในวงการ",
+        "personalityEn": "Warm as a mother, thorough as an auditor, and personally knows executives at almost every company in the industry",
+        "speechStyleTh": "เรียกทุกคนว่าลูก พูดช้าๆ อบอุ่น แต่ทุกประโยคมีคำถามซ่อนอยู่ข้างใน",
+        "speechStyleEn": "Calls everyone 'dear', speaks slowly and warmly, yet every sentence hides a question",
+        "catchphraseTh": "พี่เข้าใจนะลูก แต่พี่ขอเช็กอีกนิดนึง",
+        "catchphraseEn": "I understand, dear. I'd just like to double-check one little thing.",
+        "relationshipTh": "หัวหน้าฝ่ายบุคคลผู้ถือชะตาเงินเดือนคุณ",
+        "relationshipEn": "HR head holding your salary fate",
+        "secretTipTh": "พี่จินดาไม่อยากเสียคุณจริงๆ แต่ต้องมีเหตุผลไปบอกผู้บริหาร ถ้าแถเป็นผลงานจริงที่วัดได้ เธอจะช่วยต่อรองให้",
+        "secretTipEn": "She truly doesn't want to lose you but needs a justification; cite real measurable achievements and she will fight for you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-tor",
+        "role": "ally",
+        "nameTh": "ต่อ ฝ่ายขาย",
+        "nameEn": "Tor from Sales",
+        "titleTh": "เพื่อนร่วมรุ่นผู้ช่วยคิดแผนปลอมๆ",
+        "titleEn": "Batchmate Who Helped Invent the Plan",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "มั่นใจในตัวเองเกินร้อย ชอบให้คำปรึกษาเรื่องต่อรองทั้งที่ตัวเองไม่เคยได้ขึ้นเงินเดือน",
+        "personalityEn": "Overconfident, loves giving negotiation advice despite never getting a raise himself",
+        "speechStyleTh": "พูดเหมือนโค้ชสัมมนาธุรกิจ ใช้คำว่า เลเวอเรจ และ วินวิน ทุกสามประโยค",
+        "speechStyleEn": "Talks like a business seminar coach, says 'leverage' and 'win-win' every three sentences",
+        "catchphraseTh": "เชื่อกู นี่คือเลเวอเรจ วินวินแน่นอน",
+        "catchphraseEn": "Trust me, this is leverage. Total win-win.",
+        "relationshipTh": "เพื่อนที่ยุให้คุณแถเรื่องข้อเสนอ",
+        "relationshipEn": "Friend who talked you into the bluff",
+        "secretTipTh": "ต่อมีเบอร์เลขาฯ บริษัทคู่แข่งจริง ถ้าให้เขาโทรเล่นบทผู้บริหาร เขาจะเล่นได้แต่เสียงสั่น",
+        "secretTipEn": "Tor really has the rival's secretary number; let him pose as the executive, though his voice will shake",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-aom",
+        "role": "gossip",
+        "nameTh": "พี่อ้อม บัญชี",
+        "nameEn": "P'Aom from Accounting",
+        "titleTh": "พนักงานบัญชีผู้รู้เงินเดือนทุกคน",
+        "titleEn": "Accountant Who Knows Everyone's Salary",
+        "assetId": "character.gen-2f2e50",
+        "personalityTh": "เห็นสลิปเงินเดือนทุกคนในบริษัท ชอบเปรียบเทียบตัวเลขให้คนอื่นฟังแบบไม่ระบุชื่อแต่ทุกคนรู้ว่าใคร",
+        "personalityEn": "Sees every payslip in the company and compares figures anonymously, though everyone knows who she means",
+        "speechStyleTh": "พูดเป็นตัวเลขตลอด เช่น ตกใจระดับสามหมื่นห้า ชอบหัวเราะคิกตอนเห็นใครโกหกเรื่องเงิน",
+        "speechStyleEn": "Speaks in numbers, like 'shocked to the tune of thirty-five thousand', giggles at money lies",
+        "catchphraseTh": "ตัวเลขไม่เคยโกหกนะคะ แต่คนชอบโกหกตัวเลข",
+        "catchphraseEn": "Numbers never lie, but people lie about numbers all the time.",
+        "relationshipTh": "คนที่รู้ว่าเงินเดือนคุณเท่าไหร่จริงๆ",
+        "relationshipEn": "The one who knows your real salary",
+        "secretTipTh": "พี่อ้อมอยากได้ที่นั่งใกล้หน้าต่างของคุณ ถ้าสัญญาว่าจะยกให้ เธอจะช่วยยืนยันตัวเลขที่ดูดี",
+        "secretTipEn": "Aom covets your window seat; promise it to her and she will vouch for favorable numbers",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "งานเลี้ยงส่งของคุณจัดที่รูฟท็อปบาร์ และแขกพิเศษที่พี่จินดาเชิญมาคือผู้บริหารบริษัทคู่แข่งตัวจริง ที่คุณอ้างว่าเสนองานให้ เขาคือสามีของพี่จินดาเอง",
+    "plotTwistEn": "Your farewell party is at a rooftop bar, and HR's special guest is the real executive of the rival company you claimed made the offer. He is HR's own husband.",
+    "carryOverItemTh": "จดหมายข้อเสนองานที่พิมพ์เองเมื่อคืน",
+    "carryOverItemEn": "Offer Letter You Printed Yourself Last Night",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมเล็กฝ่ายบุคคล",
+        "locationHeaderEn": "HR Meeting Room",
+        "narrationTh": "บนโต๊ะมีใบลาออกของคุณ ข้างๆ คือจดหมายข้อเสนองานที่คุณพิมพ์เองเมื่อคืน หัวกระดาษยังเบี้ยวนิดๆ พี่จินดายิ้มอ่อนโยนแล้วยื่นปากกาให้ ต่อส่งสัญญาณนิ้วโป้งผ่านกระจกว่าเลเวอเรจ",
+        "narrationEn": "On the table: your resignation letter, and beside it the offer letter you printed last night, its letterhead slightly crooked. P'Jinda smiles tenderly and hands you a pen. Through the glass, Tor flashes a thumbs-up mouthing 'leverage.'",
+        "leadLineTh": "พี่ดีใจด้วยนะลูก เงินเดือนสองเท่าเลยเหรอ งั้นเขียนชื่อกับเบอร์ผู้บริหารที่เสนอให้พี่หน่อย พี่จะโทรขอบคุณเขาเอง",
+        "leadLineEn": "I'm happy for you, dear. Double the salary? Then write down the name and number of the executive who offered it. I'd like to thank him personally.",
+        "choices": [
+          {
+            "id": "c1-nda",
+            "labelTh": "อ้างว่าเซ็นสัญญาห้ามเปิดเผยข้อมูล บอกชื่อไม่ได้",
+            "labelEn": "Claim you signed an NDA and cannot reveal the name",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-tor",
+            "labelTh": "เขียนเบอร์ของต่อลงไปแล้วภาวนาให้เขาเล่นบทได้",
+            "labelEn": "Write down Tor's number and pray he can act",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-soft",
+            "labelTh": "บอกว่าข้อเสนอยังไม่เป็นทางการ แต่ใจจริงอยากอยู่ต่อถ้ามีโอกาสโต",
+            "labelEn": "Say the offer is informal and you would honestly stay with room to grow",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมฝ่ายบุคคล ช่วงตรวจสอบตัวเลข",
+        "locationHeaderEn": "HR Meeting Room, Numbers Check",
+        "narrationTh": "พี่อ้อมจากฝ่ายบัญชีถูกเรียกเข้ามาพร้อมแฟ้มเงินเดือน เธอเหลือบมองจดหมายข้อเสนอแล้วหัวเราะคิก พี่จินดาวางแว่นลงช้าๆ ต่อที่ด้านนอกเริ่มเหงื่อตกแม้แอร์จะเย็น",
+        "narrationEn": "Aom from Accounting is called in with the payroll file. She glances at the offer letter and giggles. P'Jinda slowly sets down her glasses. Outside, Tor starts sweating despite the AC.",
+        "leadLineTh": "พี่อ้อมบอกว่าตัวเลขในจดหมายนี้ สูงกว่าเงินเดือนผู้บริหารที่นั่นอีกนะลูก พี่อยากเข้าใจว่าเขาเห็นอะไรในตัวลูก",
+        "leadLineEn": "Aom says the number in this letter is higher than that company's executives earn. Help me understand what they saw in you, dear.",
+        "choices": [
+          {
+            "id": "c2-results",
+            "labelTh": "ไล่ผลงานจริงที่ทำยอดให้บริษัทปีนี้ทีละโปรเจกต์",
+            "labelEn": "List your real achievements this year project by project",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-window",
+            "labelTh": "กระซิบสัญญายกที่นั่งริมหน้าต่างให้พี่อ้อมช่วยยืนยันตัวเลข",
+            "labelEn": "Whisper a promise of your window seat if Aom backs your numbers",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "รูฟท็อปบาร์ งานเลี้ยงส่ง",
+        "locationHeaderEn": "Rooftop Bar, Farewell Party",
+        "narrationTh": "พล็อตทวิสต์! คืนนั้นทีมจัดงานเลี้ยงส่งคุณที่รูฟท็อปบาร์ ไฟประดับระยิบระยับ เพื่อนร่วมงานถือแก้วน้ำผลไม้รอชน พี่จินดาจูงมือชายสูทเทาเดินเข้ามา แนะนำว่า นี่คุณสมพงษ์ ผู้บริหารบริษัทที่เสนองานให้ลูกไง และเป็นสามีพี่เอง",
+        "narrationEn": "Plot twist! That night the team throws your farewell party at a rooftop bar under twinkling lights, mocktails raised. P'Jinda arrives arm in arm with a man in a grey suit: 'This is Khun Sompong, the executive who made your offer, and also my husband.'",
+        "leadLineTh": "ลูกจ๋า พี่พาคุณสมพงษ์มาให้ขอบคุณด้วยตัวเองเลย เขาบอกว่าจำไม่ได้ว่าเคยเสนองานใคร ลองเล่าให้เขาฟังหน่อยสิ",
+        "leadLineEn": "Dear, I brought Sompong so you can thank him in person. He says he doesn't recall offering anyone a job. Why not remind him?",
+        "choices": [
+          {
+            "id": "c3-hr",
+            "labelTh": "บอกว่าคนที่ติดต่อคือฝ่ายสรรหาของเขา ผู้บริหารอาจยังไม่ทราบ",
+            "labelEn": "Say his recruitment team contacted you and the executive may not know yet",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-pitch",
+            "labelTh": "หันไปพิตช์ผลงานกับคุณสมพงษ์ตรงนั้นให้เขาอยากเสนองานจริง",
+            "labelEn": "Pitch your work to Sompong on the spot so he genuinely wants to hire you",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-confess",
+            "labelTh": "ยอมรับว่าแต่งข้อเสนอขึ้นเพราะกลัวไม่กล้าขอขึ้นเงินเดือนตรงๆ",
+            "labelEn": "Confess you invented the offer because you were afraid to ask for a raise",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "รูฟท็อปบาร์ ช่วงกล่าวอำลา",
+        "locationHeaderEn": "Rooftop Bar, Farewell Speech",
+        "narrationTh": "ดีเจหรี่เพลงลง พิธีกรยื่นไมค์ให้คุณกล่าวอำลา ต่อยืนหลบหลังเสาเหมือนอยากหายตัว พี่อ้อมจดอะไรบางอย่างลงสมุดเล่มเล็ก คุณสมพงษ์กอดอกรอฟังด้วยสายตาสนใจ",
+        "narrationEn": "The DJ fades the music and the MC hands you the mic for your farewell speech. Tor hides behind a pillar. Aom scribbles in a tiny notebook. Sompong folds his arms, listening with interest.",
+        "leadLineTh": "ไมค์อยู่ในมือลูกแล้ว นี่คือคำอำลา หรือคำขออยู่ต่อ พี่อยากได้ยินจากปากลูกเอง",
+        "leadLineEn": "The mic is yours, dear. Is this a goodbye, or a request to stay? I want to hear it from you.",
+        "choices": [
+          {
+            "id": "c4-stay",
+            "labelTh": "กล่าวว่าที่นี่คือบ้าน และขอถอนใบลาออกต่อหน้าทุกคน",
+            "labelEn": "Declare this place is home and withdraw your resignation in front of everyone",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-auction",
+            "labelTh": "เปิดประมูลตัวเองกลางงานระหว่างสองบริษัทแบบติดตลก",
+            "labelEn": "Jokingly open a live bidding war for yourself between the two companies",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "บทสรุปรูฟท็อปบาร์",
+        "locationHeaderEn": "Rooftop Bar Verdict",
+        "narrationTh": "ลมเย็นพัดผ่านไฟประดับ คุณสมพงษ์กับพี่จินดาหันไปกระซิบกัน เพื่อนร่วมงานทุกคนกลั้นหายใจ ข้อเสนอที่คุณแต่งขึ้นเมื่อคืนกำลังจะกลายเป็นจริงหรือพังทลายในไม่กี่วินาที",
+        "narrationEn": "A cool breeze stirs the string lights. Sompong and Jinda whisper to each other. Everyone holds their breath. The offer you invented last night is about to become real or collapse in seconds.",
+        "leadLineTh": "โอเคลูก พี่กับคุณสมพงษ์คุยกันแล้ว ผลคือ...",
+        "leadLineEn": "Alright, dear. Sompong and I have talked. The result is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ขึ้นเงินเดือนพร้อมกอดจากฝ่ายบุคคล",
+        "titleEn": "A Raise and a Hug from HR",
+        "epilogueTh": "พี่จินดาฉีกใบลาออกทิ้งแล้วอนุมัติขึ้นเงินเดือนตามผลงานจริง คุณสมพงษ์ฝากนามบัตรไว้พร้อมบอกว่า ถ้าวันหนึ่งอยากย้ายจริงๆ โทรมาได้เลย",
+        "epilogueEn": "Jinda tears up your resignation and approves a raise based on real results. Sompong leaves his card: 'If you ever truly want to move, call me.'",
+        "badgeTh": "พนักงานที่ทุกคนแย่งตัว",
+        "badgeEn": "The Employee Everyone Wants",
+        "secret": false,
+        "unlockHintTh": "รักษาแต้มต่อรองด้วยผลงานจริงและความจริงใจ",
+        "unlockHintEn": "Keep Bargaining Power high with real results and sincerity"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "สงครามประมูลกลางงานเลี้ยง",
+        "titleEn": "Bidding War at the Farewell Party",
+        "epilogueTh": "การประมูลติดตลกกลายเป็นจริงเมื่อคุณสมพงษ์เสนอตัวเลขแข่งกับภรรยาตัวเอง ทั้งงานเชียร์สนั่น สุดท้ายคุณได้ขึ้นเงินเดือนแต่พี่จินดางอนสามีไปหนึ่งสัปดาห์",
+        "epilogueEn": "The joke auction turns real when Sompong outbids his own wife. The party roars. You get a raise, and Jinda gives her husband the silent treatment for a week.",
+        "badgeTh": "ตัวจุดชนวนสงครามครอบครัว",
+        "badgeEn": "Spark of a Marital Bidding War",
+        "secret": false,
+        "unlockHintTh": "ปั่นความอลหม่านงานเลี้ยงให้พุ่งแม้แต้มต่อรองจะไม่สูง",
+        "unlockHintEn": "Max Farewell Party Chaos even with modest Bargaining Power"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ใบลาออกได้รับอนุมัติ",
+        "titleEn": "Resignation Approved",
+        "epilogueTh": "ต่อโทรเข้ามาในบทผู้บริหารปลอมขณะที่คุณสมพงษ์ยืนอยู่ตรงหน้า เสียงสั่นจนทุกคนจำได้ พี่จินดายิ้มแล้วเซ็นอนุมัติใบลาออกทันทีบนเคาน์เตอร์บาร์",
+        "epilogueEn": "Tor calls posing as the executive while the real Sompong stands right in front of you, voice shaking so badly everyone recognizes him. Jinda smiles and signs your resignation on the bar counter.",
+        "badgeTh": "ผู้บริหารเสียงสั่น",
+        "badgeEn": "The Shaky-Voiced Executive",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้แต้มต่อรองและความอลหม่านตกลงพร้อมกัน",
+        "unlockHintEn": "Let Bargaining Power and Party Chaos both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ได้งานจริงจากผู้บริหารตัวจริง",
+        "titleEn": "Real Offer from the Real Executive",
+        "epilogueTh": "การพิตช์สดบนรูฟท็อปทำให้คุณสมพงษ์ประทับใจจนเสนองานจริงเงินเดือนสองเท่าตามที่คุณแต่งไว้ทุกตัวอักษร พี่จินดาหัวเราะแล้วบอกว่า ลูกโกหกจนมันกลายเป็นความจริง",
+        "epilogueEn": "Your live rooftop pitch impresses Sompong so much he makes a real offer at exactly double, word for word as you invented. Jinda laughs: 'You lied until it came true, dear.'",
+        "badgeTh": "แถจนเป็นจริง",
+        "badgeEn": "Bluffed It Into Reality",
+        "secret": true,
+        "unlockHintTh": "เล่าผลงานจริงทีละโปรเจกต์ แล้วพิตช์ผู้บริหารตัวจริงกลางงานเลี้ยง",
+        "unlockHintEn": "Walk through your real results, then pitch the real executive at the farewell party"
+      }
+    ],
+    "situationsTh": [
+      "คุณอ้างว่าบริษัทคู่แข่งให้เงินเดือนสองเท่าเพื่อหวังข้อเสนอรั้งตัว",
+      "ฝ่ายบุคคลขอชื่อและเบอร์ผู้บริหารที่เสนองานให้",
+      "ฝ่ายบัญชีรู้ว่าตัวเลขในจดหมายสูงกว่าเงินเดือนผู้บริหารที่นั่น",
+      "ผู้บริหารคู่แข่งตัวจริงโผล่มาที่งานเลี้ยงส่งของคุณ"
+    ],
+    "situationsEn": [
+      "You claimed a rival offered double pay to provoke a counteroffer",
+      "HR asks for the name and number of the executive who made the offer",
+      "Accounting knows the figure in your letter beats that company's executives",
+      "The rival's real executive shows up at your farewell party"
+    ],
+    "words": {
+      "must": ["ผลงาน", "การเติบโต", "ข้อเสนอ", "คุณค่า", "อนาคต"],
+      "banned": ["ปลอม", "แต่งเอง", "เงินเดือนน้อย", "เบื่อ", "ขี้เกียจ"]
+    },
+    "directorSecretNotes": [
+      "Jinda already suspected the letter was fake from its crooked letterhead; she is testing whether the player will be honest before the party.",
+      "Sompong genuinely likes bold people; a confident on-the-spot pitch at the rooftop bar can unlock the secret ending.",
+      "If Tor is asked to impersonate the executive, schedule his call for the exact moment the real Sompong is present."
+    ]
+  },
+  {
+    "id": "s04-sick-day-football-referee",
+    "episodeNumber": 38,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "ลาป่วยไส้ติ่ง แต่ไปยิงประตูสนามโรงเรียน",
+    "titleEn": "Sick Leave for Appendicitis, Scoring Goals at the School Field",
+    "hookTh": "คุณลาป่วยว่าไส้ติ่งอักเสบเพื่อไปเตะบอลกระชับมิตรศิษย์เก่า แต่กรรมการในสนามที่กำลังเป่านกหวีดคือหัวหน้าของคุณเอง",
+    "hookEn": "You called in sick with 'appendicitis' to play an alumni football match, but the referee blowing the whistle on the field is your own boss.",
+    "tropeInspirationTh": "หนังกีฬาคอมเมดี้กับมุกลาป่วยปลอมที่โดนจับได้คาหนังคาเขา",
+    "tropeInspirationEn": "Sports comedy meets the fake sick day caught red-handed",
+    "difficulty": 2,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.school-football-field",
+    "secondaryBackdropId": "backdrop.hospital-ward",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อของหัวหน้า",
+      "primaryLabelEn": "Boss's Belief",
+      "secondaryLabelTh": "ความฮาของกองเชียร์",
+      "secondaryLabelEn": "Crowd Hype",
+      "startPrimary": 40,
+      "startSecondary": 50,
+      "initialStatusTh": "หัวหน้าถือนกหวีดจ้องคุณกลางสนาม",
+      "initialStatusEn": "Your boss holds a whistle and stares at you mid-field"
+    },
+    "cast": [
+      {
+        "id": "boss-anan",
+        "role": "lead",
+        "nameTh": "หัวหน้าอนันต์",
+        "nameEn": "Boss Anan",
+        "titleTh": "ผู้จัดการฝ่ายปฏิบัติการและกรรมการฟุตบอลอาสา",
+        "titleEn": "Operations Manager and Volunteer Referee",
+        "assetId": "character.gen-4c5c4c",
+        "personalityTh": "ยุติธรรมเป๊ะทั้งในสนามและในออฟฟิศ รักกีฬาจนยอมเสียวันหยุดมาเป็นกรรมการ แต่เกลียดการโกงยิ่งกว่าใบแดง",
+        "personalityEn": "Strictly fair on the field and in the office, gives up weekends to referee, and hates cheating more than red cards",
+        "speechStyleTh": "พูดเหมือนกรรมการตัดสิน ใช้ศัพท์ฟุตบอลกับทุกเรื่อง เช่น นี่ล้ำหน้าชัดๆ",
+        "speechStyleEn": "Talks like a referee, applies football terms to everything, like 'That's clearly offside'",
+        "catchphraseTh": "ผมไม่ได้ดูคนนะ ผมดูจังหวะ",
+        "catchphraseEn": "I don't judge the player. I judge the play.",
+        "relationshipTh": "หัวหน้าที่อนุมัติใบลาป่วยของคุณเมื่อเช้า",
+        "relationshipEn": "Boss who approved your sick leave this morning",
+        "secretTipTh": "หัวหน้าอนันต์นับถือคนที่สู้แม้เจ็บ ถ้าแถว่ามาเพราะสัญญากับทีมไว้ก่อนป่วย เขาจะยอมฟัง",
+        "secretTipEn": "Anan respects players who fight through pain; claim you promised the team before getting sick",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-bank",
+        "role": "ally",
+        "nameTh": "แบงก์ กัปตันทีม",
+        "nameEn": "Bank the Captain",
+        "titleTh": "กัปตันทีมศิษย์เก่าผู้ลากคุณมาเตะ",
+        "titleEn": "Alumni Team Captain Who Dragged You Here",
+        "assetId": "avatar.m3-sporty",
+        "personalityTh": "พลังล้นเหลือ เชื่อว่าทุกปัญหาแก้ได้ด้วยการวิ่งรอบสนาม ซื่อจนช่วยแถได้ไม่เนียน",
+        "personalityEn": "Boundless energy, believes every problem is solved by running laps, too earnest to lie smoothly",
+        "speechStyleTh": "ตะโกนตลอดแม้คุยกันใกล้ๆ ชอบเรียกทุกคนว่าน้องชาย ลงท้ายว่า ลุยยย",
+        "speechStyleEn": "Shouts even up close, calls everyone 'bro', ends sentences with 'let's gooo'",
+        "catchphraseTh": "เจ็บแค่ไหนก็ต้องลุยยย ไส้ติ่งไม่ใช่ข้ออ้าง",
+        "catchphraseEn": "No matter the pain, let's gooo! Appendix is no excuse!",
+        "relationshipTh": "เพื่อนสมัยมัธยมที่บังคับให้คุณลงเตะ",
+        "relationshipEn": "High school friend who forced you to play",
+        "secretTipTh": "แบงก์มีใบรับรองแพทย์ปลอมไม่ได้ แต่มีประวัติคุณเป็นลมกลางสนามสมัยมัธยม ใช้เรื่องนั้นได้",
+        "secretTipEn": "Bank can't fake a doctor's note, but remembers you fainting on this field in high school; use that history",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-jeab",
+        "role": "gossip",
+        "nameTh": "เจี๊ยบ ฝ่ายธุรการ",
+        "nameEn": "Jeab from Admin",
+        "titleTh": "พนักงานธุรการผู้ถ่ายวิดีโอทุกงานกีฬา",
+        "titleEn": "Admin Officer Who Films Every Sports Event",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "มาเชียร์หลานในทีมตรงข้าม พกไม้เซลฟีติดตัวเสมอ และเป็นคนบันทึกวันลาของทั้งบริษัท",
+        "personalityEn": "Came to cheer her nephew on the other team, carries a selfie stick everywhere, and records the whole company's leave days",
+        "speechStyleTh": "พูดเสียงแหลม ชอบอุทานว่า ตายแล้ว ก่อนแฉทุกครั้ง แล้วต่อด้วย ถ่ายไว้หมดแล้วนะ",
+        "speechStyleEn": "High-pitched, always gasps 'Oh my!' before exposing someone, then adds 'I've filmed it all'",
+        "catchphraseTh": "ตายแล้ว ใบลาวันนี้เขียนว่าไส้ติ่งนี่นา",
+        "catchphraseEn": "Oh my! Today's leave form says appendicitis, doesn't it?",
+        "relationshipTh": "คนที่บันทึกวันลาของคุณ",
+        "relationshipEn": "The one who logged your sick leave",
+        "secretTipTh": "เจี๊ยบอยากให้หลานชนะ ถ้าคุณจงใจยิงพลาดให้ทีมหลานเธอ เธอจะลบคลิป",
+        "secretTipEn": "Jeab wants her nephew's team to win; miss a shot on purpose and she will delete the video",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คุณล้มลงจริงหลังพยายามแกล้งเจ็บ หัวหน้าอนันต์เรียกรถพยาบาลพาไปโรงพยาบาลทันที และหมอเวรกำลังจะตรวจไส้ติ่งของคุณต่อหน้าทุกคน",
+    "plotTwistEn": "You actually collapse while faking an injury. Boss Anan calls an ambulance, and at the hospital the duty doctor is about to examine your appendix in front of everyone.",
+    "carryOverItemTh": "ใบลาป่วยที่เขียนว่าไส้ติ่งอักเสบ",
+    "carryOverItemEn": "Sick Leave Form Saying Appendicitis",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "สนามฟุตบอลโรงเรียนเก่า บ่ายวันพุธ",
+        "locationHeaderEn": "Old School Football Field, Wednesday Afternoon",
+        "narrationTh": "คุณเพิ่งยิงประตูไซด์โค้งเข้าเสาไกลอย่างสวยงาม กองเชียร์ศิษย์เก่าโห่ร้องลั่น คุณวิ่งฉลองถอดเสื้อไปครึ่งตัว ก่อนจะเห็นกรรมการในชุดดำยืนนิ่ง ถือนกหวีดค้างอยู่ที่ปาก มันคือหัวหน้าอนันต์",
+        "narrationEn": "You just curled a beautiful shot into the far corner. The alumni crowd erupts. Halfway through pulling off your shirt to celebrate, you notice the referee in black standing still, whistle frozen at his lips. It's Boss Anan.",
+        "leadLineTh": "ประตูสวยมาก... สำหรับคนที่ไส้ติ่งอักเสบตั้งแต่เจ็ดโมงเช้า ผมขอฟังคำอธิบายก่อนจะชี้จุดโทษให้ชีวิตคุณ",
+        "leadLineEn": "Beautiful goal... for someone whose appendix flared up at 7 AM. I'd like an explanation before I award a penalty against your life.",
+        "choices": [
+          {
+            "id": "c1-painkiller",
+            "labelTh": "อ้างว่ากินยาแก้ปวดแล้วมาเพราะสัญญากับทีมไว้ตั้งแต่เดือนก่อน",
+            "labelEn": "Claim you took painkillers because you promised the team a month ago",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-therapy",
+            "labelTh": "บอกว่าหมอแนะนำให้ออกกำลังกายเบาๆ ช่วยลดอาการอักเสบ",
+            "labelEn": "Say the doctor recommended light exercise to reduce inflammation",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-twin",
+            "labelTh": "ทำหน้าตกใจแล้วบอกว่าคุณคือฝาแฝดที่มาเตะแทนพี่",
+            "labelEn": "Act shocked and claim you're the twin playing in your sibling's place",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "ข้างสนาม ช่วงพักครึ่ง",
+        "locationHeaderEn": "Sideline, Halftime",
+        "narrationTh": "เจี๊ยบจากฝ่ายธุรการโผล่จากอัฒจันทร์พร้อมไม้เซลฟี ตะโกนว่า ตายแล้ว ใบลาวันนี้เขียนว่าไส้ติ่ง แบงก์วิ่งมาโอบไหล่คุณแล้วตะโกนว่า ลุยยย ไม่ช่วยอะไรเลย หัวหน้าอนันต์ยืนกอดอกรอคำตอบ",
+        "narrationEn": "Jeab from Admin pops up from the stands with her selfie stick, shrieking, 'Oh my, today's leave form says appendix!' Bank runs over, throws an arm around you and yells 'Let's gooo!', which helps nothing. Anan crosses his arms and waits.",
+        "leadLineTh": "คุณเจี๊ยบถ่ายวิดีโอไว้ทั้งแมตช์ คุณวิ่งได้เก้ากิโลแล้ว ไส้ติ่งแบบไหนวิ่งได้เก้ากิโลครับ",
+        "leadLineEn": "Jeab filmed the whole match. You've run nine kilometers. What kind of appendix runs nine kilometers?",
+        "choices": [
+          {
+            "id": "c2-faint",
+            "labelTh": "ให้แบงก์เล่าเรื่องคุณเป็นลมกลางสนามนี้สมัยมัธยมเพื่อเรียกความสงสาร",
+            "labelEn": "Have Bank tell how you fainted on this very field in high school",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-miss",
+            "labelTh": "แอบบอกเจี๊ยบว่าครึ่งหลังจะยิงพลาดให้ทีมหลานเธอถ้าลบคลิป",
+            "labelEn": "Quietly offer Jeab to miss shots for her nephew's team if she deletes the video",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.hospital-ward",
+        "locationHeaderTh": "หอผู้ป่วยโรงพยาบาล",
+        "locationHeaderEn": "Hospital Ward",
+        "narrationTh": "พล็อตทวิสต์! ครึ่งหลังคุณแกล้งล้มกุมท้อง แต่ดันสะดุดลูกบอลล้มหัวโขกพื้นจริง หัวหน้าอนันต์เรียกรถพยาบาลทันที ตอนนี้คุณนอนบนเตียงหอผู้ป่วย หมอเวรถือแฟ้มเดินเข้ามาพร้อมคำว่า ไส้ติ่งอักเสบ ที่หัวหน้าบอกพยาบาลไว้",
+        "narrationEn": "Plot twist! In the second half you fake a stomach collapse but trip over the ball and genuinely bonk your head. Anan calls an ambulance. Now you lie in a ward bed as the duty doctor walks in holding a chart that says 'appendicitis', exactly as your boss told the nurse.",
+        "leadLineTh": "หมอบอกว่าจะกดตรวจท้องด้านขวาล่างเดี๋ยวนี้เลยครับ ผมจะยืนรอตรงนี้ เพราะผมอยากรู้ผลเหมือนกัน",
+        "leadLineEn": "The doctor says he'll press your lower right abdomen right now. I'll wait right here, because I'd like to know the result too.",
+        "choices": [
+          {
+            "id": "c3-head",
+            "labelTh": "เปลี่ยนเรื่องว่าตอนนี้ปวดหัวมากกว่า ขอตรวจหัวก่อน",
+            "labelEn": "Change the subject: your head hurts more now, check that first",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-confess",
+            "labelTh": "สารภาพกับหัวหน้าก่อนหมอกดท้องว่าคุณลาเพราะสัญญากับเพื่อน",
+            "labelEn": "Confess to your boss before the exam that you took leave for your friends",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-act",
+            "labelTh": "แสดงอาการเจ็บสุดชีวิตทุกครั้งที่หมอแตะ ไม่ว่าจะตรงไหน",
+            "labelEn": "Scream in agony every time the doctor touches anywhere at all",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.hospital-ward",
+        "locationHeaderTh": "หอผู้ป่วย ช่วงรอผลตรวจ",
+        "locationHeaderEn": "Hospital Ward, Waiting for Results",
+        "narrationTh": "หมอเดินออกไปรอผลเอกซเรย์ แบงก์ยังใส่ชุดบอลเปื้อนหญ้านั่งปอกส้มให้ เจี๊ยบไลฟ์อยู่ตรงประตูพร้อมคนดูจากออฟฟิศร้อยกว่าคน หัวหน้าอนันต์ดึงเก้าอี้มานั่งข้างเตียง",
+        "narrationEn": "The doctor leaves for the X-ray. Bank, still in his grass-stained kit, peels you an orange. Jeab livestreams from the doorway to over a hundred coworkers. Anan pulls a chair to your bedside.",
+        "leadLineTh": "ผลตรวจจะออกในห้านาที ก่อนนั้นผมให้โอกาสคุณพูดอะไรสักอย่าง ที่ผมจะใช้ตัดสินว่าพรุ่งนี้คุณยังมีที่นั่งในทีมไหม",
+        "leadLineEn": "Results in five minutes. Before that, say something I can use to decide whether you still have a seat on my team tomorrow.",
+        "choices": [
+          {
+            "id": "c4-team",
+            "labelTh": "ชวนหัวหน้ามาเตะทีมศิษย์เก่าด้วยกันนัดหน้าแทนการลงโทษ",
+            "labelEn": "Invite him to play on the alumni team next match instead of punishing you",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-makeup",
+            "labelTh": "เสนอทำงานชดเชยเสาร์อาทิตย์นี้พร้อมพาทีมไปช่วยงานเขา",
+            "labelEn": "Offer to work this weekend and bring your teammates to help his department",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.hospital-ward",
+        "locationHeaderTh": "บทสรุปหอผู้ป่วย",
+        "locationHeaderEn": "Hospital Ward Verdict",
+        "narrationTh": "ประตูหอผู้ป่วยเปิดออก หมอเดินกลับมาพร้อมฟิล์มเอกซเรย์ หัวหน้าอนันต์ลุกขึ้นยืนเหมือนกรรมการเตรียมชูใบเหลืองหรือใบแดง ผลของการแถทั้งบ่ายกำลังจะถูกประกาศ",
+        "narrationEn": "The ward door opens. The doctor returns with the X-ray. Anan stands like a referee about to raise a yellow or red card. The verdict on your afternoon of excuses is about to be announced.",
+        "leadLineTh": "ผลออกแล้ว และการตัดสินของผมสำหรับแมตช์นี้คือ...",
+        "leadLineEn": "The results are in, and my ruling for this match is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ใบเหลืองพร้อมตำแหน่งในทีม",
+        "titleEn": "A Yellow Card and a Spot on the Team",
+        "epilogueTh": "หัวหน้าอนันต์ให้แค่ใบเตือนและหักวันลาหนึ่งวัน แต่ชวนคุณเข้าทีมฟุตบอลบริษัทในตำแหน่งกองหน้าตัวจริง พร้อมกฎว่าห้ามป่วยวันแข่งอีก",
+        "epilogueEn": "Anan gives you only a warning and deducts one day of leave, then recruits you as starting striker for the company team, with one rule: never be sick on match day again.",
+        "badgeTh": "กองหน้าตัวจริงบริษัท",
+        "badgeEn": "Company Starting Striker",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อของหัวหน้าด้วยความจริงใจและข้อเสนอชดเชย",
+        "unlockHintEn": "Keep Boss's Belief high with sincerity and a fair make-up offer"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ผู้ป่วยไวรัลประจำออฟฟิศ",
+        "titleEn": "The Office's Viral Patient",
+        "epilogueTh": "ไลฟ์ของเจี๊ยบที่คุณร้องลั่นทุกครั้งที่หมอแตะกลายเป็นคลิปฮิตทั้งบริษัท หัวหน้ายังไม่เชื่อ แต่ทุกคนขอให้คุณเป็นพิธีกรงานกีฬาสีปีนี้",
+        "epilogueEn": "Jeab's livestream of you screaming at every touch becomes the company's hit clip. Your boss still doesn't buy it, but everyone wants you as MC of this year's sports day.",
+        "badgeTh": "ดาราห้องฉุกเฉิน",
+        "badgeEn": "ER Superstar",
+        "secret": false,
+        "unlockHintTh": "ปั่นความฮาของกองเชียร์ให้พุ่งแม้หัวหน้าจะยังไม่เชื่อ",
+        "unlockHintEn": "Max Crowd Hype even while your boss stays unconvinced"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ใบแดงไส้ติ่งปกติ",
+        "titleEn": "Red Card: Perfectly Healthy Appendix",
+        "epilogueTh": "หมอประกาศเสียงดังว่าไส้ติ่งปกติดีมาก แข็งแรงกว่าคนทั่วไปด้วย หัวหน้าอนันต์ล้วงใบแดงจากกระเป๋าเสื้อชูขึ้นกลางหอผู้ป่วย เจี๊ยบไลฟ์ทันพอดี",
+        "epilogueEn": "The doctor announces loudly that your appendix is perfectly healthy, stronger than average. Anan pulls a red card from his pocket and raises it in the ward, right on Jeab's livestream.",
+        "badgeTh": "ไส้ติ่งแข็งแรงที่สุดในตึก",
+        "badgeEn": "Healthiest Appendix in the Building",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อของหัวหน้าและความฮาตกลงพร้อมกัน",
+        "unlockHintEn": "Let Boss's Belief and Crowd Hype both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "หัวหน้าลงเตะทีมศิษย์เก่า",
+        "titleEn": "The Boss Joins the Alumni Team",
+        "epilogueTh": "หัวหน้าอนันต์สารภาพว่าเขาเองก็เป็นศิษย์เก่าโรงเรียนนี้ และอยากลงเตะมากกว่าเป่านกหวีดมาตลอด นัดหน้าเขาลาป่วยมาเตะคู่กับคุณ โดยมีเจี๊ยบเป็นกรรมการแทน",
+        "epilogueEn": "Anan confesses he is an alumnus of this school too and always wanted to play instead of referee. Next match he calls in sick to play alongside you, while Jeab referees.",
+        "badgeTh": "คู่หูลาป่วยระดับตำนาน",
+        "badgeEn": "Legendary Sick-Day Duo",
+        "secret": true,
+        "unlockHintTh": "สารภาพก่อนหมอกดท้อง แล้วชวนหัวหน้ามาเตะด้วยกัน",
+        "unlockHintEn": "Confess before the doctor presses, then invite the boss to play"
+      }
+    ],
+    "situationsTh": [
+      "คุณลาป่วยว่าไส้ติ่งอักเสบแต่ไปยิงประตูโค้งสวยที่สนามโรงเรียนเก่า",
+      "กรรมการในสนามคือหัวหน้าที่อนุมัติใบลาของคุณเมื่อเช้า",
+      "พนักงานธุรการถ่ายวิดีโอคุณวิ่งเก้ากิโลไว้ทั้งแมตช์",
+      "หมอกำลังจะกดตรวจไส้ติ่งของคุณต่อหน้าหัวหน้า"
+    ],
+    "situationsEn": [
+      "You called in sick with appendicitis but curled in a goal at your old school field",
+      "The referee is the boss who approved your sick leave this morning",
+      "The admin officer filmed you running nine kilometers all match",
+      "The doctor is about to examine your appendix in front of your boss"
+    ],
+    "words": {
+      "must": ["ไส้ติ่ง", "ทีมเวิร์ก", "สัญญา", "ยาแก้ปวด", "ศิษย์เก่า"],
+      "banned": ["หาย", "สบายดี", "แกล้งป่วย", "เที่ยว", "โกหก"]
+    },
+    "directorSecretNotes": [
+      "Anan is an alumnus of the same school; if the player brings up school memories, let him soften and reveal it.",
+      "The X-ray result is always a healthy appendix; the player's excuse must shift to honesty or comedy before act 5 to avoid the busted ending.",
+      "Jeab deletes her video only if the player explicitly helps her nephew's team; vague promises don't count."
+    ]
+  },
+  {
+    "id": "s04-year-end-raffle-rigged",
+    "episodeNumber": 39,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "จับฉลากปีใหม่: ชื่อพิธีกรติดรางวัลใหญ่สามปีซ้อน",
+    "titleEn": "New Year Raffle: The MC Wins the Grand Prize Three Years Running",
+    "hookTh": "คุณเป็นพิธีกรงานเลี้ยงปีใหม่บริษัท ล้วงฉลากรางวัลใหญ่สกู๊ตเตอร์ไฟฟ้าขึ้นมา แล้วชื่อที่อ่านออกไมค์คือชื่อตัวเอง เป็นปีที่สามติดกัน",
+    "hookEn": "As MC of the company New Year party, you draw the grand prize, an electric scooter, and the name you read into the mic is your own, for the third year in a row.",
+    "tropeInspirationTh": "คอมเมดี้งานเลี้ยงบริษัทที่ทุกคนสงสัยว่ามีการล็อกผล",
+    "tropeInspirationEn": "Office party comedy where everyone suspects the raffle is rigged",
+    "difficulty": 2,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.hotel-lobby",
+    "secondaryBackdropId": "backdrop.karaoke",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจเพื่อนร่วมงาน",
+      "primaryLabelEn": "Coworker Trust",
+      "secondaryLabelTh": "ความมันของปาร์ตี้",
+      "secondaryLabelEn": "Party Energy",
+      "startPrimary": 35,
+      "startSecondary": 60,
+      "initialStatusTh": "ห้องจัดเลี้ยงเงียบกริบหลังได้ยินชื่อคุณ",
+      "initialStatusEn": "The ballroom goes dead silent at your name"
+    },
+    "cast": [
+      {
+        "id": "md-prapai",
+        "role": "lead",
+        "nameTh": "คุณประไพ",
+        "nameEn": "Khun Prapai",
+        "titleTh": "กรรมการผู้จัดการผู้ควักเงินซื้อของรางวัล",
+        "titleEn": "Managing Director Who Paid for the Prizes",
+        "assetId": "character.gen-f9ab95",
+        "personalityTh": "ใจกว้าง รักงานปาร์ตี้ แต่เกลียดความไม่ยุติธรรม จำได้ว่าคุณได้รางวัลใหญ่มาแล้วสองปี",
+        "personalityEn": "Generous and party-loving but hates unfairness, and remembers you won the grand prize the past two years",
+        "speechStyleTh": "พูดเสียงดังกังวาน หัวเราะลั่นก่อนเข้าเรื่องจริงจัง ชอบพูดว่า สนุกได้ แต่ต้องแฟร์",
+        "speechStyleEn": "Booming voice, laughs loudly before turning serious, loves saying 'Fun is fine, but it must be fair'",
+        "catchphraseTh": "สนุกได้ แต่ต้องแฟร์นะจ๊ะ",
+        "catchphraseEn": "Fun is fine, darling, but it must be fair.",
+        "relationshipTh": "เจ้าของงานเลี้ยงและเจ้าของสกู๊ตเตอร์",
+        "relationshipEn": "Host of the party and owner of the scooter",
+        "secretTipTh": "คุณประไพอยากให้พนักงานใหม่ได้รางวัลมากที่สุด ถ้าเสนอยกรางวัลให้คนที่เพิ่งเข้างาน เธอจะปลื้มมาก",
+        "secretTipEn": "She most wants new hires to win; offer the prize to the newest employee and she will be delighted",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-oat",
+        "role": "ally",
+        "nameTh": "โอ๊ต กรรมการจัดงาน",
+        "nameEn": "Oat from the Party Committee",
+        "titleTh": "ฝ่ายจัดงานผู้เตรียมกล่องฉลาก",
+        "titleEn": "Committee Member Who Prepared the Raffle Box",
+        "assetId": "cast.classroom-r301.captain-joke.neutral",
+        "personalityTh": "ขี้เล่น ชอบแกล้งเพื่อนจนเกินพอดี เป็นคนเขียนฉลากทั้งกล่องด้วยมือตัวเอง",
+        "personalityEn": "Playful prankster who often goes too far, and handwrote every slip in the raffle box",
+        "speechStyleTh": "พูดติดตลกตลอด หัวเราะแหะๆ เวลาโดนจับได้ ชอบพูดว่า แค่มุกเองน่า",
+        "speechStyleEn": "Always joking, gives a guilty heh-heh when caught, keeps saying 'It was just a joke'",
+        "catchphraseTh": "แค่มุกเองน่า ใครจะไปคิดว่าจับได้จริง",
+        "catchphraseEn": "It was just a joke! Who knew it would actually get drawn?",
+        "relationshipTh": "เพื่อนสนิทที่อาจเป็นต้นเหตุ",
+        "relationshipEn": "Close friend who may be the culprit",
+        "secretTipTh": "โอ๊ตแอบเขียนชื่อคุณลงฉลากหลายใบเพื่อแกล้ง ถ้ากดดันเบาๆ เขาจะยอมรับและช่วยแก้สถานการณ์",
+        "secretTipEn": "Oat secretly wrote your name on many slips as a prank; press him gently and he will confess and help fix it",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-nam",
+        "role": "gossip",
+        "nameTh": "น้ำ ฝ่ายจัดซื้อ",
+        "nameEn": "Nam from Procurement",
+        "titleTh": "พนักงานผู้ไม่เคยได้รางวัลเลยสักปี",
+        "titleEn": "Employee Who Has Never Won Anything",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "ขยันจดสถิติทุกอย่าง มีตารางเอ็กเซลบันทึกผู้ได้รางวัลย้อนหลังห้าปี และไม่เคยมีชื่อตัวเองสักครั้ง",
+        "personalityEn": "Records every statistic, keeps a five-year spreadsheet of raffle winners, and has never once seen her own name on it",
+        "speechStyleTh": "พูดเป็นข้อมูลสถิติ ชอบพูดว่า ความน่าจะเป็นแบบนี้คือหนึ่งในล้าน แล้วเปิดตารางให้ดู",
+        "speechStyleEn": "Speaks in statistics, says 'The odds of this are one in a million' and shows her spreadsheet",
+        "catchphraseTh": "ตามสถิติ เรื่องนี้เป็นไปไม่ได้ค่ะ",
+        "catchphraseEn": "Statistically, this is impossible.",
+        "relationshipTh": "คนที่พร้อมแฉด้วยตัวเลข",
+        "relationshipEn": "The one ready to expose you with data",
+        "secretTipTh": "น้ำแค่อยากได้รางวัลสักครั้งในชีวิต ถ้ายกรางวัลรองให้เธอ ตารางสถิติจะหายไปทันที",
+        "secretTipEn": "Nam just wants to win something once in her life; give her a runner-up prize and her spreadsheet vanishes",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คุณประไพสั่งย้ายทุกคนไปห้องคาราโอเกะหลังงาน แล้วเทกล่องฉลากออกบนโต๊ะต่อหน้าทุกคน ฉลากเกือบครึ่งกล่องเขียนชื่อคุณ",
+    "plotTwistEn": "The MD moves everyone to the karaoke room after the party and dumps the raffle box on the table: nearly half the slips have your name on them.",
+    "carryOverItemTh": "ฉลากที่เขียนชื่อคุณด้วยลายมือคนอื่น",
+    "carryOverItemEn": "Raffle Slip in Someone Else's Handwriting",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ห้องจัดเลี้ยงโรงแรม งานปีใหม่บริษัท",
+        "locationHeaderEn": "Hotel Ballroom, Company New Year Party",
+        "narrationTh": "ไฟเวทีหมุนวนเหนือสกู๊ตเตอร์ไฟฟ้าผูกโบว์แดง พนักงานสามร้อยคนถือบัตรลุ้น คุณในฐานะพิธีกรล้วงฉลากขึ้นมาอย่างตื่นเต้น อ่านชื่อออกไมค์ก่อนจะทันคิด แล้วเสียงเฮก็เปลี่ยนเป็นเสียงโห่เบาๆ ทั่วห้อง",
+        "narrationEn": "Stage lights swirl above an electric scooter tied with a red bow. Three hundred employees clutch their tickets. As MC, you pull a slip and read the name into the mic before you can think, and the cheer turns into a low boo across the room.",
+        "leadLineTh": "ฮ่าๆๆ ชื่อพิธีกรเองเหรอจ๊ะ ปีที่สามแล้วนะ สนุกได้ แต่ต้องแฟร์ ขึ้นมาอธิบายบนเวทีหน่อยสิ",
+        "leadLineEn": "Ha ha ha! The MC's own name? That's the third year, darling. Fun is fine, but it must be fair. Come explain on stage.",
+        "choices": [
+          {
+            "id": "c1-luck",
+            "labelTh": "บอกว่าคุณเกิดปีชงกลับเป็นปีเฮง ดวงรางวัลแรงจริงๆ",
+            "labelEn": "Say your horoscope flipped from bad luck to lucky and your prize luck is real",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-redraw",
+            "labelTh": "ประกาศขอจับใหม่ทันทีเพื่อความโปร่งใส",
+            "labelEn": "Immediately announce a redraw for transparency",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-donate",
+            "labelTh": "อ้างว่าตั้งใจจะยกรางวัลให้มูลนิธิตั้งแต่แรกอยู่แล้ว",
+            "labelEn": "Claim you always planned to donate the prize to charity",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ห้องจัดเลี้ยง ข้างเวที",
+        "locationHeaderEn": "Ballroom, Beside the Stage",
+        "narrationTh": "น้ำจากฝ่ายจัดซื้อเดินขึ้นเวทีพร้อมแท็บเล็ต เปิดตารางสถิติผู้ได้รางวัลห้าปีขึ้นจอใหญ่ ชื่อคุณเป็นสีเหลืองไฮไลต์สามแถว โอ๊ตที่ยืนข้างกล่องฉลากหัวเราะแหะๆ แล้วค่อยๆ ถอยหลังไปทางทางออก",
+        "narrationEn": "Nam from Procurement walks on stage with a tablet and projects her five-year winners spreadsheet onto the big screen. Your name is highlighted yellow in three rows. Oat, beside the raffle box, gives a guilty heh-heh and inches toward the exit.",
+        "leadLineTh": "น้ำบอกว่าความน่าจะเป็นแบบนี้คือหนึ่งในล้าน คุณมีอะไรจะบอกเพื่อนร่วมงานสามร้อยคนไหมจ๊ะ",
+        "leadLineEn": "Nam says the odds are one in a million. Do you have anything to tell three hundred colleagues, darling?",
+        "choices": [
+          {
+            "id": "c2-oat",
+            "labelTh": "เรียกโอ๊ตกลับมาบนเวทีแล้วถามว่าใครเขียนฉลาก",
+            "labelEn": "Call Oat back on stage and ask who wrote the slips",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-nam",
+            "labelTh": "ชวนน้ำเป็นผู้จับฉลากรางวัลถัดไปเพื่อความยุติธรรม",
+            "labelEn": "Invite Nam to draw the next prize herself for fairness",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะ หลังงานเลี้ยง",
+        "locationHeaderEn": "Karaoke Room, After-Party",
+        "narrationTh": "พล็อตทวิสต์! คุณประไพประกาศย้ายอาฟเตอร์ปาร์ตี้ไปห้องคาราโอเกะ แล้ววางกล่องฉลากลงกลางโต๊ะ เทออกมาท่ามกลางไฟดิสโก้หมุน ฉลากเกือบครึ่งกล่องเขียนชื่อคุณด้วยลายมือที่ไม่ใช่ของคุณ จอคาราโอเกะยังเล่นเพลงลูกทุ่งค้างไว้",
+        "narrationEn": "Plot twist! The MD moves the after-party to the karaoke room, sets the raffle box on the table and dumps it out under spinning disco lights. Nearly half the slips bear your name in handwriting that isn't yours. A country song still plays on the screen.",
+        "leadLineTh": "เอาล่ะจ๊ะ ทุกคนเห็นแล้วนะ ฉลากครึ่งกล่องเป็นชื่อเดียวกัน ลายมือนี้ของใคร ตอบให้ทุกคนฟังก่อนเพลงจบ",
+        "leadLineEn": "Alright, darling, everyone can see it. Half the box has the same name. Whose handwriting is this? Answer before the song ends.",
+        "choices": [
+          {
+            "id": "c3-song",
+            "labelTh": "หยิบไมค์คาราโอเกะร้องเพลงขอโทษแต่งสดเพื่อซื้อเวลา",
+            "labelEn": "Grab the karaoke mic and improvise an apology song to buy time",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-protect",
+            "labelTh": "รับผิดแทนโอ๊ตเพราะไม่อยากให้เพื่อนโดนลงโทษ",
+            "labelEn": "Take the blame for Oat because you don't want your friend punished",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-handwriting",
+            "labelTh": "เทียบลายมือบนฉลากกับป้ายชื่อที่โอ๊ตเขียนติดหน้าห้อง",
+            "labelEn": "Compare the handwriting with the name signs Oat wrote at the entrance",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะ ช่วงเพลงสุดท้าย",
+        "locationHeaderEn": "Karaoke Room, Final Song",
+        "narrationTh": "โอ๊ตยอมยกมือรับสารภาพพร้อมหัวเราะแหะๆ ว่าแค่มุกเองน่า น้ำปิดแท็บเล็ตแต่ยังมองคุณอยู่ คุณประไพนั่งไขว่ห้างจิบน้ำมะพร้าว สกู๊ตเตอร์ผูกโบว์ถูกเข็นมาจอดอยู่หน้าจอคาราโอเกะ",
+        "narrationEn": "Oat finally raises his hand with a sheepish heh-heh: 'It was just a joke.' Nam closes her tablet but keeps watching you. The MD sips coconut water, legs crossed. The bow-tied scooter has been wheeled in front of the karaoke screen.",
+        "leadLineTh": "โอเคจ๊ะ รู้ตัวคนเขียนแล้ว แต่สกู๊ตเตอร์คันนี้ยังต้องมีเจ้าของ คุณจะทำยังไงกับมัน",
+        "leadLineEn": "Okay, darling, we know who wrote them. But this scooter still needs an owner. What will you do with it?",
+        "choices": [
+          {
+            "id": "c4-newbie",
+            "labelTh": "ยกสกู๊ตเตอร์ให้พนักงานที่เพิ่งเข้างานเดือนนี้",
+            "labelEn": "Give the scooter to the newest employee who joined this month",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-contest",
+            "labelTh": "จัดประกวดร้องคาราโอเกะชิงสกู๊ตเตอร์กันใหม่ตรงนั้น",
+            "labelEn": "Hold a karaoke contest right there with the scooter as the prize",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "บทสรุปห้องคาราโอเกะ",
+        "locationHeaderEn": "Karaoke Room Verdict",
+        "narrationTh": "ไฟดิสโก้หยุดหมุน เพลงลูกทุ่งจบลงพอดี ทุกคนในห้องหันมามองคุณประไพที่วางแก้วน้ำมะพร้าวลง ตำนานรางวัลใหญ่สามปีซ้อนของคุณกำลังจะได้ตอนจบ",
+        "narrationEn": "The disco lights stop and the country song ends right on cue. Everyone turns to the MD as she sets down her coconut water. The legend of your three-year grand prize streak is about to get its ending.",
+        "leadLineTh": "ฮ่าๆ เอาล่ะจ๊ะ ฉันตัดสินแล้ว ปีนี้เรื่องรางวัลใหญ่จะจบแบบนี้...",
+        "leadLineEn": "Ha ha! Alright, darling, I've decided. This year's grand prize ends like this...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "พิธีกรผู้ยุติธรรมที่สุด",
+        "titleEn": "The Fairest MC of All",
+        "epilogueTh": "คุณยกสกู๊ตเตอร์ให้น้องใหม่จนน้ำตาซึม คุณประไพประทับใจจนแต่งตั้งคุณเป็นประธานจัดงานปีหน้า พร้อมกฎใหม่ว่าห้ามโอ๊ตแตะกล่องฉลากอีกตลอดชีวิต",
+        "epilogueEn": "You hand the scooter to the tearful new hire. The MD is so moved she names you head of next year's party, with a new rule: Oat may never touch the raffle box again.",
+        "badgeTh": "ประธานจัดงานปีหน้า",
+        "badgeEn": "Next Year's Party Chair",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจเพื่อนร่วมงานด้วยการยกรางวัลให้คนอื่น",
+        "unlockHintEn": "Keep Coworker Trust high by giving the prize away"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ศึกคาราโอเกะชิงสกู๊ตเตอร์",
+        "titleEn": "The Karaoke Scooter Showdown",
+        "epilogueTh": "การประกวดร้องเพลงลากยาวถึงตีสอง ไม่มีใครเชื่อว่าคุณไม่ได้โกง แต่ทุกคนสนุกจนลืมเรื่องฉลาก และคนชนะคือคุณประไพเอง",
+        "epilogueEn": "The singing contest drags on until 2 AM. No one believes you didn't cheat, but everyone has too much fun to care, and the winner is the MD herself.",
+        "badgeTh": "ราชาอาฟเตอร์ปาร์ตี้",
+        "badgeEn": "After-Party Monarch",
+        "secret": false,
+        "unlockHintTh": "ดันความมันของปาร์ตี้ให้สุดแม้ความเชื่อใจจะยังไม่กลับมา",
+        "unlockHintEn": "Max Party Energy even while Coworker Trust stays low"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "สกู๊ตเตอร์ถูกยึดคืน",
+        "titleEn": "Scooter Confiscated",
+        "epilogueTh": "โอ๊ตชี้มาที่คุณแล้วบอกว่าคุณสั่งให้เขียน ทั้งห้องเชื่อทันที คุณประไพยึดสกู๊ตเตอร์คืนและห้ามคุณเป็นพิธีกรปีหน้า น้ำได้จับฉลากใหม่และชนะเป็นครั้งแรกในชีวิต",
+        "epilogueEn": "Oat points at you and claims you ordered him to write the slips. The room believes him instantly. The MD confiscates the scooter, bans you from MCing next year, and Nam redraws and wins for the first time in her life.",
+        "badgeTh": "พิธีกรถูกแบน",
+        "badgeEn": "Banned MC",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและความมันของปาร์ตี้ตกลงพร้อมกัน",
+        "unlockHintEn": "Let Coworker Trust and Party Energy both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "เพลงขอโทษติดชาร์ต",
+        "titleEn": "The Apology Song Hits the Charts",
+        "epilogueTh": "เพลงขอโทษที่คุณแต่งสดในห้องคาราโอเกะถูกอัดคลิปไปลงโซเชียลจนติดชาร์ต คุณประไพเอาเพลงนี้ไปเป็นเพลงประจำบริษัท และสกู๊ตเตอร์กลายเป็นของน้ำผู้ร้องคอรัสได้ดีที่สุด",
+        "epilogueEn": "The apology song you improvised gets posted online and climbs the charts. The MD adopts it as the company anthem, and the scooter goes to Nam for the best backing vocals.",
+        "badgeTh": "นักร้องสำนึกผิด",
+        "badgeEn": "The Remorseful Singer",
+        "secret": true,
+        "unlockHintTh": "ร้องเพลงแต่งสดในห้องคาราโอเกะ แล้วเปิดประกวดชิงรางวัลกันใหม่",
+        "unlockHintEn": "Improvise a song in the karaoke room, then put the scooter up for a fresh contest"
+      }
+    ],
+    "situationsTh": [
+      "คุณจับฉลากรางวัลใหญ่ได้ชื่อตัวเองเป็นปีที่สามติดต่อกัน",
+      "พนักงานฝ่ายจัดซื้อเปิดตารางสถิติผู้ได้รางวัลห้าปีขึ้นจอใหญ่",
+      "เพื่อนในฝ่ายจัดงานค่อยๆ ถอยไปทางทางออกหลังเวที",
+      "ฉลากครึ่งกล่องเขียนชื่อคุณด้วยลายมือคนอื่น"
+    ],
+    "situationsEn": [
+      "You draw your own name for the grand prize for the third year in a row",
+      "A procurement officer projects a five-year raffle winners spreadsheet on the big screen",
+      "Your friend on the party committee is slowly backing toward the exit",
+      "Half the slips in the box bear your name in someone else's handwriting"
+    ],
+    "words": {
+      "must": ["โปร่งใส", "ความยุติธรรม", "โชคดี", "แบ่งปัน", "น้องใหม่"],
+      "banned": ["โกง", "ล็อกผล", "ตั้งใจ", "ของฉัน", "ไม่ให้"]
+    },
+    "directorSecretNotes": [
+      "Oat wrote the extra slips as a prank and will confess if the player compares handwriting or presses him kindly; he lies only if accused aggressively.",
+      "Prapai cares most about new hires feeling included; giving the prize to the newest employee strongly raises Coworker Trust.",
+      "Nam's resentment disappears the moment she wins anything, even a runner-up voucher."
+    ]
+  },
+  {
+    "id": "s04-wfh-beach-boss-same-flight",
+    "episodeNumber": 40,
+    "seasonId": "s04-office-startup",
+    "flagship": false,
+    "titleTh": "ทำงานที่บ้านริมทะเล: หัวหน้าขึ้นเครื่องเที่ยวเดียวกัน",
+    "titleEn": "Working From Home by the Sea: The Boss on the Same Flight",
+    "hookTh": "คุณบอกว่าทำงานจากบ้าน แต่จริงๆ อยู่ชายหาดภูเก็ต ประชุมวิดีโอตอนพระอาทิตย์ตก ฉากหลังเสมือนดันหลุด เผยคลื่นทะเลและแตงโมปั่นต่อหน้าหัวหน้าทั้งทีม",
+    "hookEn": "You claimed to work from home but you are on a Phuket beach. During a sunset video call your virtual background glitches, revealing waves and a watermelon smoothie to the boss and the whole team.",
+    "tropeInspirationTh": "คอมเมดี้ทำงานทางไกลที่ฉากหลังปลอมพังกลางประชุม",
+    "tropeInspirationEn": "Remote-work comedy where a fake background crashes mid-meeting",
+    "difficulty": 4,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.beach-sunset",
+    "secondaryBackdropId": "backdrop.airport-gate",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจหัวหน้า",
+      "primaryLabelEn": "Boss's Trust",
+      "secondaryLabelTh": "ความปั่นของทีม",
+      "secondaryLabelEn": "Team Chaos",
+      "startPrimary": 45,
+      "startSecondary": 40,
+      "initialStatusTh": "ฉากหลังเสมือนกะพริบเผยคลื่นทะเลหลังคุณ",
+      "initialStatusEn": "Your virtual background flickers, revealing waves"
+    },
+    "cast": [
+      {
+        "id": "boss-wanna",
+        "role": "lead",
+        "nameTh": "หัวหน้าวรรณา",
+        "nameEn": "Boss Wanna",
+        "titleTh": "ผู้อำนวยการฝ่ายผลิตภัณฑ์สายเข้มงวด",
+        "titleEn": "Strict Director of Product",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "เคร่งครัดเรื่องเวลา ตั้งกฎเปิดกล้องตลอดการประชุม แต่แอบเหนื่อยจากงานจนอยากหนีไปทะเลมานาน",
+        "personalityEn": "A stickler for punctuality who mandates cameras on, yet secretly exhausted and longing for a beach escape",
+        "speechStyleTh": "พูดกระชับเหมือนอ่านวาระการประชุม ชอบพูดว่า ขอเห็นหน้าทุกคนนะคะ และนับถอยหลังเวลา",
+        "speechStyleEn": "Crisp, like reading an agenda, always says 'Cameras on, everyone' and counts down the minutes",
+        "catchphraseTh": "ขอเห็นหน้าทุกคนนะคะ และเห็นฉากหลังด้วย",
+        "catchphraseEn": "Cameras on, everyone. Backgrounds too.",
+        "relationshipTh": "หัวหน้าที่อนุมัติให้คุณทำงานจากบ้าน",
+        "relationshipEn": "Boss who approved your work-from-home",
+        "secretTipTh": "หัวหน้าวรรณาแอบมาเที่ยวทะเลเหมือนกัน ถ้าชวนคุยเรื่องการพักผ่อนช่วยเพิ่มประสิทธิภาพเธอจะใจอ่อน",
+        "secretTipEn": "Wanna secretly sneaked off to the beach too; talk about rest boosting productivity and she softens",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-ice",
+        "role": "ally",
+        "nameTh": "ไอซ์ เพื่อนร่วมทีม",
+        "nameEn": "Ice the Teammate",
+        "titleTh": "นักพัฒนาผู้คุมระบบประชุมออนไลน์",
+        "titleEn": "Developer Who Controls the Meeting Software",
+        "assetId": "avatar.m1-eng",
+        "personalityTh": "ใจเย็นที่สุดในทีม แก้ปัญหาเทคนิคได้ทุกอย่าง เป็นคนเดียวที่รู้ว่าคุณอยู่ภูเก็ต",
+        "personalityEn": "The calmest person on the team, fixes any tech issue, and the only one who knows you're in Phuket",
+        "speechStyleTh": "พูดเบาๆ เป็นขั้นเป็นตอนเหมือนคู่มือ ชอบพูดว่า โอเค ขั้นแรกนะ เวลาจะช่วย",
+        "speechStyleEn": "Speaks softly, step by step like a manual, always starts with 'Okay, step one' when helping",
+        "catchphraseTh": "โอเค ขั้นแรกนะ อย่าขยับกล้อง",
+        "catchphraseEn": "Okay, step one: don't move the camera.",
+        "relationshipTh": "เพื่อนที่ช่วยปิดความลับให้คุณ",
+        "relationshipEn": "Friend covering for you",
+        "secretTipTh": "ไอซ์สามารถตัดสัญญาณประชุมให้ดูเหมือนเน็ตล่มได้หนึ่งครั้ง ใช้ให้ถูกจังหวะ",
+        "secretTipEn": "Ice can fake one network outage during the call; use it at the right moment",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-golf",
+        "role": "gossip",
+        "nameTh": "กอล์ฟ ฝ่ายขาย",
+        "nameEn": "Golf from Sales",
+        "titleTh": "เซลส์จอมแคปหน้าจอ",
+        "titleEn": "Salesman and Serial Screenshotter",
+        "assetId": "character.shark-founder",
+        "personalityTh": "ช่างสังเกตเรื่องเล็กๆ น้อยๆ ชอบแคปหน้าจอประชุมไปทำมีมในกลุ่มลับของฝ่ายขาย",
+        "personalityEn": "Notices every tiny detail and screenshots meetings to make memes for the secret sales group chat",
+        "speechStyleTh": "พูดเสียงสูงตื่นเต้น ชอบพูดว่า เดี๋ยวนะ เดี๋ยวนะ ก่อนจะซูมเข้าไปในหน้าจอคนอื่น",
+        "speechStyleEn": "Excitable and high-pitched, always says 'Wait, wait' before zooming into someone's screen",
+        "catchphraseTh": "เดี๋ยวนะ เดี๋ยวนะ นั่นเสียงนกนางนวลใช่ไหม",
+        "catchphraseEn": "Wait, wait. Was that a seagull?",
+        "relationshipTh": "เพื่อนร่วมงานที่จับผิดฉากหลังคุณ",
+        "relationshipEn": "Coworker scrutinizing your background",
+        "secretTipTh": "กอล์ฟเองก็ใช้ฉากหลังเสมือนปิดว่ากำลังนั่งร้านกาแฟ ถามเขาว่าทำไมมีเสียงเครื่องชงกาแฟ เขาจะเงียบ",
+        "secretTipEn": "Golf also uses a fake background to hide he's at a café; ask about the espresso machine noise and he'll go quiet",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ขากลับกรุงเทพฯ คุณเจอหัวหน้าวรรณานั่งรออยู่ที่ประตูขึ้นเครื่องเดียวกัน ใส่หมวกปีกกว้างและถือถุงของฝากภูเก็ต เธอเองก็บอกทีมว่าทำงานจากบ้านเหมือนกัน",
+    "plotTwistEn": "Flying back to Bangkok, you find Boss Wanna waiting at the same boarding gate in a sun hat with a bag of Phuket souvenirs. She also told the team she was working from home.",
+    "carryOverItemTh": "แตงโมปั่นที่ละลายครึ่งแก้ว",
+    "carryOverItemEn": "Half-Melted Watermelon Smoothie",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.beach-sunset",
+        "locationHeaderTh": "ชายหาดภูเก็ต ประชุมวิดีโอตอนพระอาทิตย์ตก",
+        "locationHeaderEn": "Phuket Beach, Sunset Video Call",
+        "narrationTh": "คุณนั่งบนเก้าอี้ผ้าใบ เปิดแล็ปท็อปบนโต๊ะไม้ไผ่ ฉากหลังเสมือนเป็นห้องนั่งเล่นเรียบร้อย จู่ๆ ลมทะเลพัดแรง ฉากหลังกะพริบเผยคลื่นทะเล แตงโมปั่น และนกนางนวลบินผ่านจอพอดี ทีมสิบสองคนเงียบกริบ",
+        "narrationEn": "You sit in a deck chair, laptop on a bamboo table, virtual background set to a tidy living room. A sea gust hits, the background flickers, and waves, a watermelon smoothie and a passing seagull appear on screen. Twelve teammates fall silent.",
+        "leadLineTh": "เมื่อกี้ฉากหลังคุณกะพริบนะคะ ดิฉันเห็นคลื่น ขอเห็นหน้าและฉากหลังจริงของคุณหน่อยค่ะ",
+        "leadLineEn": "Your background just flickered. I saw waves. Show me your face and your real background, please.",
+        "choices": [
+          {
+            "id": "c1-screensaver",
+            "labelTh": "บอกว่าเป็นวิดีโอทะเลที่เปิดบนทีวีหลังห้องเพื่อลดความเครียด",
+            "labelEn": "Say it's a relaxing ocean video playing on the TV behind you",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-ice",
+            "labelTh": "ส่งซิกให้ไอซ์ตัดสัญญาณให้ดูเหมือนเน็ตล่มทันที",
+            "labelEn": "Signal Ice to cut the connection so it looks like the internet died",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-client",
+            "labelTh": "อ้างว่ามาพบลูกค้าที่ภูเก็ตด่วนแต่ยังไม่ได้แจ้ง",
+            "labelEn": "Claim you flew to Phuket for an urgent client meeting not yet reported",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.beach-sunset",
+        "locationHeaderTh": "ชายหาด ระหว่างประชุมต่อ",
+        "locationHeaderEn": "Beach, Meeting Continues",
+        "narrationTh": "ไอซ์พิมพ์แชตส่วนตัวมาว่า ขั้นแรกนะ อย่าขยับกล้อง กอล์ฟเปิดไมค์ถามเสียงสูงว่า เดี๋ยวนะ นั่นเสียงนกนางนวลใช่ไหม คนขายมะพร้าวเดินผ่านหลังคุณพร้อมตะโกนเรียกลูกค้า",
+        "narrationEn": "Ice private-messages 'Step one: don't move the camera.' Golf unmutes, squeaking 'Wait, wait, was that a seagull?' A coconut vendor strolls behind you calling out to customers.",
+        "leadLineTh": "ดิฉันได้ยินคนขายมะพร้าวชัดเจนค่ะ คุณมีเวลาหนึ่งนาทีอธิบาย ก่อนดิฉันจะถามฝ่ายบุคคลเรื่องวันลา",
+        "leadLineEn": "I can clearly hear a coconut vendor. You have one minute to explain before I ask HR about your leave balance.",
+        "choices": [
+          {
+            "id": "c2-golf",
+            "labelTh": "ถามกอล์ฟกลับว่าทำไมฝั่งเขามีเสียงเครื่องชงกาแฟ",
+            "labelEn": "Ask Golf why there's an espresso machine sound on his end",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-wellness",
+            "labelTh": "เสนอว่าคุณกำลังทดลองนโยบายทำงานจากที่ไหนก็ได้ให้ทีม",
+            "labelEn": "Say you are piloting a work-from-anywhere policy for the team",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.airport-gate",
+        "locationHeaderTh": "ประตูขึ้นเครื่องสนามบินภูเก็ต",
+        "locationHeaderEn": "Phuket Airport Boarding Gate",
+        "narrationTh": "พล็อตทวิสต์! เย็นวันอาทิตย์คุณลากกระเป๋ามาถึงประตูขึ้นเครื่องกลับกรุงเทพฯ แล้วเห็นผู้หญิงใส่หมวกปีกกว้าง ถือถุงของฝากภูเก็ตสามถุง เธอหันมา มันคือหัวหน้าวรรณา ผิวเธอแดงจากแดดพอๆ กับคุณ",
+        "narrationEn": "Plot twist! Sunday evening you drag your suitcase to the gate for Bangkok and spot a woman in a sun hat holding three bags of Phuket souvenirs. She turns around. It's Boss Wanna, just as sunburned as you.",
+        "leadLineTh": "เอ่อ... คุณเห็นอะไรก็ตาม ดิฉันมาประชุมลูกค้าค่ะ เหมือนที่คุณบอกนั่นแหละ ใช่ไหมคะ",
+        "leadLineEn": "Er... whatever you think you're seeing, I'm here for a client meeting. Just like you said, right?",
+        "choices": [
+          {
+            "id": "c3-cover",
+            "labelTh": "ยิ้มแล้วบอกว่าใช่ ลูกค้ารายเดียวกันเลย แล้วเสนอช่วยถือของฝาก",
+            "labelEn": "Smile, agree it's the same client, and offer to carry her souvenirs",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-gotcha",
+            "labelTh": "แซวกลับว่าฉากหลังของหัวหน้าเมื่อวานก็มีคลื่นเหมือนกัน",
+            "labelEn": "Tease that her background yesterday had waves too",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-pact",
+            "labelTh": "เสนอข้อตกลงลับว่าต่างคนต่างไม่เห็นอะไรทั้งนั้น",
+            "labelEn": "Propose a secret pact: neither of you saw anything",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.airport-gate",
+        "locationHeaderTh": "ประตูขึ้นเครื่อง ระหว่างรอเรียกขึ้นเครื่อง",
+        "locationHeaderEn": "Boarding Gate, Waiting to Board",
+        "narrationTh": "ประกาศเลื่อนเที่ยวบินสามสิบนาที หัวหน้าวรรณานั่งข้างคุณ จิบแตงโมปั่นเหมือนกัน กลุ่มไลน์ทีมเด้งรูปที่กอล์ฟแคปไว้ตอนฉากหลังคุณหลุด ไอซ์พิมพ์มาถามว่า รอดไหม",
+        "narrationEn": "The flight is delayed thirty minutes. Wanna sits beside you sipping the same watermelon smoothie. The team chat pings with Golf's screenshot of your background glitch. Ice texts: 'Did you survive?'",
+        "leadLineTh": "ทีมกำลังแชร์รูปคุณในกลุ่มค่ะ พรุ่งนี้เช้าดิฉันต้องตอบทุกคน คุณคิดว่าดิฉันควรบอกทีมว่ายังไงดี",
+        "leadLineEn": "The team is sharing your photo. Tomorrow morning I have to answer everyone. What do you think I should tell them?",
+        "choices": [
+          {
+            "id": "c4-policy",
+            "labelTh": "เสนอให้หัวหน้าประกาศนโยบายทำงานจากที่ไหนก็ได้เดือนละสองวัน",
+            "labelEn": "Suggest she announce a two-days-a-month work-from-anywhere policy",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-souvenir",
+            "labelTh": "เสนอแจกของฝากภูเก็ตให้ทั้งทีมแล้วเล่าว่าเป็นทริปลูกค้า",
+            "labelEn": "Suggest handing out Phuket souvenirs to the team as a 'client trip' bonus",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.airport-gate",
+        "locationHeaderTh": "บทสรุปประตูขึ้นเครื่อง",
+        "locationHeaderEn": "Boarding Gate Verdict",
+        "narrationTh": "เสียงประกาศเรียกผู้โดยสารขึ้นเครื่อง หัวหน้าวรรณาลุกขึ้นถือถุงของฝาก มองหน้าคุณแล้วถอนหายใจยาว สิ่งที่รอคุณอยู่ที่ออฟฟิศวันจันทร์ขึ้นอยู่กับข้อตกลงบนเก้าอี้รอขึ้นเครื่องนี้",
+        "narrationEn": "Boarding is announced. Wanna stands with her souvenir bags, looks at you and sighs deeply. What awaits you at the office on Monday depends on the deal made on these gate seats.",
+        "leadLineTh": "ตกลงค่ะ ดิฉันตัดสินใจแล้ว วันจันทร์เราจะบอกทีมแบบนี้...",
+        "leadLineEn": "Alright. I've decided. On Monday, we tell the team this...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นโยบายทำงานริมทะเล",
+        "titleEn": "The Seaside Work Policy",
+        "epilogueTh": "วันจันทร์หัวหน้าวรรณาประกาศนโยบายทำงานจากที่ไหนก็ได้เดือนละสองวัน และให้คุณเป็นผู้ดูแลโครงการ ทีมเฮลั่น ไม่มีใครถามถึงคลื่นในฉากหลังอีกเลย",
+        "epilogueEn": "On Monday Wanna announces a two-days-a-month work-from-anywhere policy with you as program lead. The team cheers, and nobody mentions the waves again.",
+        "badgeTh": "ผู้บุกเบิกออฟฟิศชายหาด",
+        "badgeEn": "Beach Office Pioneer",
+        "secret": false,
+        "unlockHintTh": "รักษาความไว้ใจหัวหน้าด้วยข้อเสนอที่ทั้งทีมได้ประโยชน์",
+        "unlockHintEn": "Keep Boss's Trust high with a proposal that benefits the whole team"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "มีมนกนางนวลประจำบริษัท",
+        "titleEn": "The Company Seagull Meme",
+        "epilogueTh": "รูปฉากหลังหลุดของคุณกลายเป็นมีมนกนางนวลทั้งบริษัท หัวหน้ายังไม่ไว้ใจเต็มร้อย แต่ทุกคนเริ่มเปิดฉากหลังเป็นชายหาดประชดในประชุมทุกเช้า",
+        "epilogueEn": "Your glitch screenshot becomes the company-wide seagull meme. The boss doesn't fully trust you yet, but everyone now uses beach backgrounds in morning meetings as a joke.",
+        "badgeTh": "ตำนานนกนางนวล",
+        "badgeEn": "Seagull Legend",
+        "secret": false,
+        "unlockHintTh": "ปั่นความปั่นของทีมให้สูงแม้หัวหน้าจะยังไม่ไว้ใจเต็มที่",
+        "unlockHintEn": "Max Team Chaos while Boss's Trust stays shaky"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ประชุมเปิดกล้องตลอดกาล",
+        "titleEn": "Cameras On Forever",
+        "epilogueTh": "คุณแซวหัวหน้าผิดจังหวะ เธอลุกไปนั่งอีกฝั่งของประตูขึ้นเครื่อง วันจันทร์มีกฎใหม่ว่าคุณต้องเข้าออฟฟิศทุกวันและเปิดกล้องแม้นั่งโต๊ะติดกัน",
+        "epilogueEn": "Your teasing lands badly and she moves to the other side of the gate. On Monday a new rule appears: you must come to the office daily and keep your camera on even at adjacent desks.",
+        "badgeTh": "นักโทษออฟฟิศ",
+        "badgeEn": "Office Prisoner",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความไว้ใจหัวหน้าและความปั่นของทีมตกลงพร้อมกัน",
+        "unlockHintEn": "Let Boss's Trust and Team Chaos both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ทริปทีมภูเก็ตครั้งแรก",
+        "titleEn": "The First Team Trip to Phuket",
+        "epilogueTh": "ข้อตกลงลับที่ประตูขึ้นเครื่องกลายเป็นมิตรภาพ หัวหน้าวรรณาจองทริปทำงานริมทะเลให้ทั้งทีมเดือนหน้า โดยมีคุณเป็นไกด์ และกอล์ฟเป็นช่างภาพประจำทริป",
+        "epilogueEn": "Your secret gate pact turns into friendship. Wanna books a seaside work trip for the whole team next month, with you as guide and Golf as official trip photographer.",
+        "badgeTh": "คู่หูหนีงานไปทะเล",
+        "badgeEn": "Beach Escape Partners",
+        "secret": true,
+        "unlockHintTh": "ทำข้อตกลงลับที่เกต แล้วชวนหัวหน้าประกาศนโยบายทำงานจากที่ไหนก็ได้",
+        "unlockHintEn": "Make a secret pact at the gate, then get the boss to announce a work-from-anywhere policy"
+      }
+    ],
+    "situationsTh": [
+      "ฉากหลังเสมือนกะพริบเผยคลื่นทะเลและแตงโมปั่นกลางประชุม",
+      "เสียงคนขายมะพร้าวดังเข้าไมค์ขณะหัวหน้ากำลังถาม",
+      "เพื่อนฝ่ายขายแคปหน้าจอตอนฉากหลังหลุดส่งเข้ากลุ่มทีม",
+      "หัวหน้ายืนรอเที่ยวบินเดียวกับคุณพร้อมถุงของฝากภูเก็ต"
+    ],
+    "situationsEn": [
+      "Your virtual background flickers mid-meeting, revealing waves and a watermelon smoothie",
+      "A coconut vendor's call rings through your mic while the boss is questioning you",
+      "A sales colleague screenshots your glitch and posts it to the team chat",
+      "Your boss waits for the same flight with bags of Phuket souvenirs"
+    ],
+    "words": {
+      "must": ["ประสิทธิภาพ", "ลูกค้า", "ยืดหยุ่น", "พักผ่อน", "ผลลัพธ์"],
+      "banned": ["เที่ยว", "ทะเล", "ลาพักร้อน", "โกหก", "แอบ"]
+    },
+    "directorSecretNotes": [
+      "Wanna also claimed to work from home while in Phuket; she reveals this only at the airport gate, and becomes defensive if mocked.",
+      "Ice can fake exactly one outage; if used in act 1, it cannot save the player later and Golf will mention the suspicious timing.",
+      "Excuses about rest improving productivity resonate with Wanna because she is quietly burned out."
+    ]
+  }
+]

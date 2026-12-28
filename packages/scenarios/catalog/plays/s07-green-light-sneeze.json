@@ -1,0 +1,2522 @@
+{
+  "title": {
+    "th": "ฮัดเช้ยตอนไฟแดง",
+    "en": "Red-Light Sneeze"
+  },
+  "tagline": {
+    "th": "เกมหยุดห้ามขยับ ดันจามตอนตุ๊กตายักษ์หันขวับมาพอดี ทุกอย่างต้องสู้ด้วยสายตา",
+    "en": "Red-light freeze game—you sneezed the exact second the giant doll snapped round"
+  },
+  "synopsis": {
+    "th": "สนามเกมหยุดห้ามขยับ ผงพริกไทยทำให้คุณจามลั่นตอนตุ๊กตายักษ์หันมาพอดี ห้ามขยับแม้แต่ปลายนิ้ว เหลือเพียงสายตากับทิชชู่หนึ่งแผ่นที่ลอดจากช่องลมของตุ๊กตา",
+    "en": "Giant Red-Light Green-Light: stray pepper makes you sneeze as the wooden doll turns round. Nobody may move—just eye signals and one tissue from the doll’s vent."
+  },
+  "mood": "wild",
+  "cast": [
+    {
+      "id": "ref-zero",
+      "name": {
+        "th": "กรรมการหน้ากากหมายเลข 0",
+        "en": "Masked Ref Zero"
+      },
+      "portrait": "character.detective",
+      "about": {
+        "th": "กรรมการเสียงทุ้มเข้มใส่หน้ากาก เดินถือไม้บรรทัดเลเซอร์วัดการขยับระดับมิลลิเมตร",
+        "en": "Deep-voiced masked referee patrolling with a millimetre motion scanner"
+      },
+      "secret": {
+        "th": "แพ้ฝุ่นเกสรดอกไม้เหมือนกัน ต้องกลั้นจามใต้หน้ากากตลอดเกม",
+        "en": "Also has terrible hay fever and fights sneezes under his mask all day"
+      }
+    },
+    {
+      "id": "player-toey",
+      "name": {
+        "th": "เตย เบอร์ 088",
+        "en": "Toey #088"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "ผู้เข้าแข่งขันข้างๆ ที่ยืนขาเดียวค้างกลางอากาศ คอยส่งรหัสมอร์สด้วยการกะพริบตา",
+        "en": "Contestant frozen on one leg beside you, blinking Morse-code warnings"
+      },
+      "secret": {
+        "th": "สังเกตเห็นคนข้างในตุ๊กตาแอบร้องไห้ตอนพักกองเมื่อเช้า",
+        "en": "Spotted the doll operator crying quietly during the morning break"
+      }
+    },
+    {
+      "id": "player-big",
+      "name": {
+        "th": "บิ๊ก เบอร์ 999",
+        "en": "Big #999"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "หนุ่มกล้ามใหญ่ที่ทำท่านักเพาะกายค้างจนตะคริวจะกิน แต่ยังแอบขยิบตาปล่อยมุก",
+        "en": "Hulking contestant frozen in a bodybuilder flex fighting cramps with winks"
+      },
+      "secret": {
+        "th": "เป็นคนทำพริกไทยจากข้าวผัดหกตรงเส้นสตาร์ตเองเมื่อกี้",
+        "en": "Accidentally spilled the pepper packet from his fried rice near the start line"
+      }
+    },
+    {
+      "id": "doll-op-ning",
+      "name": {
+        "th": "หนิง คนบังคับตุ๊กตา",
+        "en": "Ning Inside the Doll"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "พนักงานควบคุมกลไกที่นั่งขดตัวอยู่ในหัวตุ๊กตาไม้สิบสองชั่วโมงติด ไม่มีใครเคยคุยด้วย",
+        "en": "Operator wedged inside the wooden doll for 12-hour shifts whom nobody ever speaks to"
+      },
+      "secret": {
+        "th": "เหงามากตั้งแต่คู่หูลาออกไป แอบสอดทิชชู่พับรูปนกออกมาทางช่องลมให้คุณ",
+        "en": "Deeply lonely since her co-operator quit; slides a folded tissue through the vent for you"
+      }
+    },
+    {
+      "id": "medic-wit",
+      "name": {
+        "th": "วิทย์ ทีมแพทย์สนาม",
+        "en": "Field Medic Wit"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "พยาบาลสนามถือกระเป๋าปฐมพยาบาลกับพัดลมจิ๋ว คอยวิ่งดูคนเป็นลมหรือตะคริว",
+        "en": "Arena medic carrying first-aid kit and mini-fan for cramped players"
+      },
+      "secret": {
+        "th": "แอบเอาชานมเย็นมาวางไว้หลังแท่นตุ๊กตาให้หนิงแต่เรียกเธอไม่ทัน",
+        "en": "Left an iced milk tea behind the doll’s booth for Ning without catching her"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "still",
+      "label": {
+        "th": "นิ่งเป็นรูปปั้น",
+        "en": "Statue stillness"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อคุมกล้ามเนื้อและกลั้นจามได้ระดับเทพ",
+        "en": "Rises when you stay stone-still under pressure"
+      }
+    },
+    {
+      "id": "ning",
+      "label": {
+        "th": "ส่งใจให้คนในตุ๊กตา",
+        "en": "Reaching Ning"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสื่อสารด้วยสายตาจนหนิงรู้สึกว่าไม่ได้อยู่คนเดียว",
+        "en": "Rises when your eye signals reach Ning inside the booth"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-sneeze",
+      "name": {
+        "th": "ไฟแดง · ฮัดเช้ย!",
+        "en": "Red Light · Achoo!"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงเพลงตุ๊กตาหยุดกึก ไฟสนามเปลี่ยนเป็นสีแดงฉาน ศีรษะตุ๊กตาไม้สูงสามเมตรหมุนขวับร้อยแปดสิบองศา—และจมูกคุณก็ระเบิดเสียงฮัดเช้ยดังลั่นฮอลล์!",
+            "en": "The lullaby snaps silent. Floodlights blaze crimson. The three-metre wooden head whips round—and your nose erupts in a hall-rattling ACHOO!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "alarm",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "card": {
+              "th": "ด่านที่ 1 · ไฟแดงห้ามขยับ",
+              "en": "Stage 1 · RED LIGHT"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินฉับๆ ถือเครื่องสแกนเลเซอร์จ่อห่างจมูกคุณสามนิ้ว) เบอร์ 042... เซนเซอร์จับเสียงสั่นสะเทือนได้ 78 เดซิเบล ตัวคุณขยับหรือเปล่า!",
+            "en": "(marches up with a laser scanner three inches from your nose) Player 042... 78 decibels detected. Did your shoulders move?!"
+          },
+          "who": "ref-zero",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "ref-zero",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนขาเดียวค้าง กัดฟันไม่ขยับปาก) ...อือออ อย่าหันมานะ กะพริบตาสองทีถ้าไม่เป็นไร...",
+            "en": "(frozen on one leg, ventriloquist mutter) ...Don’t turn. Blink twice if you’re safe..."
+          },
+          "who": "player-toey",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              },
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แขนเบ่งค้างเหมือนรูปปั้นกรีก พูดลอดไรฟัน) โทษทีพี่... พริกไทยข้าวผัดผมหกเองเมื่อกี้...",
+            "en": "(frozen in a Greek-statue flex, through clenched teeth) My bad... dropped my fried-rice pepper..."
+          },
+          "who": "player-big",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหนือหัวกรรมการ ดวงตากลมโตของตุ๊กตายักษ์กะพริบผิดจังหวะหนึ่งครั้ง—ข้างหลังกระจกสีชา มีดวงตาคนจริงๆ กำลังแอบมองคุณอยู่",
+            "en": "Above the ref, one giant doll eye blinks out of sync—behind tinted glass, real human eyes meet yours."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห้ามขยับริมฝีปากเด็ดขาด! กรรมการจ้องจับผิดอยู่ตรงหน้า คุณจะสื่อสารยังไง",
+          "en": "Zero lip movement allowed. Ref Zero looms inches away. How do you respond?"
+        },
+        "options": [
+          {
+            "id": "ventriloquist-art",
+            "label": {
+              "th": "(ไม่ขยับปากเลย ทำเสียงจากลำคอ) นั่นไม่ใช่จาม... นั่นเสียงลมจากระบบแอร์สนาม!",
+              "en": "(lips frozen, throat-voice) Wasn’t a sneeze... that was the arena AC vent!"
+            },
+            "next": "fork-ac-check",
+            "reply": {
+              "say": {
+                "th": "(หรี่ตาหลังหน้ากากพลางชะเง้อมองท่อแอร์) ...แอร์สนามรุ่นนี้ดังฮัดเช้ยด้วยเหรอ",
+                "en": "(squints up at the ceiling duct) ...Our AC ducts say achoo now?"
+              },
+              "who": "ref-zero",
+              "pose": "neutral"
+            },
+            "change": {
+              "still": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "blink-at-doll",
+            "label": {
+              "th": "(ไม่สนใจกรรมการ เงยตาจ้องดวงตาตุ๊กตายักษ์แล้วกะพริบตาช้าๆ สองครั้ง)",
+              "en": "(ignores the ref, meets the giant doll’s eyes and blinks twice slowly)"
+            },
+            "next": "fork-eye-contact",
+            "reply": {
+              "say": {
+                "th": "(เสียงคลิกเบาๆ จากข้างในตุ๊กตา ช่องลมใต้คางเปิดแง้มออกหนึ่งเซนติเมตร) ...เอ๊ะ เขาเห็นฉันเหรอ",
+                "en": "(soft click inside the doll; chin vent opens a centimetre) ...Wait. They see me?"
+              },
+              "who": "doll-op-ning",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ning": 3,
+              "still": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "freeze-yoga",
+            "label": {
+              "th": "(กลั้นหายใจจนหน้าแดง เกร็งกล้ามเนื้อทุกส่วนนิ่งกริบกว่าหุ่นขี้ผึ้ง)",
+              "en": "(holds breath turning crimson, locking every muscle stiffer than wax)"
+            },
+            "next": "fork-ac-check",
+            "reply": {
+              "say": {
+                "th": "(ดูจอเลเซอร์) ...0.0 มิลลิเมตร! ปอดเหล็กชัดๆ รอดไปก่อนนะเบอร์ 042!",
+                "en": "(checks scanner) ...0.0 millimetres! Iron lungs. You survive this round, 042!"
+              },
+              "who": "ref-zero",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "still": 4
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ref-zero",
+          "believed": {
+            "next": "fork-eye-contact",
+            "reply": {
+              "say": {
+                "th": "เซนเซอร์ไม่จับการเคลื่อนไหว! เตรียมตัวเข้าสู่ไฟเขียวรอบสอง!",
+                "en": "Zero motion logged! Prepare for Green Light round two!"
+              },
+              "who": "ref-zero",
+              "pose": "neutral"
+            },
+            "change": {
+              "still": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-ac-check",
+            "reply": {
+              "say": {
+                "th": "ติดใบเหลืองไว้หนึ่งใบนะเบอร์ 042 ขยับอีกนิดเดียวตกรอบทันที!",
+                "en": "Yellow warning on 042—one twitch more and you’re out!"
+              },
+              "who": "ref-zero",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ning": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "pepper-packet",
+          "asset": "prop.salt-circle",
+          "name": {
+            "th": "รอยผงพริกไทยบนพื้น",
+            "en": "Spilled pepper dust"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ซองพริกไทยขาวจากร้านตามสั่งฉีกขาดอยู่ข้างรองเท้าบิ๊ก กลิ่นฉุนลอยตามลมแอร์มาทางคุณเป๊ะ",
+            "en": "Torn white-pepper sachet beside Big’s shoe, drifting straight into your lane on the AC breeze"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-ac-check",
+      "name": {
+        "th": "ท่อแอร์กับสายตาทุกคน",
+        "en": "Under the AC duct"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "กรรมการหมายเลข 0 เดินถือเครื่องสแกนเลเซอร์ไล่ตรวจลมจากท่อแอร์เหนือศีรษะอย่างจริงจัง ผู้เข้าแข่งขันทั้งสนามกลั้นขำจนแก้มป่อง",
+            "en": "Masked Ref Zero scans the ceiling AC duct dead serious while every frozen contestant puffs their cheeks holding back laughter."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดลอดไรฟันไม่ขยับปาก) พี่สุดยอดมาก... หลอกให้กรรมการสแกนท่อแอร์ได้เฉยเลย...",
+            "en": "(through clenched teeth) Legend... got the ref scanning an air vent..."
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งรหัสกะพริบตาเร็วๆ) เตรียมวิ่งตอนไฟเขียวนะ อย่าเผลอสูดพริกไทยเพิ่มล่ะ!",
+            "en": "(blinks rapid Morse) Sprint on green—don’t breathe more pepper!"
+          },
+          "who": "player-toey",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              },
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กลอกตาตอบรับอย่างนิ่งสงบ) รอบนี้เดินชิดซ้ายหนีท่อแอร์แน่นอน",
+            "en": "(flicks eyes left in silent agreement) Hugging the left lane away from the vent."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "green-dash"
+      }
+    },
+    {
+      "id": "fork-eye-contact",
+      "name": {
+        "th": "หลังกระจกตาตุ๊กตา",
+        "en": "Behind the doll’s eyes"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังกระจกสีชาของดวงตาตุ๊กตายักษ์ หนิงยกนิ้วแตะกระจกเบาๆ แล้วรีบพับทิชชู่สีขาวหนึ่งแผ่นเป็นรูปนกกระเรียนด้วยมือข้างเดียว",
+            "en": "Behind the doll’s tinted eye-glass, Ning presses two fingers to the pane and briskly folds a white tissue into a tiny crane one-handed."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(พึมพำคนเดียวในกล่องไม้ด้วยรอยยิ้ม) ...ในที่สุดก็มีคนมองเห็นว่าข้างในนี้มีคนนั่งอยู่จริงๆ",
+            "en": "(murmurs inside the wooden booth, smiling) ...Finally someone sees there’s a person in here."
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิทย์สังเกตเห็นช่องลมใต้คางตุ๊กตาขยับแล้วอมยิ้มอยู่ขอบสนาม) หนิงเริ่มอารมณ์ดีขึ้นแล้วแฮะ",
+            "en": "(Wit spots the chin vent flutter from the sideline and smiles) Ning’s cheering up already."
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เตรียมพร้อม! ไฟเขียวรอบสองกำลังจะติดในสามวินาที!",
+            "en": "Standby! Green light round two in three seconds!"
+          },
+          "who": "ref-zero",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "green-dash"
+      }
+    },
+    {
+      "id": "green-dash",
+      "name": {
+        "th": "พุ่งตัวห้าวินาที",
+        "en": "Five-second sprint"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเขียวสาดสว่างทั่วฮอลล์ เสียงรองเท้าผ้าใบห้าสิบคู่กระทืบพื้นพร้อมกัน เตยวิ่งเคียงข้างคุณส่วนบิ๊กกางแขนวิ่งแซงทางขวา",
+            "en": "Green floodlights erupt. Fifty pairs of sneakers thunder forward as Toey matches your stride and Big charges right."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "วิ่งเลย! ใกล้ถึงกลางสนามแล้ว อีกสามวิไฟแดงจะมา!",
+            "en": "Run! Midfield—red light in three!"
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น่องผมเริ่มตึงแล้วครับพี่ แต่ยังไหวอยู่!",
+            "en": "Calf’s tightening up, still pushing!"
+          },
+          "who": "player-big",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              },
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบรกเอี๊ยดตัวแข็งทันทีที่เสียงเพลงหยุด) ...หยุด! อย่าขยับแม้แต่ปลายขนตา!",
+            "en": "(skids into an instant freeze as the music cuts) ...Freeze! Don’t move an eyelash!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกหน้าจากโต๊ะปฐมพยาบาลข้างสนาม) โห รอบนี้สามคนข้างหน้าเบรกได้เป๊ะเหมือนรูปปั้นในพิพิธภัณฑ์เลยครับ!",
+            "en": "(leans forward from the medic table) Those front three braked cleaner than museum statues!"
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินตรวจเส้นเลเซอร์ผ่านหน้าเตยกับบิ๊กอย่างเคร่งขรึม) ไม่มีใครขยับเกินครึ่งมิลลิเมตร... กลุ่มนี้แข็งแกร่งผิดปกติ!",
+            "en": "(sweeps his laser past Toey and Big) Not half a millimetre of drift... this squad is eerie!"
+          },
+          "who": "ref-zero",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "vent-tissue"
+      }
+    },
+    {
+      "id": "vent-tissue",
+      "name": {
+        "th": "ทิชชู่จากช่องลม",
+        "en": "Tissue from the vent"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเขียวสว่างขึ้นห้าวินาที ทุกคนรีบก้าวไปข้างหน้าก่อนไฟแดงจะกลับมาล็อกทุกคนไว้อีกครั้ง ปลายเท้าคุณมีกระดาษทิชชู่พับรูปนกกระเรียนร่วงมาจากช่องลมใต้คางตุ๊กตา",
+            "en": "Green light flashes for five seconds. Everyone lunges forward before crimson freezes the hall again. Right by your shoe lies a tissue crane slipped from the doll’s chin vent."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "mystery",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "ด่านที่ 2 · ห่างตุ๊กตา 10 เมตร",
+              "en": "Stage 2 · 10 Metres Out"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบรัวตอนไฟเขียวแล้วหยุดกึกตอนไฟแดง) เฮ้ย... ทิชชู่แผ่นนั้นมีลายมือเขียนข้างใน! คนข้างในตุ๊กตาโยนลงมาให้!",
+            "en": "(whispers fast on green, freezes on red) Whoa... there’s writing inside that tissue! Someone inside the doll dropped it!"
+          },
+          "who": "player-toey",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนแข่งอ้างกับเบอร์ 088 ว่า \"{lie}\" แต่พอไฟแดงปุ๊บกลับจามลั่นสนามนะครับเบอร์ 042!",
+            "en": "Before kickoff you told 088 \"{lie}\", yet on Red Light you shook the arena, 042!"
+          },
+          "who": "ref-zero",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เหล่ตาลงมองมุมกระดาษโดยไม่ก้มหัว) 'คันจมูกใช่ไหม รอไฟเขียวค่อยเช็ดนะ — หนิง (อยู่คนเดียวมา 9 ชม. แล้ว)'",
+            "en": "(darts eyes downward without tilting) 'Itchy nose? Wipe on green — Ning (been solo in here 9 hrs).'"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขากำลังสั่นพับๆ) เดี๋ยว... ตะคริวจะกินน่องผมแล้ว พี่ช่วยถ่วงเวลาไฟแดงหน่อยได้ไหม...",
+            "en": "(calf quivering) Wait... cramp hitting my leg... distract the ref..."
+          },
+          "who": "player-big",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              },
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งถือพัดลมจิ๋วมาดูข้างสนาม) กรรมการครับ ลมแอร์ตรงนี้ฝุ่นเยอะมาก ขอเป่าพริกไทยออกสามวินาทีได้ไหม",
+            "en": "(trots in with a mini-fan) Ref, heavy pepper dust here—three seconds to clear the lane?"
+          },
+          "who": "medic-wit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงค้างอยู่ ตุ๊กตากะพริบตาเบาๆ รอคำตอบจากคุณ ส่วนบิ๊กใกล้จะล้มเพราะตะคริว",
+          "en": "Red light holds. The doll blinks softly waiting for your signal while Big battles a cramp."
+        },
+        "options": [
+          {
+            "id": "signal-ning-heart",
+            "label": {
+              "th": "(นิ่งสนิท ขยับแค่ปลายนิ้วก้อยแตะทิชชู่รูปนก แล้วขยิบตาขวาให้ช่องตาตุ๊กตา)",
+              "en": "(statue-still, taps the tissue crane with one pinky and winks at the doll’s glass)"
+            },
+            "next": "fork-doll-booth",
+            "reply": {
+              "say": {
+                "th": "(เสียงหัวเราะคิกเบาๆ ลอดลำโพงตุ๊กตาจนกรรมการสะดุ้ง) ...อุ๊ย ลืมปิดไมค์ช่องอากาศ!",
+                "en": "(tiny giggle leaks through the doll’s speaker, startling the ref) ...Oops, vent mic!"
+              },
+              "who": "doll-op-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ning": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "save-big-cramp",
+            "label": {
+              "th": "(ส่งสายตาให้วิทย์ชี้ไปที่น่องบิ๊ก เพื่อเรียกสิทธิ์พักปฐมพยาบาลฉุกเฉิน)",
+              "en": "(flicks eyes toward Big’s cramping calf so Medic Wit calls a safety pause)"
+            },
+            "next": "fork-medic-pause",
+            "reply": {
+              "say": {
+                "th": "ขอเวลานอกปฐมพยาบาลครับ! เบอร์ 999 ตะคริวกินน่อง!",
+                "en": "Medical pause! Player 999 has a leg cramp!"
+              },
+              "who": "medic-wit",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "still": 2,
+              "ning": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "bait-ref-sneeze",
+            "label": {
+              "th": "(มองซองพริกไทยข้างรองเท้ากรรมการแล้วทำหน้าเหมือนจะจามอีก เพื่อให้กรรมการเผลอจามแทน!)",
+              "en": "(stares at the pepper by Ref Zero’s boot, trying to trigger HIS hay fever!)"
+            },
+            "next": "fork-medic-pause",
+            "reply": {
+              "say": {
+                "th": "(จมูกขยับใต้หน้ากาก) ...ฮะ... ฮัด... ไม่! กรรมการห้ามจาม!",
+                "en": "(nose twitches behind his mask) ...Ah... ah... NO! Referees do not sneeze!"
+              },
+              "who": "ref-zero",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "still": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "player-toey",
+          "believed": {
+            "next": "fork-doll-booth",
+            "reply": {
+              "say": {
+                "th": "(กะพริบตารัวด้วยความดีใจ) ไฟเขียวรอบหน้าวิ่งไปข้างแท่นตุ๊กตากันเลย!",
+                "en": "(blinks rapidly in delight) Next green light, let’s dash near the doll’s booth!"
+              },
+              "who": "player-toey",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ning": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-medic-pause",
+            "reply": {
+              "say": {
+                "th": "ระวังกรรมการหันมานะ รอบนี้ต้องนิ่งกว่าหินอีก!",
+                "en": "Watch the ref—stay stiller than stone!"
+              },
+              "who": "player-toey",
+              "pose": "neutral"
+            },
+            "change": {
+              "still": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "tissue-crane",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "ทิชชู่พับรูปนกกระเรียน",
+            "en": "Folded tissue crane"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "พับประณีตด้วยมือเดียว ข้างในเขียนว่า 'ขอบคุณที่มองตาฉัน ไม่มีใครคุยกับคนบังคับตุ๊กตามาทั้งวันแล้ว'",
+            "en": "Folded neatly one-handed: 'Thanks for meeting my eyes—nobody has talked to the operator all day'"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-doll-booth",
+      "name": {
+        "th": "หลังแท่นตุ๊กตาไม้",
+        "en": "Behind the wooden booth"
+      },
+      "backdrop": "backdrop.abandoned-funfair",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่วงพักเช็กกล้องสามนาที คุณแอบเดินอ้อมมาหลังแท่นตุ๊กตายักษ์ หนิงแง้มประตูไม้เล็กๆ โผล่หน้าออกมาสูดอากาศพร้อมแก้วน้ำเปล่า",
+            "en": "Three-minute camera reset. You slip behind the giant doll. Ning cracks the little wooden door open for air."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "พักเช็กกล้อง 3 นาที · หลังแท่นตุ๊กตา",
+              "en": "3m Tech Reset · Behind the Doll"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเขินๆ ชูทิชชู่ทั้งกล่อง) เอ่อ... ขอโทษนะที่โยนทิชชู่ลงไปกลางเกม ปกติคนเล่นมองตุ๊กตาอย่างกับปีศาจ ไม่มีใครกะพริบตาทักฉันเลย",
+            "en": "(shy smile holding a tissue box) Sorry for dropping that tissue mid-round... Players usually glare at the doll like a monster. Nobody ever blinked hi."
+          },
+          "who": "doll-op-ning",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่งขดอยู่ในกล่องไม้เก้าชั่วโมงคนเดียวแบบนั้นไม่เมื่อยแย่เหรอ วิทย์แอบเอาชานมมาวางให้ข้างบันไดด้วยนะ",
+            "en": "Nine hours wedged alone in a wooden box? Wit even left an iced milk tea by your steps."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาโตมองแก้วชานมเย็นข้างบันได) วิทย์เอามาให้เหรอ! จริงๆ ฉันชอบงานนี้มากนะ แต่พอคู่หูลาออกไปมันเงียบจนแทบหลับเลย",
+            "en": "(spots the iced tea, beaming) Wit brought that?! I actually love this job—just got painfully quiet after my partner quit."
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงนกหวีดเตือนเหลือหนึ่งนาทีก่อนรอบตัดสินสุดท้าย หนิงต้องปีนกลับเข้าไปคุมปุ่มหมุนหัวตุ๊กตา",
+          "en": "One-minute warning whistle. Ning has to climb back in for the final sprint."
+        },
+        "options": [
+          {
+            "id": "promise-post-game",
+            "label": {
+              "th": "สู้รอบสุดท้ายให้จบก่อนนะ หลังปิดกล้องพวกเราทั้งแถวจะรอชวนเธอกินข้าวเย็นด้วยกัน!",
+              "en": "Hang in for the final round—after wrap, our whole squad’s dragging you to dinner!"
+            },
+            "next": "booth-ladder",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างจนตาหยี) สัญญานะ! รอบสุดท้ายฉันจะหมุนหัวตุ๊กตาให้ตรงจังหวะเป๊ะ ไม่มีโกงแต่เชียร์สุดใจเลย!",
+                "en": "(beams ear to ear) Promise! Fair turns only, cheering for you inside!"
+              },
+              "who": "doll-op-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ning": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "swap-tissue-note",
+            "label": {
+              "th": "รับชานมวิทย์เข้าไปจิบข้างในด้วยสิ ส่วนทิชชู่นกกระเรียนฉันจะถือข้ามเส้นชัยไปด้วย!",
+              "en": "Take Wit’s milk tea inside with you—I’m carrying your tissue crane across the finish line!"
+            },
+            "next": "booth-ladder",
+            "reply": {
+              "say": {
+                "th": "ถ้านกกระเรียนเข้าเส้นชัยด้วย ฉันขอถ่ายรูปคู่ตอนจบรายการนะ!",
+                "en": "If my crane crosses first, I want a selfie at wrap!"
+              },
+              "who": "doll-op-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ning": 3,
+              "still": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-speed-pattern",
+            "label": {
+              "th": "กระซิบหน่อยได้ไหม รอบสุดท้ายตุ๊กตาจะหมุนเร็วขึ้นกี่วินาที",
+              "en": "Quick whisper—how fast is the doll turning in the final sprint?"
+            },
+            "next": "booth-ladder",
+            "reply": {
+              "say": {
+                "th": "(ส่ายหัวยิ้มๆ) บอกไม่ได้เดี๋ยวผิดจรรยาบรรณตุ๊กตาค่ะ แต่ระวังจมูกตัวเองไว้ให้ดีแล้วกัน!",
+                "en": "(shakes her head smiling) Sworn to doll-operator honour—just guard your nose!"
+              },
+              "who": "doll-op-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "still": 2,
+              "ning": 1
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "milk-tea-step",
+          "asset": "prop.boba",
+          "name": {
+            "th": "ชานมเย็นข้างบันไดตุ๊กตา",
+            "en": "Iced milk tea by the steps"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "แปะโน้ตจากวิทย์: 'สู้ๆ นะหนิง พักเบรกแล้วลงมากินข้าวกับทีมแพทย์บ้าง'",
+            "en": "Sticky note from Wit: 'Hang in there, Ning—eat lunch with the medic crew next break'"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-medic-pause",
+      "name": {
+        "th": "มุมปฐมพยาบาลข้างสนาม",
+        "en": "Sideline medic corner"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "วิทย์ฉีดสเปรย์คลายกล้ามเนื้อให้น่องบิ๊ก ส่วนกรรมการหมายเลข 0 เดินหันหลังแอบเช็ดจมูกใต้หน้ากากเบาๆ",
+            "en": "Wit sprays Big’s cramped calf while Masked Ref Zero turns away to dab his own nose beneath the mask."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โอ๊ย รอดตายแล้วครับพี่! ขอบคุณมาก รอบสุดท้ายเดี๋ยวผมบังลมแอร์ให้พี่จะได้ไม่จามอีก!",
+            "en": "Life saver!! Next round I’ll stand upwind and block the AC dust for you!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มชี้ไปทางแท่นตุ๊กตา) ขอบคุณที่ช่วยดูแลเพื่อนนะ แล้วก็... ฝากทักทายหนิงข้างในตุ๊กตาด้วย เธอทำงานคนเดียวมาสามวันแล้วไม่มีใครชวนคุยเลย",
+            "en": "(points toward the giant doll) Thanks for looking out for him. Also... say hi to Ning inside the doll—three solo days with nobody talking to her."
+          },
+          "who": "medic-wit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "left"
+              },
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระแอมเสียงเข้มกลบเสียงสูดน้ำมูก) หมดเวลาพักครับ! ทุกคนกลับประจำตำแหน่งห่างเส้นชัยห้าเมตร!",
+            "en": "(clears throat over a sniffle) Break’s over! Everyone to the five-metre line!"
+          },
+          "who": "ref-zero",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณมีเวลาสิบวินาทีเดินกลับเส้นเริ่มรอบสุดท้าย",
+          "en": "Ten seconds walking back to the five-metre mark."
+        },
+        "options": [
+          {
+            "id": "wave-to-doll",
+            "label": {
+              "th": "เดินผ่านหน้าตุ๊กตาแล้วยกทิชชู่รูปนกขึ้นโบกเบาๆ ให้หนิงเห็นชัดๆ",
+              "en": "Walk past the doll holding up the tissue crane clearly for Ning to see"
+            },
+            "next": "line-five-m",
+            "reply": {
+              "say": {
+                "th": "(หัวตุ๊กตาเอียงเล็กน้อยสามองศาเหมือนพยักหน้ายิ้มรับ) ...สู้เขานะเบอร์ 042!",
+                "en": "(the wooden head tilts three degrees in a tiny approving nod) ...You got this, 042!"
+              },
+              "who": "doll-op-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ning": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hand-ref-tissue",
+            "label": {
+              "th": "แอบยื่นทิชชู่สะอาดอีกแผ่นให้กรรมการหมายเลข 0 แบบเงียบๆ",
+              "en": "Quietly slip a clean tissue to Masked Ref Zero"
+            },
+            "next": "line-five-m",
+            "reply": {
+              "say": {
+                "th": "(ชะงักใต้หน้ากากแล้วพยักหน้าขอบคุณอย่างซึ้งใจ) ...ภูมิแพ้มันทรมานนะครับเบอร์ 042 ขอบคุณมาก",
+                "en": "(freezes, nodding deeply behind his mask) ...Hay fever is brutal, 042. Thank you."
+              },
+              "who": "ref-zero",
+              "pose": "neutral"
+            },
+            "change": {
+              "still": 3,
+              "ning": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "lock-laser-focus",
+            "label": {
+              "th": "สูดลมหายใจนิ่งสงบ ตั้งสมาธิเหมือนรูปปั้นหินพร้อมเข้าเส้นชัย",
+              "en": "Steady your breathing and lock into stone-statue focus for the finish"
+            },
+            "next": "line-five-m",
+            "reply": {
+              "say": {
+                "th": "รอบนี้ไม่จามไม่ล้ม เข้าเส้นชัยพร้อมกันทั้งสามคนเลย!",
+                "en": "Zero sneezes, zero cramps—all three of us crossing together!"
+              },
+              "who": "player-toey",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "still": 4
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "scanner-laser",
+          "asset": "prop.thermometer-frost",
+          "name": {
+            "th": "เครื่องสแกนเลเซอร์ของกรรมการ",
+            "en": "Ref Zero’s motion scanner"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "มุมหน้าจอมีคราบเกสรดอกไม้เกาะอยู่เล็กน้อย พร้อมทิชชู่พับสี่ทบซ่อนในกระเป๋าเสื้อกรรมการ",
+            "en": "Tiny pollen dust on the corner—and a crumpled allergy tissue tucked in Ref Zero’s pocket"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "booth-ladder",
+      "name": {
+        "th": "ปีนกลับเข้าแท่น",
+        "en": "Back up the ladder"
+      },
+      "backdrop": "backdrop.abandoned-funfair",
+      "lines": [
+        {
+          "say": {
+            "th": "หนิงหิ้วแก้วชานมเย็นปีนบันไดกลับขึ้นไปในหัวตุ๊กตาด้วยรอยยิ้มสดใสกว่าเมื่อเช้าลิบลับ",
+            "en": "Ning climbs back up into the doll carrying the iced milk tea, smiling brighter than all morning."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(โบกมือเรียกจากเส้นห้าเมตร) รีบมาเร็ว! ไฟเขียวรอบสุดท้ายจะเริ่มแล้ว!",
+            "en": "(waves from the five-metre line) Hurry! Final green light starting!"
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยัดนกกระเรียนทิชชู่ไว้ในมือซ้าย) พร้อมแล้วเตย รอบนี้วิ่งให้สุด!",
+            "en": "(tucks the tissue crane in your left hand) Ready, Toey—let’s take the finish!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกนิ้วโป้งให้จากข้างสนาม) ขอบคุณที่เข้าไปคุยกับหนิงนะ ตอนนี้เธอยิ้มไม่หุบเลย!",
+            "en": "(thumbs-up from the sideline) Thanks for talking to Ning—she hasn’t stopped smiling!"
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "right"
+              },
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-breath"
+      }
+    },
+    {
+      "id": "line-five-m",
+      "name": {
+        "th": "เส้นห้าเมตรสุดท้าย",
+        "en": "The five-metre line"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "บิ๊กยืนกางแขนกันลมแอร์ให้คุณทางซ้าย เตยตั้งท่าวอร์มปลายเท้าทางขวา ทุกสายตาจับจ้องไปที่เส้นสีขาวหน้าแท่นตุ๊กตา",
+            "en": "Big stands upwind shielding you from the AC while Toey coils for a sprint. Every eye locks on the white finish tape."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ลมแอร์ฝั่งนี้ผมกันให้มิดแล้วพี่ เหลือแค่ห้าเมตรเท่านั้น!",
+            "en": "Breeze blocked solid—just five metres left!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขยับไหล่วอร์มเบาๆ) รอบนี้เราสามคนเข้าเส้นชัยพร้อมกันเลยนะ อย่ามีใครจามอีกล่ะ!",
+            "en": "(rolls her shoulders) All three of us crossing together—nobody sneeze!"
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              },
+              {
+                "who": "player-big",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้เข้าแข่งขันทั้งสามคน ประจำที่! ด่านสุดท้ายเริ่มในสาม สอง หนึ่ง!",
+            "en": "Final three contestants, on your marks! Three, two, one!"
+          },
+          "who": "ref-zero",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-breath"
+      }
+    },
+    {
+      "id": "final-breath",
+      "name": {
+        "th": "เสียงเพลงรอบสุดท้าย",
+        "en": "The final lullaby"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ลำโพงสนามเริ่มเปิดเพลงตุ๊กตารอบสุดท้าย ทุกคนย่อตัวรอจังหวะไฟเขียวเหนือหัวตุ๊กตาไม้ที่หันหลังอยู่",
+            "en": "The arena speakers queue the final lullaby. Everyone crouches waiting for green above the doll’s turned back."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบผ่านไมค์ห้องควบคุมเบาๆ ให้ตัวเองฟัง) ...เอาใจช่วยอยู่นะทุกคน เตรียมวิ่งเลย!",
+            "en": "(whispers inside the booth) ...Rooting for all of you. Ready to run!"
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดอากาศสะอาดเต็มปอดครั้งสุดท้าย) ห้าเมตรสุดท้าย อย่าให้พริกไทยมาขวางทางได้",
+            "en": "(draws one clean lungful of air) Five metres left. No pepper stops us now."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟเขียว!! ออกตัวได้!!",
+            "en": "GREEN LIGHT!! GO!!"
+          },
+          "who": "ref-zero",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ออกตัววิ่งข้างคุณพร้อมหัวเราะเสียงใส) วิ่งพร้อมกันเลยแก ห้าเมตรนี้เราเอาอยู่แน่นอน!",
+            "en": "(sprints beside you laughing) Together now—five metres is ours!"
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              },
+              {
+                "who": "ref-zero",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กางแขนวิ่งตามหลังติดๆ) กันลมแอร์ให้เต็มร้อยครับพี่ รอบนี้ไม่มีพริกไทยหน้าไหนทำอะไรเราได้!",
+            "en": "(charges right behind shielding the air) Blocking every breeze—zero pepper touching us!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-freeze"
+      }
+    },
+    {
+      "id": "final-freeze",
+      "name": {
+        "th": "ห้าเมตรสุดท้าย · ลมหายใจเดียว",
+        "en": "Five metres · One breath"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเขียวติดสามวินาที ทุกคนพุ่งตัวเต็มสปีด—อีกแค่ก้าวเดียวจะแตะเส้นชัย ไฟแดงก็สาดพรึ่บลงมาพร้อมเสียงกลไกหัวตุ๊กตาหมุนขวับ!",
+            "en": "Green flashes three seconds. Everyone sprints—one step shy of the tape when crimson floods the hall and the giant head whips round!"
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "alarm",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 1 ก้าว · ไฟแดงรอบตัดสิน",
+              "en": "1 Step Left · Final Red Light"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จังหวะนั้นเอง จมูกคุณดันคันยิบขึ้นมาอีกรอบ! ลมแอร์หอบสุดท้ายพัดผ่านปลายจมูกเป๊ะ ขณะที่เตยกับบิ๊กยืนตัวแข็งอยู่ข้างๆ",
+            "en": "That exact split second—your nose tingles again! One rogue gust hits your nostrils while Toey and Big freeze beside you."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินเข้ามาช้าๆ นับถอยหลังสามวินาทีสุดท้าย) สาม... สอง...",
+            "en": "(paces in, counting the last three seconds) Three... two..."
+          },
+          "who": "ref-zero",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตาเบิกกว้างลุ้นจนเหงื่อไหลเข้าตา ไม่กล้าแม้แต่จะกะพริบ) ...อย่าเพิ่งจามนะพี่ อีกแค่สองวินาทีจะถึงเส้นชัยแล้ว...",
+            "en": "(eyes wide, sweat stinging, daring not to blink) ...Hold on two more seconds, we’re right at the tape..."
+          },
+          "who": "player-big",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "right"
+              },
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือผ้าขนหนูกับพัดลมจิ๋วยืนลุ้นติดขอบสนามเหมือนเชียร์บอลโลก) นิ่งไว้เบอร์ 042! หนิงก็กำลังลุ้นอยู่ข้างในตุ๊กตาเหมือนกัน!",
+            "en": "(clutches towel and mini-fan on the sideline like a World Cup penalty) Hold steady 042—Ning’s cheering inside the doll too!"
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กลอกตาหันมามองคุณอย่างลุ้นสุดขีด) ...อย่าจามนะ... อย่าจามนะ... อีกวินาทีเดียวเท่านั้น!",
+            "en": "(eyes darting desperately toward you) ...Don’t sneeze... don’t sneeze... just one second left!"
+          },
+          "who": "player-toey",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              },
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกแค่สองวินาทีจะถึงไฟเขียวเข้าเส้นชัย! จมูกคุณคันเหมือนมีขนนกมาเขี่ย!",
+          "en": "Two seconds to green and victory—and your nose feels tickled by a feather!"
+        },
+        "options": [
+          {
+            "id": "crane-wink-victory",
+            "label": {
+              "th": "(กดนิ้วแตะดั้งจมูกนิ่งสนิท ยกนกกระเรียนทิชชู่แนบแก้ม แล้วสบตากะพริบให้หนิงทีหนึ่ง)",
+              "en": "(holds bridge of nose still with the tissue crane and blinks calmly at Ning)"
+            },
+            "next": "finish-tape",
+            "reply": {
+              "say": {
+                "th": "(กดสวิตช์ไฟเขียวทันทีเมื่อครบวินาที) ไฟเขียว!! เข้าเส้นชัยพร้อมกันเลย!!",
+                "en": "(flips green light on the dot) GREEN LIGHT!! Cross together!!"
+              },
+              "who": "doll-op-ning",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ning": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "ning",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "iron-statue-hold",
+            "label": {
+              "th": "(กลั้นหายใจหลับตาข้างเดียว เกร็งนิ่งยิ่งกว่าเสาปูนจนครบสองวินาทีเป๊ะ)",
+              "en": "(locks breath tighter than concrete for two agonizing seconds flat)"
+            },
+            "next": "finish-tape",
+            "reply": {
+              "say": {
+                "th": "0.0 มิลลิเมตร!! ผ่านด่าน!! สุดยอดความนิ่งแห่งปีครับ!!",
+                "en": "0.0 millimetres!! CLEARED!! Pure statue mastery!!"
+              },
+              "who": "ref-zero",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "still": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "silent-cough-bluff",
+            "label": {
+              "th": "(ทำเสียงกึ่งไอ กึ่งคำรามในลำคอให้เหมือนกำลังแอ็กท่าซูเปอร์ฮีโร่ค้างไว้)",
+              "en": "(turns the sneeze into a frozen superhero battle-growl in your throat)"
+            },
+            "next": "finish-tape",
+            "reply": {
+              "say": {
+                "th": "เท่ฉิบหาย!! ทำไมตอนผมทำท่าเบ่งกล้ามไม่คิดมุกนี้วะ!!",
+                "en": "Epic!! Why didn’t I think of that during my flex?!"
+              },
+              "who": "player-big",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "still": 3,
+              "ning": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mega-sneeze-boom",
+            "label": {
+              "th": "(กลั้นไม่ไหวแล้ว—ฮัดเช้ยยยย!! ดังจนหมวกกรรมการปลิว!)",
+              "en": "(cannot hold on—ACHOOOOO!! So loud Ref Zero’s hat lifts!)"
+            },
+            "next": "finish-tape",
+            "reply": {
+              "say": {
+                "th": "(เผลอจามตามทันที) ฮัดเช้ย!! ...เอ๊ย กรรมการห้ามจาม! จบเกมฉุกเฉินครับ!",
+                "en": "(sneezes right back by reflex) ACHOO!! ...Wait—referee foul! Emergency wrap!"
+              },
+              "who": "ref-zero",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "still": -3,
+              "ning": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "ref-zero",
+          "believed": {
+            "next": "finish-tape",
+            "reply": {
+              "say": {
+                "th": "หมดเวลาไฟแดง! ยินดีกับผู้รอดชีวิตทุกคนครับ!",
+                "en": "Red light cleared! Congratulations, survivors!"
+              },
+              "who": "ref-zero",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "still": 2,
+              "ning": 2
+            }
+          },
+          "doubted": {
+            "next": "finish-tape",
+            "reply": {
+              "say": {
+                "th": "เสียงนกหวีดจบเกมดังขึ้นแล้วครับ มาดูผลตัดสินจากกล้องสโลว์โมชันกัน!",
+                "en": "Final whistle blows—checking the slow-motion replay!"
+              },
+              "who": "ref-zero",
+              "pose": "neutral"
+            },
+            "change": {
+              "still": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "finish-ribbon",
+          "asset": "prop.trophy",
+          "name": {
+            "th": "ริบบิ้นเส้นชัยสีทอง",
+            "en": "Gold finish ribbon"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ห่างจากปลายรองเท้าคุณแค่สามสิบเซนติเมตร สะท้อนแสงสปอตไลต์วิบวับ",
+            "en": "Thirty centimetres from your toe, shimmering under stadium floodlights"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "finish-tape",
+      "name": {
+        "th": "ประตูหลังตุ๊กตาเปิดออก",
+        "en": "The doll door opens"
+      },
+      "backdrop": "backdrop.game-show-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสนามเปลี่ยนเป็นสีขาวสว่าง ทุกคนทรุดตัวลงนั่งขำหมดแรงบนพื้นสนาม ประตูไม้หลังตุ๊กตายักษ์เปิดออกและหนิงเดินลงมาพร้อมยิ้มกว้าง",
+            "en": "Bright white work lights flick on. Everyone collapses laughing onto the floor as the wooden hatch swings open and Ning steps out grinning."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขาฉันหมดความรู้สึกไปแล้วแก! แต่รอดมาได้นี่โคตรปาฏิหาริย์เลย!",
+            "en": "Can’t feel my left leg—absolute miracle we made it!"
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นขวดน้ำเกลือแร่ให้ทุกคนรวมถึงหนิง) คืนนี้ไปกินหมูกระทะฉลองกันไหมครับ หนิงไม่ต้องนั่งเหงาคนเดียวแล้วนะ",
+            "en": "(hands water bottles to everyone including Ning) Celebratory dinner tonight—Ning’s never eating solo again."
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "right"
+              },
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดแก้วชานมเย็นยิ้มกว้าง) ขอบคุณทุกคนมากเลยค่ะ ทั้งวันนี้นกกระเรียนทิชชู่คุ้มค่าที่สุดแล้ว!",
+            "en": "(hugs her milk tea beaming) Thank you everyone—best folded tissue crane of my life!"
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้ผมเลี้ยงหมูสามชั้นเอง ถือว่าไถ่โทษเรื่องซองพริกไทยครับทุกคน!",
+            "en": "Pork belly’s on me tonight—penance for that pepper sachet!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "left"
+              },
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "after-arena"
+      }
+    },
+    {
+      "id": "after-arena",
+      "name": {
+        "th": "หน้าสตูดิโอยามเย็น",
+        "en": "Outside the studio"
+      },
+      "backdrop": "backdrop.abandoned-funfair",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงแดดเย็นอาบประตูสตูดิโอ ทุกคนเดินเรียงหน้ากระดานออกไปพร้อมเสียงหัวเราะโดยไม่ต้องกลัวไฟแดงอีกต่อไป",
+            "en": "Late-afternoon sun washes the studio exit as everyone strolls out side by side, laughing freely without a red light in sight."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือกระเป๋ากล้องผ่านมายกมือทัก) เจอกันซีซันหน้านะครับเบอร์ 042 คราวหน้าผมจะสั่งล้างท่อแอร์ก่อนแข่งเลย",
+            "en": "(waves walking past) See you next season, 042—I’m cleaning every AC duct first."
+          },
+          "who": "ref-zero",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บนกกระเรียนทิชชู่ลงกระเป๋าเสื้ออย่างทะนุถนอม) สัญญาเลย กรรมการ!",
+            "en": "(tucks the tissue crane safely into your pocket) Deal, Ref!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืดแข้งยืดขาพลางหัวเราะเบาๆ) ทั้งเกมวันนี้ฉันกลัวขยับขาจนเหงื่อซึม แต่พอได้เห็นหนิงยิ้มตอนเดินออกจากตุ๊กตาก็หายเหนื่อยเป็นปลิดทิ้งเลย",
+            "en": "(stretches laughing softly) My legs shook the whole round, yet seeing Ning step out smiling erased all the cramps."
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              },
+              {
+                "who": "ref-zero",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือแก้วชานมเย็นเดินขนาบข้างคุณกับวิทย์) จากนี้ไปเวลาไฟแดงติดบนเวที ฉันจะนึกถึงนกกระเรียนทิชชู่กับแก๊งเบอร์ 042 ตลอดไปเลยค่ะ",
+            "en": "(walks beside you and Wit cradling her milk tea) Whenever red light hits onstage now, I’ll think of this tissue crane and Squad 042."
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาล่ะ ปิดจ๊อบเกมหยุดห้ามขยับ! มุ่งหน้าสู่ร้านหมูกระทะใกล้สถานีได้เลยทุกคน!",
+            "en": "Red Light, Green Light officially conquered—onward to barbecue, everybody!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือกล่องทิชชู่สำรองปิดท้ายขบวนอย่างอารมณ์ดี) โชคดีที่วันนี้ไม่มีใครเป็นลมหรือขาพลิก แถมได้เพื่อนกินข้าวเพิ่มตั้งสี่คนแบบนี้ ทีมแพทย์สนามยิ้มไม่หุบเลยครับ",
+            "en": "(trails happily holding a spare tissue box) Zero sprains, zero faints, and four new dinner friends—best shift the medic tent ever had."
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาโบกมืออีกครั้งก่อนขึ้นรถตู้ทีมงาน) อย่าลืมเอานกกระเรียนทิชชู่มาโชว์ในเทปหน้าด้วยนะครับ เบอร์ 042!",
+            "en": "(waves once more climbing into the crew van) Bring that tissue crane back for next episode, Player 042!"
+          },
+          "who": "ref-zero",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "ref-zero",
+    "backdrop": "backdrop.game-show-stage"
+  },
+  "endings": [
+    {
+      "id": "dinner-with-ning",
+      "title": {
+        "th": "มื้อเย็นกับคนในตุ๊กตา",
+        "en": "Dinner With the Doll Operator"
+      },
+      "text": {
+        "th": "คุณ เตย บิ๊ก และวิทย์เดินจูงมือกันเข้าเส้นชัยพร้อมทิชชู่รูปนกกระเรียนในมือ คืนนั้นทั้งห้าคน—รวมถึงหนิง—นั่งล้อมเตาหมูกระทะหน้าสถานี หนิงวางทิชชู่นกกระเรียนไว้กลางโต๊ะแล้วบอกว่านี่คือวันที่สนุกที่สุดตั้งแต่มาทำงานที่นี่ สัปดาห์ต่อมารายการจ้างผู้ช่วยมาอยู่เป็นเพื่อนหนิงเพิ่มอีกคนและติดตั้งแอร์จิ๋วในหัวตุ๊กตาด้วย",
+        "en": "You, Toey, and Big cross together holding Ning’s tissue crane. That night all five—including Ning and Wit—crowd a barbecue table outside the studio. Ning places the crane in the centre, smiling that it’s her best day on the job. Next week production hires her a co-operator and installs a mini-cooler inside the doll."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูแก้วชานมชนกับทุกคน) รอบหน้าถ้าใครคันจมูกอีก บอกด้วยนะ เดี๋ยวพับนกกระเรียนส่งให้อีกสิบตัว!",
+            "en": "(raises her milk tea) Next time anyone’s nose itches, I’ve got ten more tissue cranes ready!"
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมขอจองหน้าที่คนซื้อชานมเย็นให้ทุกวันนะครับ",
+            "en": "Officially claiming daily milk-tea delivery duty."
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["crane-wink-victory"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "statue-champion",
+      "title": {
+        "th": "แชมป์รูปปั้นศูนย์มิลลิเมตร",
+        "en": "The Zero-Millimetre Statue"
+      },
+      "text": {
+        "th": "เครื่องสแกนเลเซอร์ของกรรมการหมายเลข 0 บันทึกตัวเลข 0.0 มิลลิเมตรติดต่อกันสามรอบ คุณคว้าแชมป์ด่านหยุดห้ามขยับไปครองอย่างสง่างาม เตยกับบิ๊กเฮลั่นช่วยกันแบกคุณขึ้นบ่า และกรรมการแอบถอดหน้ากากมาขอทิชชู่อีกสองแผ่นเพราะภูมิแพ้กำเริบหนัก",
+        "en": "Ref Zero’s scanner logs 0.0 millimetres three rounds running. You claim the freeze championship as Toey and Big hoist you up, while Ref Zero ducks behind a curtain to borrow two more allergy tissues."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือถ้วยรางวัลมือหนึ่ง ถือทิชชู่อีกมือ) ผมไม่เคยเห็นใครนิ่งเท่าคุณมาก่อนเลยครับ... ฮัดเช้ย!",
+            "en": "(trophy in one hand, tissue in the other) Never seen stillness like yours... ACHOO!"
+          },
+          "who": "ref-zero",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรรมการจามแทนเราไปแล้ว! ชนะใสๆ เลยแก!",
+            "en": "The ref sneezed for all of us! Clean sweep!"
+          },
+          "who": "player-toey",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "player-toey",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["iron-statue-hold"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "battle-growl-meme",
+      "title": {
+        "th": "ท่าคำรามซูเปอร์ฮีโร่",
+        "en": "The Frozen Battle-Growl"
+      },
+      "text": {
+        "th": "คลิปที่คุณแปลงเสียงจามเป็นเสียงคำรามซูเปอร์ฮีโร่โดยไม่ขยับปากกลายเป็นมีมประจำซีซัน บิ๊กฝึกท่าเบ่งกล้ามคำรามตามจนโด่งดังคู่กัน รายการเชิญทั้งทีมไปถ่ายโฆษณาสเปรย์พ่นจมูกแก้ภูมิแพ้ และหนิงได้โบนัสพิเศษฐานกลั้นขำในตุ๊กตาได้เก่งที่สุด",
+        "en": "Turning a sneeze into a lip-locked superhero growl becomes the meme of the season. Big copies it alongside his flex, landing your whole squad a nasal-spray commercial while Ning earns a bonus for not laughing on mic."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คลิปคำรามของเราสองคนยอดวิวหกล้านแล้วพี่! ลูกค้ายาดมติดต่อมาสามเจ้า!",
+            "en": "Six million views on our battle-growl! Three inhaler brands just called!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "player-big",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในหัวตุ๊กตาวันนั้นฉันกลั้นขำจนน้ำตาไหลเลยค่ะ",
+            "en": "Nearly passed out laughing inside the wooden head."
+          },
+          "who": "doll-op-ning",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "doll-op-ning",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["silent-cough-bluff"]
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "allergy-alliance",
+      "title": {
+        "th": "พันธมิตรคนแพ้พริกไทย",
+        "en": "The Pepper-Allergy Alliance"
+      },
+      "text": {
+        "th": "กล้องสโลว์โมชันจับภาพได้ว่าคุณนิ่งพอดีเส้นตายพอดีเป๊ะ กรรมการหมายเลข 0 สั่งห้ามนำข้าวผัดใส่พริกไทยเข้าสตูดิโอเด็ดขาด ตั้งแต่นั้นมาทุกคนรวมถึงหนิงตั้งกลุ่มแชตชื่อ 'ชมรมกลั้นจาม' ไว้นัดกินข้าวกันทุกสัปดาห์",
+        "en": "Slow-motion replay confirms you beat the sensor by a hair. Ref Zero bans pepper sachets from set forever, and the whole gang—including Ning—forms a weekly dinner group called the Hold-Your-Sneeze Club."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตั้งแต่นี้ก่อนถ่ายทุกเทป ผมจะแจกทิชชู่คนละห่อก่อนเริ่มเกมเลยครับ",
+            "en": "Handing out tissue packs before every shoot from now on."
+          },
+          "who": "medic-wit",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "medic-wit",
+                "spot": "left"
+              },
+              {
+                "who": "player-toey",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมสาบานว่าจะเลิกพกซองพริกไทยเข้าสนามตลอดชีวิตครับ!",
+            "en": "Swearing off arena pepper packets for life!"
+          },
+          "who": "player-big",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "still",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.game-show-stage"
+    },
+    {
+      "id": "double-sneeze-wipeout",
+      "title": {
+        "th": "จามคู่สะเทือนฮอลล์",
+        "en": "The Synchronized Sneeze"
+      },
+      "text": {
+        "th": "เสียงฮัดเช้ยของคุณดังสะเทือนจนกรรมการหมายเลข 0 เผลอจามตามเสียงดังกว่าเดิมสองเท่า ทั้งคุณทั้งกรรมการโดนตัดออกคู่แบบงงกันทั้งสตูดิโอ แต่หนิงรีบเปิดประตูตุ๊กตาวิ่งเอาทิชชู่มาแจกให้ทั้งสองคนพร้อมชวนไปกินข้าวปลอบใจอยู่ดี",
+        "en": "Your mega-sneeze triggers a double-volume sneeze straight out of Ref Zero, disqualifying both of you in front of a baffled crew. Ning still sprints out of the doll with tissues and invites both of you to dinner."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถอดหน้ากากรับทิชชู่จากหนิง) ...อย่างน้อยผมก็ไม่โดนหักเงินเดือนคนเดียวนะครับเบอร์ 042",
+            "en": "(unmasks, taking a tissue from Ning) ...At least I’m not explaining this alone, 042."
+          },
+          "who": "ref-zero",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ref-zero",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สั่งน้ำมูกเบาๆ) ไปกินแกงจืดอุ่นๆ กันเถอะกรรมการ งดพริกไทยนะ",
+            "en": "(blows nose softly) Let’s grab clear soup, Ref—zero pepper."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.game-show-stage"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไฟแดง",
+        "en": "red light"
+      },
+      {
+        "th": "ฮัดเช้ย",
+        "en": "sneeze"
+      },
+      {
+        "th": "ตุ๊กตา",
+        "en": "doll"
+      },
+      {
+        "th": "ทิชชู่",
+        "en": "tissue"
+      },
+      {
+        "th": "นกกระเรียน",
+        "en": "crane"
+      },
+      {
+        "th": "พริกไทย",
+        "en": "pepper"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "พัง",
+        "en": "smash"
+      },
+      {
+        "th": "ทุบ",
+        "en": "break"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "dinner-with-ning": {
+      "th": "สบตาสื่อสารกับหนิงด้วยความอบอุ่นแล้วพานกกระเรียนทิชชู่เข้าเส้นชัย",
+      "en": "Connect warmly with Ning inside the doll and carry her tissue crane across the tape"
+    },
+    "statue-champion": {
+      "th": "คุมกล้ามเนื้อนิ่งกริบระดับศูนย์มิลลิเมตรจนเข้าเส้นชัย",
+      "en": "Hold absolute zero-millimetre stillness all the way across the line"
+    },
+    "battle-growl-meme": {
+      "th": "พลิกเสียงจามเป็นเสียงคำรามซูเปอร์ฮีโร่กลางด่านไฟแดง",
+      "en": "Disguise the final sneeze as a frozen superhero battle-growl"
+    },
+    "allergy-alliance": {
+      "th": "เอาตัวรอดผ่านด่านไฟแดงด้วยความนิ่งและไหวพริบ",
+      "en": "Survive every red light with steady nerves and sharp wits"
+    },
+    "double-sneeze-wipeout": {
+      "th": "กลั้นไม่ไหวจนจามลั่นสนามพาให้กรรมการจามตามไปด้วย",
+      "en": "Unleash a hall-shaking sneeze that sets Ref Zero off too"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-songkran-silom-alibi",
+    "line": {
+      "th": "ออกจากสนามเกมโชว์ได้ไม่กี่วัน ถึงวันสงกรานต์ที่คุณบอกแม่ว่าติดงาน แต่ดันเปียกโชกอยู่หน้าบ้านตอนญาติเต็มห้องรับแขก",
+      "en": "Days later it’s Songkran—you told Mum you were working, yet you stand soaked on the doorstep while the whole family sits inside"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "player-toey",
+      "ask": {
+        "th": "ก่อนเข้าสนามเห็นทำจมูกฟุดฟิดอยู่หน้าประตู เป็นอะไรหรือเปล่า",
+        "en": "Saw you sniffling outside the arena before kickoff. Everything okay?"
+      },
+      "ideas": [
+        {
+          "th": "แอร์ในห้องพักหนาวเกิน",
+          "en": "waiting-room AC was freezing"
+        },
+        {
+          "th": "แอบกินข้าวผัดพริกไทยเยอะไป",
+          "en": "ate too much peppery fried rice"
+        },
+        {
+          "th": "ซึ้งเพลงเปิดตัวเกมโชว์",
+          "en": "moved to tears by the theme song"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Shady Startup Pitch Stage",
+  "tagline": "Ask for 50 million while your live demo melts — buzzword your way out!",
+  "cast": {
+    "vc-boss": {
+      "name": "Ruthless VC Shark",
+      "criterion": "Investability"
+    },
+    "rival-founder": {
+      "name": "Jealous Tech Founder",
+      "criterion": "Innovation"
+    },
+    "legal-eagle": {
+      "name": "Compliance Shark",
+      "criterion": "Legality"
+    }
+  },
+  "situations": {
+    "s1": "You asked for 50 million to build an 'AI Sick-Day Excuse App', then clicking live demo launched a full-screen karaoke video.",
+    "s2": "Ten million in seed funding vanished from the company account last month, and yesterday you posted photos of a brand-new sports car.",
+    "s3": "You boasted of a revolutionary 24/7 AI engine, until an investor walked backstage and found three interns frantically typing replies.",
+    "s4": "Your revenue chart shows 900% growth until the sharks zoom in and see the units are convenience-store loyalty stickers.",
+    "s5": "You pitched luxury smart glasses, and when an investor puts them on they are night-market shades with hot-glued blinking LEDs.",
+    "s6": "You claimed one million active users, yet analytics show every single session is just you and your mom hitting refresh."
+  },
+  "words": {
+    "must": ["Synergy", "Unicorn", "Disrupt", "Ecosystem", "Vision", "Hyper-scale"],
+    "banned": ["Bankrupt", "Loss", "Copied", "Unfinished", "Fake", "Scam"]
+  },
+  "twists": [
+    {
+      "id": "pitch-t1",
+      "text": "The VC Shark zooms into your revenue chart and spots a wobbly line hand-drawn with a mouse!"
+    },
+    {
+      "id": "pitch-t2",
+      "text": "Your lead engineer storms the stage, grabs the mic, and announces they have not been paid in four months!"
+    },
+    {
+      "id": "pitch-t3",
+      "text": "Legal scans the QR code on your pitch deck and it opens your personal lunch-payment transfer page!"
+    },
+    {
+      "id": "pitch-t4",
+      "text": "The Rival Founder pulls up a competitor app with your exact layout — you only swapped the button color!"
+    }
+  ]
+}

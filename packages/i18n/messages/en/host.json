@@ -1,0 +1,132 @@
+{
+  "runoff": {
+    "heading": "Top-2 Tie-Breaker Showdown!",
+    "subtitle": "Scores are neck and neck — the room decides who talked their way out cleanest.",
+    "vs": "VS",
+    "toResultsCta": "Reveal Final Podium",
+    "voteHint": "Vote on your phones now. The crowd decides.",
+    "totalScore": "Score {{score}}/{{max}}"
+  },
+  "results": {
+    "heading": "Final Podium!",
+    "championTag": "Round Champion",
+    "rankLabel": "Rank #{{rank}}",
+    "notScored": "The judges did not score you this round",
+    "waitForHost": "Waiting for the host to start a new round",
+    "wonRunoff": "Won the runoff with {{votes}} votes",
+    "scorePoints": "{{score}} pts",
+    "aiSplit": "Round {{ai}} + Crowd vote +{{crowd}} (of {{max}})",
+    "emptyScores": "Round complete! Start another round or pick a new episode.",
+    "playAgain": "Play Again",
+    "changeStage": "Change Episode",
+    "closeRoom": "Close Room",
+    "closing": "Closing…",
+    "championTitle": "Excuse Royalty",
+    "awardsHeading": "Awards this round",
+    "awards": {
+      "troublemaker": "Troublemaker",
+      "sniper": "Word sniper",
+      "daredevil": "Daredevil"
+    },
+    "mustHit": "Required words",
+    "bannedHit": "Banned words",
+    "challengeBonus": "Challenge",
+    "aiOnly": "All from the judges, nobody voted",
+    "marks": {
+      "believable": "Believable",
+      "funny": "Funny",
+      "creative": "Creative",
+      "inCharacter": "In character"
+    }
+  },
+  "panel": {
+    "toggleButton": "Host Controls",
+    "title": "Host Control Panel (Hidden from Stage)",
+    "close": "Hide",
+    "healthHeading": "Pre-Show Readiness",
+    "healthReady": "Ready",
+    "healthDegraded": "Checking",
+    "healthApi": "Core Service",
+    "healthDb": "Storage",
+    "healthRealtime": "Live Sync",
+    "hotkeysHeading": "Stage Hotkeys",
+    "actionUnlock": "Unlock Audio (U)",
+    "actionLockStart": "Lock & Start (L)",
+    "actionAdvance": "Advance Phase (Space)",
+    "actionPause": "Pause Timer (P)",
+    "actionExtend": "Extend +15s",
+    "actionMute": "Mute / Unmute (M)",
+    "actionReplay": "Replay Clip (R)",
+    "actionSample": "Load Backup Clip (S)",
+    "actionSkip": "Skip Current Turn (K)",
+    "actionClose": "Close Room",
+    "toastUnlocked": "Stage audio unlocked",
+    "toastMuted": "Stage audio muted",
+    "toastUnmuted": "Stage audio unmuted",
+    "toastAdvanced": "Advanced to next phase",
+    "toastPaused": "Phase timer paused",
+    "toastExtended": "Extended timer by 15 seconds",
+    "toastReplay": "Replaying current segment",
+    "toastSample": "Backup rehearsal clip loaded",
+    "toastClosed": "Room closed",
+    "toastError": "Action could not be completed",
+    "playersHeading": "Room Roster",
+    "kickPlayer": "Remove",
+    "kickedToast": "Player removed from room"
+  },
+  "closed": {
+    "title": "That’s the show. Thanks for playing!",
+    "subtitle": "This room is closed. Pick another episode and bring everyone back for more.",
+    "cta": "Pick another episode"
+  },
+  "comments": {
+    "feed": "Comments from the crowd",
+    "hide": "Hide comments (C)",
+    "show": "Show comments (C)",
+    "hidden": "Comments are off the screen",
+    "shown": "Comments are back on screen"
+  },
+  "story": {
+    "goOn": "See where the story goes",
+    "begin": "Start round one →",
+    "nextRound": "On to the next round →",
+    "again": "Play again from the start",
+    "believed": "{{name}} talked their way out · {{points}} points",
+    "doubted": "{{name}} did not get away with it · only {{points}} points",
+    "silent": "Nobody spoke this round"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "CAP! FLOOD",
+      "line0": "Nobody is buying that — the room smashed CAP!",
+      "line1": "How did that excuse even happen? Unanimous CAP!",
+      "line2": "The podium is on fire — tough crowd tonight!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 Sharp Jurors",
+      "bestBet": "Best pick: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "Ending Card",
+    "copyCta": "Copy Summary",
+    "copied": "Copied!",
+    "downloadPng": "Save Meme Poster (9:16)",
+    "savingPng": "Rendering poster...",
+    "savedPng": "Poster saved!",
+    "judgeRoastLabel": "Sharpest judge roast",
+    "alibiTitle": "Alibi Side-by-Side",
+    "alibiHint": "See whose stories lined up and who blew the cover",
+    "alibiSilent": "(dead silent)",
+    "eyebrow": "EXCUSE PODIUM · ENDING CARD",
+    "roomLabel": "Room {{code}}",
+    "ending": {
+      "saved": "Smooth Escape!",
+      "cap": "Caught Red-Handed",
+      "chaos": "Total chaos!"
+    },
+    "scoreLabel": "Total Score",
+    "shareSummary": "Excuse Podium Room {{code}} — {{ending}} | Champion: {{name}} ({{score}} pts)"
+  }
+}

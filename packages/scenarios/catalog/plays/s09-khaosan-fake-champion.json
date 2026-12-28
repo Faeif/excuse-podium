@@ -1,0 +1,2274 @@
+{
+  "title": {
+    "th": "นวมจิ๋วกลางถนนข้าวสาร",
+    "en": "Small Gloves on Khaosan"
+  },
+  "tagline": {
+    "th": "โม้กับเพื่อนทางจดหมายว่าเป็นแชมป์มวยไทย จนเขาบินข้ามโลกมาดูคุณขึ้นชกโชว์คืนนี้",
+    "en": "You told your pen friend you’re a Muay Thai champ—now he flew across the world to watch you fight tonight"
+  },
+  "synopsis": {
+    "th": "สามปีก่อนคุณโม้กับลูคัสเพื่อนชาวเยอรมันว่าเป็นแชมป์มวยไทย คืนนี้เขาบินมาข้าวสารเพื่อดูคุณขึ้นชกโชว์ มีเวลาสองชั่วโมงให้แชมป์รุ่นจิ๋วติวเข้ม ก่อนคุณรู้เหตุผลจริงที่เขามา",
+    "en": "Years ago you joked to German pen friend Lukas you were a Muay Thai champ. Tonight he flew to Khaosan to watch you fight—leaving two hours to train under kid champ Pao."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "lukas-fan",
+      "name": {
+        "th": "ลูคัส แฟนพันธุ์แท้",
+        "en": "Pen Friend Lukas"
+      },
+      "portrait": "character.glasses-guy",
+      "about": {
+        "th": "เพื่อนทางจดหมายจากเบอร์ลินที่สะสมโปสเตอร์มวยไทยและบินมาไทยครั้งแรกพร้อมป้ายเชียร์ชื่อคุณ",
+        "en": "Pen friend from Berlin clutching a handmade cheer banner on his very first trip to Thailand"
+      },
+      "secret": {
+        "th": "เพิ่งฟื้นตัวจากอาการป่วยหนักและเก็บแรงบินข้ามโลกมาเพื่อดูเพื่อนรักชนะบนเวทีสักครั้ง",
+        "en": "Just recovered from serious illness and saved his strength to watch his brave friend win once"
+      }
+    },
+    {
+      "id": "ally-ton",
+      "name": {
+        "th": "ต้น ครูมวยจำเป็น",
+        "en": "Improv Coach Ton"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "เพื่อนซี้ที่รีบหากางเกงมวยสีทองกับผ้าพันมือมาให้คุณภายในสิบนาที คอยทำเสียงระฆังปากเปล่า",
+        "en": "Best buddy rushing in with gold shorts and hand wraps, ringing pretend round bells"
+      },
+      "secret": {
+        "th": "ไปเจรจากับกรรมการชัยให้จัดคิวโชว์แบบเซฟสุดๆ เพื่อไม่ให้คุณโดนเตะปลิว",
+        "en": "Negotiated a safe exhibition bout with Ref Chai so you don’t get flattened"
+      }
+    },
+    {
+      "id": "gossip-jemuay",
+      "name": {
+        "th": "เจ๊หมวย ผัดไทยข้าวสาร",
+        "en": "Jae Muay Pad Thai"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "เจ้าของร้านผัดไทยข้าวสารที่เปิดลานหลังร้านให้คุณซ้อมเตะเป้าและคอยเสิร์ฟน้ำเก๊กฮวย",
+        "en": "Khaosan pad-thai queen opening her back alley for your emergency training montage"
+      },
+      "secret": {
+        "th": "เป็นป้าแท้ๆ ของน้องเปาแชมป์มวยเด็กและแอบสังเกตเห็นยาพกติดตัวของลูคัส",
+        "en": "Kid champion Pao’s aunt who noticed Lukas’s hospital-discharge pill bottle"
+      }
+    },
+    {
+      "id": "kid-champ-pao",
+      "name": {
+        "th": "น้องเปา แชมป์มวยรุ่นจิ๋ว",
+        "en": "Kid Champ Pao"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "แชมป์มวยเยาวชนตัวเล็กแต่แข้งหนัก สอนคุณไหว้ครูและตั้งการ์ดอย่างจริงจังระดับโค้ชทีมชาติ",
+        "en": "Pint-sized youth Muay Thai champ drilling your guard and wai khru like an Olympic coach"
+      },
+      "secret": {
+        "th": "ยื่นนวมจิ๋วคู่โปรดใบแรกในชีวิตให้คุณพกขึ้นเวทีเป็นเครื่องราง",
+        "en": "Lends you his lucky first pair of small gloves as a ring charm"
+      }
+    },
+    {
+      "id": "ref-chai",
+      "name": {
+        "th": "กรรมการชัย เวทีข้าวสาร",
+        "en": "Ref Chai of Khaosan"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "กรรมการมวยรุ่นเก๋าประจำเวทีโชว์ถนนข้าวสาร มองปราดเดียวก็รู้ว่าใครเคยขึ้นเวทีจริงหรือไม่เคย",
+        "en": "Veteran Khaosan exhibition ref who spots a total beginner from twenty paces"
+      },
+      "secret": {
+        "th": "เคยป่วยหนักเหมือนกันเลยยอมจัดคิวไหว้ครูกับลงนวมโชว์สุดอลังการให้เพื่อความสุขของลูคัส",
+        "en": "Survived a hospital scare himself and gladly stages a safe, glorious show bout for Lukas"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "form",
+      "label": {
+        "th": "ทรงมวยสองชั่วโมง",
+        "en": "Two-hour footwork"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อฝึกไหว้ครูและตั้งการ์ดกับน้องเปาได้เป๊ะเกินคาด",
+        "en": "Rises as your rapid-fire training with Pao pays off"
+      }
+    },
+    {
+      "id": "lukas",
+      "label": {
+        "th": "หัวใจเพื่อลูคัส",
+        "en": "Fighting for Lukas"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเข้าใจความตั้งใจของลูคัสและสู้เต็มหัวใจเพื่อเพื่อน",
+        "en": "Rises when you fight with honest heart for your pen friend"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "khaosan-hug",
+      "name": {
+        "th": "หน้าป้ายข้าวสารสองทุ่ม",
+        "en": "Khaosan Gate at 8 PM"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "สองทุ่มตรง ถนนข้าวสารสว่างไสวด้วยแสงไฟนีออนและกลิ่นผัดไทย ลูคัสเดินยิ้มกว้างเข้ามาสวมกอดคุณแน่นพร้อมชูป้ายผ้าเขียนว่า 'แชมป์ไร้พ่าย!'—ทั้งที่คุณไม่เคยแม้แต่จะพันมือมวย!",
+            "en": "8:00 PM on glowing Khaosan Road. Lukas throws his arms round you grinning wide, hoisting a hand-painted banner reading 'UNDEFEATED CHAMP!'—while you have never even wrapped your knuckles!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "neon",
+            "music": "festival",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "20:00 น. · ถนนข้าวสาร · ขึ้นชก 22:00 น.",
+              "en": "8:00 PM · Khaosan · Bell at 10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาเป็นประกาย หยิบโปสการ์ดเก่าของคุณออกมาโชว์) ในที่สุดก็มาถึงกรุงเทพฯ แล้ว! ผมรอชมการขึ้นเวทีของแชมป์ข้าวสารมาสามปีเต็ม คืนนี้ผมนั่งแถวหน้าเลยนะ!",
+            "en": "(beaming, flashing your old postcard) Finally in Bangkok! Three years dreaming of seeing Khaosan’s champion live—I’m sitting front row tonight!"
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "lukas-fan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            },
+            "moves": [
+              {
+                "who": "lukas-fan",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 50,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": 0,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบกระซิบข้างหูคุณพร้อมยัดกางเกงมวยสีทองใส่มือ) ฉิบหายแล้วแก! เขาจองบัตรหน้าเวทีโชว์สี่ทุ่มไว้แล้ว อีกสองชั่วโมงแกต้องขึ้นเวทีจริง!",
+            "en": "(whispers frantically shoving gold shorts at you) Disaster! He booked front row at the 10 PM exhibition ring—two hours till showtime!"
+          },
+          "who": "ally-ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              },
+              {
+                "who": "lukas-fan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เจ๊หมวยควงตะหลิวผัดไทยอยู่ข้างๆ เหล่ตามองคุณแล้วยิ้ม) ไอ้หนู ขาแข้งอ่อนปวกเปียกแบบนี้จะขึ้นเวทีเหรอ ไปหาหลานเจ๊หลังร้านสิ เจ้าเปามันแชมป์รุ่นจิ๋ว!",
+            "en": "(Jae Muay flips pad thai grinning) Noodles for legs, kid? Head behind my cart—my nephew Pao’s the local youth champ!"
+          },
+          "who": "gossip-jemuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มสู้สุดชีวิตให้ลูคัส) รอแถวหน้ากินผัดไทยเจ๊หมวยก่อนนะลูคัส ขอฉันไปวอร์มร่างกายสองชั่วโมง!",
+            "en": "(flashes Lukas a brave grin) Grab Jae Muay’s pad thai while I warm up for two hours!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือสองชั่วโมงก่อนระฆังสี่ทุ่ม คุณจะจัดการคืนนี้ยังไง",
+          "en": "Two hours till the 10 PM bell. How do you handle tonight?"
+        },
+        "options": [
+          {
+            "id": "train-with-pao",
+            "label": {
+              "th": "พุ่งเข้าหลังร้านเจ๊หมวยไปฝากตัวเป็นศิษย์น้องเปาเดี๋ยวนี้! สองชั่วโมงก็ต้องไหว้ครูให้เป็น!",
+              "en": "Sprint behind Jae Muay’s stall and beg Kid Champ Pao for a two-hour crash course!"
+            },
+            "next": "fork-pao-drill",
+            "reply": {
+              "say": {
+                "th": "(กอดอกเงยหน้ามองคุณด้วยสายตาจริงจังระดับปรมาจารย์) สองชั่วโมงเหรอพี่? งั้นเริ่มวิ่งยกเข่าสูงห้าสิบทีเดี๋ยวนี้!",
+                "en": "(crosses arms dead serious) Two hours? Drop the excuses—fifty high-knees right now!"
+              },
+              "who": "kid-champ-pao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-jemuay-lukas",
+            "label": {
+              "th": "ฝากต้นพาไปหาเปาก่อน ส่วนฉันแวะถามเจ๊หมวยเรื่องลูคัส—ทำไมเขาเดินช้าและถือขวดยาไว้",
+              "en": "Let Ton grab Pao while I ask Jae Muay about Lukas—why did he pause with a pill bottle?"
+            },
+            "next": "fork-lukas-story",
+            "reply": {
+              "say": {
+                "th": "(สีหน้าอ่อนลงทันที) ช่างสังเกตนี่ลูก... ลูคัสเพิ่งวางขวดยาโรงพยาบาลไว้ข้างจานผัดไทยเมื่อกี้นี้เอง",
+                "en": "(softens immediately) Sharp eyes... Lukas set a hospital pill bottle beside his pad thai a minute ago."
+              },
+              "who": "gossip-jemuay",
+              "pose": "neutral"
+            },
+            "change": {
+              "lukas": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bluff-secret-style",
+            "label": {
+              "th": "บอกลูคัสว่าคืนนี้ฉันจะใช้ 'มวยไทยสายลับไร้เงา' ที่เน้นหลบสวยๆ ไม่เน้นเจ็บตัว!",
+              "en": "Tell Lukas tonight you fight 'Shadow-Style Muay Thai'—all graceful dodges, zero bruises!"
+            },
+            "next": "fork-pao-drill",
+            "reply": {
+              "say": {
+                "th": "(ตาโตจดลงสมุดอย่างทึ่ง) ว้าว! มวยสายลับไร้เงา! ผมจะตั้งกล้องถ่ายทุกช็อตเลย!",
+                "en": "(jots eagerly in his notebook) Shadow-Style! Filming every second!"
+              },
+              "who": "lukas-fan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 2,
+              "lukas": 1
+            },
+            "tone": "bluff"
+          }
+        ],
+        "say": {
+          "to": "lukas-fan",
+          "believed": {
+            "next": "fork-pao-drill",
+            "reply": {
+              "say": {
+                "th": "ผมจะนั่งรอเชียร์อยู่ร้านผัดไทยนะครับ สู้ๆ นะแชมป์!",
+                "en": "Cheering right here over pad thai—go champ!"
+              },
+              "who": "lukas-fan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-lukas-story",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องหักโหมเกินไปนะครับ แค่ได้เห็นคุณขึ้นเวทีผมก็ดีใจที่สุดแล้ว!",
+                "en": "Don’t overdo it—just seeing you step into the ring makes my whole trip!"
+              },
+              "who": "lukas-fan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "small-gloves",
+          "asset": "prop.gloves-black",
+          "name": {
+            "th": "นวมจิ๋วคู่แรกของน้องเปา",
+            "en": "Kid Champ Pao’s small gloves"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "นวมหนังสีแดงไซส์เด็กที่ขอบเริ่มถลอก ปักชื่อ 'เปา' ไว้ด้านใน น้องเปาเก็บไว้เป็นเครื่องรางนำโชค",
+            "en": "Scuffed youth-size gloves stitched 'Pao' inside—his lucky charm from his very first win"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-pao-drill",
+      "name": {
+        "th": "ค่ายมวยหลังเตาผัดไทย",
+        "en": "Alley training behind pad thai"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังร้านเจ๊หมวยกลายเป็นค่ายมวยเฉพาะกิจ น้องเปาสวมนวมเป้าล่อขนาดใหญ่กว่าหน้าตัวเองแล้วยืนกำกับทุกจังหวะอย่างเคร่งครัด ต้นทำหน้าที่เคาะช้อนสเตนเลสเป็นเสียงระฆัง",
+            "en": "Behind the pad-thai cart becomes a makeshift gym. Kid Champ Pao straps on giant mitts and drills your stance with military discipline while Ton clanks a soup spoon as the round bell."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "punch"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "การ์ดตกแล้วพี่! แย็บ ซ้าย ขวา ถอยฉาก! พี่โม้ไว้ว่าเป็นแชมป์ ก็ต้องยืนให้สมทรงแชมป์สิครับ!",
+            "en": "Guard’s dropping! Jab, cross, pivot! Brag like a champ, stand like a champ!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคาะช้อนดังแก๊งๆ) หมดยกซ้อมที่หนึ่ง! พี่ไหว้ครูเกือบเหมือนรำเซิ้งแล้วนะ แต่แข้งขวาเริ่มสวยแล้ว!",
+            "en": "(clanks spoon) End of round one! Your wai khru looks like folk dancing, yet that right kick’s waking up!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              },
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบแฮ่กเหงื่อท่วมแต่ยิ้มสู้) ...โค้ชเปา ขอเวลาหายใจสิบวิ แล้วสอนท่าไหว้ครูให้เป๊ะเลย!",
+            "en": "(panting soaked, grinning) ...Ten seconds to breathe, Coach Pao—then teach me a real wai khru!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "alley-montage"
+      }
+    },
+    {
+      "id": "fork-lukas-story",
+      "name": {
+        "th": "ข้างโต๊ะผัดไทย",
+        "en": "Beside the pad-thai table"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณนั่งคุยกับเจ๊หมวยข้างเตาไฟขณะที่ลูคัสเดินไปซื้อน้ำส้มคั้นตรงหัวมุม เจ๊หมวยวางถุงยาและโปสการ์ดที่คุณเคยส่งไปเบอร์ลินให้ดูเงียบๆ",
+            "en": "While Lukas buys orange juice round the corner, you talk quietly beside Jae Muay’s wok. She nods gently toward the postcard Lukas set down beside his medicine."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อกี้ฝรั่งคนนั้นคุยกับเจ๊ตอนรอผัดไทย... เขาเพิ่งออกจากโรงพยาบาลที่เยอรมันเมื่อสองเดือนก่อน ตอนนอนป่วยอยู่เขาเอาโปสการ์ดเรื่องมวยไทยของเธอแปะข้างเตียงไว้ทุกใบเลย",
+            "en": "He chatted with me waiting for noodles... Just left hospital in Germany two months back. Taped every single one of your Muay Thai postcards beside his bed."
+          },
+          "who": "gossip-jemuay",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จุกในอกจนแทบพูดไม่ออก) ...เขาอ่านเรื่องโกหกขำๆ ของฉันเพื่อให้มีแรงหายป่วยเหรอเนี่ย",
+            "en": "(swallows hard) ...My goofy brag kept him fighting through hospital nights?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(น้องเปาเดินถือผ้าพันมือเข้ามาจับแขนคุณอย่างแน่วแน่) งั้นคืนนี้พี่ห้ามหนีเด็ดขาด! เดี๋ยวผมติวให้จนขึ้นเวทีได้เท่ที่สุดเอง!",
+            "en": "(Kid Champ Pao steps up holding hand wraps, resolute) Then zero backing out tonight! I’m training you to shine under those lights!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "alley-montage"
+      }
+    },
+    {
+      "id": "alley-montage",
+      "name": {
+        "th": "ชั่วโมงที่สอง · ไหว้ครูใต้แสงไฟซอย",
+        "en": "Hour Two · Alley Wai Khru"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "สามทุ่มตรง ซอยหลังร้านเจ๊หมวยเงียบลงเหลือเพียงเสียงฝีเท้าและเสียงนวมกระทบเป้า ปัง! ปัง! น้องเปาพาคุณรำไหว้ครูทีละก้าวอย่างสง่างามจนต้นยืนปรบมือ",
+            "en": "9:00 PM. Behind the stall echoes with crisp leather thwacks. Pao guides your wai khru step by steady step until even Ton bursts into applause."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "punch"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มมุมปากอย่างภูมิใจในลูกศิษย์) ดีมากพี่! ก้าวเท้าเป็นจังหวะแล้ว ถึงจะไม่ได้ต่อยน็อกใคร แต่ไม่มีใครดูออกว่าเพิ่งซ้อมคืนนี้แน่นอน!",
+            "en": "(proud coach grin) Footwork’s locked! Won’t knock anyone out, yet nobody will guess you started at eight!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งหน้าตั้งกลับมาจากเวทีโชว์) เฮ้ย!! กรรมการชัยรอคุยกับเราหลังเวทีแล้ว อีกสี่สิบนาทีถึงคิวขึ้นชกโชว์!",
+            "en": "(sprints back from the ring) Ref Chai’s waiting backstage—forty minutes till our exhibition bout!"
+          },
+          "who": "ally-ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              },
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขยับหมัดพันผ้าอย่างมั่นใจขึ้นเป็นกอง) ไปหาลุงชัยกัน! คืนนี้ฉันจะไม่ทำให้ลูคัสกับโค้ชเปาผิดหวัง",
+            "en": "(flexes freshly wrapped fists) Let’s meet Ref Chai—won’t let Lukas or Coach Pao down."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "pao-wrap-check"
+      }
+    },
+    {
+      "id": "pao-wrap-check",
+      "name": {
+        "th": "ซอยข้างเวทีมวย",
+        "en": "Side lane to the ring"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างเดินจากร้านเจ๊หมวยไปยังม่านหลังเวทีข้าวสาร นักท่องเที่ยวหันมามองคุณในกางเกงมวยสีทองกับโค้ชเปาตัวจิ๋วที่เดินนำหน้าอย่างภูมิใจ",
+            "en": "Walking from Jae Muay’s stall toward the red ring curtain, passers-by grin at you in gold shorts trailing pint-sized Coach Pao."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ส่งน้ำเก๊กฮวยเย็นเจี๊ยบให้จิบอึกสุดท้าย) ดื่มนิดเดียวพอ เดี๋ยวจุกตอนเตะนะลูก เจ๊ไปนั่งจองแถวหน้าคู่ลูคัสแล้ว!",
+            "en": "(hands you one cool sip of chrysanthemum tea) Just a sip so you don’t cramp—heading to row one beside Lukas!"
+          },
+          "who": "gossip-jemuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็กปมเชือกกางเกงมวยให้คุณเหมือนพี่เลี้ยงทีมชาติ) ผูกแน่นแล้วพี่ จำไว้นะ หายใจออกทุกครั้งที่ออกหมัด!",
+            "en": "(checks your shorts knot like a national trainer) Tight! Remember—exhale on every punch!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พยักหน้ารับพร้อมยิ้มสู้) เข้าใจแล้วโค้ชเปา เข้าไปคุยกับกรรมการชัยกันเลย!",
+            "en": "(nods grinning) Copy that, Coach Pao—let’s face Ref Chai!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ref-chai-talk"
+      }
+    },
+    {
+      "id": "ref-chai-talk",
+      "name": {
+        "th": "หลังเวทีข้าวสาร",
+        "en": "Backstage at Khaosan Ring"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังผ้าม่านสีแดงของเวทีมวยข้าวสาร กรรมการชัยยืนกอดอกส่องดูการพันมือของคุณตั้งแต่หัวจรดเท้า นักท่องเที่ยวเริ่มทยอยนั่งเต็มขอบเวทีและลูคัสนั่งชูป้ายเชียร์อยู่แถวหน้าสุด",
+            "en": "Behind the crimson curtain of Khaosan Ring, Ref Chai scans your wraps from boots to knuckles. Tourists fill ringside as Lukas beams in row one with his banner."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "card": {
+              "th": "21:30 น. · หลังเวทีข้าวสาร · เหลือ 30 นาที",
+              "en": "9:30 PM · Backstage · 30m Left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หรี่ตามองผ้าพันมือคุณแล้วหัวเราะในลำคอ) ...พันมือผิดข้างนะเจ้าหนู สารภาพมาตรงๆ เถอะ เคยขึ้นเวทีมาก่อนไหมเนี่ย",
+            "en": "(eyes your wraps, chuckling low) ...Wrapped backwards, kid. Level with me—ever set foot in a ring?"
+          },
+          "who": "ref-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-chai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แถมแกยังเขียนโปสการ์ดโม้ลูคัสไว้ด้วยนะว่าท่าไม้ตายคือ \"{lie}\" ตอนนี้ฝรั่งเขารอดูอยู่แถวหน้าแล้ว!",
+            "en": "You even told Lukas your signature move is \"{lie}\"—he’s waiting front row right now!"
+          },
+          "who": "ally-ton",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบออกรับแทนลูกศิษย์อย่างกล้าหาญ) พี่เขาเพิ่งเริ่มซ้อมกับผมสองทุ่มครับลุงชัย! แต่เพื่อนฝรั่งแถวหน้าเพิ่งหายป่วยหนักแล้วบินมาดูพี่เขาชนะสักครั้งครับ!",
+            "en": "(steps up fiercely for his pupil) Started at eight with me, Uncle Chai! His friend in row one just beat a hospital fight and flew across the world to see him win once!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "ref-chai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะงักนิ่งไปสองวิ แววตาอ่อนโยนลงทันที) ...เพิ่งหายป่วยหนักแล้วบินข้ามโลกมาเชียร์เพื่อนเหรอ ปีก่อนลุงก็นอนโรงพยาบาลสามเดือน เข้าใจความรู้สึกนั้นดีเลย",
+            "en": "(stills two beats, eyes softening instantly) ...Beat illness and flew across the world for his pal? Spent three months in a ward myself last year. I know that feeling."
+          },
+          "who": "ref-chai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กรรมการชัยกำลังคิดว่าจะจัดคิวขึ้นเวทีสี่ทุ่มให้คุณแบบไหนดี",
+          "en": "Ref Chai weighs how to stage your 10 PM bout."
+        },
+        "options": [
+          {
+            "id": "ask-honest-show",
+            "label": {
+              "th": "ลุงชัย จัดรอบสาธิตแม่ไม้มวยไทยให้ทีเถอะ ฉันจะสู้สุดแรงให้สมกับที่ลูคัสบินมา!",
+              "en": "Set up a real showcase bout where I give my all—make Lukas’s flight worth every mile!"
+            },
+            "next": "fork-gloves-gift",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างตบบ่าคุณ) จัดให้! เดี๋ยวลุงเรียกศิษย์เอกมาลงนวมโชว์จังหวะสวยๆ ให้คุณปล่อยแข้งได้เต็มที่เลย!",
+                "en": "(claps your shoulder grinning) Done! Putting my best technical boxer in to trade clean, gorgeous rounds with you!"
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pitch-pao-tagteam",
+            "label": {
+              "th": "ขอขึ้นโชว์ไหว้ครูคู่กับโค้ชเปาแชมป์รุ่นจิ๋วก่อนลงนวมได้ไหม ให้ลูคัสเห็นศิลปะมวยไทยของแท้!",
+              "en": "Can I perform the opening wai khru alongside Kid Champ Pao for genuine Muay Thai spirit?"
+            },
+            "next": "fork-wai-khru",
+            "reply": {
+              "say": {
+                "th": "(ตาโตอย่างตื่นเต้น) เอาจริงเหรอพี่?! ผมจะพาพี่รำท่าหงส์เหินให้ฝรั่งอ้าปากค้างเลย!",
+                "en": "(beaming wide) For real?! Wait till they see our soaring-swan wai khru!"
+              },
+              "who": "kid-champ-pao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 4,
+              "lukas": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tell-lukas-before",
+            "label": {
+              "th": "หรือฉันควรบอกความจริงลูคัสก่อนขึ้นเวทีว่าไม่เคยเป็นแชมป์ แต่คืนนี้จะขึ้นชกจริงเพื่อเขา!",
+              "en": "Tell Lukas the truth before the bell—never a champ, yet stepping in tonight for him!"
+            },
+            "next": "fork-gloves-gift",
+            "reply": {
+              "say": {
+                "th": "ความกล้าที่จะบอกความจริงแล้วขึ้นเวทีทั้งที่กลัวนั่นแหละ... หัวใจนักมวยของแท้เลยเจ้าหนู",
+                "en": "Telling the truth and climbing those steps scared anyway? True fighter’s heart, kid."
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 4
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "ref-chai",
+          "believed": {
+            "next": "fork-gloves-gift",
+            "reply": {
+              "say": {
+                "th": "มาเดี๋ยวลุงพันมือให้ใหม่ให้แน่นกริบ คืนนี้ต้องเป็นยกที่หล่อที่สุดบนถนนข้าวสาร!",
+                "en": "Come here—let me re-wrap your hands proper. Best round Khaosan has seen!"
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-wai-khru",
+            "reply": {
+              "say": {
+                "th": "ซ้อมท่าไหว้ครูกับเจ้าเปาอีกสิบนาทีนะ ถึงคิวเมื่อไหร่ลุงเรียกขึ้นมุมแดงเลย!",
+                "en": "Ten more minutes drilling wai khru with Pao—red corner’s yours at ten!"
+              },
+              "who": "ref-chai",
+              "pose": "neutral"
+            },
+            "change": {
+              "form": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "lukas-postcard",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "โปสการ์ดเก่าที่ลูคัสพกมา",
+            "en": "Old postcard Lukas brought"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รูปเวทีมวยข้าวสารที่คุณเคยเขียนล้อเล่นว่า 'มาเมื่อไหร่จะชกโชว์ให้ดู!' มีรอยเทปใสติดมุมทั้งสี่จากผนังห้องโรงพยาบาล",
+            "en": "Khaosan ring postcard where you joked 'Visit and I’ll fight for you!'—four corners worn from hospital-wall tape"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fork-gloves-gift",
+      "name": {
+        "th": "นวมจิ๋วของโค้ชเปา",
+        "en": "Coach Pao’s lucky gloves"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "กรรมการชัยพันผ้าฝ้ายให้มือคุณแน่นกระชับ น้องเปาเดินเข้ามาพร้อมหยิบนวมจิ๋วสีแดงคู่แรกในชีวิตของตัวเองผูกไว้ที่มุมเชือกสีแดงให้คุณ",
+            "en": "Ref Chai finishes tightening crisp white hand wraps. Kid Champ Pao ties his scuffed little red first-win gloves onto your red corner post."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "นวมคู่นี้ผมใส่ตอนขึ้นชกชนะครั้งแรกตอนแปดขวบ ตอนนี้มันเล็กเกินมือผมแล้ว—ฝากคล้องไว้ที่มุมพี่คืนนี้นะ จะได้ไม่สั่น!",
+            "en": "Wore these for my first win at age eight—too small now, so they’re guarding your corner tonight so your knees stay steady!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะนวมจิ๋วสีแดงเบาๆ อย่างตื้นตัน) ขอบใจมากโค้ชเปา ฉันจะสู้ให้คุ้มกับนวมคู่นี้เลย",
+            "en": "(touches the little red gloves warmly) Thank you, Coach Pao—I’ll earn every stitch on these."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นมงคลสวมหัวกับขวดน้ำเย็นให้) เหลือห้านาทีแล้วเพื่อน! เสียงปี่มวยเริ่มดังแล้ว!",
+            "en": "(hands over the mongkhon headband) Five minutes, champ—the ring music’s starting!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              },
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงปี่ชวากับกลองแขกดังกระหึ่มทั่วถนนข้าวสาร คุณกำลังจะเดินผ่านม่านขึ้นมุมแดง",
+          "en": "Sarama pipes and drums swell across Khaosan. You’re about to step through the curtain."
+        },
+        "options": [
+          {
+            "id": "whisper-truth-lukas",
+            "label": {
+              "th": "แวะจับมือลูคัสข้างขอบเวที กระซิบว่า 'ฉันไม่ใช่แชมป์หรอก แต่คืนนี้สู้เต็มร้อยเพื่อนาย!'",
+              "en": "Grip Lukas’s hand by row one and whisper: 'Never a champ—fighting 100% tonight for you!'"
+            },
+            "next": "corner-red",
+            "reply": {
+              "say": {
+                "th": "(ตาแดงแล้วยิ้มกว้างที่สุด) รู้ตั้งนานแล้วจากโปสการ์ด! แต่การที่คุณขึ้นเวทีเพื่อผมนี่แหละแชมป์ตัวจริง!",
+                "en": "(eyes misting, beaming ear to ear) Figured from your postcards! Stepping up anyway makes you a real champ!"
+              },
+              "who": "lukas-fan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "raise-pao-hand",
+            "label": {
+              "th": "จูงมือโค้ชเปาเดินเปิดตัวขึ้นเวทีพร้อมกันในฐานะปรมาจารย์กับลูกศิษย์สองชั่วโมง!",
+              "en": "Walk out holding Coach Pao’s hand as master and two-hour apprentice!"
+            },
+            "next": "corner-red",
+            "reply": {
+              "say": {
+                "th": "(เจ๊หมวยตบมือเชียร์เสียงดังจากขอบเวที) สู้เขาทั้งครูทั้งศิษย์เลยลูก!!",
+                "en": "(Jae Muay cheers loudly from ringside) Go master and student!!"
+              },
+              "who": "gossip-jemuay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 3,
+              "lukas": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "focus-footwork",
+            "label": {
+              "th": "สวมมงคลแล้วเดินขึ้นบันไดเวทีด้วยสายตามุ่งมั่นสุดขีด ท่อง 'แย็บ ซ้าย ขวา ถอยฉาก' ในใจ!",
+              "en": "Put on the mongkhon and climb the steps chanting 'Jab, cross, pivot!'"
+            },
+            "next": "corner-red",
+            "reply": {
+              "say": {
+                "th": "ทรงได้แล้วพี่! เก็บคางไว้ด้วยนะ!",
+                "en": "Form looks sharp—keep your chin tucked!"
+              },
+              "who": "kid-champ-pao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 4
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mongkhon-crown",
+          "asset": "prop.garland",
+          "name": {
+            "th": "มงคลสวมศีรษะของน้องเปา",
+            "en": "Pao’s woven mongkhon"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ถักแน่นสีแดงทองที่น้องเปาให้ยืมใส่ขึ้นไหว้ครู มีกลิ่นแป้งเย็นกับน้ำมันมวยจางๆ",
+            "en": "Red-and-gold headband smelling faintly of Thai liniment and gym chalk"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-wai-khru",
+      "name": {
+        "th": "ซ้อมไหว้ครูสิบนาทีสุดท้าย",
+        "en": "Last ten minutes of Wai Khru"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างม่านหลังเวที น้องเปาสอนคุณรำไหว้ครูท่าพรหมสี่หน้าและหงส์เหินจนจังหวะนิ่งสง่างาม เจ๊หมวยแอบเอาผัดไทยห่อเล็กมายัดใส่เป้ต้นไว้ให้กินหลังชก",
+            "en": "Backstage by the curtain, Pao polishes your wai khru bows until every turn flows cleanly while Jae Muay slips post-bout pad thai into Ton’s pack."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "lullaby",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นนวมจิ๋วสีแดงของเปามาคล้องข้อมือต้น) เอาไปผูกไว้มุมแดงให้พี่เขาด้วยนะลูก นวมนำโชคของบ้านเรา!",
+            "en": "(hands Ton Pao’s little red gloves) Tie our family’s lucky gloves to the red corner post!"
+          },
+          "who": "gossip-jemuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมแล้วพี่! รำไหว้ครูให้สวยขนาดนี้ แค่เปิดตัวยังไม่ต้องออกหมัดคนดูก็กรี๊ดแล้ว!",
+            "en": "Ready, Coach’s pride! Your opening wai khru alone will bring down the house!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเหงื่อซึมอย่างไม่เคยกล้าเท่านี้มาก่อน) ลูคัสอุตส่าห์บินข้ามโลกมา ฉันจะโชว์ไหว้ครูให้สวยที่สุดเลย!",
+            "en": "(sweating yet braver than ever) Lukas flew halfway round the earth—let’s give him a wai khru to remember!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงโฆษกประกาศเรียกนักมวยมุมแดงขึ้นเวทีข้าวสารแล้ว!",
+          "en": "The announcer calls Red Corner into Khaosan Ring!"
+        },
+        "options": [
+          {
+            "id": "salute-lukas-banner",
+            "label": {
+              "th": "ชี้ไปที่ป้ายเชียร์ของลูคัสแถวหน้าแล้วยกนวมจิ๋วของเปาขึ้นแนบอกก่อนก้าวข้ามเชือก!",
+              "en": "Point to Lukas’s banner in row one and tap Pao’s lucky gloves stepping through the ropes!"
+            },
+            "next": "corner-red",
+            "reply": {
+              "say": {
+                "th": "(กระโดดโบกป้ายเชียร์ลั่นฮอลล์) เย่!! สู้เขานะเพื่อนรัก!!",
+                "en": "(leaps waving his banner) YES!! Go my friend!!"
+              },
+              "who": "lukas-fan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "shadow-box-entry",
+            "label": {
+              "th": "ออกหมัดลมแย็บ ซ้าย ขวา เข้าจังหวะกลองอย่างเป๊ะจนนักท่องเที่ยวร้องเฮลั่น!",
+              "en": "Shadowbox crisp jab-cross combos to the drumbeat as the crowd erupts!"
+            },
+            "next": "corner-red",
+            "reply": {
+              "say": {
+                "th": "ทรงแชมป์โลกมาแล้วแก!! โกหกยังไงให้เนียนกว่าของจริงวะเนี่ย!!",
+                "en": "World-champ aura!! How did two hours look this real?!"
+              },
+              "who": "ally-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bow-four-sides",
+            "label": {
+              "th": "เดินไหว้ครบทั้งสี่มุมเวทีอย่างนอบน้อมตามที่น้องเปาสอนทุกกระเบียดนิ้ว",
+              "en": "Bow respectfully to all four corners exactly as Kid Champ Pao taught"
+            },
+            "next": "corner-red",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้ายิ้มพอใจ) งดงามมาก! หัวใจมวยไทยอยู่ตรงนี้แหละ!",
+                "en": "(nods admiringly) Pure respect—that’s the heart of Muay Thai!"
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 3,
+              "lukas": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "liniment-bottle",
+          "asset": "prop.potion",
+          "name": {
+            "th": "ขวดน้ำมันมวยหลังเวที",
+            "en": "Backstage Thai liniment"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กลิ่นหอมซ่าแรงจนตาสว่างทั้งเวที ต้นทาให้แขนคุณจนร้อนวูบวาบเหมือนนักมวยอาชีพ",
+            "en": "Sharp eucalyptus scent that wakes up the whole ring—Ton slathered both your arms like a pro"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "corner-red",
+      "name": {
+        "th": "มุมแดง · เสียงระฆังยกโชว์",
+        "en": "Red Corner · Bell Rings"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "เก๊ง!! ระฆังยกสาธิตดังขึ้น ไฟสปอตไลต์สาดลงกลางเวทีข้าวสาร คุณรำไหว้ครูได้นิ่งสง่างามก่อนตั้งการ์ดรับจังหวะเตะเป้ากับศิษย์เอกของกรรมการชัย!",
+            "en": "DING!! Exhibition bell rings under blazing Khaosan floodlights. Your wai khru flows steady before you raise your guard to trade crisp, clean combos with Ref Chai’s technical partner!"
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนเชียร์เกาะขอบเวทีสุดเสียง) เยี่ยมมากพี่!! เตะขวาเข้าเป้าดังปัง!! การ์ดสูงไว้!!",
+            "en": "(yells gripping the apron) YES!! Clean right kick!! Keep that guard high!!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มตาเป็นประกายถือกล้องถ่ายไม่กะพริบ) สุดยอด!! ลีลาสวยมากเพื่อน!!",
+            "en": "(eyes shining behind his camera) Incredible!! Pure artistry, my friend!!"
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "lukas-fan",
+                "spot": "right"
+              },
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เหงื่อไหลเข้าตาแต่ยังยิ้มได้ ปล่อยหมัดแย็บซ้ายขวาเข้าเป้าเป๊ะ) ...อีกสามสิบวินาทีสุดท้าย สู้ไม่ถอย!",
+            "en": "(sweat stinging, grinning wide as a crisp jab-cross lands) ...Thirty seconds left—not backing down!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "corner-breath"
+      }
+    },
+    {
+      "id": "corner-breath",
+      "name": {
+        "th": "เสียงเชียร์ก้องถนนข้าวสาร",
+        "en": "Khaosan cheers swell"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "นักท่องเที่ยวและพ่อค้าแม่ค้าหยุดเดินมามุงเชียร์รอบเวทีจนแน่นขนัด แสงไฟสปอตไลต์สาดสะท้อนเหงื่อและรอยยิ้มของคุณในมุมแดง",
+            "en": "Shoppers and travellers crowd every side of the ring as floodlights catch sweat and determination across Red Corner."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เอาผ้าขนหนูซับหน้าให้คุณข้างเชือกอย่างตื่นเต้น) เหลืออีกสิบวินาทีสุดท้ายแล้วเพื่อน!! ลูคัสยิ้มจนแก้มจะแตกแล้ว!",
+            "en": "(dabs your brow over the ropes beaming) Final ten seconds, champ!! Lukas is grinning ear to ear!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะนวมจิ๋วสีแดงที่ผูกไว้ตรงมุมเชือกให้คุณดู) เหลือท่าปิดฉากแล้วพี่! โชว์ให้โลกรู้ว่าศิษย์ค่ายผัดไทยไม่เคยถอย!",
+            "en": "(taps the little red gloves tied to your post) Closing combo time—show the world Pad Thai Gym never backs down!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดหายใจลึกตั้งการ์ดมั่นคง) สิบวินาทีสุดท้าย... เพื่อลูคัสและโค้ชเปา!",
+            "en": "(breathes deep, guard rock-solid) Ten seconds left... for Lukas and Coach Pao!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ring-finale"
+      }
+    },
+    {
+      "id": "ring-finale",
+      "name": {
+        "th": "สิบวินาทีสุดท้ายบนเวที",
+        "en": "Final Ten Seconds"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบวินาทีสุดท้ายของยกสาธิต เสียงเชียร์นักท่องเที่ยวและคนข้าวสารดังกระหึ่ม กรรมการชัยนับถอยหลังอย่างตื่นเต้น และลูคัสยืนปรบมืออยู่ขอบเวที",
+            "en": "Final ten seconds of the exhibition. Khaosan roars as Ref Chai counts down and Lukas stands clapping by the ropes."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "triumph",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "22:08 น. · สิบวินาทีสุดท้าย",
+              "en": "10:08 PM · Final 10 Seconds"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบวินาทีสุดท้ายครับ! โชว์ท่าปิดฉากให้ทั้งถนนข้าวสารจดจำเลย!",
+            "en": "Ten seconds! Give Khaosan Road a closing move to remember!"
+          },
+          "who": "ref-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ref-chai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูมือส่งสัญญาณจากมุมแดง) ท่าหงส์เหินกับเตะสูงที่ซ้อมเมื่อกี้เลยพี่!",
+            "en": "(signals from Red Corner) The soaring-swan kick we drilled!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "ref-chai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนจากข้างเตาผัดไทย) ผัดไทยร้อนๆ รอฉลองชัยชนะแล้วลูก!",
+            "en": "(calls from the wok) Hot pad thai waiting for the winner!"
+          },
+          "who": "gossip-jemuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เกือบถึงเสียงระฆังจบยกแล้ว! คุณจะปิดฉากเวทีข้าวสารคืนนี้ยังไง",
+          "en": "Seconds before the final bell—how do you finish your Khaosan bout?"
+        },
+        "options": [
+          {
+            "id": "raise-lukas-hand",
+            "label": {
+              "th": "(ชูนวมจิ๋วของเปาขึ้นฟ้าแล้วดึงลูคัสขึ้นมาชูมือร่วมกันในฐานะนักสู้ตัวจริง!)",
+              "en": "(raise Pao’s small gloves and pull Lukas onstage as tonight’s real fighter!)"
+            },
+            "next": "after-bell-ring",
+            "reply": {
+              "say": {
+                "th": "(ปีนขึ้นขอบเวทีน้ำตาไหลพรากด้วยความสุข) ขอบคุณมากเพื่อน!! นี่คือคืนที่มีความสุขที่สุดในชีวิตผม!!",
+                "en": "(climbs the steps laughing through tears) Thank you!! Best night of my entire life!!"
+              },
+              "who": "lukas-fan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "lukas",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "clean-high-kick",
+            "label": {
+              "th": "(หมุนตัวเตะเป้าสูงดังปัง! ปิดท้ายด้วยการไหว้ครูงดงามก่อนระฆังดังเป๊ะ!)",
+              "en": "(snaps a thunderous high kick into the pad and drops into a crisp bow right at the bell!)"
+            },
+            "next": "after-bell-ring",
+            "reply": {
+              "say": {
+                "th": "(ชูมือคุณขึ้นสุดแขนกลางเวที) เยี่ยมยอด!! ชนะใจผู้ชมทั้งถนนข้าวสารครับ!!",
+                "en": "(hoists your arm high centre-ring) Magnificent!! Crowd champion of Khaosan Road!!"
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bow-coach-pao",
+            "label": {
+              "th": "(พอระฆังดัง รีบยกมือไหว้โค้ชเปาตัวจิ๋วกลางเวที ประกาศว่าเด็กคนนี้คืออาจารย์ตัวจริง!)",
+              "en": "(at the bell, bow deeply to pint-sized Coach Pao centre-ring and credit your real master!)"
+            },
+            "next": "after-bell-ring",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มเขินหน้าแดงท่ามกลางเสียงกรี๊ดของนักท่องเที่ยว) พี่เล่นใหญ่เกินไปแล้วครับ!!",
+                "en": "(blushing bright red to roaring cheers) Too much, pupil!!"
+              },
+              "who": "kid-champ-pao",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 3,
+              "lukas": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "trip-own-shorts",
+            "label": {
+              "th": "(ก้าวหมุนตัวเท่เกิน—ดันเหยียบขากางเกงมวยสีทองลื่นก้นจ้ำเบ้ากลางเวทีตอนระฆังดังพอดี!)",
+              "en": "(spins too hard—trips on your gold shorts and flops down right as the bell rings!)"
+            },
+            "next": "after-bell-ring",
+            "reply": {
+              "say": {
+                "th": "ท่าย่อตัวหลบหมัดระดับตำนาน!! ทุกคนปรบมือให้ท่า 'นั่งพับเพียบกลางเวที' ครับ!!",
+                "en": "Legendary low dodge!! Give it up for the Cross-Legged Stance!!"
+              },
+              "who": "ally-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": -3,
+              "lukas": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "ref-chai",
+          "believed": {
+            "next": "after-bell-ring",
+            "reply": {
+              "say": {
+                "th": "เก๊ง!! หมดยก!! ปรบมือให้หัวใจนักสู้ของมุมแดงครับ!!",
+                "en": "DING!! Fight’s over!! Stand up for the heart of Red Corner!!"
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "lukas": 2,
+              "form": 2
+            }
+          },
+          "doubted": {
+            "next": "after-bell-ring",
+            "reply": {
+              "say": {
+                "th": "หมดยกสาธิตครับ! ลงไปกินผัดไทยเจ๊หมวยฉลองกันได้เลย!",
+                "en": "Exhibition complete! Off to Jae Muay’s for victory pad thai!"
+              },
+              "who": "ref-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "form": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "lukas-banner",
+          "asset": "prop.trophy",
+          "name": {
+            "th": "ป้ายเชียร์แชมป์ของลูคัส",
+            "en": "Lukas’s handmade cheer banner"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลูคัสวาดรูปคุณสวมมงคลด้วยสีเมจิกตั้งแต่อยู่บนเตียงโรงพยาบาลที่เบอร์ลิน",
+            "en": "Lukas hand-drew you wearing a mongkhon with markers from his Berlin hospital bed"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "after-bell-ring",
+      "name": {
+        "th": "ผัดไทยหลังเสียงระฆัง",
+        "en": "Victory pad thai after the bell"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่ทุ่มครึ่ง ทุกคนนั่งล้อมโต๊ะพลาสติกหน้าร้านเจ๊หมวยกินผัดไทยกุ้งสดร้อนๆ ควันฉุย ลูคัสยังคงยิ้มกว้างไม่ยอมปล่อยป้ายผ้าลง",
+            "en": "10:30 PM. Everyone crowds a plastic table outside Jae Muay’s digging into steaming shrimp pad thai as Lukas beams without letting go of his banner."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนี้ผัดไทยฟรีทั้งโต๊ะเลยจ้า! แชมป์จำเป็นกับโค้ชเปาเก่งมากลูก!",
+            "en": "Free pad thai for the whole table tonight—prodigy and Coach Pao crushed it!"
+          },
+          "who": "gossip-jemuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกแก้วน้ําเก๊กฮวยชนกับทุกคน) จากไม่เคยพันมือตอนสองทุ่ม กลายเป็นขวัญใจข้าวสารตอนสี่ทุ่ม โคตรบ้าเลย!",
+            "en": "(clinks chrysanthemum tea) Couldn’t wrap hands at eight, crowd hero of Khaosan by ten!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มหอบๆ แต่มีความสุขที่สุด) พรุ่งนี้ฉันคงปวดขาเดินไม่ได้สามวัน... แต่คุ้มสุดชีวิตเลยลูคัส",
+            "en": "(sore and glowing) My legs won’t work for three days... worth every single bruise, Lukas."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "khaosan-night-end"
+      }
+    },
+    {
+      "id": "khaosan-night-end",
+      "name": {
+        "th": "แสงไฟนีออนข้าวสาร",
+        "en": "Khaosan neon lights"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ดึกสงัดถนนข้าวสารเริ่มผ่อนจังหวะลง น้องเปาคืนนวมจิ๋วสีแดงให้คุณสลักชื่อคู่กันไว้เป็นที่ระลึก",
+            "en": "Late night softens along Khaosan Road. Kid Champ Pao signs his little red gloves right beside your name as a shared keepsake."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดไหล่คุณแน่นก่อนเดินไปส่งขึ้นรถ) ขอบคุณที่ทำให้การเดินทางมาไทยครั้งแรกของผมมีความหมายขนาดนี้นะเพื่อน",
+            "en": "(hugs your shoulder tight) Thank you for making my first trip to Thailand unforgettable, my friend."
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "lukas-fan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้เช้ามารายงานตัววิ่งรอบสนามตอนหกโมงนะพี่ ห้ามเบี้ยว!",
+            "en": "Six AM roadwork tomorrow, pupil—no skipping!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              },
+              {
+                "who": "lukas-fan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มกอดนวมจิ๋วสีแดงไว้แน่น) ...ขอเป็นเก้าโมงเช้าได้ไหมโค้ชเปา!",
+            "en": "(hugs the small red gloves laughing) ...Can we negotiate for nine AM, Coach Pao?!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s09-thailand-chaos",
+  "cover": {
+    "who": "lukas-fan",
+    "backdrop": "backdrop.khaosan-night"
+  },
+  "endings": [
+    {
+      "id": "two-champions-ring",
+      "title": {
+        "th": "สองนักสู้กลางเวทีข้าวสาร",
+        "en": "Two Fighters in Khaosan Ring"
+      },
+      "text": {
+        "th": "ภาพที่คุณชูนวมจิ๋วสีแดงแล้วดึงลูคัสขึ้นมาชูมือร่วมกันกลางเวทีกลายเป็นภาพที่อบอุ่นที่สุดของค่ำคืน ลูคัสเล่าให้ทั้งเวทีฟังว่าโปสการ์ดมวยไทยของคุณช่วยให้เขาสู้กับอาการป่วยจนหายดีและบินมาถึงกรุงเทพฯ ได้ สัปดาห์ต่อมาคุณสมัครเรียนมวยไทยกับน้องเปาจริงจัง และทุกปีลูคัสจะบินกลับมาเชียร์ข้างร้านผัดไทยเจ๊หมวยเสมอ",
+        "en": "Lifting Pao’s little red gloves and pulling Lukas up to raise his arm becomes the warmest image of the night. Lukas tells the crowd how your postcards carried him through hospital nights to Bangkok. Next week you enroll for real training with Pao, and Lukas flies back every year."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือรูปถ่ายคู่กลางเวทีพร้อมยิ้มสดใส) ปีหน้าผมจะกลับมาดูพี่ป้องกันแชมป์อีกนะ!",
+            "en": "(holding your ringside photo glowing) Flying back next year to watch your title defence!"
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "lukas-fan",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีหน้าพี่ต้องเตะได้สูงกว่าผมแล้วนะ สัญญานะ!",
+            "en": "By next year your high kick beats mine—deal?"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["raise-lukas-hand"]
+      },
+      "backdrop": "backdrop.muay-thai-ring"
+    },
+    {
+      "id": "two-hour-champ",
+      "title": {
+        "th": "แชมป์สองชั่วโมงแห่งข้าวสาร",
+        "en": "The Two-Hour Champion"
+      },
+      "text": {
+        "th": "ลูกเตะสูงปิดยกและท่ารำไหว้ครูที่สง่างามทำให้กรรมการชัยชูมือคุณท่ามกลางเสียงเฮสนั่นถนนข้าวสาร ลูคัสดีใจจนกระโดดกอดต้นกับเจ๊หมวยแน่น น้องเปายืดอกภูมิใจที่ได้ปั้นศิษย์คนแรกสำเร็จภายในร้อยยี่สิบนาที และคุณก็ติดใจมวยไทยจนกลับมาซ้อมหลังร้านผัดไทยทุกเย็นวันศุกร์",
+        "en": "Your thunderous final kick and crisp bow bring Khaosan to its feet as Ref Chai raises your arm. Lukas hugs Ton and Jae Muay beaming, Coach Pao beams at his first two-hour graduate, and you return every Friday to train behind the pad-thai cart."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "สองชั่วโมงเตะได้คมขนาดนี้ อีกหกเดือนผมส่งชกชิงเข็มขัดจริงได้เลย!",
+            "en": "Kicks that sharp in two hours—give me six months and we fight for a real belt!"
+          },
+          "who": "ref-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ref-chai",
+                "spot": "left"
+              },
+              {
+                "who": "kid-champ-pao",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมบอกเพื่อนที่เบอร์ลินทุกคนแล้วว่าแชมป์ข้าวสารเก่งที่สุดในโลก!",
+            "en": "Told all of Berlin Khaosan’s champion is unstoppable!"
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["clean-high-kick"]
+      },
+      "backdrop": "backdrop.muay-thai-ring"
+    },
+    {
+      "id": "master-pao-viral",
+      "title": {
+        "th": "อาจารย์เปาแชมป์รุ่นจิ๋ว",
+        "en": "Viral Master Pao"
+      },
+      "text": {
+        "th": "ช็อตที่คุณก้มกราบยกย่องน้องเปาตัวจิ๋วกลางเวทีข้าวสารกลายเป็นคลิปน่ารักที่มียอดวิวห้าล้าน นักท่องเที่ยวแห่มาขอถ่ายรูปและเรียนไหว้ครูกับน้องเปาหลังร้านผัดไทยเจ๊หมวยจนยอดขายผัดไทยพุ่งสามเท่า และลูคัสได้เสื้อยืด 'ศิษย์ค่ายผัดไทย' กลับเยอรมนีอย่างภูมิใจ",
+        "en": "Bowing centre-ring to pint-sized Coach Pao hits five million views. Tourists queue for wai khru lessons behind Jae Muay’s cart, tripling pad-thai sales, and Lukas flies home to Berlin proudly wearing a 'Pad Thai Gym' tee."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนกอดอกท่ามกลางนักเรียนต่างชาติสิบคน) เอาล่ะทุกคน! ยกเข่าสูงห้าสิบทีเดี๋ยวนี้!",
+            "en": "(arms crossed before ten tourist pupils) Alright class! Fifty high-knees, NOW!"
+          },
+          "who": "kid-champ-pao",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "kid-champ-pao",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่หลานเจ๊ดัง ผัดไทยขายหมดตั้งแต่สามทุ่มทุกคืนเลยลูกเอ๊ย!",
+            "en": "Since Pao went viral, pad thai sells out by nine every night!"
+          },
+          "who": "gossip-jemuay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jemuay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bow-coach-pao"]
+      },
+      "backdrop": "backdrop.khaosan-night"
+    },
+    {
+      "id": "shadow-style-myth",
+      "title": {
+        "th": "ตำนานมวยสายลับไร้เงา",
+        "en": "Legend of Shadow-Style"
+      },
+      "text": {
+        "th": "ท่าหลบพริ้วและการรำไหว้ครูสุดเท่ทำให้ลูคัสและนักท่องเที่ยวเชื่อสนิทว่าคุณคือยอดฝีมือ 'มวยสายลับไร้เงา' จริงๆ ต้นอัดคลิปเก็บไว้แซวไปตลอดชาติ แต่น้องเปาก็แอบชมว่าอย่างน้อยคุณก็ไม่วิ่งหนีและขึ้นชกจบครบยกอย่างสง่างาม",
+        "en": "Graceful footwork and clean wai khru convince Lukas and half of Khaosan that 'Shadow-Style Muay Thai' is a real secret discipline. Ton saves the video forever, while Pao proudly admits you stood your ground every second."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตอนนี้มีคนเปิดกระทู้ถามหาสำนัก 'มวยสายลับไร้เงา' ของแกแล้วเพื่อน!",
+            "en": "Tourists are already posting online hunting for your 'Shadow-Style' dojo!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              },
+              {
+                "who": "lukas-fan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมยังซ้อมท่าหลบไร้เงาอยู่หน้ากระจกทุกเช้าเลยครับ!",
+            "en": "Still practising your shadow-dodge in the mirror every morning!"
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "form",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.khaosan-night"
+    },
+    {
+      "id": "gold-shorts-tumble",
+      "title": {
+        "th": "ท่านั่งพับเพียบกลางเวที",
+        "en": "The Cross-Legged Stance"
+      },
+      "text": {
+        "th": "การสะดุดขากางเกงมวยสีทองล้มก้นจ้ำเบ้ากลางเวทีในวินาทีสุดท้ายทำให้ทั้งถนนข้าวสารหัวเราะลั่นด้วยความเอ็นดู ต้นรีบพากย์ว่าเป็นท่าไม้ตายลับ ลูคัสหัวเราะจนน้ำตาไหลและบอกว่าเสียงหัวเราะคืนนี้ดีต่อสุขภาพเขายิ่งกว่ายาหมอที่เยอรมนีเสียอีก",
+        "en": "Tripping over your gold shorts flat onto the canvas at the final bell draws affectionate roars down Khaosan Road. Ton announces it as a secret stance while Lukas laughs till he cries—swearing tonight’s laughter healed him better than any Berlin clinic."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(หัวเราะกุมท้องยื่นขวดน้ำให้) เพื่อนครับ ผมไม่ได้หัวเราะดังขนาดนี้มาทั้งปีเลย ขอบคุณนะแชมป์!",
+            "en": "(laughing hard, handing you water) Haven’t laughed this loud all year—thank you, Champ!"
+          },
+          "who": "lukas-fan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "lukas-fan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลูบก้นยิ้มแห้ง) อย่างน้อยกางเกงมวยสีทองก็ทำให้เพื่อนหายป่วยสนิทล่ะนะ...",
+            "en": "(rubs bruised pride grinning) Well... if gold shorts cure jet lag and illness, worth it..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.muay-thai-ring"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "มวยไทย",
+        "en": "Muay Thai"
+      },
+      {
+        "th": "ข้าวสาร",
+        "en": "Khaosan"
+      },
+      {
+        "th": "ไหว้ครู",
+        "en": "wai khru"
+      },
+      {
+        "th": "นวมจิ๋ว",
+        "en": "small gloves"
+      },
+      {
+        "th": "ลูคัส",
+        "en": "Lukas"
+      },
+      {
+        "th": "ผัดไทย",
+        "en": "pad thai"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "พัง",
+        "en": "ruin"
+      },
+      {
+        "th": "หนี",
+        "en": "flee"
+      },
+      {
+        "th": "ขี้แพ้",
+        "en": "loser"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "two-champions-ring": {
+      "th": "บอกความจริงและทุ่มสุดหัวใจเพื่อลูคัสจนชูมือร่วมกันกลางเวทีข้าวสาร",
+      "en": "Fight with honest heart for Lukas and raise his arm beside Pao’s small gloves"
+    },
+    "two-hour-champ": {
+      "th": "ซ้อมอย่างหนักกับน้องเปาจนปิดฉากด้วยลูกเตะสูงสุดคม",
+      "en": "Drill hard with Kid Champ Pao and nail the closing high kick"
+    },
+    "master-pao-viral": {
+      "th": "ยกเครดิตทั้งหมดกลางเวทีให้อาจารย์เปาตัวจิ๋วจนดังทั้งข้าวสาร",
+      "en": "Credit tiny Coach Pao centre-ring until he becomes Khaosan’s biggest star"
+    },
+    "shadow-style-myth": {
+      "th": "ผ่านยกสาธิตด้วยลีลาพริ้วไหวจนทั้งถนนข้าวสารเชื่อสนิท",
+      "en": "Carry the exhibition on quick footwork and undeniable style"
+    },
+    "gold-shorts-tumble": {
+      "th": "หมุนตัวเตะพลาดจนสะดุดขากางเกงมวยล้มกลางเวที",
+      "en": "Trip over your own gold shorts at the final bell"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-tournament-fake-power-up",
+    "line": {
+      "th": "ลงจากเวทีมวยข้าวสารได้ไม่นาน คุณก็หลุดเข้าไปอยู่บนสังเวียนประลองพลังอนิเมะ—ที่คู่แข่งทุกคนกลับแอบกระซิบขอร้องให้คุณชนะทีเถอะ",
+      "en": "Soon after leaving Khaosan Ring, you land in an anime power tournament where every opponent secretly begs you to beat them"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-ton",
+      "ask": {
+        "th": "ตอนเขียนโปสการ์ดโม้ส่งไปเบอร์ลิน บอกลูคัสว่าท่าไม้ตายมวยไทยของแกชื่อท่าอะไร",
+        "en": "On those Berlin postcards, what did you tell Lukas your signature Muay Thai move was?"
+      },
+      "ideas": [
+        {
+          "th": "เตะเงาจันทร์ไร้เสียง",
+          "en": "Silent Moon-Shadow Kick"
+        },
+        {
+          "th": "หมัดสายฟ้าผัดไทย",
+          "en": "Lightning Pad-Thai Jab"
+        },
+        {
+          "th": "ถอยฉากพริ้วเหนือเมฆ",
+          "en": "Cloud-Drift Evasion"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

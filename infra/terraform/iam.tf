@@ -30,12 +30,23 @@ locals {
   }
 
   api_secret_ids = toset([
+    "DATABASE_URL",
+    "REDIS_URL",
     "BETTER_AUTH_SECRET",
     "ROOM_TOKEN_SECRET",
+    "GOOGLE_CLIENT_ID",
     "GOOGLE_CLIENT_SECRET",
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "STRIPE_LIVE_SECRET_KEY",
+    "STRIPE_LIVE_WEBHOOK_SECRET",
+    "GEMINI_API_KEY",
+    "OPENROUTER_API_KEY",
     "SONIOX_API_KEY",
+    "LIVEKIT_URL",
     "LIVEKIT_API_KEY",
     "LIVEKIT_API_SECRET",
+    "INTERNAL_PROXY_SECRET",
   ])
 
   worker_secret_ids = toset([
@@ -68,6 +79,13 @@ resource "google_service_account" "api" {
   project      = var.project_id
   account_id   = "sa-ep-api"
   display_name = "Excuse Podium API (Cloud Run)"
+  depends_on   = [google_project_service.apis]
+}
+
+resource "google_service_account" "web" {
+  project      = var.project_id
+  account_id   = "sa-ep-web"
+  display_name = "Excuse Podium Web Frontend (Cloud Run Static/Proxy — Zero Permissions)"
   depends_on   = [google_project_service.apis]
 }
 
@@ -153,9 +171,65 @@ resource "google_secret_manager_secret_iam_member" "worker_secrets" {
   member    = "serviceAccount:${google_service_account.worker.email}"
 }
 
+resource "google_secret_manager_secret_iam_member" "web_proxy_secret" {
+  project   = var.project_id
+  secret_id = google_secret_manager_secret.app_secrets["INTERNAL_PROXY_SECRET"].secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.web.email}"
+}
+
 resource "google_secret_manager_secret_iam_member" "ops_fn_discord_secret" {
   project   = var.project_id
   secret_id = google_secret_manager_secret.app_secrets["DISCORD_WEBHOOK_URL"].secret_id
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.ops_fn.email}"
+}
+
+# Cloud Functions Gen 2 Eventarc trigger identity permissions for sa-ep-ops-fn
+resource "google_project_iam_member" "ops_fn_eventarc_receiver" {
+  project    = var.project_id
+  role       = "roles/eventarc.eventReceiver"
+  member     = "serviceAccount:${google_service_account.ops_fn.email}"
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_project_iam_member" "ops_fn_run_invoker" {
+  project    = var.project_id
+  role       = "roles/run.invoker"
+  member     = "serviceAccount:${google_service_account.ops_fn.email}"
+  depends_on = [google_project_service.apis]
+}
+
+# Scoped Cloud Build deploy permissions (Artifact Registry push + Cloud Run deploy as sa-ep-api / sa-ep-web only)
+resource "google_project_iam_member" "cloudbuild_run_admin" {
+  project    = var.project_id
+  role       = "roles/run.admin"
+  member     = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_project_iam_member" "cloudbuild_ar_writer" {
+  project    = var.project_id
+  role       = "roles/artifactregistry.writer"
+  member     = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_service_account_iam_member" "cloudbuild_act_as_api" {
+  service_account_id = google_service_account.api.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+}
+
+resource "google_service_account_iam_member" "cloudbuild_act_as_web" {
+  service_account_id = google_service_account.web.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+}
+
+resource "google_project_iam_member" "cloudbuild_secret_viewer" {
+  project    = var.project_id
+  role       = "roles/secretmanager.viewer"
+  member     = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+  depends_on = [google_project_service.apis]
 }

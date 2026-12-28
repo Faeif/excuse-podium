@@ -1,0 +1,3326 @@
+{
+  "title": {
+    "th": "หมวกช้างของคนบ้านเดียวกัน",
+    "en": "One Street, One Family, One Elephant Hat"
+  },
+  "tagline": {
+    "th": "ตีหนึ่ง ทุกคนในบ้านบอกว่าอยู่ที่อื่น",
+    "en": "One in the morning, and everybody in the family is somewhere else"
+  },
+  "synopsis": {
+    "th": "คุณบอกแม่ว่าไปติวค้างคืน ตีหนึ่ง คุณยืนอยู่กลางถนนข้าวสาร ใส่หมวกช้าง แล้วไฟฉายของพี่สาวว่าที่หมอก็ส่องเข้าตา คำถามคือ แล้วพี่มาทำอะไรที่นี่",
+    "en": "You told Mum you were studying all night. At 1 a.m. you are on Khaosan Road in an elephant hat, and your sister, the future doctor, shines a torch in your eye. So what is she doing here?"
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "sister-khing",
+      "name": {
+        "th": "พี่ขิง",
+        "en": "Sister Khing"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "พี่สาว นักศึกษาแพทย์ ลูกคนที่บ้านไม่เคยต้องห่วง วินิจฉัยทุกคนตั้งแต่เดินเข้าประตู ใส่สูทมาถนนข้าวสาร",
+        "en": "Your older sister, a medical student, the one the family never has to worry about. Diagnoses people as they walk in. Wears a suit to Khaosan Road"
+      },
+      "secret": {
+        "th": "ออกจากคณะแพทย์มาสี่เดือนแล้ว กลางคืนเย็บหมวกช้างขายที่นี่",
+        "en": "Left medical school four months ago. At night she sews elephant hats and sells them here"
+      }
+    },
+    {
+      "id": "ally-ton",
+      "name": {
+        "th": "ต้น",
+        "en": "Ton"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "เพื่อนที่ชวนคุณมา มั่นใจร้อยเปอร์เซ็นต์ ถูกสามเปอร์เซ็นต์ เชื่อว่าโรตีแก้ได้ทุกปัญหา",
+        "en": "The friend who dragged you here. A hundred per cent sure, three per cent right. Believes there is no problem that roti cannot solve"
+      },
+      "secret": {
+        "th": "ทำตารางติวปลอมไว้ละเอียดมาก จนเผลอติวจริงไปสองวิชา",
+        "en": "Made such a detailed fake study plan that he accidentally studied two subjects"
+      }
+    },
+    {
+      "id": "gossip-aunt-jim",
+      "name": {
+        "th": "ป้าจิ๋ม ผัดไทย",
+        "en": "Auntie Jim, Pad Thai"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "ผัดไทยเจ้าดังหัวถนน เพื่อนแม่มาสิบปี ถามคำถามเดียวกันสามรอบเสมอ",
+        "en": "The famous pad thai at the top of the road. Your mother’s friend for ten years. Asks every question three times"
+      },
+      "secret": {
+        "th": "รับฝากสั่งหมวกให้ลูกค้าลึกลับคนหนึ่งทุกอาทิตย์ และเก็บความลับไว้ได้เป็นครั้งแรกในชีวิต",
+        "en": "Orders hats every week for a mystery customer, and is keeping a secret for the first time in her life"
+      }
+    },
+    {
+      "id": "mum-nid",
+      "name": {
+        "th": "แม่นิด",
+        "en": "Mum"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "บอกทุกคนว่าคืนนี้ไปนั่งสมาธิที่วัด ไม่เคยมีใครในบ้านเห็นแม่ทาปาก",
+        "en": "Told everyone she was at the temple tonight, meditating. Nobody in the family has ever seen her in lipstick"
+      },
+      "secret": {
+        "th": "หัวหน้าชมรมลีลาศวัยเกษียณ รีดเสื้อกาวน์ที่ไม่เคยเปื้อนมาสี่เดือน รอให้ลูกพูดเอง",
+        "en": "Leads the over-sixties dance club. Has ironed a white coat with no stains on it for four months, waiting to be told"
+      }
+    },
+    {
+      "id": "dad-prasit",
+      "name": {
+        "th": "พ่อ",
+        "en": "Dad"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "บอกทุกคนว่าเข้านอนสองทุ่มทุกคืน วิดีโอคอลทีไรเห็นแต่หน้าผาก",
+        "en": "Tells everybody he is in bed by eight. On video calls you only ever see his forehead"
+      },
+      "secret": {
+        "th": "รับจ้างเป็นยามกลางคืนบนถนนข้าวสาร เก็บเงินเป็นค่าเทอมหมอเทอมสุดท้ายของขิง",
+        "en": "Works nights as a guard on Khaosan Road, saving up for Khing’s last year of medical school"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "team",
+      "label": {
+        "th": "พี่น้องทีมเดียวกัน",
+        "en": "On the same side"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "team",
+      "about": {
+        "th": "ขึ้นเมื่อคุยกับพี่แบบพี่น้อง",
+        "en": "Rises when you talk like family"
+      }
+    },
+    {
+      "id": "cover",
+      "label": {
+        "th": "ความลับยังอยู่",
+        "en": "Cover still holds"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อมีอะไรไปแลกให้พี่เงียบ",
+        "en": "Rises when you trade something for silence"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "torch",
+      "name": {
+        "th": "กลางถนน ตีหนึ่ง",
+        "en": "The middle of the road, 1 a.m."
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงไฟฉายส่องเข้าตาซ้ายคุณ แล้วย้ายไปตาขวา แล้วกลับมาตาซ้าย ทั้งโลกมีคนเดียวที่ส่องแบบนี้",
+            "en": "A torch shines into your left eye. Then your right. Then your left again. Only one person in the world does it like that."
+          },
+          "stage": {
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "card": {
+              "th": "ถนนข้าวสาร · 01:07 น.",
+              "en": "Khaosan Road · 01:07"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ม่านตาปกติ เหงื่อออกมือ สวมหมวกช้าง ...ประวัติบอกว่า \"ติวหนังสืออยู่บ้านต้น\"",
+            "en": "Pupils normal. Sweaty palms. Elephant hat. ...The patient’s notes say “studying at Ton’s”."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "right"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหมอคนสวย! รับโรตีไหมครับ!",
+            "en": "Doctor! Looking lovely! Can I offer you some roti?"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "ally-ton",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.25,
+                    "x": 8,
+                    "y": 0,
+                    "size": 106,
+                    "tilt": 5
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ประวัติไม่ตรงกับอาการ",
+            "en": "The history does not match the symptoms."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟฉายยังไม่ดับ ช้างบนหัวคุณก็ดูจะไม่มีคำแก้ตัวเหมือนกัน",
+          "en": "The torch is still on. The elephant on your head has nothing to say for itself either."
+        },
+        "options": [
+          {
+            "id": "field-trip",
+            "label": {
+              "th": "ติวจริง วิชาสังคมศึกษา ภาคสนาม",
+              "en": "I am studying. Social studies. Fieldwork"
+            },
+            "next": "same-song",
+            "reply": {
+              "say": {
+                "th": "แล้วช้างอยู่บทไหน",
+                "en": "Which chapter is the elephant in?"
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ton-table",
+            "label": {
+              "th": "ต้น เอาตารางติวให้พี่ดูดิ",
+              "en": "Ton, show her the study plan"
+            },
+            "next": "same-song",
+            "reply": {
+              "say": {
+                "th": "(ยื่นตารางหกสี) มีช่องพักเข้าห้องน้ำด้วยนะครับ",
+                "en": "(holds out a chart in six colours) It even has toilet breaks."
+              },
+              "who": "ally-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "you-too",
+            "label": {
+              "th": "พี่ขิง... คืนนี้พี่เข้าเวรไม่ใช่เหรอ",
+              "en": "Khing... aren’t you on night shift?"
+            },
+            "next": "same-song",
+            "reply": {
+              "say": {
+                "th": "(ไฟฉายดับ) ...แบตหมด",
+                "en": "(the torch goes out) ...Battery."
+              },
+              "who": "sister-khing",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "sister-khing",
+          "believed": {
+            "next": "same-song",
+            "reply": {
+              "say": {
+                "th": "อาการทรงตัว ...เฝ้าดูต่อ",
+                "en": "Condition stable. ...We’ll keep an eye on it."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            }
+          },
+          "doubted": {
+            "next": "same-song",
+            "reply": {
+              "say": {
+                "th": "วินิจฉัย: โม้เฉียบพลัน ระยะที่สาม",
+                "en": "Diagnosis: acute nonsense, stage three."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "hat-label",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ป้ายในหมวกช้างของคุณ",
+            "en": "The label in your hat"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "เขียนด้วยลายมือ \"ชื่อยา: ช้าง ใช้ครั้งละหนึ่งหัว หลังเลิกงาน ผลข้างเคียง: ยิ้ม\" ตะเข็บงวงเย็บแน่นมาก เป็นปมแปลกๆ แบบที่ไม่ได้ใช้เย็บหมวก",
+            "en": "Handwritten: “Medicine: elephant. Dose: one head, after work. Side effects: smiling.” The trunk is sewn on very tightly, with odd little knots nobody uses for hats"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "family-chat",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "บ้านเรา",
+                  "en": "Our Family"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ติวบ้านต้นนะ ค้างคืน",
+                      "en": "Studying at Ton’s. Staying over"
+                    },
+                    "at": {
+                      "th": "20:10",
+                      "en": "20:10"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "พี่ขิง: เข้าเวรดึก",
+                      "en": "Khing: Night shift"
+                    },
+                    "at": {
+                      "th": "20:31",
+                      "en": "20:31"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "แม่: แม่ไปนั่งสมาธิที่วัดนะลูก ปิดเสียงมือถือ",
+                      "en": "Mum: Off to the temple to meditate. Phone on silent"
+                    },
+                    "at": {
+                      "th": "20:45",
+                      "en": "20:45"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "พ่อ: พ่อนอนแล้ว ฝันดีทุกคน",
+                      "en": "Dad: Already in bed. Good night, all"
+                    },
+                    "at": {
+                      "th": "20:46",
+                      "en": "20:46"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "พ่อ: (สติกเกอร์หมีหลับ)",
+                      "en": "Dad: (sticker of a sleeping bear)"
+                    },
+                    "at": {
+                      "th": "00:58",
+                      "en": "00:58"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-song",
+      "name": {
+        "th": "สายจากแม่",
+        "en": "Mum is calling"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือพี่ขิงสั่น บนจอขึ้นว่า \"แม่\"",
+            "en": "Khing’s phone buzzes. The screen says “Mum”."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีค่ะแม่ ขิงอยู่วอร์ดค่ะ ...เสียงเพลง? คนไข้เปิดค่ะ เขาเหลือเวลาไม่มาก",
+            "en": "Hello, Mum. I’m on the ward. ...The music? A patient’s playing it. He hasn’t got long."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีแล้วลูก แม่ก็อยู่วัดจ้ะ เงียบสงบมาก",
+            "en": "Good girl. I’m at the temple. It’s ever so peaceful."
+          },
+          "who": "mum-nid",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในสายมีเพลงช่าช่าช่า ข้างหลังคุณก็มีเพลงช่าช่าช่า แล้วมีเสียงนกหวีดยาวหนึ่งที ดังทั้งสองข้างพร้อมกัน",
+            "en": "Down the phone comes a cha-cha-cha. Behind you, a cha-cha-cha. Then one long blast on a whistle, on both sides at once."
+          },
+          "stage": {
+            "effects": [],
+            "music": "festival",
+            "shots": ["pan"],
+            "ms": 4800,
+            "sounds": [
+              {
+                "id": "whistle",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางสาย ช้ามาก) ...วัดนี้อยู่ห่างจากเราประมาณสี่สิบเมตร",
+            "en": "(hangs up very slowly) ...That temple is about forty metres away."
+          },
+          "who": "sister-khing",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฝูงชนแหวกออก มีหมวกช้างสีชมพูใบหนึ่งกำลังโยกมาทางนี้",
+          "en": "The crowd parts. A pink elephant hat comes swaying towards you."
+        },
+        "options": [
+          {
+            "id": "under-cart",
+            "label": {
+              "th": "ใต้รถเข็นผัดไทย เดี๋ยวนี้",
+              "en": "Under the pad thai cart. Now"
+            },
+            "next": "cart",
+            "reply": {
+              "say": {
+                "th": "พี่ใส่สูท ...ขยับไป",
+                "en": "I’m wearing a suit. ...Shove over."
+              },
+              "who": "sister-khing",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "to-the-alley",
+            "label": {
+              "th": "เข้าซอยวิน วิ่ง!",
+              "en": "The taxi alley. Run!"
+            },
+            "next": "alley",
+            "reply": {
+              "say": {
+                "th": "โรตีฉัน!",
+                "en": "My roti!"
+              },
+              "who": "ally-ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "freeze",
+            "label": {
+              "th": "ยืนนิ่งๆ ช้างมองเห็นแค่สิ่งที่ขยับ",
+              "en": "Keep still. Elephants only see things that move"
+            },
+            "next": "cart",
+            "reply": {
+              "say": {
+                "th": "นั่นไดโนเสาร์ ...หมอบ!",
+                "en": "That’s dinosaurs. ...Get down!"
+              },
+              "who": "sister-khing",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cart",
+      "name": {
+        "th": "ใต้รถเข็นผัดไทย",
+        "en": "Under the pad thai cart"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าว ลูกบ้านนิดนี่ แม่รู้หรือยังลูก แม่รู้ยัง แล้วแม่รู้หรือยัง",
+            "en": "Well, if it isn’t Nid’s two. Does your mum know, love? Does she know? And does your mum know?"
+          },
+          "who": "gossip-aunt-jim",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-aunt-jim",
+                "spot": "back"
+              },
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าจิ๋มคะ ลดเสียงลงยี่สิบเดซิเบลค่ะ",
+            "en": "Auntie Jim. Twenty decibels lower, please."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รองเท้าคู่หนึ่งมาหยุดตรงหน้าจมูกคุณ ส้นสูง สีแดง มีกากเพชร",
+            "en": "A pair of shoes stops an inch from your nose. High heels. Red. With glitter."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["drop"],
+            "effects": [],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "จิ๋ม ผัดไทยยี่สิบห่อ แล้วของที่ฝากสั่ง... เด็กคนนั้นเย็บเสร็จหรือยัง",
+            "en": "Jim, twenty pad thais. And the things I ordered... has the girl finished sewing them?"
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ขิงหยุดหายใจ คุณนึกว่าเพราะรองเท้า",
+            "en": "Khing stops breathing. You think it is because of the shoes."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจิ๋มก้มลงมา ตะหลิวชี้หน้าคุณ รอค่าปิดปาก",
+          "en": "Auntie Jim bends down and points her spatula at you. She is waiting for a bribe."
+        },
+        "options": [
+          {
+            "id": "praise-noodles",
+            "label": {
+              "th": "ผัดไทยป้าหอมขนาดนี้ ใครจะมีแรงโกหก",
+              "en": "Nobody could tell a lie next to noodles that smell like this"
+            },
+            "next": "truce",
+            "reply": {
+              "say": {
+                "th": "(หน้าแดง) ป้าไม่เห็นใครเลยนะ ไม่เห็นเลย ไม่เห็นจริงๆ",
+                "en": "(blushing) I never saw a soul. Not a soul. Not one."
+              },
+              "who": "gossip-aunt-jim",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wash-wok",
+            "label": {
+              "th": "ล้างกระทะให้ทั้งอาทิตย์",
+              "en": "I’ll wash your wok all week"
+            },
+            "next": "truce",
+            "reply": {
+              "say": {
+                "th": "สองอาทิตย์ สองนะ สองอาทิตย์",
+                "en": "Two weeks. Two. That’s two weeks."
+              },
+              "who": "gossip-aunt-jim",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "red-shoes",
+            "label": {
+              "th": "รองเท้าแดงคู่นั้น... ของแม่จริงๆ เหรอ",
+              "en": "Those red shoes... are they really Mum’s?"
+            },
+            "next": "truce",
+            "reply": {
+              "say": {
+                "th": "(เบาลงเป็นครั้งแรก) ...เขาซื้อไว้ตั้งแต่อายุสิบเก้านะลูก",
+                "en": "(quiet, for once) ...She bought them when she was nineteen, love."
+              },
+              "who": "gossip-aunt-jim",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alley",
+      "name": {
+        "th": "ซอยวินมอเตอร์ไซค์",
+        "en": "The motorbike taxi alley"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "วิ่งได้สามสิบเมตร กระเป๋าเดินทางของพี่ขิงก็อ้าปาก ช้างกระเด็นออกมาเต็มซอย สิบเจ็ดตัว",
+            "en": "Thirty metres on, Khing’s suitcase bursts open. Elephants go flying all over the alley. Seventeen of them."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "right"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหมอ... โรงพยาบาลเดี๋ยวนี้แจกหมวกด้วยเหรอครับ",
+            "en": "Doctor... do hospitals give out hats now?"
+          },
+          "who": "ally-ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กายภาพบำบัด ...ฝึกงวง",
+            "en": "Physiotherapy. ...For the trunk."
+          },
+          "who": "sister-khing",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอเก็บทีละใบ เป่าฝุ่นออกทุกใบ แล้วพับงวงเข้าที่อย่างเบามือ",
+            "en": "She picks them up one by one, blows the dust off each, and gently tucks in every trunk."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลืออีกใบอยู่ตรงเท้าคุณ",
+          "en": "One is still lying at your feet."
+        },
+        "options": [
+          {
+            "id": "dust-off",
+            "label": {
+              "th": "เก็บขึ้นมา เป่าฝุ่นแบบเดียวกัน แล้วส่งให้",
+              "en": "Pick it up, blow the dust off the same way, and hand it over"
+            },
+            "next": "truce",
+            "reply": {
+              "say": {
+                "th": "...งวงพับไปทางซ้าย",
+                "en": "...The trunk folds to the left."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "seventeen",
+            "label": {
+              "th": "สิบเจ็ดใบ พี่มีเพื่อนกี่คนเนี่ย",
+              "en": "Seventeen. How many friends have you got?"
+            },
+            "next": "truce",
+            "reply": {
+              "say": {
+                "th": "ไม่มี ถึงได้มีเวลาทำหมวก ...หมายถึง ซื้อ",
+                "en": "None. That’s how I find time to make... to buy hats."
+              },
+              "who": "sister-khing",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ton-wears",
+            "label": {
+              "th": "ต้น ใส่ให้หมดทุกใบ จะได้ไม่มีหลักฐาน",
+              "en": "Ton, put them all on. Then there’s no evidence"
+            },
+            "next": "truce",
+            "reply": {
+              "say": {
+                "th": "(สูงขึ้นหนึ่งเมตร) มองไม่เห็นอะไรเลยครับ!",
+                "en": "(now a metre taller) I can’t see a thing!"
+              },
+              "who": "ally-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "truce",
+      "name": {
+        "th": "ข้อตกลง",
+        "en": "The deal"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "แผนการรักษา: เธอไม่เห็นพี่ พี่ไม่เห็นเธอ ไม่มีใครเห็นแม่",
+            "en": "Treatment plan. You didn’t see me. I didn’t see you. Nobody saw Mum."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "01:31 น.",
+              "en": "01:31"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วผมล่ะครับ",
+            "en": "What about me?"
+          },
+          "who": "ally-ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "sister-khing",
+          "say": {
+            "th": "ก่อนออกจากบ้านยังส่งข้อความบอกแม่ว่า \"{lie}\" แล้วมาจ๊ะเอ๋พี่ขิงกลางถนนข้าวสารได้ไง!",
+            "en": "You texted Mum \"{lie}\"—so what are we both doing on Khaosan Road?!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครอยากเห็นตั้งแต่แรก",
+            "en": "Nobody wanted to see you in the first place."
+          },
+          "who": "sister-khing",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอจ่ายค่าน้ำให้ทุกคน เงินในกระเป๋าเป็นแบงก์ยี่สิบทั้งปึก ปลายนิ้วมีรอยเข็มเล็กๆ เต็มไปหมด",
+            "en": "She pays for everybody’s drinks. Her purse is stuffed with twenty-baht notes. Her fingertips are covered in tiny needle pricks."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอเห็นว่าคุณมอง แล้วเอามือซุกกระเป๋าเสื้อ",
+          "en": "She sees you looking, and puts her hands in her pockets."
+        },
+        "options": [
+          {
+            "id": "same-knots",
+            "label": {
+              "th": "ปมในหมวกใบนี้ ...เหมือนตอนพี่เย็บตุ๊กตาหมีให้",
+              "en": "The knots in this hat... You sewed up my teddy bear with the same ones"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนาน) ...ปมนั้นไว้เย็บแผล ขาดยาก",
+                "en": "(silent for a while) ...That knot’s for wounds. It’s hard to break."
+              },
+              "who": "sister-khing",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "team": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["hat-label"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "case-study",
+            "label": {
+              "th": "นิ้วแบบนี้ พี่เจาะเลือดตัวเองเหรอ",
+              "en": "Fingers like that. Been taking your own blood?"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "...ตามมา อย่าพูดอะไรสักคำ",
+                "en": "...Come with me. Not one word."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "no-questions",
+            "label": {
+              "th": "ไม่ถามอะไรทั้งนั้น ...น้ำอร่อยดี",
+              "en": "I’m not asking anything. ...Nice drink, this"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "ทำไมไม่ถาม",
+                "en": "Why aren’t you asking?"
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "sister-khing",
+          "believed": {
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "...สิบนาที แล้วลืมให้หมด",
+                "en": "...Ten minutes. Then you forget all of it."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            }
+          },
+          "doubted": {
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "พูดยาวกว่าใบส่งตัวอีก ...ตามมา",
+                "en": "That was longer than a referral letter. ...Come on."
+              },
+              "who": "sister-khing",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stall",
+      "name": {
+        "th": "แผงเบอร์ 44",
+        "en": "Stall 44"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "แผงเล็กๆ ท้ายซอย จักรเย็บผ้าหนึ่งตัว ช้างแขวนอยู่เต็มราว ทุกตัวมีป้ายลายมือหมอ",
+            "en": "A tiny stall at the end of a lane. One sewing machine. A whole rail of elephants, each with a label in a doctor’s handwriting."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["sway"],
+            "ms": 4400,
+            "card": {
+              "th": "01:44 น.",
+              "en": "01:44"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ออกมาสี่เดือนแล้ว",
+            "en": "I left four months ago."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกเช้าพี่นั่งอยู่ในลานจอดรถโรงพยาบาล หนึ่งชั่วโมง เปิดประตูรถไม่ออก ...ประตูไม่ได้เสีย",
+            "en": "Every morning I sat in the hospital car park. For an hour. I couldn’t get the car door open. ...There was nothing wrong with the door."
+          },
+          "who": "sister-khing",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมไม่บอกใครเลย",
+            "en": "Why didn’t you tell anyone?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งบ้านพูดเสมอว่า \"ขิงน่ะไม่ต้องห่วง\" ...ก็เลยไม่มีใครห่วง",
+            "en": "You all always said, “We never have to worry about Khing.” ...So nobody did."
+          },
+          "who": "sister-khing",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จักรเย็บผ้ายังอุ่นอยู่ มีช้างครึ่งตัวคาอยู่ใต้เข็ม",
+          "en": "The sewing machine is still warm. There is half an elephant under the needle."
+        },
+        "options": [
+          {
+            "id": "worry-now",
+            "label": {
+              "th": "งั้นเริ่มห่วงตั้งแต่ตอนนี้ ...กินข้าวหรือยัง",
+              "en": "Then I’m starting now. ...Have you eaten?"
+            },
+            "next": "last-hat",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะแล้วเช็ดแว่น) ...ยัง",
+                "en": "(laughs, wipes her glasses) ...No."
+              },
+              "who": "sister-khing",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "best-hat",
+            "label": {
+              "th": "ช้างตัวนี้ทำคนยิ้มมาทั้งคืนแล้วนะ รวมฉันด้วย",
+              "en": "This elephant’s been making people smile all night. Me too"
+            },
+            "next": "last-hat",
+            "reply": {
+              "say": {
+                "th": "ผลข้างเคียงตามที่ระบุ",
+                "en": "Side effects as listed."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-secret",
+            "label": {
+              "th": "ฉันจะเก็บให้ จนกว่าพี่จะพร้อมบอกเอง",
+              "en": "I’ll keep it for you, till you’re ready to tell them"
+            },
+            "next": "last-hat",
+            "reply": {
+              "say": {
+                "th": "...เธอเก็บความลับไม่เคยอยู่เลยนะ ตั้งแต่อนุบาล",
+                "en": "...You’ve never kept a secret in your life. Not since nursery."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1,
+              "cover": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "sister-khing",
+          "believed": {
+            "next": "last-hat",
+            "reply": {
+              "say": {
+                "th": "...พูดอีกทีสิ เมื่อกี้พี่ฟังแบบหมอ อยากฟังแบบพี่",
+                "en": "...Say that again. I was listening like a doctor. I’d like to listen like a sister."
+              },
+              "who": "sister-khing",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "team": 1
+            }
+          },
+          "doubted": {
+            "next": "last-hat",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องรักษาพี่ก็ได้ ...นั่งเฉยๆ พอ",
+                "en": "You don’t have to cure me. ...Just sit here."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "orders",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "แฟ้มคนไข้ของพี่ขิง",
+            "en": "Khing’s patient chart"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เป็นรายการสั่งหมวก ลูกค้าประจำสั่งผ่านป้าจิ๋มทุกอาทิตย์ คืนนี้ล็อตใหญ่ ยี่สิบใบ ช่องชื่อเขียนว่า \"คนบ้านเดียวกัน\" พี่ขิงวงไว้แล้วเขียนว่า \"คนต่างจังหวัด?\"",
+            "en": "A list of hat orders. One regular orders through Auntie Jim every week. Tonight: a big one, twenty. Name: “somebody from the same house”. Khing has circled it and written: “a typing error?”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "white-coat",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กระเป๋าเดินทาง",
+            "en": "The suitcase"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ข้างในมีเสื้อกาวน์ รีดเรียบกริบ จีบแขนคมแบบที่แม่รีดคนเดียว ไม่มีรอยเปื้อนสักจุด",
+            "en": "Inside is a white coat, beautifully ironed, with the sharp sleeve crease only Mum can do. There is not one stain on it"
+          },
+          "act": "open"
+        },
+        {
+          "id": "fees",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองใต้ก้นกระเป๋า",
+            "en": "An envelope under the lining"
+          },
+          "x": 33,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "ค่าเทอมคณะแพทย์ สี่เดือน แบงก์ใหม่เรียงกัน ไม่เคยแกะ หน้าซองเป็นลายมือพ่อ \"ขิง เทอมสุดท้ายแล้วนะ สู้ๆ\"",
+            "en": "Four months of medical school fees, crisp notes, never opened. On the front, in Dad’s handwriting: “Khing, last year now. You can do it”"
+          },
+          "as": "paper",
+          "act": "dig"
+        },
+        {
+          "id": "spare-scope",
+          "asset": "prop.stethoscope",
+          "name": {
+            "th": "หูฟังหมอ",
+            "en": "A stethoscope"
+          },
+          "x": 67,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "พี่ขิงใช้ฟังมอเตอร์จักร คุณลองฟังบ้าง ตุบ ตุบ ตุบ สม่ำเสมอดี แล้วไกลออกไปมีเสียงนกหวีด",
+            "en": "Khing uses it on the sewing machine. You try it. Thump, thump, thump: a healthy motor. And far behind it, a whistle"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "last-hat",
+      "name": {
+        "th": "ใบที่ยี่สิบ",
+        "en": "Number twenty"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกค้ารายใหญ่นัดรับยี่สิบใบ ตีสอง ที่รถเข็นป้าจิ๋ม ...พี่เพิ่งเย็บได้สิบเก้าใบครึ่ง",
+            "en": "My biggest customer is picking up twenty at two o’clock, at Auntie Jim’s. ...I’ve done nineteen and a half."
+          },
+          "who": "sister-khing",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "เหลือ 12 นาที",
+              "en": "12 minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณจับงวงไว้ เธอเย็บ คุณจับหู เธอเย็บ ไม่มีใครพูดอะไร นี่คือเวลาที่อยู่ด้วยกันนานที่สุดในรอบสามปี",
+            "en": "You hold the trunk while she sews. You hold the ear while she sews. Nobody talks. It is the longest you two have spent together in three years."
+          },
+          "stage": {
+            "music": "lullaby",
+            "shots": ["sway"],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ปมนี้พันสองรอบ แล้วดึงตรงๆ ...อย่ากลัวมันเจ็บ มันเป็นช้างผ้า",
+            "en": "Twice round, then pull it straight. ...Don’t be scared of hurting it. It’s a cloth elephant."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปมของคุณเบี้ยวไปข้างหนึ่ง เธอมองอยู่นาน แล้วไม่ได้แก้",
+            "en": "Your knot comes out crooked. She looks at it for a long time. She does not redo it."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวผมไปส่งเอง! ผมจะบอกว่าผมเป็นคนเย็บ คุณหมอจะได้ไม่ต้องโผล่หน้า",
+            "en": "I’ll deliver them! I’ll say I’m the one who sews. Then you needn’t show your face, Doctor."
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แผนของต้นมีโอกาสสำเร็จสามเปอร์เซ็นต์ เหลือเวลาสี่นาที",
+          "en": "Ton’s plan has a three per cent chance. There are four minutes left."
+        },
+        "options": [
+          {
+            "id": "coach-ton",
+            "label": {
+              "th": "จำไว้คำเดียว \"ปมเย็บแผล\" แล้วห้ามพูดอย่างอื่น",
+              "en": "Just remember two words: “surgeon’s knot”. And say nothing else"
+            },
+            "next": "delivery",
+            "reply": {
+              "say": {
+                "th": "ปมเย็บแผล ปมเย็บแผล ...ปมเย็บแมว",
+                "en": "Surgeon’s knot. Surgeon’s knot. ...Sturgeon’s knot."
+              },
+              "who": "ally-ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sign-hat",
+            "label": {
+              "th": "เขียนชื่อพี่ไว้ในใบสุดท้าย ตัวเล็กๆ ก็ได้",
+              "en": "Write your name in the last one. As small as you like"
+            },
+            "next": "delivery",
+            "reply": {
+              "say": {
+                "th": "(เขียนตัว ข. ตัวเดียว เล็กมาก) ...แค่นี้พอ",
+                "en": "(writes a single K, very small) ...That’s enough."
+              },
+              "who": "sister-khing",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "roti-plan",
+            "label": {
+              "th": "ให้โรตีไปด้วย เผื่อแผนพัง",
+              "en": "Take a roti as well, for when it goes wrong"
+            },
+            "next": "delivery",
+            "reply": {
+              "say": {
+                "th": "ฉันเตรียมไว้สี่แผ่นแล้ว",
+                "en": "I’ve packed four."
+              },
+              "who": "ally-ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "name": {
+        "th": "ส่งของ",
+        "en": "The delivery"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับพี่ขิงหมอบอยู่หลังถังน้ำแข็ง ต้นเดินตัวตรงเข้าไปหาลูกค้ารายใหญ่ หมวกช้างสีชมพู รองเท้าแดง",
+            "en": "You and Khing crouch behind the ice bucket. Ton marches up to the biggest customer. A pink elephant hat. Red shoes."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "neon",
+            "music": "mystery",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "far-left"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "01:59 น.",
+              "en": "01:59"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตายจริง คนเย็บเป็นหนุ่มหล่อขนาดนี้เลยเหรอ ป้านึกว่าเป็นผู้หญิง",
+            "en": "Goodness, so you’re the one who sews them? I’d pictured a girl."
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลูกค้ารายใหญ่ของพี่ คือแม่",
+            "en": "...My biggest customer is Mum."
+          },
+          "who": "sister-khing",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "near"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วปมตรงงวงนี่ เรียกว่าปมอะไรจ๊ะ",
+            "en": "And this knot on the trunk, dear. What’s it called?"
+          },
+          "who": "mum-nid",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปม... เย็บ... แมว ครับ",
+            "en": "It’s... a sturgeon’s... knot."
+          },
+          "who": "ally-ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น่ารักจริง! คนเย็บหมวกต้องมาเต้นนำแถวเลย มา!",
+            "en": "Adorable! The hat-maker must lead the dance. Come along!"
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "music": "festival",
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นถูกลากไปแล้ว ตะหลิวโบกขึ้นเหนือฝูงชนเหมือนมือคนจมน้ำ",
+          "en": "Ton is dragged away, his spatula waving above the crowd like the hand of a drowning man."
+        },
+        "options": [
+          {
+            "id": "save-ton",
+            "label": {
+              "th": "ใส่หมวก เข้าแถว ไปช่วยต้น",
+              "en": "Hats on. Join the line. We’re going in"
+            },
+            "next": "parade",
+            "reply": {
+              "say": {
+                "th": "พี่เรียนหมอมาห้าปีกว่า ไม่เคยมีบทนี้",
+                "en": "Five and a half years of medicine, and nothing prepared me for this."
+              },
+              "who": "sister-khing",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "she-knew",
+            "label": {
+              "th": "แม่สั่งตั้งยี่สิบใบ... แม่รู้หรือเปล่าว่าใครเย็บ",
+              "en": "Twenty hats... Does Mum know who makes them?"
+            },
+            "next": "parade",
+            "reply": {
+              "say": {
+                "th": "ไม่รู้หรอก ...ไม่น่ารู้ ...ใช่ไหม",
+                "en": "She can’t. ...She couldn’t. ...Could she?"
+              },
+              "who": "sister-khing",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "leave-ton",
+            "label": {
+              "th": "ปล่อยเขาไป เขาดูมีความสุข",
+              "en": "Let him go. He looks happy"
+            },
+            "next": "parade",
+            "reply": {
+              "say": {
+                "th": "(จากหลังกระทะ) เข้าแถวไปเลยลูก เข้าไปเลย ไป",
+                "en": "(from behind the wok) In you go, love. In. Go on."
+              },
+              "who": "gossip-aunt-jim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parade",
+      "name": {
+        "th": "ขบวนช้าง",
+        "en": "The elephant parade"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "หมวกช้างยี่สิบใบเลี้ยวเข้าถนนมา เรียงแถวช่าช่าช่า อายุรวมกันหนึ่งพันสามร้อยปี",
+            "en": "Twenty elephant hats turn the corner, cha-cha-cha-ing in line. Their combined age is one thousand three hundred."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "festival",
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "ms": 4400,
+            "stand": [
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "02:02 น.",
+              "en": "02:02"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่ง สอง ช่าช่าช่า! คนท้ายแถวสองคนนั้น สมาชิกใหม่เหรอ ขวาก่อนจ้ะ!",
+            "en": "One, two, cha-cha-cha! You two at the back, are you new? Right foot first!"
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงหมวกลงมาปิดถึงคาง) ...แม่ทาปากด้วย",
+            "en": "(pulls her hat down to her chin) ...Mum’s wearing lipstick."
+          },
+          "who": "sister-khing",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อน! ฉันเจอที่ของฉันในชีวิตแล้ว!",
+            "en": "Mate! I’ve found my place in life!"
+          },
+          "who": "ally-ton",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปลี่ยนคู่!",
+            "en": "Change partners!"
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่หมุนตัวมา มือยื่นออกมาแล้ว ต้องมีใครสักคนรับ",
+          "en": "Mum spins round with her hand held out. Somebody has to take it."
+        },
+        "options": [
+          {
+            "id": "take-hand",
+            "label": {
+              "th": "ดึงหมวกลงปิดหน้า แล้วจับมือแม่เอง",
+              "en": "Pull your hat down, and take her hand yourself"
+            },
+            "next": "your-dance",
+            "reply": {
+              "say": {
+                "th": "มือเย็นเชียว ตื่นเต้นเหรอจ๊ะ",
+                "en": "Such cold hands. Nervous, dear?"
+              },
+              "who": "mum-nid",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "push-khing",
+            "label": {
+              "th": "ผลักพี่ขิงออกไป",
+              "en": "Give Khing a push"
+            },
+            "next": "khing-dance",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยว— ไม่— อ๊ะ—",
+                "en": "Wait— no— ah—"
+              },
+              "who": "sister-khing",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "ton-dance",
+            "label": {
+              "th": "ดันต้นเข้าไปรับแทน ซื้อเวลา",
+              "en": "Shove Ton in her way, to buy some time"
+            },
+            "next": "khing-dance",
+            "reply": {
+              "say": {
+                "th": "(หมุนสามรอบ แล้วหายไปในร้านนวด)",
+                "en": "(spins three times and vanishes into a massage parlour)"
+              },
+              "who": "ally-ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "your-dance",
+      "name": {
+        "th": "คู่เต้นหน้าไม่คุ้น",
+        "en": "A partner she doesn’t know"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่... เอ่อ ป้ามีลูกสองคนนะ คนเล็กชอบบอกว่าไปติวหนังสือ",
+            "en": "I’ve got two of my own, you know. The youngest always says they’re off studying."
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "near"
+              },
+              {
+                "who": "sister-khing",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนโตเรียนหมอ ป้ารีดเสื้อกาวน์ให้ทุกคืน ...สี่เดือนแล้ว ไม่มีรอยเปื้อนเลยสักจุด",
+            "en": "My eldest is at medical school. I iron her white coat every night. ...Four months now. Not one stain on it."
+          },
+          "who": "mum-nid",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังแม่ ช้างตัวหนึ่งหยุดเต้น",
+            "en": "Behind her, one of the elephants stops dancing."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 3600,
+            "music": "sad",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าไม่ได้โกรธนะ ป้าแค่... รอ ไม่รู้จะถามยังไงให้เขาไม่ตกใจ",
+            "en": "I’m not cross. I’m just... waiting. I don’t know how to ask her without frightening her."
+          },
+          "who": "mum-nid",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จังหวะยังเดินอยู่ มือแม่ยังไม่ปล่อย",
+          "en": "The beat goes on. Her hand has not let go."
+        },
+        "options": [
+          {
+            "id": "ask-hungry",
+            "label": {
+              "th": "ลองถามว่า \"กินข้าวหรือยัง\" ก่อนก็ได้",
+              "en": "You could start with “have you eaten?”"
+            },
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "(บีบมือคุณทีหนึ่ง) ...สอนมาดีนี่ ใครเลี้ยงมา",
+                "en": "(squeezes your hand) ...Nicely brought up. Whose are you?"
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "good-steps",
+            "label": {
+              "th": "ป้าเต้นสวยขนาดนี้ ลูกๆ รู้หรือเปล่า",
+              "en": "You dance beautifully. Do your children know?"
+            },
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "ไม่กล้าบอก กลัวเขาอาย",
+                "en": "I don’t dare tell them. I’m afraid I’d embarrass them."
+              },
+              "who": "mum-nid",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1,
+              "cover": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "step-on-toe",
+            "label": {
+              "th": "เหยียบเท้าแม่เบาๆ แบบที่เหยียบมาตั้งแต่ห้าขวบ",
+              "en": "Step on her toe, gently, the way you have since you were five"
+            },
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "...จังหวะนี้ แม่จำได้",
+                "en": "...I’d know that step anywhere."
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mum-nid",
+          "believed": {
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "...เสียงเหมือนคนเล็กที่บ้านเลย เขาก็พูดดีแบบนี้ ตอนไม่รู้ตัว",
+                "en": "...You sound just like my youngest. Says lovely things too, by accident."
+              },
+              "who": "mum-nid",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            }
+          },
+          "doubted": {
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "พูดเก่งแบบนี้ ที่บ้านบอกว่าไปติวใช่ไหม",
+                "en": "With a tongue like that, I bet they think you’re studying."
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "khing-dance",
+      "name": {
+        "th": "ช้างสองตัว",
+        "en": "Two elephants"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ช้างสองตัวจับมือกัน ตัวหนึ่งเต้นเก่งมาก อีกตัวนับจังหวะเป็นชีพจร",
+            "en": "Two elephants join hands. One dances beautifully. The other is counting the beat like a pulse."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "centre"
+              },
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หมวกนี้ป้าสั่งมาทั้งชมรมเลยนะ เด็กคนเย็บมือดีมาก ปมนี่แน่นเหมือนเย็บแผล",
+            "en": "I ordered these for the whole club. The girl who sews them has wonderful hands. Knots like stitches on a wound."
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกสาวป้าก็มือแบบนี้ ...ป้ารีดเสื้อกาวน์ให้เขาทุกคืน สี่เดือนแล้ว ไม่มีรอยเปื้อนเลยสักจุด",
+            "en": "My daughter has hands like that. ...I iron her white coat every night. Four months now. Not one stain on it."
+          },
+          "who": "mum-nid",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...",
+            "en": "..."
+          },
+          "who": "sister-khing",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าหนูเจอเขา ฝากบอกหน่อยนะ ...งวงมันหลวมไปนิด นอกนั้นแม่ชอบหมดเลย",
+            "en": "If you see her, would you tell her something? ...The trunks are a little loose. Mum loves everything else."
+          },
+          "who": "mum-nid",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่ขิงยังไม่ปล่อยมือ แต่หันมามองคุณ",
+          "en": "Khing doesn’t let go. But she turns and looks at you."
+        },
+        "options": [
+          {
+            "id": "nod-khing",
+            "label": {
+              "th": "พยักหน้าให้พี่ แค่นั้น",
+              "en": "Nod to her. That’s all"
+            },
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "(ถอดหมวกออก ช้าๆ) ...กินข้าวหรือยังคะแม่",
+                "en": "(slowly takes off her hat) ...Have you eaten, Mum?"
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tighten-trunk",
+            "label": {
+              "th": "ตะโกนว่า \"งวงแก้ให้ฟรี รับประกันตลอดชีพ!\"",
+              "en": "Shout, “Free trunk repairs! Lifetime guarantee!”"
+            },
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) ...เสียงนี้ก็คุ้น",
+                "en": "(laughing and crying) ...I know that voice as well."
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1,
+              "cover": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "join-them",
+            "label": {
+              "th": "เข้าไปจับมืออีกข้าง เป็นช้างตัวที่สาม",
+              "en": "Take the other hand. Be the third elephant"
+            },
+            "next": "dad-calls",
+            "reply": {
+              "say": {
+                "th": "ช่าช่าช่าไม่มีสามคนนะ ...เออ มีก็ได้",
+                "en": "You can’t cha-cha in threes. ...Oh, why not."
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dad-calls",
+      "name": {
+        "th": "วิดีโอคอลจากพ่อ",
+        "en": "A video call from Dad"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือสามเครื่องดังพร้อมกัน ในกระเป๋าแม่ ในกระเป๋าพี่ขิง ในมือคุณ ใต้หมวกช้างสามใบ คนสามคนค่อยๆ หันมามองหน้ากัน",
+            "en": "Three phones ring at once. One in Mum’s bag, one in Khing’s pocket, one in your hand. Under three elephant hats, three people slowly turn and look at one another."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "tense",
+            "shots": ["cuts"],
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "ring"
+              },
+              {
+                "id": "ring",
+                "at": 0.3
+              }
+            ],
+            "stand": [
+              {
+                "who": "mum-nid",
+                "spot": "right"
+              },
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "02:20 น.",
+              "en": "02:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีเวลาตกใจ บนจอทั้งสามเครื่องเป็นภาพเดียวกัน หน้าผากพ่อ ครึ่งเดียว",
+            "en": "There is no time to be shocked. On all three screens is the same picture: half of Dad’s forehead."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ตายแล้ว! แม่อยู่วัด!",
+            "en": "Good heavens! I’m at the temple!"
+          },
+          "who": "mum-nid",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "scared",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขิงอยู่วอร์ด!",
+            "en": "I’m on the ward!"
+          },
+          "who": "sister-khing",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่มีพ่อโทรมาครับ แต่ผมตกใจด้วย",
+            "en": "It’s not my dad. I’m panicking to be polite."
+          },
+          "who": "ally-ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-ton",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าผากพ่อพูดว่า \"ทุกคนหลับกันหรือยัง\" ทั้งบ้านหันมามองคุณ",
+            "en": "The forehead says: “Is everybody asleep?” The whole family turns to look at you."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่กับพี่ขิงยืนไหล่ชนกัน ถือหมวกบังหน้า เป็นครั้งแรกที่ทั้งบ้านโกหกทีมเดียวกัน",
+          "en": "Mum and Khing stand shoulder to shoulder, hiding behind their hats. For the first time ever, the family is lying as a team."
+        },
+        "options": [
+          {
+            "id": "sleep-talk",
+            "label": {
+              "th": "หลับแล้ว อันนี้ละเมอ",
+              "en": "Fast asleep. This is me talking in my sleep"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "หน้าผากพ่อขมวด แล้วพูดว่า \"ฝันถึงอะไร ทำไมมีเพลง\"",
+                "en": "The forehead wrinkles. “What are you dreaming about? Why is there music?”"
+              }
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "turn-camera",
+            "label": {
+              "th": "หันกล้องไปให้พ่อเห็นทุกคน",
+              "en": "Turn the camera round, and let him see everybody"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "หน้าผากพ่อถอยออก จนเห็นตาเป็นครั้งแรก แล้วก็เห็นปีกหมวก รปภ. พ่อมองแม่ในชุดแดงอยู่นาน จนลืมวางสาย",
+                "en": "The forehead draws back, until for the first time you see his eyes. And above them, the brim of a guard’s cap. He looks at Mum in red for so long that he forgets to hang up."
+              }
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dad-where",
+            "label": {
+              "th": "พ่อ... ห้องนอนพ่อมีคนเป่านกหวีดด้วยเหรอ",
+              "en": "Dad... is somebody blowing a whistle in your bedroom?"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "หน้าผากพ่อนิ่งไปสามวินาที แล้วพูดว่า \"นกหวีดในฝัน\"",
+                "en": "The forehead freezes for three seconds. “I’m dreaming it,” it says."
+              }
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guard",
+      "name": {
+        "th": "นกหวีด",
+        "en": "The whistle"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "หยุด! ขบวนช้างไม่มีใบอนุญาต! ถอดหมวกทุกตัว!",
+            "en": "Halt! This elephant has no permit! Hats off, all of you!"
+          },
+          "who": "dad-prasit",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "white",
+            "mood": "neon",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "strong"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "dad-prasit",
+                "spot": "right"
+              },
+              {
+                "who": "mum-nid",
+                "spot": "centre"
+              },
+              {
+                "who": "sister-khing",
+                "spot": "left"
+              },
+              {
+                "who": "ally-ton",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "moves": [
+              {
+                "who": "dad-prasit",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 120,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.25,
+                    "x": 0,
+                    "y": 0,
+                    "size": 108
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หมวกใบที่หนึ่งถอดออก แม่ ใบที่สอง พี่ขิง ใบที่สาม คุณ นกหวีดหล่นจากปากพ่อ",
+            "en": "The first hat comes off: Mum. The second: Khing. The third: you. The whistle falls out of Dad’s mouth."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนว่านอนตั้งแต่สองทุ่ม",
+            "en": "You said you were in bed by eight."
+          },
+          "who": "mum-nid",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนว่าวัด",
+            "en": "You said temple."
+          },
+          "who": "dad-prasit",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อรับเวรดึกไว้ ...เทอมสุดท้ายของหมอมันแพง เดี๋ยวก็จบแล้ว ไม่กี่เดือนเอง",
+            "en": "I took the night shift. ...The last year of medicine’s dear. It’s nearly over. Only a few more months."
+          },
+          "who": "dad-prasit",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "sad",
+            "stand": [
+              {
+                "who": "dad-prasit",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ขิงเปิดกระเป๋าเดินทาง ล้วงลงไปใต้สุด แล้วยื่นซองให้พ่อด้วยสองมือ ซองยังไม่เคยแกะ",
+            "en": "Khing opens her suitcase, reaches down to the very bottom, and holds out an envelope with both hands. It has never been opened."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขิงไม่ได้ใช้สักบาทเลยค่ะพ่อ ...ไม่กล้าคืน เพราะต้องบอกว่าทำไม",
+            "en": "I never spent any of it, Dad. ...I didn’t dare give it back. I’d have had to say why."
+          },
+          "who": "sister-khing",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พ่อมองซอง มองหมวกช้าง มองปลายนิ้วของพี่ขิงที่มีรอยเข็ม แล้วหันมาหาคุณ เหมือนขอคำแปล",
+          "en": "Dad looks at the envelope. At the elephant hat. At the needle pricks on Khing’s fingers. Then he turns to you, as if for a translation."
+        },
+        "options": [
+          {
+            "id": "car-door",
+            "label": {
+              "th": "พี่เปิดประตูรถไม่ออก ...ไม่มีใครผิดเลยนะพ่อ",
+              "en": "She couldn’t open the car door. ...It’s nobody’s fault, Dad"
+            },
+            "next": "three-am",
+            "reply": {
+              "say": {
+                "th": "(ถอดหมวก รปภ. ออก เงียบไปนาน) ...พ่อก็เคย",
+                "en": "(takes off his guard’s cap, quiet for a long time) ...That’s happened to me."
+              },
+              "who": "dad-prasit",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sleep-now",
+            "label": {
+              "th": "แปลว่าพ่อกลับไปนอนสองทุ่มจริงๆ ได้แล้ว",
+              "en": "It means you can really go to bed at eight now"
+            },
+            "next": "three-am",
+            "reply": {
+              "say": {
+                "th": "จริงเหรอ... (หาว) ...จริงด้วย",
+                "en": "Can I? ...(yawns) ...I can, can’t I."
+              },
+              "who": "dad-prasit",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1,
+              "cover": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "buy-hat",
+            "label": {
+              "th": "พ่อ ลองใส่หมวกก่อน แล้วค่อยโกรธ",
+              "en": "Dad, try the hat on first. Then be angry"
+            },
+            "next": "three-am",
+            "reply": {
+              "say": {
+                "th": "(ใส่ช้างทับหมวก รปภ. หน้าขรึม) ...โกรธไม่ลงเลยเว้ย",
+                "en": "(puts the elephant on over his cap, very solemn) ...Blast. I can’t do it."
+              },
+              "who": "dad-prasit",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "dad-prasit",
+          "believed": {
+            "next": "three-am",
+            "reply": {
+              "say": {
+                "th": "(กอดพี่ขิงทั้งที่ยังถือซอง) ...พ่อก็นึกว่าขิงไม่ต้องห่วง",
+                "en": "(hugs Khing, envelope and all) ...And I thought we never had to worry about you."
+              },
+              "who": "dad-prasit",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 1
+            }
+          },
+          "doubted": {
+            "next": "three-am",
+            "reply": {
+              "say": {
+                "th": "พ่อฟังไม่ทันหรอกลูก ...แต่พ่อหิว ไปนั่งกันก่อน",
+                "en": "I can’t follow all that, love. ...But I’m hungry. Let’s sit down."
+              },
+              "who": "dad-prasit",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "three-am",
+      "name": {
+        "th": "โต๊ะพลาสติกข้างรถเข็น",
+        "en": "A plastic table by the cart"
+      },
+      "backdrop": "backdrop.khaosan-night",
+      "lines": [
+        {
+          "say": {
+            "th": "กินซะ กินกันซะ นั่งกินให้หมดนี่แหละ",
+            "en": "Eat up. Eat, the lot of you. Sit there and eat."
+          },
+          "who": "gossip-aunt-jim",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-aunt-jim",
+                "spot": "back"
+              },
+              {
+                "who": "mum-nid",
+                "spot": "left"
+              },
+              {
+                "who": "sister-khing",
+                "spot": "centre"
+              },
+              {
+                "who": "dad-prasit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "03:00 น.",
+              "en": "03:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่บีบมะนาวให้พี่ขิงโดยไม่ถาม พี่ขิงตักถั่วงอกออกให้คุณโดยไม่ถาม พ่อหลับคาตะเกียบไปแล้ว ในหมวกช้าง",
+            "en": "Mum squeezes the lime for Khing without asking. Khing picks out your bean sprouts without asking. Dad has fallen asleep over his chopsticks, in his elephant hat."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ฝากจิ๋มสั่งหมวกทุกอาทิตย์... อยากรู้ว่าลูกยังสบายดีไหม ดูจากตะเข็บเอา",
+            "en": "I had Jim order a hat every week... I wanted to know you were all right. I could tell from the stitches."
+          },
+          "who": "mum-nid",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไม่บอกให้ขิงกลับไปเรียนเหรอคะ",
+            "en": "Aren’t you going to tell me to go back?"
+          },
+          "who": "sister-khing",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนแม่สิบเก้า มีคนบอกแม่ให้เลิกเต้น ไปทำอะไรที่มั่นคง ...แม่ไม่อยากเป็นคนนั้น",
+            "en": "When I was nineteen, somebody told me to stop dancing and be sensible. ...I didn’t want to be that somebody."
+          },
+          "who": "mum-nid",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มีเสื้อกาวน์ตัวหนึ่งพาดอยู่บนเก้าอี้ ขาวสะอาด ทุกคนมองมัน ไม่มีใครพูด",
+          "en": "A white coat hangs over the back of a chair, spotless. Everybody looks at it. Nobody speaks."
+        },
+        "options": [
+          {
+            "id": "white-elephant",
+            "label": {
+              "th": "ผ้าดีขนาดนี้ ตัดหมวกได้กี่ใบ",
+              "en": "Lovely cloth, that. How many hats would it make?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หยิบเสื้อขึ้นมา วัดด้วยนิ้ว) ...ช้างเผือก ตัวใหญ่ๆ หนึ่งตัว",
+                "en": "(picks it up, measures it with her fingers) ...One white elephant. A big one."
+              },
+              "who": "sister-khing",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "nineteen-now",
+            "label": {
+              "th": "แม่... รองเท้าแดงคู่นั้น ยังลงแข่งได้ไหม",
+              "en": "Mum... could those red shoes still enter a competition?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มองเท้าตัวเอง) ...ใครจะตัดชุดให้ล่ะ",
+                "en": "(looks down at her feet) ...And who would make my dress?"
+              },
+              "who": "mum-nid",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "team": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "one-worry",
+            "label": {
+              "th": "ต่อไปนี้บ้านเราห่วงกันได้นะ ทุกคน ไม่ต้องมีเหตุผล",
+              "en": "From now on this family’s allowed to worry. About everyone. No reason needed"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...พี่ขอใบสั่งยาอันนี้ ใช้ตลอดชีวิต",
+                "en": "...I’ll have that on prescription. For life."
+              },
+              "who": "sister-khing",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "meditating",
+            "label": {
+              "th": "สรุป คืนนี้ทุกคนอยู่วัด ตกลงนะ",
+              "en": "So. Tonight we were all at the temple. Agreed?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สาธุ",
+                "en": "Amen."
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "cover",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "mum-nid",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(กอดทั้งสองคน หมวกชนกัน) ...กลับบ้านกัน",
+                "en": "(hugs you both; the hats collide) ...Let’s go home."
+              },
+              "who": "mum-nid",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "team": 1
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "พรุ่งนี้ค่อยพูดก็ได้ลูก ...กินก่อน",
+                "en": "It can wait till tomorrow, love. ...Eat."
+              },
+              "who": "mum-nid",
+              "pose": "neutral"
+            },
+            "change": {
+              "team": -2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "sister-khing",
+    "backdrop": "backdrop.khaosan-night"
+  },
+  "endings": [
+    {
+      "id": "red-shoes-again",
+      "title": {
+        "th": "รองเท้าแดง คู่เดิม",
+        "en": "The Same Red Shoes"
+      },
+      "text": {
+        "th": "สามเดือนต่อมา ประกวดลีลาศระดับเขต แม่หมายเลข 19 ชุดแดงเย็บด้วยปมที่ขาดยาก ได้ที่สี่ แม่ร้องไห้เหมือนได้ที่หนึ่ง พี่ขิงส่องไฟฉายให้จากข้างเวที พ่อเป่านกหวีดเชียร์จนโดนเชิญออก",
+        "en": "Three months later, the district ballroom contest. Number 19, in a red dress sewn with knots that are hard to break. She comes fourth and cries as if she had won. Khing lights her with a torch. Dad cheers on his whistle until he is asked to leave."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "บอกพ่อหรือยังว่าแม่เลิกนั่งสมาธิแล้ว",
+            "en": "Has anyone told your father I’ve given up meditation?"
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["nineteen-now"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "white-elephant-hat",
+      "title": {
+        "th": "ช้างเผือก",
+        "en": "The White Elephant"
+      },
+      "text": {
+        "th": "เสื้อกาวน์กลายเป็นหมวกใบที่หนึ่งร้อย พี่ขิงไม่ขาย แขวนไว้หน้าแผง ป้ายเขียนว่า \"ใช้เมื่อเปิดประตูรถไม่ออก ยืมได้ ไม่ต้องบอกเหตุผล\" อาทิตย์แรกมีคนยืมสามคน คนหนึ่งใส่เสื้อกาวน์มา",
+        "en": "The coat becomes hat number one hundred. Khing doesn’t sell it. It hangs over the stall with a label: “For when you can’t open the car door. Free to borrow. No reason needed.” In the first week three people borrow it. One of them is wearing a white coat."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่คะ งวงแน่นหรือยัง",
+            "en": "Mum? Is the trunk tight enough?"
+          },
+          "who": "sister-khing",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["white-elephant"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "empty-house",
+      "title": {
+        "th": "บ้านที่ไม่มีใครอยู่",
+        "en": "Nobody Home"
+      },
+      "text": {
+        "th": "ศุกร์ถัดมา กลุ่มบ้านเรามีข้อความครบทุกคน \"เข้าเวร\" \"ไปวัด\" \"นอนแล้ว\" \"ติวบ้านต้น\" แล้วตีหนึ่งทั้งสี่คนก็มานั่งโต๊ะเดียวกัน ที่บ้านเหลือหมาตัวเดียว หน้าตาเหมือนหมอที่ประวัติไม่ตรงกับอาการ",
+        "en": "The next Friday everybody writes to the family chat. “Night shift.” “Temple.” “In bed.” “Studying at Ton’s.” At one in the morning all four are at the same table. Only the dog is at home, looking like a doctor whose notes do not match the symptoms."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ศุกร์หน้าวัดเดิมนะทุกคน",
+            "en": "Same temple next Friday, everyone."
+          },
+          "who": "mum-nid",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้ ...ใครให้ข้าวหมา",
+            "en": "Right. ...Who fed the dog?"
+          },
+          "who": "dad-prasit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["meditating"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "on-the-list",
+      "title": {
+        "th": "คนที่ต้องห่วง",
+        "en": "On the Worry List"
+      },
+      "text": {
+        "th": "ในกลุ่มบ้านเรามีข้อความใหม่จากพ่อทุกคืน สองทุ่ม ก่อนนอนจริงๆ \"ขิงกินข้าวหรือยัง\" พี่ขิงตอบทุกคืนว่า \"ยังค่ะ\" ทั้งที่กินแล้ว เพราะถ้าตอบว่ายัง จะมีคนเอามาส่งที่แผง",
+        "en": "Every night at eight, before he really goes to bed, Dad writes in the family chat: “Khing, have you eaten?” Every night she answers, “Not yet.” She has, of course. But if she says no, somebody brings it to the stall."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อาการคนไข้ ...ดีขึ้น",
+            "en": "The patient’s condition is... improving."
+          },
+          "who": "sister-khing",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "team",
+            "min": 7
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "monday-coat",
+      "title": {
+        "th": "เช้าวันจันทร์",
+        "en": "Monday Morning"
+      },
+      "text": {
+        "th": "เช้าวันจันทร์ พี่ขิงเดินออกจากบ้านในเสื้อกาวน์ รีดเรียบ แม่โบกมือ พ่อโบกมือ คุณโบกมือ ไม่มีใครพูดเรื่องคืนนั้น เที่ยงวัน เธอล้วงกระเป๋าเสื้อ เจอป้ายหมวกใบเล็กๆ ลายมือคุณ \"คนไข้รายนี้ มีคนห่วงแล้ว\"",
+        "en": "On Monday morning Khing leaves the house in her white coat, freshly ironed. Mum waves. Dad waves. You wave. Nobody mentions that night. At noon she puts her hand in the pocket and finds a hat label, in your handwriting: “This patient is being worried about.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(พิมพ์มา) เย็นนี้ว่างไหม ...มาช่วยพี่ทำหมวกใบใหญ่ๆ หน่อย ผ้าขาว",
+            "en": "(texting) Are you free tonight? ...Help me make a hat. A big one. In white."
+          },
+          "who": "sister-khing",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "mood": "evening",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rainy-bus-stop"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ช้าง",
+        "en": "elephant"
+      },
+      {
+        "th": "โรตี",
+        "en": "roti"
+      },
+      {
+        "th": "ติวหนังสือ",
+        "en": "studying"
+      },
+      {
+        "th": "ผัดไทย",
+        "en": "pad thai"
+      },
+      {
+        "th": "เข้าเวร",
+        "en": "night shift"
+      }
+    ],
+    "banned": [
+      {
+        "th": "เที่ยว",
+        "en": "party"
+      },
+      {
+        "th": "โกหก",
+        "en": "lying"
+      },
+      {
+        "th": "ลาออก",
+        "en": "quit"
+      },
+      {
+        "th": "ความลับ",
+        "en": "secret"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "red-shoes-again": {
+      "th": "มีรองเท้าคู่หนึ่ง ที่ใครบางคนเก็บไว้ตั้งแต่อายุสิบเก้า",
+      "en": "Somebody has kept a pair of shoes since she was nineteen"
+    },
+    "white-elephant-hat": {
+      "th": "ของบางอย่างไม่ต้องทิ้ง แค่เย็บใหม่",
+      "en": "Some things needn’t be thrown away, only sewn again"
+    },
+    "empty-house": {
+      "th": "โกหกให้เป็นทีม",
+      "en": "Lie as a team"
+    },
+    "on-the-list": {
+      "th": "อยู่ข้างพี่ ก่อนจะอยู่ข้างความลับ",
+      "en": "Take your sister’s side before the secret’s side"
+    },
+    "monday-coat": {
+      "th": "ทุกคนรู้ แต่ไม่มีใครพูดออกมา",
+      "en": "Everybody knows, and nobody says it"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-sick-day-football-referee",
+    "line": {
+      "th": "ในหมวกใบสุดท้ายมีใบเหลืองของกรรมการฟุตบอลเสียบอยู่ ข้างหลังเขียนว่า \"เสาร์นี้ ลาป่วยให้เนียนกว่านี้\"",
+      "en": "Tucked into the last hat is a football referee’s yellow card. On the back: “This Saturday, call in sick more convincingly”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-ton",
+      "ask": {
+        "th": "ก่อนเดินเข้าซอยข้าวสาร ตีหนึ่งแล้วบอกแม่นิดไปว่าคืนนี้นอนอยู่ที่ไหน",
+        "en": "Before entering Khaosan Road at 1 AM—where did you tell Mum you’re sleeping?"
+      },
+      "ideas": [
+        {
+          "th": "อ่านหนังสือโต้รุ่งอยู่หอเพื่อน",
+          "en": "studying all night at a friend’s dorm"
+        },
+        {
+          "th": "หลับไปแล้วตั้งแต่สี่ทุ่มปิดเสียงไว้",
+          "en": "fast asleep since ten on silent mode"
+        },
+        {
+          "th": "อยู่กลุ่มติวโครงงานใกล้คณะ",
+          "en": "finishing a group project near campus"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

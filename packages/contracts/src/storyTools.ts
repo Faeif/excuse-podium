@@ -1,0 +1,507 @@
+import { z } from 'zod'
+import {
+  CreatedCastMember,
+  CreatedEnding,
+  CreatedMeter,
+  CreatedScene,
+  CreatedStory,
+  CREATED_STORY_LIMITS as LIMITS,
+  MapPlace,
+  OldLie,
+  StoryDeal,
+  StoryFollows,
+  type StoryLine,
+  StoryRules,
+  StoryWords,
+  thingsIn,
+} from './createdStory.ts'
+import { ITEM_LIMITS, StoryItem } from './item.ts'
+import { readVoiceName } from './library.ts'
+import { OLD_LIE_LIMITS } from './oldLie.ts'
+import { OwnEffect } from './ownEffect.ts'
+import { picturesOnPhone } from './phone.ts'
+import { ClipName, STAGE_SOUNDS, STAGE_SPOTS, STAGING_LIMITS, Staging } from './staging.ts'
+import {
+  putItem,
+  putThing,
+  removeCast,
+  removeEffect,
+  removeEnding,
+  removeItem,
+  removeMeter,
+  removeScene,
+  removeThing,
+  setDeals,
+  setEndings,
+  setMap,
+  stageLine,
+} from './storyEdit.ts'
+import { StoryThing, THING_ACTS, THING_LIMITS } from './thing.ts'
+
+export const STORY_PARTS = [
+  'story',
+  'cast',
+  'meter',
+  'scene',
+  'thing',
+  'item',
+  'ending',
+  'effect',
+] as const
+export type StoryPart = (typeof STORY_PARTS)[number]
+/** One item of a story: what a change touched, or the only thing it may touch. */
+export interface StoryTarget {
+  part: StoryPart
+  id: string
+}
+export interface StoryChange extends StoryTarget {
+  did: 'added' | 'changed' | 'removed'
+  name: string
+}
+
+interface Tool<Input extends z.ZodType> {
+  description: string
+  input: Input
+  target: (input: z.output<Input>) => StoryTarget
+  /** Why this cannot be done to this story. */
+  refuse?: (story: CreatedStory, input: z.output<Input>) => string | undefined
+  run: (story: CreatedStory, input: z.output<Input>) => CreatedStory
+}
+const tool = <Input extends z.ZodType>(definition: Tool<Input>) => definition
+
+const { shape } = CreatedStory
+const ItemId = CreatedScene.shape.id
+const byId = z.object({ id: ItemId }).strict()
+
+/** Replaces the item with this id, or adds it behind `after` (at the end when that is not there). */
+function put<T extends { id: string }>(list: readonly T[], item: T, after?: string): T[] {
+  if (list.some(({ id }) => id === item.id))
+    return list.map((old) => (old.id === item.id ? item : old))
+  const index = after === undefined ? -1 : list.findIndex(({ id }) => id === after)
+  return index < 0 ? [...list, item] : list.toSpliced(index + 1, 0, item)
+}
+
+// Rewriting a scene is about its words. How it is staged has a tool of its own, which also keeps
+// what the model has to read short.
+const WordsOnly = z
+  .array(z.object(CreatedScene.shape.lines.element.omit({ stage: true }).shape))
+  .max(LIMITS.lines)
+const SceneWords = CreatedScene.omit({ things: true, deals: true }).extend({
+  lines: WordsOnly.min(1),
+})
+const EndingWords = CreatedEnding.extend({ lines: WordsOnly.default([]) })
+
+/** Lines that are still said the same way stay staged the way they were. */
+const keepStaging = (before: readonly StoryLine[], after: readonly StoryLine[]): StoryLine[] =>
+  after.map((line) => {
+    const stage = before.find(({ who, say }) => who === line.who && say === line.say)?.stage
+    return stage ? { ...line, stage } : line
+  })
+const linesOf = (list: readonly { id: string; lines: StoryLine[] }[], id: string) =>
+  list.find((item) => item.id === id)?.lines ?? []
+
+const lineOf = (story: CreatedStory, part: 'scene' | 'ending', id: string, line: number) =>
+  linesOf(part === 'scene' ? story.scenes : story.endings, id)[line]
+
+/** Everything that can be done to a story from outside the studio's own panels. */
+export const STORY_TOOLS = {
+  set_story: tool({
+    description: [
+      'Set what players see before they start, or the rules. Leave out what should stay.',
+      'tagline is one line under the title; synopsis says in two to four sentences what the player is caught in, without giving an ending away. mood and genre say where it is found. cover is the picture on its card: who (id of a character), pose (their expression) and backdrop; what it leaves out comes from the first scene.',
+      'words: must help an excuse, banned hurt it.',
+      'rules: judge, rounds and strictness say how hard it is to talk somebody round. witness lets the player ask somebody on stage to back them up, bets lets the cast bet on them in a group chat; both are on unless you say false. stake is what they bet.',
+      'helper is the id of a character whom a player who is stuck can call while looking around a place; what they say then is the tip of a thing. promptWeek tags this story for the active weekly writing prompt (YYYY-Www).',
+    ].join(' '),
+    input: z
+      .object({
+        title: shape.title.optional(),
+        tagline: shape.tagline.optional(),
+        synopsis: shape.synopsis,
+        mood: shape.mood,
+        genre: shape.genre,
+        cover: shape.cover,
+        words: StoryWords.optional(),
+        rules: StoryRules.optional(),
+        helper: shape.helper,
+        promptWeek: shape.promptWeek,
+      })
+      .strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ cast }, { cover, helper }) => {
+      const wrong = [cover?.who, helper].find((who) => who && cast.every(({ id }) => id !== who))
+      return wrong && `there is no character "${wrong}"`
+    },
+    run: (story, change) => ({ ...story, ...change }),
+  }),
+  put_character: tool({
+    description:
+      'Add a character, or replace the one with the same id. `voice` is either the portrait id of a character of the game or `speaker.<name>` from the country/accent voice catalog (e.g. `speaker.shane`, `speaker.haruto`, `speaker.camille`); leave it out and it fits the portrait.',
+    input: CreatedCastMember,
+    target: ({ id }) => ({ part: 'cast', id }),
+    run: (story, member) => {
+      // Somebody's own voice is only ever put there, or taken away, by hand.
+      const { voice, ...rest } = member
+      const before = story.cast.find(({ id }) => id === member.id)?.voice
+      const isByHand = readVoiceName(before) ?? readVoiceName(voice)
+      const kept = isByHand ? before : (voice ?? before)
+      return { ...story, cast: put(story.cast, { ...rest, ...(kept && { voice: kept }) }) }
+    },
+  }),
+  remove_character: tool({
+    description: 'Remove a character. The narrator reads their lines from then on.',
+    input: byId,
+    target: ({ id }) => ({ part: 'cast', id }),
+    run: (story, { id }) => removeCast(id)(story),
+  }),
+  put_meter: tool({
+    description:
+      'Add a meter, or replace the one with the same id. The player has to bring it up to goal. ' +
+      'look is the picture beside its name. about tells the player in one short line what makes it rise, ' +
+      'like "Rises when you admit things"; it is shown before their first answer.',
+    input: CreatedMeter,
+    target: ({ id }) => ({ part: 'meter', id }),
+    run: (story, meter) => ({ ...story, meters: put(story.meters, meter) }),
+  }),
+  remove_meter: tool({
+    description: 'Remove a meter and everything that depends on it.',
+    input: byId,
+    target: ({ id }) => ({ part: 'meter', id }),
+    run: (story, { id }) => removeMeter(id)(story),
+  }),
+  put_scene: tool({
+    description:
+      'Add a scene, or replace the one with the same id. The first scene opens the story. A new scene goes behind `after`, or at the end. dark: true makes it a place where nothing can be found before there is light: a tool of kind light or uv in the bag, or a lamp there that turnsOn with lights.',
+    input: z.object({ scene: SceneWords, after: ItemId.optional() }).strict(),
+    target: ({ scene }) => ({ part: 'scene', id: scene.id }),
+    run: (story, { scene, after }) => {
+      const lines = keepStaging(linesOf(story.scenes, scene.id), scene.lines)
+      const { things, deals } = story.scenes.find(({ id }) => id === scene.id) ?? {}
+      const next = { ...scene, ...(things && { things }), ...(deals && { deals }), lines }
+      return { ...story, scenes: put(story.scenes, next, after) }
+    },
+  }),
+  remove_scene: tool({
+    description: 'Remove a scene. What led to it leads on to where it led.',
+    input: byId,
+    target: ({ id }) => ({ part: 'scene', id }),
+    run: (story, { id }) => removeScene(id)(story),
+  }),
+  put_thing: tool({
+    description: [
+      'Put a thing into the place of a scene, or change or move the one with the same id: evidence, a letter, furniture. It lies in the picture behind the characters.',
+      'asset is a picture from find_pictures (things). x and y say where its lower edge touches the floor or table, in percent of the picture: x 0 is left, y 100 is the bottom; the floor is usually y 75-95 and a table 60-75. size is its height in percent of the picture: a cup 6, a bag 14, a wardrobe 60. Further back is higher up and smaller.',
+      'note is what a player reads when they search the place and look at it closely; without a note it is only decoration. as is how the note looks: paper for anything written, phone for messages, look for what one notices. An answer or an ending can ask for it with needs/when: { found: [id] }.',
+      `act is how the player finds out about it, and names the button: ${THING_ACTS.join(', ')}. Listen at a door, smell a cup, dig through rubbish: it makes a place more than a search, and the note then tells what that sense notices.`,
+      'phone makes it a real phone the player opens, with chats, photos, calls and notes: use it on a phone, laptop or tablet when what somebody wrote is the evidence. lock closes it with four digits that must be findable elsewhere, and hint says where to think. Write chats the way people really text: short, several in a row, with times.',
+      'tool makes it something the player takes along and uses on other things: kind decides what that looks like (light, uv, look, dust, open, force, listen, spirit) and how says in one sentence what it does.',
+      'hidden means there is more to it: gives is the id of an item (put_item it first) that comes to light, with is the id of the tool or key it takes, code four digits instead; with neither, a second look is enough. hint is what one sees while it is closed.',
+      'door makes it a way on to another scene: to is that scene, with the id of the key it takes, code four digits instead, hint what a locked door says. A scene may have no options at all when a door leads out of it: then the player has to find the way.',
+      'turnsOn makes it something with a switch, such as a radio, a fan or a lamp: sound is heard while it is on, lights makes it light up a dark scene, and its note is what one learns by turning it on.',
+      'tip is what the helper of the story (set_story) says about it to somebody who is stuck.',
+    ].join(' '),
+    input: z.object({ scene: ItemId, thing: StoryThing }).strict(),
+    target: ({ thing }) => ({ part: 'thing', id: thing.id }),
+    refuse: ({ scenes }, { scene, thing }) => {
+      const { things = [] } = scenes.find(({ id }) => id === scene) ?? {}
+      if (scenes.every(({ id }) => id !== scene)) return `there is no scene "${scene}"`
+      if (things.length >= THING_LIMITS.inScene && things.every(({ id }) => id !== thing.id))
+        return `a scene has room for ${THING_LIMITS.inScene} things`
+    },
+    run: (story, { scene, thing }) => putThing(scene, thing)(story),
+  }),
+  remove_thing: tool({
+    description: 'Take a thing away. Answers and endings that asked for it no longer do.',
+    input: byId,
+    target: ({ id }) => ({ part: 'thing', id }),
+    run: (story, { id }) => removeThing(id)(story),
+  }),
+  put_item: tool({
+    description: [
+      'Add or change something that lies nowhere: a key somebody hands over, money, a secret letter hidden in a drawer, a tool the player can buy. The player keeps it in a bag, can read its note, hold it up while talking, use it when it is a tool, and give it away.',
+      'An item only reaches the player through `gives`: in a deal of set_deals, or in the hidden of a thing. Other fields work as in put_thing.',
+    ].join(' '),
+    input: StoryItem,
+    target: ({ id }) => ({ part: 'item', id }),
+    refuse: ({ items = [] }, { id }) =>
+      items.length >= ITEM_LIMITS.inStory && items.every((item) => item.id !== id)
+        ? `a story has room for ${ITEM_LIMITS.inStory} items`
+        : undefined,
+    run: (story, item) => putItem(item)(story),
+  }),
+  remove_item: tool({
+    description: 'Take an item out of the story, with the deals and hiding places it was in.',
+    input: byId,
+    target: ({ id }) => ({ part: 'item', id }),
+    run: (story, { id }) => removeItem(id)(story),
+  }),
+  set_deals: tool({
+    description: [
+      'Say what characters do with things in a scene that asks the player. The list replaces the old one; an empty list takes all deals away.',
+      'who gives, takes, swaps or sells. wants: id of a thing or item the player hands over. price: points off a meter, for example a meter "Money" that starts at -10 for nothing. gives: id of the item the player gets. reply is what they say then: the place for a hint. Only gives: a gift. wants and reply: they tell you something once they got it. wants and gives: a swap. price and gives: a shop.',
+      'byTalk: they hand it over only to somebody who asks or argues well, in their own words. needs asks for more first. change moves meters. next leads the story somewhere else; without it the player stays and goes on. Each deal happens once.',
+    ].join(' '),
+    input: z.object({ scene: ItemId, deals: z.array(StoryDeal).max(ITEM_LIMITS.deals) }).strict(),
+    target: ({ scene }) => ({ part: 'scene', id: scene }),
+    refuse: ({ scenes, items = [] }, { scene, deals }) => {
+      const here = scenes.find(({ id }) => id === scene)
+      if (!here) return `there is no scene "${scene}"`
+      if (here.after.kind !== 'ask' && deals.length > 0)
+        return `"${scene}" runs on by itself; let it ask the player something first`
+      const given = deals.flatMap(({ gives }) => gives ?? [])
+      const lost = given.find((id) => !items.some((item) => item.id === id))
+      return lost ? `there is no item "${lost}"; make it with put_item first` : undefined
+    },
+    run: (story, { scene, deals }) => setDeals(scene, deals)(story),
+  }),
+  set_map: tool({
+    description:
+      'Choose the scenes the player can walk between as they like. From a place on the map they can go to every other one, and a place they come back to is as they left it. needs keeps a place closed until then. A scene that is not on the map holds the player there until they answer, so keep the opening, showdowns and the finale off it. Places on the map must ask the player something, and may have no options at all when there is only something to search or somebody to deal with. An empty list takes the map away.',
+    input: z.object({ places: z.array(MapPlace).max(ITEM_LIMITS.map) }).strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ scenes }, { places }) => {
+      const wrong = places.find(
+        ({ scene }) => scenes.find(({ id }) => id === scene)?.after.kind !== 'ask',
+      )
+      return wrong && `"${wrong.scene}" is not a scene that asks the player something`
+    },
+    run: (story, { places }) => setMap(places)(story),
+  }),
+  set_old_lies: tool({
+    description:
+      'What somebody asked the player before the story begins; one of these is used each time it is played. who asks, ask is the question in their own way of talking, ideas are one to three answers for players who cannot think of one, and by is how it reaches them: phone, or letter in a world without phones. What the player answers stands wherever a later line, option or ending says {lie}, so write at least one that does, after the first question of the story. An empty list takes them away. Read the skill "comebacks" first.',
+    input: z.object({ lies: z.array(OldLie).max(OLD_LIE_LIMITS.inStory) }).strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ cast }, { lies }) => {
+      const wrong = lies.find(({ who }) => cast.every(({ id }) => id !== who))
+      return wrong && `there is no character "${wrong.who}"`
+    },
+    run: ({ oldLies: _, ...story }, { lies }) => ({
+      ...story,
+      ...(lies.length > 0 && { oldLies: lies }),
+    }),
+  }),
+  set_openings: tool({
+    description:
+      'Only for a story that is a later part (it has `follows`): how it opens, before its first scene. One entry for each ending of the part before (ending is its id, as in follows.openings), and one without ending for everybody else. A few lines each: show what that ending led to, so that two players who ended differently wake up in different trouble. {lie} is the last excuse the player made in the part before, in their own words. The list replaces the old one. Read the skill "parts" first.',
+    input: z.object({ openings: StoryFollows.shape.openings }).strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ follows, cast }, { openings }) => {
+      if (!follows) return 'this story is not a later part of another one'
+      const known = new Set(['you', ...cast.map(({ id }) => id)])
+      const wrong = openings.flatMap(({ lines }) => lines).find(({ who }) => who && !known.has(who))
+      return wrong && `there is no character "${wrong.who}"`
+    },
+    run: (story, { openings }) => ({
+      ...story,
+      ...(story.follows && {
+        follows: {
+          ...story.follows,
+          openings: openings.map((opening) => {
+            const title = story.follows?.openings.find(
+              ({ ending }) => ending === opening.ending,
+            )?.title
+            return { ...opening, ...(title && { title }) }
+          }),
+        },
+      }),
+    }),
+  }),
+  put_ending: tool({
+    description:
+      'Add an ending, or replace the one with the same id. Endings are tried from first to last, and the first that fits wins. The last one catches everyone, so its `when` is dropped. A new ending is tried before the others, so it needs a `when`; to change what everyone else gets, replace the last one. Optional `keepsake: { asset, name }` sets the trophy shelf item for this ending.',
+    input: EndingWords,
+    target: ({ id }) => ({ part: 'ending', id }),
+    refuse: ({ endings }, { id, when }) => {
+      const last = endings.at(-1)
+      if (when || !last || id === last.id) return
+      return `"${last.id}" already catches everyone who gets no other ending, and "${id}" would hide it. Give "${id}" a \`when\`, or replace "${last.id}" instead`
+    },
+    run: (story, words) => {
+      const lines = keepStaging(linesOf(story.endings, words.id), words.lines)
+      const ending = { ...words, lines }
+      const isNew = story.endings.every(({ id }) => id !== ending.id)
+      const endings = isNew ? [ending, ...story.endings] : put(story.endings, ending)
+      return setEndings(endings)(story)
+    },
+  }),
+  remove_ending: tool({
+    description: 'Remove an ending. A story keeps at least one.',
+    input: byId,
+    target: ({ id }) => ({ part: 'ending', id }),
+    run: (story, { id }) => removeEnding(id)(story),
+  }),
+  put_effect: tool({
+    description:
+      'Write an effect the stage does not have, or replace the one with the same id. First read the skill "own-effects": it says what the code is given. Prefer the effects of direct_line when one of them does the job. Afterwards let a line play it with direct_line, under `own`.',
+    input: OwnEffect,
+    target: ({ id }) => ({ part: 'effect', id }),
+    run: (story, effect) => ({ ...story, effects: put(story.effects ?? [], effect) }),
+  }),
+  remove_effect: tool({
+    description: "Remove one of the story's own effects, also from the lines that play it.",
+    input: byId,
+    target: ({ id }) => ({ part: 'effect', id }),
+    run: (story, { id }) => removeEffect(id)(story),
+  }),
+  direct_line: tool({
+    description: [
+      'Decide what the stage does during one line of a scene or an ending. `line` counts from 0. This replaces how the line was staged before; whatever you leave out, the stage chooses from the words. Leave out `stage` to give all of it back.',
+      'effects (one per group plays at a time; `at` 0-1 is when it starts within the line): words: pop, wave, tremble, whisper. Speaker: hop, lunge (at the viewer), fear (shivers), knock (sent flying), aura (powers up). Camera: push (slow zoom), snap (sudden zoom), shake, tilt. Light: spot, flicker, flash, pulse (a red heartbeat at the edges), beams (stage lights sweep). Screen: lines (speed lines), bars (cinema bars), freeze (the picture stops, grey), rewind (a tape runs back: for memories and for old lies). Over the head: bang (!), ask (?), sweat, anger, love, stars, laugh, notes (music), dizzy, sleepy, idea. Crowd: comments, storm (hearts), combo (laugh counter). In the air: confetti, petals, sparks, smoke, fireworks, coins, embers. Broken picture: crack, glitch. An empty list keeps the stage still.',
+      'shots move over the picture of the place: pan, pull, closer, rise, cuts, blur, hand (shaky), manga (panels), shade (a shadow appears), whip (whips round), drop (falls down), sway (drifts). cut hides a change of place. card fills the screen before the line, like "three hours later". music and mood stay until the place changes.',
+      `sounds are heard with the line (at most ${STAGING_LIMITS.sounds}, on few lines, with something on stage that makes them): ${STAGE_SOUNDS.join(', ')}.`,
+      `stand says where people are from this line on, until the place changes: ${STAGE_SPOTS.join(', ')}. The back row is smaller and darker, near is right before the viewer, away has left. It also brings on somebody who has not spoken yet. Whoever is not named keeps their place, so set it when people come, go, take sides or turn away, and let it fit the picture: a cook behind the counter, a boss at the head of the table.`,
+      'moves send characters around while the line is said: keys from the first to the last moment (at 0-1), x -100 left edge to 100 right edge, y negative is up, size and tilt; the stage fills in between. Someone at x 160 is out of sight. Give 2-6 keys.',
+      'voice is how the line is said: tone (one feeling), sound (one sound before the words, on few lines), gap (how soon the next line follows: none cuts in, quick, long), through (radio, phone, hall for an echo, thought). Left out, the voice follows the words, what the speaker does in (brackets) and their face, which is usually best.',
+      'own plays effects that were written for this story with put_effect.',
+      'show holds a picture up large while the line is said, such as the letter somebody talks about: an asset from find_pictures (things).',
+    ].join(' '),
+    input: z
+      .object({
+        part: z.enum(['scene', 'ending']),
+        id: ItemId,
+        line: z.number().int().min(0),
+        stage: Staging.omit({ clip: true }).optional(),
+      })
+      .strict(),
+    target: ({ part, id }) => ({ part, id }),
+    refuse: (story, { part, id, line, stage }) => {
+      const lines = linesOf(part === 'scene' ? story.scenes : story.endings, id)
+      if (!lines[line]) return `the ${part} "${id}" has ${lines.length} lines, counted from 0`
+      const lost = stage?.own?.find((own) => !story.effects?.some((effect) => effect.id === own.id))
+      if (lost) return `there is no own effect "${lost.id}"; write it with put_effect first`
+    },
+    run: (story, { part, id, line, stage }) => {
+      // Its creator paid for the clip and put it there, so new directions leave it in place.
+      const clip = linesOf(part === 'scene' ? story.scenes : story.endings, id)[line]?.stage?.clip
+      return stageLine(part, id, line, clip ? { ...stage, clip } : stage)(story)
+    },
+  }),
+  show_clip: tool({
+    description:
+      'Show a clip from their library during one line, or take it away again by leaving out `clip`. `line` counts from 0.',
+    input: z
+      .object({
+        part: z.enum(['scene', 'ending']),
+        id: ItemId,
+        line: z.number().int().min(0),
+        clip: ClipName.optional(),
+      })
+      .strict(),
+    target: ({ part, id }) => ({ part, id }),
+    refuse: (story, { part, id, line }) =>
+      lineOf(story, part, id, line) ? undefined : `the ${part} "${id}" has no line ${line}`,
+    run: (story, { part, id, line, clip }) => {
+      const { clip: _, ...stage } = lineOf(story, part, id, line)?.stage ?? {}
+      const next = { ...stage, ...(clip && { clip }) }
+      return stageLine(part, id, line, Object.keys(next).length > 0 ? next : undefined)(story)
+    },
+  }),
+} as const
+export type StoryToolName = keyof typeof STORY_TOOLS
+
+const isToolName = (name: string): name is StoryToolName => Object.hasOwn(STORY_TOOLS, name)
+
+const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: string }[] => {
+  if (part === 'cast') return story.cast
+  if (part === 'meter') return story.meters.map(({ id, label }) => ({ id, name: label }))
+  if (part === 'scene') return story.scenes
+  if (part === 'effect') return story.effects ?? []
+  if (part === 'thing') return thingsIn(story)
+  if (part === 'item') return story.items ?? []
+  if (part === 'ending') return story.endings.map(({ id, title }) => ({ id, name: title }))
+  return [{ id: 'story', name: story.title }]
+}
+
+export interface StoryToolLimits {
+  /** Whether a picture or clip exists. Stories may only use those that do. */
+  hasPicture: (id: string) => boolean
+  /** What keeps the code of an effect from running at all. Only the server can tell. */
+  codeError?: ((code: string) => string | undefined) | undefined
+  /** Nothing but this item may change. */
+  only?: StoryTarget | undefined
+  /** What a thing with this picture does by itself. */
+  jobOf?: ((asset: string) => Partial<StoryThing>) | undefined
+}
+type ToolResult =
+  { ok: true; story: CreatedStory; change: StoryChange } | { ok: false; why: string }
+
+const no = (why: string): ToolResult => ({ ok: false, why })
+const whatIsWrong = ({ issues }: z.ZodError) =>
+  issues
+    .slice(0, 5)
+    .map(({ path, message }) => `${path.join('.') || 'input'}: ${message}`)
+    .join('; ')
+
+function pictureOf(story: CreatedStory, { part, id }: StoryTarget): string | undefined {
+  if (part === 'cast') return story.cast.find((it) => it.id === id)?.portrait
+  if (part === 'scene') return story.scenes.find((it) => it.id === id)?.backdrop
+  if (part === 'ending') return story.endings.find((it) => it.id === id)?.backdrop
+  if (part === 'thing') return thingsIn(story).find((it) => it.id === id)?.asset
+  if (part === 'item') return story.items?.find((it) => it.id === id)?.asset
+  return part === 'story' ? story.cover?.backdrop : undefined
+}
+
+/** A new thing does what its picture is for, unless it was told otherwise. */
+function withJob(
+  story: CreatedStory,
+  input: { scene: string; thing: StoryThing },
+  jobOf: NonNullable<StoryToolLimits['jobOf']>,
+) {
+  const { thing } = input
+  const isNew = thingsIn(story).every(({ id }) => id !== thing.id)
+  return isNew ? { ...input, thing: { ...jobOf(thing.asset), ...thing } } : input
+}
+
+/** Runs one tool. A refusal says what to do differently, for whoever called it. */
+export function runStoryTool(
+  story: CreatedStory,
+  name: string,
+  rawInput: unknown,
+  limits: StoryToolLimits,
+): ToolResult {
+  if (!isToolName(name)) return no(`there is no tool called ${name}`)
+  const { input, target: targetOf, refuse, run } = STORY_TOOLS[name] as unknown as Tool<z.ZodType>
+  const parsed = input.safeParse(rawInput)
+  if (!parsed.success) return no(whatIsWrong(parsed.error))
+  const { only, jobOf } = limits
+  const data =
+    name === 'put_thing' && jobOf
+      ? withJob(story, parsed.data as { scene: string; thing: StoryThing }, jobOf)
+      : parsed.data
+  const target = targetOf(data)
+  if (only && (only.part !== target.part || only.id !== target.id))
+    return no(`only the ${only.part} "${only.id}" may change this time`)
+
+  const code = name === 'put_effect' ? (data as OwnEffect).code : undefined
+  const refusal = refuse?.(story, data) ?? (code && limits.codeError?.(code))
+  if (refusal) return no(refusal)
+
+  const next = CreatedStory.safeParse(run(story, data))
+  if (!next.success) return no(whatIsWrong(next.error))
+  const picture = pictureOf(next.data, target)
+  const { clip, stage, thing, phone, keepsake } = data as {
+    phone?: StoryItem['phone']
+    clip?: string
+    stage?: Staging
+    thing?: StoryThing
+    keepsake?: { asset: string }
+  }
+  const onPhone = thing?.phone ?? phone
+  const wanted = [picture, keepsake?.asset, ...(onPhone ? picturesOnPhone(onPhone) : [])]
+  const missing = wanted.find((id) => id && !limits.hasPicture(id))
+  if (missing) return no(`there is no picture called ${missing}`)
+  if (stage?.show && !limits.hasPicture(stage.show))
+    return no(`there is no picture called ${stage.show}`)
+  if (clip && !limits.hasPicture(clip)) return no(`there is no clip called ${clip}`)
+  const find = (from: CreatedStory) => itemsOf(from, target.part).find(({ id }) => id === target.id)
+  const [before, after] = [find(story), find(next.data)]
+  if (name.startsWith('remove_') && (!before || after))
+    return no(before ? 'a story needs at least one' : `there is no ${target.part} "${target.id}"`)
+  const did = !after ? 'removed' : before ? 'changed' : 'added'
+  return {
+    ok: true,
+    story: next.data,
+    change: { ...target, did, name: (after ?? before)?.name ?? '' },
+  }
+}

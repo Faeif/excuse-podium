@@ -25,16 +25,17 @@ function loadFixture<T = unknown>(name: string): T {
 }
 
 describe('runtime contracts golden fixtures', () => {
-  it('parses valid RoomSnapshot, TurnRequest, TurnResponse, and all 10 SSEEvent variants', () => {
+  it('parses valid RoomSnapshot, TurnRequest, TurnResponse, and all supported SSEEvent variants', () => {
     const snap = RoomSnapshot.parse(loadFixture('room-snapshot.valid.json'))
     expect(snap.rules.seconds.prep).toBe(30)
+    expect(snap.rules.points.snipeBonus).toBe(200)
     expect(() => TurnRequest.parse(loadFixture('turn-request.valid.json'))).not.toThrow()
     expect(() => TurnResponse.parse(loadFixture('turn-response.valid.json'))).not.toThrow()
 
     const events = loadFixture<unknown[]>('sse-events.valid.json')
-    expect(events).toHaveLength(10)
     const types = new Set(events.map((e) => SSEEvent.parse(e).type))
-    expect(types.size).toBe(10)
+    expect(events).toHaveLength(SSEEvent.options.length)
+    expect(types.size).toBe(SSEEvent.options.length)
 
     expect(CreateRoomRequest.parse({ stageId: 'classroom-r301' })).toEqual({
       stageId: 'classroom-r301',
@@ -108,6 +109,8 @@ describe('runtime contracts golden fixtures', () => {
     for (const code of [
       'ROOM_NOT_FOUND',
       'ROOM_FULL',
+      'ROOM_LOCKED',
+      'ROOM_KICKED',
       'INVALID_ROOM_TOKEN',
       'QUOTA_EXCEEDED',
       'ALREADY_VOTED',
@@ -117,5 +120,14 @@ describe('runtime contracts golden fixtures', () => {
     ]) {
       expect(ApiErrorCode.safeParse(code).success).toBe(true)
     }
+  })
+})
+
+describe('a room playing a player-made episode', () => {
+  it('carries the public episode and rejects one that brings its notes along', () => {
+    const room = loadFixture('room-snapshot-created.valid.json') as Record<string, object>
+    expect(RoomSnapshot.parse(room).customEpisode?.text.title).toBe('ใครกินเค้ก')
+    const leaky = { ...room, customEpisode: { ...room.customEpisode, hiddenLore: 'secret' } }
+    expect(JSON.stringify(RoomSnapshot.parse(leaky))).not.toContain('secret')
   })
 })

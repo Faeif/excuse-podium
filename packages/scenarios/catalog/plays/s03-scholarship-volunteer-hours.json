@@ -1,0 +1,2948 @@
+{
+  "title": {
+    "th": "สัมภาษณ์ทุน: สองร้อยชั่วโมงที่วัดท้ายทุ่ง",
+    "en": "Scholarship Interview: Two Hundred Hours at the Temple"
+  },
+  "tagline": {
+    "th": "อีกสี่สิบสองกิโลเมตร คุณจะถึงความจริง",
+    "en": "In forty-two kilometres, you will reach the truth"
+  },
+  "synopsis": {
+    "th": "ในใบสมัครทุนคุณเขียนว่าทำจิตอาสาที่วัดสองร้อยชั่วโมง ประธานกรรมการยิ้มแล้วบอกว่า \"ดีเลย งั้นไปดูกัน\" เขาถือกุญแจรถอยู่แล้ว",
+    "en": "Your application says that you did two hundred volunteer hours at a temple. “Splendid,” says the chairman. “Let’s go and see.” He is already holding his car keys."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "ajarn-kawin",
+      "name": {
+        "th": "อาจารย์กวิน",
+        "en": "Dr Kawin"
+      },
+      "portrait": "avatar.m4-biz",
+      "about": {
+        "th": "ประธานกรรมการทุน ยิ้มก่อนถามคำถามยาก \"ดีเลย งั้นไปดูกัน\"",
+        "en": "Chairs the scholarship board. Smiles before a hard question. “Splendid. Let’s go and see”"
+      },
+      "secret": {
+        "th": "มีบรรทัดหนึ่งในประวัติที่ไม่เคยแก้",
+        "en": "There is one line in his biography that he has never corrected"
+      }
+    },
+    {
+      "id": "jae-praewa",
+      "name": {
+        "th": "เจ๊แพรวา",
+        "en": "Praewa"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "คู่แข่งชิงทุน แฟ้มหนาสามนิ้ว \"ขออนุญาตเสริมนะคะ\"",
+        "en": "Your rival. A folder three inches thick. “If I may add something”"
+      },
+      "secret": {
+        "th": "มีรูปครบทุกชั่วโมง ยกเว้นชั่วโมงจริง",
+        "en": "Has a picture of every hour but a real one"
+      }
+    },
+    {
+      "id": "lung-wang",
+      "name": {
+        "th": "ลุงหวัง ไวยาวัจกร",
+        "en": "Uncle Wang the Steward"
+      },
+      "portrait": "character.gen-1f3449",
+      "about": {
+        "th": "ดูแลวัด ซ่อมดาบลิเก จำหน้าได้ทุกคน จำชื่อไม่ได้สักคน \"เด็กที่... เอ้อ\"",
+        "en": "Looks after the temple and mends stage swords. Never forgets a face, never remembers a name. “The one who... er...”"
+      },
+      "secret": {
+        "th": "ลืมเฉพาะเวลามีคนถาม",
+        "en": "Forgets only when he is asked"
+      }
+    },
+    {
+      "id": "luang-por",
+      "name": {
+        "th": "หลวงพ่อ",
+        "en": "The Abbot"
+      },
+      "portrait": "character.monk",
+      "about": {
+        "th": "พูดน้อย ฟังนาน ไม่เคยรีบ",
+        "en": "Speaks little, listens long, is never in a hurry"
+      },
+      "secret": {
+        "th": "รู้ว่าใครตื่นเพราะเสียงระฆัง",
+        "en": "Knows who has been woken by that bell"
+      }
+    },
+    {
+      "id": "bew",
+      "name": {
+        "th": "บิว",
+        "en": "Bew"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "ปีหนึ่ง มีรอยหมอนที่แก้ม ปฏิเสธทุกอย่างอย่างสุภาพ",
+        "en": "A fresher with a pillow mark on his cheek. Denies everything, politely"
+      },
+      "secret": {
+        "th": "หอใหม่ของเขาลมดีมาก",
+        "en": "His new place has a lovely breeze"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "truth",
+      "label": {
+        "th": "ใกล้ความจริง",
+        "en": "Nearer the truth"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่อยอมบอกว่าอะไรจริง อะไรแต่ง",
+        "en": "Rises when you own up to what is true and what is not"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "interview",
+      "name": {
+        "th": "ชั้นสิบสอง",
+        "en": "The twelfth floor"
+      },
+      "backdrop": "backdrop.job-interview",
+      "lines": [
+        {
+          "say": {
+            "th": "จุดเริ่มต้น: ห้องสัมภาษณ์ทุน จุดหมาย: ทุนเต็มจำนวน สภาพการจราจร: คุณเหงื่อออก",
+            "en": "Start: the scholarship interview. Destination: a full scholarship. Traffic conditions: you are sweating."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "correct",
+                "power": "soft"
+              }
+            ],
+            "ms": 5200,
+            "card": {
+              "th": "เหลืออีก 42 กม.",
+              "en": "42 km to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จิตอาสาสองร้อยชั่วโมง ที่วัดท้ายทุ่ง... ดีเลยครับ ไวยาวัจกรวัดนั้นคือลุงผมเอง",
+            "en": "Two hundred volunteer hours, at the temple of Thai Thung... Splendid. The steward there is my uncle."
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรวจพบสิ่งกีดขวางด้านหน้า",
+            "en": "Obstruction ahead."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "ms": 2600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากเก้าอี้รอสัมภาษณ์) ขออนุญาตเสริมนะคะ เวลาในใบรับรองคือ สามทุ่มถึงตีห้าค่ะ",
+            "en": "(from the waiting chairs) If I may add something. The certificate says nine at night until five in the morning."
+          },
+          "who": "jae-praewa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น่าสนใจครับ (ยิ้มก่อน แล้วค่อยถาม) วัดตอนนั้นมีงานอะไรให้ทำครับ",
+            "en": "How interesting. (first the smile, then the question) What is there to do at a temple at that time of night?"
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาของเขาจ่ออยู่บนกระดาษ กุญแจรถวางอยู่ข้างๆ",
+          "en": "His pen is on the paper. His car keys are lying beside it."
+        },
+        "options": [
+          {
+            "id": "bell",
+            "label": {
+              "th": "ตีระฆังตอนตีห้า ทุกเช้า",
+              "en": "I rang the bell. At five, every morning"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ดีเลยครับ ผมอยากฟัง (หยิบกุญแจ) งั้นไปดูกัน",
+                "en": "Splendid. I’d like to hear that. (picks up the keys) Let’s go and see."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dogs",
+            "label": {
+              "th": "ดูแลหมาวัด สิบเจ็ดตัว",
+              "en": "I looked after the temple dogs. Seventeen of them"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ดีเลยครับ จะได้เจอครบทุกตัว (หยิบกุญแจ) งั้นไปดูกัน",
+                "en": "Splendid. We’ll meet them all. (picks up the keys) Let’s go and see."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "guard",
+            "label": {
+              "th": "เฝ้าศาลา",
+              "en": "I guarded the hall"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "...เฝ้าศาลา (ปากกาหยุดไปหนึ่งวินาที แล้วหยิบกุญแจ) งั้นไปดูกันครับ",
+                "en": "...The hall. (for one second his pen stops. He picks up the keys) Let’s go and see."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "ajarn-kawin",
+          "believed": {
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ฟังดูดีมากครับ ข้อมูลที่ดีที่สุด คือข้อมูลที่ขับรถไปดูได้",
+                "en": "That sounds excellent. And the best evidence is evidence you can drive to."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ผมจดไว้ว่า \"ฟังดูดี\" ในเครื่องหมายคำพูดครับ งั้นไปดูกัน",
+                "en": "I’ve written “sounds good”, in inverted commas. Let’s go and see."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cert",
+          "asset": "prop.contract",
+          "name": {
+            "th": "ใบรับรองของคุณ",
+            "en": "Your certificate"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "25 คืน คืนละ 8 ชั่วโมง รวม 200 ลงชื่อ นายหวัง ช่อง \"ลักษณะงาน\" มีรอยลบอยู่หลายรอบ สุดท้ายเขียนไว้คำเดียวว่า \"อยู่\"",
+            "en": "25 nights of 8 hours. Total: 200. Signed: Wang. Under “nature of work” something has been rubbed out again and again. In the end he has written: “Being here.”"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "name": {
+        "th": "รถอายุยี่สิบสองปี",
+        "en": "A car of twenty-two"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "อีกหนึ่งร้อยเมตร เลี้ยวขวา",
+            "en": "In one hundred metres, turn right."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ],
+            "ms": 2800,
+            "card": {
+              "th": "เหลืออีก 42 กม.",
+              "en": "42 km to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลี้ยวซ้าย โดยไม่มองจอ) ขวามันอ้อมครับ",
+            "en": "(turns left, without a look at the screen) Right is the long way round."
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กำลังคำนวณเส้นทางใหม่",
+            "en": "Recalculating."
+          },
+          "stage": {
+            "ms": 2000,
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตมาด้วยนะคะ แล้วก็ขออนุญาตนั่งหน้า ดิฉันเมารถค่ะ",
+            "en": "If I may, I’ll come too. And if I may, I’ll sit in front. I get car-sick."
+          },
+          "who": "jae-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาทำไมน่ะ",
+            "en": "Why are YOU coming?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "มาให้กำลังใจค่ะ (เปิดสมุดจด)",
+            "en": "To support you. (opens a notebook)"
+          },
+          "who": "jae-praewa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างหน้ามีทางแยก กวินชะลอรถ เขาให้คุณเลือก",
+          "en": "There is a fork ahead. Dr Kawin slows down. He lets you choose."
+        },
+        "options": [
+          {
+            "id": "coffee-road",
+            "label": {
+              "th": "ทางหลวง ข้างทางมีร้านกาแฟ",
+              "en": "The main road. There’s a coffee place"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "เส้นทางเร็วที่สุด เวลาถึงโดยประมาณ: เร็วเกินไป",
+                "en": "This is the fastest route. Estimated time of arrival: too soon."
+              }
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "canal-road",
+            "label": {
+              "th": "ถนนเก่าเลียบคลอง ช้าหน่อยแต่สวย",
+              "en": "The old canal road. It’s slow, but it’s pretty"
+            },
+            "next": "market",
+            "reply": {
+              "say": {
+                "th": "...ไม่ค่อยมีใครรู้จักเส้นนี้นะครับ",
+                "en": "...Not many people know that road."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tummy",
+            "label": {
+              "th": "(กุมท้อง) สงสัยจะไปไม่ไหว",
+              "en": "(clutch your stomach) I don’t think I can make it"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "ขออนุญาตเสริมนะคะ เมื่อกี้ยังกุมหัวอยู่เลย",
+                "en": "If I may add something. A minute ago it was your head."
+              },
+              "who": "jae-praewa",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "trunk",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กระเป๋าท้ายรถอาจารย์",
+            "en": "The case in the boot of his car"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เสื่อหนึ่งผืน หมอนใบเล็ก ยากันยุงสามกล่อง ทุกอย่างเก่า แต่สะอาด ป้ายเขียนว่า \"เผื่อไว้\"",
+            "en": "A mat, a small pillow, and three boxes of mosquito coils. It is all old, and all clean. The label says: “Just in case.”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": {
+        "th": "เมฆก้อนเดียวกัน",
+        "en": "The same cloud"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "แวะพัก อาจารย์กวินไปสั่งกาแฟ คุณมีเวลาหกนาทีกับคู่แข่ง",
+            "en": "Rest stop. Dr Kawin is ordering coffee. You have six minutes alone with your rival."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4400,
+            "card": {
+              "th": "เหลืออีก 31 กม.",
+              "en": "31 km to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดแฟ้ม) สามร้อยยี่สิบชั่วโมงค่ะ มีรูปครบทุกงาน ปลูกป่า ทาสีโรงเรียน กวาดลานวัด",
+            "en": "(opens her folder) Three hundred and twenty hours. With a picture of everything. Planting trees, painting a school, sweeping a temple."
+          },
+          "who": "jae-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมเมฆก้อนเดียวกันทุกรูปเลย",
+            "en": "Why is it the same cloud in all of them?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ขออนุญาตไม่เสริมนะคะ",
+            "en": "...I have nothing to add."
+          },
+          "who": "jae-praewa",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณแม่จ้างช่างภาพมาวันเดียวค่ะ เปลี่ยนเสื้อสิบสองชุด (เสียงเบาลง) ไม้กวาดนี่... มันหนักไหมคะ ของจริงน่ะ",
+            "en": "My mother hired a photographer for one day. I changed clothes twelve times. (more quietly) A broom... Is it heavy? A real one?"
+          },
+          "who": "jae-praewa",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยื่นช็อกโกแลตให้ครึ่งแท่ง เป็นครั้งแรกที่เธอไม่ได้ขออนุญาต",
+          "en": "She offers you half of her chocolate. It is the first thing she has done without saying “if I may”."
+        },
+        "options": [
+          {
+            "id": "light-broom",
+            "label": {
+              "th": "ไม่หนัก แต่ใบไม้มันตกลงมาอีก",
+              "en": "It’s light. But the leaves keep coming down again"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "...แล้วเขากวาดกันทำไมคะ (จดจริงๆ)",
+                "en": "...Then why do people do it? (she really is writing it down)"
+              },
+              "who": "jae-praewa",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "deal",
+            "label": {
+              "th": "เรื่องเมฆ เราจะไม่พูดก็แล้วกัน",
+              "en": "I won’t say anything about the cloud"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "งั้นเรื่องสามทุ่มถึงตีห้า ดิฉันก็ลืมไปแล้วค่ะ",
+                "en": "Then I have forgotten all about nine till five."
+              },
+              "who": "jae-praewa",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mum-pick",
+            "label": {
+              "th": "แล้วแพรวาอยากได้ทุนนี้เองหรือเปล่า",
+              "en": "Do you want this scholarship yourself?"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "(อ้าปาก แล้วปิด) ...ไม่เคยมีใครถามข้อนี้ค่ะ",
+                "en": "(opens her mouth, and shuts it) ...Nobody’s asked me that one."
+              },
+              "who": "jae-praewa",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cloud",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปที่แพรวาภูมิใจที่สุด",
+            "en": "The picture Praewa is proudest of"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เธอถือไม้กวาดอยู่กลางลานวัด ยิ้มสวยมาก ถือกลับหัว",
+            "en": "She is standing in a temple yard with a beautiful smile, and a broom. The broom is upside down."
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "name": {
+        "th": "ลูกชิ้นสิบเจ็ดไม้",
+        "en": "Seventeen sticks of meatballs"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณอยู่บนเส้นทางที่ช้าที่สุด กลิ่นลูกชิ้นปิ้ง อีกห้าเมตรทางขวา",
+            "en": "You are on the slowest route. Grilled meatballs, in five metres, on your right."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              },
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4400,
+            "card": {
+              "th": "เหลืออีก 31 กม.",
+              "en": "31 km to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเจ็ดไม้ครับ... หมาวัดมีสิบเจ็ดตัวใช่ไหมครับ",
+            "en": "Seventeen sticks, please... There are seventeen dogs, aren’t there?"
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากกาพร้อม) ชื่ออะไรบ้างคะ ขออนุญาตจดค่ะ",
+            "en": "(pen at the ready) And what are they called? If I may."
+          },
+          "who": "jae-praewa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณมองแผงขนม แล้วเริ่มตั้งชื่อ ขนมครก ทองหยิบ ถั่วแปบ ข้าวต้มมัด",
+            "en": "You look at the sweet stall, and begin to give names. Coconut. Sticky. Bean Cake. Banana Leaf."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วก็ตีห้า ตัวนั้นชื่อตีห้า",
+            "en": "...And Five O’Clock. That one’s called Five O’Clock."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบหกชื่อแรกคุณเพิ่งคิดเมื่อกี้ ชื่อสุดท้ายไม่ใช่",
+            "en": "You made up the first sixteen just now. Not the last one."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4000
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กวินหยุดนับลูกชิ้น",
+          "en": "Dr Kawin has stopped counting meatballs."
+        },
+        "options": [
+          {
+            "id": "why-five",
+            "label": {
+              "th": "มันปลุกทุกคนตอนตีห้า ด้วยการนั่งทับ",
+              "en": "He wakes everybody at five. By sitting on them"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มนิดเดียว) ...ทับตรงไหนครับ",
+                "en": "(a very small smile) ...Where does he sit?"
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "eat-one",
+            "label": {
+              "th": "(กินลูกชิ้นไปหนึ่งลูก) เหลือสิบหกไม้ครึ่ง",
+              "en": "(eat a meatball) Sixteen and a half"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "ดิฉันจดไว้แล้วนะคะ ว่าถั่วแปบอดไปหนึ่งลูก",
+                "en": "I’ve made a note that Bean Cake is one short."
+              },
+              "who": "jae-praewa",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "check-list",
+            "label": {
+              "th": "แพรวาจดทำไม จะรับเลี้ยงเหรอ",
+              "en": "Why the notes, Praewa? Are you adopting them?"
+            },
+            "next": "field",
+            "reply": {
+              "say": {
+                "th": "แม่ไม่ให้เลี้ยงค่ะ (จดต่อ ช้าลง) ...ตีห้า ชื่อน่ารักดีนะคะ",
+                "en": "I’m not allowed a dog. (goes on writing, more slowly) ...Five O’Clock. That’s a lovely name."
+              },
+              "who": "jae-praewa",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "name": {
+        "th": "ยางแบน",
+        "en": "A flat tyre"
+      },
+      "backdrop": "backdrop.rice-field-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "หยุดรถ ยางหลังซ้ายแบน ไม่มีเส้นทางใหม่",
+            "en": "Stop. The left rear tyre is flat. No other route is available."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "boom",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 4200,
+            "card": {
+              "th": "เหลืออีก 18 กม.",
+              "en": "18 km to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตโทรหาคนขับรถที่บ้านนะคะ... ไม่มีสัญญาณค่ะ (นั่งลงบนแฟ้มสามนิ้ว)",
+            "en": "If I may ring our driver... No signal. (sits down on her three-inch folder)"
+          },
+          "who": "jae-praewa",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        },
+        {
+          "who": "jae-praewa",
+          "say": {
+            "th": "ในแบบฟอร์มยังเขียนสวยหรูว่า \"{lie}\" แต่เหลืออีกไม่กี่กิโลก็ถึงวัดท้ายทุ่งแล้วนะ!",
+            "en": "Your form claimed \"{lie}\", and we are only kilometres from the real temple now!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประธานกรรมการทุนพับแขนเสื้อ เปลี่ยนยางเสร็จในหกนาที เหมือนคนที่เคยไม่มีเงินจ้างใคร",
+            "en": "The chairman of the scholarship board rolls up his sleeves and changes the wheel in six minutes, like a man who once could not pay anybody to do it."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "left"
+              }
+            ],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ศาลา... ยุงเยอะไหมครับ",
+            "en": "That hall... Are there many mosquitoes?"
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงเสาต้นที่สามไม่ค่อยมี ลมมันเข้า",
+            "en": "Not by the third pillar. There’s a breeze."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ประแจหยุดหมุน หนึ่งวินาที",
+            "en": "For one second the spanner stops turning."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 3000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คนกวาดศาลา ไม่ค่อยรู้เรื่องลมนะครับ",
+            "en": "...People who sweep a hall don’t usually know about the breeze."
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาไม่ได้ยิ้มก่อนถาม เป็นครั้งแรก",
+          "en": "For the first time, he has not smiled first."
+        },
+        "options": [
+          {
+            "id": "sit-rest",
+            "label": {
+              "th": "ก็... นั่งพักตรงนั้นบ่อย",
+              "en": "Well... I used to sit there and rest"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "ครับ (ขันน็อตตัวเดิมซ้ำ) นั่งพัก แปดชั่วโมง",
+                "en": "I see. (tightens the same bolt again) A rest. Of eight hours."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "turned-left",
+            "label": {
+              "th": "แล้วอาจารย์รู้ได้ไง ว่าต้องเลี้ยวซ้าย",
+              "en": "And how did you know to turn left?"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(ขันแน่นไปนิดหนึ่ง) ...ก็ลุงผมอยู่วัดนั้นนี่ครับ",
+                "en": "(a little too tight) ...Well, my uncle lives there."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "merit-mozzie",
+            "label": {
+              "th": "ยุงวัดไม่กัดคนทำบุญ",
+              "en": "Temple mosquitoes don’t bite good people"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "(ตบแขนตัวเอง) ...ขออนุญาตไม่เห็นด้วยค่ะ",
+                "en": "(slaps her own arm) ...If I may, I disagree."
+              },
+              "who": "jae-praewa",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "ajarn-kawin",
+          "believed": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "...ขึ้นรถเถอะครับ เดี๋ยวลุงกินข้าวหมดหม้อ",
+                "en": "...Get in. Or my uncle will have eaten everything."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            }
+          },
+          "doubted": {
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "ดีเลยครับ อีกสิบแปดกิโล เราจะได้รู้กัน",
+                "en": "Splendid. In eighteen kilometres we shall know."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "หน้าวัด",
+        "en": "At the gate"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ถึงจุดหมายแล้ว จุดหมายอยู่ทางซ้ายมือ และกำลังวิ่งมา สิบเจ็ดตัว",
+            "en": "You have arrived. Your destination is on the left. It is running towards you. There are seventeen of it."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 5000,
+            "card": {
+              "th": "เหลืออีก 0 กม.",
+              "en": "0 km to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่บนกระโปรงรถ) ขออนุญาต... ขออนุญาตกรี๊ดนะคะ",
+            "en": "(standing on the bonnet) If I may... If I may, I shall scream."
+          },
+          "who": "jae-praewa",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมาเห่ากวิน เห่าแพรวา เห่ารถ แต่ไม่มีตัวไหนเห่าคุณ ตัวหนึ่งเดินมานั่งทับเท้าซ้ายของคุณ เหมือนกลับมาที่เดิม",
+            "en": "They bark at Dr Kawin, at Praewa and at the car. Not one of them barks at you. One comes over and sits down on your left foot, as if it had only been away for a minute."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 6400
+          }
+        },
+        {
+          "say": {
+            "th": "(เงื้อดาบทอง) ใครน่ะ! อ้อ... เด็กคนนี้ ลุงจำได้! เด็กที่... เอ้อ... เด็กที่อะไรนะ",
+            "en": "(raising a golden sword) Who’s there! Ah... This one! I remember this one! The one who... er... Who what, again?"
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "lung-wang",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงครับ เขาทำจิตอาสาที่นี่สองร้อยชั่วโมง ทำอะไรบ้างครับ",
+            "en": "Uncle, two hundred volunteer hours were done here. What was the work?"
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองคุณอยู่นานมาก) ...แล้วเขาบอกกวินไว้ว่าอะไรล่ะ",
+            "en": "(looks at you for a very long time) ...What did they TELL you it was?"
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ดาบเปลี่ยนมือหนึ่งที ลุงหวังกะพริบตาให้คุณข้างเดียว ไม่เนียนเลย",
+          "en": "He shifts the sword to his other hand and winks at you, not at all subtly."
+        },
+        "options": [
+          {
+            "id": "show-bell",
+            "label": {
+              "th": "ไปที่หอระฆังกัน เดี๋ยวทำให้ดู",
+              "en": "Come to the bell tower. I’ll show you"
+            },
+            "next": "bell-tower",
+            "reply": {
+              "say": {
+                "th": "ดีๆ ไปหอระฆัง! (โล่งใจเกินไป) ไกลศาลาดี!",
+                "en": "Yes, yes, the bell tower! (much too relieved) It’s nice and far from the hall!"
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "show-hall",
+            "label": {
+              "th": "ไปที่ศาลากัน เดี๋ยวกวาดให้ดู",
+              "en": "Come to the hall. I’ll show you how I sweep"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "ศาลา... ศาลาเพิ่งทาสี! (ไม่มีวัดไหนทาสีตอนทุ่มหนึ่ง)",
+                "en": "The hall... has just been painted! (nobody paints a temple at seven in the evening)"
+              },
+              "who": "lung-wang",
+              "pose": "shocked-rage"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "polish",
+            "label": {
+              "th": "(จับปลายดาบ ช่วยเขาขัด)",
+              "en": "(take the other end of the sword, and help him polish it)"
+            },
+            "next": "bell-tower",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) อย่าเพิ่งพาใครขึ้นศาลานะลูก มีคนนอนอยู่",
+                "en": "(whispering) Don’t take anybody up to the hall yet, child. Somebody’s asleep."
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bell-tower",
+      "name": {
+        "th": "หนึ่งทุ่มยี่สิบ",
+        "en": "Twenty past seven"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "โยมจะตีระฆังเช้า ตอนทุ่มยี่สิบหรือ",
+            "en": "You wish to ring the morning bell. At twenty past seven in the evening?"
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "luang-por",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "เลยจุดหมายมา 60 เมตร",
+              "en": "60 metres past your destination"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินชิดแสงไฟ) เขาตีทุกเช้าเลยครับหลวงพ่อ",
+            "en": "(keeping close to the light) They used to ring it every morning, Venerable Father."
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณไม่เคยตีมันเลยสักครั้ง คุณแค่เคยตื่นเพราะมัน ยี่สิบห้าเช้า",
+            "en": "You have never rung it in your life. You have only been woken by it. Twenty-five times."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหง่ง ช้าๆ สามที แล้วถี่ขึ้น แล้วเบาลง ไม่พลาดเลยสักจังหวะ",
+            "en": "Three slow strokes. Then faster. Then softer. You don’t miss a single beat."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "strong",
+                "at": 0.05
+              },
+              {
+                "id": "bell",
+                "at": 0.35
+              },
+              {
+                "id": "bell",
+                "at": 0.6
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.85
+              }
+            ],
+            "shots": ["rise"],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟทั้งหมู่บ้านติดขึ้นทีละหลัง ไก่ขัน มีคนถือขันข้าวออกมายืนรอหน้าวัด",
+            "en": "House by house the lights go on in the village. Cocks crow. At the gate people are standing with bowls of rice for the monks."
+          },
+          "stage": {
+            "music": "playful",
+            "shots": ["pull"],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตเสริมนะคะ... ริมรั้วมีคนแปรงฟันอยู่ค่ะ",
+            "en": "If I may add something... There’s a man by the fence, brushing his teeth."
+          },
+          "who": "jae-praewa",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.85
+              }
+            ],
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จังหวะถูกทุกอย่างเลย โยม... ผิดไปสิบชั่วโมง",
+            "en": "Every beat of it was right... It was only ten hours out."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลวงพ่อมองคุณ ไม่ได้ดุ แค่รอ",
+          "en": "The Abbot looks at you. He is not cross. He is only waiting."
+        },
+        "options": [
+          {
+            "id": "never-rang",
+            "label": {
+              "th": "หลวงพ่อ... จริงๆ ไม่เคยตีมันเลย",
+              "en": "Venerable Father... I’ve never rung it before"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "อาตมารู้ คนตีไม่จำจังหวะหรอก คนที่ตื่นเพราะมันต่างหากที่จำ",
+                "en": "I know. Those who ring it don’t remember how it goes. Those who are woken by it do."
+              },
+              "who": "luang-por",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dinner",
+            "label": {
+              "th": "ไหนๆ ก็ตื่นกันแล้ว กินข้าวเย็นกันเลยไหม",
+              "en": "As we’re all up, shall we have supper?"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "มีคนยกมือสามสิบคนค่ะ",
+                "en": "Thirty people have put their hands up."
+              },
+              "who": "jae-praewa",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bow-low",
+            "label": {
+              "th": "(ไหว้ทั้งหมู่บ้าน ทีละหลัง)",
+              "en": "(bow to the whole village, house by house)"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "ป้าคนหนึ่งตะโกนมาว่าไม่เป็นไร นาฬิกาแกก็เสีย",
+                "en": "An old lady shouts that it doesn’t matter. Her clock is broken, too."
+              }
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "บันไดขั้นที่สาม",
+        "en": "The third stair"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ศาลาอยู่ข้างหน้า บันไดเจ็ดขั้น",
+            "en": "The hall is straight ahead. There are seven stairs."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "shots": ["pan"],
+            "ms": 3000,
+            "card": {
+              "th": "เลยจุดหมายมา 30 เมตร",
+              "en": "30 metres past your destination"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เหยียบขั้นที่สาม เอี๊ยด) ขออนุญาตตกใจค่ะ",
+            "en": "(treads on the third stair. It shrieks) If I may, that gave me a fright."
+          },
+          "who": "jae-praewa",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กวินก้าวข้ามขั้นที่สามไป ไม่ได้มองด้วยซ้ำ คุณก็เหมือนกัน",
+            "en": "Dr Kawin has stepped over the third stair without so much as a glance. So have you."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โยมผู้หญิง... ปลายไม้กวาดอยู่ข้างล่าง",
+            "en": "Young lady... The brush goes at the bottom."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "luang-por",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ! (กลับด้าน) มิน่า ในรูปมันดูโล่งๆ",
+            "en": "Oh! (turns the broom over) No wonder it looked wrong in the picture."
+          },
+          "who": "jae-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนขวางประตู กางแขน) ศาลาไม่มีอะไรหรอก! ไม่มีใครเลย! ไม่มีใครนอนอยู่เลย!",
+            "en": "(blocking the door with both arms) There’s nothing in there! Nobody! There’s nobody asleep in there at all!"
+          },
+          "who": "lung-wang",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "lung-wang",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลวงพ่อมองลุงหวัง ลุงหวังมองดาบ",
+          "en": "The Abbot looks at Uncle Wang. Uncle Wang looks at his sword."
+        },
+        "options": [
+          {
+            "id": "step-in-front",
+            "label": {
+              "th": "ลุง... ให้เราเข้าไปก่อนคนเดียว",
+              "en": "Uncle... Let me go in first, by myself"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "(ลดแขนลง) ...เบาๆ นะลูก เขาเพิ่งหลับ",
+                "en": "(lowers his arms) ...Quietly, child. He’s only just dropped off."
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "praewa-sweep",
+            "label": {
+              "th": "แพรวา กวาดลานรอก่อนไหม ของจริงเลย",
+              "en": "Praewa, want to do the yard? For real?"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "(กำไม้กวาดแน่น เหมือนได้ของขวัญ) ...ได้เหรอคะ",
+                "en": "(holds the broom tight, like a present) ...May I?"
+              },
+              "who": "jae-praewa",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ghosts",
+            "label": {
+              "th": "หรือว่าจะมีผี",
+              "en": "Maybe it’s haunted"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "(เข้าไปยืนข้างหลังหลวงพ่อ) ...ไม่ได้กลัวครับ ผมแค่ยืนตรงนี้",
+                "en": "(moves behind the Abbot) ...I’m not afraid. I just like it here."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pillar",
+      "name": {
+        "th": "เสาต้นที่สาม",
+        "en": "The third pillar"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างเสาต้นที่สามมีมุ้งกางอยู่ มุ้งขยับ",
+            "en": "By the third pillar hangs a mosquito net. It moves."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 3800,
+            "card": {
+              "th": "21:00 น.",
+              "en": "21:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกพรวด คว้าไม้กวาด) ผมเฝ้าศาลาครับ! จิตอาสาครับ!",
+            "en": "(leaps up and grabs a broom) I’m guarding the hall! I’m a volunteer!"
+          },
+          "who": "bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            },
+            "moves": [
+              {
+                "who": "bew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 40,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.25,
+                    "x": 0,
+                    "y": -6,
+                    "size": 106
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รอยหมอนอยู่บนแก้มเขา เต็มข้าง",
+            "en": "All down one cheek is the print of a pillow."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 3000
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตเสริมนะคะ เวลานี้มันสามทุ่ม... (มองมุ้ง มองหมอน มองคุณ แล้วปิดสมุดจด)",
+            "en": "If I may add something, it’s nine o’clock at... (looks at the net, at the pillow, at you, and shuts her notebook)"
+          },
+          "who": "jae-praewa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่เสริมแล้วค่ะ",
+            "en": "...No. I’ve nothing to add."
+          },
+          "who": "jae-praewa",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กวิน เด็กคนนี้... เด็กที่... (คราวนี้เขาไม่ได้ลืม) เขามาช่วยวัด",
+            "en": "Kawin, this one... This is the one who... (this time he has not forgotten) He helps us."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "lung-wang",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กวินไม่ถามอะไรเลย เขานั่งยองๆ ลงข้างมุ้ง แล้วจุดยากันยุงขดใหม่ เพราะขดเก่าหมดแล้ว",
+            "en": "Dr Kawin asks nothing. He squats down by the net and lights a new mosquito coil, because the old one has burnt out."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บิวยังถือไม้กวาดท่าเตรียมรบ ไม้กวาดสั่นนิดๆ",
+          "en": "Bew is still holding the broom like a weapon. It is shaking slightly."
+        },
+        "options": [
+          {
+            "id": "good-pillar",
+            "label": {
+              "th": "เสาต้นที่สาม เลือกเก่งนะ",
+              "en": "The third pillar. You chose well"
+            },
+            "next": "first-night",
+            "reply": {
+              "say": {
+                "th": "...รู้ได้ไงครับ",
+                "en": "...How do you know?"
+              },
+              "who": "bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "eaten",
+            "label": {
+              "th": "กินข้าวหรือยัง",
+              "en": "Have you eaten?"
+            },
+            "next": "first-night",
+            "reply": {
+              "say": {
+                "th": "กินแล้วครับ (ท้องร้อง) ...กินเมื่อวานครับ",
+                "en": "Yes, thank you. (his stomach answers) ...Yesterday."
+              },
+              "who": "bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fix-net",
+            "label": {
+              "th": "(ผูกมุ้งมุมที่หลุดให้ เงียบๆ)",
+              "en": "(tie up the corner of the net that has come down, and say nothing)"
+            },
+            "next": "first-night",
+            "reply": {
+              "say": {
+                "th": "ผมไม่ได้นอนนะครับ... (ช่วยจับอีกมุม) ผมเฝ้า",
+                "en": "I wasn’t sleeping, you know... (holds the other corner for you) I was guarding."
+              },
+              "who": "bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "bew",
+          "believed": {
+            "next": "first-night",
+            "reply": {
+              "say": {
+                "th": "(วางไม้กวาดลง) ...พี่ก็เคยเฝ้าเหรอครับ",
+                "en": "(puts down the broom) ...Did you use to guard it, too?"
+              },
+              "who": "bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            }
+          },
+          "doubted": {
+            "next": "first-night",
+            "reply": {
+              "say": {
+                "th": "ผมสบายดีครับ บอกแม่ไปแล้ว ว่าหอใหม่ลมดีมาก",
+                "en": "I’m fine, thank you. I’ve told Mum: the new place has a lovely breeze."
+              },
+              "who": "bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cupboard",
+          "asset": "prop.wardrobe",
+          "name": {
+            "th": "ตู้เก็บไม้กวาด",
+            "en": "The broom cupboard"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 15,
+          "note": {
+            "th": "ไม้กวาดสิบเอ็ดด้าม ทุกด้ามมีตัวอักษรเผาไว้ตัวเดียว ของคุณอยู่ริมขวาสุด ด้ามที่เก่าที่สุดดำจนเกือบอ่านไม่ออก มันคือตัว \"ก\"",
+            "en": "Eleven brooms. Each has one letter burnt into the handle. Yours is on the far right. The oldest is so black that you can hardly read it. It is a K."
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "first-night",
+      "name": {
+        "th": "ขาดคนพอดี",
+        "en": "Just the person"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ้าของหอเปลี่ยนกุญแจ คุณบอกแม่ว่าย้ายไปหอใหม่แล้ว ลมดีมาก",
+            "en": "The landlord has changed the lock. You have told your mother that you’ve moved. The new place has a lovely breeze."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "rain",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5000,
+            "card": {
+              "th": "แปดเดือนก่อน",
+              "en": "Eight months ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณนั่งอยู่ที่ศาลา บอกลุงคนหนึ่งว่ารอรถเมล์ รถเที่ยวสุดท้ายออกไปตั้งแต่สองทุ่ม",
+            "en": "You are sitting in the temple hall. You tell an old man that you’re waiting for the bus. The last one left at eight."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "(มองนาฬิกา มองกระเป๋าใบใหญ่ของคุณ) ...เอ้อ วัดกำลังขาดคนเฝ้าศาลาพอดีเลย",
+            "en": "(looks at his watch, and at your very large bag) ...Now, there’s a thing. We’re just short of somebody to guard the hall."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "lung-wang",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เฝ้าอะไรเหรอ",
+            "en": "Guard it against what?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "เฝ้าไม่ให้มันว่าง",
+            "en": "Against being empty."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาให้ไม้กวาดมาหนึ่งด้าม ตอนเช้าที่ด้ามมีตัวอักษรเผาไว้หนึ่งตัว เขาบอกว่าเขาจำชื่อคนไม่เก่ง",
+            "en": "He gave you a broom. In the morning there was a letter burnt into the handle. He was no good at names, he said."
+          },
+          "stage": {
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบห้าคืน คืนละแปดชั่วโมง ตื่นมาทุกเช้า ศาลาก็กวาดเสร็จแล้วทุกที",
+            "en": "Twenty-five nights, eight hours each. And every morning, when you woke, somebody had already swept the hall."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "sword"
+      }
+    },
+    {
+      "id": "sword",
+      "name": {
+        "th": "ดาบพลาสติก",
+        "en": "A plastic sword"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงไม่ได้ขี้ลืมหรอก... มีคนมาตามหาเด็กพวกนี้บ่อย เจ้าหนี้บ้าง ใครบ้าง ลุงก็ลืมไว้ก่อน ลืมจนติด",
+            "en": "My memory’s all right, you know... People come asking after these children. They’re owed money, or they’re worse. So I forget. I’ve got into the habit."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "lung-wang",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "22:00 น.",
+              "en": "22:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วใบรับรองนั่นล่ะ",
+            "en": "And the certificate?"
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "ช่องลักษณะงาน ลุงเขียนแล้วลบอยู่ทั้งคืน... สุดท้ายก็เขียนตามจริงนั่นแหละ",
+            "en": "“Nature of work.” I wrote and rubbed out all night long... In the end I put down what was true."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ถ้าเขาว่าลุงรับรองเท็จ กรรมการวัดเขาจะให้ล็อกศาลาตอนกลางคืน แล้วเจ้าหนูนั่น...",
+            "en": "But if they say it’s false, the committee will have the hall locked at night. And then that boy..."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุง แล้วเราควรพูดว่าอะไร",
+            "en": "Uncle, what should I say?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขัดดาบต่อ) ไม่รู้สิลูก... ลุงลืม",
+            "en": "(goes on polishing) I couldn’t tell you, child... I forget."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในศาลา มีคนเปิดแฟ้มรอคุณอยู่",
+          "en": "In the hall somebody has opened a folder, and is waiting for you."
+        },
+        "options": [
+          {
+            "id": "how-many",
+            "label": {
+              "th": "มีมาแล้วกี่คน ลุง",
+              "en": "How many of us have there been?"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "สิบเอ็ดด้าม... ด้ามแรกนี่ยี่สิบปีแล้ว คิดเลขเก่ง แต่กลัวผี ฉี่ต้องปลุกลุงไปเป็นเพื่อน",
+                "en": "Eleven brooms... The first was twenty years ago. Good at sums. Afraid of ghosts. I had to go with him to the toilet."
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "real-sword",
+            "label": {
+              "th": "ดาบนี่ของจริงหรือเปล่า",
+              "en": "Is that sword real?"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "พลาสติก... แต่คนถือเขาไม่รู้ ลุงไม่ได้บอก",
+                "en": "Plastic... But whoever carries it doesn’t know. I’ve never told them."
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thank-uncle",
+            "label": {
+              "th": "(ยื่นมือไปจับด้ามดาบ ช่วยขัดด้านที่เขามองไม่ถนัด)",
+              "en": "(take the sword, and polish the side that he can’t see well)"
+            },
+            "next": "question",
+            "reply": {
+              "say": {
+                "th": "...เด็กที่กินข้าวต้มสามชาม นี่ลุงไม่ได้ลืมนะ",
+                "en": "...The one who ate three bowls of rice soup. I never forgot that."
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sword-hilt",
+          "asset": "prop.sword",
+          "name": {
+            "th": "ใต้ด้ามดาบ",
+            "en": "Under the hilt"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลูบดูแล้วเป็นรอยขรุขระ มีชื่อเต็มสิบเอ็ดชื่อ สิบเอ็ดลายมือ ขูดไว้ให้คนที่บอกว่าจำชื่อใครไม่ได้",
+            "en": "It’s rough under your thumb. Eleven full names in eleven hands, scratched there for a man who says he can’t remember any"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "name": {
+        "th": "ข้อสุดท้าย",
+        "en": "The last question"
+      },
+      "backdrop": "backdrop.thai-wooden-house",
+      "lines": [
+        {
+          "say": {
+            "th": "เรายังสัมภาษณ์กันไม่จบครับ เหลืออีกข้อเดียว",
+            "en": "We haven’t finished your interview. There is one question left."
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "ajarn-kawin",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "22:30 น.",
+              "en": "22:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตออกไปรอข้างนอกนะคะ (ออกไปยืนหลังประตู เห็นรองเท้าอยู่)",
+            "en": "If I may, I’ll wait outside. (goes and stands behind the door. Her shoes are showing)"
+          },
+          "who": "jae-praewa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่องลักษณะงาน ลุงผมเขียนไว้คำเดียว... \"อยู่\"",
+            "en": "Under “nature of work” my uncle has put just two words... “Being here.”"
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หมายความว่าอะไรครับ",
+            "en": "...What does it mean?"
+          },
+          "who": "ajarn-kawin",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกศูนย์เมตร",
+            "en": "In zero metres."
+          },
+          "stage": {
+            "ms": 2400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หลังเสาต้นที่สามเงียบมาก เงียบแบบคนที่แกล้งหลับ",
+          "en": "It is very quiet behind the third pillar. It is the quiet of somebody who is pretending to be asleep."
+        },
+        "options": [
+          {
+            "id": "say-slept",
+            "label": {
+              "th": "หมายความว่านอน ยี่สิบห้าคืน ตอนนั้นไม่มีที่ไป",
+              "en": "It means I slept. Twenty-five nights. I had nowhere to go"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(วางปากกาลง ไม่ได้จด) ...ลมดีไหมครับ",
+                "en": "(puts down his pen. He has not written anything) ...Was there a breeze?"
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-hall",
+            "label": {
+              "th": "อย่าให้ทุนเรา ให้ศาลาเถอะ มันยังมีคนเฝ้าอยู่",
+              "en": "Don’t give it to me. Give it to the hall. It still has a guard"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(มองไปที่มุ้ง) ...เงื่อนไขทุนไม่มีข้อไหนห้ามไว้ครับ ผมเป็นคนร่างเอง",
+                "en": "(looks at the net) ...There’s nothing in the rules against it. I drafted them."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "say-cert",
+            "label": {
+              "th": "กวาด ตีระฆัง เลี้ยงหมา ครบตามใบรับรองทุกชั่วโมง",
+              "en": "Sweeping, bells, dogs. It’s all in the certificate. Every hour of it"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...ครับ ตามใบรับรอง (เขียนช้าๆ เขาไม่ได้ยิ้ม ทั้งก่อนและหลัง)",
+                "en": "...I see. As certified. (writes it down slowly. He does not smile, before or after)"
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-k",
+            "label": {
+              "th": "อาจารย์... ไม้กวาดด้ามที่เก่าที่สุด มันเป็นตัว ก",
+              "en": "Dr Kawin... The oldest broom has a K on it"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนาน แล้วถอดแว่น) ...สี่สิบเอ็ดคืนครับ",
+                "en": "(does not move for a long time, and then takes off his glasses) ...Forty-one nights."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "change": {
+              "truth": 3
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "truth",
+                  "min": 6
+                }
+              ],
+              "picked": [],
+              "found": ["cupboard"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "ตีห้าจริงๆ",
+        "en": "Five o’clock, this time"
+      },
+      "backdrop": "backdrop.temple-courtyard",
+      "lines": [
+        {
+          "say": {
+            "th": "เหง่ง... คราวนี้ตีห้าจริงๆ เมื่อคืนไม่มีใครกลับบ้าน ยางอะไหล่ก็แบน",
+            "en": "The bell. This time it really is five. Nobody went home last night. The spare tyre was flat, too."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "dawn",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "bell",
+                "at": 0.05
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5000,
+            "card": {
+              "th": "05:00 น.",
+              "en": "05:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือไม้กวาดถูกด้าน) หลวงพ่อคะ กวาดเสร็จแล้ว... มันตกลงมาอีกค่ะ",
+            "en": "(with the broom the right way up) Venerable Father, I’ve finished... They’re coming down again."
+          },
+          "who": "jae-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "jae-praewa",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันก็ตกของมันทุกวัน โยม",
+            "en": "They come down every day."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "luang-por",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเรากวาดกันทำไมคะ",
+            "en": "Then why do we sweep?"
+          },
+          "who": "jae-praewa",
+          "pose": "neutral"
+        },
+        {
+          "say": {
+            "th": "คนที่ตื่นมาจะได้รู้ ว่ามีใครตื่นก่อนเขา",
+            "en": "So that whoever wakes up will know that somebody was up before them."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long",
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งมา ผมชี้ไปข้างเดียว) ผมเฝ้าทั้งคืนเลยครับ!",
+            "en": "(running up, with all his hair pointing one way) I was on guard ALL night!"
+          },
+          "who": "bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "bew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กวินถือกุญแจรถ เจ้าตีห้านั่งทับเท้าคุณอยู่ แดดแรกเพิ่งขึ้นถึงศาลา",
+          "en": "Dr Kawin has his car keys. Five O’Clock is sitting on your foot. The first sun has reached the hall."
+        },
+        "options": [
+          {
+            "id": "call-mum",
+            "label": {
+              "th": "ก่อนกลับ ขอโทรหาแม่แป๊บนึง",
+              "en": "Before we go, I’d like to ring my mother"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องรีบครับ เรามีเวลาตั้งสี่สิบสองกิโล",
+                "en": "Take your time. We have forty-two kilometres."
+              },
+              "who": "ajarn-kawin",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "right-corner",
+            "label": {
+              "th": "แพรวา มุมขวายังไม่ได้กวาด",
+              "en": "Praewa, you’ve missed the right-hand corner"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขออนุญาต... อยู่ต่ออีกวันได้ไหมคะ",
+                "en": "If I may... May I stay another day?"
+              },
+              "who": "jae-praewa",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dog-car",
+            "label": {
+              "th": "(เปิดประตูรถ) ใครจะกลับบ้าง... ตีห้า ลงมา",
+              "en": "(open the car door) Who’s coming?... Five O’Clock, get down"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "มันไม่ลงหรอก เด็กที่... หมาที่... เอ้อ ให้มันไปเถอะ",
+                "en": "He won’t. He’s the one who... the dog who... er, let him go with you."
+              },
+              "who": "lung-wang",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "lung-wang",
+    "backdrop": "backdrop.temple-night"
+  },
+  "endings": [
+    {
+      "id": "letter-k",
+      "title": {
+        "th": "เด็กที่กลัวผี",
+        "en": "The One Who Was Afraid of Ghosts"
+      },
+      "text": {
+        "th": "เขาเดินไปที่ตู้ หยิบไม้กวาดด้ามที่เก่าที่สุดออกมา โดยไม่ต้องหา ในเว็บไซต์มหาวิทยาลัยเขียนว่า \"เติบโตในครอบครัวนักวิชาการ\" คืนนั้นเขาแก้บรรทัดนั้นจากมือถือ นอนอยู่ข้างเสาต้นที่สาม บิวขยับหมอนให้ครึ่งใบ",
+        "en": "He goes to the cupboard, and takes out the oldest broom without having to look for it. On the university’s website it says: “Comes from a family of academics.” That night he corrects the line on his phone, lying by the third pillar. Bew moves over, and gives him half the pillow."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "กวินน่ะเหรอ... จำได้สิ ลุงไม่เคยลืมสักคน (ยื่นไฟฉาย) ปวดฉี่ก็ปลุกนะ",
+            "en": "Kawin?... Of course I remember. I’ve never forgotten one of you. (hands him a torch) Wake me, if you need to go."
+          },
+          "who": "lung-wang",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["say-k"]
+      },
+      "backdrop": "backdrop.temple-night"
+    },
+    {
+      "id": "five-oclock",
+      "title": {
+        "th": "กรรมการสี่ขา",
+        "en": "A Member of the Board"
+      },
+      "text": {
+        "th": "ตีห้าไม่ยอมลงจากรถ ปีต่อมามันมีเก้าอี้ในห้องสัมภาษณ์ทุน ป้ายชื่อเขียนว่า \"กรรมการ\" มันเห่าผู้สมัครทุกคนที่มีแฟ้มหนา แต่บางคนเข้ามามือเปล่า มันจะเดินไปนั่งทับเท้าซ้าย กวินไม่เคยถามคนพวกนั้นต่อ เขาเซ็นเลย",
+        "en": "Five O’Clock won’t get out of the car. A year later he has his own chair at the interviews, and a name-plate: “Board Member”. He barks at every candidate with a thick folder. But now and then somebody comes in with nothing at all, and he goes and sits on their left foot. Dr Kawin asks those no more questions. He signs."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออนุญาตเสริมนะคะ... ท่านกรรมการหลับค่ะ",
+            "en": "If I may add something... The honourable member is asleep."
+          },
+          "who": "jae-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["dog-car"]
+      },
+      "backdrop": "backdrop.job-interview"
+    },
+    {
+      "id": "real-hours",
+      "title": {
+        "th": "ชั่วโมงที่หนึ่ง",
+        "en": "Hour One"
+      },
+      "text": {
+        "th": "แพรวาทิ้งแฟ้มสามนิ้วไว้ให้วัดใช้หนุนประตู เธอโทรบอกแม่ว่าขอถอนตัว แม่เงียบไปนาน แล้วถามว่าไม้กวาดมันหนักไหม สมุดเล่มใหม่ของเธอไม่มีรูปเลย มีแต่ตัวเลข ชั่วโมงที่หนึ่ง ชั่วโมงที่สอง กับชื่อหมาสิบเจ็ดตัวที่ถูกต้อง",
+        "en": "Praewa leaves her three-inch folder at the temple, where it makes a good door-stop. She rings her mother and says that she is withdrawing. A long silence. Then her mother asks whether brooms are heavy. In her new notebook there are no pictures, only figures: hour one, hour two. And seventeen dogs, by their right names."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "โยม... วันนี้กวาดแล้วสามรอบนะ",
+            "en": "Young lady... That is the third time today."
+          },
+          "who": "luang-por",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออนุญาตรอบที่สี่ค่ะ",
+            "en": "If I may, a fourth."
+          },
+          "who": "jae-praewa",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["right-corner"]
+      },
+      "backdrop": "backdrop.temple-courtyard"
+    },
+    {
+      "id": "nature-of-work",
+      "title": {
+        "th": "ลักษณะงาน: อยู่",
+        "en": "Nature of Work: Being Here"
+      },
+      "text": {
+        "th": "คุณได้ทุนเต็มจำนวน ในช่องจิตอาสา กวินไม่ได้แก้อะไรเลย ปล่อยไว้คำเดียวอย่างที่ลุงเขียน แบบฟอร์มปีหน้ามีคำถามเพิ่มมาหนึ่งข้อ อยู่ข้อแรก ก่อนเกรด ก่อนชื่อด้วยซ้ำ \"คืนนี้คุณมีที่นอนไหม\"",
+        "en": "You get the full scholarship. Dr Kawin changes nothing on your form. He leaves it just as the old man wrote it. On next year’s form there is a new question. It comes first, before the marks, even before the name: “Do you have somewhere to sleep tonight?”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(โทรศัพท์) แม่... ที่บอกว่าหอใหม่ลมดีน่ะ มันดีจริงๆ นะ เดี๋ยวพาไปดู",
+            "en": "(on the phone) Mum... You know I said the new place had a breeze? It really did. I’ll take you to see it."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["say-slept"]
+      },
+      "backdrop": "backdrop.temple-courtyard"
+    },
+    {
+      "id": "paid-guard",
+      "title": {
+        "th": "ตำแหน่งงานว่าง",
+        "en": "Situation Vacant"
+      },
+      "text": {
+        "th": "ทุนปีนั้นไม่ได้ให้นักศึกษา แต่ให้ศาลาหนึ่งหลัง มีเงินเดือน มีห้องน้ำใหม่ มีป้ายติดหน้าวัด \"รับคนเฝ้าศาลา สามทุ่มถึงตีห้า ไม่ต้องมีประสบการณ์ ไม่ถามเหตุผล\" ส่วนคุณได้งานใหม่ คนอ่านใบสมัคร ลมในห้องนั้นสู้ไม่ได้เลย",
+        "en": "That year the money goes not to a student but to a hall. There are wages, and a new bathroom, and a notice at the gate: “WANTED: somebody to guard the hall, 9 pm to 5 am. No experience needed. No questions asked.” You get a job as well: you read the applications. The breeze in that office is nothing like it."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ผม... เฝ้าศาลาครับ (ยื่นนามบัตร) จริงๆ ครับ คราวนี้",
+            "en": "I... guard the hall. (holds out a card) Really. I do now."
+          },
+          "who": "bew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["say-hall"]
+      },
+      "backdrop": "backdrop.thai-wooden-house"
+    },
+    {
+      "id": "as-certified",
+      "title": {
+        "th": "ตามใบรับรอง",
+        "en": "As Certified"
+      },
+      "text": {
+        "th": "คุณได้ทุนเต็มจำนวน รายงานเขียนว่า \"ศาลามีจิตอาสาดูแลเพียงพอแล้ว\" กรรมการวัดเลยติดประตูเหล็กให้ ปิดสามทุ่ม เปิดตีห้า เรียบร้อยดีมาก ทุกคืนมีหมาตัวหนึ่งนอนอยู่หน้าประตู หันหน้าออก เหมือนรอคนที่ตกรถเที่ยวสุดท้าย",
+        "en": "You get the full scholarship. The report says that the hall “has all the volunteers it needs”. So the committee puts in an iron gate. It shuts at nine and opens at five, and everything is very tidy. Every night a dog lies in front of it, facing the road, as if somebody might have missed the last bus."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่พบเส้นทาง",
+            "en": "No route found."
+          },
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["pull"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.temple-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ศาลา",
+        "en": "hall"
+      },
+      {
+        "th": "ระฆัง",
+        "en": "bell"
+      },
+      {
+        "th": "ไม้กวาด",
+        "en": "broom"
+      },
+      {
+        "th": "หมาวัด",
+        "en": "temple dogs"
+      },
+      {
+        "th": "ยุง",
+        "en": "mosquito"
+      },
+      {
+        "th": "ลมดี",
+        "en": "breeze"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกหก",
+        "en": "lied"
+      },
+      {
+        "th": "ไม่มีบ้าน",
+        "en": "homeless"
+      },
+      {
+        "th": "สงสาร",
+        "en": "pity"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "letter-k": {
+      "th": "ดูว่าใครไม่ต้องมองทาง แล้วเปิดตู้ที่ไม่มีใครเปิด",
+      "en": "Notice who doesn’t need to look where he’s going, and open the cupboard"
+    },
+    "five-oclock": {
+      "th": "มีคนหนึ่งที่จำคุณได้ตั้งแต่ประตูวัด",
+      "en": "Somebody knew you at the gate"
+    },
+    "real-hours": {
+      "th": "ให้คนที่มีรูปครบ ได้ทำจริงสักมุมหนึ่ง",
+      "en": "Let the one with all the pictures do one real corner"
+    },
+    "nature-of-work": {
+      "th": "ตอบข้อสุดท้ายตามจริง แล้วโทรหาคนที่คุณเคยบอกว่าลมดี",
+      "en": "Answer the last question truly. Then ring the one you told about the breeze"
+    },
+    "paid-guard": {
+      "th": "ขอให้คนที่ยังเฝ้าอยู่",
+      "en": "Ask on behalf of the one still on guard"
+    },
+    "as-certified": {
+      "th": "ตอบทุกข้อให้ตรงตามเอกสาร",
+      "en": "Give every answer exactly as certified"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-temple-fair-parent-summit",
+    "line": {
+      "th": "ลุงหวังโทรมา \"งานวัดคืนนี้มากันให้ครบแก๊งนะลูก พ่อแม่พวกเธอจองโต๊ะไว้แล้ว... ทุกคนเลย โต๊ะเดียวกัน\"",
+      "en": "Uncle Wang rings. “The temple fair’s tonight. Bring the whole gang! Your parents have booked a table already... All of them. The same table.”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "bew",
+      "ask": {
+        "th": "ก่อนขึ้นรถอาจารย์กวินไปวัดท้ายทุ่ง บอกใบ้หน่อย สองร้อยชั่วโมงนั่นทำอะไรบ้าง",
+        "en": "Before riding out with Ajarn Kawin—what did you claim for 200 temple hours?"
+      },
+      "ideas": [
+        {
+          "th": "กวาดลานวัดทุกเช้าไม่เคยขาด",
+          "en": "swept the courtyard every single morning"
+        },
+        {
+          "th": "ช่วยจัดตู้หนังสือห้องสมุดวัด",
+          "en": "organized the temple library shelves"
+        },
+        {
+          "th": "ช่วยทาสีรั้วศาลาจนครบทุกซี่",
+          "en": "repainted every picket on the pavilion fence"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

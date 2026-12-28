@@ -1,0 +1,2987 @@
+{
+  "title": {
+    "th": "พี่รหัสที่ไม่เคยส่งของ",
+    "en": "The Code Senior Who Sent Nothing"
+  },
+  "tagline": {
+    "th": "น้องรหัสตามหาพี่รหัสเทพที่ส่งของให้ห้าสิบเอ็ดชิ้น ปัญหาคือคุณไม่เคยส่งสักชิ้น",
+    "en": "Your junior hunts for the angel senior who sent fifty-one gifts. You sent zero"
+  },
+  "synopsis": {
+    "th": "คืนเปิดสายรหัส น้องภูผาถือกล่องของขวัญห้าสิบเอ็ดชิ้นเดินตามหาพี่รหัสในตำนาน ปัญหาคือรหัสบนป้ายชื่อคือรหัสคุณ แต่ทั้งปีคุณไม่เคยซื้อให้แม้แต่หมูปิ้งไม้เดียว",
+    "en": "On reveal night, freshman Phupha carries fifty-one gifts looking for his legendary senior. The code on his tag is yours. You never bought him a single pork skewer."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "nong-phupha",
+      "name": {
+        "th": "น้องภูผา น้องรหัส",
+        "en": "Phupha the Freshman"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "ปีหนึ่งถือสมุดจดของขวัญทุกชิ้น จำได้แม้แต่วันที่ฝนตกแล้วหมูปิ้งยังอุ่น",
+        "en": "First-year carrying a logbook of every gift. Remembers which rainy Tuesday the pork was still warm"
+      },
+      "secret": {
+        "th": "กลัวว่าพี่รหัสตัวจริงจะไม่เหมือนในหัว",
+        "en": "Afraid the real senior will not match the person he imagined"
+      }
+    },
+    {
+      "id": "ton-moopping",
+      "name": {
+        "th": "ต้น พ่อค้าหมูปิ้ง",
+        "en": "Ton the Grill Vendor"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "ขายหมูปิ้งหน้าคณะ จำลูกค้าได้จากจำนวนไม้กับความเกรียม",
+        "en": "Sells grilled pork by the faculty gate. Knows every student by stick count and char level"
+      },
+      "secret": {
+        "th": "เก็บกล่องที่ 52 ไว้ใต้ลังน้ำแข็งตามที่คนฝากสั่ง",
+        "en": "Keeps gift 52 under the ice chest as the real sender asked"
+      }
+    },
+    {
+      "id": "khaohom-line",
+      "name": {
+        "th": "ข้าวหอม สายรหัสเดียวกัน",
+        "en": "Khaohom of the Code Line"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "นั่งข้างภูผาทุกวิชา เงียบที่สุดในแถวหลัง วาดรูปเก่งแต่ไม่เคยยื่นให้ใครดู",
+        "en": "Sits beside Phupha in every lecture. Quietest in the back row, draws constantly, shows nobody"
+      },
+      "secret": {
+        "th": "เป็นคนส่งของขวัญทั้งห้าสิบเอ็ดชิ้นในชื่อรหัสของคุณ",
+        "en": "Sent all fifty-one gifts under your code number"
+      }
+    },
+    {
+      "id": "class-rep-joke",
+      "name": {
+        "th": "โจ๊ก ฝ่ายกิจกรรม",
+        "en": "Joke from Activities"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "หัวหน้าห้องเก่าจากมัธยม ตอนนี้คุมไมค์เวทีเฟรชชี่ไนท์ และยังช่วยคุณกลบเกลื่อนเหมือนเดิม",
+        "en": "Your old class rep from high school. Runs the Freshy Night mic, still covering for you on reflex"
+      },
+      "secret": {
+        "th": "แอบรู้ว่ารายชื่อสายรหัสถูกแก้ปากกาแดงเมื่อต้นเทอม",
+        "en": "Noticed someone circled your code in red pen at term start"
+      }
+    },
+    {
+      "id": "desk-mate-nam",
+      "name": {
+        "th": "น้ำ เพื่อนส่งน้ำแข็ง",
+        "en": "Nam the Ice Runner"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "เพื่อนร่วมโต๊ะขี้เซาจากมัธยม ช่วยพ่อส่งน้ำแข็งตีห้า เลยเห็นใครแอบวางของหน้าตึกทุกเช้า",
+        "en": "Your sleepy high-school deskmate. Delivers ice at 5 AM and sees who drops parcels at dawn"
+      },
+      "secret": {
+        "th": "เป็นคนช่วยข้าวหอมวางกล่องตั้งแต่อาทิตย์ที่สอง",
+        "en": "Has helped Khaohom drop off boxes since week two"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "cover",
+      "label": {
+        "th": "เนียนพี่รหัส",
+        "en": "Senior cover"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อตอบเรื่องของขวัญได้ไม่หลุด",
+        "en": "Rises when you bluff past the gift details"
+      }
+    },
+    {
+      "id": "warmth",
+      "label": {
+        "th": "ตามหาคนส่งจริง",
+        "en": "Finding the sender"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อสืบหาคนที่แอบใจดีแทนคุณ",
+        "en": "Rises when you trace who was really kind"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "market-open",
+      "name": {
+        "th": "กล่องห้าสิบเอ็ดใบ",
+        "en": "Fifty-one boxes"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟตลาดนัดหลังเวทีเฟรชชี่เปิดสว่าง น้องปีหนึ่งคนหนึ่งอุ้มลังพลาสติกใหญ่กว่าตัวเดินตรงมาหาคุณ บนลังมีสติกเกอร์รหัส 67042 แปะเรียงกันห้าสิบเอ็ดดวง",
+            "en": "Lights blaze behind the Freshy stage. A freshman hugs a plastic crate wider than his shoulders straight toward you. Fifty-one stickers bearing code 67042 line its side."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "festival",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "หลังเวทีเฟรชชี่ไนท์ 19:10 น.",
+              "en": "Backstage, 7:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่รหัสครับ! ในที่สุดก็เจอ! ผมเก็บริบบิ้นไว้ครบทุกเส้นเลยครับ!",
+            "en": "Senior! Found you at last! I kept every single ribbon!"
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จับที่คาดผมแน่น หนวดข้างซ้ายสั่นนิดๆ) เดี๋ยวนะ... ห้าสิบเอ็ดชิ้นเลยเหรอ",
+            "en": "(grips headband; left antenna twitches) Hold on... fifty-one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหู ถือไมค์บังปาก) เล่นตามน้ำก่อนแก เดี๋ยวฉันหาให้ว่าใครแอบใช้รหัสแกส่งของ",
+            "en": "(whispers behind his mic) Play along for now. I’ll find out who used your code."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              },
+              {
+                "who": "nong-phupha",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถามก่อนเลยครับเพื่อความชัวร์ ของขวัญชิ้นแรกที่พี่วางหน้าล็อกเกอร์ผมคืออะไรครับ",
+            "en": "Quick test to be sure! What was the very first gift you left at my locker?"
+          },
+          "who": "nong-phupha",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["cuts"],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภูผาเปิดสมุดจดรอคำตอบ ริบบิ้นสีเขียวโผล่ออกมาจากกล่อง",
+          "en": "Phupha opens his logbook. A green ribbon pokes out of the crate."
+        },
+        "options": [
+          {
+            "id": "guess-pork",
+            "label": {
+              "th": "หมูปิ้งสี่ไม้ ข้าวเหนียวห่อหนึ่ง อุ่นๆ เลย",
+              "en": "Four pork skewers and sticky rice, still warm"
+            },
+            "next": "early-check",
+            "reply": {
+              "say": {
+                "th": "เกือบถูกครับ! อันนั้นชิ้นที่สาม ชิ้นแรกเป็นยางลบไข่ดาว แต่พี่จำข้าวเหนียวได้ก็เจ๋งแล้วครับ!",
+                "en": "Close! That was gift three. First was a fried-egg eraser, though remembering the rice counts!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "ask-hint",
+            "label": {
+              "th": "ลองเปิดสมุดหน้าแรกให้ดูสิ อยากรู้ว่าลายมือนั้นยังชัดไหม",
+              "en": "Show me page one. Want to see if the ink held up"
+            },
+            "next": "early-check",
+            "reply": {
+              "say": {
+                "th": "พี่นี่ถ่อมตัวจัง ลายมือสวยจะตายครับ ตัวกลมๆ เอียงซ้ายนิดนึงเหมือนคนถนัดซ้ายเลย",
+                "en": "So modest! The handwriting is gorgeous, round and slanted left like a left-hander’s."
+              },
+              "who": "nong-phupha",
+              "pose": "neutral"
+            },
+            "change": {
+              "warmth": 2
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "confess-early",
+            "label": {
+              "th": "ถ้าบอกว่าไม่ได้เป็นคนส่งเลยสักชิ้น จะเชื่อไหม",
+              "en": "If I said I didn’t send a single one, would you believe it?"
+            },
+            "next": "early-check",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะลั่น) มุกนี้พี่โจ๊กก็เตือนไว้แล้วครับ ว่าพี่รหัสผมชอบแกล้งหน้าตาย!",
+                "en": "(laughs loudly) Joke warned me you do deadpan pranks!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 1,
+              "cover": 1
+            },
+            "tone": "honest"
+          }
+        ],
+        "say": {
+          "to": "nong-phupha",
+          "believed": {
+            "next": "early-check",
+            "reply": {
+              "say": {
+                "th": "โห พี่จำละเอียดขนาดนี้ ผมเกือบน้ำตาไหลแล้วครับ!",
+                "en": "Whoa, you remember that much? I’m actually tearing up!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            }
+          },
+          "doubted": {
+            "next": "early-check",
+            "reply": {
+              "say": {
+                "th": "เอ๊ะ... แปลกจัง ปกติพี่จำได้แม้แต่รสชาติยาดมผมนะครับ",
+                "en": "Huh... weird. Usually you even remember my inhaler brand."
+              },
+              "who": "nong-phupha",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warmth": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "logbook",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดจดของขวัญภูผา",
+            "en": "Phupha’s gift logbook"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ห้าสิบเอ็ดบรรทัด มีโน้ตทุกวันอังคารเวลา 06:40 น. เขียนด้วยปากกาสีเขียวหมึกซึม ตัวอักษรเอียงซ้าย",
+            "en": "Fifty-one entries, every Tuesday at 6:40 AM, in green fountain ink slanted left"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "grill-clue",
+      "name": {
+        "th": "กลิ่นหมูปิ้งตีห้า",
+        "en": "Five-AM smoke"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณพาภูผาแวะซื้อน้ำแล้วปลีกตัวมาหน้าเตาหมูปิ้ง ควันหอมฟุ้ง ต้นพ่อค้าหมูปิ้งพลิกไม้อย่างใจเย็น",
+            "en": "You send Phupha for a drink and slip over to the pork stall. Fragrant smoke curls up as Ton flips skewers calmly."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว รหัส 67042 มาเองเหรอครับ ปกติเห็นฝากคนอื่นมารับทุกวันอังคาร",
+            "en": "Oh, code 67042 in person? Usually someone else picks them up every Tuesday."
+          },
+          "who": "ton-moopping",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton-moopping",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวนะ ใครมารับทุกวันอังคาร",
+            "en": "Wait. Who picks them up every Tuesday?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้หญิงตัวเล็กๆ สะพายกระเป๋าผ้าสีครีมครับ สั่งแบบไม่เอาส่วนไหม้ บอกว่าน้องเป็นร้อนในง่าย แล้วก็ชอบจ่ายเหรียญสิบเรียงใหม่เอี่ยม",
+            "en": "Small woman, cream tote bag. Orders no burnt edges because her junior gets mouth ulcers, and pays in shiny ten-baht coins."
+          },
+          "who": "ton-moopping",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแก้วน้ำแข็งผ่านมา ชะงักกึกแล้วรีบดึงสายกระเป๋าผ้าสีครีมหลบ) ...เอ่อ พี่ต้น ขอน้ำจิ้มเพิ่มถุงหนึ่งค่ะ",
+            "en": "(walks past with iced tea, freezes, tucks her cream tote behind her) ...Um, Ton, one extra chilli dip please."
+          },
+          "who": "khaohom-line",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "back-left"
+              },
+              {
+                "who": "ton-moopping",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            },
+            "moves": [
+              {
+                "who": "khaohom-line",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 22,
+                    "y": 0,
+                    "size": 105,
+                    "tilt": -4,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวหอมกำลังจะเดินหนี ส่วนโจ๊กโบกมือเรียกจากหลังเวที",
+          "en": "Khaohom is edging away while Joke waves from backstage."
+        },
+        "options": [
+          {
+            "id": "follow-khaohom",
+            "label": {
+              "th": "ตามข้าวหอมไปคุยเงียบๆ ตรงหลังซุ้ม",
+              "en": "Follow Khaohom quietly behind the stalls"
+            },
+            "next": "fork-khaohom",
+            "reply": {
+              "say": {
+                "th": "(กอดกระเป๋าแน่น) มะ...ไม่มีอะไรค่ะ แค่มาซื้อหมูปิ้งให้เพื่อน",
+                "en": "(hugs her tote) N-nothing! Just buying pork for a friend."
+              },
+              "who": "khaohom-line",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "check-stage",
+            "label": {
+              "th": "ไปหาโจ๊กหลังเวที ขอดูรายชื่อสายรหัสก่อน",
+              "en": "Head backstage to Joke and check the code sheet first"
+            },
+            "next": "fork-register",
+            "reply": {
+              "say": {
+                "th": "มาพอดีเลยแก รายชื่อสายรหัสมีรอยปากกาสีเขียวแก้เลขไว้ด้วย",
+                "en": "Right on time. Someone marked your number in green ink on the roster."
+              },
+              "who": "class-rep-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2,
+              "warmth": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-ton-crate",
+            "label": {
+              "th": "ถามพี่ต้นว่ามีของฝากอะไรทิ้งไว้ใต้เคาน์เตอร์ไหม",
+              "en": "Ask Ton if anything was left behind the counter"
+            },
+            "next": "fork-khaohom",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มมุมปาก) มีกล่องหนึ่งครับ คนฝากบอกว่าให้ยื่นตอนเที่ยงคืน ถ้าพี่รหัสตัวจริงยังไม่โผล่",
+                "en": "(smirks) One box. Sender said hand it over at midnight if the real senior never showed."
+              },
+              "who": "ton-moopping",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 2,
+              "cover": 1
+            },
+            "tone": "sneaky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "grill-box",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องหมายเลข 52 ใต้ลัง",
+            "en": "Box #52 under the ice chest"
+          },
+          "x": 16,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กล่องผูกริบบิ้นสีเขียวสด ข้างบนเขียนเลข 52 ยังไม่ได้แกะ มีกลิ่นแป้งโดว์กับกระดาษวาดเขียน",
+            "en": "A box tied with bright green ribbon, marked 52, still sealed. Smells faintly of sketch paper"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "fork-khaohom",
+      "name": {
+        "th": "กระเป๋าผ้าสีครีม",
+        "en": "The cream tote"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเต็นท์ขายน้ำ ลมพัดธงราวสะบัด ข้าวหอมนั่งถือแก้วชาที่น้ำแข็งละลายหมดแล้ว",
+            "en": "Behind the drinks tent, bunting flutters. Khaohom sits with a tea whose ice has completely melted."
+          },
+          "stage": {
+            "cut": "blinds",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "พี่อย่าโกรธหนูนะคะ ที่แอบใช้เลขรหัสพี่... วันแรกที่รับน้อง ภูผานั่งรอพี่รหัสอยู่คนเดียวจนลานมืดเลยค่ะ",
+            "en": "Please don’t be mad I used your code... On day one Phupha sat waiting for his senior until the courtyard went dark."
+          },
+          "who": "khaohom-line",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมไม่บอกเขาไปเลยว่าเธอเป็นคนส่ง",
+            "en": "Then why didn’t you tell him it was you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูพูดกับเขาทีไร เสียงสั่นทุกทีเลยค่ะ แค่วางของแล้วเขียนรหัสพี่ไว้ หนูยังแอบดูเขายิ้มได้จากโต๊ะข้างๆ",
+            "en": "Every time I speak to him my voice shakes. Writing your code meant I could still watch him smile from the next seat."
+          },
+          "who": "khaohom-line",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาจากข้างรถเข็นน้ำแข็ง ตาปรือ) บอกแล้วใช่ไหม ว่าวันนึงเขาจะจับได้... หนวดพี่มันกระดิกตอนพี่ตกใจด้วยนะ",
+            "en": "(emerges beside an ice cart, half-asleep) Told you they’d find out... Also, your antenna wiggles when you’re startled."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              },
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวหอมก้มมองถุงมือวาดรูปที่เปื้อนหมึกสีเขียว",
+          "en": "Khaohom stares down at green ink on her left fingers."
+        },
+        "options": [
+          {
+            "id": "promise-quiet",
+            "label": {
+              "th": "งั้นเดี๋ยวรับหน้าให้ก่อน แต่กล่องที่ 52 เธอต้องเป็นคนให้เอง",
+              "en": "I’ll cover for now, but you hand over box 52 yourself"
+            },
+            "next": "ice-cart",
+            "reply": {
+              "say": {
+                "th": "(เงยหน้า ตาวาว) ...จริงเหรอคะ แต่หนูยังไม่ได้ซ้อมพูดเลย",
+                "en": "(looks up, eyes bright) ...Really? I haven’t rehearsed a single word."
+              },
+              "who": "khaohom-line",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "tease-nam",
+            "label": {
+              "th": "น้ำ! นายช่วยเขามาทั้งปีแล้วไม่เคยบอกกันเลยนะ",
+              "en": "Nam! You helped her all year and never said a word?"
+            },
+            "next": "ice-cart",
+            "reply": {
+              "say": {
+                "th": "ก็พี่หลับทุกเช้าตอนตีห้า ส่วนข้าวหอมตื่นมานั่งรอน้ำแข็งพร้อมหมูปิ้ง",
+                "en": "You were asleep at five AM. Khaohom was already waiting by the ice truck with pork."
+              },
+              "who": "desk-mate-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2,
+              "warmth": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "take-credit-plan",
+            "label": {
+              "th": "เธอสอนข้อมูลทั้ง 51 ชิ้นมาเลย เดี๋ยวคืนนี้แสดงให้สมบทบาทเอง",
+              "en": "Brief me on all 51 gifts. Tonight I’ll play the part properly"
+            },
+            "next": "ice-cart",
+            "reply": {
+              "say": {
+                "th": "(ลังเลก่อนพยักหน้าช้าๆ) ค่ะ... ขอแค่ภูผาไม่ผิดหวังก็พอ",
+                "en": "(hesitates, then nods slowly) Okay... as long as Phupha isn’t disappointed."
+              },
+              "who": "khaohom-line",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "bluff"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ink-sketch",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "ภาพสเก็ตช์ในกระเป๋าข้าวหอม",
+            "en": "Sketch inside Khaohom’s tote"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รูปวาดภูผาหลับฟุบโต๊ะเลกเชอร์ มีขนมปังวางข้างข้อศอก ข้างล่างเขียนวันที่ทุกแผ่น",
+            "en": "Sketches of Phupha napping on a lecture bench with bread beside his elbow, every page dated"
+          },
+          "as": "paper",
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-register",
+      "name": {
+        "th": "รายชื่อปากกาเขียว",
+        "en": "The green-ink roster"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเวทีเฟรชชี่เสียงซาวด์เช็กดังตึ้บๆ โจ๊กกางบอร์ดรายชื่อสายรหัสให้ดูใต้ไฟฉายมือถือ",
+            "en": "Behind the stage, bass thumps through soundcheck. Joke shines his phone torch on the code-line clipboard."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ดูตรงนี้ รหัส 67042 ของแก มีคนเอาปากกาเขียววงไว้ แล้วข้างใต้มีโน้ตเล็กๆ ว่า 'น้องแพ้ถั่ว'",
+            "en": "Look here. Your code 67042 is circled in green ink, with a tiny note: 'allergic to peanuts'."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแก้วน้ำแข็งมาวางบนลำโพง) ปากกาเขียวด้ามนั้นของข้าวหอมครับ ผมเป็นคนขี่รถไปส่งของกับเธอทุกเช้าวันอังคาร",
+            "en": "(sets an ice cup on the amp) That green pen is Khaohom’s. I’ve been riding with her to drop gifts every Tuesday morning."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "right"
+              },
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอรู้เรื่องภูผาแพ้ถั่วได้ยังไง",
+            "en": "How did she know Phupha is allergic to peanuts?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพราะเธอนั่งข้างเขามาตลอดปีครับ วันสอบกลางภาคเขาเกือบหยิบคุกกี้ถั่ว เธอปัดตกพื้นแล้วแกล้งบอกว่าแมลงวันเกาะ",
+            "en": "She sits next to him all year. At midterms he nearly ate a peanut cookie, so she knocked it off and blamed a fly."
+          },
+          "who": "desk-mate-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โจ๊กเตรียมเปิดเพลงเปิดตัวสายรหัสในอีกสิบห้านาที",
+          "en": "Joke cues the reveal music in fifteen minutes."
+        },
+        "options": [
+          {
+            "id": "find-khaohom-now",
+            "label": {
+              "th": "พาไปหาข้าวหอมเดี๋ยวนี้เลย เรื่องนี้ต้องคุยกับเจ้าตัว",
+              "en": "Take me to Khaohom right now. She needs to hear this"
+            },
+            "next": "ice-cart",
+            "reply": {
+              "say": {
+                "th": "อยู่หลังซุ้มหมูปิ้งครับ กำลังกอดกล่องที่ 52 เหมือนกลัวมันระเบิด",
+                "en": "Behind the pork stall, hugging box 52 like it might explode."
+              },
+              "who": "desk-mate-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "study-roster",
+            "label": {
+              "th": "ถ่ายรูปรายชื่อกับโน้ตแพ้ถั่วไว้ เผื่อโดนภูผาซักบนเวที",
+              "en": "Snap a photo of the peanut note in case Phupha quizzes me onstage"
+            },
+            "next": "ice-cart",
+            "reply": {
+              "say": {
+                "th": "สมเป็นสายลับต่างดาว วางแผนเผื่อไว้ก่อนตลอด",
+                "en": "Classic space spy. Always prepping contingency intel."
+              },
+              "who": "class-rep-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "tell-joke-truth",
+            "label": {
+              "th": "โจ๊ก เปลี่ยนสคริปต์เวทีหน่อยได้ไหม คืนนี้ไม่ควรเป็นฉันคนเดียวที่รับคำขอบคุณ",
+              "en": "Joke, can we tweak the stage script? I shouldn’t take the credit alone"
+            },
+            "next": "ice-cart",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้าง) รอคำนี้อยู่เลย เดี๋ยวฉันเตรียมไมค์ไว้ให้สองตัว",
+                "en": "(grins) Been waiting to hear that. I’ll set up two mics."
+              },
+              "who": "class-rep-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 2,
+              "cover": 1
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "roster-clip",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "บอร์ดรายชื่อสายรหัส",
+            "en": "Code-line clipboard"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "มุมกระดาษมีรอยวาดรูปไข่ดาวเล็กๆ เหมือนรูปในสมุดของภูผาเป๊ะ",
+            "en": "In the corner sits a tiny doodled fried egg, identical to the one in Phupha’s logbook"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "ice-cart",
+      "name": {
+        "th": "ไข่ดาวบนลังน้ำแข็ง",
+        "en": "Fried eggs on ice"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างรถเข็นน้ำแข็งของน้ำ ไฟนีออนสีขาวสะท้อนไอน้ำเย็น นี่เป็นมุมเงียบที่สุดในงาน",
+            "en": "Beside Nam’s ice cart, pale neon hits cold mist. It is the quietest corner of the fair."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "card": {
+              "th": "ซอกหลังตึกคณะ 19:35 น.",
+              "en": "Behind the faculty, 7:35 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นถุงน้ำแข็งให้คุณประคบขมับ) ข้าวหอมเคยเล่าให้ฟังว่า ตอนเปิดเทอมภูผาโทรหาแม่แล้วร้องไห้หลังตึกเพราะไม่มีเพื่อน",
+            "en": "(hands you an ice pack) Khaohom told me Phupha cried on the phone to his mum behind this building in week one because he had no friends."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งกอดเข่าอยู่บนลัง) หนูก็ไม่มีเพื่อนเหมือนกันค่ะ แต่พอแกล้งส่งของให้ในชื่อพี่ หนูเลยมีเรื่องต้องตื่นเช้าทุกวันอังคาร",
+            "en": "(hugs her knees on a crate) I had no friends either. Pretending to send things under your code gave me a reason to wake up every Tuesday."
+          },
+          "who": "khaohom-line",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              },
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นึกถึงไข่ดาวบนโต๊ะเรียนตอนมัธยม) ...ฉันเข้าใจนะ ว่าการมีใครวางของไว้ให้ตอนเช้ามันรู้สึกยังไง",
+            "en": "(remembers the fried egg on the high-school desk) ...I know what it feels like when someone leaves food on your desk."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือกล่องผูกริบบิ้นเขียวมาวางตรงกลาง) ห้าทุ่มยังไม่ถึง แต่ผมว่ากล่องที่ 52 ควรอยู่ตรงนี้แล้วล่ะครับ",
+            "en": "(sets the green-ribbon box between you) Not midnight yet, but I reckon box 52 belongs here now."
+          },
+          "who": "ton-moopping",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton-moopping",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล่องหมายเลข 52 วางอยู่ตรงหน้า ริบบิ้นสีเขียวผูกเป็นโบว์เบี้ยวๆ",
+          "en": "Box 52 sits before you, its green ribbon tied in a crooked bow."
+        },
+        "options": [
+          {
+            "id": "open-52",
+            "label": {
+              "th": "ขออนุญาตเปิดกล่องที่ 52 ดูพร้อมกันได้ไหม",
+              "en": "May we open box 52 together?"
+            },
+            "next": "box-reveal",
+            "reply": {
+              "say": {
+                "th": "(หน้าแดงจนถึงหู) ...ข้างในมีของให้พี่ด้วยชิ้นหนึ่งค่ะ หนูเย็บเอง",
+                "en": "(blushes to her ears) ...There’s something for you inside too. I sewed it myself."
+              },
+              "who": "khaohom-line",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-why-my-code",
+            "label": {
+              "th": "ถามจริง ทำไมถึงเลือกใช้รหัสฉันล่ะ",
+              "en": "Honestly, why did you pick my code?"
+            },
+            "next": "box-reveal",
+            "reply": {
+              "say": {
+                "th": "เพราะวันรับน้องพี่ลืมเอาร่ม แล้วพี่ก็ถอดเสื้อคลุมบังฝนให้หมาหน้าตึกค่ะ หนูเลยคิดว่าพี่ไม่น่าดุ",
+                "en": "On orientation day you forgot an umbrella and covered a stray dog with your jacket. I figured you wouldn’t scold me."
+              },
+              "who": "khaohom-line",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 2,
+              "cover": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "keep-closed",
+            "label": {
+              "th": "ยังไม่เปิดดีกว่า ให้ภูผาเป็นคนแกะเองบนเวที",
+              "en": "Keep it sealed. Let Phupha open it himself onstage"
+            },
+            "next": "rehearsal-crisis",
+            "reply": {
+              "say": {
+                "th": "ใจแข็งดีครับ แต่ระวังนะ ข้างในมีจดหมายลายมือจริงของข้าวหอมอยู่ด้วย",
+                "en": "Steady nerves. Fair warning: Khaohom’s real signature is inside."
+              },
+              "who": "ton-moopping",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": -1,
+              "warmth": -1
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ice-thermos",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "ถุงหมูปิ้งอุ่นสำรอง",
+            "en": "Warm spare skewer bag"
+          },
+          "x": 83,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ต้นใส่ถุงเก็บความร้อนไว้สองไม้ ไม่มีส่วนไหม้เลยแม้แต่นิดเดียว",
+            "en": "Ton kept two skewers warm with not a single charred spot"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "box-reveal",
+      "name": {
+        "th": "ของขวัญชิ้นที่ 52",
+        "en": "Gift number 52"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝากล่องเปิดออก ข้างในมีสมุดภาพวาดสองคนนั่งโต๊ะเลกเชอร์เดียวกัน และที่คาดผมสีเขียวใบใหม่ที่เย็บขอบผ้านุ่มเป็นพิเศษ",
+            "en": "The lid lifts. Inside lies a sketchbook of two students sharing a lecture bench, plus a soft new green headband with extra-thick lining."
+          },
+          "stage": {
+            "cut": "white",
+            "music": "romantic",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "chime",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบที่คาดผมขึ้นมามองนิ่ง) ...เธอรู้เรื่องหนวดฉันเหรอ",
+            "en": "(holds up the headband, frozen) ...You know about my antenna?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มเบาๆ) วันฝนตกหนูเห็นมันกะพริบสีเขียวใต้ที่คาดผมเก่าค่ะ หนูเลยเย็บซับในหนาขึ้นให้ พี่จะได้ไม่ต้องคอยจับตลอด",
+            "en": "(smiles softly) In the rain I saw it blink green under your old band. I lined this one thicker so you wouldn’t have to hold it down."
+          },
+          "who": "khaohom-line",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นไหม คนบนโลกนี้ใจดีกว่าที่ยานแม่คิดไว้เยอะ",
+            "en": "Told you. Earthlings are nicer than the mothership thinks."
+          },
+          "who": "desk-mate-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนเวทีโจ๊กประกาศเรียกสายรหัส 67042 เตรียมสแตนด์บายในห้านาที",
+          "en": "Onstage, Joke calls code line 67042 to standby in five minutes."
+        },
+        "options": [
+          {
+            "id": "wear-new-band",
+            "label": {
+              "th": "เปลี่ยนใส่ที่คาดผมใหม่เลย แล้วชวนข้าวหอมเดินไปด้วยกัน",
+              "en": "Put on the new headband and invite Khaohom to walk up with me"
+            },
+            "next": "rehearsal-crisis",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาคลอแต่หัวเราะ) มันพอดีเป๊ะเลยค่ะ ไม่กะพริบทะลุแล้วด้วย!",
+                "en": "(eyes shining, laughing) Perfect fit! Not a flicker getting through!"
+              },
+              "who": "khaohom-line",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hide-sketch",
+            "label": {
+              "th": "เก็บสมุดวาดไว้ก่อน เดี๋ยวพาภูผามารับจากมือเธอหลังเวทีดีกว่า",
+              "en": "Keep the sketchbook safe; let’s bring Phupha backstage to get it from you"
+            },
+            "next": "rehearsal-crisis",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณนะคะ ที่ไม่บังคับหนูขึ้นไฟสปอตไลต์",
+                "en": "Thank you for not forcing me under the spotlight."
+              },
+              "who": "khaohom-line",
+              "pose": "neutral"
+            },
+            "change": {
+              "warmth": 2,
+              "cover": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "keep-secret-band",
+            "label": {
+              "th": "รับที่คาดผมไว้ แต่สัญญาว่าจะไม่บอกใครเรื่องเธอส่งของนะ",
+              "en": "Take the band, and ask if she wants her secret kept"
+            },
+            "next": "rehearsal-crisis",
+            "reply": {
+              "say": {
+                "th": "(ส่ายหน้าเบาๆ) เมื่อกี้หนูกลัวค่ะ แต่พอเห็นพี่ไม่โกรธ... หนูเริ่มอยากให้ภูผารู้แล้ว",
+                "en": "(shakes her head gently) I was scared earlier, but seeing you aren’t mad... I kind of want him to know."
+              },
+              "who": "khaohom-line",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehearsal-crisis",
+      "name": {
+        "th": "การทดสอบกลางเวที",
+        "en": "The onstage quiz"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟสปอตไลต์สาดลงกลางเวที โจ๊กยื่นไมค์ให้ภูผา คนดูทั้งคณะส่งเสียงเชียร์",
+            "en": "Spotlights sweep the stage. Joke hands Phupha a mic as the whole faculty cheers."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "action",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "เวทีกลางเฟรชชี่ไนท์ 19:50 น.",
+              "en": "Main Stage, 7:50 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "และสายรหัสคู่ที่หวานที่สุดแห่งปี! น้องภูผาบอกว่าจะถามคำถามลับสามข้อก่อนกอดพี่รหัส!",
+            "en": "And the sweetest code pair of the year! Phupha has a surprise quiz before hugging his senior!"
+          },
+          "who": "class-rep-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              },
+              {
+                "who": "nong-phupha",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนเมื่อต้นอาทิตย์บอกฉันว่า \"{lie}\" ไง ...คืนนี้น้องรหัสแกเตรียมคำถามไว้เพียบเลย!",
+            "en": "Earlier this week you told me \"{lie}\"... Tonight your junior brought a whole quiz!"
+          },
+          "who": "class-rep-joke",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คำถามเด็ดเลยครับพี่! วันสอบแคลคูลัสที่ผมลืมเอาดินสอมา พี่แอบแปะอะไรไว้ใต้โต๊ะผมครับ!",
+            "en": "Ultimate question! On calculus exam day when I forgot a pencil, what did you tape under my desk?"
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างล่างเวที ข้าวหอมยืนชูนิ้วทำท่าดินสอสองแท่งกับยาดม แต่ไฟส่องตาจนคุณเห็นเป็นเงารางๆ",
+            "en": "Below stage, Khaohom mimes two pencils and an inhaler, half-blinded by the footlights."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ภูผายื่นไมค์รอคำตอบ คนทั้งลานเงียบกริบ",
+          "en": "Phupha holds the mic out. The whole courtyard hushes."
+        },
+        "options": [
+          {
+            "id": "mime-pencils",
+            "label": {
+              "th": "ดินสอสองแท่ง ผูกติดกับยาดมอันจิ๋ว",
+              "en": "Two pencils taped to a mini inhaler"
+            },
+            "next": "antenna-glitch",
+            "reply": {
+              "say": {
+                "th": "ถูกต้องครับ!! เป๊ะทุกมิลลิเมตร! พี่นี่ความจำระดับคอมพิวเตอร์เลยครับ!",
+                "en": "Correct!! Down to the millimetre! Your memory is a computer!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "credit-peanut",
+            "label": {
+              "th": "จำได้ว่าวันนั้นมีคนปัดคุกกี้ถั่วตกพื้นด้วย ตกใจล่ะสิ",
+              "en": "I also remember someone knocking a peanut cookie off your desk"
+            },
+            "next": "antenna-glitch",
+            "reply": {
+              "say": {
+                "th": "(ชะงักตาโต) เฮ้ย... อันนั้นมีแค่ข้าวหอมที่นั่งข้างผมรู้คนเดียวนี่ครับ?!",
+                "en": "(freezes, eyes wide) Wait... only Khaohom sitting next to me saw that?!"
+              },
+              "who": "nong-phupha",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "blame-grill",
+            "label": {
+              "th": "หมูปิ้งไม้ยาวพิเศษ เหลาปลายเอาไว้ฝนกระดาษคำตอบ",
+              "en": "An extra-long pork skewer sharpened to fill bubbles"
+            },
+            "next": "antenna-glitch",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนไมค์สั่น) พี่อย่ามาอำ! แต่ก็เกือบเหมือนหมูปิ้งจริงๆ นะครับ!",
+                "en": "(laughs into the mic) Don’t mess with me! Though it did smell like pork!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": -1,
+              "warmth": -1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "nong-phupha",
+          "believed": {
+            "next": "antenna-glitch",
+            "reply": {
+              "say": {
+                "th": "โห สมแล้วที่เป็นพี่รหัสในตำนาน! คนทั้งคณะปรบมือหน่อยครับ!",
+                "en": "Worthy of the legend! Give it up, everyone!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            }
+          },
+          "doubted": {
+            "next": "antenna-glitch",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวนะครับ... ทำไมพี่ตอบเหมือนกำลังแอบมองใครสักคนอยู่ข้างเวที",
+                "en": "Hold on... why do you keep glancing at someone beside the stage?"
+              },
+              "who": "nong-phupha",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warmth": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "stage-mic",
+          "asset": "prop.microphone",
+          "name": {
+            "th": "ไมค์สำรองข้างเวที",
+            "en": "Spare mic at stage edge"
+          },
+          "x": 15,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "โจ๊กวางไมค์ตัวที่สองเปิดสวิตช์รอไว้แล้ว ติดเทปเขียวเขียนว่า 'เผื่อมีคนกล้าขึ้นมา'",
+            "en": "Joke left a second mic switched on with green tape: 'in case someone gets brave'"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "antenna-glitch",
+      "name": {
+        "th": "ไฟสีเขียวกลางเวที",
+        "en": "Green blink under the lights"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "จังหวะที่คุณก้มหลบสายไฟ ไมค์หอนเสียงแหลม ที่คาดผมขยับนิดเดียว หนวดเสาอากาศข้างหนึ่งตั้งขึ้นมากะพริบสีเขียวเข้าจังหวะเพลง",
+            "en": "Ducking a cable, the mic screeches. Your headband slips a fraction, and one antenna pops up blinking green to the beat."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "glitch"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(รีบคว้าไมค์พูดแทรกทันที) โอ้โห! พร็อพไฟแอลอีดีสุดล้ำของสายรหัส 67042 ครับทุกคน!",
+            "en": "(snatches the mic instantly) Whoa! High-tech LED props from code line 67042, everybody!"
+          },
+          "who": "class-rep-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขมวดคิ้วมองใกล้ๆ) เดี๋ยวนะพี่... ทำไมไฟแอลอีดีมันขยับตามคิ้วพี่ได้ด้วยครับ แถมไม่มีสายไฟเลย",
+            "en": "(squints closer) Wait... how does an LED bend with your eyebrows with zero wires?"
+          },
+          "who": "nong-phupha",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "right"
+              },
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนจากซุ้มข้างล่าง) น้องภูผา! หมูปิ้งไหม้แล้ว เอ๊ย กล่องที่ 52 อยู่นี่!",
+            "en": "(shouts from the stall below) Phupha! Skewers burning—I mean, box 52 is down here!"
+          },
+          "who": "ton-moopping",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟสปอตไลต์จ้องที่หน้าผากคุณ ภูผาเริ่มจับพิรุธได้ทั้งเรื่องหนวดและเรื่องของขวัญ",
+          "en": "The spotlight pins your forehead. Phupha is catching onto both the antenna and the gifts."
+        },
+        "options": [
+          {
+            "id": "wifi-excuse",
+            "label": {
+              "th": "นี่เสารับสัญญาณไวไฟคณะ ไม่งั้นส่งงานไม่ทัน",
+              "en": "Faculty wifi booster. Only way assignments upload"
+            },
+            "next": "backstage-talk",
+            "reply": {
+              "say": {
+                "th": "โห คณะเราเน็ตช้าจริงครับ เข้าใจเลย!",
+                "en": "Yeah, campus wifi really is terrible. Makes total sense!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "pull-down-band",
+            "label": {
+              "th": "(ดึงที่คาดผมลง) ช่างไฟก่อน ลงไปดูกล่องที่ 52 กันเถอะ มีเรื่องสำคัญกว่า",
+              "en": "(tugs band down) Forget the light. Come see box 52—something bigger waits"
+            },
+            "next": "backstage-talk",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าจริงจัง) พี่พูดเสียงแบบนี้ แปลว่าเรื่องใหญ่จริง ไปครับ",
+                "en": "(nods seriously) That tone means it’s real. Lead the way."
+              },
+              "who": "nong-phupha",
+              "pose": "neutral"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "blink-rhythm",
+            "label": {
+              "th": "(สั่งให้หนวดกะพริบเป็นจังหวะดิสโก้) เอ้า ปรบมือตามจังหวะ!",
+              "en": "(blinks the antenna in disco time) Everybody clap on the beat!"
+            },
+            "next": "backstage-talk",
+            "reply": {
+              "say": {
+                "th": "(กุมขมับแต่หัวเราะ) ยานแม่ต้องส่งรายงานด่วนแล้วคืนนี้",
+                "en": "(facepalms, laughing) The mothership is filing an emergency report tonight."
+              },
+              "who": "class-rep-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "cover": 2,
+              "warmth": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "nong-phupha",
+          "believed": {
+            "next": "backstage-talk",
+            "reply": {
+              "say": {
+                "th": "พี่นี่มันตัวตึงคณะจริงๆ ครับ ลงไปกินหมูปิ้งกัน!",
+                "en": "You’re a campus legend! Let’s go grab skewers!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "backstage-talk",
+            "reply": {
+              "say": {
+                "th": "พี่ไม่ต้องแกล้งฮาแล้วครับ... ลงไปคุยกันข้างล่างเถอะ",
+                "en": "You don’t have to joke your way out... let’s talk downstairs."
+              },
+              "who": "nong-phupha",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "warmth": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "backstage-talk",
+      "name": {
+        "th": "คำถามที่ไม่มีในสมุด",
+        "en": "The question not in the log"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้ต้นหูกวางหลังซุ้มหมูปิ้ง เสียงดนตรีเบาลง เหลือแค่เสียงพัดลมเป่าถ่านเบาๆ",
+            "en": "Under the almond tree behind the grill, music fades to the low hum of the charcoal fan."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(วางสมุดลงบนโต๊ะพับ) พี่ครับ... ผมถามตรงๆ นะ คนที่ส่งของให้ผมทั้งปี ไม่ใช่พี่ใช่ไหมครับ",
+            "en": "(sets his logbook on the folding table) Be straight with me. You weren’t the one sending gifts all year, were you?"
+          },
+          "who": "nong-phupha",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ตั้งแต่เมื่อไหร่",
+            "en": "Since when did you know?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่ชิ้นที่สามสิบครับ ตอนผมแกล้งเขียนว่าอยากกินขนมเปี๊ยะไส้ฟัก ทั้งที่ผมไม่ชอบ แล้ววันอังคารต่อมา ข้าวหอมก็เผลอบ่นในห้องว่าหาซื้อไส้ฟักยากมาก",
+            "en": "Since gift thirty. I jokingly said I wanted winter-melon pastry, which I hate. Next Tuesday Khaohom muttered in class how hard it was to find."
+          },
+          "who": "nong-phupha",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนหลบหลังเสาไฟ มือกำริบบิ้นเขียวแน่นจนสั่น) ...ภูผาได้ยินด้วยเหรอคะ",
+            "en": "(steps from behind a pole, clutching green ribbon) ...You heard that?"
+          },
+          "who": "khaohom-line",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              },
+              {
+                "who": "nong-phupha",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งคู่ยืนห่างกันสามก้าว ต้นกับโจ๊กแอบมองจากหลังเตาอย่างลุ้นสุดขีด",
+          "en": "They stand three paces apart. Ton and Joke watch breathlessly from the grill."
+        },
+        "options": [
+          {
+            "id": "hand-52-both",
+            "label": {
+              "th": "ยื่นกล่องที่ 52 ให้ภูผา แล้วเปิดชื่อเจ้าของตัวจริง",
+              "en": "Hand box 52 to Phupha and let him see the real sender"
+            },
+            "next": "quiet-bench",
+            "reply": {
+              "say": {
+                "th": "(เปิดกล่องเห็นรูปวาดตัวเองหลับฟุบโต๊ะ ยิ้มกว้าง) ลายเส้นนี้... เธอวาดตอนวิชาเคมีทุกอาทิตย์เลยนี่",
+                "en": "(opens the box, sees the napping sketches, beams) That line work... you drew me in chemistry every week!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["open-52"]
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "step-back-let-talk",
+            "label": {
+              "th": "ฉันเป็นแค่คนให้ยืมเลขรหัส ส่วนห้าสิบเอ็ดสัปดาห์ที่ผ่านมา เป็นของเธอหมดเลย",
+              "en": "I only lent a number. All fifty-one weeks belong to her"
+            },
+            "next": "quiet-bench",
+            "reply": {
+              "say": {
+                "th": "(สูดหายใจลึก แล้วยื่นกล่องให้ภูผาเอง) กล่องที่ 52... ไม่มีเลขรหัสใครแล้วนะ ชื่อเราเอง",
+                "en": "(takes a breath and holds out the box) Box 52... no borrowed code this time. Just my name."
+              },
+              "who": "khaohom-line",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "claim-co-op",
+            "label": {
+              "th": "จริงๆ แล้วเราตั้งสมาคมลับดูแลแกทั้งทีม ข้าวหอมประธาน ต้นฝ่ายเสบียง ฉันฝ่ายรับหน้า",
+              "en": "Actually we formed a secret committee: Khaohom is chair, Ton is catering, I’m the decoy"
+            },
+            "next": "quiet-bench",
+            "reply": {
+              "say": {
+                "th": "(ยกคีมคีบหมูคำนับ) ฝ่ายเสบียงรายงานตัวครับ! สั่งเพิ่มได้ลดสิบบาท!",
+                "en": "(salutes with tongs) Catering reporting! Ten baht off refills!"
+              },
+              "who": "ton-moopping",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3,
+              "warmth": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiet-bench",
+      "name": {
+        "th": "หมูปิ้งไม้สุดท้าย",
+        "en": "The last skewer"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ต้นย่างหมูปิ้งแถมให้ห้าไม้ โจ๊กยื่นเก้าอี้พลาสติกมาล้อมวง ไฟตลาดเริ่มทยอยดับทีละดวง",
+            "en": "Ton grills five free skewers. Joke pulls up plastic stools as market lights switch off one by one."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เอาจริงๆ นะครับ... ผมไม่ได้โกรธพี่เลยที่พี่ไม่เคยส่งของ เพราะถ้าพี่ส่งเอง ผมก็คงไม่ได้นั่งคุยกับข้าวหอมคืนนี้",
+            "en": "Honestly... I’m not mad you never sent anything. If you had, I wouldn’t be talking to Khaohom tonight."
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "left"
+              },
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นหมูปิ้งไม้ที่ไม่มีรอยไหม้ให้ภูผา) พรุ่งนี้เลกเชอร์แปดโมง... ไม่ต้องแอบวางบนโต๊ะแล้วนะ กินด้วยกันเลย",
+            "en": "(passes Phupha an unburnt skewer) Eight AM lecture tomorrow... no more sneaking food onto your desk. Eat with me."
+          },
+          "who": "khaohom-line",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองขึ้นฟ้า) ยานแม่คงงงน่าดู รายงานสัปดาห์นี้เขียนว่ามนุษย์สื่อสารกันด้วยหมูปิ้งกับยางลบไข่ดาว",
+            "en": "(gazes up) The mothership will be baffled. This week’s report: humans bond via pork skewers and egg erasers."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โจ๊กเปิดไมค์ส่งสัญญาณเพลงสุดท้ายก่อนเลิกงาน",
+          "en": "Joke cues the closing song on the mic."
+        },
+        "options": [
+          {
+            "id": "report-earth",
+            "label": {
+              "th": "พิมพ์รายงานส่งยานแม่ว่าดาวดวงนี้มีคนแอบใจดีอยู่เยอะเกินคาด",
+              "en": "Send a report to the mothership: this planet has more secret kindness than expected"
+            },
+            "next": "hallway-echo",
+            "reply": {
+              "say": {
+                "th": "ส่งไปแล้วอย่าลืมสั่งข้าวไข่เจียวลงมาฝากด้วยนะแก",
+                "en": "Send it, and ask them to drop omelettes too."
+              },
+              "who": "class-rep-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "buy-round",
+            "label": {
+              "th": "งั้นคืนนี้พี่รหัสตัวจริงขอประเดิมชิ้นแรก เลี้ยงหมูปิ้งทั้งโต๊ะเลย",
+              "en": "Then the real senior makes gift number one: skewers for the whole table"
+            },
+            "next": "dawn-delivery",
+            "reply": {
+              "say": {
+                "th": "พูดแล้วห้ามคืนคำนะครับ! เตานี้ยังมีอีกสามสิบไม้!",
+                "en": "No take-backs! Thirty sticks left on this grill!"
+              },
+              "who": "ton-moopping",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2,
+              "warmth": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "check-band",
+            "label": {
+              "th": "ขยับที่คาดผมให้แน่น แล้วถามข้าวหอมว่าจะรับงานเย็บอีกไหม",
+              "en": "Adjust the headband and ask Khaohom if she takes commissions"
+            },
+            "next": "hallway-echo",
+            "reply": {
+              "say": {
+                "th": "คิดค่าแรงเป็นความลับเรื่องบนฟ้าหนึ่งเรื่องต่อหนึ่งอันค่ะ",
+                "en": "My fee is one story about the sky per headband."
+              },
+              "who": "khaohom-line",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 2,
+              "cover": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "final-stage",
+      "name": {
+        "th": "ถ่ายรูปรวมสายรหัส",
+        "en": "The code-line photo"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟเวทีเปิดอีกครั้งสำหรับภาพรวมสายรหัส โจ๊กตั้งกล้องนับสามสองหนึ่ง ภูผาถือกล่องที่ 52 ไว้ตรงกลาง",
+            "en": "Stage lights rise one last time for the group photo. Joke sets the timer while Phupha holds box 52 in the centre."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เอ้า สายรหัส 67042! อยากให้จารึกในทำเนียบรุ่นว่ายังไงดี!",
+            "en": "Code line 67042! How do you want to go down in the yearbook?"
+          },
+          "who": "class-rep-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ครับ ผมว่ามันต้องมีคำพูดปิดท้ายสักประโยคนะครับ!",
+            "en": "Give us a closing line, Senior!"
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "right"
+              },
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องกำลังจะลั่นชัตเตอร์ โจ๊กนับสาม สอง...",
+          "en": "The shutter counts down. Three, two..."
+        },
+        "options": [
+          {
+            "id": "say-antenna-pride",
+            "label": {
+              "th": "(ถอดที่คาดผมให้หนวดกะพริบเขียว) สายรหัสนี้ส่งตรงจากนอกโลก!",
+              "en": "(slips headband off, antenna blinking green) Code line from orbit!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "แฟลชสว่างวาบ หนวดสีเขียวสว่างกว่าสปอตไลต์ทั้งเวที ไม่มีใครสงสัยสักคน ทุกคนนึกว่าพร็อพสั่งทำ",
+                "en": "The flash fires. Your green antenna outshines every spotlight. Nobody suspects a thing; everyone asks where to buy one."
+              }
+            },
+            "change": {
+              "cover": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pull-khaohom-center",
+            "label": {
+              "th": "(ดันข้าวหอมไปยืนข้างภูผาตรงกลาง) เจ้าของของขวัญห้าสิบสองชิ้นอยู่ตรงนี้!",
+              "en": "(nudges Khaohom beside Phupha at centre) Here is the sender of all fifty-two gifts!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างเป็นครั้งแรกของคืนนี้) ...ยิ้มให้กล้องสิภูผา!",
+                "en": "(beams for the first time tonight) ...Smile for the camera, Phupha!"
+              },
+              "who": "khaohom-line",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "hold-skewer",
+            "label": {
+              "th": "(ชูหมูปิ้งขึ้นสูง) สายรหัสหมูปิ้งไม่ไหม้ อร่อยตั้งแต่ตีห้า!",
+              "en": "(raises a skewer) Team Unburnt Pork, warm since five AM!"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(กระโดดเข้าเฟรมพร้อมคีมคีบ) ถ่ายติดป้ายร้านผมด้วยนะครับ!",
+                "en": "(leaps into frame with tongs) Get my stall sign in the shot!"
+              },
+              "who": "ton-moopping",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "step-back-photo",
+            "label": {
+              "th": "(ยืนหลบขอบเฟรมเงียบๆ) ถ่ายกันไปเลย เดี๋ยวฉันช่วยจับไฟให้",
+              "en": "(steps to the edge quietly) Go ahead—I’ll hold the lamp"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มสุภาพ) ขอบคุณมากครับพี่ ไว้เจอกันที่คณะนะครับ",
+                "en": "(smiles politely) Thanks, Senior. See you around campus."
+              },
+              "who": "nong-phupha",
+              "pose": "neutral"
+            },
+            "change": {
+              "warmth": -3,
+              "cover": -3
+            },
+            "tone": "silent"
+          }
+        ],
+        "say": {
+          "to": "nong-phupha",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สายรหัสนี้ดีที่สุดในคณะเลยครับ!",
+                "en": "Best code line in the whole faculty!"
+              },
+              "who": "nong-phupha",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warmth": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ถึงพี่จะแถเก่งกว่าให้ของ แต่ผมก็ดีใจที่พี่อยู่สายนี้นะครับ",
+                "en": "You bluff better than you gift, and I’m still glad you’re my senior."
+              },
+              "who": "nong-phupha",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "early-check",
+      "name": {
+        "th": "ซองใบเสร็จเก่า",
+        "en": "Old receipts"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ระหว่างพาภูผาไปซื้อน้ำ ใบเสร็จแผ่นเล็กปลิวหล่นจากลังลงแทบเท้าคุณ โจ๊กก้มเก็บให้พลางขมวดคิ้ว",
+            "en": "Walking Phupha to the drinks stall, a receipt flutters from his crate. Joke picks it up frowning."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเสร็จซื้อปากกาเขียวกับยางลบไข่ดาว เวลาหกโมงสิบสองนาที... แกตื่นหกโมงเช้ายังไม่เคยเลยนะ",
+            "en": "Green pens and an egg eraser at 6:12 AM... You have never seen 6 AM in your life."
+          },
+          "who": "class-rep-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบก่อน กลิ่นหมูปิ้งหน้าเตานั้นเหมือนร้านในสมุดภูผาเป๊ะ ไปดูกัน",
+            "en": "Quiet. That pork stall ahead matches Phupha’s logbook. Let’s go."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "grill-clue"
+      },
+      "things": [
+        {
+          "id": "old-receipt",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จร้านเครื่องเขียน",
+            "en": "Stationery receipt"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ซื้อปากกาสีเขียวสามด้าม ยางลบไข่ดาวหนึ่งก้อน วันที่ 14 สิงหาคม เวลา 06:12 น.",
+            "en": "Three green pens, one fried-egg eraser. August 14, 6:12 AM"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hallway-echo",
+      "name": {
+        "th": "เดินขึ้นเวทีด้วยกัน",
+        "en": "Walking up together"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ทางเดินข้างเวทีเต็มไปด้วยเสียงหัวเราะ ข้าวหอมเดินเคียงข้างภูผาโดยไม่หลบหลังเสาอีกแล้ว",
+            "en": "Laughter fills the backstage ramp. Khaohom walks beside Phupha without hiding behind a pole."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "romantic",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบคุณนะคะพี่ ที่ไม่ทิ้งกล่องที่ 52 ไว้ใต้ลังน้ำแข็ง",
+            "en": "Thank you for not leaving box 52 under the ice chest."
+          },
+          "who": "khaohom-line",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รีบขึ้นเวทีกันครับ พี่โจ๊กตั้งกล้องรอแล้ว!",
+            "en": "Hurry onstage—Joke already set the timer!"
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "left"
+              },
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-stage"
+      }
+    },
+    {
+      "id": "dawn-delivery",
+      "name": {
+        "th": "เตาหมูปิ้งรอบดึก",
+        "en": "Late-night skewers"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ต้นย่างหมูปิ้งแถมอีกรอบจนควันหอมลอยไปถึงหน้าเวที ทุกคนถือไม้หมูปิ้งคนละสองไม้เดินขึ้นบันได",
+            "en": "Ton grills a fresh batch whose smoke drifts onstage. Everyone climbs the steps holding two sticks each."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กินให้อิ่มก่อนถ่ายรูปนะครับ ถือว่าผมสมทบทุนสายรหัส 67042 ด้วยคน!",
+            "en": "Eat up before the photo—my contribution to code line 67042!"
+          },
+          "who": "ton-moopping",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton-moopping",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าพี่โจ๊กถ่ายติดไม้หมูปิ้งในรูปทำเนียบรุ่น ยานแม่ต้องขอดูสูตรน้ำจิ้มแน่",
+            "en": "If those skewers make the yearbook photo, the mothership will demand the dipping sauce recipe."
+          },
+          "who": "desk-mate-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "left"
+              },
+              {
+                "who": "ton-moopping",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "final-stage"
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "nong-phupha",
+    "backdrop": "backdrop.night-market"
+  },
+  "follows": {
+    "story": "s01-alien-transfer-student",
+    "title": {
+      "th": "นักเรียนย้ายมาใหม่ หนวดเสาอากาศโผล่กลางคาบ",
+      "en": "Transfer Student, Antenna Showing Mid-Class"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "still-missing",
+        "title": {
+          "th": "ยังขาดอยู่คนหนึ่ง",
+          "en": "Still One Missing"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "หนึ่งปีหลังครูเกษมถอดแว่นกลางสนาม ยานแม่ให้คุณเรียนต่อมหาลัยพร้อมโจ๊กกับน้ำ เงื่อนไขเดียวคือห้ามให้ที่คาดผมหลุดกลางงานรับน้อง",
+              "en": "A year after Teacher Kasem took off his shades, the mothership let you start university with Joke and Nam. One rule: keep the headband on at Freshy Night."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "here",
+        "title": {
+          "th": "ขอเวลาอีกหน่อย",
+          "en": "A Little More Time"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ยานแม่ต่อวีซ่าให้คุณอีกสี่ปีเพื่อศึกษาชีวิตมหาลัย อาหารมื้อแรกที่โจ๊กพามากินคือหมูปิ้งหน้าคณะ และคุณก็ลืมเรื่องจับสายรหัสไปสนิท",
+              "en": "The mothership renewed your stay for four years of university research. Joke took you for grilled pork on day one, and you completely forgot about freshman code-line duty."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "observer-eight",
+        "title": {
+          "th": "ผู้สังเกตการณ์แปด",
+          "en": "Observer Eight"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "น้ำกลับลงมาจากยานแม่พร้อมความสามารถตื่นตีห้าไปส่งน้ำแข็ง ส่วนคุณได้เข้ามหาลัยเดียวกัน และเพิ่งรู้คืนนี้ว่าตัวเองมีน้องรหัส",
+              "en": "Nam returned from orbit able to wake at five for ice runs. You enrolled at the same university, and only learned tonight you have a junior."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "chill",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "a-plane",
+        "title": {
+          "th": "เครื่องบิน",
+          "en": "A Plane"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ชมรมไขปริศนามัธยมแยกย้ายกันเข้ามหาลัย ไม่มีใครพูดเรื่องยานอีก ยกเว้นโจ๊กที่ยังพกที่คาดผมสำรองให้คุณเสมอในงานใหญ่",
+              "en": "The mystery club graduated into university. Nobody mentions the ship now, except Joke, who still carries a spare headband for you at big events."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      },
+      {
+        "ending": "empty-desk",
+        "title": {
+          "th": "โต๊ะริมหน้าต่าง",
+          "en": "The Desk by the Window"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณขอกลับลงมาเรียนมหาลัยเพราะคิดถึงไข่ดาวบนโต๊ะเลขที่ 32 โจ๊กจองที่นั่งข้างๆ ไว้ให้ แต่ไม่มีใครเตือนคุณเรื่องสายรหัส",
+              "en": "You asked to come back down for university because you missed the fried egg on desk 32. Joke saved you a seat, and forgot to explain code seniors."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "quiet",
+              "shots": ["hand"]
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "คืนเปิดสายรหัสหน้าตึกคณะ โจ๊กยืนถือไมค์อยู่บนเวที ส่วนคุณเพิ่งรู้เมื่อสิบนาทีก่อนว่าตัวเองมีน้องรหัส และเขาได้ของขวัญไปแล้วห้าสิบเอ็ดชิ้น",
+              "en": "Code-reveal night outside the faculty. Joke holds the mic onstage, and you learned ten minutes ago that you have a junior who already received fifty-one gifts."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "gift-52",
+      "title": {
+        "th": "กล่องหมายเลข 52",
+        "en": "Box Number 52"
+      },
+      "text": {
+        "th": "บนบอร์ดสายรหัสมีรูปใหม่แปะอยู่ คุณสวมที่คาดผมสีเขียวที่ข้าวหอมเย็บให้ ภูผาถือสมุดสเก็ตช์ที่เปิดหน้ารูปไข่ดาว วันอังคารต่อมา เวลาหกโมงสี่สิบ บนโต๊ะเรียนของคุณเองมีหมูปิ้งสองไม้วางอยู่ ไม่มีรอยไหม้ แนบโน้ตปากกาเขียวว่า 'ค่าให้ยืมรหัสหนึ่งปี ขอบคุณที่ห่มเสื้อให้หมาวันนั้น'",
+        "en": "A new photo hangs on the code board: you in Khaohom’s thick green headband, Phupha holding the fried-egg sketchbook. Next Tuesday at 6:40 AM, two unburnt skewers wait on your own desk with a green-ink note: 'Rent for borrowing your code all year. Thanks for covering that dog in the rain.'"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ที่คาดผมใหม่แน่นดีไหมคะ ถ้าหลวมเดี๋ยวหนูเย็บเพิ่มให้อีกชั้น",
+            "en": "Does the new band hold up? If it’s loose I’ll add another lining."
+          },
+          "who": "khaohom-line",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "dawn",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "khaohom-line",
+                "spot": "left"
+              },
+              {
+                "who": "nong-phupha",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "petals",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันอังคารหน้าผมเลี้ยงเองครับ ทั้งพี่รหัส ทั้งเจ้าของลายมือเลย!",
+            "en": "Next Tuesday is on me—both my senior and the real handwriting!"
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มจับที่คาดผม) ไม่ต้องส่งรายงานขึ้นยานแล้วมั้ง ดาวนี้สอบผ่านตั้งนานแล้ว",
+            "en": "(touches headband, smiling) No need to file that report. This planet passed long ago."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["open-52", "hand-52-both"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "two-seniors",
+      "title": {
+        "th": "พี่รหัสสองคน",
+        "en": "Two Code Seniors"
+      },
+      "text": {
+        "th": "คณะไม่เคยมีกฎห้ามน้องหนึ่งคนมีพี่รหัสสองคน ภูผาได้ทั้งข้าวหอมที่จำได้ทุกอย่างว่าเขาแพ้อะไร และได้คุณที่ช่วยแบกของตอนฝนตก สมุดของภูผาขึ้นหน้าใหม่ หน้า 53 เขียนว่า 'หมูปิ้งกินด้วยกันสามคน อร่อยกว่ากินคนเดียวเยอะ'",
+        "en": "Nothing in the faculty rules forbids one freshman from having two seniors. Phupha gets Khaohom, who knows every allergy, and you, who haul crates in the rain. Page 53 of his logbook reads: 'Pork skewers eaten together beat eating alone.'"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้า 53 ผมให้ข้าวหอมเซ็นชื่อจริงลงไปด้วยนะครับ ห้ามเขียนเลข 67042 แล้ว",
+            "en": "Page 53 gets Khaohom’s real name. No more writing 67042."
+          },
+          "who": "nong-phupha",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "nong-phupha",
+                "spot": "left"
+              },
+              {
+                "who": "khaohom-line",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เซ็นชื่อตัวกลมเอียงซ้ายลงไปช้าๆ) ...ครบแล้วค่ะ ไม่ต้องแอบอีกแล้ว",
+            "en": "(signs in neat left-slanted letters) ...Done. No more hiding."
+          },
+          "who": "khaohom-line",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "relieved",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pull-khaohom-center"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "pork-angel",
+      "title": {
+        "th": "สมาคมลับหมูปิ้งตีห้า",
+        "en": "The 5 AM Skewer Guild"
+      },
+      "text": {
+        "th": "เรื่องสมาคมลับดูแลน้องรหัสกลายเป็นตำนานใหม่ของคณะ ต้นเปิดแพ็กเกจ 'สายรหัสไม่ไหม้' ขายดีจนต้องตั้งเตาเพิ่มสองเตา โจ๊กจัดคิว น้ำส่งน้ำแข็ง ส่วนคุณได้ตำแหน่งประธานกิตติมศักดิ์ที่หน้าที่เดียวคือชิมก่อนส่ง",
+        "en": "Your secret freshman-care guild becomes campus folklore. Ton launches an 'Unburnt Senior' bundle and needs two extra grills. Joke runs logistics, Nam brings ice, and you serve as honorary chair whose sole duty is taste-testing."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ออเดอร์เช้านี้ร้อยยี่สิบไม้ครับประธาน! ชิมไม้แรกให้หน่อยครับ!",
+            "en": "Hundred and twenty sticks this morning, Chair! Taste the first!"
+          },
+          "who": "ton-moopping",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "ton-moopping",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่เราเรียนวิศวะหรือเปิดแฟรนไชส์หมูปิ้งกันแน่เนี่ย",
+            "en": "Are we majoring in engineering or franchising grilled pork?"
+          },
+          "who": "class-rep-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["hold-skewer"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "antenna-reveal",
+      "title": {
+        "th": "พร็อพไฟแอลอีดีแห่งปี",
+        "en": "LED Prop of the Year"
+      },
+      "text": {
+        "th": "รูปหนวดกะพริบสีเขียวของคุณบนเวทีกลายเป็นไวรัลทั้งมหาลัย วันจันทร์นักศึกษาสามร้อยคนใส่ที่คาดผมมีเสาไฟกระพริบเดินเต็มลาน ข้าวหอมเย็บขายไม่ทัน ยานแม่สแกนลงมาแล้วงงหนัก สั่งเลื่อนการตรวจสอบออกไปอีกห้าสิบปีเพราะแยกไม่ออกว่าใครเป็นสายลับตัวจริง",
+        "en": "Your green-blinking photo goes campus-wide. By Monday three hundred students wear blinking antennae across the quad. Khaohom sells out her handmade headbands, and the mothership postpones inspection fifty years because it cannot tell who the real scout is."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ยานแม่ส่งข้อความมาว่า 'สายลับเพิ่มจากหนึ่งเป็นสามร้อย ขอเวลาตั้งสติ'",
+            "en": "The mothership just messaged: 'Scouts jumped from one to three hundred. Need a minute.'"
+          },
+          "who": "desk-mate-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "desk-mate-nam",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีเลยแก ทีนี้ต่อให้หนวดโผล่กลางห้องสอบก็ไม่มีใครสนแล้ว",
+            "en": "Brilliant. Now you could pop antennae in finals and nobody would blink."
+          },
+          "who": "class-rep-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "class-rep-joke",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["say-antenna-pride"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "empty-hands",
+      "title": {
+        "th": "พี่รหัสกระเป๋าเปล่า",
+        "en": "The Empty-Handed Senior"
+      },
+      "text": {
+        "th": "งานเลิกแล้ว ภูผาเดินกลับหอพร้อมกล่องห้าสิบเอ็ดใบและรอยยิ้มสุภาพ ข้าวหอมเก็บกล่องที่ 52 กลับลงกระเป๋าผ้าสีครีมเงียบๆ คืนนั้นคุณยืนอยู่หน้าเตาหมูปิ้งที่ดับถ่านแล้ว เพิ่งนึกออกว่าตัวเองยังไม่เคยจำได้เลยว่าน้องรหัสชอบกินอะไร",
+        "en": "The fair ends. Phupha walks back to the dorm with fifty-one boxes and a polite smile. Khaohom slips box 52 quietly back into her cream tote. Standing by Ton’s cold grill, you realise you still never learned what your junior likes to eat."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(เช็ดเตาเงียบๆ) พรุ่งนี้ตีห้าผมยังตั้งเตาเหมือนเดิมนะครับ เผื่อพี่อยากมาซื้อเองสักไม้",
+            "en": "(wipes the grill quietly) Five AM tomorrow, same spot. In case you want to buy a skewer yourself."
+          },
+          "who": "ton-moopping",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ton-moopping",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พรุ่งนี้ขอสี่ไม้ ไม่เอาส่วนไหม้นะ",
+            "en": "...Four sticks tomorrow. No burnt bits."
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.night-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "หมูปิ้ง",
+        "en": "skewers"
+      },
+      {
+        "th": "สายรหัส",
+        "en": "code line"
+      },
+      {
+        "th": "ของขวัญ",
+        "en": "gift"
+      },
+      {
+        "th": "ไข่ดาว",
+        "en": "fried egg"
+      },
+      {
+        "th": "ปากกาเขียว",
+        "en": "green pen"
+      },
+      {
+        "th": "ที่คาดผม",
+        "en": "headband"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ยานอวกาศ",
+        "en": "spaceship"
+      },
+      {
+        "th": "เอเลี่ยน",
+        "en": "alien"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "หลอกลวง",
+        "en": "fraud"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "gift-52": {
+      "th": "เปิดกล่องที่ 52 พร้อมข้าวหอม แล้วให้ภูผารู้ความจริง",
+      "en": "Open box 52 with Khaohom and let Phupha see who sent it"
+    },
+    "two-seniors": {
+      "th": "เปิดทางให้ข้าวหอมได้รับคำขอบคุณด้วยตัวเอง",
+      "en": "Step back and let Khaohom take the credit she earned"
+    },
+    "pork-angel": {
+      "th": "แถจนทีมหมูปิ้งกลายเป็นสมาคมลับทั้งคณะ",
+      "en": "Bluff the whole crew into a legendary skewer committee"
+    },
+    "antenna-reveal": {
+      "th": "ปล่อยให้หนวดกะพริบกลางเวทีอย่างภาคภูมิ",
+      "en": "Let the antenna blink proudly right onstage"
+    },
+    "empty-hands": {
+      "th": "ปล่อยให้ทั้งความลับและคำขอบคุณค้างคาอยู่ข้างหลัง",
+      "en": "Leave both the secret and the thank-you unspoken"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-fake-guardian-parent-night",
+    "line": {
+      "th": "คืนถัดไปมีคนขอให้คุณปลอมเป็นอีกบทบาทหนึ่ง คราวนี้ไม่ใช่พี่รหัส แต่เป็นผู้ปกครองในห้องเรียนเด็กมัธยม",
+      "en": "The next night someone asks you to play another borrowed role: a parent on a tiny school chair"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "class-rep-joke",
+      "ask": {
+        "th": "เฮ้ย สัปดาห์นี้เงียบหายไปไหน ไม่เห็นแวะโต๊ะสายรหัสเลย",
+        "en": "Hey, where did you vanish all week? Never showed at the code-line table"
+      },
+      "ideas": [
+        {
+          "th": "ติดฝนอยู่ใต้ตึกกับหมา",
+          "en": "stuck under the awning with a stray dog"
+        },
+        {
+          "th": "ซ้อมจูนสัญญาณไวไฟคณะ",
+          "en": "calibrating faculty wifi signals"
+        },
+        {
+          "th": "หลับเลยป้ายรถเมล์ไปสองเขต",
+          "en": "slept two districts past my bus stop"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -111,7 +111,7 @@ describe('API routes & security boundaries', () => {
     const body = (await res.json()) as Record<string, unknown>
     expect(body).toEqual({
       flags: { playModes: ['party', 'solo'], liveMode: 'on', createMode: 'off' },
-      auth: { emailPassword: true, google: true },
+      auth: { emailPassword: true, google: true, mail: false },
       modes: { llm: 'mock', voice: 'mock' },
     })
     expect(JSON.stringify(body)).not.toContain('gsec')

@@ -13,14 +13,16 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    JsonValue,
     StrictBool,
     StrictFloat,
     StrictInt,
+    StringConstraints,
     field_validator,
     model_validator,
 )
 
-from .llm.schema import CastPose
+from .llm.schema import CastPose, JudgeMarksContract, JudgeTasteContract
 
 RoomPhase = Literal[
     "LOBBY",
@@ -34,15 +36,34 @@ RoomPhase = Literal[
     "RESULTS",
     "CLOSED",
 ]
+FlowStep = Literal["SABOTAGE", "CHALLENGE", "PREP", "TWIST"]
 RoomMode = Literal["party", "solo", "online"]
+RoomFormat = Literal["classic", "alibi-sync", "courtroom-duel"]
+JudgeArchetype = Literal[
+    "classic",
+    "narcissist",
+    "mishearer",
+    "fortuneteller",
+    "feuding",
+    "impatient",
+    "pet",
+]
 Locale = Literal["th", "en"]
 PlayerRole = Literal["host", "defendant", "jury", "bot"]
+TurnInputMethod = Literal["voice", "text", "choice"]
+TurnStamp = Literal["saved", "cap", "chaos"]
+StoryBlockKind = Literal["narrator", "scene", "interlude", "branch", "ending"]
+SceneInputMode = Literal["simultaneous_clip", "live_turn", "ai_dialogue", "chain_turn"]
+RemixPolicy = Literal["off", "template", "full"]
 
 # \Z instead of $ so trailing newlines are strictly rejected (matches JS regex)
 _ROOM_CODE_RE = re.compile(r"^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}\Z")
 _SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _ASSET_ID_RE = re.compile(r"^[a-z]+(?:\.[a-z0-9-]+)+\Z")
 _STORAGE_KEY_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9/_\-.]{0,255}\Z")
+_YOUTUBE_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}\Z")
+_LOCALE_CODE_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z]{2,4})?\Z")
+_SOURCE_HASH_RE = re.compile(r"^[a-f0-9]{16,64}\Z")
 _WHITESPACE_CTRL_RE = re.compile(r"[\r\n\t]+")
 _MULTI_SPACE_RE = re.compile(r"\s+")
 _DEDUP_SUFFIX_RE = re.compile(r" #[1-9]\d?\Z")
@@ -86,9 +107,19 @@ def _validate_storage_key(value: str | None) -> str | None:
     return value
 
 
+def _validate_slug(value: str) -> str:
+    if len(value) > 64 or not _SLUG_RE.match(value):
+        raise ValueError("invalid slug")
+    return value
+
+
+PersonaText = Annotated[str, AfterValidator(_clean_single_line(1, 160))]
 WordText = Annotated[str, AfterValidator(_clean_single_line(1, 40))]
+JudgeRuleText = Annotated[str, AfterValidator(_clean_single_line(1, 120))]
 CastLineText = Annotated[str, AfterValidator(_clean_single_line(1, 140))]
 TranscriptText = Annotated[str, AfterValidator(_validate_transcript)]
+SlugText = Annotated[str, AfterValidator(_validate_slug)]
+ScenarioText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
 def sanitize_display_name(raw: str) -> str:
@@ -139,6 +170,7 @@ class PlayerContract(_StrictContractModel):
     displayName: str
     connected: StrictBool
     avatarId: str | None = None
+    wantsStage: StrictBool = False
 
     @field_validator("displayName")
     @classmethod
@@ -169,11 +201,88 @@ class SabotageCardEntryContract(_StrictContractModel):
     thrownByPlayerId: str = Field(min_length=1, max_length=64)
 
 
+class ChallengeSelectionContract(_StrictContractModel):
+    seat: StrictInt = Field(ge=1, le=16)
+    challengeId: SlugText
+    autoPicked: StrictBool
+
+
+class RecordingSeatContract(_StrictContractModel):
+    seat: StrictInt = Field(ge=1, le=16)
+    levels: list[Annotated[StrictInt, Field(ge=0, le=100)]] = Field(
+        default_factory=list, max_length=8
+    )
+    levelAt: StrictInt | None = Field(default=None, ge=0)
+    status: Literal["recording", "uploaded", "typed", "failed"]
+
+    @field_validator("levelAt", mode="before")
+    @classmethod
+    def reject_explicit_null_level_at(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("levelAt must be omitted rather than null")
+        return value
+
+
+class RecordingWindowContract(_StrictContractModel):
+    id: StrictInt = Field(ge=0)
+    stage: Literal["capturing", "finalizing"]
+    captureEndsAt: StrictInt = Field(ge=0)
+
+
+class ChallengePromptContract(_StrictContractModel):
+    id: SlugText
+    category: Literal["self-sabotage", "voice", "odd-rule", "constraint"]
+    title: ScenarioText
+    rule: ScenarioText
+
+
+class SabotageWordsContract(_StrictContractModel):
+    must: list[WordText] = Field(min_length=1)
+    banned: list[WordText] = Field(min_length=1)
+
+
+class CastPersonaContract(_StrictContractModel):
+    want: PersonaText
+    secret: PersonaText
+    softSpot: PersonaText
+    bonds: dict[SlugText, PersonaText]
+
+
+class TwistPromptContract(_StrictContractModel):
+    id: SlugText
+    text: CastLineText
+
+
+class DeckContentContract(_StrictContractModel):
+    sabotage: SabotageWordsContract
+    challenges: list[ChallengePromptContract] = Field(min_length=1)
+    twists: list[TwistPromptContract] = Field(min_length=1)
+
+
 class ScoreEntryContract(_StrictContractModel):
     playerId: str = Field(min_length=1, max_length=64)
-    aiScore: FiniteNumber = Field(ge=0.0, le=100.0)
-    crowdScore: FiniteNumber = Field(ge=0.0, le=100.0)
-    totalScore: FiniteNumber = Field(ge=0.0, le=100.0)
+    aiScore: StrictInt = Field(ge=0, le=1000)
+    crowdScore: StrictInt = Field(ge=0, le=1000)
+    totalScore: StrictInt = Field(ge=0, le=1000)
+    runoffVotes: StrictInt | None = Field(default=None, ge=0)
+    mysteryHidden: StrictBool
+    titles: list[WordText] = Field(max_length=4)
+
+
+class StoryCarryOverContract(_StrictContractModel):
+    meters: dict[SlugText, FiniteNumber] = Field(max_length=8)
+    items: list[WordText] = Field(max_length=2)
+    memoryQuotes: list[CastLineText] = Field(max_length=3)
+    secretsUnlocked: list[SlugText] = Field(max_length=8)
+
+
+class EpisodeRunStateContract(_StrictContractModel):
+    episodeId: SlugText
+    currentBlockId: SlugText
+    currentBlockKind: StoryBlockKind
+    visitedBlockIds: list[SlugText] = Field(min_length=1, max_length=16)
+    carryOver: StoryCarryOverContract
+    unlockedEndingId: SlugText | None
 
 
 class RulesSecondsContract(_StrictContractModel):
@@ -182,19 +291,35 @@ class RulesSecondsContract(_StrictContractModel):
     challengePick: StrictInt = Field(gt=0)
     prep: StrictInt = Field(gt=0)
     record: StrictInt = Field(gt=0)
+    recordUpload: StrictInt | None = Field(default=None, gt=0)
+    verdict: StrictInt | None = Field(default=None, gt=0)
     twist: StrictInt = Field(gt=0)
     reconnect: StrictInt = Field(gt=0)
+
+    @field_validator("recordUpload", "verdict", mode="before")
+    @classmethod
+    def reject_explicit_null(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("optional seconds must be omitted rather than null")
+        return value
 
 
 class RulesPointsContract(_StrictContractModel):
     mustSay: StrictInt
     banned: StrictInt
     challenge: StrictInt
+    snipeBonus: StrictInt
     predictCorrect: StrictInt
     juryTop: list[StrictInt] = Field(min_length=1)
 
 
+class ReactionTimingContract(_StrictContractModel):
+    batchMs: StrictInt = Field(gt=0)
+    cooldownMs: StrictInt = Field(gt=0)
+
+
 class RulesLimitsContract(_StrictContractModel):
+    reaction: ReactionTimingContract | None = None
     sabotagePerJuror: StrictInt = Field(gt=0)
     sabotagePerDefendant: StrictInt = Field(gt=0)
     challengeChoices: StrictInt = Field(gt=0)
@@ -204,10 +329,33 @@ class RulesLimitsContract(_StrictContractModel):
     twistsPerRound: StrictInt = Field(ge=0)
 
 
+class RulesInputMultipliersContract(_StrictContractModel):
+    voice: FiniteNumber = Field(gt=0.0, le=2.0)
+    text: FiniteNumber = Field(gt=0.0, le=2.0)
+    choice: FiniteNumber = Field(gt=0.0, le=2.0)
+
+
+class JudgeStyleContract(_StrictContractModel):
+    mood: Literal["kind", "normal", "harsh"]
+    taste: JudgeTasteContract | None = None
+    archetype: JudgeArchetype | None = None
+    customRule: JudgeRuleText | None = None
+
+    @field_validator("archetype", "customRule", mode="before")
+    @classmethod
+    def reject_explicit_null_judge_extras(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("optional judge fields must be omitted rather than null")
+        return value
+
+
 class RulesScoringContract(_StrictContractModel):
     aiWeight: FiniteNumber = Field(ge=0.0, le=1.0)
     crowdWeight: FiniteNumber = Field(ge=0.0, le=1.0)
+    crowdPriorVotes: FiniteNumber = Field(gt=0.0)
     runoffGap: FiniteNumber = Field(ge=0.0)
+    inputMultipliers: RulesInputMultipliersContract
+    judges: JudgeStyleContract | None = None
 
     @model_validator(mode="after")
     def weights_sum_to_one(self) -> "RulesScoringContract":
@@ -218,26 +366,107 @@ class RulesScoringContract(_StrictContractModel):
 
 class GameRulesContract(_StrictContractModel):
     defendantsPerRound: StrictInt = Field(ge=1)
+    flow: list[FlowStep] = Field(
+        default_factory=lambda: ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"], min_length=1
+    )
+    turnOrder: Literal["oneByOne", "together"] = "together"
+    format: RoomFormat | None = None
     seconds: RulesSecondsContract
     points: RulesPointsContract
     limits: RulesLimitsContract
     scoring: RulesScoringContract
+
+    @field_validator("format", mode="before")
+    @classmethod
+    def reject_explicit_null_format(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("format must be omitted rather than null")
+        return value
+
+    @field_validator("flow")
+    @classmethod
+    def flow_steps_are_unique(cls, steps: list[FlowStep]) -> list[FlowStep]:
+        if len(set(steps)) != len(steps):
+            raise ValueError("flow repeats a step")
+        return steps
+
+
+class CreatedCastTextContract(_StrictContractModel):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+    bio: Annotated[str, StringConstraints(strip_whitespace=True, min_length=4, max_length=160)]
+
+
+class CreatedEpisodeTextContract(_StrictContractModel):
+    locale: Locale
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=80)]
+    tagline: Annotated[str, StringConstraints(strip_whitespace=True, min_length=4, max_length=140)]
+    situation: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=8, max_length=240)
+    ]
+    cast: dict[SlugText, CreatedCastTextContract]
+    blockTitles: dict[SlugText, str]
+
+
+class CreatedCastMemberContract(_StrictContractModel):
+    id: SlugText
+    role: Literal["lead", "bubble"]
+    asset: str = Field(pattern=r"^[a-z]+(?:\.[a-z0-9-]+)+$")
+
+
+class SharedEpisodeContract(_StrictContractModel):
+    shareSlug: SlugText
+    backdrop: str = Field(pattern=r"^[a-z]+(?:\.[a-z0-9-]+)+$")
+    cast: list[CreatedCastMemberContract] = Field(min_length=1, max_length=3)
+    text: CreatedEpisodeTextContract
+    roundSituations: (
+        list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=8, max_length=300)]]
+        | None
+    ) = Field(default=None, min_length=1, max_length=8)
+
+
+class RoomDoorContract(_StrictContractModel):
+    maxPeople: StrictInt = Field(ge=2, le=63)
+    isListed: StrictBool
+    isLocked: StrictBool
 
 
 class RoomSnapshotContract(_StrictContractModel):
     code: str
     mode: RoomMode
     locale: Locale
-    stageId: str
+    stageId: SlugText
+    customEpisode: SharedEpisodeContract | None = None
+    # Only the API moves the story along; the worker hands it back untouched.
+    story: dict[str, JsonValue] | None = None
+    door: RoomDoorContract | None = None
+    situationId: SlugText | None = None
+    twistId: SlugText | None = None
     phase: RoomPhase
     seq: StrictInt = Field(ge=0)
     serverNow: StrictInt = Field(ge=0)
     phaseEndsAt: StrictInt | None = Field(ge=0)
     players: list[PlayerContract] = Field(max_length=64)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
+    readyPlayerIds: list[str] = Field(max_length=16)
+    sabotageRound: StrictInt = Field(default=0, ge=0)
+    challengeRound: StrictInt = Field(default=0, ge=0)
+    challengeSelections: list[ChallengeSelectionContract] = Field(
+        default_factory=list, max_length=16
+    )
+    recordingSeats: list[RecordingSeatContract] = Field(default_factory=list, max_length=16)
+    recordingWindow: RecordingWindowContract | None = None
+    believabilityPole: StrictInt = Field(ge=-100, le=100)
     sabotageCards: list[SabotageCardEntryContract] = Field(max_length=32)
     scores: list[ScoreEntryContract] = Field(max_length=16)
+    episodeRun: EpisodeRunStateContract | None
     rules: GameRulesContract
+
+    @field_validator("customEpisode", "story", "door", "situationId", "twistId", mode="before")
+    @classmethod
+    def reject_explicit_null_round_content(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("round content must be omitted rather than null")
+        return value
 
     @field_validator("code")
     @classmethod
@@ -246,29 +475,58 @@ class RoomSnapshotContract(_StrictContractModel):
             raise ValueError("invalid room code")
         return value
 
-    @field_validator("stageId")
+    @field_validator("readyPlayerIds")
     @classmethod
-    def check_stage_id(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid stageId")
-        return value
+    def check_ready_ids(cls, values: list[str]) -> list[str]:
+        for v in values:
+            if not (1 <= len(v) <= 64):
+                raise ValueError("invalid player id in readyPlayerIds")
+        return values
+
+    @model_validator(mode="after")
+    def unique_challenge_and_recording_seats(self) -> "RoomSnapshotContract":
+        challenge_seats = [selection.seat for selection in self.challengeSelections]
+        if len(challenge_seats) != len(set(challenge_seats)):
+            raise ValueError("challengeSelections contains duplicate seats")
+        rec_seats = [seat.seat for seat in self.recordingSeats]
+        if len(rec_seats) != len(set(rec_seats)):
+            raise ValueError("recordingSeats contains duplicate seats")
+        return self
+
+
+class BannedCardRefContract(_StrictContractModel):
+    word: WordText
+    thrownByPlayerId: str = Field(min_length=1, max_length=64)
+
+
+class SnipedHitContract(_StrictContractModel):
+    word: WordText
+    thrownByPlayerId: str = Field(min_length=1, max_length=64)
+    bonusPoints: StrictInt = Field(gt=0)
 
 
 class TurnRequestContract(_StrictContractModel):
     turnId: str = Field(min_length=1, max_length=64)
     roomCode: str
-    stageId: str
-    situationId: str
+    stageId: SlugText
+    situationId: SlugText
+    twistId: SlugText | None = None
     locale: Locale
     seat: StrictInt = Field(ge=1, le=16)
     playerId: str = Field(min_length=1, max_length=64)
     displayName: str
+    inputMethod: TurnInputMethod
     transcript: TranscriptText
     audioClipKey: str | None
+    audioClipUrl: str | None = Field(
+        default=None, max_length=2048, pattern=r"^https://storage\.googleapis\.com/"
+    )
     durationSeconds: FiniteNumber = Field(ge=0.0, le=60.0)
     mustWords: list[WordText] = Field(max_length=6)
     bannedWords: list[WordText] = Field(max_length=6)
-    challengeId: str | None
+    bannedCards: list[BannedCardRefContract] = Field(max_length=6)
+    previousTurnsSummary: list[CastLineText] = Field(max_length=3)
+    challengeId: SlugText | None
 
     @field_validator("roomCode")
     @classmethod
@@ -277,24 +535,10 @@ class TurnRequestContract(_StrictContractModel):
             raise ValueError("invalid roomCode")
         return value
 
-    @field_validator("stageId", "situationId")
-    @classmethod
-    def check_slugs(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid slug")
-        return value
-
     @field_validator("audioClipKey")
     @classmethod
     def check_audio_clip_key(cls, value: str | None) -> str | None:
         return _validate_storage_key(value)
-
-    @field_validator("challengeId")
-    @classmethod
-    def check_challenge_id(cls, value: str | None) -> str | None:
-        if value is not None and not _SLUG_RE.match(value):
-            raise ValueError("invalid challengeId")
-        return value
 
     @field_validator("displayName")
     @classmethod
@@ -303,7 +547,7 @@ class TurnRequestContract(_StrictContractModel):
 
 
 class CastReplyWireContract(_StrictContractModel):
-    castId: str
+    castId: SlugText
     line: CastLineText
     score: FiniteNumber = Field(ge=0.0, le=10.0)
     scoreDelta: StrictInt = Field(ge=-30, le=30)
@@ -311,12 +555,18 @@ class CastReplyWireContract(_StrictContractModel):
     provider: str = Field(min_length=1, max_length=64)
     fallback: StrictBool
 
-    @field_validator("castId")
-    @classmethod
-    def check_cast_id(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid castId")
-        return value
+
+class TurnScoreBreakdownContract(_StrictContractModel):
+    judgePoints: list[StrictInt] = Field(min_length=1, max_length=3)
+    judgeMax: StrictInt = Field(ge=1, le=60)
+    judgesTotal: StrictInt = Field(ge=0, le=60)
+    durationBonus: StrictInt = Field(ge=0, le=20)
+    mustBonus: StrictInt = Field(ge=0, le=50)
+    bannedPenalty: StrictInt = Field(ge=-50, le=0)
+    challengeBonus: StrictInt = Field(ge=0, le=50)
+    aiMax: StrictInt = Field(ge=0, le=100)
+    crowdMax: StrictInt = Field(ge=0, le=100)
+    maxTotal: StrictInt = Field(ge=1, le=1000)
 
 
 class TurnResponseContract(_StrictContractModel):
@@ -324,13 +574,19 @@ class TurnResponseContract(_StrictContractModel):
     roomCode: str
     seat: StrictInt = Field(ge=1, le=16)
     transcript: TranscriptText
-    replies: list[CastReplyWireContract] = Field(min_length=3, max_length=3)
+    replies: list[CastReplyWireContract] = Field(min_length=1, max_length=3)
     leadTtsAudioKey: str | None
     detScore: FiniteNumber = Field(ge=-50.0, le=50.0)
-    aiScore: FiniteNumber = Field(ge=0.0, le=100.0)
+    inputMultiplier: FiniteNumber = Field(gt=0.0, le=2.0)
+    aiScore: StrictInt = Field(ge=0, le=1000)
+    stamp: TurnStamp
     injectionDetected: StrictBool
     matchedMustWords: list[WordText] = Field(max_length=6)
     hitBannedWords: list[WordText] = Field(max_length=6)
+    snipedHits: list[SnipedHitContract] = Field(max_length=6)
+    challengeBonus: StrictInt | None = Field(default=None, ge=0, le=1000)
+    scoreBreakdown: TurnScoreBreakdownContract | None = None
+    marks: JudgeMarksContract | None = None
 
     @field_validator("roomCode")
     @classmethod
@@ -366,8 +622,13 @@ class RoomSnapshotEvent(_BaseSseEvent):
 class PhaseChangedEvent(_BaseSseEvent):
     type: Literal["phase.changed"]
     phase: RoomPhase
+    situationId: SlugText | None = None
+    twistId: SlugText | None = None
     phaseEndsAt: StrictInt | None = Field(ge=0)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
+    sabotageRound: StrictInt | None = Field(default=None, ge=0)
+    recordingWindow: RecordingWindowContract | None = None
+    recordingSeats: list[RecordingSeatContract] | None = Field(default=None, max_length=16)
 
 
 class PlayerJoinedEvent(_BaseSseEvent):
@@ -381,6 +642,20 @@ class PlayerLeftEvent(_BaseSseEvent):
     reason: Literal["disconnect", "kicked", "left"]
 
 
+class PlayerReadyEvent(_BaseSseEvent):
+    type: Literal["player.ready"]
+    playerId: str = Field(min_length=1, max_length=64)
+    readyPlayerIds: list[str] = Field(max_length=16)
+
+    @field_validator("readyPlayerIds")
+    @classmethod
+    def check_ready_ids(cls, values: list[str]) -> list[str]:
+        for v in values:
+            if not (1 <= len(v) <= 64):
+                raise ValueError("invalid player id in readyPlayerIds")
+        return values
+
+
 class CardThrownEvent(_BaseSseEvent):
     type: Literal["card.thrown"]
     card: SabotageCardEntryContract
@@ -390,20 +665,27 @@ class CardThrownEvent(_BaseSseEvent):
 class ChallengePickedEvent(_BaseSseEvent):
     type: Literal["challenge.picked"]
     seat: StrictInt = Field(ge=1, le=16)
-    challengeId: str
+    challengeId: SlugText
     autoPicked: StrictBool
 
-    @field_validator("challengeId")
-    @classmethod
-    def check_challenge_id(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid challengeId")
-        return value
+
+class RecordingLevelEvent(_BaseSseEvent):
+    type: Literal["recording.level"]
+    recordingId: StrictInt = Field(ge=0)
+    seat: StrictInt = Field(ge=1, le=16)
+    levels: list[Annotated[StrictInt, Field(ge=0, le=100)]] = Field(max_length=8)
+
+
+class RecordingStatusEvent(_BaseSseEvent):
+    type: Literal["recording.status"]
+    seat: StrictInt = Field(ge=1, le=16)
+    status: Literal["uploaded", "typed", "failed"]
 
 
 class TurnScoredEvent(_BaseSseEvent):
     type: Literal["turn.scored"]
     result: TurnResponseContract
+    score: ScoreEntryContract | None = None
 
 
 class VoteUpdatedEvent(_BaseSseEvent):
@@ -411,12 +693,14 @@ class VoteUpdatedEvent(_BaseSseEvent):
     seat: StrictInt = Field(ge=1, le=16)
     capCount: StrictInt = Field(ge=0)
     savedCount: StrictInt = Field(ge=0)
+    score: ScoreEntryContract | None = None
 
 
 class ReactionBurstEvent(_BaseSseEvent):
     type: Literal["reaction.burst"]
     stickerId: str
     count: StrictInt = Field(ge=1, le=50)
+    poleDelta: StrictInt = Field(ge=-50, le=50)
 
     @field_validator("stickerId")
     @classmethod
@@ -424,6 +708,17 @@ class ReactionBurstEvent(_BaseSseEvent):
         if not _ASSET_ID_RE.match(value):
             raise ValueError("invalid stickerId")
         return value
+
+
+class CommentPostedEvent(_BaseSseEvent):
+    type: Literal["comment.posted"]
+    displayName: str = Field(min_length=1, max_length=16)
+    text: str = Field(min_length=1, max_length=60)
+
+
+class EpisodeBlockChangedEvent(_BaseSseEvent):
+    type: Literal["episode.blockChanged"]
+    episodeRun: EpisodeRunStateContract
 
 
 class RoomClosedEvent(_BaseSseEvent):
@@ -436,11 +731,94 @@ SSEEventContract = Annotated[
     | PhaseChangedEvent
     | PlayerJoinedEvent
     | PlayerLeftEvent
+    | PlayerReadyEvent
     | CardThrownEvent
     | ChallengePickedEvent
+    | RecordingLevelEvent
+    | RecordingStatusEvent
     | TurnScoredEvent
     | VoteUpdatedEvent
     | ReactionBurstEvent
+    | CommentPostedEvent
+    | EpisodeBlockChangedEvent
     | RoomClosedEvent,
     Field(discriminator="type"),
 ]
+
+
+class PresetBgmSpecContract(_StrictContractModel):
+    kind: Literal["preset"]
+    assetId: SlugText
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 60))]
+    defaultVolume: FiniteNumber = Field(default=0.45, ge=0.0, le=1.0)
+
+
+class YoutubeBgmSpecContract(_StrictContractModel):
+    kind: Literal["youtube"]
+    videoId: str
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 80))]
+    startSeconds: StrictInt = Field(default=0, ge=0, le=3600)
+    defaultVolume: FiniteNumber = Field(default=0.4, ge=0.0, le=1.0)
+    fallbackPresetId: SlugText | None = None
+
+    @field_validator("videoId")
+    @classmethod
+    def check_video_id(cls, value: str) -> str:
+        if not _YOUTUBE_VIDEO_ID_RE.match(value):
+            raise ValueError("invalid YouTube videoId")
+        return value
+
+    @field_validator("fallbackPresetId", mode="before")
+    @classmethod
+    def reject_explicit_null_fallback_preset(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("fallbackPresetId must be omitted rather than null")
+        return value
+
+
+class UploadedBgmSpecContract(_StrictContractModel):
+    kind: Literal["uploaded"]
+    storageKey: str
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 80))]
+    defaultVolume: FiniteNumber = Field(default=0.45, ge=0.0, le=1.0)
+
+    @field_validator("storageKey")
+    @classmethod
+    def check_storage_key(cls, value: str) -> str:
+        validated = _validate_storage_key(value)
+        if validated is None:
+            raise ValueError("invalid storage key")
+        return validated
+
+
+EpisodeBgmSpecContract = Annotated[
+    PresetBgmSpecContract | YoutubeBgmSpecContract | UploadedBgmSpecContract,
+    Field(discriminator="kind"),
+]
+
+
+class LocalizedEpisodeOverlayContract(_StrictContractModel):
+    episodeId: SlugText
+    sourceLocale: str
+    targetLocale: str
+    sourceHash: str
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 80))]
+    tagline: Annotated[str, AfterValidator(_clean_single_line(1, 140))]
+    situation: Annotated[str, AfterValidator(_clean_single_line(1, 240))]
+    mustWords: list[WordText] = Field(default_factory=list, max_length=6)
+    bannedWords: list[WordText] = Field(default_factory=list, max_length=6)
+    castDisplayNames: dict[SlugText, WordText] = Field(default_factory=dict)
+
+    @field_validator("sourceLocale", "targetLocale")
+    @classmethod
+    def check_locale(cls, value: str) -> str:
+        if not _LOCALE_CODE_RE.match(value):
+            raise ValueError("invalid locale code")
+        return value
+
+    @field_validator("sourceHash")
+    @classmethod
+    def check_source_hash(cls, value: str) -> str:
+        if not _SOURCE_HASH_RE.match(value):
+            raise ValueError("invalid sourceHash")
+        return value

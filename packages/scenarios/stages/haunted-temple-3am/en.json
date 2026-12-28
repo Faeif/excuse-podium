@@ -1,0 +1,48 @@
+{
+  "title": "3 AM Haunted Temple Tour",
+  "tagline": "Your ghost-hunting livestream went sideways — explain yourself to the monk!",
+  "cast": {
+    "luang-phi": {
+      "name": "Witty Night Monk",
+      "criterion": "Karma & Calm"
+    },
+    "uncle-tuktuk": {
+      "name": "3 AM Tuk-Tuk Uncle",
+      "criterion": "Bravery"
+    },
+    "nurse-fon": {
+      "name": "Night-Shift Nurse Fon",
+      "criterion": "Sanity Check"
+    }
+  },
+  "situations": {
+    "s1": "Your crew snuck into the temple at 3 AM to ghost-hunt, and you knocked over the offering table then bit into the boiled chicken because you were hungry.",
+    "s2": "Everyone swore 'no friend left behind', yet two seconds after the flashlight died you sprinted to the tuk-tuk leaving your friends climbing the gate.",
+    "s3": "You threw a white bedsheet over your head to prank your friends on stream, then the monk shone a giant flashlight right in your face.",
+    "s4": "You hid a Bluetooth speaker behind the banyan tree to fake spooky noises for views, until the laughing kept going after you switched it off.",
+    "s5": "Your friend froze in terror during a blackout, and instead of helping you recorded them with a sparkling cat-ear filter.",
+    "s6": "You swore you came at 3 AM for quiet meditation, while your backpack holds a spotlight, gimbal, and three budget ghost detectors."
+  },
+  "words": {
+    "must": ["Merit", "Volunteer", "Good aura", "Blessing", "Mindfulness", "Horoscope"],
+    "banned": ["Scared", "Ran away", "Prank", "Views", "Haunted", "Stole"]
+  },
+  "twists": [
+    {
+      "id": "ghost-t1",
+      "text": "Your livestream hits 50,000 viewers — and your mom comments live: 'GET HOME RIGHT NOW!'"
+    },
+    {
+      "id": "ghost-t2",
+      "text": "Six temple dogs sprint straight at your backpack, locking onto the unmistakable smell of offering chicken!"
+    },
+    {
+      "id": "ghost-t3",
+      "text": "Tuk-Tuk Uncle plays his rear dashcam showing you outrunning your own friends at Olympic sprint speed!"
+    },
+    {
+      "id": "ghost-t4",
+      "text": "The pavilion lights snap on right as your backpack Bluetooth speaker auto-connects and blasts dance music!"
+    }
+  ]
+}

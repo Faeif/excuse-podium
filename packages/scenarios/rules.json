@@ -1,20 +1,25 @@
 {
   "defendantsPerRound": 3,
+  "flow": ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"],
+  "turnOrder": "oneByOne",
   "seconds": {
-    "eyecatch": 3,
-    "sabotage": 15,
-    "challengePick": 5,
-    "prep": 30,
+    "eyecatch": 6,
+    "sabotage": 25,
+    "challengePick": 18,
+    "prep": 40,
     "record": 15,
-    "twist": 5,
+    "recordUpload": 60,
+    "verdict": 22,
+    "twist": 9,
     "reconnect": 60
   },
   "points": {
-    "mustSay": 3,
-    "banned": -3,
-    "challenge": 5,
-    "predictCorrect": 300,
-    "juryTop": [300, 200, 100]
+    "mustSay": 5,
+    "banned": -5,
+    "challenge": 10,
+    "snipeBonus": 20,
+    "predictCorrect": 30,
+    "juryTop": [30, 20, 10]
   },
   "limits": {
     "sabotagePerJuror": 2,
@@ -22,12 +27,19 @@
     "challengeChoices": 3,
     "heckleMaxChars": 30,
     "heckleCooldownSeconds": 5,
+    "reaction": { "batchMs": 300, "cooldownMs": 1500 },
     "createCardMaxChars": 40,
     "twistsPerRound": 1
   },
   "scoring": {
     "aiWeight": 0.85,
     "crowdWeight": 0.15,
-    "runoffGap": 3
+    "crowdPriorVotes": 4,
+    "runoffGap": 3,
+    "inputMultipliers": {
+      "voice": 1.0,
+      "text": 0.9,
+      "choice": 0.6
+    }
   }
 }

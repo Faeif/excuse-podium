@@ -1,0 +1,415 @@
+import {
+  type ChallengeReplyItem,
+  type ChallengeView,
+  type CharacterInboxResponse,
+  type CharacterMessageItem,
+  type CharacterThread,
+  type CreateChallengeRequest,
+  CreatedStory,
+  coverOf,
+  type Locale,
+  type TrophyItem,
+  type TrophyShelfResponse,
+  type WeeklyPromptEntry,
+  type WeeklyPromptView,
+} from '@ep/contracts'
+import { activeWeeklyPrompt, createdSoloStory, getSoloStory, type SoloStory } from '@ep/scenarios'
+import type { Pool } from 'pg'
+import { z } from 'zod'
+import { keepsakeForEnding } from '../domain/soloPlay.ts'
+import { findPublishedStory } from '../routes/createdStories.ts'
+import { withUserScope } from './postgres.ts'
+import type { ProgressRow, StoryProgressStore } from './storyProgress.ts'
+
+const MAX_CHALLENGE_REPLIES = 30
+const MAX_INBOX_STORIES = 18
+const MAX_MESSAGES_PER_THREAD = 30
+
+export async function resolveStoryForExtras(
+  pool: Pool | undefined,
+  slug: string,
+  locale: Locale,
+  version?: number | null,
+): Promise<{ story: SoloStory; isCreatorStory: boolean } | null> {
+  const written = getSoloStory(slug, locale)
+  if (written) return { story: written, isCreatorStory: false }
+  if (!pool || !z.uuid().safeParse(slug).success) return null
+  const published = await findPublishedStory(pool, slug, version ?? undefined)
+  if (!published) return null
+  return { story: createdSoloStory(published.story), isCreatorStory: true }
+}
+
+export async function buildTrophyShelf(
+  pool: Pool | undefined,
+  progress: StoryProgressStore,
+  userId: string,
+  locale: Locale,
+): Promise<TrophyShelfResponse> {
+  const rows = await progress.detailed(userId, 200)
+  const trophies: TrophyItem[] = []
+  for (const row of rows) {
+    const resolved = await resolveStoryForExtras(pool, row.story, locale)
+    const story = resolved?.story
+    const isCreatorStory = resolved?.isCreatorStory ?? z.uuid().safeParse(row.story).success
+    const storyTitle = story?.title ?? row.last.storyTitle ?? row.story
+    for (const endingId of row.endings) {
+      const saved = row.keepsakes[endingId]
+      const node = story?.nodes.find((n) => n.kind === 'ending' && n.id === endingId)
+      if (saved) {
+        trophies.push({
+          story: row.story,
+          storyTitle: saved.storyTitle ?? storyTitle,
+          endingId,
+          endingTitle: saved.endingTitle,
+          tone: saved.tone,
+          asset: saved.asset,
+          name: saved.name,
+          unlockedAt: saved.unlockedAt,
+          ...(isCreatorStory && { isCreatorStory: true }),
+        })
+        continue
+      }
+      if (node && node.kind === 'ending' && story) {
+        const fallback = keepsakeForEnding(story, node)
+        trophies.push({
+          story: row.story,
+          storyTitle,
+          endingId,
+          endingTitle: node.title,
+          tone: node.tone,
+          asset: fallback.asset,
+          name: fallback.name,
+          unlockedAt: row.updatedAt,
+          ...(isCreatorStory && { isCreatorStory: true }),
+        })
+        continue
+      }
+      trophies.push({
+        story: row.story,
+        storyTitle,
+        endingId,
+        endingTitle: row.last.ending === endingId ? row.last.title : endingId,
+        tone: row.last.ending === endingId && row.last.tone ? row.last.tone : 'good',
+        asset: 'prop.golden-trophy',
+        name: (row.last.ending === endingId ? row.last.title : endingId).slice(0, 60),
+        unlockedAt: row.updatedAt,
+        ...(isCreatorStory && { isCreatorStory: true }),
+      })
+    }
+  }
+  trophies.sort((a, b) => b.unlockedAt.localeCompare(a.unlockedAt))
+  return { trophies, total: trophies.length }
+}
+
+interface ChallengeRow {
+  id: string
+  creator_id: string | null
+  story_id: string
+  version: number | null
+  locale: Locale
+  node_id: string
+  story_title: string
+  prompt: string
+  listener_id: string
+  listener_name: string
+  listener_portrait: string
+  backdrop: string
+  challenger_name: string
+  challenger_answer: string
+  challenger_reply: string
+  challenger_believed: boolean
+  created_at: Date
+}
+
+interface ChallengeReplyRow {
+  id: string
+  responder_name: string
+  answer: string
+  reply: string
+  believed: boolean
+  created_at: Date
+}
+
+function toChallengeView(row: ChallengeRow, replies: ChallengeReplyRow[]): ChallengeView {
+  return {
+    id: row.id,
+    storyId: row.story_id,
+    version: row.version,
+    locale: row.locale,
+    storyTitle: row.story_title,
+    prompt: row.prompt,
+    listenerName: row.listener_name,
+    listenerPortrait: row.listener_portrait,
+    backdrop: row.backdrop,
+    challengerName: row.challenger_name,
+    challengerAnswer: row.challenger_answer,
+    challengerReply: row.challenger_reply,
+    challengerBelieved: row.challenger_believed,
+    createdAt: row.created_at.toISOString(),
+    replies: replies.map((item) => ({
+      id: item.id,
+      responderName: item.responder_name,
+      answer: item.answer,
+      reply: item.reply,
+      believed: item.believed,
+      createdAt: item.created_at.toISOString(),
+    })),
+  }
+}
+
+export async function insertChallenge(
+  pool: Pool,
+  creatorId: string | null,
+  input: CreateChallengeRequest,
+  resolved: { nodeId: string; listenerId: string },
+): Promise<ChallengeView> {
+  const { rows } = await pool.query<ChallengeRow>(
+    `INSERT INTO story_challenges(
+       creator_id, story_id, version, locale, node_id, story_title, prompt,
+       listener_id, listener_name, listener_portrait, backdrop,
+       challenger_name, challenger_answer, challenger_reply, challenger_believed
+     ) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+     RETURNING *`,
+    [
+      creatorId,
+      input.storyId,
+      input.version ?? null,
+      input.locale,
+      resolved.nodeId,
+      input.storyTitle,
+      input.prompt,
+      resolved.listenerId,
+      input.listenerName,
+      input.listenerPortrait,
+      input.backdrop,
+      input.challengerName,
+      input.challengerAnswer,
+      input.challengerReply,
+      input.challengerBelieved,
+    ],
+  )
+  return toChallengeView(rows[0] as ChallengeRow, [])
+}
+
+export async function loadChallenge(
+  pool: Pool,
+  id: string,
+): Promise<{
+  view: ChallengeView
+  nodeId: string
+  listenerId: string
+  creatorId: string | null
+} | null> {
+  const { rows } = await pool.query<ChallengeRow>('SELECT * FROM story_challenges WHERE id=$1', [
+    id,
+  ])
+  const row = rows[0]
+  if (!row) return null
+  const replies = await pool.query<ChallengeReplyRow>(
+    `SELECT id, responder_name, answer, reply, believed, created_at
+     FROM story_challenge_replies
+     WHERE challenge_id=$1
+     ORDER BY created_at DESC
+     LIMIT $2`,
+    [id, MAX_CHALLENGE_REPLIES],
+  )
+  return {
+    view: toChallengeView(row, replies.rows),
+    nodeId: row.node_id,
+    listenerId: row.listener_id,
+    creatorId: row.creator_id,
+  }
+}
+
+export async function insertChallengeReply(
+  pool: Pool,
+  challengeId: string,
+  userId: string | null,
+  reply: { responderName: string; answer: string; reply: string; believed: boolean },
+): Promise<ChallengeReplyItem> {
+  const { rows } = await pool.query<ChallengeReplyRow>(
+    `INSERT INTO story_challenge_replies(challenge_id, user_id, responder_name, answer, reply, believed)
+     VALUES($1,$2,$3,$4,$5,$6)
+     RETURNING id, responder_name, answer, reply, believed, created_at`,
+    [challengeId, userId, reply.responderName, reply.answer, reply.reply, reply.believed],
+  )
+  const item = rows[0] as ChallengeReplyRow
+  return {
+    id: item.id,
+    responderName: item.responder_name,
+    answer: item.answer,
+    reply: item.reply,
+    believed: item.believed,
+    createdAt: item.created_at.toISOString(),
+  }
+}
+
+function pickInboxCharacter(story: SoloStory, row: ProgressRow) {
+  const preferredId = row.last.told?.who ?? row.last.memory?.[0]?.to
+  return story.cast.find(({ id }) => id === preferredId) ?? story.cast[0]
+}
+
+/** Grounded follow-up opener written from the player's actual ending and quoted lie. */
+export function buildCharacterOpener(
+  story: SoloStory,
+  row: ProgressRow,
+  characterName: string,
+  locale: Locale,
+): string {
+  const said = row.last.told?.said?.trim()
+  const endingTitle = row.last.title
+  if (locale === 'en') {
+    if (said) {
+      return `Hey, still thinking about “${endingTitle}”. I haven't forgotten you telling me “${said}” — want to explain yourself now?`
+    }
+    return `Hey, it's ${characterName} from ${story.title}. After “${endingTitle}”, I figured I'd check in — still sticking to your story?`
+  }
+  if (said) {
+    return `นี่ ${characterName} นะ จบเรื่อง “${endingTitle}” ไปแล้วยังคาใจประโยคที่เธอพูดว่า “${said}” อยู่เลย ตกลงจริงหรือแถกันแน่?`
+  }
+  return `ทักมาจาก ${characterName} เรื่อง “${story.title}” หลังจบแบบ “${endingTitle}” เป็นไงบ้าง ยังจะยืนยันคำเดิมอยู่ไหม?`
+}
+
+export async function loadCharacterInbox(
+  pool: Pool,
+  progress: StoryProgressStore,
+  userId: string,
+  locale: Locale,
+): Promise<CharacterInboxResponse> {
+  const rows = await progress.detailed(userId, MAX_INBOX_STORIES)
+  if (rows.length === 0) return { threads: [] }
+
+  const stored = await withUserScope(pool, userId, (db) =>
+    db.query<{
+      id: string
+      story: string
+      character_id: string
+      sender: 'character' | 'player'
+      body: string
+      created_at: Date
+    }>(
+      `SELECT id, story, character_id, sender, body, created_at
+       FROM character_messages
+       WHERE user_id=$1
+       ORDER BY created_at ASC`,
+      [userId],
+    ),
+  )
+
+  const byStory = new Map<string, CharacterMessageItem[]>()
+  for (const msg of stored.rows) {
+    const list = byStory.get(msg.story) ?? []
+    list.push({
+      id: msg.id,
+      sender: msg.sender,
+      body: msg.body,
+      createdAt: msg.created_at.toISOString(),
+    })
+    byStory.set(msg.story, list)
+  }
+
+  const threads: CharacterThread[] = []
+  for (const row of rows) {
+    const resolved = await resolveStoryForExtras(pool, row.story, locale)
+    if (!resolved) continue
+    const { story } = resolved
+    const char = pickInboxCharacter(story, row)
+    if (!char) continue
+    const backdrop = story.places[0]?.backdrop ?? 'backdrop.classroom-r301'
+    const opener: CharacterMessageItem = {
+      id: `opener-${row.story}`,
+      sender: 'character',
+      body: buildCharacterOpener(story, row, char.name, locale),
+      createdAt: row.updatedAt,
+    }
+    const savedMessages = (byStory.get(row.story) ?? []).slice(-MAX_MESSAGES_PER_THREAD)
+    const messages = [opener, ...savedMessages]
+    const updatedAt = messages.at(-1)?.createdAt ?? row.updatedAt
+    threads.push({
+      story: row.story,
+      storyTitle: story.title,
+      endingId: row.last.ending,
+      endingTitle: row.last.title,
+      characterId: char.id,
+      characterName: char.name,
+      portrait: char.portrait ?? 'avatar.f1-creator',
+      backdrop,
+      updatedAt,
+      messages,
+    })
+  }
+  threads.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  return { threads }
+}
+
+export async function appendCharacterExchange(
+  pool: Pool,
+  userId: string,
+  storyId: string,
+  characterId: string,
+  playerBody: string,
+  characterBody: string,
+): Promise<void> {
+  await withUserScope(pool, userId, async (db) => {
+    await db.query(
+      `INSERT INTO character_messages(user_id, story, character_id, sender, body)
+       VALUES($1,$2,$3,'player',$4)`,
+      [userId, storyId, characterId, playerBody],
+    )
+    await db.query(
+      `INSERT INTO character_messages(user_id, story, character_id, sender, body)
+       VALUES($1,$2,$3,'character',$4)`,
+      [userId, storyId, characterId, characterBody],
+    )
+  })
+}
+
+export async function loadWeeklyPromptView(
+  pool: Pool | undefined,
+  locale: Locale,
+  now = new Date(),
+): Promise<WeeklyPromptView> {
+  const prompt = activeWeeklyPrompt(locale, now)
+  if (!pool) return { ...prompt, entries: [] }
+
+  const { rows } = await pool.query<{
+    slug: string
+    story: unknown
+    creator_name: string | null
+    plays: number
+    hearts: number
+  }>(
+    `SELECT s.slug, v.story, c.name AS creator_name,
+       (SELECT count(*)::int FROM story_plays p WHERE p.slug = s.slug::text) AS plays,
+       (SELECT count(*)::int FROM story_hearts h WHERE h.slug = s.slug) AS hearts
+     FROM created_stories s
+     JOIN created_story_versions v ON v.slug = s.slug AND v.version = s.version
+     LEFT JOIN creators c ON c.user_id = s.author_id
+     WHERE s.prompt_week = $1
+       AND s.version IS NOT NULL
+       AND COALESCE((v.story->>'adult')::boolean, false) = false
+       AND NOT EXISTS (SELECT 1 FROM story_listings l WHERE l.slug = s.slug AND l.state = 'blocked')
+     ORDER BY plays DESC, hearts DESC, s.updated_at DESC
+     LIMIT 20`,
+    [prompt.week],
+  )
+
+  const entries: WeeklyPromptEntry[] = []
+  for (const row of rows) {
+    const parsed = CreatedStory.safeParse(row.story)
+    if (!parsed.success) continue
+    const story = parsed.data
+    const cover = coverOf(story)
+    entries.push({
+      slug: row.slug,
+      title: story.title,
+      tagline: story.tagline,
+      backdrop: cover.backdrop,
+      portrait: cover.portrait ?? story.cast[0]?.portrait ?? 'avatar.f1-creator',
+      creatorName: row.creator_name,
+      plays: row.plays,
+      hearts: row.hearts,
+    })
+  }
+  return { ...prompt, entries }
+}

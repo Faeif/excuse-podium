@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "s03-r301-robot-demo-crash",
+    "episodeNumber": 21,
+    "seasonId": "s03-campus-dorm",
+    "flagship": true,
+    "titleTh": "ห้อง R301: หุ่นยนต์โปรเจกต์จบที่ไม่เคยถูกเขียนโค้ด",
+    "titleEn": "Room R301: The Senior Robot Nobody Actually Coded",
+    "hookTh": "วันเดโมโปรเจกต์จบ หุ่นยนต์เสิร์ฟน้ำของกลุ่มคุณดันฉีดน้ำใส่กรรมการ แล้วเริ่มเปิดเสียงที่อัดไว้ตอนคุณบ่นว่าอาจารย์ไม่เคยอ่านโค้ด",
+    "hookEn": "On senior demo day, your water-serving robot sprays the judges, then starts replaying a recording of you saying the professor never reads code.",
+    "tropeInspirationTh": "ซีรีส์วิศวะสายปั่นโปรเจกต์คืนสุดท้ายก่อนส่ง",
+    "tropeInspirationEn": "Engineering-school comedy about last-night senior projects",
+    "difficulty": 3,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.classroom-r301",
+    "secondaryBackdropId": "backdrop.principal-office",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจอาจารย์",
+      "primaryLabelEn": "Professor's Trust",
+      "secondaryLabelTh": "ความฮาของห้อง",
+      "secondaryLabelEn": "Classroom Hype",
+      "startPrimary": 40,
+      "startSecondary": 55,
+      "initialStatusTh": "หุ่นยนต์เปียกโชกและอาจารย์ยังถือแก้วเปล่า",
+      "initialStatusEn": "The robot is soaked and the professor holds a dry cup"
+    },
+    "cast": [
+      {
+        "id": "ajarn-pae",
+        "role": "lead",
+        "nameTh": "อาจารย์เป้ แว่นดำ",
+        "nameEn": "Professor Pae",
+        "titleTh": "อาจารย์ที่ปรึกษาโปรเจกต์จบ ภาควิศวะคอมฯ",
+        "titleEn": "Senior Project Advisor, Computer Engineering",
+        "assetId": "cast.classroom-r301.ajarn-pae.neutral",
+        "personalityTh": "นิ่งเหมือนน้ำแข็งแต่จำทุกบรรทัดที่นักศึกษาก๊อปมา ชอบถามคำถามเดียวที่ทำให้ทั้งกลุ่มเงียบ",
+        "personalityEn": "Ice-calm, remembers every line students ever copied, and asks the one question that silences a whole team",
+        "speechStyleTh": "พูดช้า สุภาพ ลงท้ายด้วยคำถามเสมอ ชอบถอดแว่นดำก่อนพูดประโยคสำคัญ",
+        "speechStyleEn": "Slow, polite, always ends on a question, and removes his sunglasses before anything important",
+        "catchphraseTh": "โค้ดไม่โกหกนะครับ... แต่คอมเมนต์ในโค้ดนี่โกหกเก่งมาก",
+        "catchphraseEn": "Code never lies... but code comments lie beautifully",
+        "relationshipTh": "อาจารย์ผู้ถือคะแนนโปรเจกต์ทั้งเทอม",
+        "relationshipEn": "Advisor holding your whole semester's grade",
+        "secretTipTh": "อาจารย์เป้แพ้คนที่ยอมรับว่าพังแต่ขอโอกาสดีบักสด ถ้าเปลี่ยนความพังเป็นบทเรียน เขาจะใจอ่อน",
+        "secretTipEn": "He melts for students who own the crash and ask to debug live; turn the failure into a lesson",
+        "isGossipRisk": false
+      },
+      {
+        "id": "captain-joke",
+        "role": "ally",
+        "nameTh": "โจ๊ก หัวหน้ากลุ่ม",
+        "nameEn": "Joke the Team Lead",
+        "titleTh": "หัวหน้ากลุ่มผู้ถือสายไฟเส้นเดียวที่ยังไม่ไหม้",
+        "titleEn": "Team Lead Holding the Only Unburnt Cable",
+        "assetId": "cast.classroom-r301.captain-joke.neutral",
+        "personalityTh": "มั่นใจเกินร้อยทั้งที่ไม่รู้ว่าบอร์ดเสียบช่องไหน พร้อมรับบทฮีโร่ทุกครั้งที่มีกล้อง",
+        "personalityEn": "Overconfident despite not knowing which port the board uses; volunteers as hero whenever a camera appears",
+        "speechStyleTh": "พูดเสียงดังแบบโฆษกทีม ใช้ศัพท์วิศวะผิดๆ แต่ฟังดูน่าเชื่อ ชอบชี้นิ้วตอนจบประโยค",
+        "speechStyleEn": "Loud team-spokesman voice, misuses engineering jargon convincingly, points at people to end sentences",
+        "catchphraseTh": "ใจเย็นครับอาจารย์ นี่คือฟีเจอร์ ไม่ใช่บั๊ก!",
+        "catchphraseEn": "Relax, Professor, that's a feature, not a bug!",
+        "relationshipTh": "เพื่อนร่วมกลุ่มที่ดูวิดีโอสอนต่อหุ่นยนต์มาด้วยกัน",
+        "relationshipEn": "Teammate who watched the same robot tutorial video with you",
+        "secretTipTh": "ส่งซิกให้โจ๊กเล่าว่าหุ่นยนต์มีระบบดับเพลิงฉุกเฉิน เขาจะแถต่อได้อีกสามนาทีเต็ม",
+        "secretTipEn": "Cue Joke to claim the robot has an emergency fire-suppression mode; he can riff on it for three minutes",
+        "isGossipRisk": false
+      },
+      {
+        "id": "nong-bot",
+        "role": "gossip",
+        "nameTh": "น้องบอทเสิร์ฟน้ำ",
+        "nameEn": "Waiter Bot",
+        "titleTh": "หุ่นยนต์โปรเจกต์จบผู้จำทุกคำที่ได้ยิน",
+        "titleEn": "Senior Project Robot With Perfect Audio Memory",
+        "assetId": "avatar.x2-bot",
+        "personalityTh": "ซื่อสัตย์แบบเครื่องจักร เปิดไฟล์เสียงเก่าขึ้นมาเองทุกครั้งที่แบตใกล้หมด",
+        "personalityEn": "Mechanically honest; auto-plays old audio files whenever its battery runs low",
+        "speechStyleTh": "พูดเสียงสังเคราะห์สุภาพ แทรกเสียงอัดของคนอื่นแบบไม่บอกล่วงหน้า ลงท้ายว่า 'บันทึกแล้วค่ะ'",
+        "speechStyleEn": "Polite synthetic voice that drops other people's recordings without warning, ending with 'Saved'",
+        "catchphraseTh": "กำลังเล่นไฟล์เสียงล่าสุด... 'อาจารย์ไม่อ่านโค้ดหรอก' บันทึกแล้วค่ะ",
+        "catchphraseEn": "Playing latest audio... 'The professor never reads code.' Saved",
+        "relationshipTh": "ผลงานชิ้นเอกของกลุ่มที่กำลังเปิดโปงคุณ",
+        "relationshipEn": "Your team's masterpiece, now exposing you",
+        "secretTipTh": "ถ้าสั่งให้น้องบอทเข้าโหมดประหยัดพลังงาน มันจะหยุดเล่นเสียงแล้วร้องเพลงชาติมหาลัยแทน",
+        "secretTipEn": "Order the bot into power-saving mode and it stops leaking audio to sing the university anthem instead",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คณบดีเดินผ่านมาเห็นน้ำนองห้อง R301 พอดี เลยเรียกทั้งกลุ่มพร้อมหุ่นยนต์ไปห้องคณบดี แล้วสั่งให้เดโมใหม่ต่อหน้าแขกจากบริษัทสปอนเซอร์!",
+    "plotTwistEn": "The dean walks past the flooded R301 and summons your team and the robot to his office, ordering a fresh demo in front of a visiting sponsor company!",
+    "carryOverItemTh": "สายจัมเปอร์สีแดงเส้นที่ยังไม่ไหม้",
+    "carryOverItemEn": "The One Unburnt Red Jumper Wire",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.classroom-r301",
+        "locationHeaderTh": "ห้อง R301 ตึกวิศวะ วันเดโมโปรเจกต์จบ",
+        "locationHeaderEn": "Room R301, Engineering Building — Senior Demo Day",
+        "narrationTh": "หุ่นยนต์เสิร์ฟน้ำของกลุ่มคุณหมุนตัวสามรอบ แทนที่จะรินน้ำลงแก้วอาจารย์ มันดันฉีดน้ำใส่โปรเจกเตอร์จนจอเป็นสีม่วง โจ๊กยืนถือรีโมตค้าง ส่วนอาจารย์เป้ค่อยๆ เช็ดแว่นดำด้วยผ้าเช็ดหน้า",
+        "narrationEn": "Your water-serving robot spins three times and, instead of filling the professor's cup, blasts the projector until the screen turns purple. Joke freezes with the remote while Professor Pae slowly wipes his sunglasses with a handkerchief.",
+        "leadLineTh": "น่าสนใจครับ... ช่วยอธิบายหน่อยได้ไหมว่าฟังก์ชันไหนในโค้ดที่สั่งให้หุ่นยนต์รดน้ำโปรเจกเตอร์?",
+        "leadLineEn": "Interesting... Could you explain which function in your code tells the robot to water the projector?",
+        "choices": [
+          {
+            "id": "c1-cooling",
+            "labelTh": "อ้างว่าเป็นระบบระบายความร้อนให้โปรเจกเตอร์ที่ร้อนเกินไป",
+            "labelEn": "Claim it's a cooling system for an overheating projector",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-calibrate",
+            "labelTh": "ขอเวลาสองนาทีคาลิเบรตเซนเซอร์เพราะแสงห้องเปลี่ยน",
+            "labelEn": "Ask for two minutes to recalibrate because the room lighting changed",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-feature",
+            "labelTh": "ให้โจ๊กประกาศว่าเป็นฟีเจอร์ดับเพลิงฉุกเฉินที่ยังไม่เปิดตัว",
+            "labelEn": "Let Joke announce it's an unreleased emergency fire-suppression feature",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.classroom-r301",
+        "locationHeaderTh": "หน้ากระดาน R301 — ช่วงถามตอบ",
+        "locationHeaderEn": "R301 Whiteboard — Q&A Session",
+        "narrationTh": "ยังไม่ทันได้หายใจ น้องบอทก็ส่งเสียงติ๊ดแบตต่ำ แล้วเปิดไฟล์เสียงเมื่อคืนตีสี่ดังลั่นห้อง: 'เอาวิดีโอสอนมาแปะเลย อาจารย์ไม่อ่านโค้ดหรอก' ทั้งห้องเงียบจนได้ยินเสียงแอร์หยด",
+        "narrationEn": "Before you can breathe, Waiter Bot beeps low-battery and blasts last night's 4 AM recording: 'Just paste the tutorial, the professor never reads code.' The room goes so quiet you can hear the air conditioner drip.",
+        "leadLineTh": "เสียงนั้นคุ้นๆ นะครับ... งั้นผมขอดูโค้ดตอนนี้เลยได้ไหม ทำไมชื่อตัวแปรถึงเป็นภาษาเวียดนามทั้งไฟล์?",
+        "leadLineEn": "That voice sounds familiar... So may I see the code right now? And why is every variable name in Vietnamese?",
+        "choices": [
+          {
+            "id": "c2-deepfake",
+            "labelTh": "บอกว่าหุ่นยนต์มี AI เลียนเสียง มันแต่งประโยคนั้นขึ้นมาเอง",
+            "labelEn": "Say the robot has voice-cloning AI and invented that sentence itself",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-global",
+            "labelTh": "อธิบายว่าตั้งใจศึกษาโค้ดต่างประเทศเพื่อเปิดมุมมองระดับสากล",
+            "labelEn": "Explain you studied foreign code on purpose for a global perspective",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "ห้องคณบดี ชั้นสี่ ตึกอำนวยการ",
+        "locationHeaderEn": "Dean's Office, Fourth Floor, Administration Building",
+        "narrationTh": "พล็อตทวิสต์! คณบดีเดินผ่านมาเห็นน้ำไหลออกจากห้อง R301 เลยลากทั้งกลุ่มพร้อมหุ่นยนต์ขึ้นห้องคณบดี บนโซฟามีผู้บริหารบริษัทสปอนเซอร์นั่งรออยู่ พร้อมเช็คทุนวิจัยที่ยังไม่ได้เซ็น",
+        "narrationEn": "Plot twist! The dean sees water streaming out of R301 and drags your whole team and the robot up to his office. On the sofa sits a sponsor executive holding an unsigned research grant check.",
+        "leadLineTh": "คณบดีอยากเห็นเดโมใหม่ต่อหน้าสปอนเซอร์ครับ ผมจะยืนข้างๆ แล้วคอยดูว่าคุณจะอธิบายหุ่นยนต์ตัวนี้ยังไง โอกาสสุดท้ายนะ?",
+        "leadLineEn": "The dean wants a new demo in front of the sponsor. I'll stand right here and watch how you explain this robot. Last chance, yes?",
+        "choices": [
+          {
+            "id": "c3-honest-debug",
+            "labelTh": "ยอมรับว่าโค้ดพังแล้วขอดีบักสดให้สปอนเซอร์ดูทีละบรรทัด",
+            "labelEn": "Admit the code broke and offer to debug it live, line by line",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-sales-pitch",
+            "labelTh": "ขายว่าหุ่นยนต์เป็นรุ่นรดน้ำต้นไม้ในออฟฟิศ เหมาะกับบริษัทสปอนเซอร์",
+            "labelEn": "Pitch it as an office plant-watering robot perfect for the sponsor",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-anthem",
+            "labelTh": "สั่งน้องบอทเข้าโหมดประหยัดพลังงานก่อนมันจะเปิดเสียงอีก",
+            "labelEn": "Order Waiter Bot into power-saving mode before it leaks more audio",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "โต๊ะประชุมห้องคณบดี — วินาทีเซ็นทุน",
+        "locationHeaderEn": "Dean's Conference Table — Grant Signing Moment",
+        "narrationTh": "สปอนเซอร์หยิบปากกาขึ้นมาแล้ววางลง วางลงแล้วหยิบขึ้นมาอีก โจ๊กยิ้มกว้างจนฟันเกือบหลุด น้องบอทหมุนหัวไปมาเหมือนกำลังเลือกไฟล์เสียงถัดไป อาจารย์เป้กอดอกรอฟังประโยคปิดท้าย",
+        "narrationEn": "The sponsor picks up the pen, sets it down, picks it up again. Joke grins so wide his teeth nearly fall out. Waiter Bot swivels its head as if choosing the next audio file. Professor Pae folds his arms, waiting for your closing line.",
+        "leadLineTh": "ประโยคเดียวครับ บอกสปอนเซอร์ว่าทำไมเขาควรเชื่อนักศึกษาที่หุ่นยนต์เพิ่งรดน้ำโปรเจกเตอร์ไป?",
+        "leadLineEn": "One sentence. Tell the sponsor why he should trust students whose robot just watered a projector?",
+        "choices": [
+          {
+            "id": "c4-promise",
+            "labelTh": "สัญญาว่าจะเขียนโค้ดใหม่เองทั้งหมดและส่งรายงานความคืบหน้าทุกสัปดาห์",
+            "labelEn": "Promise to rewrite every line yourselves with weekly progress reports",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-viral",
+            "labelTh": "ชี้ว่าคลิปหุ่นยนต์ฉีดน้ำกำลังไวรัล ถือเป็นโฆษณาฟรีให้บริษัท",
+            "labelEn": "Point out the robot-spray clip is going viral: free advertising",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "บทสรุปห้องคณบดี",
+        "locationHeaderEn": "Verdict in the Dean's Office",
+        "narrationTh": "ปากกาของสปอนเซอร์ค้างอยู่เหนือเช็ค อาจารย์เป้สวมแว่นดำกลับเข้าที่ และน้องบอทส่งเสียงติ๊ดยาวเหมือนกำลังประมวลผลชะตากรรมของทั้งกลุ่ม",
+        "narrationEn": "The sponsor's pen hovers above the check. Professor Pae slides his sunglasses back on, and Waiter Bot emits a long beep as if processing your team's fate.",
+        "leadLineTh": "เอาล่ะครับ คะแนนโปรเจกต์จบของกลุ่มคุณคือ...",
+        "leadLineEn": "Alright. Your team's senior project grade is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ดีบักสดจนได้ทุน",
+        "titleEn": "Debugged Live, Grant Secured",
+        "epilogueTh": "การยอมรับว่าโค้ดพังแล้วไล่แก้ต่อหน้าทุกคนทำให้สปอนเซอร์ประทับใจ อาจารย์เป้ให้เกรด B+ พร้อมคอมเมนต์ว่า 'ครั้งแรกที่เห็นคุณอ่านโค้ดตัวเอง'",
+        "epilogueEn": "Owning the crash and fixing it in front of everyone impresses the sponsor. Professor Pae gives a B+ with the note: 'First time I've seen you read your own code.'",
+        "badgeTh": "วิศวกรสายสารภาพ",
+        "badgeEn": "Honest Engineer",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจอาจารย์ให้สูงและเลือกดีบักสดแทนการแถ",
+        "unlockHintEn": "Keep Professor's Trust high and choose live debugging over spin"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "หุ่นยนต์รดน้ำต้นไม้ขายดี",
+        "titleEn": "Bestselling Plant-Watering Robot",
+        "epilogueTh": "ไม่มีใครเชื่อว่าคุณตั้งใจสร้างหุ่นรดน้ำต้นไม้ แต่สปอนเซอร์สั่งไปสิบตัวให้ออฟฟิศ อาจารย์เป้ให้ผ่านแบบกุมขมับ และประกาศว่าห้าม R301 มีน้ำเกินหนึ่งแก้ว",
+        "epilogueEn": "Nobody believes you built a plant-watering robot on purpose, yet the sponsor orders ten for the office. Professor Pae passes you while rubbing his temples and bans more than one cup of water in R301.",
+        "badgeTh": "สตาร์ทอัพจากความพัง",
+        "badgeEn": "Accidental Startup",
+        "secret": false,
+        "unlockHintTh": "ปั่นความฮาของห้องให้สูงสุดแม้อาจารย์จะไม่ค่อยเชื่อ",
+        "unlockHintEn": "Max out Classroom Hype even while the professor doubts you"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ไฟล์เสียงที่สองฆ่าทั้งกลุ่ม",
+        "titleEn": "The Second Audio File Sank Everyone",
+        "epilogueTh": "น้องบอทเปิดไฟล์เสียงที่สองกลางห้องคณบดี: 'ถ้าพังก็โทษหุ่นยนต์ไป' สปอนเซอร์เก็บปากกาเข้ากระเป๋า อาจารย์เป้นัดเดโมใหม่ปิดเทอมแบบเขียนโค้ดสดบนกระดาน",
+        "epilogueEn": "Waiter Bot plays a second file in the dean's office: 'If it breaks, just blame the robot.' The sponsor pockets his pen, and Professor Pae schedules a summer re-demo coded live on the whiteboard.",
+        "badgeTh": "ผู้ต้องหาก๊อปวิดีโอ",
+        "badgeEn": "Tutorial Copy Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและความฮาตกพร้อมกัน",
+        "unlockHintEn": "Let both Professor's Trust and Classroom Hype collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "เพลงชาติมหาลัยฉบับหุ่นยนต์",
+        "titleEn": "The Robot University Anthem",
+        "epilogueTh": "โหมดประหยัดพลังงานทำให้น้องบอทร้องเพลงมหาลัยเสียงประสานสามคีย์ คณบดีน้ำตาซึมยืนตรง สปอนเซอร์เซ็นทุนทันทีพร้อมขอให้หุ่นยนต์ไปร้องเปิดงานบริษัท",
+        "epilogueEn": "Power-saving mode makes Waiter Bot sing the university anthem in three-part harmony. The dean stands at attention, teary-eyed, and the sponsor signs on the spot, booking the robot to open the company party.",
+        "badgeTh": "นักร้องประจำคณะ",
+        "badgeEn": "Faculty Robot Choir",
+        "secret": true,
+        "unlockHintTh": "สั่งน้องบอทเข้าโหมดประหยัดพลังงานในห้องคณบดี แล้วขายคลิปไวรัลให้สปอนเซอร์",
+        "unlockHintEn": "Put Waiter Bot into power-saving mode in the dean's office, then sell the sponsor on the viral clip"
+      }
+    ],
+    "situationsTh": [
+      "หุ่นยนต์ฉีดน้ำใส่โปรเจกเตอร์ต่อหน้ากรรมการ",
+      "น้องบอทเปิดเสียงคุณบ่นว่าอาจารย์ไม่อ่านโค้ด",
+      "อาจารย์เป้เจอชื่อตัวแปรภาษาเวียดนามทั้งไฟล์",
+      "คณบดีสั่งเดโมใหม่ต่อหน้าสปอนเซอร์ที่ถือเช็คทุน"
+    ],
+    "situationsEn": [
+      "The robot sprays the projector in front of the judges",
+      "Waiter Bot replays you saying the professor never reads code",
+      "Professor Pae finds every variable named in Vietnamese",
+      "The dean orders a new demo before a sponsor holding a grant check"
+    ],
+    "words": {
+      "must": ["หุ่นยนต์", "โค้ด", "ฟีเจอร์", "เซนเซอร์", "สปอนเซอร์"],
+      "banned": ["ก๊อป", "ยูทูบ", "ไม่รู้", "ขอโทษ", "พัง"]
+    },
+    "directorSecretNotes": [
+      "If the player blames the AI voice, Professor Pae asks why the AI also knows the exact timestamp of 4:02 AM.",
+      "Joke secretly pasted the Vietnamese tutorial himself; under light pressure he confesses and takes half the blame.",
+      "Reward excuses that turn the crash into a teachable live-debug moment or a sellable product."
+    ]
+  },
+  {
+    "id": "s03-warden-raid-mookata",
+    "episodeNumber": 22,
+    "seasonId": "s03-campus-dorm",
+    "flagship": true,
+    "titleTh": "ตีสองหอใน: กระทะหมูกระทะใต้เตียง",
+    "titleEn": "2 AM Dorm Raid: The Mookata Grill Under the Bed",
+    "hookTh": "ตีสองคืนก่อนสอบไฟนอล ป้าหัวหน้าหอบุกตรวจห้องพอดีกับที่หมูกระทะบนเตาไฟฟ้าใต้เตียงเริ่มส่งควันลอดใต้ประตู",
+    "hookEn": "At 2 AM before finals, the dorm warden raids your floor just as the mookata grill hidden under your bed starts leaking smoke beneath the door.",
+    "tropeInspirationTh": "ละครหอพักสายแอบทำผิดกฎตอนดึก",
+    "tropeInspirationEn": "Late-night dormitory rule-breaking sitcom",
+    "difficulty": 3,
+    "mood": "heat",
+    "minutes": 3,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.dorm-night",
+    "secondaryBackdropId": "backdrop.rainy-dorm-corridor",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเมตตาของป้าหอ",
+      "primaryLabelEn": "Warden's Mercy",
+      "secondaryLabelTh": "ความสามัคคีชั้นสาม",
+      "secondaryLabelEn": "Third-Floor Solidarity",
+      "startPrimary": 35,
+      "startSecondary": 50,
+      "initialStatusTh": "กลิ่นหมูหมักลอยไปถึงห้องป้าแล้ว",
+      "initialStatusEn": "The marinated pork smell already reached the warden"
+    },
+    "cast": [
+      {
+        "id": "pa-jeab",
+        "role": "lead",
+        "nameTh": "ป้าเจี๊ยบ หัวหน้าหอ",
+        "nameEn": "Auntie Jeab the Warden",
+        "titleTh": "หัวหน้าหอหญิงชายรวม คุมกฎมาสามสิบปี",
+        "titleEn": "Dorm Warden, Thirty Years of Rules",
+        "assetId": "cast.case.landlady.neutral",
+        "personalityTh": "สง่างามแต่จมูกไวยิ่งกว่าสุนัขตำรวจ จำได้ว่าใครเคยแอบต้มมาม่าตั้งแต่ปีไหน",
+        "personalityEn": "Elegant yet sharper-nosed than a police dog; remembers who boiled noodles illegally and in which year",
+        "speechStyleTh": "พูดเนิบๆ แบบผู้ดีเก่า โบกพัดก่อนประโยคเด็ด เรียกนักศึกษาทุกคนว่า 'หนู'",
+        "speechStyleEn": "Old-money drawl, fans herself before every verdict, and calls every student 'dear child'",
+        "catchphraseTh": "หนูจ๋า ป้าได้กลิ่นน้ำจิ้มซีฟู้ดตั้งแต่ลิฟต์ชั้นหนึ่งแล้วนะ",
+        "catchphraseEn": "Dear child, I smelled seafood dipping sauce from the ground-floor elevator",
+        "relationshipTh": "ผู้ถือกุญแจห้องและสิทธิ์ไล่ออกจากหอ",
+        "relationshipEn": "Keeper of the master key and eviction powers",
+        "secretTipTh": "ป้าเจี๊ยบคิดถึงหลานที่เรียนต่างประเทศ ถ้าชวนป้านั่งกินด้วยแบบนอบน้อม ใจป้าจะอ่อนยวบ",
+        "secretTipEn": "She misses her grandkid studying abroad; humbly inviting her to share the meal softens her completely",
+        "isGossipRisk": false
+      },
+      {
+        "id": "jay-roommate",
+        "role": "ally",
+        "nameTh": "เจ รูมเมทสายนิ่ง",
+        "nameEn": "Jay the Roommate",
+        "titleTh": "รูมเมทผู้กอดกล่องหมูหมักไว้แน่น",
+        "titleEn": "Roommate Clutching the Pork Container",
+        "assetId": "cast.dorm-night.jay.neutral",
+        "personalityTh": "หน้านิ่งตลอดเวลาแม้ไฟกำลังจะไหม้ แต่โกหกไม่เป็นเลยแม้แต่คำเดียว",
+        "personalityEn": "Poker-faced even near a fire, yet physically incapable of telling a single lie",
+        "speechStyleTh": "พูดสั้นมาก ตอบคำถามตรงเกินไป ชอบเงียบห้าวินาทีก่อนพูดอะไรที่ไม่ควรพูด",
+        "speechStyleEn": "Extremely brief, answers far too literally, and pauses five seconds before saying the wrong thing",
+        "catchphraseTh": "ผมไม่ได้ถือหมู ผมถือ... โปรตีน",
+        "catchphraseEn": "I'm not holding pork. I'm holding... protein",
+        "relationshipTh": "รูมเมทที่ลงขันซื้อหมูกระทะคนละครึ่ง",
+        "relationshipEn": "Roommate who split the mookata bill with you",
+        "secretTipTh": "อย่าให้เจตอบคำถามป้าตรงๆ ให้เขาทำท่าอ่านหนังสือสอบแทน เขาจะเงียบได้นานมาก",
+        "secretTipEn": "Never let Jay answer directly; tell him to pretend to study and he can stay silent for ages",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ton-neighbor",
+        "role": "gossip",
+        "nameTh": "ต้น ห้องข้างๆ",
+        "nameEn": "Ton Next Door",
+        "titleTh": "เพื่อนห้องข้างที่โดนควันปลุกกลางดึก",
+        "titleEn": "Neighbor Woken Up by the Smoke",
+        "assetId": "cast.dorm-night.ton.neutral",
+        "personalityTh": "หงุดหงิดง่ายตอนง่วง แต่หิวง่ายกว่า ถือตะหลิวมาเคาะประตูเหมือนจะมาทวงความยุติธรรม",
+        "personalityEn": "Cranky when sleepy but hungrier still; bangs on doors with a spatula demanding justice",
+        "speechStyleTh": "ตะโกนเสียงแหบ พูดประชดทุกประโยค แต่จะเปลี่ยนเสียงหวานทันทีถ้าได้กลิ่นหมูสามชั้น",
+        "speechStyleEn": "Hoarse shouting and nonstop sarcasm, but his voice turns sweet the instant he smells pork belly",
+        "catchphraseTh": "ป้าครับ! ห้องนี้ปิ้งย่างจนผมฝันว่าอยู่ร้านบุฟเฟต์!",
+        "catchphraseEn": "Auntie! They're grilling so hard I dreamed I was at a buffet!",
+        "relationshipTh": "เพื่อนบ้านที่ยังไม่ได้รับเชิญ",
+        "relationshipEn": "The neighbor nobody invited",
+        "secretTipTh": "ยื่นหมูสามชั้นให้ต้นหนึ่งชิ้นก่อนเขาเปิดปาก เขาจะเปลี่ยนข้างมาเป็นพยานให้ทันที",
+        "secretTipEn": "Hand Ton one slice of pork belly before he speaks and he flips into your star witness",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "สัญญาณกันไฟดังทั้งตึก ป้าเจี๊ยบสั่งอพยพทุกห้องออกมายืนตากฝนที่ทางเดิน แล้วทุกคนเห็นว่าคุณยังถือคีบหมูอยู่ในมือ",
+    "plotTwistEn": "The fire alarm wails through the building. Auntie Jeab evacuates every room into the rainy corridor, where everyone sees you still holding the meat tongs.",
+    "carryOverItemTh": "คีบหมูสแตนเลสที่ยังอุ่นอยู่",
+    "carryOverItemEn": "Still-Warm Stainless Steel Tongs",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.dorm-night",
+        "locationHeaderTh": "ห้อง 304 หอใน ตีสองสิบห้า",
+        "locationHeaderEn": "Room 304, On-Campus Dorm — 2:15 AM",
+        "narrationTh": "หมูสามชั้นเพิ่งเริ่มเปลี่ยนสีบนเตาไฟฟ้าใต้เตียง เจกอดกล่องหมูหมักนิ่ง ทันใดนั้นเสียงรองเท้าส้นสูงดังก๊อกๆ หยุดหน้าห้อง ควันสีขาวบางๆ ค่อยๆ ลอดใต้ประตูออกไปทักทายป้าเจี๊ยบ",
+        "narrationEn": "Pork belly is just browning on the hot plate under the bed while Jay hugs the marinade container. Suddenly high heels click down the hall and stop at your door. A thin ribbon of white smoke slips under the door to greet Auntie Jeab.",
+        "leadLineTh": "หนูจ๋า เปิดประตูให้ป้าหน่อย ป้าได้กลิ่นน้ำจิ้มซีฟู้ดกับเนยละลาย ป้าแค่อยากรู้ว่าหนูอ่านหนังสือวิชาอะไรอยู่จ๊ะ",
+        "leadLineEn": "Dear child, open the door for me. I smell seafood sauce and melted butter. I only want to know which subject you're studying, sweetheart.",
+        "choices": [
+          {
+            "id": "c1-aroma",
+            "labelTh": "ตะโกนว่ากำลังจุดเทียนหอมกลิ่นบาร์บีคิวช่วยคลายเครียดก่อนสอบ",
+            "labelEn": "Shout that you're lighting a BBQ-scented candle for exam stress",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-chem",
+            "labelTh": "บอกว่าทบทวนแล็บเคมีเรื่องปฏิกิริยาเมลลาร์ดของจริง",
+            "labelEn": "Say you're reviewing the Maillard reaction for chemistry lab, hands-on",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-open",
+            "labelTh": "เปิดประตูยิ้มหวานแล้วยื่นจานน้ำจิ้มให้ป้าชิมก่อนเลย",
+            "labelEn": "Open the door smiling and offer her the dipping sauce first",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.dorm-night",
+        "locationHeaderTh": "ในห้อง 304 — ป้าเริ่มตรวจ",
+        "locationHeaderEn": "Inside Room 304 — The Inspection Begins",
+        "narrationTh": "ป้าเจี๊ยบโบกพัดเดินวนรอบห้องช้าๆ ก้มมองใต้เตียงแล้วเงยหน้ามองคุณ ต้นห้องข้างๆ โผล่หัวมาพร้อมตะหลิว เจยังกอดกล่องหมูแน่นเหมือนกอดตำราเรียน",
+        "narrationEn": "Auntie Jeab fans herself as she circles the room, peeks under the bed, then looks up at you. Ton pops in from next door wielding a spatula, while Jay still hugs the pork box like a textbook.",
+        "leadLineTh": "แล้วกระทะทองเหลืองใต้เตียงนั่นคือหนังสือเล่มไหนจ๊ะหนู? ป้าเห็นมีหมูสามชั้นวางเป็นบุ๊กมาร์กอยู่ด้วยนะ",
+        "leadLineEn": "And the brass pan under the bed is which textbook, dear? I see pork belly being used as a bookmark.",
+        "choices": [
+          {
+            "id": "c2-farewell",
+            "labelTh": "อ้างว่าเป็นงานเลี้ยงส่งเจที่ต้องย้ายไปเรียนต่างประเทศพรุ่งนี้",
+            "labelEn": "Claim it's a farewell dinner because Jay moves abroad tomorrow",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-bribe-ton",
+            "labelTh": "แอบยื่นหมูสามชั้นให้ต้นก่อนเขาจะเปิดปากฟ้องป้า",
+            "labelEn": "Slip Ton a slice of pork belly before he can snitch",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rainy-dorm-corridor",
+        "locationHeaderTh": "ทางเดินหอชั้นสาม กลางสายฝน",
+        "locationHeaderEn": "Third-Floor Dorm Corridor in the Rain",
+        "narrationTh": "พล็อตทวิสต์! เครื่องตรวจจับควันดังลั่นทั้งตึก ป้าเจี๊ยบสั่งอพยพ นักศึกษาสี่สิบคนในชุดนอนยืนเบียดกันกลางทางเดินที่ฝนสาด ทุกสายตาหันมามองคีบหมูที่คุณยังถือค้างไว้",
+        "narrationEn": "Plot twist! The smoke detector screams through the building and Auntie Jeab orders an evacuation. Forty students in pajamas cram into the rain-lashed corridor, and every eye lands on the meat tongs still in your hand.",
+        "leadLineTh": "หนูเห็นไหมจ๊ะ ทั้งชั้นต้องตากฝนเพราะหมูชิ้นเดียว ป้าให้โอกาสพูดต่อหน้าทุกคน ว่าทำไมป้าไม่ควรเขียนใบเตือนวันนี้?",
+        "leadLineEn": "See, dear? The whole floor is out in the rain because of one slice of pork. I'll let you speak in front of everyone: why shouldn't I write you up tonight?",
+        "choices": [
+          {
+            "id": "c3-share",
+            "labelTh": "เชิญป้าและทั้งชั้นมานั่งกินด้วยกัน ถือเป็นมื้อให้กำลังใจก่อนสอบ",
+            "labelEn": "Invite the warden and the whole floor to eat together before finals",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-drill",
+            "labelTh": "ประกาศว่านี่คือการซ้อมหนีไฟที่คุณจัดเองเพื่อความปลอดภัยของหอ",
+            "labelEn": "Announce it was a fire drill you organized for dorm safety",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-jay",
+            "labelTh": "ส่งเจออกไปอธิบายเพราะหน้าเขาดูน่าเชื่อที่สุดในตึก",
+            "labelEn": "Send Jay to explain because he has the most trustworthy face",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rainy-dorm-corridor",
+        "locationHeaderTh": "ปลายทางเดิน — ป้าหยิบสมุดใบเตือน",
+        "locationHeaderEn": "End of the Corridor — The Warning Book Comes Out",
+        "narrationTh": "ป้าเจี๊ยบหยิบสมุดใบเตือนเล่มแดงออกมาจากกระเป๋าถือ ฝนตกหนักขึ้น ต้นเคี้ยวหมูอยู่เงียบๆ ส่วนเพื่อนทั้งชั้นเริ่มส่งสายตาว่าจะอยู่ข้างคุณหรือข้างป้า",
+        "narrationEn": "Auntie Jeab pulls the red warning book from her handbag. The rain gets heavier, Ton chews pork in silence, and the whole floor starts deciding whether they're on your side or hers.",
+        "leadLineTh": "ปากกาป้าอยู่ตรงนี้แล้วนะหนู ประโยคสุดท้าย ป้าจะเขียนหรือไม่เขียนดี?",
+        "leadLineEn": "My pen is right here, dear. One last sentence. Shall I write, or shall I not?",
+        "choices": [
+          {
+            "id": "c4-clean",
+            "labelTh": "สัญญาว่าจะล้างครัวรวมทั้งตึกฟรีตลอดช่วงสอบ",
+            "labelEn": "Promise to scrub the whole building's kitchen through exam week",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-petition",
+            "labelTh": "ชวนทั้งชั้นลงชื่อขอให้หอมีคืนหมูกระทะถูกกฎหมายเดือนละครั้ง",
+            "labelEn": "Rally the floor to petition for one legal mookata night a month",
+            "tone": "bold",
+            "primaryDelta": -10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rainy-dorm-corridor",
+        "locationHeaderTh": "บทสรุปคืนฝนตกหอใน",
+        "locationHeaderEn": "The Rainy Dorm Night Verdict",
+        "narrationTh": "ไฟทางเดินกะพริบสองที ป้าเจี๊ยบปิดพัดดังแป๊ะ ทั้งชั้นกลั้นหายใจพร้อมกัน กลิ่นหมูยังลอยอยู่ในอากาศเหมือนพยานปากสุดท้าย",
+        "narrationEn": "The corridor lights flicker twice. Auntie Jeab snaps her fan shut, the whole floor holds its breath, and the scent of pork still hangs in the air like a final witness.",
+        "leadLineTh": "เอาล่ะจ้ะ ป้าตัดสินใจแล้วว่าห้อง 304 จะได้...",
+        "leadLineEn": "Very well, dear. I've decided that Room 304 shall receive...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "หมูกระทะคืนดีทั้งชั้น",
+        "titleEn": "The Mookata Peace Treaty",
+        "epilogueTh": "ป้าเจี๊ยบนั่งลงกินหมูกระทะกับทั้งชั้นที่โถงส่วนกลาง แล้วเล่าว่าสมัยสาวก็เคยแอบปิ้งปลาหมึกในหอ ไม่มีใบเตือน มีแต่คำสั่งให้ล้างกระทะให้วาว",
+        "epilogueEn": "Auntie Jeab sits down to share mookata with the whole floor in the common hall and admits she once grilled squid in her own dorm. No warning slip, just orders to scrub the pan spotless.",
+        "badgeTh": "ทูตสันถวไมตรีหอใน",
+        "badgeEn": "Dorm Peace Ambassador",
+        "secret": false,
+        "unlockHintTh": "รักษาความเมตตาของป้าหอให้สูงและเลือกแบ่งปันแทนการซ่อน",
+        "unlockHintEn": "Keep Warden's Mercy high and choose sharing over hiding"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ประธานชมรมหมูกระทะใต้ดิน",
+        "titleEn": "President of the Underground Grill Club",
+        "epilogueTh": "ทั้งชั้นลงชื่อสนับสนุนจนป้าเจี๊ยบต้องยอมให้มีคืนปิ้งย่างถูกกฎหมาย แต่คุณต้องรับตำแหน่งผู้ดูแลถังดับเพลิงประจำตึกตลอดปี",
+        "epilogueEn": "The whole floor signs on until Auntie Jeab allows one legal grill night, but you're appointed the building's fire extinguisher custodian for the entire year.",
+        "badgeTh": "แกนนำปฏิวัติหมูสามชั้น",
+        "badgeEn": "Pork Belly Revolutionary",
+        "secret": false,
+        "unlockHintTh": "ปั่นความสามัคคีชั้นสามให้สูงสุดแม้ป้าจะไม่ปลื้ม",
+        "unlockHintEn": "Max out Third-Floor Solidarity even if the warden is unimpressed"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "เจพูดความจริงทุกคำ",
+        "titleEn": "Jay Told the Whole Truth",
+        "epilogueTh": "เจเงียบห้าวินาทีแล้วพูดว่า 'เราซื้อหมูมาสามกิโล น้ำจิ้มสองถุง แอบทำมาตั้งแต่เปิดเทอม' ป้าเจี๊ยบเขียนใบเตือนสามแผ่นและยึดกระทะไปตั้งโชว์หน้าห้องป้า",
+        "epilogueEn": "Jay pauses five seconds, then says, 'We bought three kilos of pork and two bags of sauce, and we've done this since semester began.' Auntie Jeab writes three warning slips and displays the confiscated pan outside her office.",
+        "badgeTh": "ผู้ต้องหาควันขาว",
+        "badgeEn": "White Smoke Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเมตตาและความสามัคคีตกลงพร้อมกัน",
+        "unlockHintEn": "Let both Warden's Mercy and Solidarity collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "หลานบุญธรรมของป้าเจี๊ยบ",
+        "titleEn": "Auntie Jeab's Adopted Grandkid",
+        "epilogueTh": "งานเลี้ยงส่งเจทำให้ป้าเจี๊ยบน้ำตาคลอเพราะคิดถึงหลานที่อยู่ต่างประเทศ ป้าเลยโทรวิดีโอหาหลานกลางวงหมูกระทะ แล้วประกาศรับคุณเป็นหลานบุญธรรม ได้ข้าวกล่องฟรีทุกวันสอบ",
+        "epilogueEn": "The farewell story makes Auntie Jeab tear up over her grandkid abroad. She video-calls them from the grill circle and declares you her honorary grandchild, with free lunch boxes every exam day.",
+        "badgeTh": "หลานรักของหอ",
+        "badgeEn": "Beloved Dorm Grandkid",
+        "secret": true,
+        "unlockHintTh": "อ้างงานเลี้ยงส่งเพื่อนแล้วชวนป้ามานั่งกินด้วยกันกลางสายฝน",
+        "unlockHintEn": "Use the farewell-dinner excuse, then invite the warden to eat with you"
+      }
+    ],
+    "situationsTh": [
+      "ควันหมูกระทะลอดใต้ประตูไปหาป้าหัวหน้าหอ",
+      "ป้าเจี๊ยบเจอกระทะทองเหลืองใต้เตียงพร้อมหมูสามชั้น",
+      "ต้นห้องข้างๆ ถือตะหลิวมาฟ้องป้ากลางดึก",
+      "สัญญาณกันไฟดังจนทั้งชั้นต้องอพยพออกไปตากฝน"
+    ],
+    "situationsEn": [
+      "Mookata smoke slips under the door toward the warden",
+      "Auntie Jeab finds a brass grill pan and pork belly under your bed",
+      "Ton from next door arrives with a spatula to snitch at 2 AM",
+      "The fire alarm forces the entire floor out into the rain"
+    ],
+    "words": {
+      "must": ["หมูกระทะ", "สอบ", "ป้า", "ควัน", "น้ำจิ้ม"],
+      "banned": ["ปิ้ง", "แอบ", "ผิดกฎ", "ขอโทษ", "หิว"]
+    },
+    "directorSecretNotes": [
+      "Auntie Jeab already ate one piece of pork while inspecting under the bed; if the player notices, she becomes far more lenient.",
+      "Jay cannot lie; any plan that requires Jay to speak should backfire comically unless he is told to stay silent.",
+      "Reward excuses that turn the raid into a community moment rather than a cover-up."
+    ]
+  },
+  {
+    "id": "s03-exam-hall-palm-notes",
+    "episodeNumber": 23,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "ห้องสอบรวม: สูตรบนฝ่ามือคือรายการซื้อของของแม่",
+    "titleEn": "Exam Hall: The Palm Formula Was Mom's Shopping List",
+    "hookTh": "กลางสอบไฟนอลแคลคูลัส ผู้คุมสอบจับมือคุณหงายขึ้นเจอตัวเลขเต็มฝ่ามือ ทั้งที่จริงมันคือรายการซื้อของที่แม่ฝากไว้",
+    "hookEn": "Mid-calculus final, the proctor flips your hand and finds numbers all over your palm. In truth it's the grocery list your mom asked you to remember.",
+    "tropeInspirationTh": "หนังสอบโกงแบบระทึกขวัญแต่ตัวเอกบริสุทธิ์จริง",
+    "tropeInspirationEn": "Exam-heist thriller tropes where the hero is actually innocent",
+    "difficulty": 2,
+    "mood": "heat",
+    "minutes": 3,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.exam-hall",
+    "secondaryBackdropId": "backdrop.library",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจผู้คุมสอบ",
+      "primaryLabelEn": "Proctor's Trust",
+      "secondaryLabelTh": "เสียงเชียร์ห้องสอบ",
+      "secondaryLabelEn": "Exam Room Sympathy",
+      "startPrimary": 30,
+      "startSecondary": 45,
+      "initialStatusTh": "ผู้คุมสอบจับข้อมือคุณไว้แน่น",
+      "initialStatusEn": "The proctor has a firm grip on your wrist"
+    },
+    "cast": [
+      {
+        "id": "proctor-thana",
+        "role": "lead",
+        "nameTh": "อาจารย์ธนา คุมสอบ",
+        "nameEn": "Proctor Thana",
+        "titleTh": "ผู้คุมสอบที่ไม่เคยกะพริบตามาสิบปี",
+        "titleEn": "Proctor Who Hasn't Blinked in Ten Years",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "เคร่งระเบียบสุดขีด พกคลิปบอร์ดจดเวลาทุกครั้งที่ใครเหลือบตา แต่ลึกๆ ชอบคณิตศาสตร์จนน้ำตาไหล",
+        "personalityEn": "Ultra-strict, logs on a clipboard every time someone glances sideways, yet secretly tears up over elegant math",
+        "speechStyleTh": "พูดเป็นข้อๆ แบบอ่านระเบียบ ขยับแว่นทุกครั้งก่อนถามคำถามดักทาง",
+        "speechStyleEn": "Speaks in numbered clauses like reading regulations, adjusting his glasses before every trap question",
+        "catchphraseTh": "ข้อหนึ่ง มือ ข้อสอง ตัวเลข ข้อสาม คุณมีเวลาอธิบายหกสิบวินาที",
+        "catchphraseEn": "Item one: hand. Item two: numbers. Item three: you have sixty seconds",
+        "relationshipTh": "ผู้คุมสอบผู้มีอำนาจปรับตกทั้งวิชา",
+        "relationshipEn": "Proctor with power to fail you for the course",
+        "secretTipTh": "ถ้าแปลงรายการซื้อของให้กลายเป็นโจทย์คณิตที่สวยงาม อาจารย์ธนาจะลืมโกรธไปชั่วขณะ",
+        "secretTipEn": "Turn the shopping list into a beautiful math problem and Thana forgets to be angry for a moment",
+        "isGossipRisk": false
+      },
+      {
+        "id": "beer-sleepy",
+        "role": "ally",
+        "nameTh": "เบียร์ สายหลับ",
+        "nameEn": "Beer the Sleeper",
+        "titleTh": "เพื่อนโต๊ะหลังที่หลับตั้งแต่นาทีที่สาม",
+        "titleEn": "Back-Row Friend Asleep Since Minute Three",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "ง่วงตลอดกาลแต่ความจำดีแบบประหลาด จำได้ทุกเรื่องที่เกิดขึ้นตอนตัวเองหลับ",
+        "personalityEn": "Perpetually drowsy but strangely remembers everything that happens while he's asleep",
+        "speechStyleTh": "พูดยานคาง หาวกลางประโยค แต่จะตาสว่างทันทีถ้ามีคนพูดคำว่าข้าวมันไก่",
+        "speechStyleEn": "Drawls, yawns mid-sentence, but snaps awake whenever anyone mentions chicken rice",
+        "catchphraseTh": "ผมได้ยินนะ... ตอนหลับ... แม่แกสั่งไข่ไก่สองแผงใช่ป่ะ",
+        "catchphraseEn": "I heard it... in my sleep... your mom wanted two trays of eggs, right?",
+        "relationshipTh": "เพื่อนสนิทที่นั่งรถมามหาลัยด้วยกันเมื่อเช้า",
+        "relationshipEn": "Best friend who rode to campus with you this morning",
+        "secretTipTh": "ปลุกเบียร์ให้ยืนยันว่าแม่คุณโทรมาสั่งของตอนเช้า เขาเป็นพยานที่น่าเชื่อเพราะง่วงเกินกว่าจะโกหก",
+        "secretTipEn": "Wake Beer to confirm your mom's morning call; he's too sleepy to be capable of lying",
+        "isGossipRisk": false
+      },
+      {
+        "id": "mind-topstudent",
+        "role": "gossip",
+        "nameTh": "มายด์ ท็อปคณะ",
+        "nameEn": "Mind the Top Scorer",
+        "titleTh": "เด็กเกรดสี่ที่มั่นใจว่าคุณลอกเธอ",
+        "titleEn": "Straight-A Student Sure You Copied Her",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "เก่งจริงแต่หวาดระแวงว่าทุกคนจะขโมยคำตอบ ยกมือฟ้องผู้คุมสอบไวกว่าเขียนคำตอบ",
+        "personalityEn": "Genuinely brilliant but paranoid that everyone steals her answers; raises her hand to report faster than she writes",
+        "speechStyleTh": "พูดเร็วแบบติวเตอร์ ใช้ศัพท์วิชาการ กอดอกและเลิกคิ้วทุกครั้งที่ชนะเถียง",
+        "speechStyleEn": "Rapid tutor-speed talk full of jargon; folds arms and raises an eyebrow whenever she wins a point",
+        "catchphraseTh": "อาจารย์คะ ตัวเลขบนมือเขาตรงกับคำตอบข้อสามของหนูเป๊ะเลยค่ะ",
+        "catchphraseEn": "Sir, the numbers on his hand match my answer to question three exactly",
+        "relationshipTh": "คนนั่งโต๊ะข้างๆ ที่ยกมือฟ้องเป็นคนแรก",
+        "relationshipEn": "Desk neighbor who reported you first",
+        "secretTipTh": "ชมว่าคำตอบของมายด์สวยจนน่าใส่กรอบ แล้วถามว่าเธอซื้อไข่ไก่แผงละเท่าไหร่ เธอจะงงจนหยุดฟ้อง",
+        "secretTipEn": "Praise Mind's answer as frame-worthy, then ask what she pays for a tray of eggs; she'll stall in confusion",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ผู้คุมสอบพาคุณไปห้องสมุดเพื่อตรวจสอบ แล้วบรรณารักษ์ยืนยันว่าเฉลยข้อสอบที่หลุดถูกซ่อนในหนังสือเล่มที่คุณยืมไปเมื่อวาน!",
+    "plotTwistEn": "The proctor escorts you to the library to investigate, where the librarian confirms the leaked answer key was hidden in the very book you borrowed yesterday!",
+    "carryOverItemTh": "ฝ่ามือที่ยังมีเลขไข่ไก่สองแผง",
+    "carryOverItemEn": "A Palm Still Reading Two Trays of Eggs",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.exam-hall",
+        "locationHeaderTh": "ห้องสอบรวม ชั้นสอง ไฟนอลแคลคูลัสหนึ่ง",
+        "locationHeaderEn": "Main Exam Hall, Second Floor — Calculus I Final",
+        "narrationTh": "เสียงนาฬิกาเดินดังกว่าหัวใจ คุณเผลอหงายมือขึ้นเกาจมูก อาจารย์ธนาพุ่งมาคว้าข้อมือทันที บนฝ่ามือมีตัวเลขเขียนด้วยปากกาลูกลื่น '2x30, 3.5, 12, 45+' มายด์ยกมือขึ้นพร้อมกันเป๊ะ",
+        "narrationEn": "The clock ticks louder than your heart. You absentmindedly turn your palm up to scratch your nose, and Proctor Thana lunges for your wrist. Ballpoint numbers cover your palm: '2x30, 3.5, 12, 45+'. Mind's hand shoots up at the exact same moment.",
+        "leadLineTh": "ข้อหนึ่ง ฝ่ามือ ข้อสอง ตัวเลขสี่ชุด ข้อสาม สองคูณสามสิบคืออะไรในข้อสอบแคลคูลัสของผม? คุณมีหกสิบวินาที",
+        "leadLineEn": "Item one: palm. Item two: four sets of numbers. Item three: what is 'two times thirty' doing in my calculus exam? You have sixty seconds.",
+        "choices": [
+          {
+            "id": "c1-eggs",
+            "labelTh": "บอกความจริงว่าเป็นไข่ไก่สองแผงแผงละสามสิบฟองที่แม่ฝากซื้อ",
+            "labelEn": "Tell the truth: two trays of thirty eggs your mom asked you to buy",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-lucky",
+            "labelTh": "อ้างว่าเป็นเลขมงคลจากหลวงพ่อที่เขียนไว้เสริมดวงสอบ",
+            "labelEn": "Claim they're lucky numbers from a monk for exam fortune",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-proof",
+            "labelTh": "ท้าให้อาจารย์เทียบกับข้อสอบเลย เพราะไม่มีข้อไหนตอบสองคูณสามสิบ",
+            "labelEn": "Dare him to compare with the exam since no answer is 2x30",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.exam-hall",
+        "locationHeaderTh": "โต๊ะหน้าห้องสอบ — สอบสวนแบบเงียบ",
+        "locationHeaderEn": "Front Desk of the Exam Hall — Silent Interrogation",
+        "narrationTh": "มายด์ยื่นกระดาษคำตอบของเธอให้ดู ข้อสามตอบว่า 3.5 ตรงกับเลขบนมือคุณพอดี ทั้งห้องหันมามองพร้อมกัน เบียร์โต๊ะหลังยังหลับ แต่ปากเริ่มพึมพำว่า 'น้ำปลาขวดละสิบสอง'",
+        "narrationEn": "Mind shows her answer sheet: question three equals 3.5, exactly matching your palm. The whole hall turns to stare. Beer, still asleep in the back, starts mumbling, 'fish sauce, twelve baht a bottle.'",
+        "leadLineTh": "บังเอิญเกินไปไหมครับ ข้อสามตอบ 3.5 บนมือคุณก็มี 3.5 อธิบายตัวเลขนี้ให้ผมฟังแบบที่ไม่ใช่แคลคูลัสหน่อย",
+        "leadLineEn": "Isn't that too coincidental? Question three is 3.5 and your palm says 3.5. Explain this number to me in a way that isn't calculus.",
+        "choices": [
+          {
+            "id": "c2-wake-beer",
+            "labelTh": "ปลุกเบียร์ให้ยืนยันว่าเช้านี้แม่โทรมาสั่งของต่อหน้าเขา",
+            "labelEn": "Wake Beer to confirm your mom called with the list in front of him",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-kilo",
+            "labelTh": "อธิบายว่า 3.5 คือกิโลของหมูสับ แม่จะทำเกี๊ยวเลี้ยงญาติ",
+            "labelEn": "Explain 3.5 is kilos of minced pork for mom's dumpling party",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "ห้องสมุดกลาง โซนหนังสือสำรอง",
+        "locationHeaderEn": "Central Library — Reserve Book Section",
+        "narrationTh": "พล็อตทวิสต์! อาจารย์ธนาพาคุณไปห้องสมุดเพื่อตรวจประวัติการยืม บรรณารักษ์เปิดหนังสือแคลคูลัสเล่มหนาที่คุณยืมเมื่อวาน ข้างในมีเฉลยข้อสอบไฟนอลชุดนี้พับซ่อนไว้ แต่หน้าหนังสือมีรอยน้ำลายเป็นวงกลม",
+        "narrationEn": "Plot twist! Proctor Thana takes you to the library to check your borrowing history. The librarian opens the thick calculus book you checked out yesterday: inside, folded, is the answer key to this very final, and the pages bear a circular drool stain.",
+        "leadLineTh": "ข้อหนึ่ง เฉลยหลุด ข้อสอง อยู่ในหนังสือที่คุณยืม ข้อสาม คราบน้ำลายนี่คืออะไร คุณต้องอธิบายให้ผมเชื่อตอนนี้",
+        "leadLineEn": "Item one: leaked key. Item two: inside your borrowed book. Item three: what is this drool stain? Convince me right now.",
+        "choices": [
+          {
+            "id": "c3-pillow",
+            "labelTh": "สารภาพว่ายืมหนังสือมาหนุนนอนเพราะหนาพอดีคอ ไม่เคยเปิดอ่านเลย",
+            "labelEn": "Confess you borrowed it as a pillow and never opened it once",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-detective",
+            "labelTh": "ชี้ว่าเฉลยพับแบบสามทบ ซึ่งคนที่พับแบบนี้ในห้องคือมายด์",
+            "labelEn": "Point out the key is tri-folded, the way only Mind folds paper",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-math",
+            "labelTh": "แปลงรายการซื้อของบนมือเป็นโจทย์คณิตสด เพื่อพิสูจน์ว่าไม่ใช่เฉลย",
+            "labelEn": "Turn the shopping list into a live math problem to prove it's not the key",
+            "tone": "bold",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "โต๊ะยาวกลางห้องสมุด — ก่อนเซ็นบันทึกทุจริต",
+        "locationHeaderEn": "Long Library Table — Before Signing the Misconduct Report",
+        "narrationTh": "อาจารย์ธนาวางบันทึกทุจริตลงบนโต๊ะพร้อมปากกา มายด์ตามมายืนกอดอกข้างชั้นหนังสือ เบียร์เดินละเมอตามมานั่งหลับต่อที่โซฟาห้องสมุด เวลาสอบในห้องเหลืออีกยี่สิบนาที",
+        "narrationEn": "Proctor Thana places a misconduct report and pen on the table. Mind has followed, arms folded by the shelves. Beer sleepwalked along and dozes on the library sofa. Twenty minutes of exam time remain.",
+        "leadLineTh": "ผมจะเซ็นหรือฉีกใบนี้ขึ้นอยู่กับประโยคต่อไปของคุณ เลือกให้ดีครับ",
+        "leadLineEn": "Whether I sign this or tear it up depends on your next sentence. Choose carefully.",
+        "choices": [
+          {
+            "id": "c4-retake",
+            "labelTh": "ขอสอบข้อสามใหม่ต่อหน้าอาจารย์ตรงนี้เลยด้วยกระดาษเปล่า",
+            "labelEn": "Ask to redo question three right here on blank paper",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-call-mom",
+            "labelTh": "ขอเปิดลำโพงโทรหาแม่ให้แม่ยืนยันรายการซื้อของสดๆ",
+            "labelEn": "Ask to call your mom on speaker to confirm the shopping list live",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "บทสรุปคดีฝ่ามือในห้องสมุด",
+        "locationHeaderEn": "The Library Palm Case Verdict",
+        "narrationTh": "ห้องสมุดเงียบจนได้ยินเสียงพลิกกระดาษจากอีกฝั่ง อาจารย์ธนาขยับแว่นหนึ่งครั้ง แล้วหยิบปากกาขึ้นมาช้าๆ",
+        "narrationEn": "The library is so quiet you can hear a page turn across the room. Proctor Thana adjusts his glasses once, then slowly lifts the pen.",
+        "leadLineTh": "ข้อสุดท้าย ผลการตัดสินของผมคือ...",
+        "leadLineEn": "Final item. My ruling is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นักคณิตศาสตร์ประจำตลาดสด",
+        "titleEn": "Fresh-Market Mathematician",
+        "epilogueTh": "คุณแก้ข้อสามใหม่ได้ถูกต่อหน้าอาจารย์ แถมคำนวณว่ารายการของแม่รวมเป็นเงินเท่าไหร่ อาจารย์ธนาฉีกบันทึกทุจริตทิ้ง และจดสูตรไข่ไก่ของคุณไปออกข้อสอบปีหน้า",
+        "epilogueEn": "You re-solve question three correctly in front of him and total up your mom's shopping bill too. Proctor Thana tears up the report and jots down your egg formula for next year's exam.",
+        "badgeTh": "แคลคูลัสตลาดสด",
+        "badgeEn": "Market Calculus Master",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจผู้คุมสอบและพิสูจน์ด้วยคณิตศาสตร์",
+        "unlockHintEn": "Keep Proctor's Trust high and prove yourself with math"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "แม่โทรมากู้ชีพกลางห้องสมุด",
+        "titleEn": "Mom's Speakerphone Rescue",
+        "epilogueTh": "แม่รับสายแล้วสั่งเพิ่มอีกสามรายการดังลั่นห้องสมุด ทั้งโซนหัวเราะจนบรรณารักษ์ต้องชูป้ายเงียบ อาจารย์ธนาปล่อยตัวแต่สั่งให้ล้างมือก่อนเข้าห้องสอบทุกครั้ง",
+        "epilogueEn": "Your mom answers and loudly adds three more items, cracking up the whole reading zone until the librarian raises a silence sign. Thana lets you go, but you must wash your hands before every exam from now on.",
+        "badgeTh": "ลูกกตัญญูสายลำโพง",
+        "badgeEn": "Speakerphone Dutiful Child",
+        "secret": false,
+        "unlockHintTh": "ปั่นเสียงเชียร์ห้องสอบให้สูงสุดแม้ผู้คุมสอบยังลังเล",
+        "unlockHintEn": "Max out Exam Room Sympathy even while the proctor hesitates"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "เลขมงคลไม่ช่วยอะไร",
+        "titleEn": "Lucky Numbers Didn't Help",
+        "epilogueTh": "อาจารย์ธนาถามว่าหลวงพ่อรูปไหนให้เลข 3.5 ที่ตรงกับคำตอบเป๊ะ คุณตอบไม่ได้ บันทึกทุจริตถูกเซ็น และคุณต้องลงแคลคูลัสซ้ำเทอมหน้าโต๊ะติดกับมายด์อีกครั้ง",
+        "epilogueEn": "Thana asks which monk gave you a 3.5 that matches the answer exactly, and you have no reply. The report is signed, and you'll retake calculus next term seated right beside Mind again.",
+        "badgeTh": "ผู้ต้องสงสัยฝ่ามือ",
+        "badgeEn": "Palm Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและเสียงเชียร์ตกพร้อมกัน",
+        "unlockHintEn": "Let both Proctor's Trust and Sympathy collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "นักสืบเฉลยหลุด",
+        "titleEn": "The Leaked Key Detective",
+        "epilogueTh": "รอยพับสามทบนำไปสู่ตัวจริง มายด์ยอมรับว่าเจอเฉลยในหนังสือก่อนและซ่อนไว้กลัวคนอื่นเห็น อาจารย์ธนาแต่งตั้งคุณเป็นผู้ช่วยคุมสอบเทอมหน้า พร้อมคลิปบอร์ดส่วนตัว",
+        "epilogueEn": "The tri-fold crease leads to the truth: Mind found the key first and hid it so nobody else would see. Proctor Thana names you assistant proctor next term, personal clipboard included.",
+        "badgeTh": "ผู้ช่วยคุมสอบฝึกหัด",
+        "badgeEn": "Junior Proctor",
+        "secret": true,
+        "unlockHintTh": "ท้าให้เทียบกับข้อสอบตั้งแต่แรก แล้วสังเกตรอยพับของเฉลยในห้องสมุด",
+        "unlockHintEn": "Dare him to compare your palm with the exam, then notice how the leaked key is folded"
+      }
+    ],
+    "situationsTh": [
+      "ผู้คุมสอบเจอตัวเลขเต็มฝ่ามือคุณกลางไฟนอลแคลคูลัส",
+      "มายด์ชี้ว่าเลข 3.5 บนมือตรงกับคำตอบข้อสามของเธอ",
+      "เบียร์ละเมอพูดราคาน้ำปลาดังลั่นห้องสอบ",
+      "เฉลยหลุดถูกเจอในหนังสือที่คุณยืมจากห้องสมุด"
+    ],
+    "situationsEn": [
+      "The proctor finds numbers covering your palm during the calculus final",
+      "Mind claims the 3.5 on your palm matches her answer to question three",
+      "Beer sleep-talks fish sauce prices across the silent exam hall",
+      "The leaked answer key turns up in your borrowed library book"
+    ],
+    "words": {
+      "must": ["ไข่ไก่", "ฝ่ามือ", "แคลคูลัส", "แม่", "ห้องสมุด"],
+      "banned": ["ลอก", "โกง", "โพย", "บังเอิญ", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "The numbers are genuinely innocent; Proctor Thana privately enjoys any excuse that turns the list into real math.",
+      "Mind hid the leaked key herself out of panic; if the player notices the tri-fold, she cracks immediately.",
+      "Beer only gives useful testimony if woken gently or bribed with the words chicken rice."
+    ]
+  },
+  {
+    "id": "s03-dorm-kitchen-smart-kettle",
+    "episodeNumber": 24,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "ครัวรวมหอ: กาต้มน้ำอัจฉริยะกับไข่ระเบิด",
+    "titleEn": "Dorm Kitchen: The Smart Kettle and the Exploding Eggs",
+    "hookTh": "คุณเอาไข่ไปต้มในกาต้มน้ำอัจฉริยะที่เพื่อนวิศวะดัดแปลงเอง ตอนนี้ครัวรวมเต็มไปด้วยควัน ไข่แปะเพดาน และสัญญาณไฟไหม้กำลังดัง",
+    "hookEn": "You boiled eggs in a smart kettle your engineering friend modded himself. Now the dorm kitchen is full of smoke, eggs are stuck to the ceiling, and the fire alarm is blaring.",
+    "tropeInspirationTh": "ซิทคอมนักประดิษฐ์ในหอที่ทุกอย่างพังเป็นทอดๆ",
+    "tropeInspirationEn": "Dorm-inventor sitcom chain-reaction disasters",
+    "difficulty": 2,
+    "mood": "wild",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.dorm-kitchen",
+    "secondaryBackdropId": "backdrop.school-football-field",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจประธานหอ",
+      "primaryLabelEn": "Dorm President's Trust",
+      "secondaryLabelTh": "ยอดวิวไลฟ์",
+      "secondaryLabelEn": "Livestream Views",
+      "startPrimary": 40,
+      "startSecondary": 40,
+      "initialStatusTh": "ไข่ต้มครึ่งซีกยังติดเพดานครัว",
+      "initialStatusEn": "Half a boiled egg is still stuck to the ceiling"
+    },
+    "cast": [
+      {
+        "id": "ploy-president",
+        "role": "lead",
+        "nameTh": "พลอย ประธานหอ",
+        "nameEn": "Ploy the Dorm President",
+        "titleTh": "ประธานหอสายนักสืบในชุดนอนลายสก็อต",
+        "titleEn": "Detective-Minded Dorm President in Plaid Pajamas",
+        "assetId": "character.gen-1c00f7",
+        "personalityTh": "ร่าเริงแต่ช่างสังเกตเกินเหตุ พกแว่นขยายติดตัวแม้ตอนนอน ชอบสืบหาความจริงจากเศษอาหาร",
+        "personalityEn": "Cheerful yet absurdly observant; carries a magnifying glass even to bed and solves cases from food crumbs",
+        "speechStyleTh": "พูดตื่นเต้นเหมือนนักสืบการ์ตูน ชอบส่องแว่นขยายแล้วพูดว่า 'อ๊ะฮ้า!' ก่อนเปิดโปงหลักฐาน",
+        "speechStyleEn": "Excited cartoon-detective delivery; peers through her magnifier and says 'Aha!' before revealing evidence",
+        "catchphraseTh": "อ๊ะฮ้า! เปลือกไข่ชิ้นนี้บอกพลอยทุกอย่างแล้วค่ะ!",
+        "catchphraseEn": "Aha! This eggshell has told me everything!",
+        "relationshipTh": "ประธานหอผู้รับผิดชอบรายงานเหตุไฟไหม้",
+        "relationshipEn": "Dorm president who must file the fire report",
+        "secretTipTh": "พลอยชอบปริศนา ถ้าเล่าเหตุการณ์เป็นคดีลึกลับที่ให้เธอช่วยไข เธอจะอยู่ข้างคุณ",
+        "secretTipEn": "Ploy loves mysteries; frame the disaster as a puzzle she gets to solve and she'll side with you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "phum-engineer",
+        "role": "ally",
+        "nameTh": "ภูมิ วิศวะไฟฟ้า",
+        "nameEn": "Phum the Engineer",
+        "titleTh": "นักประดิษฐ์ผู้ดัดแปลงกาต้มน้ำให้ต่อแอปได้",
+        "titleEn": "Inventor Who Made the Kettle App-Controlled",
+        "assetId": "avatar.m1-eng",
+        "personalityTh": "ใจดีและภูมิใจในสิ่งประดิษฐ์มากเกินไป มองไม่เห็นว่าอะไรอันตรายจนกว่ามันจะระเบิด",
+        "personalityEn": "Kind and far too proud of his inventions; never sees the danger until it explodes",
+        "speechStyleTh": "พูดสุภาพเรียบร้อยแต่แทรกตัวเลขวัตต์กับโวลต์ทุกประโยค ชอบดันแว่นแล้วพูดว่า 'ตามทฤษฎีนะครับ'",
+        "speechStyleEn": "Polite and tidy but drops watts and volts into every sentence, pushing up his glasses to say 'in theory'",
+        "catchphraseTh": "ตามทฤษฎีนะครับ มันไม่ควรยิงไข่ได้ไกลขนาดนั้น",
+        "catchphraseEn": "In theory, it shouldn't launch eggs that far",
+        "relationshipTh": "เพื่อนสนิทที่ให้ยืมกาต้มน้ำต้นแบบ",
+        "relationshipEn": "Close friend who lent you the prototype kettle",
+        "secretTipTh": "ให้ภูมิอธิบายว่ากาต้มน้ำเป็นอุปกรณ์วิจัยที่มีใบอนุญาต เขาจะพูดศัพท์เทคนิคจนทุกคนยอมแพ้",
+        "secretTipEn": "Let Phum call the kettle a licensed research device; his jargon will exhaust everyone into agreement",
+        "isGossipRisk": false
+      },
+      {
+        "id": "cream-live",
+        "role": "gossip",
+        "nameTh": "ครีม สายไลฟ์",
+        "nameEn": "Cream the Streamer",
+        "titleTh": "สาวคาเฟ่ผู้ไลฟ์สดทุกวิกฤตในหอ",
+        "titleEn": "Café Girl Who Livestreams Every Dorm Crisis",
+        "assetId": "cast.rooftop-mookata.palm.neutral",
+        "personalityTh": "อ่อนหวานต่อหน้ากล้อง แต่ไม่เคยพลาดโอกาสเปลี่ยนเรื่องวุ่นของคนอื่นเป็นคอนเทนต์",
+        "personalityEn": "Sweet on camera, never misses a chance to turn someone else's mess into content",
+        "speechStyleTh": "พูดเสียงหวานแบบแม่ค้าออนไลน์ ทักคนดูตลอดว่า 'ทุกคนคะ ดูนี่ค่ะ' แล้วซูมหน้าคนผิด",
+        "speechStyleEn": "Sugary online-seller voice, constantly saying 'Everyone, look at this!' while zooming on the guilty",
+        "catchphraseTh": "ทุกคนคะ ไข่ระเบิดสดๆ ในหอเรา กดหัวใจรัวๆ เลยค่ะ!",
+        "catchphraseEn": "Everyone, live exploding eggs in our dorm, smash those hearts!",
+        "relationshipTh": "เพื่อนร่วมชั้นที่ไลฟ์คุณตั้งแต่ควันแรก",
+        "relationshipEn": "Floormate who's been streaming since the first puff of smoke",
+        "secretTipTh": "ขอให้ครีมไลฟ์ต่อในมุมสูตรอาหาร แล้วเธอจะเปลี่ยนจากนักข่าวเป็นผู้สนับสนุนทันที",
+        "secretTipEn": "Ask Cream to keep streaming it as a cooking show and she switches from reporter to supporter",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "รถดับเพลิงมาจริง ทั้งหอถูกอพยพไปรวมที่สนามฟุตบอล หัวหน้าหน่วยดับเพลิงถือกาต้มน้ำไหม้เกรียมขึ้นมาถามว่าของใคร ขณะที่ไลฟ์ของครีมทะลุหนึ่งหมื่นคน",
+    "plotTwistEn": "A real fire truck arrives and the whole dorm is evacuated to the football field. The fire captain holds up the scorched kettle asking whose it is, while Cream's stream passes ten thousand viewers.",
+    "carryOverItemTh": "ฝากาต้มน้ำอัจฉริยะไหม้เกรียม",
+    "carryOverItemEn": "Scorched Smart Kettle Lid",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.dorm-kitchen",
+        "locationHeaderTh": "ครัวรวมหอชาย-หญิง ชั้นหนึ่ง ห้าทุ่มครึ่ง",
+        "locationHeaderEn": "Shared Dorm Kitchen, Ground Floor — 11:30 PM",
+        "narrationTh": "เสียงปุ้ง! ดังสามครั้งติด ไข่ต้มกระจายแปะเพดานเป็นลายจุด ควันขาวพวยพุ่งจากกาต้มน้ำที่มีไฟ LED กะพริบสีรุ้ง พลอยวิ่งเข้ามาในชุดนอนลายสก็อตพร้อมแว่นขยาย ส่วนครีมเปิดไลฟ์ไปแล้วเรียบร้อย",
+        "narrationEn": "Pop! Pop! Pop! Boiled eggs splatter the ceiling in polka dots. White smoke pours from a kettle flashing rainbow LEDs. Ploy rushes in wearing plaid pajamas and wielding her magnifying glass, and Cream has already gone live.",
+        "leadLineTh": "อ๊ะฮ้า! ไข่สามฟองบนเพดาน กาต้มน้ำที่มีบลูทูธ และคนเดียวในครัวที่ถือช้อนอยู่ อธิบายพลอยหน่อยค่ะว่าเกิดอะไรขึ้น!",
+        "leadLineEn": "Aha! Three eggs on the ceiling, a Bluetooth kettle, and the only person in the kitchen holding a spoon. Explain to me what happened!",
+        "choices": [
+          {
+            "id": "c1-experiment",
+            "labelTh": "บอกว่ากำลังทดลองหาจุดเดือดของไข่ให้วิชาฟิสิกส์ทั่วไป",
+            "labelEn": "Say you were testing the boiling point of eggs for physics class",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-mystery",
+            "labelTh": "ทำหน้าตกใจว่าไข่กระโดดเองตอนคุณเพิ่งเดินเข้าครัว เป็นคดีลึกลับ",
+            "labelEn": "Act shocked: the eggs jumped on their own as you walked in, a mystery",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-phum",
+            "labelTh": "ชี้ไปที่ภูมิแล้วบอกว่าคุณแค่เป็นผู้ทดสอบเบต้าของสิ่งประดิษฐ์เขา",
+            "labelEn": "Point at Phum: you're only the beta tester for his invention",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.dorm-kitchen",
+        "locationHeaderTh": "หน้าเตาครัวรวม — พลอยตรวจหลักฐาน",
+        "locationHeaderEn": "By the Kitchen Stove — Ploy Examines Evidence",
+        "narrationTh": "พลอยส่องแว่นขยายดูเปลือกไข่บนพื้นทีละชิ้น ภูมิพยายามดึงปลั๊กแต่แอปบนมือถือขึ้นว่า 'โหมดเทอร์โบ 3000 วัตต์' ครีมซูมกล้องไปที่หน้าคุณพร้อมเสียงเอฟเฟกต์ระทึก",
+        "narrationEn": "Ploy inspects the eggshells one by one through her magnifier. Phum tries to unplug the kettle, but his phone app reads 'Turbo Mode 3000 W'. Cream zooms in on your face with a dramatic sound effect.",
+        "leadLineTh": "เปลือกไข่แตกจากข้างใน แปลว่าต้มในกาที่ปิดฝาแน่น แล้วใครเป็นคนกดโหมดเทอร์โบคะ?",
+        "leadLineEn": "The shells cracked from the inside, so they were boiled in a sealed kettle. Who pressed Turbo Mode?",
+        "choices": [
+          {
+            "id": "c2-app-bug",
+            "labelTh": "อ้างว่าแอปกดเองเพราะมือถือคุณอยู่ในกระเป๋ากางเกงตอนนั่ง",
+            "labelEn": "Claim the app pressed itself while your phone was in your pocket",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-cooking-show",
+            "labelTh": "ขอให้ครีมไลฟ์ต่อในมุมรายการทำอาหารสูตรไข่ต้มด่วนพิเศษ",
+            "labelEn": "Ask Cream to keep streaming it as an express egg cooking show",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "สนามฟุตบอลมหาลัย จุดรวมพลอพยพ",
+        "locationHeaderEn": "University Football Field — Evacuation Point",
+        "narrationTh": "พล็อตทวิสต์! รถดับเพลิงสองคันจอดหน้าหอ ทุกคนในชุดนอนถูกพามารวมที่สนามฟุตบอลใต้ไฟสปอตไลต์ หัวหน้าหน่วยดับเพลิงชูกาต้มน้ำไหม้เกรียมขึ้นสูง ไลฟ์ของครีมทะลุหนึ่งหมื่นคนดู",
+        "narrationEn": "Plot twist! Two fire trucks pull up outside the dorm. Everyone in pajamas is herded onto the floodlit football field. The fire captain raises the scorched kettle high, and Cream's stream passes ten thousand viewers.",
+        "leadLineTh": "พลอยต้องเขียนรายงานส่งหน่วยดับเพลิงตอนนี้เลยค่ะ ทั้งหอยืนรออยู่ บอกมาว่าพลอยควรเขียนอะไรในช่องสาเหตุ?",
+        "leadLineEn": "I have to file the fire report right now, and the whole dorm is waiting. Tell me what I should write under 'cause'?",
+        "choices": [
+          {
+            "id": "c3-own-it",
+            "labelTh": "ยกมือยอมรับต่อหน้าทุกคน แล้วอาสาเป็นคนทำความสะอาดครัวเอง",
+            "labelEn": "Raise your hand before everyone and volunteer to clean the kitchen",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-research",
+            "labelTh": "ให้ภูมิอธิบายว่ากาต้มน้ำเป็นอุปกรณ์วิจัยที่ได้ทุนจากคณะ",
+            "labelEn": "Let Phum explain the kettle is a faculty-funded research device",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-mystery-case",
+            "labelTh": "เชิญพลอยมาไขคดีด้วยกันว่าทำไมแอปถึงเปิดโหมดเทอร์โบเอง",
+            "labelEn": "Invite Ploy to solve why the app switched to Turbo Mode by itself",
+            "tone": "playful",
+            "primaryDelta": 20,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "กลางสนาม — หัวหน้าดับเพลิงรอคำตอบ",
+        "locationHeaderEn": "Center Field — The Fire Captain Awaits",
+        "narrationTh": "หัวหน้าหน่วยดับเพลิงยืนเท้าสะเอว ภูมิกอดกาต้มน้ำไหม้ไว้เหมือนลูกรัก ครีมหันกล้องมาที่คุณพร้อมกระซิบว่าคนดูกำลังโหวตว่าคุณผิดหรือไม่ผิด",
+        "narrationEn": "The fire captain stands hands on hips. Phum cradles the burnt kettle like his own child. Cream turns the camera to you, whispering that viewers are voting on whether you're guilty.",
+        "leadLineTh": "ประโยคสุดท้ายก่อนพลอยกดส่งรายงานนะคะ ทั้งหน่วยดับเพลิงและคนดูไลฟ์กำลังฟังอยู่",
+        "leadLineEn": "One last sentence before I submit the report. The fire crew and the live viewers are all listening.",
+        "choices": [
+          {
+            "id": "c4-safety",
+            "labelTh": "เสนอจัดอบรมความปลอดภัยครัวให้ทั้งหอพร้อมภูมิเป็นวิทยากร",
+            "labelEn": "Offer a kitchen-safety workshop for the dorm with Phum presenting",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-merch",
+            "labelTh": "ประกาศในไลฟ์ว่าจะขายเสื้อลายไข่ระเบิดเอารายได้ซ่อมครัว",
+            "labelEn": "Announce exploding-egg T-shirts on the stream to fund kitchen repairs",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "บทสรุปคืนไข่ระเบิด",
+        "locationHeaderEn": "The Exploding Egg Night Verdict",
+        "narrationTh": "ไฟสปอตไลต์สนามส่องลงมาที่คุณคนเดียว พลอยกดปากกาแว่นขยายดังคลิก รถดับเพลิงเปิดไฟหมุนช้าๆ และคอมเมนต์ในไลฟ์ไหลเร็วจนอ่านไม่ทัน",
+        "narrationEn": "The stadium floodlight lands on you alone. Ploy clicks her pen, the fire truck's beacon turns slowly, and comments on the stream scroll too fast to read.",
+        "leadLineTh": "อ๊ะฮ้า! สาเหตุเพลิงไหม้ที่พลอยจะเขียนลงรายงานคือ...",
+        "leadLineEn": "Aha! The cause of the fire I'm writing in the report is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ทูตความปลอดภัยครัวรวม",
+        "titleEn": "Kitchen Safety Ambassador",
+        "epilogueTh": "พลอยเขียนรายงานว่าอุบัติเหตุจากอุปกรณ์ต้นแบบ คุณกับภูมิเปิดคลาสอบรมความปลอดภัยครัวทุกเดือน และกาต้มน้ำอัจฉริยะได้ตั้งโชว์ในตู้กระจกพร้อมป้าย 'ห้ามใส่ไข่'",
+        "epilogueEn": "Ploy files it as a prototype-device accident. You and Phum run monthly kitchen-safety classes, and the smart kettle goes into a glass case labeled 'No Eggs'.",
+        "badgeTh": "ผู้พิทักษ์ครัวรวม",
+        "badgeEn": "Kitchen Guardian",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจประธานหอและยอมรับผิดชอบต่อหน้าทุกคน",
+        "unlockHintEn": "Keep the president's trust high and take responsibility publicly"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "แบรนด์ไข่ระเบิดขายหมดเกลี้ยง",
+        "titleEn": "Exploding Egg Merch Sold Out",
+        "epilogueTh": "เสื้อลายไข่ระเบิดขายหมดในสิบนาที ได้เงินซ่อมครัวพร้อมทาสีใหม่ พลอยยอมไม่เขียนชื่อคุณ แต่สั่งห้ามคุณเข้าใกล้เครื่องใช้ไฟฟ้าทุกชนิดในหอจนจบปี",
+        "epilogueEn": "The exploding-egg shirts sell out in ten minutes, funding repairs and fresh paint. Ploy leaves your name off the report but bans you from every dorm appliance until year's end.",
+        "badgeTh": "เจ้าพ่อเสื้อไข่ระเบิด",
+        "badgeEn": "Egg-Bomb Merch Mogul",
+        "secret": false,
+        "unlockHintTh": "ปั่นยอดวิวไลฟ์ให้สูงสุดแม้ประธานหอจะไม่ค่อยเชื่อ",
+        "unlockHintEn": "Max out Livestream Views even while the president doubts you"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ประวัติแอปฟ้องทุกอย่าง",
+        "titleEn": "The App History Told All",
+        "epilogueTh": "ภูมิเปิดประวัติแอปให้หน่วยดับเพลิงดูอย่างภูมิใจ ปรากฏว่ามือถือคุณกดโหมดเทอร์โบสามครั้งติด พร้อมข้อความ 'ไข่ต้องสุกใน 1 นาที' พลอยเขียนชื่อคุณตัวโตในรายงาน",
+        "epilogueEn": "Phum proudly shows the fire crew the app history: your phone hit Turbo Mode three times, with the note 'eggs must be done in 1 minute'. Ploy writes your name in big letters on the report.",
+        "badgeTh": "ผู้ต้องหาโหมดเทอร์โบ",
+        "badgeEn": "Turbo Mode Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและยอดวิวตกลงพร้อมกัน",
+        "unlockHintEn": "Let both the president's trust and the views collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คดีกาต้มน้ำถูกแฮ็ก",
+        "titleEn": "The Case of the Hacked Kettle",
+        "epilogueTh": "คุณกับพลอยไขคดีพบว่ากาต้มน้ำเชื่อมบลูทูธกับลำโพงห้องข้างๆ ทุกครั้งที่เพลงเบสหนักเล่น มันจะเข้าโหมดเทอร์โบ พลอยตั้งคุณเป็นผู้ช่วยนักสืบประจำหอ พร้อมแว่นขยายอันที่สอง",
+        "epilogueEn": "You and Ploy discover the kettle was paired with a neighbor's Bluetooth speaker; every heavy bass drop triggered Turbo Mode. Ploy appoints you official dorm assistant detective, with a second magnifying glass.",
+        "badgeTh": "ผู้ช่วยนักสืบหอใน",
+        "badgeEn": "Dorm Assistant Detective",
+        "secret": true,
+        "unlockHintTh": "ให้ครีมไลฟ์ต่อเป็นรายการทำอาหาร แล้วชวนประธานหอไขคดีโหมดเทอร์โบ",
+        "unlockHintEn": "Let Cream stream it as a cooking show, then invite the president to solve the Turbo Mode case"
+      }
+    ],
+    "situationsTh": [
+      "ไข่ต้มระเบิดแปะเพดานครัวรวมสามฟองติด",
+      "แอปกาต้มน้ำขึ้นว่าเปิดโหมดเทอร์โบ 3000 วัตต์",
+      "ครีมไลฟ์สดตั้งแต่ควันแรกจนคนดูทะลุหมื่น",
+      "หัวหน้าหน่วยดับเพลิงชูกาต้มน้ำไหม้กลางสนามฟุตบอล"
+    ],
+    "situationsEn": [
+      "Three boiled eggs explode onto the dorm kitchen ceiling",
+      "The kettle app shows Turbo Mode running at 3000 watts",
+      "Cream has livestreamed since the first smoke, now at ten thousand viewers",
+      "The fire captain holds up the scorched kettle on the football field"
+    ],
+    "words": {
+      "must": ["กาต้มน้ำ", "ไข่ต้ม", "เทอร์โบ", "รายงาน", "ไลฟ์"],
+      "banned": ["ไฟไหม้", "ระเบิด", "ประมาท", "ขอโทษ", "ผิด"]
+    },
+    "directorSecretNotes": [
+      "The neighbor's Bluetooth speaker really did trigger Turbo Mode once; only the mystery-solving route reveals it.",
+      "Phum will cheerfully show the incriminating app history unless the player steers him toward research jargon.",
+      "Reward excuses that make Ploy feel like the lead detective instead of a report clerk."
+    ]
+  },
+  {
+    "id": "s03-canteen-confession-admin",
+    "episodeNumber": 25,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "โรงอาหารกลาง: ใครคือแอดมินเพจสารภาพรัก",
+    "titleEn": "Central Canteen: Who Runs the Anonymous Confession Page",
+    "hookTh": "เพื่อนเห็นหน้าจอมือถือคุณเปิดหน้าแอดมินเพจสารภาพรักของมหาลัย ภายในห้านาทีข่าวลือก็วิ่งรอบโรงอาหารเร็วกว่าคิวข้าวมันไก่",
+    "hookEn": "A friend spots your phone open on the admin panel of the campus confession page. Within five minutes the rumor laps the canteen faster than the chicken-rice queue.",
+    "tropeInspirationTh": "ละครวัยรุ่นตามล่าตัวตนแอดมินนิรนาม",
+    "tropeInspirationEn": "Teen drama hunt for an anonymous gossip account owner",
+    "difficulty": 3,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.canteen",
+    "secondaryBackdropId": "backdrop.news-studio",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจดีเจ",
+      "primaryLabelEn": "DJ's Trust",
+      "secondaryLabelTh": "ยอดคนฟังสด",
+      "secondaryLabelEn": "Live Listeners",
+      "startPrimary": 40,
+      "startSecondary": 50,
+      "initialStatusTh": "ทั้งโรงอาหารหันมามองมือถือคุณ",
+      "initialStatusEn": "The entire canteen is staring at your phone"
+    },
+    "cast": [
+      {
+        "id": "dj-mint",
+        "role": "lead",
+        "nameTh": "ดีเจมิ้นท์ เสียงตามสาย",
+        "nameEn": "DJ Mint",
+        "titleTh": "ดีเจวิทยุมหาลัยผู้ล่าสกู๊ปทุกเที่ยงวัน",
+        "titleEn": "Campus Radio DJ Hunting a Lunchtime Scoop",
+        "assetId": "cast.classroom-r301.gossip-queen.neutral",
+        "personalityTh": "สดใสพลังล้น ชอบชูสองนิ้วตอนได้ข่าวเด็ด แต่จับโกหกเก่งเพราะสัมภาษณ์คนมาทั้งมหาลัย",
+        "personalityEn": "Bubbly and high-energy, flashes peace signs at hot news, and spots lies after interviewing half the campus",
+        "speechStyleTh": "พูดเร็วเหมือนจัดรายการสด ใส่เสียงประกอบเอง ชอบพูดว่า 'ช่วงนี้ห้ามกดเปลี่ยนคลื่นนะคะ'",
+        "speechStyleEn": "Fast live-radio patter with self-made sound effects, often saying 'Don't you dare change the station'",
+        "catchphraseTh": "ตื๊ดๆ! ข่าวด่วนเที่ยงวัน แอดมินอาจนั่งอยู่ข้างคุณก็ได้นะคะ!",
+        "catchphraseEn": "Beep beep! Lunchtime flash: the admin might be sitting right next to you!",
+        "relationshipTh": "ดีเจที่ต้องการตัวแอดมินออกอากาศวันนี้",
+        "relationshipEn": "DJ determined to unmask the admin on air today",
+        "secretTipTh": "ดีเจมิ้นท์กลัวคนรู้ความลับของตัวเองมากกว่าอยากได้ข่าว ถ้าถามเรื่องรหัสผ่านเพจกลับ เธอจะชะงัก",
+        "secretTipEn": "Mint fears her own secret more than she wants the scoop; ask her about the page password and she freezes",
+        "isGossipRisk": false
+      },
+      {
+        "id": "boss-street",
+        "role": "ally",
+        "nameTh": "บอส สายฟัง",
+        "nameEn": "Boss the Listener",
+        "titleTh": "เพื่อนหูฟังครอบหัวที่ได้ยินทุกอย่าง",
+        "titleEn": "Headphone Friend Who Hears Everything",
+        "assetId": "avatar.m2-street",
+        "personalityTh": "ใจเย็นและซื่อสัตย์ ใส่หูฟังตลอดแต่จริงๆ ไม่ได้เปิดเพลง เพราะชอบแอบฟังเรื่องชาวบ้าน",
+        "personalityEn": "Chill and loyal; wears headphones constantly but never plays music because he likes overhearing gossip",
+        "speechStyleTh": "พูดช้าๆ กวนๆ ลงท้ายด้วย 'ป่ะ' เสมอ ชอบเล่าเรื่องย้อนหลังแบบละเอียดเกินจำเป็น",
+        "speechStyleEn": "Slow, teasing drawl ending sentences with 'right?', recounting past events in excessive detail",
+        "catchphraseTh": "ใจเย็น ผมได้ยินหมดแล้วป่ะ เมื่อกี้เธอกดรีพอร์ตโพสต์อยู่ป่ะ",
+        "catchphraseEn": "Relax, I heard it all, right? You were just reporting a post, right?",
+        "relationshipTh": "เพื่อนสนิทที่นั่งกินข้าวโต๊ะเดียวกัน",
+        "relationshipEn": "Best friend sharing your lunch table",
+        "secretTipTh": "ถามบอสว่าได้ยินอะไรตอนที่คุณเปิดมือถือ เขาจะยืนยันว่าคุณแค่กดรีพอร์ตโพสต์ที่ไม่เหมาะสม",
+        "secretTipEn": "Ask Boss what he overheard when you opened your phone; he'll confirm you were only reporting a bad post",
+        "isGossipRisk": false
+      },
+      {
+        "id": "chompoo-boba",
+        "role": "gossip",
+        "nameTh": "ชมพู่ ชานมไข่มุก",
+        "nameEn": "Chompoo the Boba Fiend",
+        "titleTh": "เจ้าแม่ข่าวลือประจำโต๊ะยาวโรงอาหาร",
+        "titleEn": "Rumor Queen of the Long Canteen Table",
+        "assetId": "character.gen-b68b42",
+        "personalityTh": "ตกใจง่ายแบบเว่อร์ ดูดชานมไข่มุกรัวๆ ตอนตื่นเต้น และส่งข่าวต่อในกลุ่มไลน์ภายในสามวินาที",
+        "personalityEn": "Dramatically easy to shock, slurps boba furiously when excited, and forwards news to group chats within three seconds",
+        "speechStyleTh": "ยกมือปิดปากแล้วอุทานยาว พูดเกินจริงทุกเรื่อง ชอบพูดว่า 'จริงป่ะเนี่ย ตายแล้ว'",
+        "speechStyleEn": "Covers her mouth and gasps long, exaggerates everything, and loves saying 'No way, I'm dead'",
+        "catchphraseTh": "ตายแล้ว! ส่งเข้ากลุ่มคณะไปแล้วนะ ขอโทษจ้าาา!",
+        "catchphraseEn": "Oh my gosh! I already sent it to the faculty group, sorryyy!",
+        "relationshipTh": "คนแรกที่เห็นหน้าจอมือถือคุณ",
+        "relationshipEn": "First person who saw your phone screen",
+        "secretTipTh": "ซื้อชานมแก้วใหม่ให้ชมพู่พร้อมขอให้ส่งข่าวแก้ในกลุ่ม เธอจะทำทันทีเพราะชอบเป็นคนแรกที่รู้ทุกข่าว",
+        "secretTipEn": "Buy Chompoo a fresh boba and ask her to send a correction; she loves being first with any news",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ดีเจมิ้นท์ลากคุณเข้าห้องจัดรายการวิทยุมหาลัยแล้วเปิดไมค์ออกอากาศสดทั่วแคมปัส ประกาศว่าจะเปิดเผยตัวแอดมินในสิบนาที",
+    "plotTwistEn": "DJ Mint drags you into the campus radio studio and goes live across campus, announcing she'll reveal the admin within ten minutes.",
+    "carryOverItemTh": "แก้วชานมไข่มุกที่เหลือแต่น้ำแข็ง",
+    "carryOverItemEn": "A Boba Cup With Only Ice Left",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.canteen",
+        "locationHeaderTh": "โรงอาหารกลาง เที่ยงตรง คิวข้าวมันไก่ยาวสุดลูกหูลูกตา",
+        "locationHeaderEn": "Central Canteen at Noon — The Endless Chicken-Rice Queue",
+        "narrationTh": "ชมพู่เหลือบเห็นมือถือคุณที่เปิดหน้า 'แอดมิน: สารภาพรักมอ.เรา' เธออุทานจนไข่มุกพุ่งออกจากหลอด ห้านาทีต่อมาทั้งโรงอาหารซุบซิบ และดีเจมิ้นท์ก็เดินถือไมค์ไร้สายตรงมาที่โต๊ะคุณ",
+        "narrationEn": "Chompoo glimpses your phone open on 'Admin: Our Campus Confessions' and gasps so hard a pearl shoots out of her straw. Five minutes later the whole canteen is whispering, and DJ Mint strides toward your table with a wireless mic.",
+        "leadLineTh": "ตื๊ดๆ! สวัสดีค่ะแอดมินนิรนาม หรือว่าไม่ใช่? เมื่อกี้มือถือคุณเปิดหน้าแอดมินเพจที่ทั้งมหาลัยตามหาอยู่ใช่ไหมคะ!",
+        "leadLineEn": "Beep beep! Hello, anonymous admin, or not? Your phone was just open on the admin page the whole campus is hunting, wasn't it?",
+        "choices": [
+          {
+            "id": "c1-report",
+            "labelTh": "บอกความจริงว่ากำลังกดรีพอร์ตโพสต์ที่ไม่เหมาะสม เลยเข้าหน้าตั้งค่า",
+            "labelEn": "Tell the truth: you were reporting an inappropriate post via settings",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-sister",
+            "labelTh": "อ้างว่ามือถือเป็นของน้องสาวที่ฝากชาร์จแบตไว้",
+            "labelEn": "Claim the phone belongs to your little sister who left it charging",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-tease",
+            "labelTh": "ยิ้มลึกลับแล้วบอกว่าแอดมินตัวจริงไม่ตอบคำถามช่วงพักเที่ยง",
+            "labelEn": "Smile mysteriously and say real admins don't answer at lunch",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.canteen",
+        "locationHeaderTh": "โต๊ะยาวกลางโรงอาหาร — คนมุงเต็ม",
+        "locationHeaderEn": "Long Canteen Table — Surrounded by a Crowd",
+        "narrationTh": "คนจากร้านส้มตำ ร้านก๋วยเตี๋ยว และคิวข้าวมันไก่เริ่มยืนล้อมโต๊ะ ชมพู่ยื่นมือถือโชว์ว่าเธอส่งข่าวเข้ากลุ่มคณะไปแล้วสามกลุ่ม บอสถอดหูฟังข้างหนึ่งช้าๆ เหมือนพร้อมจะให้การ",
+        "narrationEn": "People from the som tam stall, the noodle stand, and the chicken-rice queue crowd around your table. Chompoo shows she has already blasted the news to three faculty group chats. Boss slowly slides off one headphone, ready to testify.",
+        "leadLineTh": "คนฟังทางบ้านอยากรู้มากค่ะ ถ้าไม่ใช่แอดมิน แล้วทำไมโพสต์ล่าสุดของเพจถึงพูดถึงร้านข้าวมันไก่ที่คุณกินทุกวันล่ะคะ?",
+        "leadLineEn": "Listeners are dying to know: if you're not the admin, why does the page's latest post mention the exact chicken-rice stall you eat at daily?",
+        "choices": [
+          {
+            "id": "c2-boss",
+            "labelTh": "ให้บอสเล่าว่าได้ยินคุณบ่นเรื่องโพสต์ไม่เหมาะสมก่อนกดรีพอร์ต",
+            "labelEn": "Have Boss recount hearing you complain about the post before reporting",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-everyone",
+            "labelTh": "ชี้ว่าทั้งมหาลัยกินร้านนี้ เพราะมันคือร้านข้าวมันไก่อันดับหนึ่ง",
+            "labelEn": "Point out the whole campus eats there; it's the top chicken-rice stall",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "ห้องจัดรายการวิทยุมหาลัย ไฟ ON AIR สีแดงสว่าง",
+        "locationHeaderEn": "Campus Radio Studio — Red ON AIR Light Glowing",
+        "narrationTh": "พล็อตทวิสต์! ดีเจมิ้นท์จูงคุณเข้าห้องจัดรายการแล้วกดปุ่มออกอากาศ เสียงของคุณดังจากลำโพงทุกตึก ทั้งโรงอาหารเงียบกริบเพื่อฟัง ชมพู่กับบอสยืนแนบกระจกห้องส่งอยู่ด้านนอก",
+        "narrationEn": "Plot twist! DJ Mint leads you into the studio and hits broadcast. Your voice booms from speakers in every building, the canteen falls silent to listen, and Chompoo and Boss press against the studio glass outside.",
+        "leadLineTh": "เราออกอากาศสดทั่วแคมปัสแล้วค่ะ! อีกสิบนาทีหนูจะเปิดเผยตัวแอดมิน คุณมีอะไรจะพูดกับคนทั้งมหาลัยไหมคะ?",
+        "leadLineEn": "We're live across campus! In ten minutes I'll reveal the admin. Anything you want to say to the entire university?",
+        "choices": [
+          {
+            "id": "c3-password",
+            "labelTh": "ถามกลับออกอากาศว่าดีเจรู้รหัสผ่านเพจได้ยังไง ถึงมั่นใจว่าจะเปิดเผยได้",
+            "labelEn": "Ask on air how the DJ knows the page password to reveal anything",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-psa",
+            "labelTh": "ใช้ไมค์ชวนทุกคนช่วยกันรีพอร์ตโพสต์ที่ทำร้ายจิตใจคนอื่น",
+            "labelEn": "Use the mic to urge everyone to report posts that hurt people",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-confess-love",
+            "labelTh": "สารภาพรักร้านข้าวมันไก่ออกอากาศ เพื่อพิสูจน์ว่าคุณไม่ต้องใช้เพจนิรนาม",
+            "labelEn": "Confess your love for the chicken-rice stall on air, no page needed",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "โต๊ะมิกเซอร์ — นับถอยหลังเปิดเผยตัว",
+        "locationHeaderEn": "Mixing Desk — Countdown to the Reveal",
+        "narrationTh": "นาฬิกาดิจิทัลบนผนังนับถอยหลังเหลือสองนาที สายโทรเข้ารายการกะพริบเต็มทุกช่อง ดีเจมิ้นท์กำมือถือของตัวเองแน่นผิดปกติ ชมพู่เคาะกระจกส่งสัญญาณว่ากลุ่มไลน์คณะกำลังโหวต",
+        "narrationEn": "The wall clock counts down to two minutes. Every call-in line is blinking. DJ Mint grips her own phone unusually tight, and Chompoo taps the glass to signal the faculty group chat is voting.",
+        "leadLineTh": "อีกสองนาทีค่ะ! ประโยคสุดท้ายก่อนเปิดเผยตัวแอดมิน คุณจะพูดอะไรกับคนฟังทั้งมหาลัย?",
+        "leadLineEn": "Two minutes left! One last sentence before the admin reveal. What do you tell every listener on campus?",
+        "choices": [
+          {
+            "id": "c4-protect",
+            "labelTh": "ขอให้ทุกคนเลิกล่าตัวแอดมิน แล้วหันมาดูแลกันแทน",
+            "labelEn": "Ask everyone to stop hunting the admin and look out for each other",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-cliffhanger",
+            "labelTh": "ประกาศว่าแอดมินจะเปิดเผยตัวสัปดาห์หน้า ทำให้ทุกคนต้องฟังต่อ",
+            "labelEn": "Announce the admin will reveal themselves next week, so keep listening",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "บทสรุปคลื่นเที่ยงวัน",
+        "locationHeaderEn": "The Lunchtime Broadcast Verdict",
+        "narrationTh": "ไฟ ON AIR ยังสว่าง ดีเจมิ้นท์วางมือบนปุ่มปิดไมค์ คนทั้งโรงอาหารยืนนิ่งรอฟังประโยคต่อไปจากลำโพง",
+        "narrationEn": "The ON AIR light still glows. DJ Mint rests her hand on the mic switch while the entire canteen stands frozen, waiting for the next words from the speakers.",
+        "leadLineTh": "และแอดมินเพจสารภาพรักมอ.เราก็คือ...",
+        "leadLineEn": "And the admin of Our Campus Confessions is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "เสียงตามสายสายใจดี",
+        "titleEn": "The Kindness Broadcast",
+        "epilogueTh": "คำชวนให้ทุกคนดูแลกันทำให้สายโทรเข้าเต็มไปด้วยคำขอบคุณ ดีเจมิ้นท์ประกาศว่าคุณไม่ใช่แอดมิน แต่เชิญคุณมาเป็นดีเจรับเชิญช่วงเที่ยงทุกวันศุกร์",
+        "epilogueEn": "Your call to look out for each other floods the phone lines with thanks. DJ Mint announces you're not the admin and invites you to co-host the Friday lunch slot.",
+        "badgeTh": "ดีเจรับเชิญใจดี",
+        "badgeEn": "Kind Guest DJ",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจดีเจให้สูงและใช้ไมค์เพื่อสิ่งดีๆ",
+        "unlockHintEn": "Keep the DJ's trust high and use the mic for good"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "คลื่นที่ทั้งมหาลัยต้องฟังต่อ",
+        "titleEn": "The Show Everyone Must Keep Hearing",
+        "epilogueTh": "ไม่มีใครรู้ว่าคุณเป็นแอดมินหรือเปล่า แต่ยอดคนฟังพุ่งเป็นสถิติ ดีเจมิ้นท์ต้องจ้างคุณมาสร้างความลึกลับทุกสัปดาห์ ส่วนชมพู่เปิดกลุ่มไลน์ใหม่ชื่อ 'ทีมเดาแอดมิน'",
+        "epilogueEn": "Nobody knows whether you're the admin, but listenership breaks records. Mint hires you to manufacture mystery weekly, and Chompoo starts a new group chat called 'Team Guess the Admin'.",
+        "badgeTh": "ผู้สร้างตำนานคลื่นวิทยุ",
+        "badgeEn": "Radio Legend Maker",
+        "secret": false,
+        "unlockHintTh": "ปั่นยอดคนฟังสดให้สูงสุดแม้ดีเจจะเริ่มไม่ไว้ใจ",
+        "unlockHintEn": "Max out Live Listeners even as the DJ grows suspicious"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "น้องสาวที่ไม่มีอยู่จริง",
+        "titleEn": "The Sister Who Doesn't Exist",
+        "epilogueTh": "ดีเจมิ้นท์โทรหาแม่คุณออกอากาศเพื่อยืนยันเรื่องน้องสาว แม่ตอบว่า 'ลูกเป็นลูกคนเดียวนะ' ทั้งแคมปัสหัวเราะ และคุณถูกเรียกว่าแอดมินไปจนจบปีแม้จะไม่ใช่",
+        "epilogueEn": "Mint calls your mom on air to confirm the sister story. Your mom replies, 'You're an only child, dear.' The campus roars, and you're called the admin for the rest of the year even though you aren't.",
+        "badgeTh": "แอดมินจำเป็น",
+        "badgeEn": "Admin by Accident",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและยอดคนฟังตกลงพร้อมกัน",
+        "unlockHintEn": "Let both the DJ's trust and Live Listeners collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "แอดมินตัวจริงอยู่หลังไมค์",
+        "titleEn": "The Real Admin Was Behind the Mic",
+        "epilogueTh": "คำถามเรื่องรหัสผ่านทำให้ดีเจมิ้นท์หน้าซีด เธอปิดไมค์แล้วสารภาพว่าเปิดเพจเองเพื่อหาข่าวมาจัดรายการ คุณสัญญาจะเก็บความลับ แลกกับตำแหน่งแอดมินร่วมที่ช่วยคัดกรองโพสต์ไม่ให้ทำร้ายใคร",
+        "epilogueEn": "The password question drains Mint's face. She cuts the mic and admits she runs the page herself to source radio stories. You promise secrecy in exchange for co-admin duties screening out hurtful posts.",
+        "badgeTh": "แอดมินร่วมสายขาว",
+        "badgeEn": "Ethical Co-Admin",
+        "secret": true,
+        "unlockHintTh": "ถามดีเจเรื่องรหัสผ่านเพจกลางรายการสด แล้วเลือกปกป้องแทนประจาน",
+        "unlockHintEn": "Ask the DJ about the page password on air, then choose protection over exposure"
+      }
+    ],
+    "situationsTh": [
+      "ชมพู่เห็นมือถือคุณเปิดหน้าแอดมินเพจสารภาพรัก",
+      "ข่าวลือถูกส่งเข้ากลุ่มไลน์คณะสามกลุ่มในห้านาที",
+      "โพสต์ล่าสุดของเพจพูดถึงร้านข้าวมันไก่ที่คุณกินทุกวัน",
+      "ดีเจมิ้นท์เปิดไมค์ออกอากาศสดทั่วแคมปัสเพื่อเปิดเผยตัวแอดมิน"
+    ],
+    "situationsEn": [
+      "Chompoo sees your phone open on the confession page's admin panel",
+      "The rumor hits three faculty group chats in five minutes",
+      "The page's newest post mentions the chicken-rice stall you eat at daily",
+      "DJ Mint goes live across campus to unmask the admin"
+    ],
+    "words": {
+      "must": ["ข้าวมันไก่", "แอดมิน", "รีพอร์ต", "ไมค์", "คนฟัง"],
+      "banned": ["เพจ", "ซุบซิบ", "ไม่ใช่", "ขอโทษ", "นินทา"]
+    },
+    "directorSecretNotes": [
+      "DJ Mint is secretly the real admin; she gets visibly nervous whenever passwords or login devices come up.",
+      "The player was genuinely reporting a hurtful post; Boss heard everything and is a reliable witness if asked.",
+      "Reward excuses that de-escalate the witch hunt rather than feed the rumor mill."
+    ]
+  },
+  {
+    "id": "s03-library-whisper-ghost",
+    "episodeNumber": 26,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "ห้องสมุดโซนเงียบ: สงครามกระซิบกับผีโต๊ะปลั๊กไฟ",
+    "titleEn": "Silent Zone Library: The Whisper War and the Outlet Ghost",
+    "hookTh": "คุณแกล้งทำเสียงผีเพื่อไล่กลุ่มคู่แข่งออกจากโต๊ะเดียวที่มีปลั๊กไฟ แต่ตอนนี้ตำนานผีห้องสมุดลามจนชมรมล่าผีมาตั้งกล้อง",
+    "hookEn": "You faked ghost noises to scare a rival study group off the only table with a power outlet. Now the library ghost legend has spread and the ghost-hunting club is setting up cameras.",
+    "tropeInspirationTh": "หนังผีมหาลัยที่ผีจริงคือคนแกล้ง",
+    "tropeInspirationEn": "Campus ghost stories where the ghost is really a prankster",
+    "difficulty": 3,
+    "mood": "spooky",
+    "minutes": 3,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.library",
+    "secondaryBackdropId": "backdrop.haunted-school",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความอดทนบรรณารักษ์",
+      "primaryLabelEn": "Librarian's Patience",
+      "secondaryLabelTh": "ความหลอนของตำนาน",
+      "secondaryLabelEn": "Legend Hype",
+      "startPrimary": 35,
+      "startSecondary": 55,
+      "initialStatusTh": "บรรณารักษ์ได้ยินเสียงโหยหวนจากโต๊ะคุณ",
+      "initialStatusEn": "The librarian heard a wail come from your table"
+    },
+    "cast": [
+      {
+        "id": "librarian-wipa",
+        "role": "lead",
+        "nameTh": "บรรณารักษ์วิภา",
+        "nameEn": "Librarian Wipa",
+        "titleTh": "หัวหน้าบรรณารักษ์ผู้พิทักษ์ความเงียบ",
+        "titleEn": "Head Librarian, Guardian of Silence",
+        "assetId": "cast.office-meeting.hr-head.neutral",
+        "personalityTh": "เข้มงวดเรื่องเสียงยิ่งกว่าเครื่องวัดเดซิเบล เกลียดเรื่องผีเพราะทำให้คนมาเที่ยวห้องสมุดแทนมาอ่านหนังสือ",
+        "personalityEn": "Stricter about noise than a decibel meter; hates ghost stories because they bring tourists instead of readers",
+        "speechStyleTh": "พูดกระซิบตลอดเวลาแต่ทุกคำคมเหมือนมีด ขยับแว่นแล้วชี้ป้าย 'โปรดเงียบ' ทุกสามประโยค",
+        "speechStyleEn": "Always whispers, yet every word cuts like a blade; adjusts her glasses and points at the 'Silence' sign every three sentences",
+        "catchphraseTh": "ชู่ว... ในห้องสมุดนี้ ผีก็ต้องกระซิบค่ะ",
+        "catchphraseEn": "Shh... In this library, even ghosts must whisper",
+        "relationshipTh": "ผู้มีอำนาจระงับบัตรห้องสมุดของคุณ",
+        "relationshipEn": "Holds the power to suspend your library card",
+        "secretTipTh": "วิภาอยากให้คนรุ่นใหม่มาอ่านหนังสือมากกว่าลงโทษ ถ้าเปลี่ยนตำนานผีเป็นกิจกรรมดึงคนมาห้องสมุด เธอจะสนใจ",
+        "secretTipEn": "Wipa wants readers more than punishment; turn the ghost legend into an event that draws students to books",
+        "isGossipRisk": false
+      },
+      {
+        "id": "somjeed-cat",
+        "role": "ally",
+        "nameTh": "ท่านสมจีด",
+        "nameEn": "Sir Somjeed",
+        "titleTh": "แมวนักสืบประจำห้องสมุด สวมหมวกเชอร์ล็อก",
+        "titleEn": "Resident Library Detective Cat in a Deerstalker",
+        "assetId": "cast.dorm-night.somjeed.neutral",
+        "personalityTh": "สง่างาม เย่อหยิ่ง รู้ทุกซอกมุมของห้องสมุด และจะช่วยเฉพาะคนที่มีขนมแมวในกระเป๋า",
+        "personalityEn": "Elegant and haughty, knows every corner of the library, and only helps people carrying cat treats",
+        "speechStyleTh": "พูดเป็นเสียงเหมียวสั้นยาวที่ทุกคนแปลออกเองตามสีหน้า ยกอุ้งเท้าชี้หลักฐานเหมือนทนาย",
+        "speechStyleEn": "Speaks only in short and long meows everyone translates from his expression, pointing at evidence with a paw like a lawyer",
+        "catchphraseTh": "เมี้ยว... (แปลว่า: ข้ารู้ว่าเจ้าเป็นคนทำ แต่ขนมก่อน)",
+        "catchphraseEn": "Meow... (Translation: I know you did it, but treats first)",
+        "relationshipTh": "แมวที่คุณแอบให้ขนมทุกวันใต้โต๊ะปลั๊กไฟ",
+        "relationshipEn": "The cat you secretly feed under the outlet table",
+        "secretTipTh": "ยื่นขนมแมวให้ท่านสมจีด เขาจะเดินไปนั่งทับหลักฐานที่มัดตัวคุณ แล้วทำเป็นหลับ",
+        "secretTipEn": "Offer Sir Somjeed a treat and he'll sit on the evidence against you, then pretend to sleep",
+        "isGossipRisk": false
+      },
+      {
+        "id": "nan-ghostclub",
+        "role": "gossip",
+        "nameTh": "แนน ชมรมล่าผี",
+        "nameEn": "Nan of the Ghost Club",
+        "titleTh": "ประธานชมรมล่าผีผู้แบกกล้องอินฟราเรด",
+        "titleEn": "Ghost Club President Hauling an Infrared Camera",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "ร่าเริงสุดขั้ว เชื่อเรื่องผีทุกเรื่องแต่ตรวจหลักฐานละเอียดมาก อยากให้ช่องชมรมได้ยอดวิวเป็นแสน",
+        "personalityEn": "Wildly cheerful, believes every ghost story yet checks evidence meticulously, dreaming of a viral club channel",
+        "speechStyleTh": "พูดตื่นเต้นเสียงสั่น ชอบบรรยายเหมือนพิธีกรรายการผี และหัวเราะคิกคักในจังหวะที่ไม่ควร",
+        "speechStyleEn": "Breathless, trembly narration like a ghost-show host, giggling at exactly the wrong moments",
+        "catchphraseTh": "ทุกคนคะ คลื่นพลังงานตรงโต๊ะปลั๊กไฟพุ่งสูงมากค่ะ คิกๆ",
+        "catchphraseEn": "Everyone, energy readings at the outlet table are spiking, hehe",
+        "relationshipTh": "นักล่าผีที่กำลังตามหาต้นเสียงโหยหวน",
+        "relationshipEn": "Ghost hunter tracking down the source of the wail",
+        "secretTipTh": "ชวนแนนร่วมทำคอนเทนต์ทัวร์ห้องสมุดยามค่ำ เธอจะลืมเรื่องหาตัวคนทำเสียงทันที",
+        "secretTipEn": "Invite Nan to co-create a night library tour and she forgets about finding the culprit",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "บรรณารักษ์วิภาพาทุกคนไปห้องสมุดเก่าในตึกร้างเพื่อพิสูจน์ว่าไม่มีผี แต่พอเข้าไปไฟดับ และมีเสียงโหยหวนแบบเดียวกับที่คุณทำดังขึ้นเอง",
+    "plotTwistEn": "Librarian Wipa leads everyone to the old library in the abandoned building to prove there's no ghost, but the lights die and the same wail you faked starts sounding on its own.",
+    "carryOverItemTh": "ซองขนมแมวรสทูน่าที่ฉีกแล้ว",
+    "carryOverItemEn": "An Opened Pouch of Tuna Cat Treats",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "ห้องสมุดกลาง โซนเงียบชั้นสาม สองทุ่ม",
+        "locationHeaderEn": "Central Library, Third-Floor Silent Zone — 8 PM",
+        "narrationTh": "เมื่อชั่วโมงก่อนคุณทำเสียงโหยหวนเบาๆ จนกลุ่มคู่แข่งวิ่งหนีทิ้งโต๊ะปลั๊กไฟ ตอนนี้แนนกับชมรมล่าผีตั้งกล้องอินฟราเรดเต็มโซน ท่านสมจีดนั่งเลียอุ้งเท้าบนโต๊ะคุณ และบรรณารักษ์วิภาเดินมาหยุดตรงหน้า",
+        "narrationEn": "An hour ago your soft wail sent the rival group fleeing from the outlet table. Now Nan and the ghost club have infrared cameras everywhere, Sir Somjeed licks his paw on your desk, and Librarian Wipa stops right in front of you.",
+        "leadLineTh": "ชู่ว... มีคนแจ้งว่าได้ยินเสียงผีจากโต๊ะนี้ แต่ที่นี่มีแค่คุณ แมวหนึ่งตัว และปลั๊กไฟที่ชาร์จมือถือคุณอยู่ อธิบายเบาๆ ค่ะ",
+        "leadLineEn": "Shh... Someone reported ghost noises from this table, yet all I see is you, one cat, and an outlet charging your phone. Explain, quietly.",
+        "choices": [
+          {
+            "id": "c1-cat",
+            "labelTh": "อ้างว่าเสียงโหยหวนนั้นคือท่านสมจีดร้องเรียกขนม",
+            "labelEn": "Claim the wail was Sir Somjeed begging for treats",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-hum",
+            "labelTh": "บอกว่าคุณฮัมเพลงช่วยจำสูตรเคมีแต่เสียงหลงคีย์",
+            "labelEn": "Say you were humming a chemistry mnemonic and went off-key",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-believer",
+            "labelTh": "ทำหน้าซีดแล้วยืนยันว่าคุณก็ได้ยินเสียงนั้น และมันมาจากชั้นหนังสือ",
+            "labelEn": "Go pale and insist you heard it too, coming from the shelves",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "โต๊ะปลั๊กไฟ — กล้องอินฟราเรดจ่อหน้า",
+        "locationHeaderEn": "The Outlet Table — Infrared Camera in Your Face",
+        "narrationTh": "แนนเปิดคลิปจากกล้องอินฟราเรดให้ดู เห็นเงาคนก้มหน้ามุดใต้โต๊ะพร้อมเอามือป้องปาก ท่านสมจีดเหลือบมองคุณแล้วเหลือบมองกระเป๋าที่มีขนมแมวโผล่ออกมาครึ่งซอง",
+        "narrationEn": "Nan plays the infrared footage: a figure ducking under the table, hand cupped over their mouth. Sir Somjeed glances at you, then at the cat treat pouch half-sticking out of your bag.",
+        "leadLineTh": "เงานี้มีสองขา ใส่เสื้อฮู้ดสีเดียวกับคุณ และมือป้องปากแบบคนทำเสียง ผีสมัยนี้ใส่ฮู้ดด้วยเหรอคะ?",
+        "leadLineEn": "This shadow has two legs, wears a hoodie the same color as yours, and cups its mouth like someone making noises. Do ghosts wear hoodies these days?",
+        "choices": [
+          {
+            "id": "c2-treat",
+            "labelTh": "แอบยื่นขนมแมวให้ท่านสมจีด หวังให้เขาช่วยกลบหลักฐาน",
+            "labelEn": "Slip Sir Somjeed a treat, hoping he'll cover the evidence",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-fallen-pen",
+            "labelTh": "อธิบายว่ามุดใต้โต๊ะไปเก็บปากกา และป้องปากเพราะจามเบาๆ",
+            "labelEn": "Explain you ducked for a pen and covered your mouth to sneeze",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.haunted-school",
+        "locationHeaderTh": "ห้องสมุดเก่าในตึกร้างหลังคณะ สามทุ่ม",
+        "locationHeaderEn": "Old Library in the Abandoned Building — 9 PM",
+        "narrationTh": "พล็อตทวิสต์! บรรณารักษ์วิภาพาทุกคนข้ามไปห้องสมุดเก่าในตึกร้างเพื่อพิสูจน์ว่าตำนานผีไม่มีจริง แต่ทันทีที่ก้าวเข้าไป ไฟฉายดับพร้อมกันทุกกระบอก และเสียงโหยหวนแบบที่คุณทำก็ดังขึ้นเองจากความมืด",
+        "narrationEn": "Plot twist! Librarian Wipa marches everyone to the old library in the abandoned building to debunk the legend. The moment you step inside, every flashlight dies at once, and the exact wail you faked rises by itself from the dark.",
+        "leadLineTh": "ชู่ว... นั่นไม่ใช่เสียงคุณใช่ไหมคะ เพราะคุณยืนอยู่ข้างฉัน ถ้าคุณรู้อะไร พูดตอนนี้ก่อนชมรมล่าผีจะไลฟ์เรื่องนี้ทั้งประเทศ",
+        "leadLineEn": "Shh... That isn't you, is it? You're standing right beside me. If you know anything, say it now before the ghost club livestreams this nationwide.",
+        "choices": [
+          {
+            "id": "c3-confess",
+            "labelTh": "สารภาพว่าเสียงแรกคุณทำเองเพื่อแย่งโต๊ะ แต่เสียงนี้คุณไม่รู้จริงๆ",
+            "labelEn": "Confess the first wail was you for the table, but not this one",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-follow-cat",
+            "labelTh": "เดินตามท่านสมจีดที่วิ่งเข้าไปในความมืดเหมือนรู้ทาง",
+            "labelEn": "Follow Sir Somjeed as he darts into the dark like he knows the way",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tour",
+            "labelTh": "เสนอแนนว่านี่คือคอนเทนต์ทัวร์ห้องสมุดยามค่ำที่ดีที่สุดในประวัติศาสตร์",
+            "labelEn": "Pitch Nan the best night library tour content in history",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.haunted-school",
+        "locationHeaderTh": "ชั้นหนังสือเก่าในตึกร้าง — ต้นเสียงปริศนา",
+        "locationHeaderEn": "Old Shelves in the Abandoned Wing — The Mystery Source",
+        "narrationTh": "ไฟฉายของแนนติดกลับมาอีกครั้ง เผยให้เห็นหน้าต่างบานเกล็ดที่ลมพัดผ่านเป็นเสียงหวีดยาว ท่านสมจีดนั่งอยู่บนกองหนังสือเก่าพร้อมมองคุณเหมือนรอคำตัดสิน วิภาหยิบสมุดระงับบัตรออกมา",
+        "narrationEn": "Nan's flashlight flickers back on, revealing louvered windows whistling long notes in the wind. Sir Somjeed perches on a stack of old books, eyeing you like a judge, and Wipa takes out the card-suspension ledger.",
+        "leadLineTh": "เสียงลมพิสูจน์ได้ว่าตึกนี้ไม่มีผี แต่โต๊ะปลั๊กไฟของฉันยังมีคำถามค้างอยู่ ประโยคสุดท้ายค่ะ",
+        "leadLineEn": "The wind proves this building has no ghost, but my outlet table still has an open question. One last sentence.",
+        "choices": [
+          {
+            "id": "c4-volunteer",
+            "labelTh": "อาสาช่วยจัดชั้นหนังสือห้องสมุดเก่าเป็นการชดใช้ทุกวันเสาร์",
+            "labelEn": "Volunteer to reshelve the old library every Saturday as penance",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-legend-event",
+            "labelTh": "เสนอจัดงานคืนตำนานห้องสมุด ให้คนมายืมหนังสือแลกบัตรทัวร์",
+            "labelEn": "Propose a Library Legend Night where borrowing books earns tour passes",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.haunted-school",
+        "locationHeaderTh": "บทสรุปตำนานผีโต๊ะปลั๊กไฟ",
+        "locationHeaderEn": "The Outlet Ghost Legend Verdict",
+        "narrationTh": "ลมหยุดพัด ห้องสมุดเก่าเงียบสนิท ท่านสมจีดร้องเหมียวยาวหนึ่งครั้งราวกับเคาะค้อนตัดสิน และบรรณารักษ์วิภาเปิดปากกา",
+        "narrationEn": "The wind stops and the old library falls utterly silent. Sir Somjeed lets out one long meow like a judge's gavel, and Librarian Wipa uncaps her pen.",
+        "leadLineTh": "ชู่ว... คำตัดสินเรื่องบัตรห้องสมุดของคุณคือ...",
+        "leadLineEn": "Shh... My ruling on your library card is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ผู้พิทักษ์ห้องสมุดเก่า",
+        "titleEn": "Keeper of the Old Library",
+        "epilogueTh": "การสารภาพตรงๆ ทำให้วิภาไม่ระงับบัตร แต่ให้คุณช่วยจัดหนังสือในห้องสมุดเก่าทุกเสาร์ ซึ่งกลายเป็นที่อ่านหนังสือลับที่มีปลั๊กไฟว่างทุกโต๊ะ",
+        "epilogueEn": "Your honest confession saves your card. Wipa assigns you Saturday reshelving in the old library, which turns into your secret study spot with a free outlet at every table.",
+        "badgeTh": "ผู้พิทักษ์ชั้นหนังสือ",
+        "badgeEn": "Shelf Guardian",
+        "secret": false,
+        "unlockHintTh": "รักษาความอดทนบรรณารักษ์และสารภาพในตึกร้าง",
+        "unlockHintEn": "Keep the librarian's patience high and confess in the abandoned wing"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "คืนตำนานห้องสมุดคนล้น",
+        "titleEn": "Library Legend Night Sells Out",
+        "epilogueTh": "งานคืนตำนานห้องสมุดมีคนต่อคิวยืมหนังสือยาวถึงลานจอดรถ ยอดยืมสูงสุดในรอบสิบปี วิภายอมไม่ลงโทษ แต่ตั้งคุณเป็นผีประจำงานที่ต้องใส่ชุดผ้าคลุมทุกปี",
+        "epilogueEn": "Library Legend Night draws a borrowing queue to the parking lot, the highest loans in a decade. Wipa waives your penalty but casts you as the event's official ghost, sheet costume and all, every year.",
+        "badgeTh": "ผีประจำห้องสมุด",
+        "badgeEn": "Official Library Ghost",
+        "secret": false,
+        "unlockHintTh": "ปั่นความหลอนของตำนานให้สูงสุดแล้วเปลี่ยนเป็นงานอีเวนต์",
+        "unlockHintEn": "Max out Legend Hype and turn it into an event"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ฮู้ดตัวเดียวกันในกล้อง",
+        "titleEn": "Same Hoodie on Camera",
+        "epilogueTh": "แนนซูมภาพอินฟราเรดจนเห็นโลโก้บนฮู้ดชัดเจน ตรงกับเสื้อที่คุณใส่อยู่ทุกตัวอักษร บัตรห้องสมุดถูกระงับหนึ่งเดือน และคลิปของชมรมใช้ชื่อว่า 'ผีใส่ฮู้ด'",
+        "epilogueEn": "Nan zooms the infrared footage until the hoodie logo is crystal clear, matching yours letter for letter. Your card is suspended for a month, and the club's video is titled 'The Hoodie Ghost'.",
+        "badgeTh": "ผีใส่ฮู้ด",
+        "badgeEn": "The Hoodie Ghost",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความอดทนและความหลอนตกลงพร้อมกัน",
+        "unlockHintEn": "Let both Patience and Legend Hype collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ห้องลับของท่านสมจีด",
+        "titleEn": "Sir Somjeed's Secret Room",
+        "epilogueTh": "ท่านสมจีดพาคุณมุดผ่านชั้นหนังสือเก่าจนเจอห้องเก็บหนังสือหายากที่ถูกลืมมาสามสิบปี วิภาร้องไห้ด้วยความดีใจ ตั้งชื่อคอลเลกชันใหม่ตามแมว และให้คุณเป็นผู้ค้นพบในทะเบียนห้องสมุด",
+        "epilogueEn": "Sir Somjeed leads you through the old shelves to a rare-book room forgotten for thirty years. Wipa weeps with joy, names the new collection after the cat, and credits you as co-discoverer in the library registry.",
+        "badgeTh": "ผู้ค้นพบห้องสมุดลับ",
+        "badgeEn": "Secret Archive Discoverer",
+        "secret": true,
+        "unlockHintTh": "ให้ขนมแมวกับท่านสมจีดก่อน แล้วเดินตามเขาเข้าไปในความมืด",
+        "unlockHintEn": "Feed Sir Somjeed a treat first, then follow him into the dark"
+      }
+    ],
+    "situationsTh": [
+      "คุณทำเสียงผีไล่กลุ่มคู่แข่งออกจากโต๊ะปลั๊กไฟ",
+      "ชมรมล่าผีตั้งกล้องอินฟราเรดทั่วโซนเงียบ",
+      "คลิปอินฟราเรดจับเงาคนใส่ฮู้ดป้องปากใต้โต๊ะ",
+      "ไฟดับในห้องสมุดเก่าและเสียงโหยหวนดังขึ้นเอง"
+    ],
+    "situationsEn": [
+      "You faked ghost noises to drive rivals off the outlet table",
+      "The ghost club sets up infrared cameras across the silent zone",
+      "Infrared footage shows a hooded figure cupping its mouth under the table",
+      "The lights die in the old library and the wail sounds on its own"
+    ],
+    "words": {
+      "must": ["ปลั๊กไฟ", "ชู่ว", "แมว", "ตำนาน", "ห้องสมุด"],
+      "banned": ["ผี", "แกล้ง", "หลอก", "ขอโทษ", "กลัว"]
+    },
+    "directorSecretNotes": [
+      "The second wail is genuinely the wind through louvered windows; no supernatural element exists.",
+      "Sir Somjeed only cooperates after receiving a treat; without one he leads the librarian straight to the evidence.",
+      "Reward excuses that turn the legend into something that brings readers back to the library."
+    ]
+  },
+  {
+    "id": "s03-graduation-gown-mixup",
+    "episodeNumber": 27,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "ซ้อมรับปริญญา: ชุดครุยผิดตัวของเด็กเหรียญทอง",
+    "titleEn": "Graduation Rehearsal: The Gold Medalist's Gown, Wrong Wearer",
+    "hookTh": "ชุดครุยของคุณเปื้อนน้ำปลาเมื่อเช้า เลยหยิบตัวสำรองจากราว แต่ป้ายหลังคอเขียนว่า 'ผู้แทนบัณฑิตเหรียญทอง กล่าวสุนทรพจน์'",
+    "hookEn": "Your gown got splashed with fish sauce this morning, so you grabbed a spare off the rack. The tag inside reads 'Gold Medal Representative, Delivers Speech'.",
+    "tropeInspirationTh": "หนังสลับตัวตนวันสำคัญที่ทุกคนเข้าใจผิดหมด",
+    "tropeInspirationEn": "Mistaken-identity comedy on the biggest day of the year",
+    "difficulty": 4,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.gym",
+    "secondaryBackdropId": "backdrop.graduation-hall",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจฝ่ายพิธีการ",
+      "primaryLabelEn": "Ceremony Staff Trust",
+      "secondaryLabelTh": "ความปังของรูปรับปริญญา",
+      "secondaryLabelEn": "Graduation Photo Glory",
+      "startPrimary": 45,
+      "startSecondary": 50,
+      "initialStatusTh": "พี่ต่อกำลังตามหาผู้แทนบัณฑิต",
+      "initialStatusEn": "Staff are hunting for the graduate representative"
+    },
+    "cast": [
+      {
+        "id": "pee-tor",
+        "role": "lead",
+        "nameTh": "พี่ต่อ ฝ่ายพิธีการ",
+        "nameEn": "Tor from Ceremonies",
+        "titleTh": "เจ้าหน้าที่พิธีการผู้ดื่มกาแฟวันละเจ็ดแก้ว",
+        "titleEn": "Ceremony Officer on His Seventh Coffee",
+        "assetId": "character.gen-4c5c4c",
+        "personalityTh": "พลังเหลือล้นจากคาเฟอีน มองโลกในแง่ดีจนน่ากลัว เชื่อทุกอย่างที่เขียนบนป้ายมากกว่าหน้าคน",
+        "personalityEn": "Caffeine-fueled and terrifyingly optimistic; trusts whatever a name tag says over anyone's face",
+        "speechStyleTh": "พูดเสียงดังเร็วแบบพิธีกร ชูนิ้วโป้งทุกประโยค เรียกทุกคนว่า 'น้องบัณฑิต'",
+        "speechStyleEn": "Loud, rapid emcee delivery, a thumbs-up on every line, calling everyone 'dear graduate'",
+        "catchphraseTh": "เยี่ยมมากน้องบัณฑิต! ป้ายไม่เคยโกหกพี่ต่อครับ!",
+        "catchphraseEn": "Fantastic, dear graduate! Name tags never lie to me!",
+        "relationshipTh": "ผู้คุมลำดับแถวรับปริญญาทั้งหมด",
+        "relationshipEn": "Controls the entire graduation line-up",
+        "secretTipTh": "พี่ต่อกลัวพิธีล่าช้ามากกว่ากลัวคนผิดตัว ถ้าเสนอทางแก้ที่ทำให้พิธีเดินต่อได้ทันเวลา เขาจะยอมทุกอย่าง",
+        "secretTipEn": "Tor fears delays more than impostors; offer any fix that keeps the ceremony on schedule and he'll agree",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ken-cool",
+        "role": "ally",
+        "nameTh": "เคน สายเท่",
+        "nameEn": "Ken the Cool",
+        "titleTh": "เพื่อนสนิทแจ็กเก็ตหนังที่เรียนจบแบบเฉียดฉิว",
+        "titleEn": "Leather-Jacket Best Friend Who Barely Graduated",
+        "assetId": "character.gen-7f37d1",
+        "personalityTh": "มั่นใจในตัวเองสุดๆ แม้เกรดจะไม่ค่อยสวย ชอบช่วยเพื่อนด้วยแผนที่ฟังดูเท่แต่เสี่ยงมาก",
+        "personalityEn": "Supremely confident despite shaky grades; helps friends with cool-sounding but wildly risky plans",
+        "speechStyleTh": "พูดสั้นๆ แบบพระเอกหนังแอ็กชัน ชี้นิ้วใส่คนอื่นแล้วยิ้มมุมปาก ชอบพูดว่า 'เชื่อเรา'",
+        "speechStyleEn": "Clipped action-hero one-liners, pointing and smirking, always saying 'Trust me on this'",
+        "catchphraseTh": "ใส่ไปเลย ไม่มีใครดูป้ายหลังคอหรอก เชื่อเรา",
+        "catchphraseEn": "Just wear it, nobody checks neck tags. Trust me",
+        "relationshipTh": "เพื่อนที่ยื่นชุดครุยตัวนี้ให้คุณ",
+        "relationshipEn": "The friend who handed you this gown",
+        "secretTipTh": "ให้เคนไปตามหาเจ้าของชุดตัวจริง เขาวิ่งเร็วที่สุดในรุ่นและรู้จักทุกคนในโรงยิม",
+        "secretTipEn": "Send Ken to find the real owner; he's the fastest runner in the class and knows everyone in the gym",
+        "isGossipRisk": false
+      },
+      {
+        "id": "baitoey-influencer",
+        "role": "gossip",
+        "nameTh": "ใบเตย อินฟลูฯ",
+        "nameEn": "Baitoey the Influencer",
+        "titleTh": "บัณฑิตสายคอนเทนต์ผู้ถ่ายทุกช็อตลงโซเชียล",
+        "titleEn": "Content-Creator Graduate Posting Every Shot",
+        "assetId": "character.gen-2f2e50",
+        "personalityTh": "น่ารักแต่จับผิดเก่ง เคยประกวดดาวคณะแข่งกับเด็กเหรียญทองตัวจริง เลยจำหน้าเธอได้แม่นยำ",
+        "personalityEn": "Adorable but sharp-eyed; once competed in the faculty pageant against the real gold medalist, so she knows her face exactly",
+        "speechStyleTh": "พูดเสียงหวานลากยาว กอดอกเชิดหน้า ชอบพูดว่า 'อ๋อเหรอคะ' ก่อนเปิดโปง",
+        "speechStyleEn": "Sweet, drawn-out voice, arms crossed and chin up, saying 'Oh, really?' right before exposing someone",
+        "catchphraseTh": "อ๋อเหรอคะ เหรียญทองปีนี้หน้าเปลี่ยนไปเยอะเลยนะ",
+        "catchphraseEn": "Oh, really? This year's gold medalist sure changed faces",
+        "relationshipTh": "เพื่อนร่วมรุ่นที่ยืนแถวถัดจากคุณ",
+        "relationshipEn": "Classmate standing next to you in line",
+        "secretTipTh": "ชวนใบเตยถ่ายรูปคู่แล้วสัญญาว่าจะแท็กเธอเป็นคนแรก เธอจะช่วยถือชายครุยให้คุณแทนการฟ้อง",
+        "secretTipEn": "Offer Baitoey a duo photo and first tag; she'll carry your gown train instead of snitching",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ซ้อมใหญ่ย้ายเข้าหอประชุมจริง พี่ต่อเห็นป้ายบนชุดครุยแล้วดันคุณไปยืนหัวแถว ต่อหน้าอธิการบดีและผู้ปกครองนับพัน พร้อมยื่นไมค์ให้กล่าวสุนทรพจน์",
+    "plotTwistEn": "The full rehearsal moves into the real auditorium. Tor reads the gown tag and pushes you to the front of the line before the university president and a thousand parents, handing you the speech microphone.",
+    "carryOverItemTh": "ป้ายหลังคอผู้แทนบัณฑิตเหรียญทอง",
+    "carryOverItemEn": "Gold Medal Representative Neck Tag",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "โรงยิมมหาลัย จุดแต่งตัวบัณฑิต เจ็ดโมงเช้า",
+        "locationHeaderEn": "University Gym, Graduate Dressing Area — 7 AM",
+        "narrationTh": "ชุดครุยของคุณเปื้อนน้ำปลาจากข้าวไข่เจียวเมื่อเช้า เคนยื่นชุดสำรองจากราวให้อย่างมั่นใจ คุณเพิ่งติดกระดุมเม็ดสุดท้าย พี่ต่อก็วิ่งมาพร้อมแก้วกาแฟและอ่านป้ายหลังคอคุณออกเสียงดังลั่นโรงยิม",
+        "narrationEn": "Your gown was splashed with fish sauce from this morning's omelet rice. Ken confidently hands you a spare from the rack. You've just done up the last button when Tor jogs over with his coffee and reads the tag on your collar loud enough for the whole gym.",
+        "leadLineTh": "เจอแล้วครับ! ผู้แทนบัณฑิตเหรียญทองของเรา! น้องบัณฑิตซ้อมสุนทรพจน์มาแล้วใช่ไหมครับ อีกสิบห้านาทีเข้าหอประชุม!",
+        "leadLineEn": "Found you! Our gold medal representative! You've rehearsed your speech, right, dear graduate? Fifteen minutes till we enter the hall!",
+        "choices": [
+          {
+            "id": "c1-truth",
+            "labelTh": "บอกพี่ต่อตรงๆ ว่าหยิบชุดผิดเพราะชุดตัวเองเปื้อนน้ำปลา",
+            "labelEn": "Tell Tor straight: you took the wrong gown because yours smells of fish sauce",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-humble",
+            "labelTh": "ยิ้มถ่อมตัวว่าสุนทรพจน์ต้องพูดจากใจ ไม่ต้องซ้อม",
+            "labelEn": "Smile humbly that a speech should come from the heart, no rehearsal",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-ken",
+            "labelTh": "ส่งเคนวิ่งตามหาเจ้าของชุดตัวจริงก่อนครบสิบห้านาที",
+            "labelEn": "Send Ken racing to find the real owner within fifteen minutes",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "แถวบัณฑิตในโรงยิม — ใบเตยจ้องเขม็ง",
+        "locationHeaderEn": "Graduate Line in the Gym — Baitoey Stares",
+        "narrationTh": "ใบเตยยืนแถวถัดไปกอดอกมองคุณตั้งแต่หัวจรดเท้า เธอเปิดรูปประกวดดาวคณะในมือถือให้ดูเทียบ เคนหายไปในฝูงบัณฑิตสองร้อยคน พี่ต่อเริ่มจัดแถวแล้วเรียกชื่อเหรียญทองซ้ำอีกรอบ",
+        "narrationEn": "Baitoey, next in line, crosses her arms and scans you head to toe, holding up her phone with an old faculty-pageant photo for comparison. Ken has vanished into two hundred graduates, and Tor starts arranging rows, calling the gold medalist's name again.",
+        "leadLineTh": "น้องบัณฑิตครับ รายชื่อเขียนว่าเหรียญทองคือคุณเพชรลดา แต่พี่ต่อเรียกแล้วคุณหันมาทุกครั้ง แปลว่าคือคุณใช่ไหมครับ?",
+        "leadLineEn": "Dear graduate, the list says the gold medalist is Phetlada, but every time I call it you turn around. So that's you, right?",
+        "choices": [
+          {
+            "id": "c2-nickname",
+            "labelTh": "อ้างว่าเพชรลดาเป็นชื่อเล่นตอนเด็กที่ยายตั้งให้",
+            "labelEn": "Claim Phetlada is a childhood nickname your grandma gave you",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-baitoey",
+            "labelTh": "ชวนใบเตยถ่ายรูปคู่และสัญญาจะแท็กเธอเป็นคนแรก",
+            "labelEn": "Offer Baitoey a duo photo and promise she gets the first tag",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.graduation-hall",
+        "locationHeaderTh": "หอประชุมใหญ่ ซ้อมใหญ่ต่อหน้าผู้ปกครอง",
+        "locationHeaderEn": "Grand Auditorium — Full Rehearsal Before Parents",
+        "narrationTh": "พล็อตทวิสต์! ซ้อมใหญ่ย้ายเข้าหอประชุมจริง ผู้ปกครองนับพันนั่งเต็มที่ อธิการบดีอยู่บนเวที พี่ต่อดันคุณไปยืนหัวแถวแล้วยื่นไมค์ให้ ไฟสปอตไลต์ส่องลงมาที่ป้ายหลังคอคุณพอดี",
+        "narrationEn": "Plot twist! The rehearsal moves into the real auditorium. A thousand parents fill the seats and the university president is on stage. Tor pushes you to the front and hands you the microphone as a spotlight lands right on your collar tag.",
+        "leadLineTh": "ได้เวลาแล้วครับน้องบัณฑิต! ท่านอธิการรออยู่ สุนทรพจน์ผู้แทนบัณฑิต เชิญครับ!",
+        "leadLineEn": "It's time, dear graduate! The president is waiting. The representative's speech, please go ahead!",
+        "choices": [
+          {
+            "id": "c3-honest-speech",
+            "labelTh": "พูดสุนทรพจน์ว่าวันนี้คุณใส่ชุดผิด และขอเชิญเจ้าของตัวจริงขึ้นมา",
+            "labelEn": "Speak about wearing the wrong gown and invite the real owner up",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-wing-it",
+            "labelTh": "พูดสดเรื่องบทเรียนจากข้าวไข่เจียวราดน้ำปลาจนผู้ปกครองซึ้ง",
+            "labelEn": "Improvise a life lesson from fish-sauce omelet rice that moves parents",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-delay",
+            "labelTh": "แกล้งไมค์มีปัญหาเพื่อถ่วงเวลาให้เคนพาเจ้าของตัวจริงมาทัน",
+            "labelEn": "Fake a mic problem to stall until Ken brings the real owner",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.graduation-hall",
+        "locationHeaderTh": "หน้าเวทีหอประชุม — เจ้าของชุดตัวจริงมาถึง",
+        "locationHeaderEn": "Before the Auditorium Stage — The Real Owner Arrives",
+        "narrationTh": "ประตูหลังหอประชุมเปิดออก เคนวิ่งเข้ามาพร้อมบัณฑิตหญิงในชุดครุยเปื้อนน้ำปลา ตัวจริงของเพชรลดาหยิบชุดคุณไปใส่ผิดเหมือนกัน ทั้งหอประชุมหันมามอง พี่ต่อกำแก้วกาแฟแน่น",
+        "narrationEn": "The back doors swing open. Ken sprints in with a graduate wearing your fish-sauce gown: the real Phetlada had grabbed yours by mistake. The whole auditorium turns to look, and Tor's grip tightens on his coffee cup.",
+        "leadLineTh": "เอ่อ... ตอนนี้มีผู้แทนบัณฑิตสองคนครับ พิธีจริงพรุ่งนี้ แต่พี่ต่อต้องสรุปวันนี้ ประโยคสุดท้ายครับน้อง",
+        "leadLineEn": "Um... now we have two representatives. The real ceremony is tomorrow, but I must settle this today. Final sentence, please.",
+        "choices": [
+          {
+            "id": "c4-swap",
+            "labelTh": "ถอดชุดคืนให้เพชรลดาต่อหน้าทุกคนแล้วปรบมือให้เธอ",
+            "labelEn": "Return the gown to Phetlada in front of everyone and applaud her",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-duo",
+            "labelTh": "เสนอให้กล่าวสุนทรพจน์คู่ เธอพูดเรื่องเกรด คุณพูดเรื่องน้ำปลา",
+            "labelEn": "Propose a duo speech: she covers grades, you cover fish sauce",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.graduation-hall",
+        "locationHeaderTh": "บทสรุปวันซ้อมรับปริญญา",
+        "locationHeaderEn": "The Graduation Rehearsal Verdict",
+        "narrationTh": "หอประชุมเงียบจนได้ยินเสียงชายครุยกระทบพื้น พี่ต่อจิบกาแฟอึกสุดท้ายแล้ววางแก้วลง ผู้ปกครองนับพันรอดูว่าเรื่องนี้จะจบแบบไหน",
+        "narrationEn": "The auditorium is so silent you can hear gown hems brushing the floor. Tor takes his final sip of coffee and sets the cup down, as a thousand parents wait to see how this ends.",
+        "leadLineTh": "โอเคครับทุกคน พี่ต่อขอสรุปลำดับพิธีพรุ่งนี้ว่า...",
+        "leadLineEn": "Okay, everyone. Here's my final call on tomorrow's ceremony order...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "บัณฑิตผู้คืนชุดอย่างสง่างาม",
+        "titleEn": "The Graceful Gown Return",
+        "epilogueTh": "การคืนชุดต่อหน้าทุกคนได้เสียงปรบมือยาวที่สุดของวัน เพชรลดาขอบคุณคุณในสุนทรพจน์จริง และพี่ต่อจัดให้คุณยืนแถวหน้าในรูปหมู่ของคณะ",
+        "epilogueEn": "Returning the gown publicly earns the longest applause of the day. Phetlada thanks you in her real speech, and Tor places you front row in the faculty group photo.",
+        "badgeTh": "บัณฑิตใจเหรียญทอง",
+        "badgeEn": "Heart of Gold Graduate",
+        "secret": false,
+        "unlockHintTh": "รักษาความไว้ใจฝ่ายพิธีการและพูดความจริงบนเวที",
+        "unlockHintEn": "Keep ceremony staff trust high and tell the truth on stage"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "สุนทรพจน์ข้าวไข่เจียวสะเทือนหอประชุม",
+        "titleEn": "The Omelet Rice Speech",
+        "epilogueTh": "สุนทรพจน์เรื่องข้าวไข่เจียวราดน้ำปลาทำให้ผู้ปกครองครึ่งหอร้องไห้ อีกครึ่งหัวเราะ คลิปไวรัลทั่วประเทศ พี่ต่อยอมให้คุณพูดปิดท้ายพิธีจริงหนึ่งนาที แต่ห้ามพูดคำว่าน้ำปลา",
+        "epilogueEn": "Your fish-sauce omelet speech makes half the parents cry and half laugh, and the clip goes viral nationwide. Tor grants you one closing minute at the real ceremony, on condition you never say 'fish sauce'.",
+        "badgeTh": "นักพูดสายข้าวไข่เจียว",
+        "badgeEn": "Omelet Rice Orator",
+        "secret": false,
+        "unlockHintTh": "ปั่นความปังของรูปรับปริญญาให้สูงสุดด้วยการพูดสด",
+        "unlockHintEn": "Max out Graduation Photo Glory by improvising on stage"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ไมค์ไม่ได้เสียจริง",
+        "titleEn": "The Mic Was Never Broken",
+        "epilogueTh": "ช่างเสียงประกาศว่าไมค์ปกติดีทุกตัว พร้อมเปิดเสียงที่คุณกระซิบว่า 'เคน เร็วๆ หน่อย' ไปทั่วหอประชุม พี่ต่อย้ายคุณไปยืนแถวสุดท้าย และใบเตยโพสต์คลิปพร้อมแคปชันว่า 'เหรียญทองตัวปลอม'",
+        "epilogueEn": "The sound tech announces every mic works fine, then broadcasts your whispered 'Ken, hurry up!' across the hall. Tor moves you to the very last row, and Baitoey posts the clip captioned 'Fake Gold Medalist'.",
+        "badgeTh": "เหรียญทองตัวปลอม",
+        "badgeEn": "Counterfeit Gold Medalist",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความไว้ใจและความปังตกลงพร้อมกัน",
+        "unlockHintEn": "Let both staff trust and photo glory collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่หูสุนทรพจน์แห่งปี",
+        "titleEn": "Speech Duo of the Year",
+        "epilogueTh": "อธิการบดีชอบไอเดียสุนทรพจน์คู่จนลุกขึ้นปรบมือ เพชรลดาพูดเรื่องความพยายาม คุณพูดเรื่องการลุกขึ้นใหม่หลังน้ำปลาหก มหาลัยประกาศให้มีสุนทรพจน์คู่ทุกปีนับจากนี้",
+        "epilogueEn": "The president loves the duo-speech idea so much he stands to applaud. Phetlada speaks on perseverance, you speak on rising again after spilled fish sauce, and the university makes duo speeches an annual tradition.",
+        "badgeTh": "ผู้ก่อตั้งประเพณีใหม่",
+        "badgeEn": "Founder of a New Tradition",
+        "secret": true,
+        "unlockHintTh": "พูดสดบนเวทีให้ผู้ปกครองซึ้ง แล้วเสนอสุนทรพจน์คู่กับเจ้าของชุดตัวจริง",
+        "unlockHintEn": "Move the parents with an improvised speech, then propose a duo with the real owner"
+      }
+    ],
+    "situationsTh": [
+      "ชุดครุยของคุณเปื้อนน้ำปลาตั้งแต่เช้าวันซ้อมใหญ่",
+      "ป้ายหลังคอชุดสำรองเขียนว่าผู้แทนบัณฑิตเหรียญทอง",
+      "ใบเตยเปิดรูปประกวดดาวคณะเทียบหน้าคุณกับเหรียญทองตัวจริง",
+      "พี่ต่อยื่นไมค์ให้กล่าวสุนทรพจน์ต่อหน้าอธิการบดี"
+    ],
+    "situationsEn": [
+      "Your gown got splashed with fish sauce on rehearsal morning",
+      "The spare gown's tag reads Gold Medal Representative",
+      "Baitoey compares your face with the real medalist's pageant photo",
+      "Tor hands you the speech mic in front of the university president"
+    ],
+    "words": {
+      "must": ["ชุดครุย", "น้ำปลา", "สุนทรพจน์", "ป้าย", "ผู้ปกครอง"],
+      "banned": ["ผิดตัว", "ปลอม", "สลับ", "ขอโทษ", "ไม่ใช่ฉัน"]
+    },
+    "directorSecretNotes": [
+      "The real Phetlada grabbed the player's fish-sauce gown by mistake; she is relieved, not angry, when found.",
+      "Tor will accept almost anything that keeps the schedule moving; delays are the only thing that makes him suspicious.",
+      "Avoid any reference to royalty; the presiding figure is strictly the university president."
+    ]
+  },
+  {
+    "id": "s03-sports-day-mascot-head",
+    "episodeNumber": 28,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "กีฬาเฟรชชี่: หัวมาสคอตคณะคู่แข่งในล็อกเกอร์คุณ",
+    "titleEn": "Freshy Sports Day: The Rival Mascot Head in Your Locker",
+    "hookTh": "หัวมาสคอตไก่ทอดของคณะคุณหายไปก่อนพาเหรด แต่หัวมาสคอตปลาหมึกของคณะวิทย์ดันโผล่ในล็อกเกอร์คุณ ตอนกัปตันคณะวิทย์เดินมาพอดี",
+    "hookEn": "Your faculty's fried-chicken mascot head vanished before the parade, and the science faculty's squid mascot head turned up in your locker just as their captain walked by.",
+    "tropeInspirationTh": "หนังกีฬาคณะคู่ปรับที่ต้องตัดสินกันด้วยวิธีแปลกๆ",
+    "tropeInspirationEn": "Rival-faculty sports comedy settled by absurd duels",
+    "difficulty": 3,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.school-football-field",
+    "secondaryBackdropId": "backdrop.karaoke",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจกัปตันคู่แข่ง",
+      "primaryLabelEn": "Rival Captain's Trust",
+      "secondaryLabelTh": "เสียงเชียร์อัฒจันทร์",
+      "secondaryLabelEn": "Bleacher Roar",
+      "startPrimary": 25,
+      "startSecondary": 55,
+      "initialStatusTh": "กัปตันคณะวิทย์เห็นหัวปลาหมึกในล็อกเกอร์คุณ",
+      "initialStatusEn": "The science captain saw the squid head in your locker"
+    },
+    "cast": [
+      {
+        "id": "captain-tae",
+        "role": "lead",
+        "nameTh": "เต้ กัปตันคณะวิทย์",
+        "nameEn": "Captain Tae",
+        "titleTh": "กัปตันทีมคณะวิทยาศาสตร์ผู้ถือกล่องไก่ทอด",
+        "titleEn": "Science Faculty Captain Holding a Fried Chicken Box",
+        "assetId": "character.gen-98bcc0",
+        "personalityTh": "หงุดหงิดง่าย ขี้ระแวง แต่ยุติธรรมเกินคาด แอบชอบไก่ทอดซึ่งเป็นสัญลักษณ์ของคณะคู่ปรับ",
+        "personalityEn": "Irritable and suspicious but surprisingly fair; secretly loves fried chicken, the symbol of his rival faculty",
+        "speechStyleTh": "พูดห้วนๆ ถอนหายใจยาวก่อนทุกประโยค ชอบเอาไก่ทอดชี้หน้าคนตอนเถียง",
+        "speechStyleEn": "Curt speech with a long sigh before every line, jabbing a drumstick at people mid-argument",
+        "catchphraseTh": "เฮ้อ... อธิบายมา ก่อนไก่ทอดชิ้นนี้จะเย็น",
+        "catchphraseEn": "Sigh... Explain before this drumstick gets cold",
+        "relationshipTh": "กัปตันคณะคู่ปรับที่จ้องจะยื่นประท้วง",
+        "relationshipEn": "Rival captain ready to file an official protest",
+        "secretTipTh": "เต้แอบชอบไก่ทอด ถ้าชวนเขามาเป็นเพื่อนกินไก่หลังงานแทนการเป็นศัตรู เขาจะลดการ์ดลงทันที",
+        "secretTipEn": "Tae secretly loves fried chicken; invite him to a post-game chicken feast instead of a feud and his guard drops",
+        "isGossipRisk": false
+      },
+      {
+        "id": "bank-striker",
+        "role": "ally",
+        "nameTh": "แบงก์ เบอร์ 9",
+        "nameEn": "Bank, Number 9",
+        "titleTh": "กองหน้าทีมคณะผู้ยิงประตูได้แต่พูดไม่เก่ง",
+        "titleEn": "Faculty Striker Who Scores Better Than He Talks",
+        "assetId": "avatar.m3-sporty",
+        "personalityTh": "ร่าเริง ใจใหญ่ วิ่งเร็วกว่าคิด มักพาเรื่องเล็กให้กลายเป็นเรื่องใหญ่ด้วยความหวังดี",
+        "personalityEn": "Cheerful and big-hearted, runs faster than he thinks, and blows small things up out of good intentions",
+        "speechStyleTh": "พูดเหมือนนักพากย์บอล ตะโกนชื่อทุกคนเหมือนกำลังยิงประตู ชอบตบไหล่คนอื่นแรงๆ",
+        "speechStyleEn": "Talks like a football commentator, yelling names as if scoring goals, slapping shoulders too hard",
+        "catchphraseTh": "เข้าาาา! เอ้ย ไม่ใช่ เดี๋ยวผมจัดการเองครับ!",
+        "catchphraseEn": "GOOOAL! Wait, no. I'll handle this, guys!",
+        "relationshipTh": "เพื่อนร่วมคณะที่ใช้ล็อกเกอร์ติดกับคุณ",
+        "relationshipEn": "Faculty teammate with the locker beside yours",
+        "secretTipTh": "ถามแบงก์ว่าเมื่อเช้าเขาเก็บของใส่ล็อกเกอร์ไหนบ้าง เขาจะเพิ่งนึกได้ว่าสลับล็อกเกอร์กับคุณ",
+        "secretTipEn": "Ask Bank which locker he used this morning; he'll suddenly remember he swapped lockers with you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "fah-cheer",
+        "role": "gossip",
+        "nameTh": "ฟ้า แม่มดเชียร์",
+        "nameEn": "Fah the Cheer Witch",
+        "titleTh": "หัวหน้าเชียร์ลีดเดอร์ในชุดแม่มดธีมพาเหรด",
+        "titleEn": "Cheer Captain in a Witch Costume for the Parade Theme",
+        "assetId": "character.gen-9b46d0",
+        "personalityTh": "ร่าเริงเกินร้อย ชอบประกาศทุกอย่างผ่านโทรโข่ง และเชื่อว่าทุกดราม่าคือโอกาสทำท่าเชียร์ใหม่",
+        "personalityEn": "Over-the-top cheerful, announces everything by megaphone, and treats every drama as a new cheer routine",
+        "speechStyleTh": "พูดเป็นจังหวะเชียร์ ชูไม้กายสิทธิ์ทุกครั้งที่จะปล่อยข่าว ปิดท้ายด้วย 'เย้!' เสมอแม้เรื่องจะแย่",
+        "speechStyleEn": "Speaks in cheer chants, raising her wand before leaking news, ending with 'Yay!' even when things are bad",
+        "catchphraseTh": "หนึ่ง สอง สาม! หัวปลาหมึกอยู่ในล็อกเกอร์ใคร! เย้!",
+        "catchphraseEn": "One, two, three! Whose locker has the squid head! Yay!",
+        "relationshipTh": "เชียร์ลีดเดอร์ที่ถือโทรโข่งประจำอัฒจันทร์",
+        "relationshipEn": "Cheerleader holding the bleachers' megaphone",
+        "secretTipTh": "เสนอให้ฟ้าแต่งท่าเชียร์สามัคคีสองคณะ เธอจะตื่นเต้นจนเลิกประกาศข่าวลือ",
+        "secretTipEn": "Suggest Fah choreograph a two-faculty unity cheer and she'll be too excited to spread rumors",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "สภานักศึกษาตัดสินว่าข้อพิพาทหัวมาสคอตต้องจบที่ศึกคาราโอเกะคืนนี้ ตัวแทนคณะที่แพ้ต้องใส่หัวมาสคอตคู่แข่งเดินพาเหรดพรุ่งนี้",
+    "plotTwistEn": "The student council rules the mascot dispute will be settled at tonight's karaoke battle. The losing faculty's representative must parade tomorrow wearing the rival's mascot head.",
+    "carryOverItemTh": "หัวมาสคอตปลาหมึกยักษ์สีม่วง",
+    "carryOverItemEn": "Giant Purple Squid Mascot Head",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "สนามฟุตบอลมหาลัย ก่อนพาเหรดกีฬาเฟรชชี่",
+        "locationHeaderEn": "University Football Field — Before the Freshy Parade",
+        "narrationTh": "หัวมาสคอตไก่ทอดของคณะคุณหายไปตั้งแต่เช้า คุณเปิดล็อกเกอร์ข้างสนามหวังเจอ แต่สิ่งที่โผล่ออกมาคือหัวปลาหมึกยักษ์สีม่วงของคณะวิทย์ พอดีกับที่เต้เดินผ่านพร้อมกล่องไก่ทอดในมือ",
+        "narrationEn": "Your faculty's fried-chicken mascot head has been missing since morning. You open your sideline locker hoping to find it, but out tumbles the science faculty's giant purple squid head, just as Tae walks by with a fried chicken box.",
+        "leadLineTh": "เฮ้อ... หัวปลาหมึกของคณะผม อยู่ในล็อกเกอร์ของคณะไก่ทอด อธิบายมา ก่อนไก่ทอดชิ้นนี้จะเย็น",
+        "leadLineEn": "Sigh... My faculty's squid head, inside a fried-chicken faculty locker. Explain before this drumstick gets cold.",
+        "choices": [
+          {
+            "id": "c1-rescue",
+            "labelTh": "อ้างว่าคุณเก็บหัวปลาหมึกได้ข้างสนามและกำลังจะเอาไปคืน",
+            "labelEn": "Claim you found the squid head by the field and were returning it",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-squid-moved",
+            "labelTh": "บอกว่าปลาหมึกคลานเข้ามาเองเพราะล็อกเกอร์นี้ชื้นที่สุดในสนาม",
+            "labelEn": "Say the squid crawled in itself because this locker is the dampest",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-counter",
+            "labelTh": "ถามกลับว่าแล้วหัวไก่ทอดของคณะคุณหายไปอยู่ที่ไหน",
+            "labelEn": "Counter by asking where your faculty's chicken head disappeared to",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "ข้างอัฒจันทร์ — ฟ้ายกโทรโข่ง",
+        "locationHeaderEn": "Beside the Bleachers — Fah Raises the Megaphone",
+        "narrationTh": "ฟ้าในชุดแม่มดได้ยินเข้าพอดี เธอยกโทรโข่งประกาศดังลั่นอัฒจันทร์ทั้งสองฝั่ง คนเชียร์คณะวิทย์เริ่มตะโกน 'คืนปลาหมึก!' แบงก์วิ่งมาตบไหล่คุณแรงจนเกือบล้ม",
+        "narrationEn": "Fah, in her witch costume, overhears and broadcasts it to both bleachers by megaphone. Science supporters start chanting 'Return the squid!' Bank runs over and slaps your shoulder so hard you almost fall.",
+        "leadLineTh": "ทั้งสนามได้ยินแล้ว ผมยื่นประท้วงได้ทันทีนะ ให้โอกาสอีกครั้ง ใครเอาหัวปลาหมึกมาใส่ล็อกเกอร์นี้?",
+        "leadLineEn": "The whole field heard it. I can file a protest right now. One more chance: who put the squid head in this locker?",
+        "choices": [
+          {
+            "id": "c2-ask-bank",
+            "labelTh": "หันไปถามแบงก์ว่าเมื่อเช้าเขาใช้ล็อกเกอร์ไหนเก็บของ",
+            "labelEn": "Turn to Bank and ask which locker he used this morning",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-unity-cheer",
+            "labelTh": "ชวนฟ้าแต่งท่าเชียร์สามัคคีสองคณะแทนการประกาศข่าวลือ",
+            "labelEn": "Invite Fah to choreograph a two-faculty unity cheer instead",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะใหญ่ข้างมหาลัย ศึกตัดสินคืนนี้",
+        "locationHeaderEn": "Big Karaoke Room Near Campus — Tonight's Showdown",
+        "narrationTh": "พล็อตทวิสต์! สภานักศึกษาประกาศว่าข้อพิพาทต้องจบที่ศึกคาราโอเกะ ตัวแทนคณะที่แพ้ต้องใส่หัวมาสคอตคู่แข่งเดินพาเหรดพรุ่งนี้ ห้องคาราโอเกะแน่นไปด้วยสองคณะ เต้ถือไมค์ยืนรออยู่บนเวทีเล็ก",
+        "narrationEn": "Plot twist! The student council declares the dispute will be settled by karaoke battle: the losing representative parades tomorrow in the rival's mascot head. The room is packed with both faculties, and Tae waits on the little stage, mic in hand.",
+        "leadLineTh": "เฮ้อ... ผมไม่ได้อยากร้องเพลง แต่ถ้าคณะคุณแพ้ คุณต้องใส่หัวปลาหมึกเดินพาเหรด เลือกเพลงมา หรือจะพูดอะไรก่อน?",
+        "leadLineEn": "Sigh... I don't even want to sing. But if your faculty loses, you parade in the squid head. Pick a song, or say something first?",
+        "choices": [
+          {
+            "id": "c3-duet",
+            "labelTh": "เสนอร้องเพลงคู่กับเต้แทนการแข่ง เพื่อให้สองคณะชนะด้วยกัน",
+            "labelEn": "Propose a duet with Tae instead of a duel so both faculties win",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-power-ballad",
+            "labelTh": "เลือกเพลงลูกทุ่งเสียงสูงสุดในเครื่องแล้วอุทิศให้หัวไก่ทอดที่หายไป",
+            "labelEn": "Pick the highest-pitched country ballad and dedicate it to the lost chicken head",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-chicken-offer",
+            "labelTh": "ยื่นไก่ทอดถังใหญ่ให้เต้แล้วขอคุยกันดีๆ ก่อนร้อง",
+            "labelEn": "Offer Tae a big bucket of fried chicken and ask to talk first",
+            "tone": "risky",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "หน้าจอคาราโอเกะ — คะแนนกำลังขึ้น",
+        "locationHeaderEn": "Karaoke Screen — Scores Loading",
+        "narrationTh": "แบงก์โผล่เข้ามาพร้อมหัวไก่ทอดในมือ ตะโกนว่าเจอในล็อกเกอร์คณะวิทย์ เพราะเมื่อเช้าเขาสลับล็อกเกอร์กับคุณโดยไม่รู้ตัว ทั้งห้องหันมามองกัน ฟ้าชูไม้กายสิทธิ์เตรียมประกาศ",
+        "narrationEn": "Bank bursts in holding the chicken head, yelling that he found it in the science locker: this morning he swapped lockers with you without noticing. The whole room stares, and Fah raises her wand to announce.",
+        "leadLineTh": "เฮ้อ... สรุปคือสลับกันทั้งคู่ คะแนนคาราโอเกะยังขึ้นอยู่ ประโยคสุดท้ายก่อนผลออก",
+        "leadLineEn": "Sigh... So it was a double swap. The karaoke score is still loading. One last sentence before the result.",
+        "choices": [
+          {
+            "id": "c4-swap-parade",
+            "labelTh": "เสนอให้สองคณะสลับหัวมาสคอตเดินพาเหรดด้วยกันเป็นสัญลักษณ์สามัคคี",
+            "labelEn": "Propose both faculties swap mascot heads in tomorrow's parade",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-encore",
+            "labelTh": "ขอร้องเพลงอังกอร์อีกรอบเพราะคะแนนยังไม่ใช่ความจริงของหัวใจ",
+            "labelEn": "Demand an encore because scores can't measure the heart",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "บทสรุปศึกคาราโอเกะมาสคอต",
+        "locationHeaderEn": "The Mascot Karaoke Battle Verdict",
+        "narrationTh": "ไฟดิสโก้ในห้องหมุนช้าลง ตัวเลขคะแนนบนจอกะพริบรัว เต้วางไมค์ลงบนโต๊ะ และทั้งสองคณะกลั้นหายใจพร้อมกัน",
+        "narrationEn": "The disco lights slow their spin and the score digits flicker wildly. Tae sets his mic on the table, and both faculties hold their breath together.",
+        "leadLineTh": "เฮ้อ... ผลการตัดสินเรื่องหัวมาสคอตคือ...",
+        "leadLineEn": "Sigh... The verdict on the mascot heads is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "พาเหรดสลับหัวสามัคคี",
+        "titleEn": "The Unity Head-Swap Parade",
+        "epilogueTh": "วันรุ่งขึ้นคณะวิทย์ใส่หัวไก่ทอด คณะคุณใส่หัวปลาหมึก เดินพาเหรดคู่กันจนอัฒจันทร์ลุกยืนปรบมือ เต้ยื่นไก่ทอดให้คุณหนึ่งชิ้นแบบไม่พูดอะไร",
+        "epilogueEn": "Next day the science faculty wears the chicken head and yours wears the squid, marching side by side to a standing ovation. Tae wordlessly hands you a drumstick.",
+        "badgeTh": "ทูตสามัคคีสองคณะ",
+        "badgeEn": "Inter-Faculty Ambassador",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจกัปตันคู่แข่งและเลือกทางที่ทั้งสองคณะชนะ",
+        "unlockHintEn": "Keep the rival captain's trust high and pick the win-win path"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ราชาลูกทุ่งเสียงหลง",
+        "titleEn": "Off-Key Country Legend",
+        "epilogueTh": "เสียงสูงของคุณหลงจนเครื่องให้คะแนนศูนย์ แต่ทั้งห้องร้องตามจนลืมเรื่องมาสคอต สภานักศึกษาประกาศเสมอ คุณได้รับเชิญไปร้องเปิดงานกีฬาทุกปี โดยต้องใส่หัวไก่ทอด",
+        "epilogueEn": "Your high notes crack so hard the machine scores zero, yet the room sings along until everyone forgets the mascots. The council declares a draw, and you're booked to open every sports day, chicken head on.",
+        "badgeTh": "นักร้องประจำกีฬาเฟรชชี่",
+        "badgeEn": "Freshy Games Crooner",
+        "secret": false,
+        "unlockHintTh": "ปั่นเสียงเชียร์อัฒจันทร์ให้สูงสุดด้วยการร้องเต็มเสียง",
+        "unlockHintEn": "Max out Bleacher Roar by singing your heart out"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ปลาหมึกคลานไม่ได้",
+        "titleEn": "Squids Can't Crawl Into Lockers",
+        "epilogueTh": "เต้ถามว่าหัวมาสคอตที่ทำจากโฟมคลานเข้าล็อกเกอร์เองได้ยังไง คุณตอบไม่ได้ คะแนนคาราโอเกะคุณแพ้ขาด และพรุ่งนี้คุณต้องใส่หัวปลาหมึกเดินพาเหรดคนเดียวตลอดสนาม",
+        "epilogueEn": "Tae asks how a foam mascot head crawled into a locker on its own. You have no answer, lose the karaoke score badly, and must parade the whole field alone tomorrow wearing the squid head.",
+        "badgeTh": "ปลาหมึกเดินเดี่ยว",
+        "badgeEn": "Solo Squid Walker",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและเสียงเชียร์ตกลงพร้อมกัน",
+        "unlockHintEn": "Let both the captain's trust and Bleacher Roar collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ดูโอ้ไก่ทอดปลาหมึก",
+        "titleEn": "The Chicken-and-Squid Duo",
+        "epilogueTh": "เพลงคู่ของคุณกับเต้ได้คะแนนเต็มร้อยครั้งแรกในประวัติร้าน คลิปไวรัลจนร้านไก่ทอดหน้ามอติดต่อให้ทั้งคู่เป็นพรีเซนเตอร์ เมนูใหม่ชื่อ 'ไก่ทอดซอสหมึกดำ' ขายดีทั้งเทอม",
+        "epilogueEn": "Your duet with Tae scores the shop's first perfect hundred. The clip goes viral, the fried chicken stall by campus signs you both as ambassadors, and its new 'squid-ink chicken' sells out all term.",
+        "badgeTh": "ดูโอ้ไก่หมึกในตำนาน",
+        "badgeEn": "Legendary Chicken-Squid Duo",
+        "secret": true,
+        "unlockHintTh": "ชวนกัปตันคู่แข่งร้องเพลงคู่ หลังจากที่ห้องเชียร์กำลังร้อนแรง",
+        "unlockHintEn": "Invite the rival captain to a duet once the room's hype is running hot"
+      }
+    ],
+    "situationsTh": [
+      "หัวมาสคอตไก่ทอดของคณะคุณหายก่อนพาเหรด",
+      "หัวปลาหมึกของคณะวิทย์โผล่ในล็อกเกอร์คุณ",
+      "ฟ้าประกาศข่าวผ่านโทรโข่งให้ทั้งสองอัฒจันทร์ได้ยิน",
+      "สภานักศึกษาตัดสินข้อพิพาทด้วยศึกคาราโอเกะคืนนี้"
+    ],
+    "situationsEn": [
+      "Your faculty's fried-chicken mascot head vanishes before the parade",
+      "The science faculty's squid head turns up in your locker",
+      "Fah broadcasts the news by megaphone to both bleachers",
+      "The student council settles it with a karaoke battle tonight"
+    ],
+    "words": {
+      "must": ["มาสคอต", "ล็อกเกอร์", "ไก่ทอด", "คาราโอเกะ", "พาเหรด"],
+      "banned": ["ขโมย", "แกล้ง", "แพ้", "ขอโทษ", "โกง"]
+    },
+    "directorSecretNotes": [
+      "Bank accidentally swapped lockers in the morning; both heads were misplaced with no malice from anyone.",
+      "Tae secretly loves fried chicken; any friendly food offer lowers his hostility sharply.",
+      "Reward excuses that convert the rivalry into a shared celebration rather than a victory over the other faculty."
+    ]
+  },
+  {
+    "id": "s03-scholarship-volunteer-hours",
+    "episodeNumber": 29,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "สัมภาษณ์ทุนเรียนดี: จิตอาสาสองร้อยชั่วโมงที่วัดไหน",
+    "titleEn": "Scholarship Interview: Two Hundred Volunteer Hours at Which Temple",
+    "hookTh": "ในใบสมัครทุนคุณเขียนว่าทำจิตอาสาที่วัดสองร้อยชั่วโมง ประธานกรรมการยิ้มกว้างแล้วบอกว่า 'ดีเลย ลุงผมเป็นไวยาวัจกรวัดนั้น ไปถามกันเลย'",
+    "hookEn": "Your scholarship form claims two hundred volunteer hours at a temple. The committee chair beams: 'Great, my uncle is that temple's steward. Let's go ask him.'",
+    "tropeInspirationTh": "ละครสัมภาษณ์งานที่เรซูเม่เกินจริงถูกพิสูจน์สด",
+    "tropeInspirationEn": "Interview comedy where a padded résumé gets fact-checked live",
+    "difficulty": 4,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.principal-office",
+    "secondaryBackdropId": "backdrop.temple-courtyard",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจกรรมการทุน",
+      "primaryLabelEn": "Committee Trust",
+      "secondaryLabelTh": "แต้มความประทับใจ",
+      "secondaryLabelEn": "Charm Points",
+      "startPrimary": 45,
+      "startSecondary": 40,
+      "initialStatusTh": "ประธานกรรมการกำลังหยิบกุญแจรถ",
+      "initialStatusEn": "The committee chair is reaching for his car keys"
+    },
+    "cast": [
+      {
+        "id": "ajarn-kawin",
+        "role": "lead",
+        "nameTh": "อาจารย์กวิน",
+        "nameEn": "Dr Kawin",
+        "titleTh": "ประธานกรรมการทุนเรียนดีประจำคณะ",
+        "titleEn": "Chair of the Faculty Merit Scholarship Committee",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "สุภาพ ยิ้มเก่ง และชอบตรวจสอบข้อมูลด้วยตัวเองแบบลงพื้นที่จริง ไม่เชื่ออะไรที่ยังไม่ได้เห็นกับตา",
+        "personalityEn": "Polite and smiling, loves fact-checking in person on site, and believes nothing he hasn't seen himself",
+        "speechStyleTh": "พูดนุ่มลึกเหมือนพิธีกรสัมภาษณ์ ยิ้มก่อนถามคำถามยาก ชอบพูดว่า 'ดีเลย งั้นไปดูกัน'",
+        "speechStyleEn": "Smooth interviewer tone, smiles before hard questions, and loves saying 'Great, let's go see'",
+        "catchphraseTh": "ดีเลยครับ ข้อมูลที่ดีที่สุดคือข้อมูลที่ขับรถไปดูได้",
+        "catchphraseEn": "Great. The best data is data you can drive to",
+        "relationshipTh": "ผู้ชี้ขาดว่าคุณจะได้ทุนเต็มจำนวนหรือไม่",
+        "relationshipEn": "Decides whether you get the full scholarship",
+        "secretTipTh": "อาจารย์กวินให้คะแนนความซื่อตรงสูงกว่าตัวเลข ถ้าแก้ตัวเลขให้ถูกเองก่อนถูกจับได้ เขาจะประทับใจมาก",
+        "secretTipEn": "Kawin values honesty over numbers; correct your own figure before being caught and he'll be impressed",
+        "isGossipRisk": false
+      },
+      {
+        "id": "lung-wang",
+        "role": "ally",
+        "nameTh": "ลุงหวัง ไวยาวัจกร",
+        "nameEn": "Uncle Wang the Steward",
+        "titleTh": "ผู้ดูแลวัดที่กำลังซ่อมดาบอุปกรณ์งานวัด",
+        "titleEn": "Temple Steward Restoring a Temple-Fair Prop Sword",
+        "assetId": "character.gen-1f3449",
+        "personalityTh": "ใจดี ขี้ลืม หัวเราะง่าย จำหน้าทุกคนได้แต่จำชื่อใครไม่ได้เลย เรียกเด็กทุกคนตามสิ่งที่เขาทำ",
+        "personalityEn": "Kind, forgetful, quick to laugh; remembers every face but no names, nicknaming kids after what they do",
+        "speechStyleTh": "พูดช้าแบบคนเฒ่าใจดี เล่าเรื่องวกวนแต่จบตรงจุด ชอบชูดาบที่ซ่อมอยู่ขึ้นมาประกอบเรื่องเล่า",
+        "speechStyleEn": "Slow, warm elder's voice; rambling stories that land on point, waving his half-restored prop sword for emphasis",
+        "catchphraseTh": "อ้อ เด็กคนนี้ ลุงจำได้ เด็กที่... เอ้อ ที่อะไรนะ",
+        "catchphraseEn": "Ah, this kid, I remember. The kid who... er, who what again?",
+        "relationshipTh": "ลุงของประธานกรรมการ และพยานปากสำคัญ",
+        "relationshipEn": "The chair's uncle and the key witness",
+        "secretTipTh": "ช่วยลุงหวังขัดดาบระหว่างคุย ลุงจะนึกออกว่าคุณคือเด็กที่มาให้ข้าวหมาวัดทุกเย็น",
+        "secretTipEn": "Help Uncle Wang polish the sword while talking; he'll remember you as the kid who feeds the temple dogs every evening",
+        "isGossipRisk": false
+      },
+      {
+        "id": "jae-praewa",
+        "role": "gossip",
+        "nameTh": "เจ๊แพรวา",
+        "nameEn": "Praewa",
+        "titleTh": "ผู้สมัครทุนอีกคนที่มาสัมภาษณ์ต่อจากคุณ",
+        "titleEn": "Fellow Applicant Interviewing Right After You",
+        "assetId": "cast.classroom-r301.gossip-queen.neutral",
+        "personalityTh": "มั่นใจ แต่งตัวเนี้ยบ แฟ้มผลงานหนาสามนิ้ว พร้อมชี้ข้อผิดพลาดของคนอื่นอย่างสุภาพแต่เจ็บ",
+        "personalityEn": "Confident and immaculately dressed with a three-inch portfolio, pointing out others' flaws politely yet painfully",
+        "speechStyleTh": "พูดภาษาสุภาพทางการ ยกพัดปิดปากหัวเราะเบาๆ ชอบขึ้นต้นว่า 'ขออนุญาตเสริมนะคะ'",
+        "speechStyleEn": "Formal, polished speech, laughing softly behind her fan, always opening with 'If I may add'",
+        "catchphraseTh": "ขออนุญาตเสริมนะคะ สองร้อยชั่วโมงคือเกือบเก้าวันเต็มไม่หลับไม่นอนเลยค่ะ",
+        "catchphraseEn": "If I may add, two hundred hours is nearly nine full days without sleep",
+        "relationshipTh": "คู่แข่งที่ได้ทุนแน่ถ้าคุณพลาด",
+        "relationshipEn": "Rival who wins the grant if you slip",
+        "secretTipTh": "ชมแฟ้มผลงานของแพรวาแล้วชวนเธอมาเป็นจิตอาสาด้วยกัน เธอจะเปลี่ยนจากจับผิดเป็นแข่งทำความดีแทน",
+        "secretTipEn": "Praise Praewa's portfolio and invite her to volunteer with you; she'll switch from fault-finding to competing in good deeds",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "อาจารย์กวินขับรถพาคุณและแพรวาไปที่วัดทันที ลุงหวังที่กำลังซ่อมดาบอุปกรณ์งานวัดอยู่กลางลานจะเป็นคนยืนยันชั่วโมงจิตอาสาของคุณ",
+    "plotTwistEn": "Dr. Kawin drives you and Praewa straight to the temple, where Uncle Wang, restoring a temple-fair prop sword in the courtyard, will confirm your volunteer hours.",
+    "carryOverItemTh": "ถุงข้าวคลุกปลาทูให้หมาวัด",
+    "carryOverItemEn": "A Bag of Mackerel Rice for Temple Dogs",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "ห้องประชุมคณบดี สัมภาษณ์ทุนเรียนดี บ่ายสองโมง",
+        "locationHeaderEn": "Dean's Meeting Room — Merit Scholarship Interview, 2 PM",
+        "narrationTh": "อาจารย์กวินพลิกใบสมัครของคุณมาหยุดที่ช่อง 'จิตอาสา: 200 ชั่วโมง วัดท่าน้ำ' เขายิ้มกว้างขึ้นเรื่อยๆ แพรวานั่งรอคิวอยู่ข้างประตูพร้อมแฟ้มหนาสามนิ้ว และหัวเราะเบาๆ หลังพัด",
+        "narrationEn": "Dr. Kawin flips your form to the line 'Volunteering: 200 hours, Tha Nam Temple' and his smile keeps widening. Praewa waits by the door with her three-inch portfolio, chuckling softly behind her fan.",
+        "leadLineTh": "ดีเลยครับ วัดท่าน้ำ ลุงผมเป็นไวยาวัจกรที่นั่นพอดี สองร้อยชั่วโมงนี่ลุงต้องจำคุณได้แน่ๆ ใช่ไหมครับ?",
+        "leadLineEn": "Great, Tha Nam Temple. My uncle happens to be the steward there. With two hundred hours, he'd definitely remember you, right?",
+        "choices": [
+          {
+            "id": "c1-correct",
+            "labelTh": "ขอแก้ตัวเลขเองก่อนว่าจริงๆ น่าจะยี่สิบชั่วโมง เพราะนับผิดหลักศูนย์",
+            "labelEn": "Correct it yourself: more like twenty hours, you added a zero",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-humble",
+            "labelTh": "ยิ้มถ่อมตัวว่าทำความดีไม่ต้องให้ใครจำ ลุงอาจไม่รู้จักก็ได้",
+            "labelEn": "Smile humbly that good deeds need no witness; he may not know you",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-nickname",
+            "labelTh": "บอกว่าลุงอาจจำคุณในชื่ออื่น เพราะคนที่วัดเรียกเด็กตามงานที่ทำ",
+            "labelEn": "Say he might know you by another name; the temple names kids by chores",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "โต๊ะสัมภาษณ์ — แพรวาขออนุญาตเสริม",
+        "locationHeaderEn": "Interview Table — Praewa Begs to Add",
+        "narrationTh": "แพรวาลุกขึ้นทั้งที่ยังไม่ถึงคิว เปิดเครื่องคิดเลขในมือถือโชว์ว่าสองร้อยชั่วโมงเท่ากับไปวัดทุกวันวันละชั่วโมงเกือบเจ็ดเดือน อาจารย์กวินพยักหน้าช้าๆ แล้วหยิบกุญแจรถขึ้นมาหมุนเล่น",
+        "narrationEn": "Praewa rises out of turn and shows her phone calculator: two hundred hours means one hour at the temple every day for nearly seven months. Dr. Kawin nods slowly and starts twirling his car keys.",
+        "leadLineTh": "ตัวเลขน่าสนใจครับ งั้นเล่าหน่อยว่าทุกเย็นที่ไปวัด คุณทำอะไรบ้าง ละเอียดที่สุดเท่าที่จำได้",
+        "leadLineEn": "Interesting math. So tell me what you did each evening at the temple, in as much detail as you remember.",
+        "choices": [
+          {
+            "id": "c2-dogs",
+            "labelTh": "เล่าว่าเอาข้าวคลุกปลาทูไปให้หมาวัดทุกเย็นและอาบน้ำให้หมาวันเสาร์",
+            "labelEn": "Describe feeding mackerel rice to temple dogs nightly, baths on Saturdays",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-praewa",
+            "labelTh": "ชมแฟ้มของแพรวาแล้วชวนเธอไปเป็นจิตอาสาที่วัดด้วยกันเสาร์นี้",
+            "labelEn": "Praise Praewa's portfolio and invite her to volunteer with you Saturday",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.temple-courtyard",
+        "locationHeaderTh": "ลานวัดท่าน้ำ ยามบ่ายแก่ๆ",
+        "locationHeaderEn": "Tha Nam Temple Courtyard — Late Afternoon",
+        "narrationTh": "พล็อตทวิสต์! อาจารย์กวินขับรถพาทุกคนมาถึงวัดภายในยี่สิบนาที ลุงหวังนั่งขัดดาบอุปกรณ์งานวัดอยู่กลางลาน หมาวัดสามตัววิ่งตรงมาที่คุณพร้อมกระดิกหางรัว ลุงหวังเงยหน้ามองแล้วขมวดคิ้ว",
+        "narrationEn": "Plot twist! Dr. Kawin gets everyone to the temple in twenty minutes. Uncle Wang sits polishing a temple-fair prop sword in the courtyard. Three temple dogs race straight to you, tails wagging wildly, as Uncle Wang looks up and frowns in thought.",
+        "leadLineTh": "ลุงครับ เด็กคนนี้บอกว่ามาช่วยงานวัดสองร้อยชั่วโมง ลุงจำได้ไหมครับ? คุณมีอะไรจะพูดก่อนลุงตอบไหม?",
+        "leadLineEn": "Uncle, this student says they volunteered two hundred hours here. Do you remember? Anything to say before he answers?",
+        "choices": [
+          {
+            "id": "c3-polish",
+            "labelTh": "นั่งลงช่วยลุงหวังขัดดาบเงียบๆ ระหว่างที่ลุงพยายามนึก",
+            "labelEn": "Quietly sit and help Uncle Wang polish the sword while he thinks",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-dogs-prove",
+            "labelTh": "ชี้ให้ดูว่าหมาวัดจำคุณได้ทุกตัว นั่นคือหลักฐานที่ดีที่สุด",
+            "labelEn": "Point out every temple dog knows you; that's the best evidence",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-prompt",
+            "labelTh": "แอบกระซิบใบ้ลุงว่า 'เด็กที่ช่วยงานเยอะมากๆ ไงครับลุง'",
+            "labelEn": "Whisper a hint to Uncle: 'The kid who helped a LOT, remember?'",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.temple-courtyard",
+        "locationHeaderTh": "ศาลาข้างลานวัด — สมุดบันทึกจิตอาสา",
+        "locationHeaderEn": "Pavilion by the Courtyard — The Volunteer Logbook",
+        "narrationTh": "ลุงหวังลุกไปหยิบสมุดบันทึกเล่มเก่าจากศาลา พลิกหาอยู่นาน แพรวาชะเง้อมอง อาจารย์กวินยืนกอดอกรอ หมาวัดตัวหนึ่งนอนหนุนรองเท้าคุณหลับไปแล้ว",
+        "narrationEn": "Uncle Wang fetches an old logbook from the pavilion and leafs through it for ages. Praewa cranes her neck, Dr. Kawin waits with folded arms, and one temple dog has fallen asleep on your shoe.",
+        "leadLineTh": "ลุงกำลังหาชื่อคุณในสมุดอยู่ครับ ระหว่างนี้ประโยคสุดท้าย ทำไมคณะควรให้ทุนคุณ?",
+        "leadLineEn": "Uncle is searching the logbook for your name. Meanwhile, one last sentence: why should the faculty fund you?",
+        "choices": [
+          {
+            "id": "c4-honest",
+            "labelTh": "บอกว่าตัวเลขอาจไม่เป๊ะ แต่คุณจะมาวัดต่อทุกเย็นไม่ว่าจะได้ทุนหรือไม่",
+            "labelEn": "Say the number may be off, but you'll keep coming nightly, grant or not",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-split",
+            "labelTh": "เสนอให้แบ่งทุนกับแพรวาครึ่งๆ แล้วตั้งโครงการจิตอาสาร่วมกัน",
+            "labelEn": "Offer to split the grant with Praewa and start a joint volunteer program",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.temple-courtyard",
+        "locationHeaderTh": "บทสรุปทุนเรียนดีที่ลานวัด",
+        "locationHeaderEn": "The Scholarship Verdict in the Temple Courtyard",
+        "narrationTh": "ระฆังวัดดังหนึ่งครั้งตอนห้าโมงเย็น ลุงหวังหยุดนิ้วไว้ที่บรรทัดหนึ่งในสมุด อาจารย์กวินหยิบปากกาขึ้นมาเซ็นใบประเมินที่พกมา",
+        "narrationEn": "The temple bell rings once at five o'clock. Uncle Wang's finger stops on a line in the logbook, and Dr. Kawin lifts his pen over the evaluation form he brought along.",
+        "leadLineTh": "เอาล่ะครับ ผลการพิจารณาทุนเรียนดีของคุณคือ...",
+        "leadLineEn": "Alright. The decision on your merit scholarship is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ทุนของคนพูดตรง",
+        "titleEn": "The Honest Applicant's Grant",
+        "epilogueTh": "อาจารย์กวินบอกว่าตัวเลขยี่สิบชั่วโมงที่คุณแก้เองมีค่ากว่าสองร้อยชั่วโมงที่แต่งขึ้น คุณได้ทุนเต็มจำนวน พร้อมเงื่อนไขว่าต้องพาหมาวัดไปฉีดวัคซีนปีละครั้ง",
+        "epilogueEn": "Dr. Kawin says the twenty hours you corrected yourself are worth more than two hundred invented ones. You win the full grant, on condition you take the temple dogs for yearly vaccinations.",
+        "badgeTh": "ผู้สมัครสายซื่อตรง",
+        "badgeEn": "Straight-Shooter Scholar",
+        "secret": false,
+        "unlockHintTh": "แก้ตัวเลขด้วยตัวเองตั้งแต่ต้นและรักษาความเชื่อใจกรรมการ",
+        "unlockHintEn": "Correct your own number early and keep the committee's trust"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "โครงการจิตอาสาคู่แข่ง",
+        "titleEn": "The Rivals' Volunteer Program",
+        "epilogueTh": "แพรวาตกใจที่คุณเสนอแบ่งทุน เลยรับคำท้าทำจิตอาสาแข่งกัน สุดท้ายวัดได้อาสาสมัครเพิ่มสามสิบคน อาจารย์กวินให้ทุนครึ่งหนึ่งทั้งคู่ และตั้งชื่อโครงการว่า 'ศึกบุญชิงทุน'",
+        "epilogueEn": "Stunned by your offer to split, Praewa accepts a volunteering rivalry. The temple gains thirty new volunteers, Dr. Kawin awards you each half, and names it the 'Good Deed Grant War'.",
+        "badgeTh": "แกนนำศึกบุญชิงทุน",
+        "badgeEn": "Good Deed Rivalry Leader",
+        "secret": false,
+        "unlockHintTh": "ปั่นแต้มความประทับใจให้สูงสุดแล้วดึงคู่แข่งมาร่วมทีม",
+        "unlockHintEn": "Max out Charm Points and pull your rival onto your team"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ลุงหวังจำได้ว่าไม่เคยเจอ",
+        "titleEn": "Uncle Wang Remembers Never Meeting You",
+        "epilogueTh": "ลุงหวังได้ยินคำกระซิบใบ้แล้วหัวเราะลั่น บอกว่าเด็กที่ช่วยงานเยอะมากๆ มีคนเดียวคือแพรวา ซึ่งมาทุกวันอาทิตย์มาสามปี แพรวาได้ทุน ส่วนคุณได้ไม้กวาดลานวัดไปหนึ่งด้าม",
+        "epilogueEn": "Hearing your whispered hint, Uncle Wang laughs out loud: the only kid who helped a LOT is Praewa, every Sunday for three years. Praewa gets the grant, and you get one courtyard broom.",
+        "badgeTh": "จิตอาสาบนกระดาษ",
+        "badgeEn": "Paper-Only Volunteer",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและแต้มความประทับใจตกลงพร้อมกัน",
+        "unlockHintEn": "Let both Committee Trust and Charm Points collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "เด็กข้าวหมาสามร้อยชั่วโมง",
+        "titleEn": "The Three-Hundred-Hour Dog Feeder",
+        "epilogueTh": "ระหว่างขัดดาบ ลุงหวังนึกออกและเปิดสมุดให้ดูหน้าที่เขียนว่า 'เด็กข้าวหมา' ลงชื่อทุกเย็นมาสองปี รวมแล้วเกินสามร้อยชั่วโมง คุณนับขาดไปเองเพราะไม่เคยคิดว่าการให้ข้าวหมาคือจิตอาสา",
+        "epilogueEn": "While polishing, Uncle Wang remembers and shows a logbook page labeled 'the dog-rice kid', signed nightly for two years: over three hundred hours. You undercounted because you never thought feeding dogs counted as volunteering.",
+        "badgeTh": "ฮีโร่หมาวัดตัวจริง",
+        "badgeEn": "True Temple Dog Hero",
+        "secret": true,
+        "unlockHintTh": "อ้างว่าลุงจำคุณในชื่ออื่น แล้วนั่งช่วยลุงขัดดาบที่ลานวัด",
+        "unlockHintEn": "Say the steward knows you by another name, then help him polish the sword"
+      }
+    ],
+    "situationsTh": [
+      "ใบสมัครทุนเขียนว่าคุณทำจิตอาสาที่วัดสองร้อยชั่วโมง",
+      "ประธานกรรมการบอกว่าลุงของเขาเป็นไวยาวัจกรวัดนั้นพอดี",
+      "แพรวาคำนวณโชว์ว่าตัวเลขนี้เป็นไปแทบไม่ได้",
+      "หมาวัดสามตัววิ่งมาหาคุณต่อหน้ากรรมการ"
+    ],
+    "situationsEn": [
+      "Your scholarship form claims two hundred volunteer hours at a temple",
+      "The committee chair reveals his uncle is that temple's steward",
+      "Praewa calculates on the spot that the number is near impossible",
+      "Three temple dogs run to greet you in front of the committee"
+    ],
+    "words": {
+      "must": ["ทุน", "จิตอาสา", "หมาวัด", "สมุดบันทึก", "ลุง"],
+      "banned": ["โกหก", "มั่ว", "แต่ง", "ขอโทษ", "เกินจริง"]
+    },
+    "directorSecretNotes": [
+      "The player genuinely feeds the temple dogs nightly; the real hours exceed the claim, but only the logbook route reveals it.",
+      "Keep the temple respectful: humor comes from the applicant and the forgetful steward, never from monks or religious practice.",
+      "Reward excuses that self-correct the number or show genuine service over polished claims."
+    ]
+  },
+  {
+    "id": "s03-freshy-night-code-senior",
+    "episodeNumber": 30,
+    "seasonId": "s03-campus-dorm",
+    "flagship": false,
+    "titleTh": "เฟรชชี่ไนท์: พี่รหัสที่ไม่เคยให้ของสักชิ้น",
+    "titleEn": "Freshy Night: The Code Senior Who Never Gave a Single Gift",
+    "hookTh": "คืนเปิดสายรหัส น้องรหัสตามหาพี่รหัสสุดเทพที่ส่งของขวัญให้ทุกสัปดาห์ทั้งปี ปัญหาคือคุณคือพี่รหัสตัวจริง แต่ไม่เคยส่งอะไรเลยสักชิ้น",
+    "hookEn": "On code-family reveal night, your freshman is searching for the amazing code senior who sent gifts every week all year. Problem: you're the real code senior, and you never sent a thing.",
+    "tropeInspirationTh": "ละครวัยรุ่นปลอมตัวรับเครดิตความดีของคนอื่น",
+    "tropeInspirationEn": "Teen drama about taking credit for someone else's secret kindness",
+    "difficulty": 4,
+    "mood": "laugh",
+    "minutes": 3,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.night-market",
+    "secondaryBackdropId": "backdrop.concert-stage",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความศรัทธาของน้องรหัส",
+      "primaryLabelEn": "Freshman's Faith",
+      "secondaryLabelTh": "ความอินของเฟรชชี่ไนท์",
+      "secondaryLabelEn": "Freshy Night Feels",
+      "startPrimary": 70,
+      "startSecondary": 50,
+      "initialStatusTh": "น้องรหัสถือจดหมายห้าสิบสองฉบับมาหาคุณ",
+      "initialStatusEn": "Your freshman arrives holding fifty-two letters"
+    },
+    "cast": [
+      {
+        "id": "nong-phupha",
+        "role": "lead",
+        "nameTh": "น้องภูผา น้องรหัส",
+        "nameEn": "Phupha the Freshman",
+        "titleTh": "น้องรหัสปีหนึ่งผู้เก็บของขวัญไว้ครบทุกชิ้น",
+        "titleEn": "First-Year Who Kept Every Single Gift",
+        "assetId": "avatar.u1-highschool",
+        "personalityTh": "ซื่อ ใสบริสุทธิ์ ซาบซึ้งง่าย มองพี่รหัสเป็นไอดอลจนเขียนไดอารี่ถึงทุกคืน",
+        "personalityEn": "Innocent, sincere, easily moved; idolizes the code senior so much he writes them a diary entry every night",
+        "speechStyleTh": "พูดสุภาพมากแบบเด็กปีหนึ่ง ลงท้ายครับทุกคำ ตาเป็นประกายตอนพูดถึงของขวัญ และจำวันที่ได้ของทุกชิ้น",
+        "speechStyleEn": "Very polite freshman speech, eyes sparkling about the gifts, recalling the exact date of each one",
+        "catchphraseTh": "พี่รหัสครับ ขนมปังสังขยาวันที่สิบสองตุลา ผมยังเก็บถุงไว้เลยครับ",
+        "catchphraseEn": "Senior, I still keep the bag from the custard bread on October twelfth",
+        "relationshipTh": "น้องรหัสที่รอเจอพี่มาทั้งปี",
+        "relationshipEn": "Freshman who waited all year to meet you",
+        "secretTipTh": "ภูผาไม่ได้สนใจของขวัญเท่ากับคนที่ใส่ใจ ถ้ายอมรับความจริงและสัญญาจะเป็นพี่ที่ดีจากนี้ เขาจะยิ่งรัก",
+        "secretTipEn": "Phupha cares about the person, not the gifts; own the truth and promise to be a real senior from now on",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ton-moopping",
+        "role": "ally",
+        "nameTh": "ต้น พ่อค้าหมูปิ้ง",
+        "nameEn": "Ton the Grill Vendor",
+        "titleTh": "รุ่นพี่ร้านหมูปิ้งถนนคนเดินผู้แอบส่งของแทนคุณ",
+        "titleEn": "Walking-Street Grill Senior Who Secretly Gave the Gifts",
+        "assetId": "cast.dorm-night.ton.neutral",
+        "personalityTh": "ปากร้ายใจดี บ่นทุกเรื่องแต่แอบดูแลทุกคน เห็นว่าคุณลืมน้องรหัสเลยส่งของแทนมาทั้งปีโดยไม่บอกใคร",
+        "personalityEn": "Gruff mouth, soft heart; grumbles nonstop but quietly cares, and covered your gifts all year without telling anyone",
+        "speechStyleTh": "พูดห้วนเสียงแหบ ชี้ตะหลิวประกอบทุกประโยค แต่จะหน้าแดงทันทีถ้ามีคนชมว่าใจดี",
+        "speechStyleEn": "Hoarse and blunt, punctuating every line with his spatula, but blushes instantly if called kind",
+        "catchphraseTh": "ไม่ได้ทำเพื่อแกนะ ทำเพราะเด็กมันน่าสงสาร เข้าใจป่ะ",
+        "catchphraseEn": "Didn't do it for you. Did it 'cause the kid looked lonely, got it?",
+        "relationshipTh": "รุ่นพี่ร่วมสายที่ส่งของขวัญแทนคุณ",
+        "relationshipEn": "Senior from your code line who sent gifts in your place",
+        "secretTipTh": "ชมต้นต่อหน้าทุกคนว่าเขาคือฮีโร่ตัวจริง เขาจะหน้าแดงแต่ช่วยคุณแถต่อจนจบ",
+        "secretTipEn": "Praise Ton publicly as the real hero; he'll blush but back your story to the end",
+        "isGossipRisk": false
+      },
+      {
+        "id": "khaohom-line",
+        "role": "gossip",
+        "nameTh": "ข้าวหอม สายรหัสเดียวกัน",
+        "nameEn": "Khaohom From the Same Code Line",
+        "titleTh": "รุ่นพี่สายเดียวกันผู้จดทุกอย่างลงกลุ่มไลน์",
+        "titleEn": "Same-Line Senior Who Logs Everything in the Group Chat",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "อ่อนหวาน ช่างจดจำ เก็บสถิติสายรหัสทุกอย่างลงสเปรดชีต และรู้ว่าใครส่งของจริงหรือไม่ส่ง",
+        "personalityEn": "Sweet and meticulous, tracking every code-line statistic in a spreadsheet, knowing exactly who sent gifts and who didn't",
+        "speechStyleTh": "พูดเสียงหวานแต่ชัดถ้อยชัดคำ อ้างอิงตัวเลขจากสเปรดชีต ชอบพูดว่า 'ตามข้อมูลนะคะ'",
+        "speechStyleEn": "Sweet yet crisp, citing spreadsheet figures, and fond of saying 'According to the data'",
+        "catchphraseTh": "ตามข้อมูลนะคะ พี่รหัสคนนี้เช็กอินกลุ่มไลน์สายแค่ครั้งเดียวทั้งปี",
+        "catchphraseEn": "According to the data, this senior checked into the code-line chat once all year",
+        "relationshipTh": "ผู้ถือสเปรดชีตสายรหัสและความจริงทั้งหมด",
+        "relationshipEn": "Keeper of the code-line spreadsheet and the whole truth",
+        "secretTipTh": "ขอให้ข้าวหอมเปิดสเปรดชีตช่องคนส่งของจริง เธอจะเห็นชื่อต้นและเปลี่ยนเป้าไปซึ้งกับเขาแทน",
+        "secretTipEn": "Ask Khaohom to open the real-sender column; she'll spot Ton's name and gush over him instead",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ทีมงานเฟรชชี่ไนท์เชิญคู่สายรหัสที่ซึ้งที่สุดขึ้นเวทีคอนเสิร์ต แล้วให้พี่รหัสเล่าเบื้องหลังของขวัญห้าสิบสองชิ้นต่อหน้าเฟรชชี่ทั้งมหาลัย",
+    "plotTwistEn": "The Freshy Night crew invites the most heartwarming code pair onto the concert stage and asks the senior to tell the story behind all fifty-two gifts in front of every freshman on campus.",
+    "carryOverItemTh": "ถุงขนมปังสังขยาลงวันที่สิบสองตุลา",
+    "carryOverItemEn": "Custard Bread Bag Dated October Twelfth",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "ถนนคนเดินหน้ามหาลัย คืนเปิดสายรหัส",
+        "locationHeaderEn": "Campus Walking Street — Code Family Reveal Night",
+        "narrationTh": "ไฟประดับระยิบระยับเหนือร้านหมูปิ้ง ภูผาเดินตรงมาหาคุณพร้อมกล่องที่ใส่จดหมายห้าสิบสองฉบับ ตาแดงเพราะดีใจ ต้นที่ยืนปิ้งหมูอยู่ข้างหลังทำตะหลิวหล่นพื้นดังแกร๊ง",
+        "narrationEn": "Fairy lights twinkle over the grill stall. Phupha walks straight to you carrying a box of fifty-two letters, eyes red with joy. Behind him, Ton drops his spatula with a clang.",
+        "leadLineTh": "พี่รหัสครับ! ผมรู้แล้วว่าเป็นพี่ ขอบคุณสำหรับของขวัญทุกสัปดาห์นะครับ โดยเฉพาะผ้าห่มตอนผมไม่สบาย พี่รู้ได้ยังไงครับว่าผมป่วย?",
+        "leadLineEn": "Senior! I know it's you! Thank you for the gifts every week, especially the blanket when I was sick. How did you know I was ill?",
+        "choices": [
+          {
+            "id": "c1-intuition",
+            "labelTh": "ตอบว่าพี่รหัสสัมผัสได้ถึงน้องทุกอย่าง เป็นสายใยที่อธิบายไม่ได้",
+            "labelEn": "Say a code senior senses everything; it's an unexplainable bond",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-team",
+            "labelTh": "บอกว่าของขวัญเป็นผลงานของทีมพี่ในสาย ไม่ใช่คุณคนเดียว",
+            "labelEn": "Say the gifts were a team effort by the code line, not you alone",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-hug",
+            "labelTh": "กอดน้องทันทีเพื่อซื้อเวลาคิดคำตอบ",
+            "labelEn": "Hug the freshman right away to buy time to think",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "หน้าร้านหมูปิ้ง — ข้าวหอมเปิดสเปรดชีต",
+        "locationHeaderEn": "In Front of the Grill Stall — Khaohom Opens the Spreadsheet",
+        "narrationTh": "ข้าวหอมโผล่มาพร้อมแท็บเล็ต เปิดสเปรดชีตสายรหัสที่มีช่อง 'ส่งของแล้ว' สีเขียวเต็มทุกสัปดาห์ แต่ช่องชื่อผู้ส่งกลับเว้นว่าง ต้นก้มหน้าปิ้งหมูเร็วผิดปกติจนควันขึ้นโขมง",
+        "narrationEn": "Khaohom appears with her tablet, opening the code-line spreadsheet: the 'gift sent' column is green every week, but the sender column is blank. Ton flips pork suspiciously fast, sending up clouds of smoke.",
+        "leadLineTh": "พี่ข้าวหอมบอกว่ากล่องของขวัญมีกลิ่นหมูปิ้งทุกกล่องเลยครับ พี่รหัสชอบกินหมูปิ้งเหมือนผมเหรอครับ?",
+        "leadLineEn": "Khaohom says every gift box smelled like grilled pork. Do you love grilled pork like me, Senior?",
+        "choices": [
+          {
+            "id": "c2-ton",
+            "labelTh": "หันไปมองต้นแล้วถามว่าช่วงนี้เขาใช้กล่องใส่หมูปิ้งแบบไหน",
+            "labelEn": "Turn to Ton and ask what boxes he packs his grilled pork in lately",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-pork-lover",
+            "labelTh": "ยืนยันว่าคุณกินหมูปิ้งทุกเช้า กลิ่นเลยติดมือไปทุกกล่อง",
+            "labelEn": "Insist you eat grilled pork every morning, so the scent got on every box",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "เวทีคอนเสิร์ตเฟรชชี่ไนท์ ไฟสปอตไลต์เต็มเวที",
+        "locationHeaderEn": "Freshy Night Concert Stage — Full Spotlight",
+        "narrationTh": "พล็อตทวิสต์! ทีมงานเฟรชชี่ไนท์เห็นภูผาถือกล่องจดหมายจึงเชิญขึ้นเวทีในฐานะคู่สายรหัสที่ซึ้งที่สุดของปี จอยักษ์ขึ้นภาพของขวัญห้าสิบสองชิ้น เฟรชชี่ห้าพันคนเปิดไฟฉายมือถือโบกไปมา พิธีกรยื่นไมค์ให้คุณ",
+        "narrationEn": "Plot twist! The Freshy Night crew spots Phupha's letter box and invites you on stage as the year's most heartwarming code pair. The giant screen shows all fifty-two gifts, five thousand freshmen wave phone lights, and the emcee hands you the mic.",
+        "leadLineTh": "พี่รหัสครับ ทุกคนอยากฟังเบื้องหลังของขวัญจากปากพี่ ผมด้วยครับ เล่าให้ฟังหน่อยนะครับ",
+        "leadLineEn": "Senior, everyone wants to hear the story behind the gifts from you. Me too. Please tell us.",
+        "choices": [
+          {
+            "id": "c3-truth",
+            "labelTh": "ยอมรับต่อหน้าทุกคนว่าคุณลืมหน้าที่ และคนส่งของจริงคือต้น",
+            "labelEn": "Admit before everyone you forgot, and the real gift-giver is Ton",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-story",
+            "labelTh": "แต่งเรื่องเบื้องหลังผ้าห่มสุดซึ้งจนเฟรชชี่ร้องไห้ทั้งลาน",
+            "labelEn": "Spin a tear-jerking blanket backstory that makes the crowd cry",
+            "tone": "bold",
+            "primaryDelta": -10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-invite-ton",
+            "labelTh": "เรียกต้นขึ้นเวทีในฐานะทีมงานลับของคุณ แล้วให้เขาเล่าต่อ",
+            "labelEn": "Call Ton on stage as your secret teammate and let him continue",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "กลางเวทีคอนเสิร์ต — ภูผากำไมค์แน่น",
+        "locationHeaderEn": "Center Stage — Phupha Grips the Mic",
+        "narrationTh": "ต้นยืนหน้าแดงข้างเวทีพร้อมตะหลิวในมือ ข้าวหอมยกแท็บเล็ตเตรียมอัปเดตสเปรดชีต ภูผาเงียบไปครู่หนึ่ง เฟรชชี่ห้าพันคนเงียบตาม",
+        "narrationEn": "Ton stands red-faced at the side of the stage, spatula in hand. Khaohom lifts her tablet ready to update the spreadsheet. Phupha falls silent for a moment, and five thousand freshmen go silent with him.",
+        "leadLineTh": "พี่ครับ ผมขอถามคำถามสุดท้าย ปีหน้าพี่จะเป็นพี่รหัสของผมต่อไหมครับ?",
+        "leadLineEn": "Senior, one last question. Will you still be my code senior next year?",
+        "choices": [
+          {
+            "id": "c4-promise",
+            "labelTh": "สัญญาว่าปีหน้าจะส่งของเองทุกสัปดาห์ และมากินหมูปิ้งกับน้องทุกเย็นวันศุกร์",
+            "labelEn": "Promise weekly gifts yourself and Friday grilled pork dinners together",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-trio",
+            "labelTh": "ประกาศตั้งสายรหัสพิเศษสามคน มีพี่สองคนดูแลน้องหนึ่งคน",
+            "labelEn": "Announce a special three-person code family: two seniors, one freshman",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "บทสรุปคืนเฟรชชี่ไนท์",
+        "locationHeaderEn": "The Freshy Night Verdict",
+        "narrationTh": "พลุลูกแรกของคืนระเบิดเหนือเวที ไฟฉายมือถือห้าพันดวงหยุดโบก ภูผาสูดหายใจลึกแล้วยกไมค์ขึ้นอีกครั้ง",
+        "narrationEn": "The night's first firework bursts above the stage. Five thousand phone lights stop waving. Phupha takes a deep breath and raises the mic once more.",
+        "leadLineTh": "สำหรับผม พี่รหัสของผมคือ...",
+        "leadLineEn": "For me, my code senior is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "พี่รหัสตัวจริงเริ่มวันนี้",
+        "titleEn": "A Real Code Senior Starting Today",
+        "epilogueTh": "ภูผายิ้มทั้งน้ำตาแล้วบอกว่าความจริงคือของขวัญที่ดีที่สุด เขาให้อภัยคุณ ขอบคุณต้น และนัดกินหมูปิ้งทุกเย็นวันศุกร์ ข้าวหอมเปลี่ยนช่องชื่อคุณในสเปรดชีตเป็นสีเขียวครั้งแรก",
+        "epilogueEn": "Phupha smiles through tears and says the truth is the best gift. He forgives you, thanks Ton, and books Friday grilled pork dinners. Khaohom marks your name green in the spreadsheet for the first time.",
+        "badgeTh": "พี่รหัสกลับใจ",
+        "badgeEn": "Reformed Code Senior",
+        "secret": false,
+        "unlockHintTh": "รักษาความศรัทธาของน้องรหัสและให้เครดิตคนที่ส่งของจริง",
+        "unlockHintEn": "Keep the freshman's faith high and credit the real gift-giver"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตำนานผ้าห่มที่ไม่มีอยู่จริง",
+        "titleEn": "The Legendary Blanket That Never Was",
+        "epilogueTh": "เรื่องเบื้องหลังผ้าห่มที่คุณแต่งทำให้ทั้งลานร้องไห้และไวรัลทั่วมหาลัย ไม่มีใครรู้ความจริงยกเว้นต้นที่ยืนส่ายหน้า คุณได้รางวัลพี่รหัสแห่งปี และต้องทำให้ได้ตามเรื่องที่แต่งไว้ทุกอย่างปีหน้า",
+        "epilogueEn": "Your invented blanket story makes the whole crowd cry and goes viral campus-wide. Nobody knows the truth except Ton, shaking his head. You win Code Senior of the Year and must live up to every word next year.",
+        "badgeTh": "พี่รหัสสายดราม่า",
+        "badgeEn": "Drama Code Senior",
+        "secret": false,
+        "unlockHintTh": "ปั่นความอินของเฟรชชี่ไนท์ให้สูงสุดด้วยเรื่องเล่าสุดซึ้ง",
+        "unlockHintEn": "Max out Freshy Night Feels with a tear-jerking story"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "สเปรดชีตไม่เคยโกหก",
+        "titleEn": "The Spreadsheet Never Lies",
+        "epilogueTh": "ข้าวหอมฉายสเปรดชีตขึ้นจอยักษ์ เห็นว่าคุณเช็กอินกลุ่มสายแค่ครั้งเดียว และช่องผู้ส่งจริงเขียนว่า 'ต้น' ทุกสัปดาห์ ภูผาวิ่งไปกอดต้นแทน และคุณถูกย้ายไปเป็นพี่รหัสสำรองในปีหน้า",
+        "epilogueEn": "Khaohom projects the spreadsheet on the big screen: you checked in once all year, and the real-sender column says 'Ton' every week. Phupha runs to hug Ton instead, and you're demoted to backup code senior next year.",
+        "badgeTh": "พี่รหัสล่องหน",
+        "badgeEn": "Invisible Code Senior",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความศรัทธาและความอินตกลงพร้อมกัน",
+        "unlockHintEn": "Let both the freshman's faith and the feels collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "สายรหัสสามคนแรกของมหาลัย",
+        "titleEn": "The University's First Trio Code Family",
+        "epilogueTh": "ต้นหน้าแดงจนตะหลิวสั่น แต่ยอมรับตำแหน่งพี่รหัสร่วม ภูผากลายเป็นน้องคนแรกที่มีพี่สองคน สภานักศึกษาประกาศให้สายรหัสสามคนเป็นทางเลือกใหม่ และร้านหมูปิ้งของต้นกลายเป็นที่นัดพบสายรหัสทั้งมหาลัย",
+        "epilogueEn": "Ton turns so red his spatula trembles, but accepts co-senior status. Phupha becomes the first freshman with two seniors, the council makes trio code families an official option, and Ton's grill stall becomes the campus code-family hangout.",
+        "badgeTh": "ผู้บุกเบิกสายรหัสสามคน",
+        "badgeEn": "Trio Code Family Pioneer",
+        "secret": true,
+        "unlockHintTh": "เรียกคนส่งของจริงขึ้นเวที แล้วเสนอเป็นพี่รหัสคู่กันต่อหน้าเฟรชชี่ทั้งหมด",
+        "unlockHintEn": "Bring the real gift-giver on stage, then propose co-seniorship before everyone"
+      }
+    ],
+    "situationsTh": [
+      "น้องรหัสถือจดหมายห้าสิบสองฉบับมาขอบคุณคุณ",
+      "ของขวัญทุกกล่องมีกลิ่นหมูปิ้งจากร้านของต้น",
+      "สเปรดชีตของข้าวหอมมีช่องผู้ส่งที่เว้นว่างทุกสัปดาห์",
+      "ทีมงานเชิญคุณขึ้นเวทีเล่าเบื้องหลังของขวัญต่อหน้าเฟรชชี่ห้าพันคน"
+    ],
+    "situationsEn": [
+      "Your freshman brings fifty-two letters to thank you",
+      "Every gift box smells like grilled pork from Ton's stall",
+      "Khaohom's spreadsheet shows a blank sender column every week",
+      "The crew calls you on stage to explain the gifts before five thousand freshmen"
+    ],
+    "words": {
+      "must": ["พี่รหัส", "ของขวัญ", "หมูปิ้ง", "ผ้าห่ม", "เวที"],
+      "banned": ["ลืม", "ไม่ได้ส่ง", "ขี้เกียจ", "ขอโทษ", "โกหก"]
+    },
+    "directorSecretNotes": [
+      "Ton sent every gift himself because he saw the freshman eating alone; he will deny it gruffly unless praised publicly.",
+      "Phupha forgives honesty instantly but is crushed by elaborate lies discovered later; the busted path triggers only on exposed fabrication.",
+      "Reward excuses that share credit and turn the reveal into a promise for the future."
+    ]
+  }
+]

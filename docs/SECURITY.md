@@ -65,6 +65,8 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
   - `client_reference_id = room:seat`
   - issued only to a valid player token in the RECORD phase
   - at most one per seat per round
+  - playing alone has no room or player token, so `POST /api/solo/:id/mic` issues one to anyone for a story that exists: 20 per minute per visitor address, 2,000 per day per API instance, and each session closes after 25 seconds
+  - characters speak through `GET /api/solo/voice`, which only reads out lines this API signed (HMAC, 24 hours): 60 lines per minute per visitor address, 6,000 per day per API instance
 - **LiveKit:** the server mints access tokens per room and identity, with a short TTL and publish permission only for the active speaker.
 - **Budget guard:** the 4 layers in Governance `01 §5`. Load tests are forced to `LLM_MODE=mock` and `VOICE_MODE=mock`.
 - **IAM:** a separate service account per service (api, worker, ops-fn), least privilege, no owner keys on laptops.
@@ -80,10 +82,37 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
 - Headers: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self)`, `frame-ancestors 'none'`.
 - All inputs (HTTP bodies, SSE payloads, Redis reads, Pub/Sub messages) are parsed with Zod or Pydantic at the boundary.
 
+### Code written by players
+
+Effects of a story (`effects[].code`) are untrusted code, whether a person or the AI wrote them.
+
+- The API only checks that the code can be read (`effectCode.ts` compiles it and never runs it).
+- It runs in a worker inside `effect-box.html`: a frame with `sandbox="allow-scripts"` and no `allow-same-origin`, so it has an origin of its own and no page, cookies or storage. The policy in the file blocks every request.
+- It is given a canvas, pictures of the speaker and the place, knob values and touches. All the page takes back is that it ended and why, as text.
+- It cannot catch clicks or typing, so a painted form cannot collect anything.
+- A frame over one second, too many messages or the end of the line ends the worker. The story goes on.
+- Whoever chose fewer effects or less motion does not get them.
+- Publishing sends the code to the story check. A public listing needs a person to look first.
+
+## Clips and stories for adults
+
+- A clip starts from a built-in place, never from an upload. The file from the provider has to be an MP4 below the size limit in `clip.json`, is kept in our own bucket and is served from `/api/clips/`. An AI watches it (sex, minors, gore, real people, hate, flashing) before a story with it goes out.
+- `adult` on a story is set only by its creator in the publish dialog; no AI tool can set it. The API lets a published story with it be played, spoken to or copied only by an account that said it is 18 or older (`requireAdult`). Rooms refuse such a story, as players there have no account.
+- The birthday is asked once, is never sent back to the browser, cannot be changed and goes with the account. Anyone can still lie about it, which is why explicit content is refused at every level.
+
+## Public page of stories
+
+- A story gets on the page only after a person listed in `STORY_REVIEWERS` let that exact version through. A new version waits again, and a decision about a version that is no longer the newest is refused.
+- Reviewers are named by account id, never by e-mail: addresses are not confirmed yet, so anyone could sign up with somebody else's.
+- Everyone else gets 404 from the reviewing routes. The browser page shows the script and the code of own effects as plain text.
+- Anyone may report. The database keeps a keyed fingerprint of the account or address, only to count each person once. Three people take a story off the page until somebody has looked.
+- `blocked` closes a story everywhere: page, link, solo play, new rooms and copies.
+
 ## 6. Voice clips and personal data
 
 - Uploads use a signed URL that allows `PUT` only, restricts `Content-Type` to **`audio/webm`, `audio/ogg`, or `audio/mp4`** (iOS Safari MediaRecorder outputs `audio/mp4`), caps size at `1 MB`, and expires in `60 s`.
 - The bucket is private, configures **CORS** (`GET`, `PUT`, `Origin: <APP_ORIGIN>`) so direct uploads and Web Audio `crossOrigin="anonymous"` replays do not fail silently, and replay uses short-lived signed `GET` URLs.
+- Without a bucket configured, clips go through the API into Redis instead (same types, same `1 MB` cap, room token required) and expire within two minutes.
 - A lifecycle rule deletes clips after 1 day. "End show & close room" deletes the room's clips at once.
 - Players opt in to recording in the join screen, and typing instead of speaking is always available.
 

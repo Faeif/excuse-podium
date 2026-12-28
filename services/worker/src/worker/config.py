@@ -18,10 +18,11 @@ class WorkerSettings(BaseSettings):
     voice_mode: Literal["mock", "soniox"] = "mock"
 
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     openrouter_api_key: SecretStr | None = None
-    openrouter_model: str = "google/gemini-2.5-flash"
+    openrouter_model: str = "google/gemini-3.1-flash-lite"
+    openrouter_fallback_model: str = "anthropic/claude-haiku-5.5"
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
     soniox_api_key: SecretStr | None = None

@@ -1,0 +1,3530 @@
+{
+  "title": {
+    "th": "ศึกชิงเข็มขัดพลังลมปราณ แต่หมัดลับคือหมัดมั่ว",
+    "en": "Spirit Tournament Finals: My Secret Technique Is Made Up"
+  },
+  "tagline": {
+    "th": "ทุกคนในสนามขอร้องให้คุณชนะ รวมทั้งคนที่คุณต้องชกด้วย",
+    "en": "Everybody in the stadium begs you to win. So does the man you have to fight"
+  },
+  "synopsis": {
+    "th": "คุณเข้าชิงแชมป์ได้เพราะคู่ต่อสู้ท้องเสียหมดทุกคน หมัดลับก็แต่งขึ้นเอง อีกสี่สิบนาทีระฆังจะดัง แล้วแชมป์สามสมัยก็ลากคุณเข้าห้อง ขอร้องให้ชนะเขาที",
+    "en": "You reached the final because all your opponents had bad stomachs. Your secret punch is made up. Forty minutes to the bell, and the champion drags you into his room and begs you to beat him."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "champion-thunder",
+      "name": {
+        "th": "สายฟ้า แชมป์สามสมัย",
+        "en": "Saifah, Three-Time Champion"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "ชนะมาสามสิบหกไฟต์ พูดช้า เว้นจังหวะเท่ๆ แต่ตะโกนชื่อท่าให้ทุกอย่าง แม้แต่ตอนเปิดประตู",
+        "en": "Thirty-six wins. Speaks slowly, with impressive pauses, and shouts a technique name for everything, opening doors included"
+      },
+      "secret": {
+        "th": "อยากกลับบ้านมาสามปีแล้ว แต่สัญญาบอกว่าต้องมีคนชนะเขาก่อน",
+        "en": "Has wanted to go home for three years, but his contract says somebody must beat him first"
+      }
+    },
+    {
+      "id": "coach-lungtong",
+      "name": {
+        "th": "โค้ชลุงทอง",
+        "en": "Coach Lungtong"
+      },
+      "portrait": "character.gen-1f3449",
+      "about": {
+        "th": "โค้ชของคุณ พกดาบทองที่ห้ามเอาขึ้นเวที คำคมทุกคำของเขาหมดก่อนถึงตอนจบ",
+        "en": "Your coach. Carries a golden sword that is not allowed in the ring. All his wise sayings run out before the end"
+      },
+      "secret": {
+        "th": "ไม่เคยชนะใครเลย แต่ล้มเป็นทุกท่า ไม่เคยเจ็บสักครั้ง",
+        "en": "Has never won a fight, but knows every way to fall, and was never once hurt"
+      }
+    },
+    {
+      "id": "caster-namwan",
+      "name": {
+        "th": "น้ำหวาน นักพากย์สด",
+        "en": "Namwan, Live Commentator"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "พากย์ทุกอย่างเป็นตัวเลข ขึ้นต้นว่า \"ข้อมูลบอกว่า\" ไม่เคยผิด และเบื่อมาก",
+        "en": "Turns everything into figures. “The data says...” Never wrong, and terribly bored"
+      },
+      "secret": {
+        "th": "แชมป์ชนะเร็วมากจนสามปีนี้เธอได้พากย์รวมเจ็ดนาที",
+        "en": "The champion wins so fast that in three years she has had seven minutes on air"
+      }
+    },
+    {
+      "id": "auntie-toi",
+      "name": {
+        "th": "ป้าต้อย ครกประตู 4",
+        "en": "Auntie Toi of Gate 4"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "ขายส้มตำหน้าประตู 4 ถามทุกคนคำเดียวว่ากินข้าวยัง ใส่โรลม้วนผมทุกวัน",
+        "en": "Sells papaya salad by Gate 4. Asks everybody the same thing: eaten yet? Always has her hair in curlers"
+      },
+      "secret": {
+        "th": "มีถุงหนึ่งที่เธอทำทุกวัน และไม่เคยขาย",
+        "en": "There is one bag she makes every day and never sells"
+      }
+    },
+    {
+      "id": "sergeant-iron",
+      "name": {
+        "th": "จ่าเหล็กไหล",
+        "en": "Sergeant Iron"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "ฉายา \"ผู้ไม่เคยล้ม\" ล้มไปเมื่อวานเพราะท้องเสีย รายงานอาการตัวเองแบบทหาร",
+        "en": "Known as “He Who Never Fell”. Fell yesterday, to a bad stomach. Reports on it in military style"
+      },
+      "secret": {
+        "th": "รับได้ทุกอย่าง ยกเว้นเรื่องที่ว่าแพ้ให้อาหารกล่อง",
+        "en": "Can bear anything except having been beaten by a lunch box"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "crowd",
+      "label": {
+        "th": "คนดูเชื่อ",
+        "en": "The crowd believes"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อโม้ต่อไม่มีสะดุด",
+        "en": "Rises when you keep the bluff going"
+      }
+    },
+    {
+      "id": "ease",
+      "label": {
+        "th": "สายฟ้าวางใจ",
+        "en": "Saifah trusts you"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "calm",
+      "about": {
+        "th": "ขึ้นเมื่อบอกสายฟ้าตรงๆ",
+        "en": "Rises when you are straight with Saifah"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "gate",
+      "name": {
+        "th": "รถเข็นหน้าประตู 4",
+        "en": "The cart by Gate 4"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เย็นวันที่ห้าติดกัน คุณนั่งเก้าอี้พลาสติกตัวเดิม หน้าครกใบเดิม เหนือหัวคือป้ายไฟยักษ์ รูปคุณกับคำว่า \"ชิงแชมป์คืนนี้\"",
+            "en": "The fifth evening running. The same plastic stool, the same cart. Over your head hangs a giant sign with your face on it: “TITLE FIGHT TONIGHT”."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["drop"],
+            "ms": 4800,
+            "card": {
+              "th": "18:20 น.",
+              "en": "18:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวยัง",
+            "en": "Eaten yet?"
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-toi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยัง อีกสี่สิบนาทีต้องขึ้นชก แล้วก็... ฉันชกไม่เป็น",
+            "en": "No. I fight in forty minutes. And... I can’t fight."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นใส่ไข่ต้มให้",
+            "en": "I’ll put an egg on it, then."
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกศิษย์! นักสู้ที่แท้จริง ย่อม... ย่อม... โค้ชจดไว้มืออีกข้าง",
+            "en": "My pupil! A true fighter always... always... I wrote it on my other hand."
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "coach-lungtong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "coach-lungtong",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สดจากประตู 4 ค่ะ! ข้อมูลบอกว่าผู้ท้าชิงชนะมาสามนัด เวลาต่อยรวม... ศูนย์วินาที",
+            "en": "Live from Gate 4! The data says the challenger has won three bouts. Total time spent punching: zero seconds."
+          },
+          "who": "caster-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "auntie-toi",
+                "spot": "back-left"
+              },
+              {
+                "who": "caster-namwan",
+                "spot": "centre"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพราะหมัดลับครับ! พญานาคเจ็ดเศียรสะท้านฟ้า!",
+            "en": "It’s the secret punch! The Seven-Headed Naga That Shakes the Sky!"
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...โค้ช เราตกลงกันว่าสามเศียร",
+            "en": "...Coach. We agreed on three heads."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำหวานยื่นไมค์ คนดูสดสองล้านคน ป้าต้อยหยุดตำ",
+          "en": "Namwan holds out the microphone. Two million people are watching. Auntie Toi stops pounding."
+        },
+        "options": [
+          {
+            "id": "seventh-head",
+            "label": {
+              "th": "หกเศียรแรกหลอก เศียรที่เจ็ดฉันเองก็ยังไม่เคยเห็น",
+              "en": "Six heads are a trick. The seventh, I’ve never seen myself"
+            },
+            "next": "sickbay",
+            "reply": {
+              "say": {
+                "th": "ข้อมูลบอกว่าไม่มีใครเคยเห็นค่ะ! สถิติโลก!",
+                "en": "The data says nobody has! That is a world record!"
+              },
+              "who": "caster-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fell-before",
+            "label": {
+              "th": "ยังไม่ทันใช้เลย เขาล้มกันไปก่อน",
+              "en": "I’ve never got to use it. They all fall down first"
+            },
+            "next": "sickbay",
+            "reply": {
+              "say": {
+                "th": "...สามในสามค่ะ ไม่มีใครโดนเลย ข้อมูล... เริ่มกลัวแล้ว",
+                "en": "...Three out of three, and nobody was touched. The data is... getting scared."
+              },
+              "who": "caster-namwan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "form-field",
+            "label": {
+              "th": "ในใบสมัครมีช่อง \"ท่าไม้ตาย\" แล้วมันบังคับกรอก",
+              "en": "The form had a box for “finishing move”, and you couldn’t leave it blank"
+            },
+            "next": "gym",
+            "reply": {
+              "say": {
+                "th": "ฮ่าๆๆ ถ่อมตัว! ถ่อมตัวครับ! ตัดไมค์! ตัดไมค์!",
+                "en": "Hahaha! So modest! Modest! Cut the mic! CUT THE MIC!"
+              },
+              "who": "coach-lungtong",
+              "pose": "roast-laugh"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "caster-namwan",
+          "believed": {
+            "next": "sickbay",
+            "reply": {
+              "say": {
+                "th": "คนดูเพิ่มอีกแสนค่ะ! สามคนที่นอนห้องพยาบาลฝากมาว่า ขอพบด่วน",
+                "en": "A hundred thousand more viewers! And the three in the sickbay ask to see you. Urgently."
+              },
+              "who": "caster-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 4
+            }
+          },
+          "doubted": {
+            "next": "gym",
+            "reply": {
+              "say": {
+                "th": "ความน่าเชื่อถือสิบสองเปอร์เซ็นต์ค่ะ แนะนำให้ซ้อมด่วน",
+                "en": "Credibility, twelve per cent. I suggest you practise. Quickly."
+              },
+              "who": "caster-namwan",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "bag-four",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ป้ายบนถุงที่แขวนไว้",
+            "en": "The tag on the bag that hangs apart"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ไม่ใส่พริก · ไม่ขาย\" ปากถุงมัดหนังยาง บิดสองรอบเป็นรูปโบ ถุงใหม่ทุกวัน ป้ายใบเดิม เก่าจนนุ่มแล้ว",
+            "en": "“No chilli. Not for sale.” The neck of the bag is tied with a rubber band, twisted twice into a bow. The bag is new every day. The tag is years old and soft as cloth"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "sickbay",
+      "name": {
+        "th": "ห้องพยาบาลใต้อัฒจันทร์",
+        "en": "The sickbay under the stands"
+      },
+      "backdrop": "backdrop.nurse-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สามเตียง สามนักสู้ ทุกคนตัวใหญ่กว่าประตู ทุกคนกอดถังคนละใบ",
+            "en": "Three beds, three fighters. Each is bigger than the door, and each is hugging a bucket."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pan"],
+            "card": {
+              "th": "อีก 36 นาที",
+              "en": "36 minutes to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จ่าเหล็กไหล ฉายาผู้ไม่เคยล้ม รายงานตัว ล้มเมื่อวาน เวลาสองทุ่มสี่นาที",
+            "en": "Sergeant Iron, known as He Who Never Fell, reporting. Fell yesterday, at twenty-oh-four."
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-iron",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าศึก: ส้มตำหนึ่งกล่อง",
+            "en": "Enemy: one box of papaya salad."
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครให้มา",
+            "en": "Who gave it to you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของขวัญก่อนขึ้นชก มีการ์ดด้วย ลายมือสวย ผมไม่ได้โกรธครับ ผมแค่ห้ามใครพูดคำว่าปลาร้า",
+            "en": "A gift before the fight. With a card. Lovely handwriting. I’m not angry. Just nobody say the words “fermented fish”."
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "sound": "groan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ชนะเถอะนะครับ ถ้าคุณได้แชมป์ แปลว่าผมล้มให้แชมป์ ถ้าคุณไม่ได้... ผมล้มให้ปลาร้า",
+            "en": "(whispers) Please win. If you’re the champion, then I fell to a champion. If you’re not... I fell to a fish."
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "sergeant-iron",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกสองเตียงชูถังขึ้นพร้อมกัน เป็นกำลังใจ",
+          "en": "The other two raise their buckets to you."
+        },
+        "options": [
+          {
+            "id": "fell-to-me",
+            "label": {
+              "th": "เดี๋ยวฉันประกาศเอง ว่าจ่าล้มเพราะหมัดฉัน",
+              "en": "I’ll tell everyone it was my punch that got you"
+            },
+            "next": "room",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาคลอ ทำความเคารพทั้งที่นอนอยู่) ผมจะเจ็บตรงไหนดีครับ ท่านสั่งมาได้เลย",
+                "en": "(salutes lying down, with wet eyes) Where should it hurt? Just give the order."
+              },
+              "who": "sergeant-iron",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-move",
+            "label": {
+              "th": "สอนฉันสักท่าสิ ท่าเดียวก็พอ",
+              "en": "Teach me one move. Just one"
+            },
+            "next": "room",
+            "reply": {
+              "say": {
+                "th": "ยืนให้นิ่งครับ ทุกคนล้มเพราะขยับ ...ผมก็ล้มตอนลุกไปเข้าห้องน้ำ",
+                "en": "Stand still. People fall because they move. ...I myself fell on the way to the toilet."
+              },
+              "who": "sergeant-iron",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "swap-places",
+            "label": {
+              "th": "ยังมีเตียงว่างไหม ฉันก็เริ่มปวดท้องเหมือนกัน",
+              "en": "Is there a bed free? My stomach’s starting to hurt too"
+            },
+            "next": "room",
+            "reply": {
+              "say": {
+                "th": "กลัวได้ครับ ผมกลัวทุกไฟต์ (ตบเตียง) แต่เตียงนี้จองแล้ว โดยศักดิ์ศรีของผม",
+                "en": "Being scared is allowed. I am, every time. (pats the bed) But this one is taken. By my honour."
+              },
+              "who": "sergeant-iron",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "gift-card",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "การ์ดในกล่องของขวัญ",
+            "en": "The card from the gift box"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ขอให้ชกสนุกนะ ทำเองกับมือ ถ้าขาดรสอะไร ช่วยบอกที คิดไม่ออกมาสามปีแล้ว — สายฟ้า\" ทั้งสามเตียงได้ใบเหมือนกัน",
+            "en": "“Have a good fight. I made this myself. If it lacks something, please tell me what. I have been trying to remember for three years. — Saifah.” All three beds got the same card"
+          },
+          "as": "paper",
+          "flat": true
+        },
+        {
+          "id": "lunch-box",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "กล่องที่เหลือ",
+            "en": "What is left in the box"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "เปรี้ยวถูก หวานถูก แต่มีกลิ่นปลาร้าดิบแรงมาก คนทำลืมต้มก่อน และไม่มีพริกสักเม็ด",
+            "en": "The sour is right and the sweet is right, but it reeks of raw fermented fish. Whoever made it forgot to boil it first. And there is not a single chilli in it"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "gym",
+      "name": {
+        "th": "ห้องซ้อม",
+        "en": "The practice room"
+      },
+      "backdrop": "backdrop.gym",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลือเวลาซ้อมสิบนาที โค้ชใช้ไปแล้วแปดนาทีกับการหาปลั๊กไฟ",
+            "en": "There are ten minutes left for training. Coach has spent eight of them looking for the light switch."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["cuts"],
+            "card": {
+              "th": "อีก 36 นาที",
+              "en": "36 minutes to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บทเรียนที่หนึ่ง! ล้ม!",
+            "en": "Lesson one! Falling!"
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "coach-lungtong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บทเรียนต่อยล่ะ",
+            "en": "What about punching?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮ่าๆ เรื่องนั้นโค้ชไม่รู้หรอก สามสิบปี ไม่เคยชนะใครเลยสักคน",
+            "en": "Haha! Oh, I know nothing about that. Thirty years, and I never beat a single person."
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ดูนะ ล้มมาสี่ร้อยครั้ง ไม่เคยเจ็บสักครั้ง คนชนะน่ะ ล้มไม่เป็นหรอก น่าสงสาร",
+            "en": "But look. Four hundred falls, and never once hurt. Winners, now, they don’t know how to fall. Poor things."
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชนะให้โค้ชดูสักครั้งนะ เสื้อยืดพิมพ์ไปแล้วสามร้อยตัว",
+            "en": "Win, just the once, so I can see it. I’ve had three hundred T-shirts printed."
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนเสื้อเขียนว่า \"ศิษย์โค้ชลุงทอง แชมป์คนแรก\"",
+          "en": "The T-shirt says: “COACH LUNGTONG’S FIRST CHAMPION”."
+        },
+        "options": [
+          {
+            "id": "learn-fall",
+            "label": {
+              "th": "สอนล้มมาเลย ขอท่าที่สวยที่สุด",
+              "en": "Teach me to fall, then. The most beautiful one you’ve got"
+            },
+            "next": "room",
+            "reply": {
+              "say": {
+                "th": "ท่านี้ชื่อ \"ใบไม้กลับบ้าน\" ปล่อยไหล่ก่อน แล้วค่อยปล่อยหน้า",
+                "en": "This one is called “The Leaf Goes Home”. First you let go of your shoulders. Then of your face."
+              },
+              "who": "coach-lungtong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "shirt-size",
+            "label": {
+              "th": "ถ้าฉันไม่ชนะ เสื้อสามร้อยตัวนั่นทำยังไง",
+              "en": "And if I don’t win? What happens to the shirts?"
+            },
+            "next": "room",
+            "reply": {
+              "say": {
+                "th": "โค้ชใส่เอง วันละตัว ปีหน้าเราลงแข่งใหม่พอดี",
+                "en": "I’ll wear them. One a day. That takes us right up to next year’s tournament."
+              },
+              "who": "coach-lungtong",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "eighth-head",
+            "label": {
+              "th": "งั้นเพิ่มเศียรที่แปดเลย ไหนๆ ก็โกหกแล้ว",
+              "en": "Let’s add an eighth head. We’re lying anyway"
+            },
+            "next": "room",
+            "reply": {
+              "say": {
+                "th": "เศียรที่แปด... ใส่หมวก! คนจะได้จำได้!",
+                "en": "The eighth head... wears a hat! So people can tell!"
+              },
+              "who": "coach-lungtong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 4
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "papaya-bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบส่งของที่ส่งผิดห้อง",
+            "en": "A delivery note, wrong room"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ห้องพักแชมป์: มะละกอดิบ 40 กิโล ปลาร้า 6 ขวด ครกใหม่ 1 (ใบเก่าแตก)\" ส่งทุกจันทร์ มาสามปี",
+            "en": "“Champion’s quarters: 40 kg green papaya, 6 bottles fermented fish, 1 new mortar (old one broken).” Every Monday, for three years"
+          },
+          "as": "paper",
+          "flat": true
+        },
+        {
+          "id": "punch-bag",
+          "asset": "prop.trash-bag",
+          "name": {
+            "th": "กระสอบทรายของแชมป์",
+            "en": "The champion’s punching bag"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "หนังด้านหน้าสึกจนบาง ข้างในไม่ใช่ทราย แต่เป็นเสื้อผ้าพับเรียบร้อย กระเป๋าเดินทางที่ไม่เคยได้เปิด",
+            "en": "The leather is worn thin at the front. It is not filled with sand but with clothes, neatly folded. Somebody packed to leave, long ago"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "name": {
+        "th": "ห้องพักแชมป์",
+        "en": "The champion’s quarters"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่า! ลากแขน! สายฟ้าฟาด!",
+            "en": "Technique! ARM! DRAG! OF THUNDER!"
+          },
+          "who": "champion-thunder",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "door"
+              },
+              {
+                "id": "slam",
+                "at": 0.6
+              }
+            ],
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเดินผ่านทางเดินดีๆ แขนข้างหนึ่งโผล่มาจากประตู แล้วคุณก็มายืนอยู่ในครัวของแชมป์สามสมัย",
+            "en": "You were walking along a corridor, minding your own business. An arm came out of a door. Now you are in the three-time champion’s kitchen."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "card": {
+              "th": "อีก 27 นาที",
+              "en": "27 minutes to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก... คือ... หมัดพญานาค",
+            "en": "You... are... the Naga Punch."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉัน... มีเรื่อง... จะพูด",
+            "en": "I... have something... to say."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วยชนะฉันทีเถอะ ขอร้อง ฉันอยากกลับบ้าน จะร้องไห้อยู่แล้ว",
+            "en": "Please beat me. I’m begging you. I want to go home. I’m about to cry."
+          },
+          "who": "champion-thunder",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "fast",
+              "sound": "sob"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วที่เว้นจังหวะเมื่อกี้ล่ะ",
+            "en": "...What happened to the pauses?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โปรโมเตอร์สอน เขาบอกว่าพูดเร็วแล้วดูจน",
+            "en": "The promoter taught me. He says talking fast sounds poor."
+          },
+          "who": "champion-thunder",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะมีมะละกอสับครึ่งลูก เขารีบเอาผ้าเช็ดมือคลุม",
+          "en": "Half a shredded papaya lies on the table. He quickly covers it with a towel."
+        },
+        "options": [
+          {
+            "id": "just-leave",
+            "label": {
+              "th": "ประตูอยู่ตรงนั้น ทำไมไม่เดินออกไปเลย",
+              "en": "The door’s right there. Why don’t you just walk out?"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "สัญญาเขียนว่าแชมป์ต้องอยู่ที่นี่ จนกว่าจะมีคนชนะ ฉันเซ็นตอนสิบเก้า ตอนนั้นหิวมาก",
+                "en": "It’s in the contract. The champion lives here till somebody beats him. I signed at nineteen. I was very hungry."
+              },
+              "who": "champion-thunder",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cannot-punch",
+            "label": {
+              "th": "บอกตรงๆ นะ ฉันต่อยไม่เป็น เศียรเดียวก็ไม่มี",
+              "en": "Honestly? I can’t punch. There isn’t even one head"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(ทรุดลงข้างตู้เย็น) สามสิบหกไฟต์... ในที่สุดก็เจอคนที่แย่กว่าฉัน แล้วดันแย่เกินไป",
+                "en": "(slides down the fridge) Thirty-six fights... I finally find somebody worse than me. And it had to be THIS much worse."
+              },
+              "who": "champion-thunder",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ease": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "price-list",
+            "label": {
+              "th": "ให้ชนะก็ได้ แต่คิดราคาเป็นรายเศียร",
+              "en": "Fine, I’ll beat you. I charge by the head"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "เอาหมดเลย ทั้งเจ็ด! ท่า! ควัก! กระเป๋า! ...มีแต่คูปองโรงอาหาร",
+                "en": "All seven, then! Technique! WALLET! STRIKE! ...I only have canteen coupons."
+              },
+              "who": "champion-thunder",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "champion-thunder",
+          "believed": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(จับมือคุณแน่นมาก) แกเป็นคนแรกที่ไม่ขอลายเซ็น มา เรามีเวลายี่สิบนาที สอนฉันแพ้ที",
+                "en": "(squeezes your hand far too hard) You’re the first who didn’t ask for an autograph. Come on. We’ve got twenty minutes. Teach me to lose."
+              },
+              "who": "champion-thunder",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 4
+            }
+          },
+          "doubted": {
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "ไม่เข้าใจ... แต่มีคนมา! ไปทางนี้! ท่า! ผลัก! เข้าตู้!",
+                "en": "I don’t follow... Somebody’s coming! That way! Technique! SHOVE! OF THE CUPBOARD!"
+              },
+              "who": "champion-thunder",
+              "pose": "shocked-rage"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "champ-mortar",
+          "asset": "prop.mortar",
+          "name": {
+            "th": "ครกใบที่สิบเอ็ด",
+            "en": "Mortar number eleven"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "รอยสากลึกข้างเดียว คนตำถนัดซ้าย ข้างครกมีกระดาษจดสูตร ขีดฆ่าสามสิบกว่าบรรทัด บรรทัดสุดท้าย: \"แม่ใส่อะไรอีกนะ\"",
+            "en": "Worn on one side only: whoever pounds is left-handed. Beside it a recipe with more than thirty lines crossed out. The last one says: “What else does Mum put in?”"
+          },
+          "act": "look"
+        },
+        {
+          "id": "contract-room",
+          "asset": "prop.contract",
+          "name": {
+            "th": "สัญญาแชมป์",
+            "en": "The champion’s contract"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้อ 9: แชมป์พักในสนาม จนกว่าจะมีผู้ชนะ ข้อ 10: ห้ามเยี่ยมก่อนชก (ทุกวันคือก่อนชก) ข้อ 11: ผู้ชนะคนใหม่ถือว่าเซ็นข้อ 9 แล้ว",
+            "en": "Clause 9: the champion lives in the stadium until beaten. Clause 10: no visitors before a fight. (Every day is before a fight.) Clause 11: whoever beats him is taken to have signed clause 9"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหลังเวที",
+        "en": "The back stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "แชมป์สามสมัยยืนบนขั้นที่สาม หลับตา กางแขน แล้วทิ้งตัวลงบนที่นอนที่คุณลากมา",
+            "en": "The three-time champion stands on the third step. He shuts his eyes, spreads his arms, and lets himself fall onto the mattress you have dragged here."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["rise"],
+            "card": {
+              "th": "อีก 19 นาที",
+              "en": "19 minutes to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่า! ล้ม! อย่างผู้แพ้!",
+            "en": "Technique! FALL! OF THE LOSER!"
+          },
+          "who": "champion-thunder",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ราวบันไดหัก กำแพงร้าวเป็นรูปนก ที่นอนไม่เป็นอะไร เพราะเขาลงไปไม่โดน",
+            "en": "The banister breaks. The wall cracks, in the shape of a bird. The mattress is fine. He missed it."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันสวยเกินไป คนแพ้เขาไม่ตีลังกา",
+            "en": "It’s too beautiful. Losers don’t somersault."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันล้มไม่เป็น ไม่มีใครเคยสอน (นั่งกอดเข่า) ทุกครั้งที่ชนะ แม่ส่งข้อความมาว่า เก่งมาก ไม่ต้องรีบกลับ",
+            "en": "I don’t know how. Nobody ever taught me. (hugs his knees) Each time I win, Mum writes: well done, no need to hurry home."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเลยไม่รู้ว่า... แม่ภูมิใจ หรือแม่ชินแล้ว",
+            "en": "So I can’t tell... if she’s proud, or just used to it."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาส่งมือถือให้ดู จอแตกตรงมุม ข้อความเรียงกันสามสิบหกอัน",
+          "en": "He shows you his phone. The corner of the screen is cracked. Thirty-six messages in a row."
+        },
+        "options": [
+          {
+            "id": "leaf-home",
+            "label": {
+              "th": "ปล่อยไหล่ก่อน แล้วค่อยปล่อยหน้า ท่านี้ชื่อใบไม้กลับบ้าน",
+              "en": "Shoulders first, then the face. It’s called The Leaf Goes Home"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "(ล้มลงเบาๆ ไม่มีอะไรพังเลย นอนมองเพดาน) ...ชื่อเพราะจัง",
+                "en": "(falls softly. Nothing breaks. He lies looking at the ceiling) ...That’s a nice name."
+              },
+              "who": "champion-thunder",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["learn-fall"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "reply-mum",
+            "label": {
+              "th": "ลองตอบแม่ไปตรงๆ ไหม ว่าอยากกลับ",
+              "en": "Why not just write back and tell her you want to come home?"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "(พิมพ์ แล้วลบ แล้วพิมพ์) ...ส่งไปว่า \"ครับ\"",
+                "en": "(types, deletes, types) ...I sent “OK”."
+              },
+              "who": "champion-thunder",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fall-like-me",
+            "label": {
+              "th": "ดูฉันนะ ฉันแพ้มาทั้งชีวิต (ล้มใส่ที่นอน)",
+              "en": "Watch me. I’ve been losing all my life. (drops onto the mattress)"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "โห... ไม่มีศักดิ์ศรีเลย สอนอีกที! ช้าๆ!",
+                "en": "Wow... No dignity whatsoever. Again! Slowly!"
+              },
+              "who": "champion-thunder",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mum-chat",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของสายฟ้า",
+            "en": "Saifah’s phone"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ข้อความจากแม่ทั้งหมดส่งหลังจบไฟต์ไม่ถึงหนึ่งนาที",
+            "en": "All his mother’s messages came less than a minute after the fight ended"
+          },
+          "as": "phone",
+          "phone": {
+            "owner": {
+              "th": "สายฟ้า",
+              "en": "Saifah"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ชนะอีกแล้ว เก่งมาก ไม่ต้องรีบกลับนะ ที่บ้านฝนตก",
+                      "en": "You won again. Well done. No need to hurry home. It’s raining here"
+                    },
+                    "at": "19:42"
+                  },
+                  {
+                    "text": {
+                      "th": "ที่นี่ก็ตกครับ",
+                      "en": "It’s raining here too"
+                    },
+                    "mine": true,
+                    "at": "19:43"
+                  },
+                  {
+                    "text": {
+                      "th": "รู้แล้ว ...ดูข่าวเอา",
+                      "en": "I know. ...From the news"
+                    },
+                    "at": "19:43"
+                  },
+                  {
+                    "text": {
+                      "th": "กินข้าวยัง",
+                      "en": "Eaten yet?"
+                    },
+                    "at": "19:44"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "สูตรแม่",
+                  "en": "Mum’s recipe"
+                },
+                "text": {
+                  "th": "รสที่ขาด: ไม่ใช่มะนาว ไม่ใช่น้ำตาล ไม่ใช่กุ้งแห้ง",
+                  "en": "The missing taste: not lime, not sugar, not dried shrimp"
+                }
+              }
+            ]
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "booth",
+      "name": {
+        "th": "ห้องพากย์",
+        "en": "The commentary booth"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูตู้เปิดออกอีกด้าน เป็นห้องพากย์ น้ำหวานนั่งอยู่หน้าจอสามสิบจอ กินข้าวกล่องคนเดียว",
+            "en": "The cupboard has another door. It leads into the commentary booth. Namwan is sitting in front of thirty screens, eating her dinner alone."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pull"],
+            "card": {
+              "th": "อีก 19 นาที",
+              "en": "19 minutes to go"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อมูลบอกว่าคุณออกมาจากตู้ค่ะ",
+            "en": "The data says you came out of the cupboard."
+          },
+          "who": "caster-namwan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "caster-namwan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดไมค์แล้วนะคะ ขอพูดเรื่องส่วนตัว แชมป์ชนะเฉลี่ยสิบเอ็ดวินาที สามปี ฉันได้พากย์รวมเจ็ดนาที",
+            "en": "The mic is off, so, privately: the champion wins in eleven seconds, on average. In three years I have had seven minutes on air."
+          },
+          "who": "caster-namwan",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วยชนะ หรือช่วยแพ้ช้าๆ ก็ได้ค่ะ ฉันเตรียมคำว่า \"เหลือเชื่อ\" ไว้ตั้งแต่ปีแรก",
+            "en": "Please win. Or lose slowly. I’ve had the word “unbelievable” ready since my first year."
+          },
+          "who": "caster-namwan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วนี่ ข้อมูลที่ฉันไม่เข้าใจ กล้องประตู 4 มีรถเข็นคันเดิม ทุกไฟต์ เธอหันหน้าเข้าสนาม ไม่ได้หันหาลูกค้า",
+            "en": "And here’s some data I don’t understand. Gate 4. The same cart at every fight. She faces the stadium. Not the customers."
+          },
+          "who": "caster-namwan",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "caster-namwan",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนจอ ป้าต้อยตำส้มตำ มองขึ้นไปที่หน้าต่างบานหนึ่ง",
+          "en": "On the screen Auntie Toi is pounding, and looking up at a window."
+        },
+        "options": [
+          {
+            "id": "whose-window",
+            "label": {
+              "th": "หน้าต่างที่ป้ามองน่ะ ห้องใคร",
+              "en": "That window she’s looking at. Whose is it?"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "(ไล่นิ้วบนผังสนาม) ชั้นสอง ห้องที่สาม ...ห้องพักแชมป์ค่ะ",
+                "en": "(runs a finger down the plan) Second floor, third window... The champion’s quarters."
+              },
+              "who": "caster-namwan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "say-it-now",
+            "label": {
+              "th": "พูดคำนั้นให้ฉันฟังหน่อย ตอนนี้เลย",
+              "en": "Say that word for me. Right now"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืน สูดหายใจ) เหลือเชื่อ!!! ...ขอบคุณค่ะ โล่งมาก",
+                "en": "(stands up, takes a breath) UNBELIEVABLE!!! ...Thank you. I feel so much better."
+              },
+              "who": "caster-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "slow-loss",
+            "label": {
+              "th": "ฉันสัญญาได้ว่าจะแพ้แบบมีเนื้อหา",
+              "en": "I can promise to lose with plenty to talk about"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "ขอสามช่วงโฆษณานะคะ!",
+                "en": "Could I have three ad breaks?"
+              },
+              "who": "caster-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "gate-cam",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอกล้องประตู 4",
+            "en": "The Gate 4 screen"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "เทปสามปีเล่นเร็ว รถเข็นคันเดิม ผู้หญิงคนเดิม ทุกวัน คืนที่มีชก พอเสียงระฆังจบไฟต์ดัง เธอหยิบมือถือขึ้นมาพิมพ์ทันที แล้วโยนถุงหนึ่งใบทิ้ง",
+            "en": "Three years of tape, played fast. The same cart, the same woman, every day. On fight nights, when the last bell rings, she takes out her phone and types at once. Then she throws one bag away"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "round-one",
+      "name": {
+        "th": "ยกที่หนึ่ง",
+        "en": "Round one"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "สองหมื่นคน ไฟดวงเดียว ควันพุ่ง เสื้อคลุมของคุณคือผ้าปูโต๊ะ แต่จากไกลๆ ดูดีมาก",
+            "en": "Twenty thousand people. One spotlight. Smoke. Your robe is a tablecloth, but from a distance it looks wonderful."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "neon",
+            "music": "epic",
+            "shots": ["rise", "cuts"],
+            "sounds": [
+              {
+                "id": "applause"
+              },
+              {
+                "id": "gong",
+                "at": 0.7
+              }
+            ],
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ],
+            "ms": 5200,
+            "card": {
+              "th": "19:00 น.",
+              "en": "19:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มุมแดง! สามสิบหกไฟต์ ไม่เคยแพ้! มุมน้ำเงิน! สามไฟต์ ไม่เคย... ต่อย!",
+            "en": "In the red corner! Thirty-six fights, unbeaten! In the blue corner! Three fights, un... punched!"
+          },
+          "who": "caster-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "caster-namwan",
+                "spot": "back"
+              },
+              {
+                "who": "champion-thunder",
+                "spot": "right"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่า... สายฟ้า... ฟาดผิดคน!",
+            "en": "Technique... Thunder... STRIKES THE WRONG MAN!"
+          },
+          "who": "champion-thunder",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "punch",
+                "at": 0.7
+              }
+            ],
+            "effects": [
+              {
+                "id": "lunge",
+                "power": "strong"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมัดของเขาผ่านหูคุณไปครึ่งเมตร โดนเสาเวที เสางอ",
+            "en": "His fist goes past your ear with half a metre to spare. It hits the corner post. The post bends."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "tilt"
+              }
+            ],
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ต่อยสิ ต่อยเลย ฉันไม่หลบ",
+            "en": "(whispers) Go on. Hit me. I won’t dodge."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยกหมัดขึ้น จะเกาจมูก แชมป์สามสมัยหงายหลังลงไปทั้งตัว",
+            "en": "You lift your fist, to scratch your nose. The three-time champion goes over backwards like a tree."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam",
+                "at": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลงไปแล้ว!!! ข้อมูลบอกว่าระยะห่างจากหมัด... หนึ่งเมตรสี่สิบ?",
+            "en": "HE’S DOWN!!! The data says the distance from the fist was... one metre forty?"
+          },
+          "who": "caster-namwan",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "tense",
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "replay"
+      }
+    },
+    {
+      "id": "replay",
+      "name": {
+        "th": "ภาพช้า",
+        "en": "The replay"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "จอยักษ์ฉายภาพช้า ทุกคนเห็นชัดๆ ว่าคุณกำลังเกาจมูก",
+            "en": "The giant screen shows it in slow motion. Everybody can see quite clearly that you are scratching your nose."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "mystery",
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กรรมการขอคำอธิบายค่ะ ถ้าฟังไม่ขึ้น ยกนี้เป็นโมฆะ",
+            "en": "The judges want an explanation. If it won’t do, the round doesn’t count."
+          },
+          "who": "caster-namwan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "caster-namwan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะโกนจากมุม) ลูกศิษย์! จำไว้! ความจริงคือ... คือ... เดี๋ยวโค้ชโทรถามก่อน!",
+            "en": "(shouting from the corner) Pupil! Remember! The truth is... is... hold on, I’ll ring somebody!"
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-lungtong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนพื้นเวที สายฟ้าลืมตาข้างหนึ่ง มองคุณ แล้วรีบหลับ",
+            "en": "On the floor Saifah opens one eye, looks at you, and quickly shuts it."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สองหมื่นคนเงียบ รอฟังว่าหมัดที่ไม่โดน ล้มคนได้ยังไง",
+          "en": "Twenty thousand people wait to hear how a punch that did not land can knock a man down."
+        },
+        "options": [
+          {
+            "id": "air-reads",
+            "label": {
+              "th": "หมัดนี้ไม่ต้องโดน มันแค่ถามเขาว่า \"เหนื่อยไหม\"",
+              "en": "This punch needn’t land. It only asks you: “Aren’t you tired?”"
+            },
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "เงียบไปหนึ่งวินาที แล้วคนดูแถวสามก็ล้ม แล้วแถวสี่ มีคนร้องไห้ มีคนขออีก",
+                "en": "One second of silence. Then row three falls over. Then row four. Some are crying. Some want it again."
+              }
+            },
+            "change": {
+              "crowd": 4,
+              "ease": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nose-form",
+            "label": {
+              "th": "นั่นคือท่าเตรียม ถ้าฉันจามขึ้นมา พวกคุณไม่มีใครรอด",
+              "en": "That was only the warm-up. If I’d sneezed, none of you would be here"
+            },
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "กรรมการสามท่านใส่หมวกกันน็อกแล้วค่ะ",
+                "en": "All three judges have put on helmets."
+              },
+              "who": "caster-namwan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crowd": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sergeant-proof",
+            "label": {
+              "th": "ถามจ่าเหล็กไหลสิ เขาก็โดนท่านี้",
+              "en": "Ask Sergeant Iron. I got him with the same one"
+            },
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นจากอัฒจันทร์ กอดถัง) ยืนยันครับ! ผมล้มเพราะหมัดนี้! โดน... ตรงท้อง!",
+                "en": "(stands up in the stands, hugging his bucket) Confirmed! It was that punch! It got me... in the STOMACH!"
+              },
+              "who": "sergeant-iron",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["fell-to-me"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "he-slipped",
+            "label": {
+              "th": "เขาแค่ลื่น ขอเริ่มใหม่เถอะ มันไม่แฟร์กับเขา",
+              "en": "He slipped. Let’s start again. It isn’t fair on him"
+            },
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "(นอนอยู่ พูดไม่ขยับปาก) อย่าใจดีตอนนี้... ขอร้อง",
+                "en": "(lying there, not moving his lips) Don’t be nice NOW... please..."
+              },
+              "who": "champion-thunder",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "ease": 2,
+              "crowd": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "caster-namwan",
+          "believed": {
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "กรรมการนับคะแนนให้ค่ะ! เหลือ... เกือบเหลือเชื่อ! ขอเก็บคำนั้นไว้ก่อน!",
+                "en": "The judges allow it! Unbe... nearly unbelievable! I’m saving that word!"
+              },
+              "who": "caster-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 4
+            }
+          },
+          "doubted": {
+            "next": "corner",
+            "reply": {
+              "say": {
+                "th": "กรรมการไม่นับค่ะ แชมป์ลุกขึ้นแล้ว หน้าเหมือนคนตกเครื่องบิน",
+                "en": "The judges say no. The champion gets up. He looks like a man who has missed his plane."
+              },
+              "who": "caster-namwan",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "corner",
+      "name": {
+        "th": "พักยก",
+        "en": "Between the rounds"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "พักยกเก้าสิบวินาที สายฟ้าเดินมาผิดมุม มานั่งข้างคุณ เข็มขัดแชมป์หลุดลงมาที่เข่า",
+            "en": "Ninety seconds’ break. Saifah comes to the wrong corner and sits down next to you. The champion’s belt slips to his knees."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "มันหลุดทุกไฟต์ ฉันผูกไม่เป็น ครั้งแรกแม่ผูกให้",
+            "en": "It comes off every time. I can’t tie it. Mum did it for me, the first time."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วสามปีนี้ใช้อะไรมัด",
+            "en": "And what’s been holding it for three years?"
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-lungtong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนังยาง",
+            "en": "A rubber band."
+          },
+          "who": "champion-thunder",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนังยางสีแดงเส้นหนึ่ง บิดสองรอบเป็นรูปโบ",
+            "en": "One red rubber band. It is twisted twice, into a bow."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 3600
+          }
+        },
+        {
+          "say": {
+            "th": "แม่มัดทุกอย่างแบบนี้ ถุงแกง ถุงผัก ผมฉัน (ยิ้มนิดหนึ่ง) ตอนนี้คงมัดถุงอยู่ที่บ้าน หกร้อยกิโลจากนี่",
+            "en": "Mum ties everything like that. Curry, vegetables, my hair. (a small smile) She’ll be tying one now, at home. Six hundred kilometres from here."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือหกสิบวินาที จากมุมนี้มองเห็นป้ายประตู 4",
+          "en": "Sixty seconds left. From this corner one can see the sign of Gate 4."
+        },
+        "options": [
+          {
+            "id": "same-knot",
+            "label": {
+              "th": "โบแบบนี้ ฉันเห็นมาห้าเย็นติดแล้ว โค้ช ถ่วงเวลาให้ที!",
+              "en": "I’ve seen that bow five evenings running. Coach, stall them!"
+            },
+            "next": "run",
+            "reply": {
+              "say": {
+                "th": "ถ่วงเวลา? โค้ชทำเป็นอยู่อย่างเดียว... (ล้มทั้งยืนกลางเวที)",
+                "en": "Stall? There’s only one thing I can do... (falls flat in the middle of the ring)"
+              },
+              "who": "coach-lungtong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["bag-four"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hungry-run",
+            "label": {
+              "th": "ขอวิ่งไปประตู 4 แป๊บ ฉันลืมจ่ายค่าไข่ต้ม",
+              "en": "I need to run to Gate 4. I never paid for that egg"
+            },
+            "next": "run",
+            "reply": {
+              "say": {
+                "th": "ตอนนี้เนี่ยนะ? ...เออ ไปเถอะ หนี้ค่าไข่มันกวนใจ",
+                "en": "NOW? ...Well, go. An unpaid egg is a heavy thing."
+              },
+              "who": "champion-thunder",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tie-for-him",
+            "label": {
+              "th": "หันมา เดี๋ยวฉันผูกให้ก่อน",
+              "en": "Turn round. Let me tie it for you"
+            },
+            "next": "clinch",
+            "reply": {
+              "say": {
+                "th": "(ยืนนิ่งมาก เหมือนเด็กโดนใส่ชุดนักเรียน) ...เบาๆ นะ",
+                "en": "(stands very still, like a child being put into a school uniform) ...Not too tight."
+              },
+              "who": "champion-thunder",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 4
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "run",
+      "name": {
+        "th": "ประตู 4 อีกครั้ง",
+        "en": "Gate 4 again"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณวิ่งออกมาทั้งผ้าปูโต๊ะ ถนนว่าง ทุกคนอยู่ข้างใน เหลือครกหนึ่งใบกับผู้หญิงหนึ่งคน แหงนมองหน้าต่างมืด",
+            "en": "You come running out in your tablecloth. The street is empty; everybody is inside. There is one mortar and one woman, looking up at a dark window."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "card": {
+              "th": "พักยก เหลือ 40 วินาที",
+              "en": "40 seconds of the break left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวยัง",
+            "en": "Eaten yet?"
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-toi",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า... ถุงที่ไม่ขาย ของใคร",
+            "en": "Auntie... the bag you don’t sell. Whose is it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือหยุด) ...เขาไม่กินเผ็ดน่ะ ตั้งแต่เล็กแล้ว",
+            "en": "(her hands stop) ...He can’t eat spicy. Never could."
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีแรกหิ้วมาส่ง เขาบอกว่าห้ามเยี่ยม เดี๋ยวแชมป์เสียสมาธิ ป้าก็เลย... รอหลังไฟต์ แล้วมันก็มีไฟต์หน้าทุกที",
+            "en": "The first year I brought him dinner. No visitors, they said, it puts the champion off. So I... thought I’d wait till after the fight. And then there’s always another fight."
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส่งข้อความไปว่าอยู่บ้านนะ เดี๋ยวเขาห่วง",
+            "en": "I write to him as if I’m at home. Or he’d worry."
+          },
+          "who": "auntie-toi",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ระฆังเตือนดังมาจากข้างใน อีกยี่สิบวินาที",
+          "en": "A warning bell rings inside. Twenty seconds."
+        },
+        "options": [
+          {
+            "id": "he-pounds",
+            "label": {
+              "th": "เขาตำส้มตำทุกคืน ป้า หารสที่ขาดมาสามปีแล้ว",
+              "en": "He makes your salad every night. For three years he’s been hunting for the missing taste"
+            },
+            "next": "backdoor",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ แล้วไม่หัวเราะ) มันไม่ได้ต้มปลาร้าใช่ไหม... โธ่ ลูกเอ๊ย",
+                "en": "(laughs, and then doesn’t) He doesn’t boil the fish first, does he... Oh, my boy."
+              },
+              "who": "auntie-toi",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "take-cart",
+            "label": {
+              "th": "ขึ้นรถเข็นเลยป้า ฉันเข็นเอง",
+              "en": "Get on the cart, Auntie. I’ll push"
+            },
+            "next": "backdoor",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวๆ! ครกยังไม่ได้ล้าง!",
+                "en": "Wait, wait! I haven’t washed the mortar!"
+              },
+              "who": "auntie-toi",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "curlers",
+            "label": {
+              "th": "ป้าใส่โรลม้วนผมทุกวัน เผื่อเจอใคร ใช่ไหม",
+              "en": "You’ve got your curlers in every day. In case you meet somebody?"
+            },
+            "next": "backdoor",
+            "reply": {
+              "say": {
+                "th": "(จับผม) ...สามปีแล้ว ยังไม่ได้ถอดสักที",
+                "en": "(touches her hair) ...Three years. I’ve never had cause to take them out."
+              },
+              "who": "auntie-toi",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stool-two",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องหลังรถเข็น",
+            "en": "The boxes behind the cart"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ตั๋วสามสิบเจ็ดใบ ซื้อทุกไฟต์ ไม่เคยฉีกสักใบ ใบบนสุดคือของคืนนี้ แถวหน้าสุด",
+            "en": "Thirty-seven tickets, one for every fight, none of them ever torn. The top one is for tonight, front row"
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "clinch",
+      "name": {
+        "th": "ยกที่สอง กอดกันอยู่",
+        "en": "Round two, in a clinch"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "ยกสองเริ่ม คุณสองคนกอดกันกลางเวที จากไกลๆ เหมือนวัดพลังกัน จากใกล้ๆ คือปรึกษากัน",
+            "en": "Round two. You hold on to each other in the middle of the ring. From afar it looks like a test of strength. From close up it is a meeting."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ฉันล้มทางซ้ายนะ",
+            "en": "(whispers) I’ll fall to the left."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ซ้ายใคร",
+            "en": "(whispers) Whose left?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อมูลบอกว่าทั้งคู่... กระซิบกันอยู่ค่ะ นาทีที่สองแล้ว! สถิติใหม่ของฉัน!",
+            "en": "The data says they are... whispering. Two whole minutes! My personal best!"
+          },
+          "who": "caster-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "caster-namwan",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งเหยาะมาข้างเวที กอดถัง) รายงาน! มีรถเข็นบุกรุกประตูหลัง! ยามกำลังไล่ผู้หญิงใส่โรลม้วนผมครับ!",
+            "en": "(jogs up to the ring with his bucket) Reporting! A cart has forced the back gate! The guards are throwing out a woman in curlers!"
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "sergeant-iron",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แขนที่กอดอยู่แข็งทื่อ) ...โรลม้วนผม... สีอะไร",
+            "en": "(the arms round you go stiff) ...Curlers... What colour?"
+          },
+          "who": "champion-thunder",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จ่าก้มดูบันทึก \"ชมพู ครับ\"",
+          "en": "The sergeant looks at his notes. “Pink, sir.”"
+        },
+        "options": [
+          {
+            "id": "go-for-him",
+            "label": {
+              "th": "เดี๋ยวฉันไปดูเอง แกยืนกอดเสาไว้ก่อน",
+              "en": "I’ll go. You stay here and hug the post"
+            },
+            "next": "backdoor",
+            "reply": {
+              "say": {
+                "th": "(กอดเสา) คนดูจะเชื่อเหรอ ...ท่า! วัดพลังกับ! เสา!",
+                "en": "(hugs the post) Will they believe that? ...Technique! TRIAL! OF THE POST!"
+              },
+              "who": "champion-thunder",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "timeout-egg",
+            "label": {
+              "th": "ขอเวลานอก! ฉันติดค่าไข่ต้มไว้หนึ่งฟอง",
+              "en": "Time out! I owe someone for a boiled egg"
+            },
+            "next": "backdoor",
+            "reply": {
+              "say": {
+                "th": "ข้อมูลบอกว่า... ไม่เคยมีเหตุผลนี้มาก่อนค่ะ กรรมการอนุญาต เพราะงงมาก",
+                "en": "The data says... nobody has ever used that one. The judges allow it, out of pure confusion."
+              },
+              "who": "caster-namwan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "backdoor",
+      "name": {
+        "th": "หลังประตูเวที",
+        "en": "Behind the stage door"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูบานสุดท้าย แสงจากเวทีลอดออกมาเป็นเส้น ป้าต้อยหยุดห่างจากเส้นนั้นหนึ่งก้าว",
+            "en": "The last door. Light from the ring comes through the crack in a line across the floor. Auntie Toi stops one step short of it."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "พอแล้วล่ะ ได้ยินเสียงแค่นี้ก็พอ",
+            "en": "This is near enough. I can hear him from here."
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-toi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเปิดประตูให้แล้วครับคุณแม่ ยามผม... จัดการแล้ว ด้วยเรื่องเล่าอาการป่วย",
+            "en": "The door is open, ma’am. I have dealt with the guards. I described my symptoms."
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-iron",
+                "spot": "far-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กำถุงแน่น) เขาชนะมาสามสิบหกครั้งโดยไม่มีป้า ถ้าป้าเข้าไปแล้วเขาแพ้ล่ะ",
+            "en": "(holding the bag tight) He’s won thirty-six times without me. What if I walk in and he loses?"
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างใน คนดูเริ่มนับถอยหลัง ถุงในมือเธอสั่น หนังยางยังมัดแน่น",
+            "en": "Inside, the crowd has started counting. The bag trembles in her hand. The rubber band holds."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอมองคุณ ไม่ได้ถามว่ากินข้าวหรือยัง",
+          "en": "She looks at you. She does not ask whether you have eaten."
+        },
+        "options": [
+          {
+            "id": "wants-to-lose",
+            "label": {
+              "th": "เขาอยากแพ้ ป้า เขาคิดว่าต้องแพ้ก่อนถึงจะได้กลับไปหาป้า",
+              "en": "He wants to lose. He thinks that’s the only way he’s allowed to come home to you"
+            },
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "...ใครสอนให้มันคิดแบบนั้น (หยุด) ...ข้อความ... ป้าเขียนเองว่าไม่ต้องรีบกลับ",
+                "en": "...Who taught him that? (stops) ...The messages... I told him not to hurry home."
+              },
+              "who": "auntie-toi",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "ease": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "front-row",
+            "label": {
+              "th": "ในกล่องมีตั๋วสามสิบเจ็ดใบ คืนนี้ขอฉันฉีกให้สักใบ",
+              "en": "You’ve got thirty-seven tickets in that box. Let me tear one tonight"
+            },
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "(ยื่นให้ สองมือ) ...ฉีกเบาๆ นะ มันแพง",
+                "en": "(holds it out in both hands) ...Gently. They’re expensive."
+              },
+              "who": "auntie-toi",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["stool-two"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bag-deliver",
+            "label": {
+              "th": "งั้นฉันเอาถุงไปส่งให้ แล้วป้ารอฟังเสียงตรงนี้",
+              "en": "Then I’ll take the bag in. You stay here and listen"
+            },
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "(แกะมือออกจากถุงทีละนิ้ว) บอกเขาว่า... ไม่ต้องบอกก็ได้ เขารู้จักถุง",
+                "en": "(lets go of the bag one finger at a time) Tell him... No. Don’t tell him. He’ll know the bag."
+              },
+              "who": "auntie-toi",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "auntie-toi",
+          "believed": {
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "(ดันประตูเอง) ...เข้าไปก็ได้ เดี๋ยวตำมันเหี่ยว",
+                "en": "(pushes the door herself) ...All right. Before it goes limp."
+              },
+              "who": "auntie-toi",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 4
+            }
+          },
+          "doubted": {
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "ป้าไม่กล้า... เอาถุงไปให้เขาที",
+                "en": "I can’t... You take him the bag."
+              },
+              "who": "auntie-toi",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "round-two",
+      "name": {
+        "th": "ยกสุดท้าย",
+        "en": "The last round"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกลับขึ้นเวที วางถุงใบหนึ่งลงกลางผ้าใบ สองหมื่นคนเอียงคอพร้อมกัน",
+            "en": "You climb back into the ring and set a plastic bag down in the middle of the canvas. Twenty thousand heads tilt."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "neon",
+            "music": "tense",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ท่า... สุดท้าย... สายฟ้า...",
+            "en": "The final... technique... of Thunder..."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเห็นถุง เห็นหนังยาง บิดสองรอบ",
+            "en": "He sees the bag. He sees the rubber band. Twisted twice."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอขึ้นเคล็ดลับว่า \"{lie}\" แต่ในมือถือถุงใบเดียวค่ะ... ข้อมูลไม่ตรงกันเลย",
+            "en": "The screen says the secret is \"{lie}\". All I see is one bag... The data does not match."
+          },
+          "who": "caster-namwan"
+        },
+        {
+          "say": {
+            "th": "แชมป์หยุดค่ะ ข้อมูลบอกว่า... (เงียบ) ...ไม่มีข้อมูลค่ะ",
+            "en": "The champion has stopped. The data says... (silence) ...I have no data."
+          },
+          "who": "caster-namwan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "caster-namwan",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อันนี้... ใครมัด",
+            "en": "Who... tied this?"
+          },
+          "who": "champion-thunder",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูหลังแง้มอยู่หนึ่งคืบ มีโรลม้วนผมสีชมพูโผล่มาหนึ่งอัน แล้วรีบหลบ",
+            "en": "The back door stands open by the width of a hand. One pink curler looks out, and quickly hides."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กรรมการบอกว่าต้องมีคนล้ม ถึงจะจบได้",
+          "en": "The judges say it only ends when somebody is down."
+        },
+        "options": [
+          {
+            "id": "tap-forehead",
+            "label": {
+              "th": "ดีดหน้าผากเขาเบาๆ \"เศียรที่เจ็ด กลับบ้านได้แล้ว\"",
+              "en": "Flick his forehead, gently. “The seventh head. You can go home now”"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "เขาปล่อยไหล่ก่อน แล้วค่อยปล่อยหน้า แล้วล้มลง เบาที่สุดในประวัติศาสตร์สนาม",
+                "en": "He lets go of his shoulders, then of his face. It is the softest fall in the history of the stadium."
+              }
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fall-together",
+            "label": {
+              "th": "จับมือเขา \"นับสาม ล้มพร้อมกัน\"",
+              "en": "Take his hand. “On three. We both go down”"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "ล้มทั้งคู่!!! ล้มจับมือกัน!!! ไม่มีผู้ชนะ!!! เหลือเชื่อ!!! ...ได้พูดแล้ว!!!",
+                "en": "BOTH DOWN!!! HAND IN HAND!!! NO WINNER!!! UNBELIEVABLE!!! ...I SAID IT!!!"
+              },
+              "who": "caster-namwan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "call-mum",
+            "label": {
+              "th": "หันไปที่ประตู \"แม่! ลูกแม่ผูกเข็มขัดไม่เป็น!\"",
+              "en": "Turn to the door. “Mum! Your boy can’t tie his belt!”"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(เดินขึ้นเวทีทั้งโรลม้วนผม ไม่มองคนดูเลย) ยืนนิ่งๆ สิ ...ผอมลงนะ",
+                "en": "(walks into the ring in her curlers and does not look at the crowd once) Stand still. ...You’ve got thin."
+              },
+              "who": "auntie-toi",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "ease",
+                  "min": 6
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "real-hit",
+            "label": {
+              "th": "ชกมาเลย ชกจริงๆ ฉันจะไม่ให้แกโกหกแม่",
+              "en": "Hit me. Properly. I won’t have you lie to your mother"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "...ขอโทษนะ (หมัดนั้นเร็วจนคุณเห็นแต่ลม)",
+                "en": "...I’m sorry. (the punch is so quick that all you see is the wind)"
+              },
+              "who": "champion-thunder",
+              "pose": "neutral"
+            },
+            "change": {
+              "crowd": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after",
+      "name": {
+        "th": "หลังไฟดับ",
+        "en": "When the lights are off"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "คนกลับหมดแล้ว ถนนเต็มไปด้วยเศษกระดาษสี รถเข็นยังอยู่ เก้าอี้พลาสติกเพิ่มมาอีกสี่ตัว",
+            "en": "Everybody has gone home. The street is full of paper streamers. The cart is still there. There are four more plastic stools."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "22:15 น.",
+              "en": "22:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รายงาน ท้องหายดีแล้วครับ ขอสั่ง... ข้าวเหนียวเปล่า",
+            "en": "Reporting. Stomach restored. I shall have... plain rice."
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-iron",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งหน้าครก ไม่มีท่า ไม่มีจังหวะ) แม่ใส่อะไรอีก มันขาดอยู่อย่างหนึ่งตลอดเลย",
+            "en": "(sitting in front of the mortar. No technique, no pauses) What else do you put in, Mum? There was always one thing missing."
+          },
+          "who": "champion-thunder",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้ใส่อะไร",
+            "en": "Nothing."
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-toi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่นั่งกินกับเอ็ง",
+            "en": "I just used to sit down with you."
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปาดน้ำตาด้วยเสื้อยืด) นักสู้ที่แท้จริง... คือ... (มองมือทั้งสองข้าง) ...ไม่ได้จดไว้",
+            "en": "(wipes his eyes on a T-shirt) A true fighter... is... (looks at both hands) ...I never wrote that one down."
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coach-lungtong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "sound": "sniffle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนเก้าอี้ว่างตัวหนึ่งมีเข็มขัดแชมป์วางอยู่ ไม่มีใครยอมหยิบ",
+          "en": "On an empty stool lies the champion’s belt. Nobody wants to pick it up."
+        },
+        "options": [
+          {
+            "id": "untie-band",
+            "label": {
+              "th": "แกะหนังยางออกจากเข็มขัด คืนให้ป้าต้อย \"ของป้า\"",
+              "en": "Take the rubber band off the belt and give it back to Auntie Toi. “This is yours”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(มัดรวบผมให้ลูกชายด้วยหนังยางเส้นนั้น) ถอดโรลให้แม่ที เมื่อยแล้ว",
+                "en": "(ties her son’s hair back with it) Now take my curlers out for me. My arms are tired."
+              },
+              "who": "auntie-toi",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "belt-tray",
+            "label": {
+              "th": "เอาเข็มขัดรองหม้อปลาร้า ขนาดพอดีเลย",
+              "en": "Put it under the fish pot. It’s exactly the right size"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ท่า! รอง! หม้อ! ...ขอโทษ ติดปาก",
+                "en": "Technique! TRIVET! OF... Sorry. Habit."
+              },
+              "who": "champion-thunder",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wear-belt",
+            "label": {
+              "th": "หยิบขึ้นมาคาด ไหนๆ ก็มีคนพิมพ์เสื้อแล้ว",
+              "en": "Put it on. After all, the T-shirts are printed"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ชูดาบทอง) แชมป์คนแรกของโค้ช!!! ...เอ่อ ข้อสิบเอ็ดในสัญญาเขียนว่าอะไรนะ",
+                "en": "(raises the golden sword) MY FIRST CHAMPION!!! ...Er. What did clause eleven say again?"
+              },
+              "who": "coach-lungtong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "crowd": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "champion-thunder",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอบใจนะ... ไม่ต้องเว้นจังหวะเลย ขอบใจ",
+                "en": "Thank you... No pause for effect. Thank you."
+              },
+              "who": "champion-thunder",
+              "pose": "neutral"
+            },
+            "change": {
+              "ease": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ฟังไม่ทัน เคี้ยวอยู่ (ยื่นข้าวเหนียวให้) กินก่อน",
+                "en": "Missed that, I was chewing. (holds out some rice) Eat first."
+              },
+              "who": "champion-thunder",
+              "pose": "roast-laugh"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "champion-thunder",
+    "backdrop": "backdrop.muay-thai-ring"
+  },
+  "endings": [
+    {
+      "id": "no-chilli",
+      "title": {
+        "th": "ไม่ใส่พริก",
+        "en": "No Chilli"
+      },
+      "text": {
+        "th": "เธอสระผม หวีผม แล้วไม่ได้ใส่โรลอีกเลย รถเข็นออกจากประตู 4 ตอนตีห้า มีผู้ชายตัวใหญ่เข็น เดินทางหกร้อยกิโล ป้ายเก่าใบนั้นยังแขวนอยู่ แค่ขีดฆ่าคำว่า \"ไม่ขาย\" แล้วเขียนว่า \"ของเขา\"",
+        "en": "She washes her hair, combs it, and never puts the curlers in again. At five in the morning the cart leaves Gate 4, pushed by a very large man. It has six hundred kilometres to go. The old tag still hangs on it. “Not for sale” is crossed out. Now it says: “His.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "กินข้าวยัง",
+            "en": "Eaten yet?"
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "lullaby",
+            "stand": [
+              {
+                "who": "auntie-toi",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินแล้วครับ ...แต่กินอีกได้",
+            "en": "I have. ...I could eat again."
+          },
+          "who": "champion-thunder",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "champion-thunder",
+                "spot": "right"
+              }
+            ],
+            "ms": 4400,
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["untie-band"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "clause-eleven",
+      "title": {
+        "th": "ข้อสิบเอ็ด",
+        "en": "Clause Eleven"
+      },
+      "text": {
+        "th": "คุณเป็นแชมป์แล้ว แปลว่าคุณย้ายเข้าห้องพักแชมป์ มะละกอสี่สิบกิโลมาส่งทุกจันทร์ ผู้ท้าชิงคนแรกมาถึงวันเสาร์ คุณเปิดประตู ลากเขาเข้าครัว แล้วบอกว่ามีเรื่องจะขอร้อง",
+        "en": "You are the champion. Which means that you now live there. Forty kilos of papaya arrive every Monday. On Saturday comes the first challenger. You open the door, drag him into the kitchen, and tell him you have a favour to ask."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่า! ลากแขน! พญานาค!",
+            "en": "Technique! ARM! DRAG! OF THE NAGA!"
+          },
+          "who": "you",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door"
+              },
+              {
+                "id": "slam",
+                "at": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["wear-belt"]
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "both-down",
+      "title": {
+        "th": "ล้มพร้อมกัน",
+        "en": "Both Down"
+      },
+      "text": {
+        "th": "กรรมการเปิดกฎสามวัน ไม่มีข้อไหนเขียนไว้สำหรับคนจับมือกันล้ม สนามจึงไม่มีแชมป์ ห้องพักว่าง หน้าต่างเปิดทิ้งไว้ สายฟ้าส่งส้มตำมาให้คุณทุกเดือน ต้มปลาร้าแล้ว เขียนกำกับไว้ด้วย",
+        "en": "The judges read the rules for three days and find nothing about people who fall down hand in hand. So there is no champion. The room stands empty, with its window open. Every month Saifah sends you a papaya salad. On the box he writes: “BOILED.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เวลาออกอากาศรวม สี่สิบเอ็ดนาทีค่ะ (สูดน้ำมูก) ข้อมูลบอกว่า... ฉันมีความสุข",
+            "en": "Total time on air: forty-one minutes. (sniffs) The data says... I’m happy."
+          },
+          "who": "caster-namwan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["fall-together"]
+      },
+      "backdrop": "backdrop.cctv-room"
+    },
+    {
+      "id": "four-hundred-falls",
+      "title": {
+        "th": "โรงเรียนใบไม้กลับบ้าน",
+        "en": "The Leaf Goes Home School"
+      },
+      "text": {
+        "th": "โค้ชลุงทองเปิดโรงเรียนสอนล้ม แห่งแรกในประเทศ เสื้อสามร้อยตัวขายหมดในวันเดียว แชมป์ทุกคนมาเรียน ไม่มีใครเคยบอกพวกเขามาก่อนว่าทำได้ สายฟ้าสอนวันเสาร์ แล้วกลับบ้านวันอาทิตย์",
+        "en": "Coach Lungtong opens the first school of falling in the country. The three hundred T-shirts sell out in a day. Champions come from everywhere. Nobody had ever told them they were allowed to. Saifah teaches on Saturdays. On Sundays he goes home."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "นักสู้ที่แท้จริง ล้มเป็น! ...จบแล้ว! ประโยคนี้จบแล้ว!",
+            "en": "A true fighter knows how to fall! ...That’s the end! I got to the END of one!"
+          },
+          "who": "coach-lungtong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "ease",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.gym"
+    },
+    {
+      "id": "naga-fever",
+      "title": {
+        "th": "ศาสตร์แห่งการเกาจมูก",
+        "en": "The Nose-Scratch School"
+      },
+      "text": {
+        "th": "หมัดพญานาคเจ็ดเศียรถูกบรรจุในตำรา เด็กทั้งประเทศยืนเกาจมูกใส่กัน จ่าเหล็กไหลเปิดค่ายสอนวิธีล้มให้หมัดที่ไม่โดน คุณถูกเชิญไปบรรยายเรื่องเศียรที่แปด ซึ่งใส่หมวก",
+        "en": "The Seven-Headed Naga Punch goes into the textbooks. All over the country children scratch their noses at one another. Sergeant Iron runs a camp for being hit by punches that miss. You are invited to lecture on the eighth head. It wears a hat."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านครับ! ผมจาม แล้วล้มไปสองหมวด!",
+            "en": "I sneezed! Two platoons are down!"
+          },
+          "who": "sergeant-iron",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "crowd",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "thirty-seven",
+      "title": {
+        "th": "สามสิบเจ็ด",
+        "en": "Thirty-Seven"
+      },
+      "text": {
+        "th": "กรรมการตัดสินให้แชมป์ชนะ เพราะไม่มีใครเข้าใจว่าเกิดอะไรขึ้น สัญญาต่ออีกปี แต่หน้าต่างชั้นสองเปิดทิ้งไว้แล้ว ทุกเย็นมีเชือกหย่อนลงมาจากหน้าต่าง ปลายเชือกมีตะกร้า ในตะกร้ามีชามเปล่า ล้างแล้ว",
+        "en": "The judges give it to the champion, because nobody could tell what had happened. One more year. But the window on the second floor is open now. Every evening a basket comes down from it on a string. In the basket is an empty bowl, washed."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ตะโกนขึ้นไป) กินข้าวยัง!",
+            "en": "(calling up) EATEN YET?"
+          },
+          "who": "auntie-toi",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงจากหน้าต่าง) ยังครับแม่!",
+            "en": "(from the window) NOT YET, MUM!"
+          },
+          "who": "champion-thunder",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "ms": 4200,
+            "voice": {
+              "tone": "loud",
+              "through": "hall"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.night-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ลมปราณ",
+        "en": "inner force"
+      },
+      {
+        "th": "หมัดลับ",
+        "en": "secret punch"
+      },
+      {
+        "th": "พญานาค",
+        "en": "naga"
+      },
+      {
+        "th": "ผนึกพลัง",
+        "en": "seal"
+      },
+      {
+        "th": "บททดสอบ",
+        "en": "trial"
+      }
+    ],
+    "banned": [
+      {
+        "th": "วิ่งหนี",
+        "en": "run away"
+      },
+      {
+        "th": "มั่ว",
+        "en": "made up"
+      },
+      {
+        "th": "แพ้",
+        "en": "lose"
+      },
+      {
+        "th": "ส้มตำ",
+        "en": "papaya"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "no-chilli": {
+      "th": "มีถุงหนึ่งใบที่ไม่เคยขาย ลองนึกว่าใครไม่กินเผ็ด",
+      "en": "There is one bag that is never sold. Think who can’t eat spicy"
+    },
+    "clause-eleven": {
+      "th": "อ่านสัญญาก่อนหยิบของที่ไม่มีใครอยากได้",
+      "en": "Read the contract before picking up what nobody wants"
+    },
+    "both-down": {
+      "th": "ไม่มีใครบอกว่าต้องล้มทีละคน",
+      "en": "Nobody said you have to fall one at a time"
+    },
+    "four-hundred-falls": {
+      "th": "คนที่ไม่เคยชนะ รู้เรื่องหนึ่งที่แชมป์ไม่รู้",
+      "en": "He who never won knows one thing that champions don’t"
+    },
+    "naga-fever": {
+      "th": "ยิ่งอธิบาย คนยิ่งเชื่อ",
+      "en": "The more you explain, the more they believe"
+    },
+    "thirty-seven": {
+      "th": "บางทีแปดสิบก้าวก็ไกล แต่เชือกยาวพอ",
+      "en": "Eighty steps can be a long way. A string will do"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-werewolf-cafe-betrayal",
+    "line": {
+      "th": "จ่าเหล็กไหลได้บัตรเชิญไปคาเฟ่เกมหมาป่า เขาถือการ์ดหมาป่าอยู่ และเหงื่อออกจนการ์ดเปียก เขาถามว่าคุณโกหกเก่งขนาดนี้ ไปด้วยกันไหม",
+      "en": "Sergeant Iron is invited to a werewolf game at a café. He holds the wolf card, and is sweating on it. You lie so well, he says. Would you come along?"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "caster-namwan",
+      "ask": {
+        "th": "ขอข้อมูลลงจอใหญ่ค่ะ เคล็ดลับพลังของคุณคืออะไร",
+        "en": "For the big screen: what is the secret of your power?"
+      },
+      "ideas": [
+        {
+          "th": "กินส้มตำไม่ใส่พริก",
+          "en": "papaya salad, no chilli"
+        },
+        {
+          "th": "หลับวันละสิบสี่ชั่วโมง",
+          "en": "fourteen hours of sleep a day"
+        },
+        {
+          "th": "ตบยุงมาทั้งชีวิต",
+          "en": "a lifetime of swatting mosquitoes"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -8,15 +8,20 @@ dependencies = [
   "httpx>=0.28.0,<1.0.0",
   "pydantic>=2.10.0,<3.0.0",
   "pydantic-settings>=2.7.0,<3.0.0",
+  "redis>=5.2.0,<6.0.0",
 ]
 
 [project.optional-dependencies]
 livekit = [
-  "livekit-agents>=1.9.0,<2.0.0",
-  "livekit-plugins-soniox>=1.9.0,<2.0.0",
+  "livekit-agents>=1.0.0",
+  "livekit-plugins-google>=1.0.0",
+  "livekit-plugins-openai>=1.0.0",
+  "livekit-plugins-silero>=1.0.0",
+  "livekit-plugins-soniox>=1.0.0",
 ]
 
 [project.scripts]
+ep-worker = "worker.consumer:run_worker"
 ep-livekit-agent = "worker.livekit_agent:run_agent"
 
 [dependency-groups]

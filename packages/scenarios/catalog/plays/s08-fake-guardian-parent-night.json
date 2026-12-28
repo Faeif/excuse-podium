@@ -1,0 +1,2892 @@
+{
+  "title": {
+    "th": "คุณอาวัยสี่สิบ (ตั้งแต่เย็นนี้)",
+    "en": "Forty Years Old (Since This Afternoon)"
+  },
+  "tagline": {
+    "th": "สูทพ่อ หนวดดินสอเขียนคิ้ว และเก้าอี้เด็กที่เล็กเกินไป",
+    "en": "Dad’s suit, an eyebrow-pencil moustache, and a chair made for a child"
+  },
+  "synopsis": {
+    "th": "พ่อแม่อยู่ต่างประเทศ น้องข้าวตูขอให้คุณใส่สูทพ่อไปงานพบผู้ปกครอง ในฐานะ \"คุณอา\" วัยสี่สิบ ครูประจำชั้นคือคนที่เคยหักอกคุณ",
+    "en": "Mum and Dad are abroad, so little Khaotu begs you to go to parents’ night in Dad’s suit, as a forty-year-old relative. His teacher turns out to be the one who broke your heart."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "teacher-muk",
+      "name": {
+        "th": "ครูมุก",
+        "en": "Teacher Muk"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "ครูประจำชั้น พูดเพราะ ยิ้มนานกว่าปกติหนึ่งวินาที ใช้ปากกาแดงเหมือนมีดผ่าตัด",
+        "en": "The class teacher. Speaks beautifully, smiles for one second too long, and uses a red pen like a scalpel"
+      },
+      "secret": {
+        "th": "จำคุณได้ตั้งแต่ประตูเปิด และเป็นคนนัดคืนนี้เพราะอยากเจอคุณ",
+        "en": "Knew you the moment the door opened. She called this meeting in order to meet you"
+      }
+    },
+    {
+      "id": "ally-khaotu",
+      "name": {
+        "th": "ข้าวตู",
+        "en": "Khaotu"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "น้องคนเล็ก วางแผนเก่งกว่าเรียน คณิตศาสตร์เกรดหนึ่ง กลัวอยู่เรื่องเดียวและไม่ยอมบอก",
+        "en": "The little one. Better at plans than at lessons, bottom marks in maths. Is afraid of just one thing, and will not say what"
+      },
+      "secret": {
+        "th": "เขียนเรียงความหัวข้อ \"พ่อแม่ของฉัน\" เป็นเรื่องคุณทั้งหน้า",
+        "en": "Wrote his essay on “My Parents”. The whole page is about you"
+      }
+    },
+    {
+      "id": "gossip-pta-ploy",
+      "name": {
+        "th": "คุณแม่น้องพลอย",
+        "en": "Ploy’s Mum"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "ประธานผู้ปกครอง มีสมุดจดทุกเรื่องของทุกบ้าน ถามว่า \"เป็นญาติทางไหนคะ\" ได้สิบเจ็ดแบบ",
+        "en": "Chair of the parents’ association, with a notebook on every family. Can ask “And how are you related?” in seventeen ways"
+      },
+      "secret": {
+        "th": "มางานคนเดียวทุกปี และเซ็นชื่อสามีให้เองทุกครั้ง",
+        "en": "Comes alone every year, and signs her husband’s name herself"
+      }
+    },
+    {
+      "id": "janitor-somphong",
+      "name": {
+        "th": "ลุงสมพงษ์ ภารโรง",
+        "en": "Uncle Somphong, Caretaker"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ภารโรงที่จำนักเรียนได้ทุกรุ่น จากรอยที่ทุกคนทำไว้บนกำแพง",
+        "en": "The caretaker. Remembers every pupil the school ever had, by the damage they did to the walls"
+      },
+      "secret": {
+        "th": "ยังเก็บของที่คุณลืมไว้ที่โรงเรียนเมื่อหลายปีก่อน",
+        "en": "Has kept something you left here years ago"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "muk",
+      "label": {
+        "th": "ครูมุกยังเล่นด้วย",
+        "en": "Muk plays along"
+      },
+      "start": 2,
+      "goal": 8,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อสนใจเรื่องข้าวตูจริงๆ",
+        "en": "Rises when you truly ask about Khaotu"
+      }
+    },
+    {
+      "id": "home",
+      "label": {
+        "th": "ข้าวตูกล้าพูด",
+        "en": "Khaotu dares to speak"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่ออยู่ข้างข้าวตู ลงเมื่อรับไว้เงียบๆ",
+        "en": "Rises when you side with Khaotu, falls when you stay quiet"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "moustache",
+      "name": {
+        "th": "หนวดข้างซ้าย",
+        "en": "The left half of the moustache"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "อยู่นิ่งๆ! หนวดข้างซ้ายยังไม่เสร็จ!",
+            "en": "Hold still! I haven’t done the left side of your moustache!"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "อีก 40 นาทีถึงงานพบผู้ปกครอง",
+              "en": "40 minutes to parents’ night"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมคุณอาต้องมีหนวด",
+            "en": "Why does your relative need a moustache?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพราะพี่อายุสี่สิบ! ท่องนะ \"ฉันเป็นอาของข้าวตู วันนี้ปวดหลัง\"",
+            "en": "Because you’re forty! Say it after me: “Good evening. I’m a relative of Khaotu’s. My back hurts.”"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สูทพ่อใหญ่ไปสองเบอร์ เนกไทเขาผูกให้เอง เป็นเงื่อนลูกเสือ แกะไม่ออก",
+            "en": "Dad’s suit is two sizes too big. He has tied the tie for you himself. It is a scout knot, and it will not come undone."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าครูรู้ว่าที่บ้านไม่มีผู้ใหญ่... (หยุด) ช่างเถอะ ปวดหลังนะ อย่าลืม",
+            "en": "If she finds out there’s no grown-up at home... (stops) Never mind. Bad back. Don’t forget."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้องชายคุณมองผลงานบนหน้าคุณอย่างภูมิใจ ลองซ้อมบทคุณอาให้เขาฟังหน่อย",
+          "en": "Your little brother looks proudly at his work, which is your face. Rehearse for him."
+        },
+        "options": [
+          {
+            "id": "back-hurts",
+            "label": {
+              "th": "โอ๊ย หลัง ...สมัยฉันนะ รถเมล์สามบาท",
+              "en": "Ooh, my back. ...In my day the bus was three baht"
+            },
+            "next": "small-chairs",
+            "reply": {
+              "say": {
+                "th": "สุดยอด! แก่มาก!",
+                "en": "Brilliant! You’re ANCIENT!"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "what-if",
+            "label": {
+              "th": "ถ้าครูรู้แล้ว ...จะเกิดอะไรขึ้น",
+              "en": "And if she does find out... what happens?"
+            },
+            "next": "small-chairs",
+            "reply": {
+              "say": {
+                "th": "...เขาก็ส่งไปอยู่กับป้าที่ระยองไง ไปกันได้แล้ว",
+                "en": "...They send me to Auntie in Rayong, don’t they. Come on, we’re late."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "no-moustache",
+            "label": {
+              "th": "ฉันไปหน้าเปล่าได้ไหม",
+              "en": "Can’t I go with my own face?"
+            },
+            "next": "small-chairs",
+            "reply": {
+              "say": {
+                "th": "หน้านั้นอายุยี่สิบหก!",
+                "en": "That face is twenty-six!"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ally-khaotu",
+          "believed": {
+            "next": "small-chairs",
+            "reply": {
+              "say": {
+                "th": "เชื่อเลย เกือบไหว้แล้ว",
+                "en": "I believed that. I nearly bowed."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            }
+          },
+          "doubted": {
+            "next": "small-chairs",
+            "reply": {
+              "say": {
+                "th": "...ถ้าไม่ไหว ให้ไอ ผู้ใหญ่ไอกันเยอะ",
+                "en": "...If you get stuck, cough. Grown-ups cough a lot."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "school-letter",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "จดหมายจากโรงเรียน",
+            "en": "The letter from school"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ขอเชิญผู้ที่ดูแลเด็กชายข้าวตู มาพบครูประจำชั้น\" มีคนขีดเส้นใต้คำว่า ผู้ที่ดูแล สองเส้น ปากกาแดง",
+            "en": "“We invite the person who looks after Khaotu to meet his class teacher.” Someone has underlined “the person who looks after”, twice, in red"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "small-chairs",
+      "name": {
+        "th": "เก้าอี้เล็ก",
+        "en": "Small chairs"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้ปกครองน้องข้าวตูใช่ไหมคะ ไม่เคยเห็นหน้าเลย ...เป็นญาติทางไหนคะ",
+            "en": "You’re here for Khaotu? I don’t believe I’ve seen you before. ...And how are you related?"
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-pta-ploy",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-khaotu",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณอาครับ! ทางพ่อ! ...เฉียงๆ",
+            "en": "Dad’s side! ...Sort of diagonally!"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณนั่งลงบนเก้าอี้เด็ก เข่าอยู่ระดับหู มีเสียงผ้าสูทขาดตรงไหนสักแห่งที่ไม่ควรขาด",
+            "en": "You sit down on a child’s chair. Your knees come up to your ears. Somewhere, in a place where it shouldn’t, the suit tears."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "scratch",
+                "at": 0.8
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดสมุด) เฉียง... ค่ะ จดแล้ว แล้วคุณอาทำงานอะไรคะ",
+            "en": "(opens her notebook) Diagonally... I’ve put that down. And what do you do?"
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาของเธอจ่อกระดาษอยู่ ผู้ปกครองสามสิบคนเงียบฟัง",
+          "en": "Her pen hovers over the page. Thirty parents have stopped talking."
+        },
+        "options": [
+          {
+            "id": "import-export",
+            "label": {
+              "th": "นำเข้าส่งออก ...ส่วนใหญ่ส่งออก",
+              "en": "Import and export. ...Mostly export"
+            },
+            "next": "eyes",
+            "reply": {
+              "say": {
+                "th": "ส่งออกอะไรคะ",
+                "en": "Export of what?"
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "shocked-rage"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "same-chair",
+            "label": {
+              "th": "คุณแม่นั่งท่านี้มากี่ปีแล้ว เข่ายังดีอยู่ไหม",
+              "en": "How many years have you sat on these? How are your knees?"
+            },
+            "next": "eyes",
+            "reply": {
+              "say": {
+                "th": "...เจ็ดปีค่ะ (ปิดสมุดครึ่งหนึ่ง) ไม่มีใครเคยถามเรื่องเข่าเลย",
+                "en": "...Seven. (half closes the notebook) Nobody’s ever asked about my knees."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cough",
+            "label": {
+              "th": "(ไอ ไออีก ไอนานมาก)",
+              "en": "(Cough. Cough again. Go on coughing)"
+            },
+            "next": "eyes",
+            "reply": {
+              "say": {
+                "th": "ผู้สูงอายุนี่น่าสงสารนะคะ",
+                "en": "It’s so hard for the elderly."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eyes",
+      "name": {
+        "th": "หน้าคุ้นมาก",
+        "en": "A familiar face"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีค่ะ คุณผู้ปกครอง ...หน้าคุ้นมากเลยนะคะ",
+            "en": "Good evening. ...What a familiar face."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "music": "romantic",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มุก เพื่อนร่วมห้องสมัยเรียน พอโตแล้วคุณส่งจดหมายให้เธอฉบับหนึ่ง แล้วได้คืนมาพร้อมคำผิดที่วงแดงไว้เจ็ดที่",
+            "en": "Muk. You were at school together. Some years later you sent her a letter. She sent it back, with seven spelling mistakes ringed in red."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มากเลย",
+            "en": "...Very familiar."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) พี่... เอ๊ย คุณอา! หนวดละลาย!",
+            "en": "(whispers) Psst. Your moustache is MELTING!"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "near"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูมุกยื่นปากกาแดงให้คุณเซ็นชื่อ เธอยิ้มนานกว่าปกติหนึ่งวินาที",
+          "en": "Teacher Muk holds out her red pen for you to sign. She smiles for one second too long."
+        },
+        "options": [
+          {
+            "id": "common-face",
+            "label": {
+              "th": "หน้าโหลน่ะ คนทั้งอำเภอหน้าแบบนี้",
+              "en": "It’s a common face. Half the district has it"
+            },
+            "next": "hot-seat",
+            "reply": {
+              "say": {
+                "th": "ลายมือก็โหลด้วยนะคะ ...ตัว ร เรือ แบบนี้เลย",
+                "en": "And common handwriting, too. ...I’d know that R anywhere."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sign-wobbly",
+            "label": {
+              "th": "(เซ็นชื่อด้วยมือซ้าย)",
+              "en": "(Sign with the wrong hand)"
+            },
+            "next": "hot-seat",
+            "reply": {
+              "say": {
+                "th": "สะกดชื่อตัวเองผิดค่ะ (วงแดง)",
+                "en": "You’ve misspelt your own name. (rings it in red)"
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "he-first",
+            "label": {
+              "th": "วันนี้มาฟังเรื่องข้าวตู เขาเป็นยังไงบ้าง",
+              "en": "I’m here for Khaotu. How is he doing?"
+            },
+            "next": "hot-seat",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มหายไปนิดหนึ่ง) ...เป็นคำถามแรกที่ถูกข้อค่ะ",
+                "en": "(the smile changes) ...That’s the first right answer tonight."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hot-seat",
+      "name": {
+        "th": "เกรดหนึ่ง",
+        "en": "Bottom marks"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "คณิตศาสตร์ เกรดหนึ่ง เพราะหายไปช่วยงานกีฬาสีสามอาทิตย์",
+            "en": "Maths, one out of four. He vanished for three weeks to help with sports day."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "right"
+              },
+              {
+                "who": "ally-khaotu",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สีเขียวต้องการผมครับ!",
+            "en": "Green team needed me!"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สีเขียวได้ที่สี่ จากสี่สีค่ะ",
+            "en": "Green team came fourth. Out of four."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่เรียงความ... (หยิบกระดาษแผ่นหนึ่ง แล้ววางคว่ำ) ...เดี๋ยวค่อยคุยค่ะ",
+            "en": "But his essay... (picks up a sheet of paper, and lays it face down) ...We’ll come to that."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "music": "mystery",
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวตูหน้าซีดยิ่งกว่าตอนได้เกรดหนึ่ง",
+          "en": "Khaotu goes much paler than he did for the maths."
+        },
+        "options": [
+          {
+            "id": "defend-green",
+            "label": {
+              "th": "ที่สี่ก็ต้องมีคนวิ่ง ไม่งั้นจะมีที่หนึ่งได้ยังไง",
+              "en": "Somebody has to run fourth. Otherwise who’d be first?"
+            },
+            "next": "break",
+            "reply": {
+              "say": {
+                "th": "(ตาโต) ...พูดเหมือนที่บ้านเลย",
+                "en": "(eyes wide) ...That’s what you say at home."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "see-essay",
+            "label": {
+              "th": "ขอดูเรียงความหน่อย",
+              "en": "May I see the essay?"
+            },
+            "next": "break",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้!! ...คือ... หมึกยังไม่แห้ง",
+                "en": "NO! ...I mean... the ink’s still wet."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "maths-gene",
+            "label": {
+              "th": "ตระกูลเราเลขไม่ดี ปู่ก็เกรดหนึ่ง",
+              "en": "It runs in the family. His grandfather got a one, too"
+            },
+            "next": "break",
+            "reply": {
+              "say": {
+                "th": "เห็นด้วยค่ะ ...สมัย ม.6 มีคนลอกเลขดิฉันทั้งเทอม",
+                "en": "I quite agree. ...At school somebody copied my sums for a whole term."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "attendance",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "สมุดเซ็นรับส่งนักเรียน",
+            "en": "The signing-in book"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "สองปี สี่ร้อยเช้า ช่อง \"ผู้มาส่ง\" ลายมือเดียวกันทุกวัน ตัว ร เรือ เบี้ยวไปทางขวา ลายมือคุณ",
+            "en": "Two years, four hundred mornings. In the column “Brought by” it is the same handwriting every day, the R leaning to the right. It is yours"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "name": {
+        "th": "พักดื่มน้ำ",
+        "en": "Refreshments"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูมุกออกไปหยิบแฟ้ม ข้าวตูแอบคว้ากระดาษแผ่นนั้นยัดใต้เสื้อ คุณแม่น้องพลอยเดินตรงมาพร้อมน้ำแดงสองแก้ว",
+            "en": "Muk goes to fetch a folder. Khaotu grabs the sheet of paper and stuffs it up his shirt. Ploy’s mum is coming straight for you, with two red drinks."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-pta-ploy",
+                "spot": "right"
+              },
+              {
+                "who": "ally-khaotu",
+                "spot": "left"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณอาคะ แข่งวิ่งสามขาผู้ปกครองกับเด็ก กำลังจะเริ่ม ดิฉันลงชื่อให้แล้วค่ะ",
+            "en": "The three-legged race is about to start. Parent and child. I’ve put your name down."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "gossip-pta-ploy",
+          "say": {
+            "th": "เมื่อกี้ยังอ้างกับผู้ปกครองว่า \"{lie}\" แต่หนวดดินสอเขียนคิ้วเริ่มละลายแล้วนะคุณอา!",
+            "en": "Earlier you boasted \"{lie}\", yet your eyebrow-pencil moustache is melting fast!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงแขนเสื้อ) พี่... ผมต้องไปทิ้งขยะแป๊บนึง",
+            "en": "(pulls at your sleeve) I just... have to throw something away."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวตูเดินเร็วไปทางถังขยะหลังตึก มีกระดาษโผล่จากเสื้อ อีกฝั่งมีเสียงนกหวีดเรียกนักวิ่ง",
+          "en": "Khaotu hurries off to the bins behind the school, with paper sticking out of his shirt. On the other side a whistle calls the runners."
+        },
+        "options": [
+          {
+            "id": "follow-tu",
+            "label": {
+              "th": "(ตามเขาไปหลังตึก)",
+              "en": "(Follow him behind the school)"
+            },
+            "next": "bins",
+            "reply": {
+              "say": {
+                "th": "อ้าว! ...สมุดฉันจดว่าหนีนะคะ!",
+                "en": "Oh! ...I’m putting that down as running away!"
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "race-him",
+            "label": {
+              "th": "ข้าวตู! มานี่ เรามีแข่ง ขยะไว้ทีหลัง",
+              "en": "Khaotu! Come here, we’ve got a race. The bin can wait"
+            },
+            "next": "race",
+            "reply": {
+              "say": {
+                "th": "...วิ่ง ในสูทเนี่ยนะ",
+                "en": "...You’re going to run? In that suit?"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "race-ploy",
+            "label": {
+              "th": "คุณแม่ไม่ลงแข่งด้วยเหรอ",
+              "en": "Aren’t you running too?"
+            },
+            "next": "race",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มค้าง) ...คู่ดิฉันติดประชุมค่ะ ติดทุกปี",
+                "en": "(the smile sticks) ...My husband’s in a meeting. He is every year."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ploy-form",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "ใบลงทะเบียนของน้องพลอย",
+            "en": "Ploy’s form"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายเซ็นแม่ กับลายเซ็นพ่อ หมึกเดียวกัน มือเดียวกัน เอียงเท่ากันเป๊ะ",
+            "en": "Mother’s signature, father’s signature. The same ink, the same hand, leaning at exactly the same angle"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "bins",
+      "name": {
+        "th": "หลังตึก",
+        "en": "Behind the school"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือไม้กวาดขวางประตูหลังห้อง) เดี๋ยว! ...ไอ้คนปีนรั้ว! รุ่นนั้น! ใส่หนวดมาทำไม!",
+            "en": "(blocks the back door with his broom) Stop! ...The one who climbed the fence! What’s the moustache for?"
+          },
+          "who": "janitor-somphong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "janitor-somphong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำคนผิดแล้วลุง ฉันอายุสี่สิบ",
+            "en": "You’ve got the wrong person. I’m forty."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอยรองเท้าเอ็งยังอยู่บนกำแพงตึกสอง ลุงทาสีเว้นไว้ให้",
+            "en": "Your footprint’s still on the wall of block two. I paint round it."
+          },
+          "who": "janitor-somphong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดกระดาษแน่น) อย่าอ่านนะ ...ถ้าครูไม่มีมัน เขาก็ไม่มีหลักฐาน",
+            "en": "(hugging the paper) Don’t read it. ...If she hasn’t got it, she can’t prove anything."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กระดาษยับมาก มุมหนึ่งมีเลขศูนย์วงแดง",
+          "en": "The paper is badly crumpled. In one corner is a nought, ringed in red."
+        },
+        "options": [
+          {
+            "id": "dont-read",
+            "label": {
+              "th": "ไม่อ่าน เก็บไว้เถอะ แต่อย่าทิ้ง",
+              "en": "I won’t read it. Keep it. But don’t throw it away"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "...จริงนะ (พับอย่างดี ใส่กระเป๋าสูทพ่อ)",
+                "en": "...Promise? (folds it carefully, and puts it in the pocket of Dad’s suit)"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "zero-club",
+            "label": {
+              "th": "ได้ศูนย์เหรอ ฉันเคยได้ครึ่งคะแนน แพ้แกอีก",
+              "en": "Nought? I once got a half. You’ve beaten me"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "จริง ลุงเป็นคนเก็บกระดาษนั่นมาจากชักโครก",
+                "en": "True. I was the one who fished it out of the toilet."
+              },
+              "who": "janitor-somphong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "prove-what",
+            "label": {
+              "th": "หลักฐานอะไร",
+              "en": "Prove what?"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "...ว่าไม่มีใครอยู่บ้านไง นอกจากพี่",
+                "en": "...That there’s nobody at home. Except you."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "race",
+      "name": {
+        "th": "วิ่งสามขา",
+        "en": "The three-legged race"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคู่พร้อมนะคะ! ...คุณอาอายุสี่สิบ ระวังหลังด้วยค่ะ!",
+            "en": "Are we all ready? ...Mind your back, dear, at forty!"
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "action",
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "gossip-pta-ploy",
+                "spot": "back-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "whistle",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "gossip-pta-ploy",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ซ้าย! ขวา! ซ้าย! ...พี่วิ่งดีไปแล้ว! แก่หน่อย!",
+            "en": "Left! Right! Left! ...You’re running too well! Be OLDER!"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กางเกงพ่อหลุดไปอยู่ที่เข่า คุณอาวัยสี่สิบเข้าเส้นชัยที่หนึ่งแบบหน้าคว่ำ หนวดครึ่งหนึ่งติดอยู่บนหญ้า",
+            "en": "Dad’s trousers come down to your knees. The forty-year-old crosses the line first, face down. Half of the moustache stays on the grass."
+          },
+          "stage": {
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "crash"
+              },
+              {
+                "id": "applause",
+                "at": 0.5
+              }
+            ],
+            "music": "triumph",
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่ที่เส้นชัย ยื่นทิชชู่ให้) ...คุณอาฟอร์มดีเหมือนเดิมเลยค่ะ",
+            "en": "(at the finishing line, with a tissue) ...Still in very good form, I see."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูมุกพูดว่า \"เหมือนเดิม\" แล้วเดินไปจดเวลา",
+          "en": "“Still”, she said. Then she goes off to write down your time."
+        },
+        "options": [
+          {
+            "id": "still-what",
+            "label": {
+              "th": "\"เหมือนเดิม\" แปลว่าอะไร",
+              "en": "What do you mean, “still”?"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "แปลว่าเหมือนเดิมค่ะ เป็นคำกริยาวิเศษณ์",
+                "en": "It’s an adverb. Look it up."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "first-place",
+            "label": {
+              "th": "ข้าวตู! ที่หนึ่ง! สีเขียวที่หนึ่ง!",
+              "en": "Khaotu! First! Green came first!"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "(กอดแน่นมาก ไม่พูดอะไร) ...",
+                "en": "(hugs you very hard, and says nothing) ..."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "back-now",
+            "label": {
+              "th": "(นึกได้) โอ๊ย หลัง",
+              "en": "(Remember) Ooh, my back"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "ช้าไปสามสิบวินาทีค่ะ ...จดแล้ว",
+                "en": "Thirty seconds late with that. ...I’ve made a note."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-print",
+          "asset": "prop.footprints",
+          "name": {
+            "th": "รอยรองเท้าบนกำแพง",
+            "en": "A footprint on the wall"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เบอร์เดียวกับเท้าคุณเป๊ะ รอบๆ ทาสีใหม่ทุกปี เว้นไว้เป็นรูปรองเท้า มีคนเขียนดินสอว่า \"ม.6/2 ปีนไปซื้อหมูปิ้งให้มุก\"",
+            "en": "Exactly your size. The wall is repainted every year, and somebody goes round it. In pencil: “6/2. Went over to buy Muk grilled pork”"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "เก้าอี้ว่างข้างๆ",
+        "en": "The empty chair beside her"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเกือบว่างแล้ว คุณแม่น้องพลอยนั่งอยู่คนเดียว วางกระเป๋าไว้บนเก้าอี้ข้างๆ เหมือนจองไว้ให้ใคร",
+            "en": "The room is almost empty. Ploy’s mum is sitting by herself. She has put her handbag on the next chair, as if she were keeping it for someone."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "gossip-pta-ploy",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่เงยหน้า) คุณไม่ได้อายุสี่สิบค่ะ คนอายุสี่สิบไม่ลุกเร็วแบบนั้น คนอายุสี่สิบไม่ลุกค่ะ",
+            "en": "(not looking up) You aren’t forty. Forty-year-olds don’t get up that fast. Forty-year-olds don’t get up."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันมีสมุดเล่มนี้ไว้ เพราะถ้าดิฉันถามก่อน ก็ไม่มีใครถามดิฉัน",
+            "en": "I keep this notebook because, if I ask first, nobody asks me."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เจ็ดปีแล้ว น้องพลอยเลิกถามว่าพ่อจะมาไหม ตั้งแต่ ป.2",
+            "en": "...Seven years. Ploy stopped asking if her dad was coming when she was eight."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอปิดสมุด หน้ากระดาษที่มีชื่อข้าวตูยังไม่ได้เขียนอะไรเลย",
+          "en": "She shuts the notebook. The page with Khaotu’s name on it is still blank."
+        },
+        "options": [
+          {
+            "id": "move-bag",
+            "label": {
+              "th": "(ยกกระเป๋าเธอออก แล้วนั่งลงข้างๆ)",
+              "en": "(Move her bag, and sit down beside her)"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "...เก้าอี้มันเล็กไปนะคะ",
+                "en": "...These chairs are too small, you know."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1,
+              "muk": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "trade-secret",
+            "label": {
+              "th": "คุณเก็บเรื่องฉัน ฉันเก็บเรื่องคุณ",
+              "en": "You keep mine, I’ll keep yours"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "(ฉีกหน้าว่างออก ยื่นให้คุณ) ...ไม่มีอะไรให้เก็บค่ะ",
+                "en": "(tears out the blank page, and gives it to you) ...There’s nothing to keep."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "next-race",
+            "label": {
+              "th": "ปีหน้าวิ่งสามขาทีมฉันไหม ขาดคนตะโกนซ้ายขวา",
+              "en": "Be on our team next year. We need somebody to shout left and right"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "ดิฉันตะโกนเก่งมากค่ะ",
+                "en": "I am an excellent shouter."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-pta-ploy",
+          "believed": {
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "...คุณเป็นผู้ปกครองที่แปลกที่สุดในรอบเจ็ดปีค่ะ",
+                "en": "...You’re the oddest guardian I’ve met in seven years."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1,
+              "home": 1
+            }
+          },
+          "doubted": {
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องพูดก็ได้ค่ะ นั่งเฉยๆ ก็ดีแล้ว",
+                "en": "You needn’t say anything. Sitting is quite enough."
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "office",
+      "name": {
+        "th": "ห้องพักครู",
+        "en": "The teachers’ office"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "เชิญนั่งค่ะ เก้าอี้ตัวนี้ขนาดปกติ",
+            "en": "Do sit down. This chair is the normal size."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปากกาเขียนคิ้วเลอะถึงหูแล้ว เธอนี่นะ ...ม.6 ก็ปลอมลายเซ็นพ่อ สะกดผิดเหมือนกันเลย",
+            "en": "The moustache has got as far as your ear. You never change, do you? ...At school you forged your father’s signature. With the same spelling mistake."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...รู้ตั้งแต่ตอนไหน",
+            "en": "...When did you know?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่เห็นตัว ร เรือ ในสมุดรับส่ง สองปีที่แล้ว",
+            "en": "Since I saw that R in the signing-in book. Two years ago."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "romantic",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูมุกเลื่อนกล่องทิชชู่มาให้ ยังไม่พูดเรื่องข้าวตู เธอรอให้คุณพูดก่อน",
+          "en": "Muk pushes the tissues across to you. She does not mention Khaotu. She is waiting for you to begin."
+        },
+        "options": [
+          {
+            "id": "dont-send",
+            "label": {
+              "th": "อย่าส่งเขาไปที่อื่นเลยนะ ฉันดูแลเขาได้",
+              "en": "Please don’t send him away. I can look after him"
+            },
+            "next": "essay",
+            "reply": {
+              "say": {
+                "th": "(ขมวดคิ้ว) ส่ง? ...ใครบอกว่าฉันจะส่งเขาไปไหน",
+                "en": "(frowns) Send him? ...Who said anything about sending him anywhere?"
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "still-forty",
+            "label": {
+              "th": "(ไอ) ฉันเป็นคุณอาจริงๆ หลังก็ปวดจริง",
+              "en": "(Cough) I really am forty. And my back really does hurt"
+            },
+            "next": "essay",
+            "reply": {
+              "say": {
+                "th": "ปวดเพราะแบกเด็กขึ้นหลังวิ่งรอบสนามเมื่อวันอังคารค่ะ ฉันเห็นจากหน้าต่าง",
+                "en": "That’s from running round the field on Tuesday with a child on your back. I saw you from the window."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "seven-errors",
+            "label": {
+              "th": "จดหมายฉบับนั้น ...ผิดเจ็ดที่จริงเหรอ",
+              "en": "That letter... were there really seven mistakes?"
+            },
+            "next": "essay",
+            "reply": {
+              "say": {
+                "th": "...หกค่ะ ที่เจ็ดฉันวงเพราะอยากคุยต่อ",
+                "en": "...Six. I ringed the seventh because I wanted to go on talking."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "teacher-muk",
+          "believed": {
+            "next": "essay",
+            "reply": {
+              "say": {
+                "th": "...เธอรู้ไหม ไม่มีผู้ปกครองคนไหนเหงื่อออกเพื่อลูกขนาดนี้",
+                "en": "...Do you know, I’ve never seen a parent sweat this much for a child."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 2
+            }
+          },
+          "doubted": {
+            "next": "essay",
+            "reply": {
+              "say": {
+                "th": "ข้อนี้ผิดค่ะ (วงแดงในอากาศ) ...แต่ให้คะแนนความพยายาม",
+                "en": "Wrong. (rings it in the air, in red) ...But I give marks for effort."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "comb",
+          "asset": "prop.comb-hair",
+          "name": {
+            "th": "หวีในลิ้นชักครูมุก",
+            "en": "A comb in Muk’s drawer"
+          },
+          "x": 78,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หวีพลาสติกสีเขียว ของแถมจากร้านหมูปิ้งหน้าโรงเรียน ร้านปิดไปหลายปีแล้ว",
+            "en": "A green plastic comb, a free gift from the grilled-pork stall by the school gate. The stall closed years ago"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "essay",
+      "name": {
+        "th": "หัวข้อ พ่อแม่ของฉัน",
+        "en": "Subject: My Parents"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันให้ศูนย์ เพราะไม่ตรงหัวข้อ ...แต่ฉันถ่ายสำเนาไว้ อ่านมันทุกวันศุกร์",
+            "en": "I gave it nought. It didn’t answer the question. ...But I kept a copy. I read it every Friday."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่าน) \"ตอนเช้าไข่เจียวจะไหม้ข้างหนึ่ง คนทอดกินข้างที่ไหม้ บอกว่าชอบ\"",
+            "en": "(reads) “In the morning the omelette is burnt on one side. The person who made it eats the burnt side, and says it’s the best bit.”"
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ตอนผมเป็นไข้ คนนี้อ่านนิทานผิดหน้า เพราะร้องไห้ แล้วบอกว่าฝุ่นเข้าตา\"",
+            "en": "“When I had a fever this person read me the wrong page, because of crying, and said it was dust.”"
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ครูบอกให้เขียนถึงพ่อแม่ ผมมีคนเดียว ผมเลยเขียนคนนี้\"",
+            "en": "“Teacher said to write about our parents. I’ve got one person. So I wrote about them.”"
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูมุกวางกระดาษลง ใช้ปากกาแดงกดไว้ไม่ให้ปลิว ทั้งที่ไม่มีลม",
+          "en": "Muk puts down the paper, and lays the red pen on it so that it won’t blow away. There is no wind."
+        },
+        "options": [
+          {
+            "id": "burnt-side",
+            "label": {
+              "th": "...ฉันไม่ได้ชอบข้างที่ไหม้",
+              "en": "...I don’t like the burnt side"
+            },
+            "next": "found-out",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ เช็ดตา) ...เขารู้ บรรทัดสุดท้ายเขียนไว้",
+                "en": "(laughs, and wipes her eyes) ...He knows. It’s in the last line."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dust",
+            "label": {
+              "th": "ฝุ่น ...ห้องนี้ฝุ่นเยอะมาก",
+              "en": "Dust. ...There’s a lot of dust in here"
+            },
+            "next": "found-out",
+            "reply": {
+              "say": {
+                "th": "...เยอะมากค่ะ (หยิบทิชชู่เองด้วย)",
+                "en": "...A great deal. (takes a tissue herself)"
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-me",
+            "label": {
+              "th": "เธอนัดคืนนี้ ...เพราะอันนี้เหรอ",
+              "en": "You called this meeting... because of this?"
+            },
+            "next": "found-out",
+            "reply": {
+              "say": {
+                "th": "ฉันเขียนว่า \"ผู้ที่ดูแล\" ขีดเส้นใต้สองเส้น ...เธอไม่เคยอ่านโจทย์เลยนะ",
+                "en": "I wrote “the person who looks after him”. Underlined twice. ...You never did read the question."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "found-out",
+      "name": {
+        "th": "หน้าประตู",
+        "en": "At the door"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูแง้มอยู่ ข้าวตูยืนกอดกระเป๋านักเรียน ข้างในมีเสื้อผ้า แปรงสีฟัน กับไข่สองฟอง",
+            "en": "The door is ajar. Khaotu is standing there hugging his school bag. In it are clothes, a toothbrush, and two eggs."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "centre"
+              },
+              {
+                "who": "teacher-muk",
+                "spot": "back-right"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเก็บของแล้วครับ ...ถ้าต้องไปอยู่ระยอง ขอไปวันเสาร์ได้ไหม วันศุกร์พี่เขาหุงข้าวไม่เป็น",
+            "en": "I’ve packed. ...If I have to go to Rayong, can it be Saturday? There’s no one to do the rice on Fridays. It always comes out as soup."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเปลี่ยน) ...ข้าวตู ใครบอกหนูแบบนี้คะ",
+            "en": "(her voice changes) ...Khaotu. Who told you that?"
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครบอกครับ ...ผมคิดเอง ตั้งแต่ ม.1",
+            "en": "Nobody. ...I worked it out myself. Two years ago."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขากลัวมาสองปี และไม่เคยบอกคุณเลยสักวัน",
+          "en": "He has been afraid for two years, and has not told you once."
+        },
+        "options": [
+          {
+            "id": "unpack-eggs",
+            "label": {
+              "th": "(หยิบไข่สองฟองออกมาจากกระเป๋า) อันนี้ต้องอยู่ที่บ้าน",
+              "en": "(Take the two eggs out of his bag) These live at home"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "...แล้วผมล่ะ",
+                "en": "...And me?"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "friday-rice",
+            "label": {
+              "th": "ข้าววันศุกร์มันไม่แฉะ มันคือโจ๊ก",
+              "en": "Friday’s rice isn’t soggy. It’s porridge"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(สะอื้นแล้วหลุดขำ) ...มันแฉะ",
+                "en": "(a sob that turns into a laugh) ...It’s soggy."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "should-have-said",
+            "label": {
+              "th": "ทำไมไม่บอกฉัน",
+              "en": "Why didn’t you tell me?"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "ก็พี่เหนื่อยอยู่แล้ว",
+                "en": "You were tired enough already."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ally-khaotu",
+          "believed": {
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(เอาหน้าซุกสูทพ่อ) ...สูทนี้กลิ่นเหมือนพี่แล้ว",
+                "en": "(his face in Dad’s suit) ...This smells of you now."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 3
+            }
+          },
+          "doubted": {
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "...ครับ (ยังไม่วางกระเป๋า)",
+                "en": "...All right. (He hasn’t put the bag down.)"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "ช่องผู้ปกครอง",
+        "en": "The box marked “Parent”"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่วงสุดท้ายของคืนนี้ค่ะ ตัวแทนผู้ปกครองขึ้นมารับเรียงความของลูก แล้วเซ็นชื่อ",
+            "en": "Last item tonight. Would each parent please come up, collect the essay, and sign for it."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-pta-ploy",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนขึ้น เสียงดัง) ข้าวตูค่ะ! ...ดิฉันอยากฟังคนแรก",
+            "en": "(stands up; loudly) Khaotu’s first! ...I’d like to hear that one."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเซ็นชื่อมีช่องเดียว \"บิดา / มารดา\" ข้าวตูมองจากแถวหลัง ยังสะพายกระเป๋าอยู่",
+            "en": "There is one box on the form: “Father / Mother”. Khaotu is watching from the back row. He still has his bag on."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [],
+            "music": "quiet",
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบาๆ ให้คุณได้ยินคนเดียว) อ่านโจทย์ดีๆ นะ",
+            "en": "(softly, for you alone) Read the question carefully."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาแดงอยู่ในมือคุณ ผู้ปกครองสามสิบคนมองหนวดครึ่งข้าง",
+          "en": "The red pen is in your hand. Thirty parents are looking at half a moustache."
+        },
+        "options": [
+          {
+            "id": "own-name",
+            "label": {
+              "th": "(เช็ดหนวดออก) ฉันอายุยี่สิบหก เขาเขียนถึงฉัน",
+              "en": "(Wipe off the moustache) I’m twenty-six. He wrote about me"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืนบนเก้าอี้) นั่นแหละครับ! คนนั้นแหละ!",
+                "en": "(stands up on his chair) That’s the one! That one there!"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "forty-forever",
+            "label": {
+              "th": "(เติมหนวดด้วยปากกาแดง) คุณอาของข้าวตู มารับ",
+              "en": "(Draw the moustache back on, in red) Khaotu’s forty-year-old, reporting"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ดิฉันรับรองค่ะ! รู้จักกันมานาน! ญาติทางเฉียง!",
+                "en": "I can vouch for that! We go back years! Diagonally!"
+              },
+              "who": "gossip-pta-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "muk": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sign-with-print",
+            "label": {
+              "th": "มุก ...ขอช่องใหม่ช่องหนึ่ง เขียนว่า \"คนทอดไข่\"",
+              "en": "Muk... could you draw another box? “Makes the omelettes”"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "(ขีดฆ่า \"บิดา / มารดา\" ต่อหน้าทุกคน) ...ฉันรอคนขอมาสามปีแล้วค่ะ",
+                "en": "(crosses out “Father / Mother” in front of everybody) ...I’ve waited three years for somebody to ask."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "home",
+                  "min": 7
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "leave-blank",
+            "label": {
+              "th": "(เว้นว่างไว้ แล้วรับกระดาษเงียบๆ)",
+              "en": "(Leave it blank, and quietly take the paper)"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ช่องว่างช่องเดียวในใบ ครูมุกมองอยู่นาน แล้วปิดแฟ้ม",
+                "en": "It is the only empty box on the form. Muk looks at it for a long time, and closes the folder."
+              }
+            },
+            "change": {
+              "home": -1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "queue",
+      "name": {
+        "th": "แถวเซ็นชื่อ",
+        "en": "The queue"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "เงียบอยู่สามวินาที แล้วเก้าอี้เล็กสามสิบตัวก็ครูดพื้นพร้อมกัน ทุกคนลุกมาต่อแถวหลังคุณ",
+            "en": "For three seconds nobody speaks. Then thirty small chairs scrape back at once. They all come and queue up behind you."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-pta-ploy",
+                "spot": "centre"
+              },
+              {
+                "who": "teacher-muk",
+                "spot": "right"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เซ็นชื่อครั้งเดียว ลายมือเดียว) ...ปีนี้ดิฉันเซ็นแค่ของตัวเองค่ะ",
+            "en": "(signs once, in one handwriting) ...I’ll sign just for myself this year."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันไปหาแถวหลัง) แถวตรงหน่อยค่ะ! ซ้าย! ขวา!",
+            "en": "(to the queue) Straighten up, please! Left! Right!"
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมึกแดงหมดด้ามค่ะ ...ครั้งแรกที่ไม่ได้หมดเพราะคำผิด",
+            "en": "The red ink’s run out. ...For once it wasn’t the spelling."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gate"
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "หน้าห้อง",
+        "en": "Outside the classroom"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเดินออกมาก่อนใคร ข้าวตูตามมาห่างๆ สามก้าว เท่ากับตอนที่เขากลัวจะถูกดุ",
+            "en": "You are the first to leave. Khaotu follows three steps behind, as he does when he thinks he’s in trouble."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "back-left"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อกี้พี่เล่นเก่งมากเลย ...ไม่มีใครจับได้",
+            "en": "You were really good in there. ...Nobody caught us."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ดีแล้วไม่ใช่เหรอ",
+            "en": "That’s good, isn’t it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครับ ดี (จัดเนกไทลูกเสือให้คุณ แน่นขึ้นอีกหนึ่งเงื่อน)",
+            "en": "...Yes. It’s good. (straightens your scout-knot tie, and adds another knot)"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "gate"
+      }
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "รั้วโรงเรียน",
+        "en": "The school fence"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูล็อกแล้ว! ...ลุงลืมกุญแจ ปีนเอาละกัน เอ็งรู้ทางอยู่แล้ว",
+            "en": "Gate’s locked! ...Forgot my keys. You’ll have to climb. You know the way."
+          },
+          "who": "janitor-somphong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "janitor-somphong",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอดรองเท้าส้นสูง) ฉันไม่เคยปีนเลยนะ ตอนนั้นได้แต่รอหมูปิ้งอยู่ฝั่งนี้",
+            "en": "(takes off her heels) I never did climb it, you know. I only ever stood on this side and waited for my grilled pork."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-muk",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อยู่บนรั้วแล้ว) เร็วๆ คุณครู! คุณอา! เอ๊ย! ...คน!",
+            "en": "(already on top) Come on, Miss! Come on, ancient relative! I mean... YOU!"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-khaotu",
+                "spot": "back"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "gap": "quick",
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบาลง) ...ผมเรียกว่าอะไรดี ตอนอยู่ที่โรงเรียน",
+            "en": "(more quietly) ...What should I call you? When we’re at school?"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังสะพายกระเป๋าอยู่ ในมือมีเรียงความหนึ่งแผ่น ยับมาก",
+          "en": "He still has his bag on. In his hand is a very crumpled essay."
+        },
+        "options": [
+          {
+            "id": "just-name",
+            "label": {
+              "th": "เรียกเหมือนที่บ้าน",
+              "en": "The same as at home"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "\"เฮ้ย\" เหรอ",
+                "en": "“Oi”?"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "last-line",
+            "label": {
+              "th": "บรรทัดสุดท้ายเขียนว่าอะไร",
+              "en": "What does the last line say?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...อ่านเองดิ (โยนลงมาให้ แล้วกระโดดหนีไปอีกฝั่ง)",
+                "en": "...Read it yourself. (throws it down to you, and jumps off the other side)"
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "change": {
+              "home": 1
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["dont-read"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pork",
+            "label": {
+              "th": "มุก ...หมูปิ้งไหม ฝั่งโน้นเปิดร้านใหม่แล้ว",
+              "en": "Muk... grilled pork? There’s a new stall on the other side"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ไม้เดียวนะ ฉันยังต้องตรวจการบ้าน",
+                "en": "...One stick. I’ve still got marking to do."
+              },
+              "who": "teacher-muk",
+              "pose": "neutral"
+            },
+            "change": {
+              "muk": 1
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["old-print"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "back-forty",
+            "label": {
+              "th": "ที่โรงเรียนฉันอายุสี่สิบ ที่บ้านยี่สิบหก",
+              "en": "Forty at school. Twenty-six at home"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "งั้นวันเกิดพี่ต้องเป่าเทียนหกสิบหกเล่ม",
+                "en": "That’s sixty-six candles, then."
+              },
+              "who": "ally-khaotu",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "teacher-muk",
+    "backdrop": "backdrop.classroom-r301"
+  },
+  "endings": [
+    {
+      "id": "seventh-mistake",
+      "title": {
+        "th": "คำผิดที่เจ็ด",
+        "en": "The Seventh Mistake"
+      },
+      "text": {
+        "th": "ร้านหมูปิ้งใหม่มีเก้าอี้เด็กสามตัว มุกหยิบจดหมายฉบับเก่าออกจากกระเป๋า วงแดงวงที่เจ็ดล้อมคำว่า \"ชอบ\" ซึ่งสะกดถูก เธอยื่นปากกาให้คุณ แล้วบอกว่า \"ส่งใหม่ได้ ครูให้แก้ตัวหนึ่งครั้ง\"",
+        "en": "The new pork stall has three chairs, all made for children. Muk takes the old letter from her bag. The seventh red ring is round the word “like”, which is spelt correctly. She hands you the pen. “You may resubmit,” she says. “Once.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(เคี้ยวอยู่) ผมไม่ได้ฟังนะ ...เขียน \"ชอบ\" ไม้เอกหรือเปล่าครับ",
+            "en": "(with his mouth full) I’m not listening. ...How do you spell “like”?"
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pork"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "omelette-box",
+      "title": {
+        "th": "ช่องคนทอดไข่",
+        "en": "The Omelette Box"
+      },
+      "text": {
+        "th": "เทอมถัดมา ใบของโรงเรียนมีสองช่อง ช่องเก่า กับช่องว่างหนึ่งช่องให้เด็กเขียนเอง มีคนเขียนว่ายาย มีคนเขียนว่าพี่วินหน้าปากซอย น้องพลอยเขียนว่า \"แม่ (คนเดียวก็พอ)\" คุณแม่น้องพลอยถ่ายเอกสารไว้สามสิบชุด",
+        "en": "Next term the school form has two boxes: the old one, and an empty one for the child to fill in. Somebody writes “Gran”. Somebody writes “the motorbike man on our corner”. Ploy writes “Mum. One is enough.” Her mother makes thirty photocopies."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปิดสมุด) ...เป็นญาติทางไหนไม่ต้องบอกแล้วค่ะ",
+            "en": "(closes the notebook) ...You needn’t tell me how you’re related."
+          },
+          "who": "gossip-pta-ploy",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["sign-with-print"]
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "ten-of-ten",
+      "title": {
+        "th": "เปลี่ยนหัวข้อ",
+        "en": "A Change of Subject"
+      },
+      "text": {
+        "th": "ครูมุกขีดฆ่าหัวข้อ \"พ่อแม่ของฉัน\" เขียนใหม่ว่า \"บ้านของฉัน\" แล้วแก้ศูนย์เป็นสิบ พ่อกับแม่ได้อ่านทางวิดีโอคอล ปลายสายเงียบไปนาน แล้วตั๋วเครื่องบินก็เลื่อนมาเร็วขึ้นหกเดือน",
+        "en": "Muk crosses out “My Parents”, writes “My Home”, and turns the nought into a ten. Mum and Dad hear it read over a video call. There is a long silence at the other end, and then a flight is moved forward by six months."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เฮ้ย! ...ไข่ไหม้! ...เหลือข้างที่ไหม้ไว้ให้ผมนะ",
+            "en": "Oi! ...The eggs are burning! ...Leave me the burnt side."
+          },
+          "who": "ally-khaotu",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["own-name"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "forty-for-good",
+      "title": {
+        "th": "คุณอาดีเด่นแห่งปี",
+        "en": "Relative of the Year"
+      },
+      "text": {
+        "th": "ไม่มีใครกล้าถามอีก คุณได้รับเลือกเป็นรองประธานผู้ปกครอง ต้องเขียนหนวดทุกวันพุธ และปวดหลังจริงแล้วเพราะเก้าอี้ โล่ \"คุณอาดีเด่น\" ตั้งอยู่ข้างทีวี สะกดชื่อผิด วงแดงไว้เรียบร้อย",
+        "en": "Nobody dares to ask again. You are elected vice-chair of the parents, which means drawing on a moustache every Wednesday. Your back really does hurt now, from the chairs. The “Relative of the Year” shield stands by the television. Your name is spelt wrong, and ringed in red."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "พุธนี้หนวดข้างขวาสูงกว่านะคะ ...คุณอา",
+            "en": "Your right side’s higher this week. ...At your age."
+          },
+          "who": "teacher-muk",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["forty-forever"]
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "empty-box",
+      "title": {
+        "th": "ช่องว่าง",
+        "en": "The Empty Box"
+      },
+      "text": {
+        "th": "ไม่มีใครส่งใครไปไหน แต่ข้าวตูยังไม่ยอมรื้อกระเป๋า มันอยู่ใต้เตียงเขาทั้งเทอม คืนหนึ่งคุณเปิดดู เสื้อผ้าเล็กไปแล้ว แปรงสีฟันแห้ง มีกระดาษแผ่นหนึ่งเขียนว่า \"ถ้าได้อยู่ต่อ จะบอกเอง\"",
+        "en": "Nobody is sent anywhere. But Khaotu does not unpack his bag. It stays under his bed all term. One night you look inside. The clothes have got too small, the toothbrush is dry, and there is a slip of paper: “If I can stay, I’ll say.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(วางไข่สองฟองไว้บนกระเป๋า)",
+            "en": "(Puts two eggs on top of the bag.)"
+          },
+          "who": "you",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "คุณอา",
+        "en": "relative"
+      },
+      {
+        "th": "เนกไท",
+        "en": "tie"
+      },
+      {
+        "th": "เรียงความ",
+        "en": "essay"
+      },
+      {
+        "th": "กีฬาสี",
+        "en": "sports day"
+      },
+      {
+        "th": "เกรดหนึ่ง",
+        "en": "maths"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ปลอมตัว",
+        "en": "disguise"
+      },
+      {
+        "th": "หนวดปลอม",
+        "en": "fake moustache"
+      },
+      {
+        "th": "แฟนเก่า",
+        "en": "my ex"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "seventh-mistake": {
+      "th": "กำแพงโรงเรียนจำได้ว่าใครปีนไปซื้ออะไรให้ใคร",
+      "en": "The school wall remembers who climbed over, and for whom"
+    },
+    "omelette-box": {
+      "th": "ให้ข้าวตูกล้าพูด แล้วขอช่องใหม่",
+      "en": "Help Khaotu to speak, and then ask for a new box"
+    },
+    "ten-of-ten": {
+      "th": "โจทย์ผิดได้ คำตอบไม่จำเป็นต้องผิดตาม",
+      "en": "The question can be wrong and the answer right"
+    },
+    "forty-for-good": {
+      "th": "บางบทเล่นดีเกินไป จนไม่มีใครให้เลิก",
+      "en": "Play a part too well, and they won’t let you stop"
+    },
+    "empty-box": {
+      "th": "เขาดูอยู่ว่าคุณจะเขียนอะไรลงในช่องนั้น",
+      "en": "He was watching to see what you’d put in the box"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-graduation-gown-mixup",
+    "line": {
+      "th": "ในกระเป๋าสูทพ่อมีใบรับชุดครุย ชื่อบนใบเป็นชื่อคุณ แต่ชุดที่ร้านส่งมา ไม่ใช่ของคุณ",
+      "en": "In the pocket of Dad’s suit is a receipt for a graduation gown. The name on it is yours. The gown they sent isn’t"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-khaotu",
+      "ask": {
+        "th": "ก่อนเข้าห้องประชุมผู้ปกครอง ถ้าครูมุกถามว่าทำไมคุณอาดูหน้าเด็กจังจะตอบว่าไง",
+        "en": "Before parent night—what if Teacher Muk asks why Uncle looks so young?"
+      },
+      "ideas": [
+        {
+          "th": "ทาครีมกันแดดทุกวันตั้งแต่ประถม",
+          "en": "daily sunscreen since primary school"
+        },
+        {
+          "th": "ดื่มน้ำวันละแปดแก้วและนอนเร็ว",
+          "en": "eight glasses of water and early bedtimes"
+        },
+        {
+          "th": "พันธุกรรมบ้านนี้หน้าเด็กทั้งตระกูล",
+          "en": "youthful genes run in the whole family"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

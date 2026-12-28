@@ -1,0 +1,3382 @@
+{
+  "title": {
+    "th": "ลูกค้าตีสองจ่ายเงินเป็นใบตอง",
+    "en": "The 2 AM Customer Who Paid in Leaves"
+  },
+  "tagline": {
+    "th": "ไส้กรอกหาย 30 ไม้ ในลิ้นชักมีใบตอง 30 ใบ",
+    "en": "Thirty sausages gone. Thirty banana leaves in the till"
+  },
+  "synopsis": {
+    "th": "คุณเฝ้าร้านสะดวกซื้อกะดึก ผู้จัดการเขตเปิดลิ้นชักแล้วเจอใบตองแห้งสามสิบใบ ใบเสร็จยาวหนึ่งม้วนบอกว่า ลูกค้าคนเดิมมาทุกคืนตอน 02:17 และคืนนี้ก็ใกล้จะถึงเวลาแล้ว",
+    "en": "You work nights in a convenience store. The area manager opens the till and finds thirty dry banana leaves. The till roll says the same customer comes every night at 2:17. And it is nearly 2:17."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "manager-krit",
+      "name": {
+        "th": "คุณกฤต ผู้จัดการเขต",
+        "en": "Krit, Area Manager"
+      },
+      "portrait": "character.shark-vc",
+      "about": {
+        "th": "พูดเป็นเปอร์เซ็นต์ จำรหัสสินค้าได้ทั้งร้าน ไม่เงยหน้าจากแท็บเล็ต กลัวความมืดแต่เรียกมันว่า \"แสงไม่ถึงมาตรฐาน\"",
+        "en": "Talks in percentages, knows every product code, never looks up from his tablet. Afraid of the dark, which he calls “substandard lighting”"
+      },
+      "secret": {
+        "th": "หักไส้กรอกครึ่งหนึ่งห่อทิชชูเก็บไว้ทุกครั้ง ไม่รู้ว่าเก็บไว้ให้ใคร",
+        "en": "Always breaks a sausage in two and wraps up half. Has no idea who he is saving it for"
+      }
+    },
+    {
+      "id": "ally-uncle-daeng",
+      "name": {
+        "th": "ลุงแดง วินปากซอย",
+        "en": "Uncle Daeng, Motorbike Taxi"
+      },
+      "portrait": "character.moto-rider",
+      "about": {
+        "th": "จอดปากซอยนี้มาสามสิบปี เห็นทุกอย่าง พูดคำเดียวถ้าคำเดียวพอ",
+        "en": "Has parked at this corner for thirty years. Sees everything, says one word if one will do"
+      },
+      "secret": {
+        "th": "เคยให้เด็กคนหนึ่งซ้อนท้ายไปโรงพยาบาลฟรี เมื่อยี่สิบแปดปีก่อน",
+        "en": "Twenty-eight years ago he took a small boy to the hospital and would not take the fare"
+      }
+    },
+    {
+      "id": "gossip-nong-fern",
+      "name": {
+        "th": "เฟิร์น กะบ่าย",
+        "en": "Fern from the Day Shift"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "อยากได้กะดึกของคุณเพราะได้เบี้ยเพิ่ม เล่าข่าวก่อนข่าวจะเกิด",
+        "en": "Wants your night shift for the extra pay. Reports the news before it has happened"
+      },
+      "secret": {
+        "th": "ลงขันค่าไส้กรอกให้คุณเงียบๆ ไปแล้วสามไม้",
+        "en": "Has quietly paid for three of the sausages, so that you would not be sacked"
+      }
+    },
+    {
+      "id": "customer-malai",
+      "name": {
+        "th": "ลูกค้าตีสอง",
+        "en": "The 2 AM Customer"
+      },
+      "portrait": "cast.case.medium.neutral",
+      "about": {
+        "th": "ดอกไม้ทัดผม สไบสีชมพู สุภาพ มาตรงเวลาทุกคืน ถามหาของที่เด็กชอบ",
+        "en": "Flowers in her hair, a bright shawl, beautiful manners. Always on time, always asking what a child would like"
+      },
+      "secret": {
+        "th": "ชื่อมาลัย เคยรำแก้บนที่ศาลท้ายซอย",
+        "en": "Her name is Malai. She used to dance at the shrine at the end of the alley"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "warm",
+      "label": {
+        "th": "ลูกค้าประจำไว้ใจ",
+        "en": "The regular trusts you"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อช่วยลูกค้า ลงเมื่อไล่กลับ",
+        "en": "Rises when you help the customer, falls when you send them home"
+      }
+    },
+    {
+      "id": "gossip",
+      "label": {
+        "th": "ข่าวลือทั้งซอย",
+        "en": "Talk of the alley"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้เรื่องผีเป็นเรื่องใหญ่",
+        "en": "Rises when you make the ghost a big story"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "till",
+      "name": {
+        "th": "หน้าลิ้นชักเก็บเงิน",
+        "en": "At the till"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ไส้กรอกชีส หนึ่ง สามสิบเก้าบาท... ไส้กรอกชีส หนึ่ง... ไส้กรอกชีส หนึ่ง...",
+            "en": "Cheese sausage, one, thirty-nine baht... Cheese sausage, one... Cheese sausage, one..."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-nong-fern",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "01:32 น.",
+              "en": "1:32 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเสร็จในมือเขายาวลงมาถึงพื้น เลี้ยวผ่านชั้นขนมปัง แล้วยังไม่จบ",
+            "en": "The till roll hangs from his hand to the floor, turns left at the bread, and is still going."
+          },
+          "stage": {
+            "music": "playful",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบคืน สามสิบไม้ เวลา 02:17 ทุกคืน เงินที่ควรมีหนึ่งพันหนึ่งร้อยเจ็ดสิบ เงินที่มี... (เปิดลิ้นชัก)",
+            "en": "Thirty nights, thirty sausages, always at 2:17. There should be one thousand one hundred and seventy baht. What there is... (opens the drawer)"
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "cash",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบตองแห้ง สามสิบใบ เรียงตามวันที่ มุมตรงกันเป๊ะ",
+            "en": "Banana leaves. Thirty, quite dry, in order of date, with the corners lined up."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "spot",
+                "power": "soft"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูไม่ได้ว่าอะไรนะคะ แต่พี่เขาอ้วนขึ้นสองโลค่ะ",
+            "en": "I’m not saying anything. I’m only saying somebody has put on two kilos."
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระบบไม่มีปุ่มรับชำระด้วยใบตองนะครับ ผมกดหาแล้ว",
+            "en": "There is no button for payment by leaf. I have looked."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังไม่เงยหน้าจากแท็บเล็ต แต่ปากกาพร้อมแล้ว",
+          "en": "He has not looked up from his tablet, but his pen is ready."
+        },
+        "options": [
+          {
+            "id": "regular",
+            "label": {
+              "th": "ลูกค้าประจำ ผู้หญิงใส่ชุดไทย สุภาพมาก ตอนจ่ายมันเป็นเหรียญจริงๆ",
+              "en": "A regular. A lady in Thai dress, lovely manners. They were coins when she paid"
+            },
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "ชุดไทย ตีสอง... ผมจะใส่ช่อง \"นักท่องเที่ยว\" ไว้ก่อน",
+                "en": "Thai dress, 2 AM... I’ll put her under “tourists” for now."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "green-money",
+            "label": {
+              "th": "ธนบัตรรักษ์โลก ย่อยสลายได้ร้อยเปอร์เซ็นต์",
+              "en": "It’s eco-friendly currency. A hundred per cent compostable"
+            },
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "...สำนักงานใหญ่จะชอบคำนี้มาก น่ากลัวตรงนี้แหละ",
+                "en": "...Head office would love that. That’s what frightens me."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fern-did-it",
+            "label": {
+              "th": "ถามเฟิร์นสิ กะบ่ายนับสต็อกครั้งสุดท้าย",
+              "en": "Ask Fern. The day shift does the stock count"
+            },
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "อ้าว! หนูอุตส่าห์... (หยุดพูดกะทันหัน) ...ไม่มีอะไรค่ะ",
+                "en": "Oi! And there I was, paying for... (stops dead) ...Nothing."
+              },
+              "who": "gossip-nong-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "manager-krit",
+          "believed": {
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้นสามสิบเจ็ดเปอร์เซ็นต์ครับ สูงสุดของเขตเดือนนี้",
+                "en": "I find that thirty-seven per cent convincing. It’s the best I’ve had all month."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            }
+          },
+          "doubted": {
+            "next": "night-one",
+            "reply": {
+              "say": {
+                "th": "ผมจดว่า \"เหนื่อย\" นะครับ มันสุภาพกว่าอีกคำ",
+                "en": "I’ve written “tired”. It is kinder than the other word."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "till-roll",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จยาวหนึ่งม้วน",
+            "en": "The till roll"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "คืน 1 ไส้กรอก / คืน 4 เพิ่มนมเย็น / คืน 9 ฝนตก เพิ่มเสื้อกันฝน / คืน 13 เพิ่มแผ่นลดไข้ / คืน 22 เพิ่มเทียนหนึ่งเล่ม / คืน 29 เพิ่มไฟฉายดวงเล็ก ทุกคืน 02:17",
+            "en": "Night 1: sausage. Night 4: and cold milk. Night 9, rain: and a raincoat. Night 13: and a fever patch. Night 22: and one candle. Night 29: and a small torch. Every night, 2:17"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "leaves",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "ลิ้นชักเก็บเงิน",
+            "en": "The drawer"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ใบตองทุกใบมีรอยพับแบบเดียวกัน เหมือนเคยห่ออะไรชิ้นเล็กๆ ยังหอมข้าวเหนียวกับกะทิอยู่จางๆ",
+            "en": "Every leaf has the same creases, as if something small had been wrapped in it. They still smell, very faintly, of sticky rice and coconut"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "night-one",
+      "name": {
+        "th": "ใบเสร็จคืนที่ 1",
+        "en": "Receipt, night 1"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนที่ 1 ประตูเลื่อนเปิดเอง กระดิ่งร้านไม่ดัง มีแต่เสียงกระพรวนเล็กๆ จากข้อเท้าใครสักคน คุณเงยหน้าขึ้นแล้วพูดว่า สวัสดี",
+            "en": "Night 1. The doors slide open. The shop bell stays silent. There is only the tinkle of somebody’s ankle bells. You look up and say good evening."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "memory",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "card": {
+              "th": "คืนที่ 1 · 02:17 น.",
+              "en": "Night 1 · 2:17 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มองเห็นด้วยเหรอคะ",
+            "en": "...You can see me?"
+          },
+          "who": "customer-malai",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็... ชุดสีชมพูขนาดนี้",
+            "en": "Well... it’s a very bright shawl."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะ เอามือป้องปาก) ...ไม่ค่อยมีใครเงยหน้าค่ะ เดี๋ยวนี้",
+            "en": "(laughs behind her hand) ...People don’t look up much. Not nowadays."
+          },
+          "who": "customer-malai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กผู้ชาย... นอนดึก ไม่ยอมกินข้าว เขาชอบกินอะไรกันคะ",
+            "en": "A boy... who stays up late and won’t eat his supper. What do they like?"
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตู้อุ่นส่งเสียงหึ่งๆ คืนนั้นคุณแนะนำอะไรเธอ",
+          "en": "The hot cabinet hums. What did you tell her, that night?"
+        },
+        "options": [
+          {
+            "id": "sausage",
+            "label": {
+              "th": "ไส้กรอกชีส ไม่มีเด็กคนไหนปฏิเสธ",
+              "en": "A cheese sausage. No child has ever said no to one"
+            },
+            "next": "nights",
+            "reply": {
+              "say": {
+                "th": "ไส้กรอก... (ยิ้มเหมือนได้ยินชื่อคนรู้จัก) ค่ะ เอาไม้หนึ่ง",
+                "en": "A sausage... (smiles as if she had heard the name of an old friend) Yes. One, please."
+              },
+              "who": "customer-malai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "vegetables",
+            "label": {
+              "th": "ผัก แต่เขาจะไม่คุยกับพี่อีกเลย",
+              "en": "Vegetables. But he’ll never speak to you again"
+            },
+            "next": "nights",
+            "reply": {
+              "say": {
+                "th": "...ตอนนี้เขาก็ไม่ค่อยคุยอยู่แล้วค่ะ งั้นเอาไส้กรอกดีกว่า",
+                "en": "...He doesn’t speak to me much as it is. Better make it the sausage."
+              },
+              "who": "customer-malai",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-age",
+            "label": {
+              "th": "กี่ขวบแล้ว ไส้กรอกมีสองขนาด",
+              "en": "How old is he? They come in two sizes"
+            },
+            "next": "nights",
+            "reply": {
+              "say": {
+                "th": "...เก้าขวบค่ะ (คิด) ...เอาไม้ใหญ่ เขาโตขึ้นเยอะ",
+                "en": "...Nine. (thinks) ...Give me the big one. He has grown a lot."
+              },
+              "who": "customer-malai",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nights",
+      "name": {
+        "th": "ใบเสร็จคืนที่ 4 ถึง 29",
+        "en": "Receipts, nights 4 to 29"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนนี้ฝนตกค่ะ มีเสื้อกันฝนไหมคะ เขาไม่เคยเอาร่มมา",
+            "en": "It’s raining tonight. Have you a raincoat? He never brings an umbrella."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "memory",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "คืนที่ 9",
+              "en": "Night 9"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีแผ่นลดไข้ไหมคะ ...เขาไอตั้งแต่หัวค่ำ แล้วก็ยังไม่ยอมกลับบ้าน",
+            "en": "Have you something for a fever? ...He’s been coughing since the evening, and still he won’t go home."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "cut": "page",
+            "voice": {
+              "tone": "nervous"
+            },
+            "card": {
+              "th": "คืนที่ 13",
+              "en": "Night 13"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เทียนเล่มเดียวพอค่ะ ...ไม่มีใครซื้อเค้กให้เขาเลยวันนี้",
+            "en": "Just one candle, please. ...Nobody bought him a cake today."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "cut": "page",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "card": {
+              "th": "คืนที่ 22",
+              "en": "Night 22"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กลับมาปัจจุบัน) ...เดี๋ยวนะครับ คืนที่ 22 นั่นวันเกิดผม",
+            "en": "(back in the present) ...Wait. Night twenty-two. That was my birthday."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "away"
+              },
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-nong-fern",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว! แล้วไม่มีใครรู้เลยเหรอคะ",
+            "en": "What! And nobody knew?"
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระบบส่งคูปองส่วนลดสิบเปอร์เซ็นต์ให้ครับ ...อบอุ่นดี",
+            "en": "The system sent me a ten per cent voucher. ...It was a nice touch."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกยี่สิบนาทีจะตีสองสิบเจ็ด",
+          "en": "Twenty minutes to 2:17."
+        },
+        "options": [
+          {
+            "id": "to-cctv",
+            "label": {
+              "th": "ไปดูกล้องกัน มันถ่ายไว้หมดทุกคืน",
+              "en": "Let’s look at the cameras. They’ll have every night of it"
+            },
+            "next": "cctv",
+            "reply": {
+              "say": {
+                "th": "ดีครับ ห้องกล้องมีไฟสำรองสองชั้น",
+                "en": "Good. That room has two sets of emergency lights."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-alley",
+            "label": {
+              "th": "ไปถามลุงแดงปากซอย แกเห็นทุกคนที่เดินผ่าน",
+              "en": "Let’s ask Uncle Daeng on the corner. He sees everyone who goes by"
+            },
+            "next": "alley",
+            "reply": {
+              "say": {
+                "th": "ปากซอย... แสงไม่ถึงมาตรฐานนะครับ ...คุณเดินนำ",
+                "en": "The corner... The lighting there is substandard. ...After you."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cctv",
+      "name": {
+        "th": "ห้องกล้องหลังร้าน",
+        "en": "The camera room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนที่ 13 เวลา 02:17 ...นี่คุณ",
+            "en": "Night 13, 2:17. ...That’s you."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-nong-fern",
+                "spot": "far-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในจอ คุณยืนยิ้มให้อากาศ ยื่นไส้กรอกให้อากาศ ไส้กรอกลอยออกประตูไปอย่างมีมารยาท",
+            "en": "On the screen you smile at nobody. You hand nobody a sausage. The sausage leaves by the door, at a polite height."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "fear",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนูไม่เอากะดึกแล้วค่ะ พี่เก็บไว้เลย",
+            "en": "...I don’t want the night shift any more. You keep it."
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nong-fern",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมกล้องไม่เห็นเธอ",
+            "en": "Why can’t the camera see her?"
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอบอกว่าคนที่เห็น คือคนที่เงยหน้า ...กล้องมันก้มอย่างเดียว",
+            "en": "She said it’s the ones who look up who see her. ...Cameras only look down."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มุมจอมีรถเก๋งคันหนึ่งจอดข้างศาลเก่า ไฟในรถเปิดอยู่ จอดอยู่ตรงนั้นครบทุกคืน",
+            "en": "In the corner of the picture a car is parked beside the old shrine, with its inside light on. It is there every single night."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "spot",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "...นั่นรถผมครับ",
+            "en": "...That’s my car."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "waiting"
+      },
+      "things": [
+        {
+          "id": "monitor",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอหมายเลข 4",
+            "en": "Screen four"
+          },
+          "x": 80,
+          "y": 92,
+          "size": 13,
+          "note": {
+            "th": "ไม่มีใครเดินผ่านกล้องเลย แต่ทุกคืนเวลา 02:20 หมาจรทั้งซอยลุกขึ้นนั่งตัวตรง แล้วหันหน้าตามอะไรบางอย่างไปทางศาล",
+            "en": "Nobody passes the camera. But every night at 2:20 all the stray dogs in the alley sit up straight, and turn their heads to follow something towards the shrine"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "alley",
+      "name": {
+        "th": "ปากซอย",
+        "en": "The mouth of the alley"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ชุดไทย ดอกไม้ทัดหู? ...เห็น",
+            "en": "Thai dress? Flowers? ...Seen her."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-uncle-daeng",
+                "spot": "left"
+              },
+              {
+                "who": "manager-krit",
+                "spot": "far-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เห็นเมื่อไหร่คะลุง!",
+            "en": "When, Uncle?"
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "gossip-nong-fern",
+          "say": {
+            "th": "ตอนส่งกะยังบอกเฟิร์นว่า \"{lie}\" แต่ในลิ้นชักมีใบตองเรียงอยู่สามสิบใบเป๊ะเลย!",
+            "en": "At shift change you claimed \"{lie}\", yet thirty banana leaves sit neatly in the till!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีสี่หนึ่ง",
+            "en": "1998."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 3400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รำแก้บนที่ศาลท้ายซอยนั่น เลิกตีสองทุกคืน มีลูกชายตัวเท่านี้ นอนรออยู่ใต้เวที",
+            "en": "She danced at the shrine down there, for people with vows to pay. Finished at two. Had a boy, so high, who slept under the stage till she was done."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตรงนั้นผมจอดรถทำงานทุกคืนครับ มีเสาไฟ มันสว่างดี",
+            "en": "...I park down there to do my reports. Every night. There’s a lamp-post. It’s nice and bright."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสาไฟต้นนั้นเสียมาสองปีแล้ว",
+            "en": "That lamp’s been dead for two years."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "fear",
+                "power": "soft"
+              }
+            ],
+            "music": "spooky",
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "waiting"
+      },
+      "things": [
+        {
+          "id": "dead-lamp",
+          "asset": "prop.spotlight",
+          "name": {
+            "th": "โคมไฟที่ถอดลงมาแล้ว",
+            "en": "The lamp, taken down"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ฝุ่นหนาเป็นนิ้ว สายขาด ใบแจ้งซ่อมลงวันที่สองปีก่อน เย็นเฉียบ ไม่ได้ติดมานานแล้วจริงๆ",
+            "en": "An inch of dust, a cut wire, a repair slip two years old. It is stone cold. It really has not been lit for a long time"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "name": {
+        "th": "ในร้าน อีกห้านาที",
+        "en": "In the store, five minutes to go"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ท้องใครบางคนร้องดังมาก ทุกคนมองกันไปมา ยกเว้นคุณกฤต ที่มองแท็บเล็ต",
+            "en": "Somebody’s stomach rumbles, very loudly. Everybody looks at everybody, except Krit, who looks at his tablet."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-nong-fern",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "card": {
+              "th": "02:12 น.",
+              "en": "2:12 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวล่าสุดเมื่อไหร่คะเนี่ย",
+            "en": "When did you last eat?"
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมมีกาแฟครับ... เมื่อวาน",
+            "en": "I had coffee... Yesterday."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วงนี้ผมต้องประหยัดครับ รถเข้าอู่สามรอบแล้ว มีเสียงกริ๊งๆ ข้างรถทุกคืน ช่างหาไม่เจอ",
+            "en": "I’m saving up. The car’s been to the garage three times. Every night something tinkles beside it. They can’t find what."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยื่นไส้กรอกให้เขาไม้หนึ่ง เขาหักครึ่ง กินครึ่งเดียว อีกครึ่งห่อทิชชูใส่กระเป๋าเสื้อ ทำโดยไม่มองมือ",
+            "en": "You hand him a sausage. He breaks it in two, eats one half, wraps the other in a tissue and puts it in his breast pocket. He does not look at his hands while he does it."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บไว้ให้ใคร",
+            "en": "Who’s that for?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกระเป๋าเสื้อตัวเอง) ...ไม่ทราบครับ ผมทำแบบนี้ตลอด",
+            "en": "(looks down at his own pocket) ...I don’t know. I’ve always done it."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟนีออนกะพริบหนึ่งครั้ง คุณกฤตถอยไปชิดตู้แช่ไอศกรีม",
+          "en": "The strip light blinks once. Krit has backed up against the ice cream freezer."
+        },
+        "options": [
+          {
+            "id": "stay-there",
+            "label": {
+              "th": "อยู่ตรงนั้นแหละ เดี๋ยวฉันรับลูกค้าเอง",
+              "en": "You stay there. I’ll see to the customer"
+            },
+            "next": "plan",
+            "reply": {
+              "say": {
+                "th": "ผมกำลังตรวจอุณหภูมิอยู่ครับ",
+                "en": "I am checking the temperature."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "film-it",
+            "label": {
+              "th": "เฟิร์น ไลฟ์เลย ตั้งชื่อว่า \"ลูกค้าประจำ\"",
+              "en": "Fern, go live. Call it “Our Best Customer”"
+            },
+            "next": "plan",
+            "reply": {
+              "say": {
+                "th": "ไลฟ์อยู่แล้วค่ะ สี่ร้อยคนแล้ว มีคนนึงขอสูตรไส้กรอก",
+                "en": "I’ve been live for ages. Four hundred people. One wants to know what’s in the sausage."
+              },
+              "who": "gossip-nong-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tidy-up",
+            "label": {
+              "th": "จัดไส้กรอกให้สวยหน่อย เธอตรงเวลาทุกคืนนะ",
+              "en": "Let’s put out a nice one. She’s never once been late"
+            },
+            "next": "plan",
+            "reply": {
+              "say": {
+                "th": "ไม้ซ้ายสุดครับ สีสวยที่สุด ...ในแง่มาตรฐาน",
+                "en": "The one on the left. It’s the best-looking. ...From a quality point of view."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan",
+      "name": {
+        "th": "แผนรับลูกค้า ฉบับสามนาที",
+        "en": "The three-minute plan"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "แผนมีสามขั้นครับ หนึ่ง คุณยิ้ม สอง เฟิร์นล็อกประตู สาม ผมนำเสนอใบแจ้งหนี้",
+            "en": "A plan in three steps. One, you smile. Two, Fern locks the door. Three, I present the invoice."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-nong-fern",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "02:14 น.",
+              "en": "2:14 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ล็อกประตูกับใครนะคะ คนที่ไม่ใช้ประตูอะนะ",
+            "en": "Lock the door on whom? The lady who doesn’t use doors?"
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ขั้นสองเปลี่ยนเป็น ป้ายพื้นเปียก",
+            "en": "...Step two is now a wet floor sign."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูเอากระเทียมมาด้วยค่ะ... (ชูขึ้น) ขนมปังกระเทียม ลดครึ่งราคา",
+            "en": "I’ve brought garlic... (holds it up) Garlic bread. Half price."
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทุกคนก็เงียบ ข้างนอก ไกลๆ มีเสียงกระพรวน เดินมาทีละก้าว",
+            "en": "Then nobody says anything. Outside, far off, there are little bells, coming one step at a time."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.3
+              },
+              {
+                "id": "bell",
+                "at": 0.8
+              }
+            ],
+            "music": "spooky",
+            "shots": ["pull"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่น... เสียงรถผม",
+            "en": "That... is the noise my car makes."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนสามขั้นเหลือขั้นเดียว คือคุณกฤตอยู่หลังตู้แช่ เฟิร์นอยู่หลังคุณกฤต",
+            "en": "Of the three steps one is left. Krit is behind the freezer, and Fern is behind Krit."
+          },
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "away"
+              },
+              {
+                "who": "gossip-nong-fern",
+                "spot": "far-left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "customer"
+      }
+    },
+    {
+      "id": "customer",
+      "name": {
+        "th": "ตีสองสิบเจ็ดนาที",
+        "en": "Seventeen minutes past two"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูเลื่อนเปิดเอง กระดิ่งไม่ดัง กลิ่นดอกมะลิเข้ามาก่อนคน",
+            "en": "The doors slide open. The bell does not ring. The smell of jasmine comes in first."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "spooky",
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "cut": "doors",
+            "card": {
+              "th": "คืนที่ 31 · 02:17 น.",
+              "en": "Night 31 · 2:17 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงยหน้า) สวัสดี... คืนนี้ก็ตรงเวลาอีกแล้วนะ",
+            "en": "(looking up) Good evening... Right on time again."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้ม) เลิกงานตีสองค่ะ เดินมาถึงนี่ก็สิบเจ็ดนาทีพอดี",
+            "en": "(smiles) I finish at two. It is just seventeen minutes on foot."
+          },
+          "who": "customer-malai",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ มองอากาศ) พี่คุยกับใครอะ",
+            "en": "(whispering, at empty air) Who are you talking to?"
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-nong-fern",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบคืนแล้ว เขาไม่กินเลยค่ะ... ฉันวางไว้ใกล้ที่สุดเท่าที่เดินไปได้ เขาก็ไม่เห็น",
+            "en": "Thirty nights, and he hasn’t touched one... I put them as near to him as I can get. He doesn’t see them."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถามเบาๆ ว่า ทำยังไงเขาถึงจะยอมกินคะ",
+          "en": "She asks, very quietly: what would make him eat?"
+        },
+        "options": [
+          {
+            "id": "eat-together",
+            "label": {
+              "th": "เด็กบางคนไม่ได้ไม่หิว แค่ไม่มีใครกินด้วย",
+              "en": "Some children are hungry enough. They just don’t like eating alone"
+            },
+            "next": "leaf",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ เขาเคยรอกินพร้อมฉันทุกคืน (มองไม้ไส้กรอก) ง่วงแค่ไหนก็รอ",
+                "en": "...Yes. He used to wait and eat with me. (looks at the sausage) However sleepy he was."
+              },
+              "who": "customer-malai",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "second-half",
+            "label": {
+              "th": "ลองหักครึ่งให้เขาดูสิ",
+              "en": "Try breaking it in half"
+            },
+            "next": "leaf",
+            "reply": {
+              "say": {
+                "th": "(ชะงัก) ...รู้ได้ยังไงคะ ลูกฉันหักครึ่งทุกไม้ ครึ่งหนึ่งเก็บไว้ให้แม่",
+                "en": "(stops) ...How did you know? My boy always broke it in half. He kept one half for his mum."
+              },
+              "who": "customer-malai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "warm": 5
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ketchup-face",
+            "label": {
+              "th": "วาดหน้ายิ้มด้วยซอส ใช้ได้กับทุกวัย",
+              "en": "Draw a smile on it in ketchup. Works at any age"
+            },
+            "next": "leaf",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ) งั้นขอซอสสองซองค่ะ เผื่อวาดพลาด",
+                "en": "(laughs) Two sachets, then. In case I spoil the first one."
+              },
+              "who": "customer-malai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "gossip": 2,
+              "warm": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "customer-malai",
+          "believed": {
+            "next": "leaf",
+            "reply": {
+              "say": {
+                "th": "...จะลองดูค่ะ ขอบคุณนะคะ ที่คิดเรื่องลูกคนอื่นตอนตีสอง",
+                "en": "...I’ll try that. Thank you, for giving your mind to somebody else’s boy at two in the morning."
+              },
+              "who": "customer-malai",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 4
+            }
+          },
+          "doubted": {
+            "next": "leaf",
+            "reply": {
+              "say": {
+                "th": "ลูกฉันไม่ใช่เด็กแบบนั้นหรอกค่ะ (แต่ก็ยิ้ม)",
+                "en": "My boy isn’t that sort of boy. (but she is smiling)"
+              },
+              "who": "customer-malai",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "leaf",
+      "name": {
+        "th": "จ่ายเงิน",
+        "en": "Paying"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "เธอวางเหรียญลงบนเคาน์เตอร์ พอมือเธอพ้น มันกลายเป็นใบตอง",
+            "en": "She puts coins on the counter. Her hand moves away, and they are a banana leaf."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "coin",
+                "at": 0.2
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอถามหน่อย... ทำไมต้องใบตอง",
+            "en": "May I ask... why banana leaves?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงนี้เคยเป็นร้านชำค่ะ ตาเจ้าของรับข้าวต้มมัดฉัน หนึ่งห่อแลกไส้กรอกหนึ่งไม้",
+            "en": "There used to be a grocery here. The old man took my sticky rice. One packet, one sausage."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าวหมดนานแล้ว... เหลือแต่ใบ ฉันเกรงใจจัง",
+            "en": "I ran out of rice long ago... I’ve only got the leaves. I do feel bad about it."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังตู้แช่ มีเสียงแท็บเล็ตตกพื้น",
+            "en": "Behind the freezer, a tablet hits the floor."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 3200,
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหยิบไส้กรอก เดินออกไปทางซอยมืด",
+          "en": "She takes the sausage and walks out, towards the dark end of the alley."
+        },
+        "options": [
+          {
+            "id": "follow",
+            "label": {
+              "th": "ตามเธอไป ห่างๆ เงียบๆ",
+              "en": "Follow her, quietly, a little way behind"
+            },
+            "next": "follow",
+            "reply": {
+              "say": {
+                "th": "หนูเฝ้าร้านให้ค่ะ! เฝ้าจากในห้องน้ำ!",
+                "en": "I’ll mind the shop! From inside the toilet!"
+              },
+              "who": "gossip-nong-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "freezer",
+            "label": {
+              "th": "ไปดูหลังตู้แช่ก่อน คุณกฤตเงียบผิดปกติ",
+              "en": "Look behind the freezer first. Krit has gone very quiet"
+            },
+            "next": "freezer",
+            "reply": {
+              "say": {
+                "th": "...ผมไม่เป็นไรครับ อุณหภูมิปกติ",
+                "en": "...I’m fine. The temperature is normal."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "name": {
+        "th": "ท้ายซอย",
+        "en": "The far end of the alley"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "เธอเดินไม่มีเสียงเท้า มีแต่กระพรวน ทุกบ้านที่ผ่าน หมาไม่เห่า หมาลุกขึ้นนั่งเรียบร้อย",
+            "en": "Her feet make no sound, only the bells on them. No dog barks as she goes by. They sit up straight."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.4
+              },
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่หันมา) ตามมาได้ค่ะ ไม่ว่าอะไร... ระวังท่อนะคะ",
+            "en": "(without turning round) You may come along, I don’t mind... Watch the drain."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รถคันนั้น... ของใคร",
+            "en": "That car... Whose is it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของลูกค่ะ เขาจอดตรงนี้ทุกคืน ก้มหน้าอยู่อย่างนั้นถึงตีสาม",
+            "en": "My son’s. He parks here every night, and sits with his head down till three."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟเสาเสีย ฉันก็เลยยืนให้ เขากลัวมืด",
+            "en": "The lamp is broken, so I stand there instead. He’s afraid of the dark."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไปรับเขามาให้หน่อยได้ไหมคะ... ฉันเรียกทุกคืน เขาไม่ได้ยินเสียงฉัน",
+            "en": "Would you go and fetch him for me?... I call him every night. He can’t hear me."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mum",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ride"
+      }
+    },
+    {
+      "id": "freezer",
+      "name": {
+        "th": "หลังตู้แช่ไอศกรีม",
+        "en": "Behind the ice cream freezer"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "(นั่งกอดเข่าอยู่บนพื้น) ข้าวต้มมัด... คุณพูดคำว่าข้าวต้มมัดหรือเปล่าครับเมื่อกี้",
+            "en": "(on the floor, hugging his knees) Sticky rice... Did somebody say sticky rice just now?"
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้ยินเธอด้วยเหรอ",
+            "en": "You heard her?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้กลิ่นครับ... มะลิ กับกะทิ ผมไม่ได้กลิ่นนี้มายี่สิบแปดปีแล้ว",
+            "en": "I could smell it... Jasmine and coconut. I haven’t smelled that for twenty-eight years."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ผมเสียตอนผมเก้าขวบ คืนนั้นผมหลับ... ไม่มีใครปลุก หลังจากนั้นผมไม่ปิดไฟนอนอีกเลย",
+            "en": "My mother died when I was nine. I was asleep that night... Nobody woke me. I’ve never slept with the light off since."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหยิบไฟฉายดวงเล็กจากชั้น แบบเดียวกับในใบเสร็จคืนที่ 29 ยื่นให้เขา",
+            "en": "You take a small torch from the shelf, the kind on the receipt for night 29, and hold it out to him."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "spot",
+                "power": "soft"
+              }
+            ],
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "...แสงไม่ถึงมาตรฐาน (รับไปกำไว้แน่น) ...ไปกันครับ",
+            "en": "...Substandard. (takes it, and holds on tight) ...Let’s go."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ride"
+      }
+    },
+    {
+      "id": "ride",
+      "name": {
+        "th": "หน้าร้าน ขอบแสงสุดท้าย",
+        "en": "Outside the store, where the light ends"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "แสงจากป้ายร้านหมดลงตรงเส้นหนึ่งบนพื้น คุณกฤตยืนชิดเส้นนั้น ปลายรองเท้าไม่ล้ำออกไปแม้แต่นิดเดียว",
+            "en": "The light from the shop sign ends in a line across the ground. Krit is standing right up to it. Not a toe is over."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(มอเตอร์ไซค์มาจอดตรงหน้าเขา) ...ขึ้นมา",
+            "en": "(pulls up in front of him) ...Get on."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-uncle-daeng",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "moves": [
+              {
+                "who": "ally-uncle-daeng",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -60,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เท่าไหร่ครับ",
+            "en": "How much is it?"
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คราวที่แล้วก็ไม่ได้คิด",
+            "en": "Didn’t charge you last time either."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเพิ่งเคยขึ้นรถลุงครั้งแรกนะครับ",
+            "en": "I’ve never been on your bike before."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสอง ปีสี่หนึ่ง ไปโรงพยาบาล ตัวเท่านี้ กำไส้กรอกครึ่งไม้มาตลอดทาง ถามว่าทำไมไม่กิน ไม่ตอบ",
+            "en": "Two in the morning, 1998, to the hospital. You were so high. Held on to half a sausage all the way. I asked why you didn’t eat it. You wouldn’t say."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "mood": "memory",
+            "music": "sad",
+            "ms": 6000,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณกฤตเอามือแตะกระเป๋าเสื้อ แล้วมองทางมืดข้างหน้า",
+          "en": "Krit’s hand goes to his breast pocket. He looks down the dark alley."
+        },
+        "options": [
+          {
+            "id": "hold-on",
+            "label": {
+              "th": "ขึ้นเลย ฉันซ้อนท้ายปิดหลังให้ ไม่มีอะไรมาจากข้างหลังแน่",
+              "en": "Get on. I’ll sit behind you, so nothing can come from the back"
+            },
+            "next": "shrine",
+            "reply": {
+              "say": {
+                "th": "สามคน ผิดกฎหมาย ...เกาะแน่นๆ",
+                "en": "Three up. Against the law. ...Hold tight."
+              },
+              "who": "ally-uncle-daeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "lamp-count",
+            "label": {
+              "th": "นับเสาไฟไปก็ได้ มีห้าต้น ติดสี่ต้น",
+              "en": "Count the lamps as we go. There are five. Four of them work"
+            },
+            "next": "shrine",
+            "reply": {
+              "say": {
+                "th": "...แปดสิบเปอร์เซ็นต์ (ขึ้นซ้อน หลับตา) ...ผมรับได้ครับ",
+                "en": "...Eighty per cent. (climbs on, eyes shut) ...I can live with that."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 1,
+              "gossip": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-half",
+            "label": {
+              "th": "แล้วตอนนี้ตอบได้หรือยัง ว่าทำไมไม่กิน",
+              "en": "Can you say now, why you didn’t eat it?"
+            },
+            "next": "shrine",
+            "reply": {
+              "say": {
+                "th": "(นานมาก) ...ขอไปดูที่จอดรถก่อนครับ",
+                "en": "(a long time) ...Let me see that parking place first."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["second-half"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shrine",
+      "name": {
+        "th": "ศาลตายายท้ายซอย",
+        "en": "The old shrine at the end of the alley"
+      },
+      "backdrop": "backdrop.banana-grove",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้ศาลมีไส้กรอกสามสิบไม้วางเรียงแถว ข้างกันมีนมสามสิบแก้ว เสื้อกันฝนพับไว้ เทียนเล่มหนึ่งจุดแล้วดับ",
+            "en": "Under the shrine lie thirty sausages in a row. Beside them stand glasses of milk, a folded raincoat, and one candle that has been lit and blown out."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5600,
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "02:34 น.",
+              "en": "2:34 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห่างไปสิบก้าว คือที่จอดรถประจำของคุณกฤต",
+            "en": "Ten steps away is the place where Krit always parks."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มดูแท็บเล็ตจอแตก) สามสิบไม้... ครบ... ตัวเลขตรงครับ",
+            "en": "(eyes on his cracked tablet) Thirty... All there... The figures match."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่ตรงหน้าเขา) ...ผอมลงนะ",
+            "en": "(standing right in front of him) ...You’ve got thin."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4400,
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมตรงนี้สว่างจังครับ... เสาไฟมันดับอยู่นี่",
+            "en": "Why is it so bright here?... The lamp’s not even on."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอมองคุณ เขามองจอ ระหว่างสองคนนั้นห่างกันแค่ไส้กรอกหนึ่งไม้",
+          "en": "She looks at you. He looks at the screen. There is one sausage’s length between them."
+        },
+        "options": [
+          {
+            "id": "call-juk",
+            "label": {
+              "th": "จุก... ตื่นได้แล้ว แม่มาแล้ว",
+              "en": "Juk... You can wake up now. It’s Mum"
+            },
+            "next": "half",
+            "reply": {
+              "say": {
+                "th": "(แท็บเล็ตหลุดมือ) ...ใคร... ใครบอกชื่อนั้นกับคุณ",
+                "en": "(the tablet slips out of his hand) ...Who... who told you that name?"
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 5
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "gossip",
+                  "min": 1
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "look-up",
+            "label": {
+              "th": "คุณกฤต เงยหน้าหน่อย แค่ครั้งเดียว",
+              "en": "Krit. Look up. Just once"
+            },
+            "next": "half",
+            "reply": {
+              "say": {
+                "th": "ผม... (ปิดจอ มือสั่น) ...ถ้าเงยแล้วไม่มีอะไรล่ะครับ",
+                "en": "I... (switches off the screen; his hand shakes) ...What if I look, and there’s nothing there?"
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "read-roll",
+            "label": {
+              "th": "อ่านใบเสร็จอีกทีสิ คืนที่ 9 คืนที่ 13 คืนที่ 22 คุณอยู่ไหน",
+              "en": "Read the roll again. Night 9, 13, 22. Where were you?"
+            },
+            "next": "half",
+            "reply": {
+              "say": {
+                "th": "ฝนตก... ผมเป็นไข้... วันเกิดผม... (เสียงหายไป) ...ผมอยู่ตรงนี้",
+                "en": "It rained... I had a fever... My birthday... (his voice goes) ...I was here."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 3,
+              "gossip": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "close-case",
+            "label": {
+              "th": "ของครบ เงินไม่ครบ เขียนว่าของเสียแล้วกลับเถอะ",
+              "en": "The goods are here. Write them off, and let’s go home"
+            },
+            "next": "books",
+            "reply": {
+              "say": {
+                "th": "...ไม่เป็นไรค่ะ พรุ่งนี้ฉันมาใหม่",
+                "en": "...Never mind. I’ll come again tomorrow."
+              },
+              "who": "customer-malai",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": -7,
+              "gossip": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "manager-krit",
+          "believed": {
+            "next": "half",
+            "reply": {
+              "say": {
+                "th": "...ผมขอเวลาเดี๋ยวครับ ผมทำอะไรช้า ถ้ามันไม่ใช่ตัวเลข",
+                "en": "...Give me a moment. I’m slow, when it isn’t numbers."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 4
+            }
+          },
+          "doubted": {
+            "next": "half",
+            "reply": {
+              "say": {
+                "th": "ผม... ไม่มีช่องให้กรอกเรื่องนี้ครับ",
+                "en": "I... haven’t got a box to put that in."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "shrine",
+          "asset": "prop.spirit-house",
+          "name": {
+            "th": "ศาลตายาย",
+            "en": "The shrine"
+          },
+          "x": 81,
+          "y": 92,
+          "size": 13,
+          "note": {
+            "th": "ไม้เก่า สีลอก แต่มีคนเอาผ้าเช็ดสะอาดทุกคืน ที่เสามีรอยขีดวัดส่วนสูงเด็ก หยุดอยู่ที่เก้าขวบ",
+            "en": "Old wood and peeling paint, yet somebody wipes it clean every night. A child’s height is marked on the post. The marks stop at nine"
+          },
+          "hidden": {
+            "gives": "photo-back",
+            "hint": {
+              "th": "มีอะไรสอดอยู่ใต้พื้นศาล",
+              "en": "Something has been tucked in under the floor"
+            }
+          },
+          "act": "open"
+        },
+        {
+          "id": "milk",
+          "asset": "prop.trash-bag",
+          "name": {
+            "th": "ถุงข้างศาล",
+            "en": "The bag beside the shrine"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ซองซอสสามสิบซอง พับเรียบร้อย ลุงแดงมาเก็บกวาดให้ทุกเช้า แล้ววางไส้กรอกคืนที่เดิม เพราะ \"ของเขาวางไว้ให้คน\"",
+            "en": "Thirty ketchup sachets, neatly folded. Uncle Daeng sweeps here every morning and leaves the sausages where they are. “They’re for somebody”"
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "books",
+      "name": {
+        "th": "หลังร้าน ปิดยอด",
+        "en": "The back room, closing the books"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ของเสีย สามสิบหน่วย... ยอดตรงแล้วครับ",
+            "en": "Waste, thirty units... There. The figures match."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "night",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "02:50 น.",
+              "en": "2:50 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหยิบไส้กรอกครึ่งไม้จากกระเป๋าเสื้อ ทิ้งลงถังขยะ เดินไปถึงประตู แล้วหยุด",
+            "en": "He takes the half sausage from his pocket and drops it in the bin. He walks as far as the door, and stops."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเดินกลับมา หยิบมันขึ้นมาใหม่ ปัดฝุ่น ห่อทิชชูแผ่นใหม่",
+            "en": "He comes back, picks it out again, dusts it off and wraps it in a clean tissue."
+          },
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมไม่รู้ว่าทำไม แต่มันทิ้งไม่ได้ครับ ไม่เคยทิ้งได้เลยสักครั้ง",
+            "en": "...I don’t know why. I can’t throw it away. I never could."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในจอหมายเลข 4 หมาทั้งซอยยังนั่งตัวตรงอยู่ข้างศาล",
+          "en": "On screen four the dogs are still sitting up straight beside the shrine."
+        },
+        "options": [
+          {
+            "id": "run-back",
+            "label": {
+              "th": "งั้นไปถามเจ้าของครึ่งนั้นกัน เธอยังรออยู่",
+              "en": "Then let’s go and ask whose half it is. She’s still there"
+            },
+            "next": "half",
+            "reply": {
+              "say": {
+                "th": "(วิ่งออกไปในที่มืด ก่อนจะนึกได้ว่ามันมืด)",
+                "en": "(runs out into the dark, and only then remembers that it is dark)"
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": 9
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "let-be",
+            "label": {
+              "th": "ดึกแล้ว กลับบ้านเถอะ พรุ่งนี้ค่อยคิด",
+              "en": "It’s late. Go home. Think about it tomorrow"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ครับ พรุ่งนี้ (ก้มหน้าลงอีกครั้ง)",
+                "en": "...Yes. Tomorrow. (his head goes down again)"
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "warm": -9,
+              "gossip": -4
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "half",
+      "name": {
+        "th": "ใต้ศาล ก่อนตีสาม",
+        "en": "By the shrine, before three"
+      },
+      "backdrop": "backdrop.banana-grove",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้ศาล คุณกฤตล้วงกระเป๋าเสื้อ หยิบไส้กรอกครึ่งที่ห่อทิชชูไว้ แล้วเงยหน้าขึ้น",
+            "en": "By the shrine Krit puts his hand in his breast pocket, and takes out the half sausage in its tissue. And he looks up."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "...ครึ่งนี้ของแม่",
+            "en": "...This half is Mum’s."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              },
+              {
+                "who": "customer-malai",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะทั้งน้ำตา) เย็นหมดแล้วลูก",
+            "en": "(laughing and crying) It’s gone cold, love."
+          },
+          "who": "customer-malai",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "romantic",
+            "ms": 4400,
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "sound": "sob",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จอดมอเตอร์ไซค์ ดับเครื่อง) ...ตัวเท่านี้เอง ตอนนั้น",
+            "en": "(stops his motorbike, switches off) ...He was only so high."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-uncle-daeng",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาพร้อมไมโครเวฟ) หนูอุ่นให้ได้ค่ะ! ...ปลั๊กอยู่ไหน",
+            "en": "(turns up carrying the microwave) I can heat it up! ...Where’s the socket?"
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "gossip-nong-fern",
+                "spot": "back-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใบเสร็จยาวหนึ่งม้วนยังพันอยู่รอบขาคุณกฤต เขาไม่ได้สังเกต",
+          "en": "The till roll is still wound round Krit’s legs. He has not noticed."
+        },
+        "options": [
+          {
+            "id": "eat-now",
+            "label": {
+              "th": "นั่งลงก่อน กินด้วยกันให้หมด เรื่องบัญชีไว้ทีหลัง",
+              "en": "Sit down, all of you. Eat first. The accounts can wait"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "ได้ยินไหมลูก เขาบอกให้นั่ง ...หลังตรงด้วย",
+                "en": "You heard, love. Sit down. ...And sit up straight."
+              },
+              "who": "customer-malai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "warm": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "leaf-button",
+            "label": {
+              "th": "คุณกฤต เพิ่มปุ่มเถอะ \"รับชำระด้วยใบตอง\"",
+              "en": "Krit, add the button. “Pay by leaf”"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "(สูดน้ำมูก) ...ต้องกรอกแบบฟอร์มสิบเจ็ดหน้าครับ ...เอามาเลย",
+                "en": "(sniffs) ...That’s a seventeen-page form. ...Give it here."
+              },
+              "who": "manager-krit",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 4,
+              "warm": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "pay-back",
+            "label": {
+              "th": "ใครจะจ่ายหนึ่งพันหนึ่งร้อยเจ็ดสิบบาท",
+              "en": "So who’s paying the 1,170 baht?"
+            },
+            "next": "dance",
+            "reply": {
+              "say": {
+                "th": "เหลือพันห้าสิบสามค่ะ หนู... เอ่อ มีคนจ่ายไปแล้วสามไม้",
+                "en": "It’s 1,053 now. I... er, somebody’s already paid for three."
+              },
+              "who": "gossip-nong-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "gossip": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dance",
+      "name": {
+        "th": "รำถวาย เที่ยวสุดท้าย",
+        "en": "The last dance of the night"
+      },
+      "backdrop": "backdrop.banana-grove",
+      "lines": [
+        {
+          "say": {
+            "th": "(เปิดวิทยุเก่าท้ายรถ มีแต่เสียงซ่า แล้วก็มีเสียงระนาดแทรกขึ้นมา) ...เพลงนี้แหละ",
+            "en": "(switches on the old radio on his bike. It hisses, and then a xylophone comes through) ...That’s the one."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "dark",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              },
+              {
+                "id": "gong",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-uncle-daeng",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นยังรำไม่จบเลยค่ะ... ค้างเขาไว้ยี่สิบแปดปี",
+            "en": "I never finished, that night... I’ve kept the old spirits waiting for twenty-eight years."
+          },
+          "who": "customer-malai",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "customer-malai",
+                "spot": "centre"
+              },
+              {
+                "who": "manager-krit",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอยกมือขึ้นรำ กระพรวนดังตามจังหวะ เสาไฟที่เสียมาสองปีค่อยๆ ติดขึ้นมาเอง",
+            "en": "She lifts her hands and dances, and the bells keep time. The lamp that has been dead for two years slowly comes on."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.4
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "effects": [
+              {
+                "id": "petals"
+              },
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "mood": "evening",
+            "shots": ["sway"],
+            "ms": 6200
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงนี้... ข้างรถผมทุกคืน... แม่ยืนอยู่ข้างรถทุกคืนเลยเหรอ",
+            "en": "That sound... beside my car, every night... Mum, were you standing there every night?"
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "manager-krit",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็หนูกลัวมืด",
+            "en": "Well, you’re afraid of the dark."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 4400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ร้องไห้ใส่ขนมปังกระเทียม) หนูไม่ได้ร้องค่ะ... กระเทียมมันแรง",
+            "en": "(crying into the garlic bread) I’m not crying... It’s very strong garlic."
+          },
+          "who": "gossip-nong-fern",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-nong-fern",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "sound": "sob"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      },
+      "things": [
+        {
+          "id": "radio",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "วิทยุท้ายรถลุงแดง",
+            "en": "The radio on Uncle Daeng’s bike"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ไม่มีถ่าน ลุงแดงบอกว่าไม่ได้ใส่มาเป็นปีแล้ว แต่ถ้าเอาหูแนบ ยังได้ยินคนนับจังหวะเบาๆ หนึ่ง สอง สาม จุก อย่าเพิ่งหลับ",
+            "en": "There are no batteries in it. Daeng says there have not been for years. But if you put your ear to it, somebody is softly counting time: one, two, three, Juk, don’t go to sleep yet"
+          },
+          "act": "listen"
+        }
+      ]
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "photo-back",
+      "asset": "prop.photo-torn",
+      "name": {
+        "th": "รูปใต้พื้นศาล",
+        "en": "The photo under the floor"
+      },
+      "note": {
+        "th": "นางรำทัดดอกไม้กับเด็กชายไว้จุก ถือไส้กรอกคนละครึ่ง หลังรูปเขียนลายมือเด็ก \"จุกรอแม่เลิกงาน ห้ามปลุก ถ้าแม่มาแล้วปลุกได้\"",
+        "en": "A dancer with flowers in her hair, and a small boy with a topknot. They hold half a sausage each. On the back, in a child’s writing: “Juk is waiting for Mum to finish work. Do not wake. If it is Mum, you can wake me.”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "customer-malai",
+    "backdrop": "backdrop.convenience-store-2am"
+  },
+  "endings": [
+    {
+      "id": "wake-me",
+      "title": {
+        "th": "ถ้าแม่มาแล้วปลุกได้",
+        "en": "If It Is Mum, You Can Wake Me"
+      },
+      "text": {
+        "th": "เขาหลับอยู่ข้างศาล หัวพิงเสาที่มีรอยขีดส่วนสูง ไฟฉายดับอยู่ในมือ เป็นครั้งแรกในยี่สิบแปดปีที่เขาหลับในที่มืด พอเช้า ไส้กรอกหายไปครึ่งไม้ และที่เสามีรอยขีดใหม่ สูงเท่าผู้ชายอายุสามสิบเจ็ด",
+        "en": "He falls asleep beside the shrine, his head against the post with the marks on it, the torch switched off in his hand. It is the first time in twenty-eight years that he has slept in the dark. In the morning half a sausage is gone. And there is a new mark on the post, as high as a man of thirty-seven."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "จุก... แม่เลิกงานแล้วลูก",
+            "en": "Juk... Mum’s finished work."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dream",
+            "music": "romantic",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ลืมตา) ...อีกห้านาทีนะแม่",
+            "en": "(eyes shut) ...Five more minutes, Mum."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4400,
+            "voice": {
+              "tone": "soft",
+              "sound": "yawn",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-juk"]
+      },
+      "backdrop": "backdrop.banana-grove"
+    },
+    {
+      "id": "pay-by-leaf",
+      "title": {
+        "th": "รับชำระด้วยใบตอง",
+        "en": "Leaves Accepted Here"
+      },
+      "text": {
+        "th": "สาขานี้เป็นสาขาแรกของประเทศที่มีปุ่มใบตอง ข่าวไปถึงทุกศาลในอำเภอ ตีสองทุกคืนมีแถวยาวที่ไม่มีใครมองเห็น นอกจากคุณ ยอดขายขึ้นสามร้อยเปอร์เซ็นต์ เงินสดในลิ้นชักยังเป็นศูนย์",
+        "en": "It is the first branch in the country with a leaf button. Word gets round to every shrine in the district. At two each night there is a long queue which nobody can see but you. Sales are up three hundred per cent. The cash in the drawer is still zero."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "มีลูกค้าขอทอนเป็นใบเล็กครับ... เรามีใบโหระพาไหม",
+            "en": "A customer would like change, in small leaves... Have we got any basil?"
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "mood": "night",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "gossip",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.convenience-store-2am"
+    },
+    {
+      "id": "looked-up",
+      "title": {
+        "th": "เงยหน้า",
+        "en": "He Looked Up"
+      },
+      "text": {
+        "th": "เขาเงยหน้าขึ้น แค่สามวินาที แต่ก็พอ ตั้งแต่นั้นผู้จัดการเขตเข้าร้านคุณทุกคืนตอนตีสองสิบเจ็ด ไม่ถือแท็บเล็ต ซื้อไส้กรอกไม้เดียว ขอทิชชูสองแผ่น แล้วพูดสวัสดีกับประตูที่เปิดเอง",
+        "en": "He looked up. It was only for three seconds, but it was enough. Since then the area manager comes in every night at 2:17, without his tablet. He buys one sausage, asks for two napkins, and says good evening to a door that has opened by itself."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เงยหน้า) ...สวัสดีครับ ...ชุดสวยมากเลยครับ",
+            "en": "(looking up) ...Good evening. ...That’s a beautiful dress."
+          },
+          "who": "manager-krit",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "mood": "night",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "warm",
+            "min": 3
+          }
+        ],
+        "picked": ["look-up"]
+      },
+      "backdrop": "backdrop.convenience-store-2am"
+    },
+    {
+      "id": "on-the-house",
+      "title": {
+        "th": "ไม้ซ้ายสุด",
+        "en": "The One on the Left"
+      },
+      "text": {
+        "th": "ในระบบมีรายการใหม่ชื่อ \"ลูกค้าประจำ\" ราคาศูนย์บาท อนุมัติโดยผู้จัดการเขต ทุกคืนคุณเลือกไม้ที่สวยที่สุด วางไว้ซ้ายสุดของตู้อุ่น เช้าขึ้นมาใต้ศาลไม่เคยเหลือเต็มไม้อีกเลย เหลือแค่ครึ่งเดียว",
+        "en": "There is a new line in the system: “Regular customer, 0 baht, approved by area manager.” Every night you pick the best sausage and put it on the left. And in the morning there is never a whole one under the shrine any more. There is always half."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองใต้ศาล) ...ครึ่งไม้ ...ดี",
+            "en": "(looks under the shrine) ...Half. ...Good."
+          },
+          "who": "ally-uncle-daeng",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "mood": "clear",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "warm",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "written-off",
+      "title": {
+        "th": "ตัดเป็นของเสีย",
+        "en": "Written Off"
+      },
+      "text": {
+        "th": "รายงานสรุปว่า \"ของเสีย 30 หน่วย\" ยอดตรง ทุกคนกลับบ้าน เดือนหน้าคุณกฤตย้ายไปเขตอื่น คืนนั้นประตูเลื่อนเปิดตอนตีสองสิบเจ็ด เธอยืนมองที่จอดรถว่างๆ อยู่นาน แล้วหันมาถามคุณว่า จากนี่ไปเขตนั้น เดินกี่นาทีคะ",
+        "en": "The report says: “Waste, 30 units.” The figures match, and everybody goes home. Next month Krit is moved to another district. That night the doors slide open at 2:17. She looks at the empty parking place for a long time. Then she asks you how many minutes it is, on foot."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...ขอไส้กรอกไม้หนึ่งค่ะ ห่อแน่นๆ นะคะ ทางมันไกล",
+            "en": "...One sausage, please. Wrap it up well. It’s a long way."
+          },
+          "who": "customer-malai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "mood": "rain",
+            "shots": ["pull"],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.convenience-store-2am"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ใบตอง",
+        "en": "banana leaf"
+      },
+      {
+        "th": "ลิ้นชัก",
+        "en": "drawer"
+      },
+      {
+        "th": "ตีสอง",
+        "en": "2 AM"
+      },
+      {
+        "th": "ศาล",
+        "en": "shrine"
+      },
+      {
+        "th": "ลูกค้าประจำ",
+        "en": "regular"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ผี",
+        "en": "ghost"
+      },
+      {
+        "th": "กินเอง",
+        "en": "ate it"
+      },
+      {
+        "th": "ขโมย",
+        "en": "stole"
+      },
+      {
+        "th": "ไม่รู้",
+        "en": "don’t know"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "wake-me": {
+      "th": "เด็กที่รออยู่ใต้เวที มีชื่อเล่น",
+      "en": "The boy who waited under the stage had a nickname"
+    },
+    "pay-by-leaf": {
+      "th": "ให้ทั้งซอยรู้เรื่องลูกค้าประจำ",
+      "en": "Let the whole alley hear about your best customer"
+    },
+    "looked-up": {
+      "th": "ทำให้คนที่ก้มหน้ามองจอ ยอมมองตรงหน้า",
+      "en": "Get a man to take his eyes off a screen"
+    },
+    "on-the-house": {
+      "th": "ดูแลลูกค้าคนหนึ่งให้ดี โดยไม่ถามหาเงิน",
+      "en": "Look after one customer without asking for the money"
+    },
+    "written-off": {
+      "th": "ทำบัญชีให้ตรง แล้วไม่ถามอะไรต่อ",
+      "en": "Make the figures match and ask nothing more"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-forty-onigiri-interrogation",
+    "line": {
+      "th": "โทรศัพท์คุณกฤตดัง อีกสาขาแจ้งว่า ข้าวปั้นหายไปสี่สิบก้อนในคืนเดียว คราวนี้ไม่มีใบตอง มีแต่เม็ดข้าวบนแก้มใครบางคน",
+      "en": "Krit’s phone rings. At another branch forty rice balls have gone in a single night. No leaves this time. Only a grain of rice on somebody’s cheek"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-nong-fern",
+      "ask": {
+        "th": "ก่อนคุณกฤตจะเปิดเทปกล้องวงจรปิด ตกลงไส้กรอก 30 ไม้หายไปไหนตอนกะดึก",
+        "en": "Before the district manager checks CCTV—where did thirty sausages go on night shift?"
+      },
+      "ideas": [
+        {
+          "th": "ระบบเครื่องคิดเลขรวนบวกเลขเบิ้ล",
+          "en": "register glitch double-counted stock"
+        },
+        {
+          "th": "ลูกค้าเหมาไปแจกหมาจรจัดหน้าซอย",
+          "en": "a customer bought them for alley strays"
+        },
+        {
+          "th": "วางลืมไว้ในตู้แช่หลังร้าน",
+          "en": "misplaced them in the back freezer"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

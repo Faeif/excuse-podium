@@ -1,0 +1,2476 @@
+{
+  "title": {
+    "th": "ไฟแช็กสีชมพูกับเจ็ดกองไฟดับ",
+    "en": "Seven Failed Fires and a Pink Lighter"
+  },
+  "tagline": {
+    "th": "สารคดีเอาตัวรอดกลางป่า ไฟแช็กสีชมพูร่วงกลางกองฟืน ยิ่งพยายามจุดไฟโชว์ ยิ่งดับเจ็ดรอบรวด",
+    "en": "Wilderness shoot: a neon-pink lighter falls out of your pocket—and seven attempts to prove your firecraft all fail"
+  },
+  "synopsis": {
+    "th": "สารคดีเอาตัวรอดกลางป่าชื้น ไฟแช็กเซเว่นสีชมพูสะท้อนแสงร่วงกลางกองฟืน ยิ่งพยายามพิสูจน์ฝีมือด้วยวิธีโบราณ ยิ่งพังยับเจ็ดรอบรวด จนพบความลับของพิธีกรสายลุย",
+    "en": "Damp wilderness doc: a neon-pink corner-store lighter tumbles onto the logs. Seven hilarious bushcraft attempts fail—until you discover the tough host’s own secret."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "pd-art",
+      "name": {
+        "th": "พี่อาร์ต ผู้กำกับสารคดี",
+        "en": "Director Art"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "ผู้กำกับสารคดีสายจริงจังที่อยากได้ช็อตคนจุดไฟจากธรรมชาติแบบเนชันแนลจีโอกราฟิก",
+        "en": "Earnest documentary director dreaming of an award-winning bushcraft shot"
+      },
+      "secret": {
+        "th": "หิวข้าวเย็นมาก ถ้ายอมจุดไฟสักทีจะได้ต้มมาม่ากินกันทั้งกอง",
+        "en": "Starving for dinner—just wants a flame so the crew can eat"
+      }
+    },
+    {
+      "id": "medic-pong",
+      "name": {
+        "th": "พี่ป๋อง ทีมเซฟตี้",
+        "en": "Safety Medic Pong"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "เจ้าหน้าที่เซฟตี้ที่ยืนถือถังดับเพลิงรอทั้งเย็นแต่ยังไม่มีแม้แต่ควันหนึ่งเส้น",
+        "en": "Safety officer holding a fire extinguisher all evening with zero smoke in sight"
+      },
+      "secret": {
+        "th": "พกไม้ขีดกันน้ำไว้ในกระเป๋าพยาบาลแต่ไม่กล้าหยิบออกมาเพราะกลัวโดนดุ",
+        "en": "Carries waterproof matches in his kit yet stays silent to respect the shoot"
+      }
+    },
+    {
+      "id": "rival-nate",
+      "name": {
+        "th": "เนตร นักเดินป่าสายคลีน",
+        "en": "Nate the Purist Hiker"
+      },
+      "portrait": "character.gen-7f37d1",
+      "about": {
+        "th": "คู่แข่งสายอนุรักษ์ที่พกอุปกรณ์เดินป่าหลักแสนและคอยจับผิดไฟแช็กสีชมพูของคุณ",
+        "en": "Gear-obsessed purist hiker determined to expose your neon-pink lighter"
+      },
+      "secret": {
+        "th": "จริงๆ ตัวเองก็ปั่นไม้ไผ่ไม่เคยติดเหมือนกัน อาศัยพึ่งพี่เข้มตลอด",
+        "en": "Has never sparked a stick fire himself either—always relied on Khem"
+      }
+    },
+    {
+      "id": "host-khem",
+      "name": {
+        "th": "พี่เข้ม พิธีกรสายลุย",
+        "en": "Tough Host Khem"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "พิธีกรเอาตัวรอดระดับตำนาน หนวดเข้มเสียงห้าว พกมีดเดินป่าเล่มโตคาดเอว",
+        "en": "Legendary macho bushcraft host with a thick moustache and huge machete"
+      },
+      "secret": {
+        "th": "จุดไฟด้วยไม้ไผ่ไม่เป็นเหมือนกัน แอบติดไฟแช็กสีชมพูรุ่นเดียวกันไว้ในฝักมีดมาห้าปี",
+        "en": "Cannot light stick fires either—kept an identical pink lighter taped inside his machete sheath for five years"
+      }
+    },
+    {
+      "id": "cam-bew",
+      "name": {
+        "th": "บิว ตากล้องสายแคมป์",
+        "en": "Cam-Op Bew"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "ตากล้องหญิงจอมขี้แกล้งที่ชอบซูมเข้าไฟแช็กสีชมพูทุกครั้งที่ไฟคุณดับ",
+        "en": "Cheeky camera operator who zooms straight onto the pink lighter after every failed spark"
+      },
+      "secret": {
+        "th": "เคยเห็นพี่เข้มแอบแชะไฟแช็กสีชมพูหลังเต็นท์ตอนซีซันที่แล้ว",
+        "en": "Caught Khem sneaking a pink lighter behind a tent last season"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "spark",
+      "label": {
+        "th": "ฝีมือจุดไฟ",
+        "en": "Bushcraft grit"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแถและลองวิธีจุดไฟสุดพิสดารได้ฮาไม่หยุด",
+        "en": "Rises as your seven fire attempts escalate brilliantly"
+      }
+    },
+    {
+      "id": "khem",
+      "label": {
+        "th": "เปิดใจพี่เข้ม",
+        "en": "Bonding with Khem"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อช่วยให้พี่เข้มยอมรับความจริงโดยไม่เสียหน้า",
+        "en": "Rises when you let Khem drop his macho act safely"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "pink-drop",
+      "name": {
+        "th": "กองไฟที่ 1 · ไฟแช็กสีชมพู",
+        "en": "Attempt 1 · The Pink Lighter"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ป่าเขาใหญ่เวลาหกโมงเย็น หมอกชื้นลอยต่ำ คุณกำลังคุกเข่าปั่นไม้ไผ่หน้ากล้องอย่างมาดมั่น—จนกระทั่งไฟแช็กพลาสติกสีชมพูสะท้อนแสงร่วงจากกระเป๋ากางเกงลงกลางกองฟืนดังแป๊ก!",
+            "en": "Six PM in damp misty hills. You kneel dramatically twirling bamboo for the cameras—until a neon-pink convenience-store lighter clatters right onto the logs!"
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "card": {
+              "th": "18:05 น. · กองไฟที่ 1 (ล้มเหลว)",
+              "en": "6:05 PM · Fire #1 (Failed)"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้หน้าพร้อมยิ้มสะใจ) ฮ่า!! จับได้คาหนังคาเขาครับพี่อาร์ต! สายลุยตัวปลอมพกไฟแช็กสีชมพูเจ็ดบาทเข้าป่า!",
+            "en": "(points triumphantly) HA!! Caught red-handed, Art! A seven-baht neon-pink lighter in a bushcraft doc!"
+          },
+          "who": "rival-nate",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "rival-nate",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 82,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0,
+                    "pose": "neutral"
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 62,
+                    "y": 0,
+                    "size": 108,
+                    "tilt": -3,
+                    "pose": "roast-laugh"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ซูมกล้องเข้าไฟแช็กสีชมพูเต็มจออย่างชั่วร้าย) สีชมพูบาร์บี้สะท้อนแสงด้วยนะคะ คมชัดระดับสี่เคเลย!",
+            "en": "(mercilessly zooms 4K onto the pink plastic) Fluorescent Barbie pink—razor sharp!"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "left"
+              },
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กุมขมับลดคลิปรันคิวลง) เดี๋ยวนะ... เราถ่ายสารคดีเอาตัวรอดธรรมชาติบริสุทธิ์นะครับ อธิบายมาเดี๋ยวนี้ว่าไฟแช็กนี้มาจากไหน!",
+            "en": "(rubs temples) This is a pure-nature survival doc! Explain that lighter right now!"
+          },
+          "who": "pd-art",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนกอดอกใกล้ฝักมีดเดินป่า สายตาแอบเลิ่กลั่กแวบเดียวตอนเห็นสีชมพู) ...ฮึ่ม! ของแบบนี้ไม่มีในสารบบนักผจญภัยตัวจริงหรอกครับ!",
+            "en": "(folds arms near his machete sheath, eyes flickering once at the pink plastic) ...Hmph! No real woodsman owns one of those!"
+          },
+          "who": "host-khem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแช็กสีชมพูนอนเด่นกลางกองฟืน กล้องจับภาพนิ่งกริบ พี่อาร์ตรอคำอธิบาย!",
+          "en": "The pink lighter gleams on the logs. Art waits for your explanation!"
+        },
+        "options": [
+          {
+            "id": "signal-mirror-bluff",
+            "label": {
+              "th": "นั่นไม่ใช่ไฟแช็กจุดไฟ! นั่น 'แท่งสีสะท้อนแสงส่งสัญญาณขอความช่วยเหลือ' เผื่อหลงป่า!",
+              "en": "Not for fire! That’s an emergency neon-pink rescue beacon in case I get lost!"
+            },
+            "next": "fork-bag-evidence",
+            "reply": {
+              "say": {
+                "th": "(เอียงคอมองถังดับเพลิงตัวเอง) ...มีแก๊สอยู่ข้างในด้วยนะครับ เอาไว้ส่งสัญญาณแบบไหนเอ่ย",
+                "en": "(tilts head by his extinguisher) ...Full of butane? What kind of rescue beacon?"
+              },
+              "who": "medic-pong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "prove-bamboo-now",
+            "label": {
+              "th": "เอาไฟแช็กไปเก็บเลยพี่อาร์ต! เดี๋ยวฉันปั่นไม้ไผ่จุดให้ติดตรงนี้ให้ดูด้วยมือเปล่า!",
+              "en": "Confiscate it, Art! I’ll spark bare-handed bamboo right here to prove my skill!"
+            },
+            "next": "fork-bag-evidence",
+            "reply": {
+              "say": {
+                "th": "ดีครับ! ผมจับเวลาให้เลย พี่ป๋องเตรียมถังดับเพลิงเก้อได้เลย!",
+                "en": "Love it! Starting the clock—Pong’s extinguisher stays idle!"
+              },
+              "who": "rival-nate",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 3,
+              "khem": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-khem-demo",
+            "label": {
+              "th": "อันนี้เก็บตกมาจากลานจอดรถ! งั้นให้พี่เข้มสาธิตวิธีปั่นไม้ไผ่เป็นตัวอย่างก่อนดีไหม!",
+              "en": "Found it by the car park! Maybe Host Khem can demonstrate bamboo friction first?"
+            },
+            "next": "fork-khem-dodge",
+            "reply": {
+              "say": {
+                "th": "(สะดุ้งเล็กน้อย รีบไอแก้เก้อ) แค่กๆ! พิธีกรต้องให้แขกรับเชิญได้โชว์ฝีมือเต็มที่สิครับ! ลุยเลย!",
+                "en": "(startles, coughing stiffly) Ahem! A good host lets guests shine first! Go ahead!"
+              },
+              "who": "host-khem",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "khem": 3,
+              "spark": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "pd-art",
+          "believed": {
+            "next": "fork-khem-dodge",
+            "reply": {
+              "say": {
+                "th": "โอเค เก็บไฟแช็กสีชมพูใส่ถุงหลักฐาน! เริ่มถ่ายการจุดไฟธรรมชาติรอบสองได้เลย!",
+                "en": "Fine, bagging the pink lighter! Rolling take two of natural fire!"
+              },
+              "who": "pd-art",
+              "pose": "neutral"
+            },
+            "change": {
+              "spark": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-bag-evidence",
+            "reply": {
+              "say": {
+                "th": "ผมไม่เชื่อสักคำ แต่ถ้าคุณจุดไฟธรรมชาติติดภายในเย็นนี้ ผมจะตัดช็อตไฟแช็กออกให้!",
+                "en": "Don’t buy a word—spark a real natural fire before dark and I’ll cut the lighter clip!"
+              },
+              "who": "pd-art",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "khem": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "pink-lighter",
+          "asset": "prop.candle-red",
+          "name": {
+            "th": "ไฟแช็กพลาสติกสีชมพู",
+            "en": "Neon-pink lighter"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ไฟแช็กร้านสะดวกซื้อราคา 7 บาท มีลายสติกเกอร์น้องหมีติดตรงปุ่มจุด เหมือนอันที่โผล่จากฝักมีดใครบางคน",
+            "en": "Seven-baht convenience lighter with a bear sticker—identical to a tiny pink edge peeking from someone’s sheath"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fork-bag-evidence",
+      "name": {
+        "th": "ยึดไฟแช็กสีชมพู",
+        "en": "Pink lighter impounded"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่อาร์ตคีบไฟแช็กสีชมพูใส่ถุงซิปล็อกอย่างเคร่งขรึม บิวตามถ่ายใกล้ๆ เหมือนคดีอาชญากรรมระดับชาติ",
+            "en": "Art seals the neon-pink lighter into a ziplock bag like crime-scene evidence while Bew tracks it in tight close-up."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บเข้าแฟ้มหลักฐานเรียบร้อยค่ะ จากนี้ไปมือเปล่ากับไม้ไผ่ล้วนๆ นะคะ!",
+            "en": "Bagged and tagged! Pure bare hands and bamboo from here!"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวผมช่วยหาไม้ไผ่ที่เปียกที่สุด—เอ๊ย แห้งที่สุดในแถวนี้มาให้ลองเลยครับ!",
+            "en": "Let me fetch the wettest—I mean driest bamboo in the clearing!"
+          },
+          "who": "rival-nate",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              },
+              {
+                "who": "cam-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถูฝ่ามือวอร์มแขน) เตรียมดูทฤษฎีแรงเสียดทานของจริงได้เลยเนตร!",
+            "en": "(rubs palms together) Get ready for pure friction physics, Nate!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "damp-wood"
+      }
+    },
+    {
+      "id": "fork-khem-dodge",
+      "name": {
+        "th": "ข้ออ้างของพี่เข้ม",
+        "en": "Khem’s smooth dodge"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่เข้มรีบก้าวถอยหลังไปสองก้าวแล้วทำท่าวอร์มข้อมืออย่างมีพิรุธ พี่ป๋องมองตามอย่างรู้ทัน",
+            "en": "Khem steps two paces back, stretching his wrists suspiciously while Safety Pong watches with a knowing smirk."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "mystery",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระแอมเสียงเข้ม) วันนี้ความชื้นสัมพัทธ์แปดสิบห้าเปอร์เซ็นต์ ผมขอให้แขกรับเชิญได้สัมผัสธรรมชาติก่อนดีกว่า!",
+            "en": "(deep gruff voice) Humidity’s eighty-five percent—better let our guest experience nature first!"
+          },
+          "who": "host-khem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหูคุณ) ห้าปีที่ออกกองด้วยกัน พี่เข้มยังไม่เคยปั่นไม้ไผ่ติดหน้ากล้องเลยสักครั้งนะครับ",
+            "en": "(whispers beside you) Five seasons on set—never once seen Khem spark bamboo live."
+          },
+          "who": "medic-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "right"
+              },
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หรี่ตามองฝักมีดพี่เข้ม) ...อย่างนี้นี่เอง พิธีกรสายลุยมีเรื่องปิดบังอยู่สินะ",
+            "en": "(squints at Khem’s machete sheath) ...Aha. The macho woodsman has a secret."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "damp-wood"
+      }
+    },
+    {
+      "id": "damp-wood",
+      "name": {
+        "th": "เตรียมกองฟืนรอบสอง",
+        "en": "Stacking damp kindling"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "หมอกเย็นเริ่มลงหนาขึ้นทุกนาที พี่อาร์ตส่องไฟสปอตไลต์พกพาลงบนกองกิ่งไม้เปียกชื้นกลางลาน",
+            "en": "Evening mist thickens by the minute. Art aims a portable LED straight onto the damp twig pile."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "กล้องเดินครับ! แสดงวิธีจุดไฟโบราณรอบที่สองกับรอบที่สามได้เลย!",
+            "en": "Rolling! Show us primitive fire methods two and three!"
+          },
+          "who": "pd-art",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดถังดับเพลิงยืนนิ่งเป็นเสาหลัก) พร้อมดับเพลิงตลอดยี่สิบสี่ชั่วโมงครับพี่อาร์ต!",
+            "en": "(hugs his extinguisher like a sentry) Standing by for flames 24/7, Art!"
+          },
+          "who": "medic-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "left"
+              },
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบธนูปั่นไม้กับแว่นขยายขึ้นมาตั้งท่า) ไม่ติดให้มันรู้ไป!",
+            "en": "(lifts bow-drill and lens) One of these has to spark!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขยับขาตั้งกล้องเข้าใกล้กองฟืนแล้วกระซิบแซว) พี่คะ แดดตกหลังเขาไปยี่สิบนาทีแล้วนะคะ แว่นขยายมันจะรับแสงจากดาวดวงไหนเอ่ย",
+            "en": "(shifts her tripod closer, teasing) Sunset was twenty minutes ago—which star are you aiming that magnifying glass at?"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "right"
+              },
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดอกรอจับเวลาด้วยสีหน้ามั่นใจเต็มร้อย) เอาเลยครับ ผมให้เวลาสามนาที ถ้าควันขึ้นผมเลี้ยงกาแฟทั้งกองถ่าย!",
+            "en": "(folds arms starting his stopwatch) Three minutes on the clock—one wisp of smoke and coffee’s on me!"
+          },
+          "who": "rival-nate",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "attempts-2-3"
+      }
+    },
+    {
+      "id": "attempts-2-3",
+      "name": {
+        "th": "กองไฟที่ 2 และ 3 · หินเหล็กไฟกับแว่นขยาย",
+        "en": "Fires #2 & #3 · Flint & Lens"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ยี่สิบนาทีผ่านไป กองไฟที่ 2 ด้วยธนูปั่นไม้จบลงที่เชือกขาดดีดหน้าผากเนตร กองไฟที่ 3 คุณลองเอาแว่นขยายรับแสงอาทิตย์—ตอนหกโมงครึ่งที่เมฆบังฟ้ามิด!",
+            "en": "Twenty minutes later: Fire #2 (bow drill) ends with the string snapping onto Nate’s forehead. Fire #3: magnifying glass—at 6:30 PM under solid cloud cover!"
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "card": {
+              "th": "18:30 น. · ดับไปแล้ว 3 รอบ",
+              "en": "6:30 PM · 0 for 3"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนหาวถือถังดับเพลิง) สามรอบแล้วนะครับ ยังไม่มีแม้แต่กลิ่นควัน เดี๋ยวผมวางถังไปต้มน้ำรอก่อนดีไหม",
+            "en": "(yawns gripping the extinguisher) Zero for three, zero smoke. Mind if I go boil kettle water?"
+          },
+          "who": "medic-pong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนตอนตีนดอยบอกบิวว่าซื้อแค่ \"{lie}\" ไงครับ แล้วไฟแช็กสีชมพูเจ็ดบาทนี่โผล่มาจากไหน!",
+            "en": "At the trailhead you told Bew you only bought \"{lie}\"—so where did that pink lighter come from?!"
+          },
+          "who": "rival-nate",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลูบหน้าผากแดงเถือก) ส่องแว่นขยายตอนพระอาทิตย์ตกเนี่ยนะ! คุณเคยเข้าป่าจริงหรือเปล่าเนี่ย!",
+            "en": "(rubs his red forehead) Magnifying glass at sunset?! Have you ever left Bangkok?!"
+          },
+          "who": "rival-nate",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              },
+              {
+                "who": "medic-pong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างกล้องตอนพี่เข้มเดินไปหลังเต็นท์) พี่... เมื่อกี้ตอนพี่เข้มก้มเก็บฟืน ฉันเห็นขอบพลาสติกสีชมพูโผล่จากฝักมีดแกด้วยนะ",
+            "en": "(whispers beside the lens as Khem steps behind a tent) Hey... when Khem bent down, I saw neon-pink plastic taped inside his machete sheath."
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ฟ้าเริ่มมืด กองถ่ายเริ่มหิวข้าว คุณต้องเลือกแผนสำหรับกองไฟที่ 4 และ 5",
+          "en": "Dusk deepens and crew stomachs rumble. Pick your move for Attempts #4 and #5."
+        },
+        "options": [
+          {
+            "id": "follow-khem-tent",
+            "label": {
+              "th": "ขอพักเบรกเข้าป่าเก็บกาบมะพร้าว แล้วแอบเดินไปดูพี่เข้มหลังเต็นท์เงียบๆ",
+              "en": "Call a tinder break and quietly check on Khem behind the tent"
+            },
+            "next": "fork-khem-secret",
+            "reply": {
+              "say": {
+                "th": "ฉันปิดกล้องเดินตามไปถ่ายวิวต้นไม้ห่างๆ ให้นะ ไม่แฉพี่เข้มหรอก!",
+                "en": "Shutting off audio—just shooting trees from far back!"
+              },
+              "who": "cam-bew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "khem": 3
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "challenge-nate-flint",
+            "label": {
+              "th": "เก่งนักใช่ไหมเนตร! ส่งหินเหล็กไฟแสนแพงของนายมาลองกองไฟที่ 4 ด้วยกันเลย!",
+              "en": "Think you’re better, Nate? Bring your pricey ferro-rod and try Fire #4 yourself!"
+            },
+            "next": "fork-nate-fail",
+            "reply": {
+              "say": {
+                "th": "(ชะงักหน้าเจื่อนทันที) เอ่อ... หินเหล็กไฟผมเป็นรุ่นสะสมครับ เดี๋ยวเป็นรอย!",
+                "en": "(freezes nervously) Uh... mine is a collector’s edition, can’t scratch it!"
+              },
+              "who": "rival-nate",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spark": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "try-battery-foil",
+            "label": {
+              "th": "กองไฟที่ 4 ใช้ถ่านไฟฉายกับฟอยล์ห่อหมากฝรั่ง! วิทยาศาสตร์ต้องชนะป่าชื้น!",
+              "en": "Fire #4: flashlight battery plus gum foil! Science beats damp forest!"
+            },
+            "next": "fork-nate-fail",
+            "reply": {
+              "say": {
+                "th": "(รีบยกถังดับเพลิงขึ้นเตรียมทันที) อันนี้มีลุ้นไฟช็อตมือมากกว่าไฟติดฟืนนะครับ!",
+                "en": "(hoists extinguisher eagerly) Higher odds of singed thumbs than campfires!"
+              },
+              "who": "medic-pong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 3,
+              "khem": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "cam-bew",
+          "believed": {
+            "next": "fork-khem-secret",
+            "reply": {
+              "say": {
+                "th": "ไปคุยกับพี่เข้มดีๆ นะพี่ จริงๆ แกเป็นคนใจดีมากแค่โดนทีมงานบีบให้ทำตัวโหด",
+                "en": "Be gentle with Khem—he’s a sweetheart forced into the macho image."
+              },
+              "who": "cam-bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "khem": 2
+            }
+          },
+          "doubted": {
+            "next": "fork-nate-fail",
+            "reply": {
+              "say": {
+                "th": "กล้องพร้อมถ่ายกองไฟที่ 4 แล้วค่ะพี่ อย่าให้ฟอยล์บินเข้าเลนส์นะ!",
+                "en": "Rolling on Fire #4—don’t spark my lens!"
+              },
+              "who": "cam-bew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "broken-bow",
+          "asset": "prop.shovel",
+          "name": {
+            "th": "ธนูปั่นไม้เชือกขาด",
+            "en": "Snapped bow-drill"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ปลายไม้ไผ่ไม่แม้แต่จะอุ่น แถมมีรอยน้ำค้างเกาะชุ่มจนแทบปลูกถั่วงอกได้",
+            "en": "Bamboo tip isn’t even lukewarm—so damp you could sprout beans on it"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "fork-khem-secret",
+      "name": {
+        "th": "หลังเต็นท์พี่เข้ม",
+        "en": "Behind Khem’s tent"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเต็นท์พิธีกรที่พ้นระยะกล้อง พี่เข้มกำลังนั่งแอบปั่นไม้ไผ่เหงื่อท่วมหัวอยู่คนเดียว ข้างเข่ามีฝักมีดที่เทปพันสายไฟหลุดออกจนเห็นไฟแช็กสีชมพูรุ่นเดียวกันเป๊ะ",
+            "en": "Out of camera range behind his tent, Host Khem sweats over a bamboo stick alone—beside a machete sheath whose peeled tape reveals an identical neon-pink lighter."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "18:45 น. · หลังเต็นท์พี่เข้ม",
+              "en": "6:45 PM · Behind Khem’s Tent"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สะดุ้งโหยงรีบเอาหมวกปิดไฟแช็กสีชมพู) เฮ้ย!! ...เห็นหมดแล้วใช่ไหมครับ อย่าเอาไปบอกพี่อาร์ตกับเนตรนะ",
+            "en": "(jumps, slamming his hat over the pink lighter) Whoa!! ...You saw it, didn’t you? Don’t tell Art or Nate."
+          },
+          "who": "host-khem",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รุ่นเดียวกันแถมสติกเกอร์น้องหมีเหมือนกันเป๊ะเลยนะพี่เข้ม... แปลว่าพี่ก็ปั่นไม้ไผ่ไม่เคยติดเหมือนกันเหรอ",
+            "en": "Exact same model, exact same bear sticker... You’ve never lit a bamboo fire either?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถอนหายใจยาวจนไหล่ลู่ลง หมดมาดสายลุยทันที) ห้าปีที่จัดรายการนี้ ผมซ้อมปั่นจนมือพองทุกซีซัน แต่น้ำค้างป่าไทยมันชื้นจะตาย ทีมงานก่อนหน้าเลยแอบจุดให้ตอนคัตกล้องตลอด",
+            "en": "(slumps, macho armour gone) Five seasons of blisters—Thai hill dew is soaking wet! Old producers always lit it off-camera between takes."
+          },
+          "who": "host-khem",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่เข้มมองไฟแช็กสีชมพูในมืออย่างอับอาย ขณะที่หน้ากองไฟพี่อาร์ตกำลังเร่งให้เริ่มกองไฟที่ 6",
+          "en": "Khem stares sheepishly at his pink lighter while Art calls everyone back for Fire #6."
+        },
+        "options": [
+          {
+            "id": "pact-two-lighters",
+            "label": {
+              "th": "ไม่เห็นต้องอายพี่เข้ม! มาซ้อมขูดหินเหล็กไฟจริงด้วยกัน หรือสารภาพหน้ากล้องให้ฮาทั้งป่า!",
+              "en": "Nothing to hide, Khem! Strike real flint together—or laugh about pink lighters live!"
+            },
+            "next": "tinder-prep",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างครั้งแรกของวัน) ...พูดจริงเหรอ งั้นขอลองหินเหล็กไฟพี่ป๋องกับใยฝ้ายแห้งในกระเป๋าผมอีกสักตั้ง! ถ้าติดขึ้นมาจริงนี่ภูมิใจกว่าได้รางวัลอีก!",
+                "en": "(first real smile all day) ...Serious? Grab dry cotton from my kit—let’s try real flint together once!"
+              },
+              "who": "host-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "khem": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-khem-cover",
+            "label": {
+              "th": "ความลับพี่ปลอดภัยแน่นอน เดี๋ยวฉันกลับไปล่อความสนใจด้วยกองไฟที่ 6 เอง!",
+              "en": "Your secret’s safe with me—I’ll keep the cameras busy with Fire #6!"
+            },
+            "next": "tinder-prep",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณมากครับ... นี่ เอาใยฝ้ายแห้งชุบขี้ผึ้งในเป้ผมไปซ่อนใต้กองฟืนด้วย มันติดประกายไฟไวกว่าไม้ชื้นสิบเท่า!",
+                "en": "Thank you... here, dry waxed cotton from my pack—catches real sparks ten times faster!"
+              },
+              "who": "host-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "khem": 3,
+              "spark": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "tease-pink-club",
+            "label": {
+              "th": "ยินดีต้อนรับสู่ชมรมไฟแช็กเจ็ดบาทนะพี่เข้ม พี่กับฉันซื้อร้านเดียวกันแน่!",
+              "en": "Welcome to the Seven-Baht Pink Lighter Club, Khem—same corner store too!"
+            },
+            "next": "tinder-prep",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะลั่น) สีชมพูมันหาง่ายเวลาตกพื้นหญ้านะครับ! ไม่ใช่เพราะชอบสีชมพูสักหน่อย!",
+                "en": "(bursts out laughing) Pink is high-visibility in grass! Pure tactical choice!"
+              },
+              "who": "host-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "khem": 3,
+              "spark": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "khem-sheath",
+          "asset": "prop.sword",
+          "name": {
+            "th": "ฝักมีดเดินป่าของพี่เข้ม",
+            "en": "Khem’s machete sheath"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้านในมีเทปพันสายไฟพันไฟแช็กสีชมพูสติกเกอร์หมีไว้แนบเนียน พร้อมพลาสเตอร์แปะแผลมือพองห้าแผ่น",
+            "en": "Electrical tape secures an identical bear-sticker pink lighter beside five blister plasters"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fork-nate-fail",
+      "name": {
+        "th": "กองไฟที่ 4 และ 5 · เนตรลองเอง",
+        "en": "Fires #4 & #5 · Nate’s Turn"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "กองไฟที่ 4 ถ่านไฟฉายกับฟอยล์หมากฝรั่งมีควันจิ๋วๆ ลอยขึ้นหนึ่งวินาทีก่อนดับสนิทเพราะน้ำค้างหยดใส่เป๊ะ ส่วนกองไฟที่ 5 เนตรทนไม่ไหวลงมือปั่นไม้ไผ่เอง—และทำไม้หักคามือในห้าวินาที!",
+            "en": "Fire #4: battery and gum foil puffs one heroic wisp before a dewdrop snipes it dead. Fire #5: Nate snaps and tries bamboo himself—snapping the stick clean in half in five seconds!"
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "card": {
+              "th": "18:50 น. · ดับไปแล้ว 5 รอบ",
+              "en": "6:50 PM · 0 for 5"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือไม้ไผ่หักสองท่อนหน้าซีด) มะ...ไม้ไผ่แถวนี้มันชื้นผิดมาตรฐานครับพี่อาร์ต! ไม่เกี่ยวฝีมือผม!",
+            "en": "(holds two snapped halves, pale) This bamboo violates moisture standards, Art! Not my technique!"
+          },
+          "who": "rival-nate",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือถังดับเพลิงมาปลอบ) เนตรลองส่องฝักมีดพี่เข้มดูสิ เมื่อกี้พี่เข้มแอบวิ่งไปหลังเต็นท์พร้อมไฟแช็กสีชมพูอีกอันแล้วนะ",
+            "en": "(pats him with the extinguisher) Even Khem can’t spark wet bamboo—he’s got a matching pink lighter in his sheath."
+          },
+          "who": "medic-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "left"
+              },
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กุมท้องที่ร้องโครกคราก) หกโมงห้าสิบแล้วครับทุกคน... ถ้ากองไฟที่ 6 กับ 7 ยังไม่ติด คืนนี้เรากินปลากระป๋องเย็นชืดกันทั้งกองแน่",
+            "en": "(stomach growling audibly) Nearly seven, folks... if Fires #6 and #7 flop, we’re eating cold canned sardines."
+          },
+          "who": "pd-art",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เนตรเงียบกริบ พี่เข้มเดินกลับออกมาจากหลังเต็นท์ด้วยสีหน้ากระอักกระอ่วน",
+          "en": "Nate falls quiet as Khem returns from behind his tent looking awkward."
+        },
+        "options": [
+          {
+            "id": "invite-khem-team",
+            "label": {
+              "th": "ชวนพี่เข้มกับเนตรมาช่วยกันตั้งกองไฟที่ 6 แบบทีมเวิร์ก ใครมีทริกอะไรเอามารวมกัน!",
+              "en": "Pull Khem and Nate into a team effort for Fire #6—pool every trick we’ve got!"
+            },
+            "next": "crew-hungry",
+            "reply": {
+              "say": {
+                "th": "(ตาเป็นประกายโล่งใจ) ดีครับ! การเอาตัวรอดจริงคือการทำงานเป็นทีม ไม่ใช่เก๊กเดี่ยว!",
+                "en": "(relieved smile) Agreed! Real survival is teamwork, not solo ego!"
+              },
+              "who": "host-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "khem": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-pong-kit",
+            "label": {
+              "th": "พี่ป๋อง ในกระเป๋าพยาบาลมีสำลีแห้งกับวาสลีนไหม นั่นแหละเชื้อไฟธรรมชาติที่ถูกต้องตามตำรา!",
+              "en": "Pong, got dry cotton and petroleum jelly in the first-aid kit? Legit survival tinder!"
+            },
+            "next": "crew-hungry",
+            "reply": {
+              "say": {
+                "th": "ในที่สุดกระเป๋าพยาบาลผมก็ได้ออกกล้องสักที! จัดไปเลยครับ!",
+                "en": "Finally my med-kit gets screen time! Right here!"
+              },
+              "who": "medic-pong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 3,
+              "khem": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "roast-nate-bamboo",
+            "label": {
+              "th": "ตกลงไม้ไผ่หักนี่ให้พี่อาร์ตเก็บไว้เป็นตอนพิเศษ 'คู่แข่งสายคลีนกับไม้เปียก' ใช่ไหมเนตร!",
+              "en": "Keeping Nate’s snapped bamboo for the bonus episode 'Purist vs Damp Stick'?"
+            },
+            "next": "crew-hungry",
+            "reply": {
+              "say": {
+                "th": "ถ่ายทันทุกเฟรมเลยค่ะ เนตรไม่ต้องห่วง!",
+                "en": "Caught every frame in 4K, Nate!"
+              },
+              "who": "cam-bew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cotton-kit",
+          "asset": "prop.first-aid",
+          "name": {
+            "th": "กระเป๋าพยาบาลพี่ป๋อง",
+            "en": "Pong’s first-aid kit"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ข้างในมีสำลีแห้งห่อซีลกันน้ำกับปิโตรเลียมเจลลี่—เชื้อไฟระดับตำราเอาตัวรอดของแท้",
+            "en": "Sealed dry cotton wool and petroleum jelly—textbook wilderness tinder"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "tinder-prep",
+      "name": {
+        "th": "กองไฟที่ 6 · ควันแรกของค่ำคืน",
+        "en": "Attempt #6 · First Smoke"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกับพี่เข้มช่วยกันเรียงกิ่งไม้แห้งใต้ใบตองกันน้ำค้าง กองไฟที่ 6 ลองใช้หินเหล็กไฟขูดกับสำลีชุบขี้ผึ้ง—ประกายไฟแตกเปรี๊ยะ แต่ลมภูเขาพัดวูบดับในวินาทีที่สอง!",
+            "en": "You and Khem build a dry shelter under banana leaves. Fire #6 sparks fierce orange on waxed cotton—until a mountain gust snuffs it out on second two!"
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "19:00 น. · ดับไปแล้ว 6 รอบ",
+              "en": "7:00 PM · 0 for 6"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เข่าเปื้อนดินแต่ตาเป็นประกาย) เกือบแล้ว!! เมื่อกี้ควันขึ้นจริงด้วย! เหลืออีกแค่ก้าวเดียว!",
+            "en": "(knees muddy, eyes blazing) SO CLOSE!! Real smoke!! One tweak away!"
+          },
+          "who": "host-khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหลืออีกหนึ่งรอบนะคะทุกคน กองไฟที่ 7 แล้ว แบตกล้องเหลือสิบเปอร์เซ็นต์!",
+            "en": "Last shot, folks—Fire #7, camera battery at ten percent!"
+          },
+          "who": "cam-bew",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "right"
+              },
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เป่าฝุ่นจากมือแล้วยิ้มให้พี่เข้ม) ควันมาแล้วพี่เข้ม รอบที่ 7 ติดจริงแน่นอน!",
+            "en": "(dusts off hands, smiling at Khem) Smoke is halfway there—Attempt #7 catches for sure!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "night-falls"
+      }
+    },
+    {
+      "id": "crew-hungry",
+      "name": {
+        "th": "กองไฟที่ 6 · ควันจิ๋วดับวูบ",
+        "en": "Attempt #6 · Almost There"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งคุณ เนตร และพี่เข้มล้อมวงบังลมรอบกองไฟที่ 6 ประกายหินเหล็กไฟกระเด็นใส่สำลีจนเกิดควันสีขาวสวย—ก่อนที่พี่ป๋องจะเผลอจามพ่นลมใส่ดับพรึ่บ!",
+            "en": "You, Nate, and Khem shield Attempt #6 together. Flint sparks bloom white smoke on dry cotton—until Pong accidentally sneezes it straight out!"
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "19:00 น. · ดับไปแล้ว 6 รอบ",
+              "en": "7:00 PM · 0 for 6"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทำหน้าจ๋อยกอดถังดับเพลิง) ขอโทษครับทุกคน... ควันเข้าจมูกผมพอดีเลย...",
+            "en": "(hugging his extinguisher sheepishly) Sorry guys... smoke tickled my nose..."
+          },
+          "who": "medic-pong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบที่ 7 รอบสุดท้ายแล้วครับทุกคน! กองถ่ายหิวจนจะแทะขาตั้งกล้องแล้ว!",
+            "en": "Fire #7—final attempt! Crew’s hungry enough to chew tripods!"
+          },
+          "who": "pd-art",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาล่ะ กองไฟสุดท้ายของคืนนี้ แบตกล้องเหลือสิบเปอร์เซ็นต์พอดีเป๊ะ!",
+            "en": "Final fire of the night—battery sitting right on ten percent!"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "right"
+              },
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "night-falls"
+      }
+    },
+    {
+      "id": "night-falls",
+      "name": {
+        "th": "วงล้อมบังลม",
+        "en": "Circle against the wind"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงจิ้งหรีดดังรอบแนวป่า ทุกคนขยับเข้ามานั่งล้อมกองฟืนชิดขึ้นเพื่อบังลมหนาวโดยไม่ได้นัดหมาย",
+            "en": "Crickets rise from the treeline. Without a word, the whole crew edges closer round the woodpile to block the mountain chill."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นสำลีแห้งก้อนสุดท้ายวางลงตรงกลางอย่างประณีต) คราวนี้ไม่ต้องรีบครับ ลมสงบเมื่อไหร่ค่อยขูด",
+            "en": "(places the final cotton tuft carefully) No rush this time—strike when the wind drops."
+          },
+          "who": "host-khem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมกางเสื้อกันลมช่วยบังฝั่งทิศเหนือให้แล้วครับ เต็มที่เลย!",
+            "en": "Windbreaker spread across the north side—all yours!"
+          },
+          "who": "rival-nate",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              },
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สูดอากาศเย็นแล้วจับหินเหล็กไฟแน่น) หกครั้งที่ผ่านมาถือว่าซ้อมใหญ่ รอบเจ็ดของจริงแล้ว",
+            "en": "(breathes in crisp night air, gripping flint) Six dress rehearsals down—Attempt Seven is showtime."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งยองๆ ข้างบิวพร้อมไฟฉายส่องพื้น) ขอแค่เปลวไฟเล็กเท่าหัวไม้ขีดก็พอแล้วครับทุกคน กองถ่ายพร้อมเฮทั้งป่า!",
+            "en": "(crouches beside Bew with a flashlight) Even one match-head flame and the whole crew cheers!"
+          },
+          "who": "pd-art",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โฟกัสคมกริบที่กองสำลีแล้วค่ะพี่! แบตกล้องเหลือแปดเปอร์เซ็นต์ รีบจุดเลย!",
+            "en": "Sharp focus on the cotton—battery at eight percent, spark it now!"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "fire-seven"
+      }
+    },
+    {
+      "id": "fire-seven",
+      "name": {
+        "th": "กองไฟที่ 7 · โอกาสสุดท้าย",
+        "en": "Attempt #7 · Last Spark"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ความมืดคลุมยอดเขาสนิท ไฟฉายจากกองถ่ายส่องรวมที่กองฟืนตรงกลาง ทุกคนกลั้นหายใจรอการจุดไฟครั้งที่ 7—รอบตัดสินระหว่างศักดิ์ศรีสารคดีกับข้าวเย็นของทั้งทีม",
+            "en": "Pitch night blankets the ridge. Crew flashlights converge on the kindling pile. Everyone holds their breath for Attempt #7—bushcraft pride versus dinner."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "action",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "strong"
+              }
+            ],
+            "card": {
+              "th": "19:10 น. · กองไฟที่ 7 (รอบตัดสิน)",
+              "en": "7:10 PM · Attempt #7"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คุกเข่าข้างคุณ พูดเบาๆ ให้ได้ยินกันสองคน) เอาไงดีครับ... จะลองขูดหินเหล็กไฟรอบสุดท้าย หรือจะควักไฟแช็กสีชมพูสองอันออกมาฮาให้จบเลย",
+            "en": "(kneels beside you, low voice) Your call... one last real flint strike, or whip out our twin pink lighters and laugh?"
+          },
+          "who": "host-khem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนบังลมด้านหลังให้อย่างเงียบๆ) รอบนี้ผมบังลมให้เองครับ ขอโทษที่แซวเรื่องไฟแช็กตอนแรกนะ",
+            "en": "(crouches quietly upwind) I’ll block the wind. Sorry for roasting you earlier."
+          },
+          "who": "rival-nate",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              },
+              {
+                "who": "host-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แอ็กชันครับ! กองไฟที่ 7 เริ่มได้เลย!",
+            "en": "Action! Attempt number seven!"
+          },
+          "who": "pd-art",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หินเหล็กไฟอยู่ในมือขวา สำลีแห้งวางอยู่ตรงหน้า—และไฟแช็กสีชมพูสองอันซ่อนอยู่ไม่ไกล!",
+          "en": "Flint in your right hand, dry cotton ahead—and two neon-pink lighters within reach!"
+        },
+        "options": [
+          {
+            "id": "twin-flint-victory",
+            "label": {
+              "th": "(จับมือพี่เข้มขูดหินเหล็กไฟลงสำลีแห้งพร้อมกัน) รอบนี้ติดจริงด้วยมือพวกเราสองคนนี่แหละ!",
+              "en": "(strikes flint onto cotton with Khem) This time we spark it for real, together!"
+            },
+            "next": "camp-supper",
+            "reply": {
+              "say": {
+                "th": "(เปลวไฟสีส้มลุกพรึ่บกลางความมืด พี่เข้มตาโตเหมือนเด็ก) ติดแล้ว!! ติดจริงๆ ด้วย!! ครั้งแรกในห้าปีของผมเลย!!",
+                "en": "(orange flame leaps into the dark, Khem wide-eyed like a kid) IT LIT!! FOR REAL!! First time in five years!!"
+              },
+              "who": "host-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "khem": 4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "khem",
+                  "min": 4
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "honest-pink-confess",
+            "label": {
+              "th": "(แชะไฟแช็กสีชมพูกลางกล้อง) ป่าหน้าฝนมันชื้น พกไฟแช็กเจ็ดบาทคือการเอาตัวรอดที่ฉลาดสุด!",
+              "en": "(clicks pink lighter on camera) In damp hills, a seven-baht lighter IS smart survival!"
+            },
+            "next": "camp-supper",
+            "reply": {
+              "say": {
+                "th": "(ควักไฟแช็กสีชมพูจากฝักมีดมาแชะช่วยอีกข้าง) ถูกต้องครับ!! สีชมพูมองเห็นง่ายในหญ้าด้วย!",
+                "en": "(whips his own pink lighter from his sheath to help) Seconded!! High-visibility tactical pink!"
+              },
+              "who": "host-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "team-ember-blow",
+            "label": {
+              "th": "(ขูดหินเหล็กไฟสุดแรงแล้วชวนทุกคนช่วยกันเป่าเบาๆ จนควันกลายเป็นเปลวไฟ)",
+              "en": "(strikes flint hard as everyone shields and nurses the ember into real flame)"
+            },
+            "next": "camp-supper",
+            "reply": {
+              "say": {
+                "th": "(ตาโตแทบน้ำตาไหล) เปลวไฟขึ้นแล้ว!! ตากล้องจับภาพนี้ไว้!! กินข้าวเย็นได้แล้วโว้ย!!",
+                "en": "(tearing up with joy) WE HAVE FLAME!! Keep rolling!! Dinner’s on!!"
+              },
+              "who": "pd-art",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "spark": 3,
+              "khem": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "seven-bust-spray",
+            "label": {
+              "th": "(ขูดพลาดจนหินเหล็กไฟตกถังน้ำ พี่ป๋องตกใจเผลอกดถังดับเพลิงฟู่ใส่กองฟืน!)",
+              "en": "(flint splashes into the bucket as startled Pong foams the whole woodpile!)"
+            },
+            "next": "camp-supper",
+            "reply": {
+              "say": {
+                "th": "อุ๊ย!! มือลั่นครับทุกคน!! กองฟืนกลายเป็นเค้กวิปครีมไปแล้ว!!",
+                "en": "Oops!! Slippery trigger!! The woodpile is now whipped cream!!"
+              },
+              "who": "medic-pong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "spark": -3,
+              "khem": -3
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "host-khem",
+          "believed": {
+            "next": "camp-supper",
+            "reply": {
+              "say": {
+                "th": "เจ็ดรอบแห่งประวัติศาสตร์ครับ! มาตั้งหม้อต้มมาม่ากันได้แล้ว!",
+                "en": "Seven historic attempts! Put the noodle pot on!"
+              },
+              "who": "host-khem",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "khem": 2,
+              "spark": 2
+            }
+          },
+          "doubted": {
+            "next": "camp-supper",
+            "reply": {
+              "say": {
+                "th": "ปิดกล้องครับ! ไม่ว่าจะติดหรือไม่ติด คืนนี้กองถ่ายขอกินข้าวอุ่นก่อน!",
+                "en": "Cut! Lit or not, this crew is eating warm food tonight!"
+              },
+              "who": "pd-art",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "spark": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "campfire-pile",
+          "asset": "prop.bonfire",
+          "name": {
+            "th": "กองฟืนรอบที่ 7",
+            "en": "Attempt #7 woodpile"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ซ้อนกิ่งไม้แห้งอย่างดีมีสำลีแห้งซ่อนอยู่ตรงกลาง รอแค่ประกายไฟเดียวหรือไฟแช็กสีชมพู",
+            "en": "Neatly stacked dry twigs cradling cotton tinder, waiting on one spark—or neon pink"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "camp-supper",
+      "name": {
+        "th": "มาม่ารอบกองไฟ",
+        "en": "Midnight noodles by the camp"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "สองทุ่มตรง กลิ่นมาม่าร้อนๆ กับหมูปิ้งหอมคลุ้งทั่วแคมป์ ทุกคนนั่งล้อมวงหัวเราะเล่าเรื่องกองไฟทั้งเจ็ดรอบอย่างไม่ถือสาใคร",
+            "en": "Eight PM. Hot noodles and grilled pork fill the clearing as everyone laughs through all seven fire attempts."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เทปนี้ตัดออกมาสนุกกว่าสารคดีเครียดๆ ตั้งเยอะค่ะพี่อาร์ต คนดูฮาน้ำตาไหลแน่นอน!",
+            "en": "This cut will crush stiff survival docs—viewers will cry laughing!"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบหน้าผมไม่พกอุปกรณ์หลักแสนแล้วครับ พกแค่สำลีกับความถ่อมตัวพอ",
+            "en": "Ditching hundred-thousand-baht gear next trip—just bringing cotton and humility."
+          },
+          "who": "rival-nate",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              },
+              {
+                "who": "cam-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกแก้วชาร้อนชนกับคุณ) ขอบคุณนะที่ทำให้คืนกลางป่าไม่ต้องเหงาและไม่ต้องเก๊กอีกต่อไป",
+            "en": "(clinks a hot tin mug with yours) Thanks for making tonight warm—and finally letting me drop the act."
+          },
+          "who": "host-khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มรับไออุ่นจากแก้วชา) คืนนี้เป็นเจ็ดกองไฟที่คุ้มค่าที่สุดเลยพี่เข้ม",
+            "en": "(smiles over the warm mug) Worth every single one of those seven tries, Khem."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกชามมาม่าขึ้นชูเหมือนถ้วยรางวัล) จากสารคดีเอาตัวรอดสุดโหด กลายเป็นรายการต้มมาม่ากลางป่าที่อบอุ่นที่สุดในซีซันเลยครับทุกคน!",
+            "en": "(lifts his noodle bowl like a trophy) From hardcore survival doc to the coziest noodle night of the season!"
+          },
+          "who": "pd-art",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "left"
+              },
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคี้ยวหมูปิ้งแก้มตุ่ยอย่างมีความสุข) วันนี้ถังดับเพลิงอาจไม่ได้ออกแรงเยอะ แต่กองถ่ายได้อิ่มท้องพร้อมกันทุกคนก็สุดยอดแล้วครับ!",
+            "en": "(chewing grilled pork happily) Extinguisher barely worked, yet every belly in camp is full—best shoot ever!"
+          },
+          "who": "medic-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "right"
+              },
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "starlight-pack"
+      }
+    },
+    {
+      "id": "starlight-pack",
+      "name": {
+        "th": "ใต้ดาวเต็มฟ้า",
+        "en": "Under clear mountain stars"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "เมฆชื้นลอยพ้นยอดเขา เผยทางช้างเผือกกระจ่างทั่วฟ้า พี่อาร์ตเก็บกล้องตัวสุดท้ายลงกระเป๋าอย่างอิ่มใจ",
+            "en": "Damp clouds drift clear of the ridge, revealing bright mountain stars as Art packs the last camera."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดกองเรียบร้อยครับทุกคน คืนนี้หลับฝันดี พรุ่งนี้ค่อยลงเขากันนะ",
+            "en": "That’s a wrap, crew—sleep tight, we head down the mountain tomorrow."
+          },
+          "who": "pd-art",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางถังดับเพลิงข้างเต็นท์อย่างสงบสุข) ราตรีสวัสดิ์ครับทุกคน ไม่ต้องมีไฟไหม้คืนนี้ก็ดีแล้ว!",
+            "en": "(sets his extinguisher peacefully by the tent) Goodnight, folks—happy to stay off duty!"
+          },
+          "who": "medic-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "right"
+              },
+              {
+                "who": "pd-art",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินถือแก้วชาร้อนมาส่งคุณหน้าเต็นท์พร้อมยิ้มสบายใจ) คืนนี้เป็นคืนแรกในห้าปีที่ผมนอนหลับโดยไม่ต้องคอยระวังว่าใครจะเปิดฝักมีดผมดูเลยครับ",
+            "en": "(brings hot tea to your tent, relaxed) First night in five years I’ll sleep without guarding my machete sheath."
+          },
+          "who": "host-khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะเบาๆ ใต้แสงดาว) พรุ่งนี้เช้าค่อยมาต้มกาแฟกินกันนะพี่เข้ม ใช้เตาแก๊สสนามก็ได้ไม่ว่ากันหรอก",
+            "en": "(chuckles softly under the stars) Coffee tomorrow morning, Khem—camp gas burner totally allowed."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s07-survival-gameshow",
+  "cover": {
+    "who": "pd-art",
+    "backdrop": "backdrop.campsite"
+  },
+  "endings": [
+    {
+      "id": "khem-first-spark",
+      "title": {
+        "th": "ประกายไฟแรกในห้าปี",
+        "en": "First Real Spark in Five Years"
+      },
+      "text": {
+        "th": "ช็อตที่คุณกับพี่เข้มช่วยกันขูดหินเหล็กไฟจนติดจริงกลางความมืดกลายเป็นฉากที่จริงใจที่สุดในประวัติศาสตร์รายการ พี่เข้มยอมสารภาพหน้ากล้องทั้งรอยยิ้มว่านี่คือครั้งแรกในห้าปีที่เขาจุดไฟธรรมชาติติดเองโดยไม่พึ่งไฟแช็กสีชมพู เรตติ้งพุ่งอันดับหนึ่ง และพี่เข้มมอบไฟแช็กสติกเกอร์หมีของตัวเองให้คุณเป็นที่ระลึก",
+        "en": "The shot of you and Khem sparking real flame together becomes the most heartfelt moment in the show’s run. Khem grins on air admitting it’s his first genuine spark in five years, ratings top the charts, and he gifts you his bear-sticker lighter as a keepsake."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยื่นไฟแช็กสีชมพูให้พร้อมยิ้มกว้าง) ปลดประจำการมันแล้วครับ จากนี้ไปผมจุดหินเหล็กไฟเป็นจริงๆ แล้ว!",
+            "en": "(hands over his pink lighter grinning) Retiring this for good—I’m a real flint-striker now!"
+          },
+          "who": "host-khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สารคดีตอนนี้อาจได้รางวัลสารคดียอดเยี่ยมเลยนะครับเนี่ย!",
+            "en": "Honestly submitting this episode for Documentary of the Year!"
+          },
+          "who": "pd-art",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["twin-flint-victory"]
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "tactical-pink-club",
+      "title": {
+        "th": "ไฟแช็กสีชมพูเชิงยุทธวิธี",
+        "en": "Tactical Neon-Pink"
+      },
+      "text": {
+        "th": "ช็อตที่คุณกับพี่เข้มควักไฟแช็กสีชมพูสติกเกอร์หมีออกมาแชะคู่กันกลางสารคดีกลายเป็นไวรัลระดับชาติ สโลแกน 'สีชมพูหาง่ายเวลาตกหญ้า' ขายดิบขายดีจนร้านสะดวกซื้อผลิตไฟแช็กรุ่น 'สายลุยสีชมพู' ออกมาวางขายจริง และเนตรซื้อมาห้อยคอไว้สองอัน",
+        "en": "You and Khem clicking twin bear-sticker pink lighters on camera goes nationwide. 'High-visibility tactical pink' sells out corner stores, and even purist Nate wears two on a lanyard."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ชูไฟแช็กสีชมพูคู่กับคุณ) ทฤษฎีเอาตัวรอดข้อแรก: อย่าปล่อยให้กองถ่ายหิวข้าว!",
+            "en": "(raises his pink lighter beside yours) Survival Rule One: never let the crew go hungry!"
+          },
+          "who": "host-khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "host-khem",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สีชมพูมันหาง่ายในป่าจริงๆ ครับ ผมซื้อติดเป้ไว้สามอันแล้ว!",
+            "en": "Pink really does pop in dark brush—bought three for my pack!"
+          },
+          "who": "rival-nate",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-nate",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["honest-pink-confess"]
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "circle-ember",
+      "title": {
+        "th": "กองไฟที่เจ็ดของทั้งทีม",
+        "en": "Attempt Seven Together"
+      },
+      "text": {
+        "th": "เปลวไฟดวงเล็กๆ ที่ทุกคนช่วยกันบังลมและเป่าจนลุกโชนอบอุ่นกว่ากองไฟไหนๆ ทั้งทีมได้กินมาม่าร้อนๆ ใต้ดาวเต็มฟ้า พี่อาร์ตเปลี่ยนชื่อตอนจาก 'ยอดมนุษย์กลางป่า' เป็น 'เจ็ดครั้งกว่าจะอุ่น' และได้รับคำชมว่าอบอุ่นที่สุดในรอบหลายปี",
+        "en": "That small flame nursed by the entire circle burns warmer than any solo triumph. Over steaming noodles under bright stars, Art retitles the episode 'Seven Tries to Warmth' to rave reviews."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "สารคดีดีที่สุดคือตอนที่ทุกคนเลิกเก๊กแล้วช่วยกันจริงๆ ครับ",
+            "en": "Best documentaries happen when everyone drops the act and helps."
+          },
+          "who": "pd-art",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "triumph",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "pd-art",
+                "spot": "left"
+              },
+              {
+                "who": "host-khem",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถังดับเพลิงผมว่างงานทั้งคืน แต่ผมอิ่มและมีความสุขมากครับ!",
+            "en": "Extinguisher stayed idle, belly’s full, couldn’t be happier!"
+          },
+          "who": "medic-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["team-ember-blow"]
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "seven-comedy-cut",
+      "title": {
+        "th": "สารคดีตลกแห่งปี",
+        "en": "Comedy Doc of the Year"
+      },
+      "text": {
+        "th": "ความพยายามจุดไฟสุดพิสดารทั้งเจ็ดรอบของคุณตั้งแต่แว่นขยายตอนค่ำยันฟอยล์หมากฝรั่งถูกตัดต่อเป็นสารคดีตลกที่มียอดวิวสิบล้าน พี่เข้มปลื้มมากที่ไม่ต้องเก๊กขรึมอีกต่อไป ส่วนบิวได้โบนัสพิเศษจากช็อตซูมไฟแช็กสีชมพู",
+        "en": "Your seven escalating fire blunders—from sunset magnifying glass to gum foil—get edited into a ten-million-view comedy documentary. Khem rejoices at ditching his grim persona, and Bew wins a bonus for her pink-lighter zooms."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ยอดวิวสิบล้านแล้วค่ะพี่! คนดูคอมเมนต์ชอบช็อตแว่นขยายตอนหกโมงครึ่งที่สุด!",
+            "en": "Ten million views! Viewers voted the sunset magnifying glass their favourite!"
+          },
+          "who": "cam-bew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "cam-bew",
+                "spot": "left"
+              },
+              {
+                "who": "pd-art",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซีซันหน้ากลับมาจุดไฟกลางสายฝนด้วยกันอีกนะครับ!",
+            "en": "Come back next season—we’re trying rainstorms!"
+          },
+          "who": "pd-art",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "spark",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.campsite"
+    },
+    {
+      "id": "foam-campfire",
+      "title": {
+        "th": "กองฟืนวิปครีม",
+        "en": "The Whipped-Cream Woodpile"
+      },
+      "text": {
+        "th": "โฟมดับเพลิงของพี่ป๋องกลบกองฟืนขาวโพลนเหมือนเค้กวันเกิด คืนนั้นทั้งกองถ่ายต้องเดินลงไปต้มมาม่าที่เตาแก๊สในครัวบ้านพักแทน พี่อาร์ตใส่ซาวด์เอฟเฟกต์การ์ตูนตอนโฟมพ่นใส่กองไฟที่ไม่มีแม้แต่ควัน ทำให้พี่ป๋องกลายเป็นไวรัลไปพร้อมคุณ",
+        "en": "Pong’s extinguisher buries the dry woodpile in birthday-cake foam. Everyone hikes down to the cabin gas stove for noodles, and Art adds cartoon sound effects to the smoke-free foam blast—making you and Pong viral co-stars."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนถือถังดับเพลิงเปล่าทำหน้าจ๋อย) ผมแค่อยากให้ถังนี้ได้ทำหน้าที่สักครั้งก่อนกลับบ้านครับ...",
+            "en": "(holding the empty cylinder glumly) Just wanted it to do its job once before we packed up..."
+          },
+          "who": "medic-pong",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "medic-pong",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตักมาม่าจากครัวบ้านพัก) อย่างน้อยเตาแก๊สในครัวก็ไม่กลัวโฟมดับเพลิงนะพี่ป๋อง",
+            "en": "(slurping cabin-stove noodles) At least the kitchen gas burner is foam-proof, Pong."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.mountain-cabin"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไฟแช็ก",
+        "en": "lighter"
+      },
+      {
+        "th": "สีชมพู",
+        "en": "pink"
+      },
+      {
+        "th": "ไม้ไผ่",
+        "en": "bamboo"
+      },
+      {
+        "th": "หินเหล็กไฟ",
+        "en": "flint"
+      },
+      {
+        "th": "กองไฟ",
+        "en": "campfire"
+      },
+      {
+        "th": "พี่เข้ม",
+        "en": "Khem"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกง",
+        "en": "cheat"
+      },
+      {
+        "th": "เผาป่า",
+        "en": "arson"
+      },
+      {
+        "th": "โง่",
+        "en": "stupid"
+      },
+      {
+        "th": "ห่วย",
+        "en": "awful"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "khem-first-spark": {
+      "th": "เปิดใจคุยกับพี่เข้มหลังเต็นท์แล้วช่วยกันจุดหินเหล็กไฟให้ติดจริงในรอบที่ 7",
+      "en": "Earn Khem’s trust behind the tent and spark genuine fire together on Attempt #7"
+    },
+    "tactical-pink-club": {
+      "th": "ควักไฟแช็กสีชมพูยอมรับกลางกล้องจนพี่เข้มควักของตัวเองมาช่วยจุดด้วย",
+      "en": "Own the neon-pink lighter live until Khem pulls his matching one out too"
+    },
+    "circle-ember": {
+      "th": "รวมพลังทุกคนบังลมและเป่าเชื้อไฟจนติดในรอบสุดท้าย",
+      "en": "Unite the whole camp to shield and nurse the seventh spark into flame"
+    },
+    "seven-comedy-cut": {
+      "th": "เดินหน้าพิสูจน์ฝีมือด้วยสารพัดวิธีสุดฮาจนกลายเป็นตอนดัง",
+      "en": "Escalate through hilarious primitive attempts until the shoot becomes comedy gold"
+    },
+    "foam-campfire": {
+      "th": "ทำหินเหล็กไฟหลุดมือจนพี่ป๋องตกใจฉีดโฟมใส่กองฟืนดับสนิท",
+      "en": "Fumble the seventh strike so Pong accidentally foams the entire woodpile"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-friendship-power-mookata",
+    "line": {
+      "th": "กลับมาถึงเมืองปุ๊บ ก๊วนเพื่อนก็ลากไปนั่งล้อมเตาหมูกระทะ—แล้วต่างคนต่างเล่าเรื่องวีรกรรมครั้งก่อนไม่ตรงกันสักคน",
+      "en": "Back in town, your squad gathers round a hot mookata pan—each telling a wildly different version of the same past battle"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "cam-bew",
+      "ask": {
+        "th": "ตอนเดินขึ้นเขาเห็นแวะร้านสะดวกซื้อตรงตีนดอย ซื้ออะไรใส่กระเป๋าไว้",
+        "en": "Spotted you ducking into the corner store at the trailhead. What went in your pocket?"
+      },
+      "ideas": [
+        {
+          "th": "ลูกอมแก้เมารถขึ้นเขา",
+          "en": "travel-sickness mints"
+        },
+        {
+          "th": "ถ่านไฟฉายสำรอง",
+          "en": "spare flashlight batteries"
+        },
+        {
+          "th": "ขนมปังเผื่อหิวกลางดึก",
+          "en": "midnight snack rolls"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

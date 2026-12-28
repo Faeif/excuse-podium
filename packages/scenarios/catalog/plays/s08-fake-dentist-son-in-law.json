@@ -1,0 +1,3380 @@
+{
+  "title": {
+    "th": "หมอฟันกำมะลอของพันโท",
+    "en": "The Colonel’s Fake Dentist"
+  },
+  "tagline": {
+    "th": "ผ่าตัดสี่ขั้นตอน ใช้ไหมขัดฟันหนึ่งม้วน",
+    "en": "An operation in four steps, with one ball of floss"
+  },
+  "synopsis": {
+    "th": "มื้อแรกบ้านแฟน พ่อเคี้ยวไก่ดัง กร๊อบ แล้วทุกคนหันมาหาคุณ เพราะเขาเชื่อว่าคุณเป็นหมอฟัน ความจริงคุณขายไหมขัดฟัน ม้วนละ 39 บาท",
+    "en": "First dinner at your sweetheart’s. Dad’s tooth goes crack, and everyone turns to you, the dentist. In truth you sell floss. 39 baht a roll."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "dad-somsak",
+      "name": {
+        "th": "พ่อสมศักดิ์",
+        "en": "Dad Somsak"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "พันโทเกษียณ พูดเป็นคำสั่ง เรียกทุกคนว่าพลทหาร มีหน้าเดียวใช้ทุกโอกาส",
+        "en": "A retired lieutenant colonel. Talks in orders, calls everybody Private, owns one face and wears it on all occasions"
+      },
+      "secret": {
+        "th": "ปวดฟันมาสิบสี่ปีและหนีนัดมาสิบสี่ครั้ง ไม่มีใครถามเขาว่าเจ็บไหมมาสี่สิบปีแล้ว",
+        "en": "Has had toothache for fourteen years and fled fourteen appointments. Nobody has asked him if it hurts for forty years"
+      }
+    },
+    {
+      "id": "ally-praew",
+      "name": {
+        "th": "แพรว",
+        "en": "Praew"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "แฟนคุณ ยิ้มหวานตลอดเวลาแม้ตอนกระซิบว่าคุณตายแน่ เตะแม่นใต้โต๊ะ",
+        "en": "Your sweetheart. Smiles sweetly even while whispering that you are dead. Kicks with precision under tables"
+      },
+      "secret": {
+        "th": "บอกพ่อว่าคุณทำงานด้านฟัน พ่อเติมคำว่าหมอเอง แล้วอารมณ์ดีทั้งวัน เธอเลยแก้ไม่ลง",
+        "en": "Told Dad you work in teeth. He added the doctor himself and was happy all day, so she could not put it right"
+      }
+    },
+    {
+      "id": "gossip-tonkla",
+      "name": {
+        "th": "น้องต้นกล้า",
+        "en": "Tonkla"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "น้องชายแพรว พากย์ทุกอย่างเหมือนถ่ายคลิป เคยเห็นคุณเต้นขายไหมขัดฟันในไลฟ์",
+        "en": "Praew’s little brother. Narrates everything like a video. Has seen you dance on your floss livestream"
+      },
+      "secret": {
+        "th": "มีคลิปพ่อยิ้ม 412 คลิป ไม่มีคลิปไหนเห็นฟัน เขาอยากได้แค่คลิปเดียว",
+        "en": "Has 412 clips of Dad smiling, and not one shows teeth. He only wants the one"
+      }
+    },
+    {
+      "id": "nurse-orn",
+      "name": {
+        "th": "พยาบาลอร",
+        "en": "Nurse Orn"
+      },
+      "portrait": "character.head-nurse",
+      "about": {
+        "th": "หัวหน้าพยาบาลคลินิกทำฟัน อดีตพยาบาลทหาร รู้จักพ่อมาสี่สิบปี พูดเรียบๆ แต่เจ็บทุกคำ",
+        "en": "Head nurse at the dental clinic, once an army nurse. Has known Dad for forty years. Speaks flatly and never misses"
+      },
+      "secret": {
+        "th": "พ่อคือคนไข้คนแรกในชีวิตเธอ เขาบอกเธอว่าไม่เจ็บ เธอจึงได้เป็นพยาบาลต่อ",
+        "en": "Dad was the first patient of her life. He told her it did not hurt, and that is why she stayed a nurse"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "พ่อเปิดใจ",
+        "en": "His guard comes down"
+      },
+      "start": 0,
+      "goal": 9,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อถามพ่อในสิ่งที่ไม่มีใครถาม",
+        "en": "Rises when you ask Dad what nobody asks"
+      }
+    },
+    {
+      "id": "cover",
+      "label": {
+        "th": "ความเป็นหมอ",
+        "en": "Passing as a dentist"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "secret",
+      "about": {
+        "th": "ขึ้นเมื่อพูดเหมือนหมอจริงๆ",
+        "en": "Rises when you sound like a real dentist"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "table",
+      "name": {
+        "th": "โต๊ะกินข้าวบ้านแพรว",
+        "en": "Dinner at Praew’s"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "กร๊อบ",
+            "en": "Crack."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 2600,
+            "card": {
+              "th": "มื้อแรกบ้านแฟน · 18:40 น.",
+              "en": "First dinner with the family · 18:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งโต๊ะหยุดเคี้ยว พ่อสมศักดิ์ไม่ร้องสักแอะ แค่วางน่องไก่ลงช้าๆ ให้ขนานกับช้อน",
+            "en": "The whole table stops chewing. Dad does not make a sound. He only lays down the drumstick, very slowly, parallel to his spoon."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "right"
+              },
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              }
+            ],
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เตะคุณใต้โต๊ะ) พ่อขา โชคดีจังเลยค่ะ บ้านเรามีหมอฟันนั่งอยู่พอดี",
+            "en": "(kicks you under the table) Daddy, what luck! We happen to have a dentist right here."
+          },
+          "who": "ally-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับทุกคน วันนี้ผมจะพาไปดูพ่อผมฟันหัก!",
+            "en": "Hello everyone! Today I’m going to show you my dad breaking a tooth!"
+          },
+          "who": "gossip-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "near"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "gossip-tonkla",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 118,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.35,
+                    "x": 14,
+                    "y": 0,
+                    "size": 104,
+                    "tilt": 3
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดกล้อง พลทหาร",
+            "en": "Camera off, Private."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกสายตาหันมาที่คุณ... ซึ่งขายไหมขัดฟันออนไลน์ ม้วนละสามสิบเก้าบาท",
+            "en": "All eyes turn to you... who sell dental floss online, at thirty-nine baht a roll."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหมอ ผมให้เวลาสามนาที เข้าใจไหม",
+            "en": "Doctor. You have three minutes. Understood?"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พ่อเอามือกุมแก้มขวา แล้วทำเป็นเกา",
+          "en": "He puts a hand to his right cheek, then pretends to scratch it."
+        },
+        "options": [
+          {
+            "id": "day-off",
+            "label": {
+              "th": "วันนี้หมอหยุด แต่ฟันมันไม่หยุดสินะ",
+              "en": "It’s my day off. Teeth never take one, do they?"
+            },
+            "next": "step-one",
+            "reply": {
+              "say": {
+                "th": "ฟันผมไม่เคยลา สามสิบห้าปี",
+                "en": "My teeth have not taken leave in thirty-five years."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tissue",
+            "label": {
+              "th": "ขอไฟฉาย กับทิชชูซับเหงื่อ... เหงื่อหมอเอง",
+              "en": "A torch, please. And a tissue for the sweat... mine"
+            },
+            "next": "step-one",
+            "reply": {
+              "say": {
+                "th": "คุณหมอเขาถ่อมตัวค่ะพ่อ... (กระซิบ) เช็ดเร็วๆ",
+                "en": "The doctor is so modest, Daddy... (whispers) Wipe it. Fast."
+              },
+              "who": "ally-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "first-hurt",
+            "label": {
+              "th": "ก่อนอื่นเลย... เจ็บไหม",
+              "en": "First of all... does it hurt?"
+            },
+            "next": "step-one",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปสามวินาที) ...คำถามต่อไป",
+                "en": "(three seconds of nothing) ...Next question."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "dad-somsak",
+          "believed": {
+            "next": "step-one",
+            "reply": {
+              "say": {
+                "th": "อืม ฟังเป็นหมอดี ลงมือ",
+                "en": "Hm. You sound like a dentist. Proceed."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            }
+          },
+          "doubted": {
+            "next": "step-one",
+            "reply": {
+              "say": {
+                "th": "หมอที่ผมรู้จัก ไม่พูดเยอะขนาดนี้",
+                "en": "The dentists I know don’t talk this much."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "chicken",
+          "asset": "prop.fried-chicken",
+          "name": {
+            "th": "ไก่ทอดของพ่อ",
+            "en": "Dad’s fried chicken"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "น่องของพ่อกระดูกหักเป็นสองท่อน ท่อนหนึ่งอยู่ในจาน ปลายอีกท่อนแหว่งไปนิดเดียว ไม่มีใครถามว่าเศษไปไหน",
+            "en": "The bone of his drumstick snapped in two. A tiny splinter is missing from the end. Nobody has asked where it went"
+          },
+          "act": "look"
+        },
+        {
+          "id": "wedding",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปพ่อกับแม่",
+            "en": "Dad and Mum"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "แม่ยิ้มเห็นฟันครบ พ่อยิ้มปิดปาก รูปทั้งบ้านเป็นแบบนี้หมด ย้อนไปจนถึงรูปรับปริญญาโรงเรียนนายสิบ",
+            "en": "Mum smiles with every tooth she has. Dad smiles with his mouth shut. He does it in every photo in the house"
+          }
+        },
+        {
+          "id": "floss",
+          "asset": "prop.sacred-thread",
+          "name": {
+            "th": "ของฝากจากคุณ",
+            "en": "The present you brought"
+          },
+          "x": 33,
+          "y": 92,
+          "size": 8,
+          "note": {
+            "th": "หนักและลื่นมือ เคลือบขี้ผึ้ง ไหมขัดฟันรีฟิลม้วนยักษ์ ก้นม้วนมีสติกเกอร์ร้าน แพรวรีบคว่ำมันไว้ตั้งแต่คุณเดินเข้าประตู",
+            "en": "Heavy, and slippery with wax: floss, the giant refill ball. The shop’s sticker is on the bottom. Praew turned it face down the moment you walked in"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "step-one",
+      "name": {
+        "th": "ใต้แสงไฟฉาย",
+        "en": "By torchlight"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟฉายหนึ่งกระบอก ช้อนแกงแทนกระจก พ่อนั่งหลังตรงเหมือนกำลังถ่ายรูปติดบัตร",
+            "en": "One torch. A soup spoon for a mirror. He sits bolt upright, as if for a passport photo."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-tonkla",
+                "spot": "back-right"
+              }
+            ],
+            "cut": "none",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["closer"],
+            "show": "prop.flashlight",
+            "card": {
+              "th": "ขั้นที่ 1 · ตรวจ",
+              "en": "Step 1 · Examine"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซี่สี่สิบหกค่ะคุณหมอ (กระซิบ) อ่านมาเมื่อเช้า ถ้าผิดแกตาย",
+            "en": "Tooth forty-six, Doctor. (whispers) I read that this morning. If it’s wrong, you’re dead."
+          },
+          "who": "ally-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอฟันเขาถือไฟฉายกลับหัวแบบนั้นเหรอครับพี่",
+            "en": "Do dentists always hold the torch the wrong way round?"
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีอะไรขาวๆ ติดอยู่ระหว่างฟันสองซี่ ส่วนที่เท้าแขนเก้าอี้ มีรอยเล็บสี่รอย ลึกและใหม่มาก",
+            "en": "Something white is stuck between two teeth. And in the arm of his chair there are four nail marks, deep, and very fresh."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "(อ้าปากค้าง) อายอาน! ...รายงาน!",
+            "en": "(mouth wide open) Ee-hort! ...Report!"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.7
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือคุณนิ่งดี จนกระทั่งพ่อมองหน้าคุณ",
+          "en": "Your hand is perfectly steady. Until he looks at you."
+        },
+        "options": [
+          {
+            "id": "bone-secret",
+            "label": {
+              "th": "เจอกระดูกไก่หนึ่งชิ้น กับความลับหนึ่งเรื่อง",
+              "en": "Findings: one chicken bone, and one secret"
+            },
+            "next": "sofa",
+            "reply": {
+              "say": {
+                "th": "กระดูกเอาออก ความลับเอาไว้ที่เดิม ...คนอื่นออกไปก่อน",
+                "en": "Take out the bone. Leave the secret where it is. ...The rest of you, dismissed."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "left-side",
+            "label": {
+              "th": "พ่อเคี้ยวข้างซ้ายข้างเดียวมากี่ปีแล้ว",
+              "en": "How many years have you been chewing on the left?"
+            },
+            "next": "sofa",
+            "reply": {
+              "say": {
+                "th": "...ทุกคนออกไป คุณอยู่",
+                "en": "...Everybody out. You stay."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cloves",
+            "label": {
+              "th": "ฟันซี่นี้ยศสูงกว่าหมอ ต้องใช้น้ำแข็งกับกานพลู ขอเข้าครัว",
+              "en": "This tooth outranks me. I need ice and cloves. To the kitchen"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "กานพลูนะคะ เดี๋ยวแพรวไปช่วยคุณหมอ... ขุดหลุม",
+                "en": "Cloves! I’ll go and help the doctor... dig a hole."
+              },
+              "who": "ally-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": {
+        "th": "ในครัว ประตูปิด",
+        "en": "The kitchen, door shut"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยังยิ้มอยู่ แต่เสียงต่ำลงสองคีย์) ฉันบอกพ่อว่าแกทำงาน \"ด้านฟัน\" คำว่าหมอ พ่อเติมเอง",
+            "en": "(still smiling, two keys lower) I told him you work “in teeth”. The “doctor” he put in himself."
+          },
+          "who": "ally-praew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-praew",
+                "spot": "near"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["hand"],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "ขั้นที่ 2 · ระงับปวด",
+              "en": "Step 2 · Kill the pain"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเธอไม่แก้ให้เขาหน่อยเหรอ",
+            "en": "And you didn’t put him right?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่ออารมณ์ดีทั้งวันเลยนะแก ...ทั้งวัน",
+            "en": "He was in a good mood all day. ...All day."
+          },
+          "who": "ally-praew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หัวเข้ามา) เดี๋ยวนะ หน้าพี่คุ้นมาก เหมือนคนที่ร้องเพลง \"ซอกฟันรัก\" ในไลฟ์เลย",
+            "en": "(head round the door) Hang on. I know that face. You’re the one who sings “Love Between My Teeth” on the livestream."
+          },
+          "who": "gossip-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "far-right"
+              },
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            },
+            "moves": [
+              {
+                "who": "gossip-tonkla",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 20,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": -5
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือเขามีมือถือ ในมือถือมีคุณ ใส่หัวฟันกรามโฟม กำลังเต้น",
+            "en": "In his hand there is a phone. On the phone there is you, in a foam molar, dancing."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "show": "prop.phone-cracked"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิ้วโป้งของต้นกล้าลอยอยู่เหนือปุ่มแชร์",
+          "en": "Tonkla’s thumb hovers over Share."
+        },
+        "options": [
+          {
+            "id": "twin",
+            "label": {
+              "th": "นั่นฝาแฝดฉัน คนที่บ้านเขาไม่พูดถึง",
+              "en": "That’s my twin. The family doesn’t mention it"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "โห น่าสงสารเขานะพี่ ...แต่เต้นดีกว่าพี่แน่ๆ",
+                "en": "Aw, poor thing. ...Dances better than you, I bet."
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "for-life",
+            "label": {
+              "th": "ลืมคลิปนี้ แลกกับไหมขัดฟันฟรีตลอดชีวิต",
+              "en": "Forget that clip, and have free floss for life"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ผมใส่เหล็กดัดฟันอยู่ครับ พี่ไม่รู้หรอกว่าข้อเสนอนี้ยิ่งใหญ่แค่ไหน",
+                "en": "I wear braces. You have no idea what you’re offering me."
+              },
+              "who": "gossip-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "why-clips",
+            "label": {
+              "th": "ทำไมมีคลิปชื่อ \"พ่อยิ้ม\" ตั้งสี่ร้อยสิบสองคลิป",
+              "en": "Why are there 412 clips in here called “Dad smiles”?"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "...เพราะยังไม่มีคลิปไหนใช้ได้เลยครับ",
+                "en": "...Because not one of them is any good yet."
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["tonkla-phone"]
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "gossip-tonkla",
+          "believed": {
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "โอเคครับ ผมไม่เห็นอะไรทั้งนั้น ...หัวฟันกรามซื้อที่ไหนครับ",
+                "en": "Okay. I saw nothing. ...Where do you buy a molar like that?"
+              },
+              "who": "gossip-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 1,
+              "trust": 1
+            }
+          },
+          "doubted": {
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ผมเชื่อครึ่งเดียวนะพี่ อีกครึ่งผมแคปไว้แล้ว",
+                "en": "I believe half of that. I took a screenshot of the other half."
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "tonkla-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของต้นกล้า",
+            "en": "Tonkla’s phone"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "ต้นกล้า",
+              "en": "Tonkla"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แม่ (เบอร์เก่า)",
+                  "en": "Mum (old number)"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "แม่ วันนี้ผมสอบได้ที่ 9 พ่อพยักหน้าสองที",
+                      "en": "Mum, I came ninth. Dad nodded twice"
+                    },
+                    "at": {
+                      "th": "มิ.ย.",
+                      "en": "June"
+                    }
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "พี่แพรวจะพาแฟนมาบ้าน พ่อรีดเสื้อเองสามตัว เลือกไม่ถูก",
+                      "en": "Praew is bringing somebody home. Dad ironed three shirts and can’t choose"
+                    },
+                    "at": {
+                      "th": "เมื่อวาน",
+                      "en": "Yesterday"
+                    }
+                  }
+                ]
+              }
+            ],
+            "photos": [
+              {
+                "picture": "prop.photo-frame",
+                "text": {
+                  "th": "แคปจากคลิป: พ่อยิ้ม ครั้งที่ 412 (ปิดปาก)",
+                  "en": "Screenshot: Dad smiles, no. 412 (mouth shut)"
+                },
+                "at": {
+                  "th": "วันนี้",
+                  "en": "Today"
+                }
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "โปรเจกต์พ่อยิ้ม",
+                  "en": "Project Dad Smiles"
+                },
+                "text": {
+                  "th": "412 คลิป เห็นฟัน: 0 ใกล้สุดคือตอนผมตกบันได",
+                  "en": "412 clips. Teeth seen: 0. Closest was when I fell down the stairs"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pills",
+          "asset": "prop.first-aid",
+          "name": {
+            "th": "กล่องยาบนหลังตู้เย็น",
+            "en": "The medicine box on the fridge"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ยาแก้ปวดสิบแผง หมดไปแล้วเก้า บนฝาเขียนลายมือพ่อว่า \"ของคนอื่น\" ทั้งบ้านมีกันอยู่สามคน",
+            "en": "Ten strips of painkillers, nine of them empty. On the lid, in Dad’s writing: “Somebody else’s.” Three people live here"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "sofa",
+      "name": {
+        "th": "พ่อกับคุณ สองคน",
+        "en": "Dad and you, alone"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "พ่อปิดทีวีที่ปิดอยู่แล้ว แล้วหันมา",
+            "en": "He switches off a television that was already off, and turns to you."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["pull"],
+            "card": {
+              "th": "ขั้นที่ 2 · ระงับปวด",
+              "en": "Step 2 · Kill the pain"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่เจ็บ บันทึกไว้ด้วย",
+            "en": "I am not in pain. Put that on record."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ้านนี้ไม่มีใครถาม ผมสอนไว้ดี",
+            "en": "Nobody in this house ever asks. I trained them well."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมถามบ้าง คุณมาเป็นหมอฟันทำไม",
+            "en": "My turn. Why did you become a dentist?"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คำถามสัมภาษณ์งาน ที่คุณไม่ได้สมัคร",
+          "en": "A job interview, for a job you never applied for."
+        },
+        "options": [
+          {
+            "id": "held-hand",
+            "label": {
+              "th": "ตอนเด็กมีคนจับมือไว้ตลอดเวลาทำฟัน เลยอยากเป็นคนนั้น",
+              "en": "Someone held my hand in the chair once. I wanted to be that person"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "...มือเขาเย็นไหม",
+                "en": "...Was the hand cold?"
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ping",
+            "label": {
+              "th": "ชอบเสียงไหมขัดฟันตอนมันลอดซอกฟัน ปิ๊ง",
+              "en": "I love the sound floss makes when it pops through. Ping!"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ผมชอบเสียงปืนใหญ่ ...ก็พอเข้าใจได้",
+                "en": "I like the sound of artillery. ...I can follow that."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2,
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "customers",
+            "label": {
+              "th": "ฟันไม่มีวันหยุดราชการ ลูกค้าไม่เคยขาด",
+              "en": "Teeth have no public holidays. Always plenty of customers"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ลูกค้า... ปกติหมอเขาเรียกว่าคนไข้",
+                "en": "“Customers”... Doctors usually say “patients”."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "dad-somsak",
+          "believed": {
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "อืม คำตอบนี้ให้ผ่าน",
+                "en": "Hm. That answer passes."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2,
+              "cover": 1
+            }
+          },
+          "doubted": {
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ท่องมาดี ...คนที่แอบฟังหลังประตูก็ท่องตามอยู่",
+                "en": "Well rehearsed. ...Whoever is behind that door was mouthing along."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "porridge",
+      "name": {
+        "th": "ในครัว ตีสอง",
+        "en": "The kitchen at 2 AM"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนหนัก พ่อสั่งให้คุณค้าง คุณตื่นเพราะเสียงช้อนคนหม้อ เบามาก",
+            "en": "Heavy rain, and orders to stay the night. What wakes you is a spoon, stirring a pot, very softly."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4200,
+            "card": {
+              "th": "02:15 น.",
+              "en": "02:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อยืนอยู่หน้าตู้เย็น มีถุงถั่วลันเตาแช่แข็งแนบอยู่ที่แก้มขวา",
+            "en": "Dad is standing at the open fridge. He is holding a bag of frozen peas against his right cheek."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ถั่วมันร้อน ผมเลยช่วยมัน",
+            "en": "The peas were hot. I was helping them."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่ง ข้าวต้ม ใครนอนบ้านนี้ ต้องได้กินก่อนฟ้าสาง",
+            "en": "Sit. Rice porridge. Nobody sleeps under this roof and goes hungry."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาตักให้คุณก่อน เป่าให้ด้วย แล้วทำเหมือนแค่ถอนหายใจ",
+            "en": "He fills your bowl first. He even blows on it, and passes it off as a sigh."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 3800
+          }
+        },
+        {
+          "say": {
+            "th": "แม่เขาทำไว้ให้เด็กๆ ตอนฟันขึ้น แม่เขาไปสิบสี่ปีแล้ว ...ผมยังทำอยู่ ทั้งที่ไม่มีใครฟันขึ้น",
+            "en": "Their mother made it when the children were teething. She has been gone fourteen years. ...I still make it. Nobody is teething."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "near"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวในหม้อเปื่อยจนไม่ต้องเคี้ยวเลย",
+          "en": "The rice is so soft that nobody would have to chew."
+        },
+        "options": [
+          {
+            "id": "second-bowl",
+            "label": {
+              "th": "ขออีกชาม... แล้วก็ขอสูตรด้วย",
+              "en": "Another bowl, please... and the recipe"
+            },
+            "next": "drive",
+            "reply": {
+              "say": {
+                "th": "คนสี่สิบนาที ห้ามหยุด ห้ามคิดเรื่องอื่น นั่นแหละสูตร",
+                "en": "Stir for forty minutes. Do not stop, do not think. That is the recipe."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "lend-peas",
+            "label": {
+              "th": "ขอยืมถั่วหน่อย แก้มฉันก็ร้อนเหมือนกัน",
+              "en": "Lend me the peas. My cheek is hot as well"
+            },
+            "next": "drive",
+            "reply": {
+              "say": {
+                "th": "(ยื่นให้) ...ห้ามบอกเด็กๆ",
+                "en": "(hands them over) ...Not a word to the children."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "scalpel",
+            "label": {
+              "th": "ปวดแบบนี้หมอสั่งพักเลย เช้าค่อยลงมือเต็มรูปแบบ",
+              "en": "Doctor’s orders: rest. In the morning I’ll operate properly"
+            },
+            "next": "drive",
+            "reply": {
+              "say": {
+                "th": "ดี เพื่อนผมมีคลินิก มีเก้าอี้ มีครบ คุณลงมือได้เลย",
+                "en": "Good. A friend of mine has a clinic. Chair, lamp, everything. You may operate there."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "next-question",
+            "label": {
+              "th": "ที่โต๊ะพ่อบอก \"คำถามต่อไป\" ...คำถามต่อไปคือ เจ็บไหม",
+              "en": "At dinner you said “next question”. ...Next question: does it hurt?"
+            },
+            "next": "drive",
+            "reply": {
+              "say": {
+                "th": "...ถั่วละลายหมดแล้ว",
+                "en": "...The peas have melted."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["first-hurt"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drive",
+      "name": {
+        "th": "ที่จอดรถใต้คลินิก",
+        "en": "Under the clinic"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "คลินิกเพื่อนพ่ออยู่ห่างบ้านเจ็ดนาที พ่อขับสามสิบ วนวงเวียนห้ารอบ ถึงแปดโมงสิบ",
+            "en": "The clinic is seven minutes from the house. Dad drives at thirty and goes round the roundabout five times. You arrive at ten past eight."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "card": {
+              "th": "ออกจากบ้าน 07:00 น.",
+              "en": "Left the house at 07:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อขา รอบที่สาม คนขายพวงมาลัยเขาโบกมือให้แล้วนะคะ",
+            "en": "Daddy, on lap three the garland seller started waving."
+          },
+          "who": "ally-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลาดตระเวน",
+            "en": "Reconnaissance."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบที่ห้าผมหมดมุกพากย์แล้วครับ วิวเดิม",
+            "en": "By lap five I’d run out of commentary. Same view."
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดับเครื่อง แต่ไม่ปลดเข็มขัด) ...คุณหมอลงก่อน",
+            "en": "(engine off, seat belt still on) ...After you, Doctor."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "back"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "clinic"
+      }
+    },
+    {
+      "id": "clinic",
+      "name": {
+        "th": "คลินิกทำฟัน",
+        "en": "The dental clinic"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "สมศักดิ์ นัดไว้สิบสี่ครั้ง เพิ่งเดินมาถึงในห้องครั้งแรก ยินดีด้วยค่ะ",
+            "en": "Somsak. Fourteen appointments, and this is the first time you have made it into the room. Congratulations."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "back"
+              },
+              {
+                "who": "dad-somsak",
+                "spot": "right"
+              },
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "ขั้นที่ 3 · จับให้นิ่ง",
+              "en": "Step 3 · Hold him still"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ติดราชการ",
+            "en": "I was on duty."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เกษียณมาห้าปีแล้วค่ะ ...หมอเข้าเก้าโมง อ้าว นี่พาหมอมาเองด้วย เชิญค่ะ",
+            "en": "You retired five years ago. ...The dentist is in at nine. Oh, but you’ve brought your own? After you."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอยื่นถุงมือให้ คุณสวม ทั้งห้องเงียบกริบ",
+            "en": "She holds out a pair of gloves. You put them on. The room is very quiet."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "centre"
+              },
+              {
+                "who": "dad-somsak",
+                "spot": "back-right"
+              }
+            ],
+            "music": "tense",
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ถุงมือแบบนี้มันไม่มีซ้ายขวานะคะ ...คุณยังใส่ผิดข้างได้",
+            "en": "These gloves have no left or right. ...And you have still got them on wrong."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พยาบาลอรกอดแฟ้มคนไข้ รอฟังว่าคุณจบจากไหน",
+          "en": "Nurse Orn hugs her folder, and waits to hear where you trained."
+        },
+        "options": [
+          {
+            "id": "thread-major",
+            "label": {
+              "th": "จบจากประสบการณ์จริง วิชาเอกเส้นไหม",
+              "en": "Practical experience. I majored in thread"
+            },
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "วิชาโทคงเป็นความกล้า",
+                "en": "And took a minor in nerve, I suppose."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "whisper-help",
+            "label": {
+              "th": "(กระซิบ) ไม่ใช่หมอ ช่วยด้วย",
+              "en": "(whisper) I’m not a dentist. Help"
+            },
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) รู้ตั้งแต่ประตูแล้วค่ะ ...แต่คุณเป็นคนแรกที่ทำให้เขาลงจากรถ",
+                "en": "(whispers) I knew at the door. ...But you’re the first who ever got him out of the car."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2,
+              "cover": -3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "only-hold",
+            "label": {
+              "th": "วันนี้ขอจับมือคนไข้ก็พอ งานนั้นยากสุดแล้ว",
+              "en": "Today I’ll only hold the patient’s hand. That’s the hard part"
+            },
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "...ประโยคนั้น ฉันเคยพูด นานมากแล้ว",
+                "en": "...I used to say that. A very long time ago."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "nurse-orn",
+          "believed": {
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "ไม่เชื่อสักคำค่ะ แต่ชอบวิธีพูด",
+                "en": "I don’t believe a word. But I like how you say it."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "ค่ะคุณหมอ ช้อนนั่นวางลงก่อนก็ได้นะคะ",
+                "en": "Yes, Doctor. You may put the soup spoon down now."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "chart",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "แฟ้มประวัติพ่อ",
+            "en": "Dad’s file"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "นัด 14 ครั้ง ปีละครั้ง เหตุผลที่ไม่มา: ติดราชการ ติดราชการ ฝนตก ติดราชการ \"ทหารไม่ทำฟันวันพุธ\"",
+            "en": "14 appointments, one a year. Reasons for not coming: duty, duty, rain, duty, “soldiers do not have their teeth done on Wednesdays”"
+          },
+          "act": "read"
+        },
+        {
+          "id": "hand-xray",
+          "asset": "prop.xray",
+          "name": {
+            "th": "ฟิล์มเอกซเรย์มือ",
+            "en": "X-ray of a hand"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ในคลินิกทำฟัน \"พ.ท.สมศักดิ์ นิ้วซ้นสองนิ้ว เหตุ: กำที่เท้าแขนเก้าอี้หน้าห้องรอ แล้วกลับบ้าน\"",
+            "en": "In a dental clinic. “Lt Col Somsak, two sprained fingers. Cause: held on to the arm of a chair in the waiting room, then went home”"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "gone",
+      "name": {
+        "th": "เก้าอี้ว่าง",
+        "en": "The empty chair"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณก้มหยิบไฟฉาย เงยหน้าขึ้นมา เก้าอี้ทำฟันว่างเปล่า และยังแกว่งอยู่",
+            "en": "You bend down for the torch. You look up. The dentist’s chair is empty, and still rocking."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "cut": "none",
+            "music": "quiet",
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอ๊ะ พ่อ...? แพรวจับแขนเสื้อไว้อยู่เลยนะ (ชูแจ็กเก็ตเปล่าๆ)",
+            "en": "Dad...? But I’ve got him by the sleeve! (holds up an empty jacket)"
+          },
+          "who": "ally-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              },
+              {
+                "who": "dad-somsak",
+                "spot": "away"
+              }
+            ],
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"พันโทเกษียณ หนีหมอฟัน\" ...คลิปนี้ล้านวิวแน่",
+            "en": "“Retired colonel flees dentist.” ...That’s a million views, that is."
+          },
+          "who": "gossip-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่นาทีสิบวินาที สถิติใหม่ของเขาเลยค่ะ",
+            "en": "Four minutes ten. A personal best."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถยังจอดอยู่ รองเท้าเขาก็ยังอยู่",
+          "en": "The car is still here. So are his shoes."
+        },
+        "options": [
+          {
+            "id": "with-tonkla",
+            "label": {
+              "th": "ต้นกล้า ไปดูที่จอดรถกับฉัน",
+              "en": "Tonkla, the car park. You’re with me"
+            },
+            "next": "carpark",
+            "reply": {
+              "say": {
+                "th": "รับทราบครับ! ...ขอชาร์จแบตแป๊บ",
+                "en": "Roger! ...Can I just charge my phone?"
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-orn",
+            "label": {
+              "th": "พยาบาลอรรู้จักพ่อมานานแค่ไหนแล้ว",
+              "en": "Nurse Orn, how long have you known him?"
+            },
+            "next": "orn",
+            "reply": {
+              "say": {
+                "th": "นานกว่าที่เขายอมรับค่ะ มานี่",
+                "en": "Longer than he admits. Come here."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "carpark",
+      "name": {
+        "th": "ข้างรถพ่อ",
+        "en": "Beside Dad’s car"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "ในรถไม่มีใคร มีแต่เสื้อเชิ้ตรีดเรียบอีกสองตัวแขวนอยู่ ตัวที่เมื่อวานพ่อเลือกไม่ใส่มาเจอคุณ",
+            "en": "Nobody in the car. Only two more ironed shirts on hangers: the ones he decided against, yesterday, for meeting you."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดกล้องลง) พี่ ผมมีคลิปพ่อยิ้มสี่ร้อยสิบสองคลิป ไม่เห็นฟันสักคลิป",
+            "en": "(lowers the phone) You know, I’ve got 412 clips of Dad smiling. You can’t see his teeth in one of them."
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไปตอนผมสามขวบ ผมจำไม่ได้ว่าบ้านเราเคยหัวเราะกันยังไง ...อยากได้คลิปเดียวพอ",
+            "en": "Mum went when I was three. I don’t remember what it sounded like when we all laughed. ...I only want the one."
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-tonkla",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเก็บมือถือลงกระเป๋าเอง ครั้งแรกของวันนี้",
+          "en": "He puts the phone away without being told. A first, today."
+        },
+        "options": [
+          {
+            "id": "clip-413",
+            "label": {
+              "th": "วันนี้ได้คลิปที่สี่ร้อยสิบสามแน่ สัญญา",
+              "en": "You’ll get number 413 today. I promise"
+            },
+            "next": "hiding",
+            "reply": {
+              "say": {
+                "th": "สัญญาในฐานะหมอ หรือในฐานะพี่ครับ",
+                "en": "Is that the dentist promising, or you?"
+              },
+              "who": "gossip-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "own-eyes",
+            "label": {
+              "th": "บางอย่างพ่ออาจอยากให้ดูด้วยตา ไม่ใช่กล้อง",
+              "en": "Maybe some things he wants you to see without a camera"
+            },
+            "next": "hiding",
+            "reply": {
+              "say": {
+                "th": "ตาผมสั้นสี่ร้อยครับ ...แต่จะลองดู",
+                "en": "I’m very short-sighted. ...But I’ll try."
+              },
+              "who": "gossip-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "orn",
+      "name": {
+        "th": "ข้างตู้แฟ้ม",
+        "en": "By the filing cabinet"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่สิบปีก่อน โรงพยาบาลสนาม วันแรกที่ฉันเป็นพยาบาล คนไข้คนแรกคือพลทหารแก้มบวม",
+            "en": "Forty years ago. A field hospital. My first day as a nurse, and my first patient: a private with a swollen cheek."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "centre"
+              }
+            ],
+            "cut": "none",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["shade", "closer"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยาชาหมด มือฉันสั่นกว่าเขาอีก ฉันถามเขาคำเดียว \"เจ็บไหม พลทหาร\"",
+            "en": "We had run out of anaesthetic. My hands shook worse than his. I asked him one thing. “Does it hurt, Private?”"
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้ำตาเขาไหลอยู่ ...แล้วเขาตอบว่า \"ไม่ครับ\"",
+            "en": "There were tears running down his face. ...And he said, “No, ma’am.”"
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอปิดแฟ้ม เบาเหมือนปิดประตูห้องคนหลับ",
+          "en": "She closes the file, the way one shuts the door on somebody asleep."
+        },
+        "options": [
+          {
+            "id": "believe-him",
+            "label": {
+              "th": "วันนั้นเชื่อเขาไหม",
+              "en": "Did you believe him, that day?"
+            },
+            "next": "hiding",
+            "reply": {
+              "say": {
+                "th": "เชื่อค่ะ ...ถ้าไม่เชื่อ ฉันคงไม่ได้ใส่ชุดนี้ถึงวันที่สอง",
+                "en": "I did. ...Otherwise I would not have worn this uniform for a second day."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-private",
+            "label": {
+              "th": "เขาถึงเรียกทุกคนว่าพลทหารเหรอ",
+              "en": "Is that why he calls everybody Private?"
+            },
+            "next": "hiding",
+            "reply": {
+              "say": {
+                "th": "มันเป็นยศสุดท้ายของเขา ที่มีคนถามว่าเจ็บไหม",
+                "en": "It was the last rank he held when somebody asked him if it hurt."
+              },
+              "who": "nurse-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "unit-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "กรอบรูปบนตู้แฟ้ม",
+            "en": "The frame on the cabinet"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ชายหนุ่มแก้มบวมกับพยาบาลสาวหน้าเต็นท์ ข้างหลังเขียนว่า \"คนไข้คนแรก เขาบอกว่าไม่เจ็บเลย! ไม่ลาออกแล้ว\"",
+            "en": "A young man with a swollen cheek and a young nurse, outside a tent. On the back: “My first patient. He says it didn’t hurt at all! I’m not quitting after all”"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hiding",
+      "name": {
+        "th": "บันไดหนีไฟ ชั้นสองครึ่ง",
+        "en": "The fire stairs, floor two and a half"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "พันโทสมศักดิ์นั่งอยู่บนขั้นบันได ใส่แต่ถุงเท้า หลังตรง",
+            "en": "Lieutenant Colonel Somsak is sitting on a step in his socks, with a perfectly straight back."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "back-right"
+              }
+            ],
+            "cut": "black",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["rise"],
+            "card": {
+              "th": "ขั้นที่ไม่มีในตำรา",
+              "en": "The step that is in no book"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้หนี ผมถอยมาตั้งหลัก",
+            "en": "I did not run away. I withdrew to regroup."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณนั่งลงข้างๆ ไฟบันไดดับเองทุกสามสิบวินาที จนกว่าจะมีคนขยับตัว",
+            "en": "You sit down beside him. Every thirty seconds the light goes out by itself, until somebody moves."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "วันที่แม่เขาไป เด็กสองคนมองหน้าผม ดูว่าร้องไห้ได้ไหม",
+            "en": "The day their mother died, two children looked at my face, to see whether it was all right to cry."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเลยไม่เจ็บ ...ตั้งแต่วันนั้น",
+            "en": "So I stopped hurting. ...From that day on."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟดับอีกรอบ คราวนี้ไม่มีใครขยับ",
+          "en": "The light goes out again. This time nobody moves."
+        },
+        "options": [
+          {
+            "id": "does-it-hurt",
+            "label": {
+              "th": "เจ็บไหม",
+              "en": "Does it hurt?"
+            },
+            "next": "answered",
+            "reply": {
+              "say": {
+                "th": "...เจ็บ",
+                "en": "...Yes."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "getaway",
+            "label": {
+              "th": "สั่งมาคำเดียว เดี๋ยวขับรถพาหนีเอง ร้อยยี่สิบ",
+              "en": "Say the word and I’ll drive you out of here. At a hundred and twenty"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "ร้อยยี่สิบ ไม่มีวินัย ...ขอบใจ",
+                "en": "A hundred and twenty. No discipline. ...Thank you."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "look-again",
+            "label": {
+              "th": "เด็กสองคนนั้นโตแล้ว ลองให้เขามองอีกที",
+              "en": "Those two are grown up now. Let them look again"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "แพรวเขามองทุกวัน ...ผมเป็นคนหันหนี",
+                "en": "Praew looks every day. ...I am the one who turns away."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wont-hurt",
+            "label": {
+              "th": "ไม่เจ็บหรอก แป๊บเดียวเอง เชื่อหมอ",
+              "en": "It won’t hurt. Two seconds. Trust me, I’m a dentist"
+            },
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "หมอสิบคนพูดประโยคนี้กับผม ตรงกันทุกคำ",
+                "en": "Ten dentists have told me that. Word for word."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 4,
+              "trust": -3
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "dad-somsak",
+          "believed": {
+            "next": "answered",
+            "reply": {
+              "say": {
+                "th": "...คุณไม่ได้บอกผมว่า \"ไม่เจ็บหรอก\" แปลก",
+                "en": "...You didn’t tell me it won’t hurt. Odd."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "chair",
+            "reply": {
+              "say": {
+                "th": "พูดดี ...แต่ยังไม่ใช่คำที่ผมรออยู่",
+                "en": "Well said. ...But not the words I was waiting for."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "answered",
+      "name": {
+        "th": "บันไดหนีไฟ ไฟติดแล้ว",
+        "en": "The fire stairs, the light on"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟติดขึ้นมา ไม่รู้ว่าใครขยับก่อน",
+            "en": "The light comes on. It is hard to say who moved first."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "near"
+              }
+            ],
+            "cut": "none",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็บทุกคืน ตีสอง ตรงเวลามาก",
+            "en": "It hurts every night. At two in the morning. Very punctual."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอสิบคนบอกผมว่าไม่เจ็บหรอก ไม่มีใครถามสักคน",
+            "en": "Ten dentists told me it wouldn’t. Not one of them asked."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอตัวจริงเขาไม่ถามกัน ...คุณรู้ตัวไหม",
+            "en": "The real ones never ask. ...Did you know that?"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายื่นมือมา ไม่ได้ให้จับทักทาย ให้ช่วยพยุงลุก",
+            "en": "He holds out a hand. Not to be shaken. To be helped up."
+          },
+          "stage": {
+            "music": "chill",
+            "shots": ["rise"],
+            "ms": 3600
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "chair"
+      }
+    },
+    {
+      "id": "chair",
+      "name": {
+        "th": "บนเก้าอี้ทำฟัน",
+        "en": "In the dentist’s chair"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเปิดลิ้นชักเครื่องมือวาววับของหมอ แล้วปิด ล้วงกระเป๋าตัวเองแทน",
+            "en": "You open the drawer of shining instruments. You close it again, and reach into your own pocket."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              },
+              {
+                "who": "nurse-orn",
+                "spot": "back-right"
+              },
+              {
+                "who": "gossip-tonkla",
+                "spot": "far-left"
+              }
+            ],
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["closer"],
+            "show": "prop.sacred-thread",
+            "card": {
+              "th": "ขั้นที่ 4 · เอาออก",
+              "en": "Step 4 · Take it out"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหมขัดฟัน ...ฉันยืนดูอยู่นะคะ เลื่อยเมื่อไหร่ฉันตีมือ",
+            "en": "Floss. ...I am standing right here. Saw at it once and I smack your hand."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พันนิ้วกลาง โอบฟันเป็นตัวซี ขึ้น ลง ห้ามเลื่อย ...ท่อนฮุกของเพลงเลยนะ",
+            "en": "Round the middle fingers. Hug the tooth like a C. Up, down, never saw. ...It’s the chorus of the song, actually."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในโลกนี้มีอยู่เรื่องเดียว ที่มือคุณไม่เคยสั่น คือเรื่องนี้",
+            "en": "There is one thing in this world your hands have never shaken at. It is this."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิ๊ง! เศษกระดูกไก่กระเด็นลงถาด เล็กกว่าเม็ดข้าว",
+            "en": "Ping! A splinter of chicken bone lands in the tray. It is smaller than a grain of rice."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              },
+              {
+                "id": "stars"
+              }
+            ],
+            "music": "playful"
+          }
+        },
+        {
+          "say": {
+            "th": "แค่นี้? เมื่อคืนผมพากย์ไปว่ากรามแตก",
+            "en": "That’s it? Last night I told everyone his jaw was shattered."
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟันไม่หักค่ะ ...แต่ซี่ข้างหลังผุเกือบถึงราก ซี่นี้เจ็บมาหลายปีแล้ว",
+            "en": "Nothing is broken. ...But the one behind it is rotten almost to the root. That one has hurt for years."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครพูดอะไร แพรวเอื้อมไปจับชายเสื้อพ่อ เหมือนตอนตัวเท่าโต๊ะ",
+            "en": "Nobody speaks. Praew reaches out and takes hold of the hem of his shirt, as she did when she was as tall as the table."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4200
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "label"
+      }
+    },
+    {
+      "id": "label",
+      "name": {
+        "th": "สติกเกอร์ก้นม้วน",
+        "en": "The sticker on the bottom"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "แล้วม้วนไหมก็หลุดมือคุณ กลิ้งไปหยุดที่ปลายเท้าพ่อ หงายก้นขึ้น",
+            "en": "Then the ball of floss slips from your hand, rolls across the floor, and stops at his feet, bottom up."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-tonkla",
+                "spot": "left"
+              }
+            ],
+            "cut": "none",
+            "music": "tense",
+            "shots": ["pan"],
+            "show": "prop.sacred-thread"
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านช้าๆ) \"ไหมขัดฟันซอกฟันรัก สามสิบเก้าบาท ส่งฟรีทั่วไทย\" ...มีรูปคุณ ใส่หัวฟัน",
+            "en": "(reads slowly) “Love Between My Teeth. Thirty-nine baht. Free delivery nationwide.” ...With a picture of you. Dressed as a tooth."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรื่องรูปถ่ายวันทำงาน แพรวรายงานผมว่า \"{lie}\" ...ผมจดไว้ในสมุดเวร",
+            "en": "About that weekday photo, Praew reported \"{lie}\"... I wrote it in the duty log."
+          },
+          "who": "dad-somsak"
+        },
+        {
+          "say": {
+            "th": "ขอบันทึกไว้นะครับ ว่าผมไม่ได้พูดอะไรเลย",
+            "en": "For the record: I said nothing."
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อธิบายมา พลทหาร คำเดียว",
+            "en": "Explain, Private. One word."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คำแรกที่นึกออกคือ \"วิ่ง\"",
+          "en": "The first word that comes to mind is “run”."
+        },
+        "options": [
+          {
+            "id": "no-dentist",
+            "label": {
+              "th": "ไม่ใช่หมอ ขายไหมขัดฟัน แต่เมื่อกี้ไม่ได้แกล้งทำ",
+              "en": "I’m no dentist. I sell floss. But just now I wasn’t pretending"
+            },
+            "next": "ask-back",
+            "reply": {
+              "say": {
+                "th": "เกินหนึ่งคำ ...ว่าต่อ",
+                "en": "That is more than one word. ...Go on."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3,
+              "cover": -4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "my-brand",
+            "label": {
+              "th": "แบรนด์ส่วนตัวของหมอเอง หมอสมัยนี้ต้องมีแบรนด์",
+              "en": "My own brand. A dentist needs a brand these days"
+            },
+            "next": "ask-back",
+            "reply": {
+              "say": {
+                "th": "หัวฟันกรามนี่คือชุดกาวน์รุ่นใหม่เหรอครับ",
+                "en": "So the foam molar is the new white coat?"
+              },
+              "who": "gossip-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "cover": 5
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "nobody-dared",
+            "label": {
+              "th": "พ่อได้ยินเป็นคำว่า \"หมอ\" แล้วดีใจ เลยไม่มีใครกล้าแก้",
+              "en": "You heard “dentist” and were so pleased that nobody dared to correct it"
+            },
+            "next": "ask-back",
+            "reply": {
+              "say": {
+                "th": "...วันนั้นผมดีใจจริง",
+                "en": "...I was. I was pleased all day."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "whose-lie",
+            "label": {
+              "th": "โกหก ...เหมือนที่พ่อเคยบอกพยาบาลอรว่า \"ไม่เจ็บ\"",
+              "en": "A lie. ...Like the “no, ma’am” you once told Nurse Orn"
+            },
+            "next": "forty",
+            "reply": {
+              "say": {
+                "th": "(เห็นรูปในมือคุณ) ...ไปเอามาจากไหน",
+                "en": "(sees the photograph in your hand) ...Where did you get that?"
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": 2
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "dad-somsak",
+          "believed": {
+            "next": "ask-back",
+            "reply": {
+              "say": {
+                "th": "อืม ...แบบนี้ฟังดีกว่าคำว่าหมออีก",
+                "en": "Hm. ...That sounds better than “dentist”."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "ask-back",
+            "reply": {
+              "say": {
+                "th": "ผมขอคำเดียว คุณส่งมาทั้งกองพัน",
+                "en": "I asked for one word. You sent a battalion."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "forty",
+      "name": {
+        "th": "รูปถ่ายสี่สิบปี",
+        "en": "A photograph, forty years old"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "สมศักดิ์ ...วันนั้นเจ็บใช่ไหม",
+            "en": "Somsak. ...It did hurt, that day."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "left"
+              },
+              {
+                "who": "dad-somsak",
+                "spot": "right"
+              }
+            ],
+            "cut": "none",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["shade", "closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนผมเข้าไป คุณร้องไห้อยู่หลังเต็นท์ บอกเพื่อนว่า ถ้าคนแรกเจ็บ จะลาออก",
+            "en": "Before I went in, you were crying behind the tent. You told your friend: if the first one hurts, I quit."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันเล่าให้พยาบาลใหม่ฟังทุกรุ่น สี่สิบปี ว่าคนไข้คนแรกของฉันไม่เจ็บเลย",
+            "en": "...For forty years I have told every new nurse that my first patient didn’t feel a thing."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ดีแล้ว",
+            "en": "Good."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอบใหม่ค่ะ ...เจ็บไหม พลทหาร",
+            "en": "Answer me again. ...Does it hurt, Private?"
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nurse-orn",
+                "spot": "near"
+              }
+            ],
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืดตัวตรง) ...เจ็บครับ",
+            "en": "(sits to attention) ...Yes, ma’am. It hurts."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ask-back"
+      }
+    },
+    {
+      "id": "ask-back",
+      "name": {
+        "th": "เก้าโมงครึ่ง",
+        "en": "Half past nine"
+      },
+      "backdrop": "backdrop.dental-clinic",
+      "lines": [
+        {
+          "say": {
+            "th": "หมอตัวจริงมาเก้าโมงตรง พ่อไม่หนี มือข้างหนึ่งจับแพรว อีกข้างจับต้นกล้า จนเสร็จ",
+            "en": "The real dentist comes at nine. Dad does not run. He holds on to Praew with one hand and Tonkla with the other, until it is done."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-praew",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-tonkla",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "cut": "black",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4400,
+            "card": {
+              "th": "09:30 น.",
+              "en": "09:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อบีบมือแรงมากเลยค่ะ ...ไม่ต้องปล่อยนะคะ",
+            "en": "You squeeze really hard, Dad. ...Don’t let go, though."
+          },
+          "who": "ally-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าชาไปครึ่งซีก เขาเดินมาหยุดตรงหน้าคุณ แล้วถอดถุงมือที่ใส่ผิดข้างออกให้ ทีละนิ้ว",
+            "en": "Half his face is numb. He comes and stops in front of you, and takes off your wrong-way gloves for you, one finger at a time."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "dad-somsak",
+                "spot": "near"
+              },
+              {
+                "who": "ally-praew",
+                "spot": "back-left"
+              },
+              {
+                "who": "gossip-tonkla",
+                "spot": "back-right"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4200
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่เย็นวาน คุณต้องเป็นคนอื่น ...ต่อหน้าผม",
+            "en": "Since last night you have had to be somebody else. ...In front of me."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็บไหม พลทหาร",
+            "en": "Does it hurt, Private?"
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 3800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พอนึกดู ก็ไม่มีใครเคยถามคุณเหมือนกัน",
+          "en": "Come to think of it, nobody has ever asked you either."
+        },
+        "options": [
+          {
+            "id": "since-shoes",
+            "label": {
+              "th": "เจ็บ ...ตั้งแต่ถอดรองเท้าหน้าบ้านแล้ว",
+              "en": "It does. ...Ever since I took off my shoes at your door"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คราวหน้าเข้าทางครัว คนในบ้านเขาเข้าทางนั้น",
+                "en": "Next time come in through the kitchen. That is the door the family uses."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "not-at-all",
+            "label": {
+              "th": "ไม่เจ็บเลย",
+              "en": "Not at all"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คำนี้ผมพูดมาสี่สิบปี ฟังออก",
+                "en": "I said that for forty years. I know the sound of it."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "cover": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "shin",
+            "label": {
+              "th": "เจ็บหน้าแข้ง แพรวเตะไปสิบสองที",
+              "en": "My shin does. Praew has kicked it twelve times"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "สิบสี่ค่ะ หนูนับ",
+                "en": "Fourteen. I kept count."
+              },
+              "who": "ally-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-word",
+            "label": {
+              "th": "บนบันไดพ่อตอบมาคำเดียว ขอคืนให้คำเดียว... เจ็บ",
+              "en": "You gave me one word on the stairs. Here is mine: yes"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "รับทราบ ...ฝ่ายเราเจ็บสองนาย",
+                "en": "Noted. ...Two wounded, then. Both walking."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["does-it-hurt"]
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "dad-somsak",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อืม ...พ่อก็เหมือนกัน",
+                "en": "Hm. ...So does mine, child."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่เป็นไร พรุ่งนี้ถามใหม่ได้",
+                "en": "Never mind. I can ask again tomorrow."
+              },
+              "who": "dad-somsak",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "dad-somsak",
+    "backdrop": "backdrop.parents-living-room"
+  },
+  "endings": [
+    {
+      "id": "first-patient",
+      "title": {
+        "th": "คนไข้คนแรก",
+        "en": "Her First Patient"
+      },
+      "text": {
+        "th": "พยาบาลอรเลิกเล่าเรื่องคนไข้ที่ไม่เจ็บ เธอเล่าเรื่องพลทหารที่โกหกเธอคำเดียว เธอเลยได้ช่วยคนมาสี่สิบปี ในแฟ้มพ่อ นัดครั้งที่ 15 เขียนว่า \"มาก่อนเวลา\"",
+        "en": "Nurse Orn has stopped telling the one about the patient who felt nothing. She tells of a private who told her one lie, and so gave her forty years of helping people. In Dad’s file, appointment 15 reads: “Came early.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "คนโกหก",
+            "en": "Liar."
+          },
+          "who": "nurse-orn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ",
+            "en": "Yes, ma’am."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "ms": 3600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["whose-lie"]
+      },
+      "backdrop": "backdrop.dental-clinic"
+    },
+    {
+      "id": "dad-413",
+      "title": {
+        "th": "คลิปที่ 413",
+        "en": "Clip No. 413"
+      },
+      "text": {
+        "th": "หน้าชาไปครึ่งซีก พ่อหุบปากไม่ทัน ยิ้มเบี้ยวๆ เห็นฟันสามซี่ ต้นกล้ากดถ่ายทันพอดี เขาไม่โพสต์ เขาส่งไปเบอร์เดียว เบอร์เก่าของแม่",
+        "en": "With half his face numb, Dad can’t shut his mouth in time. A crooked smile, three teeth. Tonkla catches it. He doesn’t post it. He sends it to one number only: Mum’s old one."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีครับแม่ วันนี้ผมจะพาไปดูพ่อ",
+            "en": "Hello, Mum. Today I’m going to show you Dad."
+          },
+          "who": "gossip-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 5
+          }
+        ],
+        "picked": ["clip-413"]
+      },
+      "backdrop": "backdrop.basement-parking"
+    },
+    {
+      "id": "twelve-patients",
+      "title": {
+        "th": "คนไข้สิบสองคน วันจันทร์",
+        "en": "Twelve Patients, Monday"
+      },
+      "text": {
+        "th": "พ่อส่งเบอร์คุณเข้ากลุ่มเพื่อนทหารไปตั้งแต่เมื่อคืน วันจันทร์เจ็ดโมงเช้า นายทหารเกษียณสิบสองนายเข้าแถวหน้าบ้านคุณ อ้าปากรอพร้อมกัน",
+        "en": "Dad posted your number to his old regiment last night, and is too proud to take it back. Monday, seven o’clock: twelve retired officers stand in line outside your house, all with their mouths open."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้ามบอกพวกนั้นว่า \"ไม่เจ็บหรอก\" ...ให้ถามเอา",
+            "en": "Don’t you tell them it won’t hurt. ...Ask."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "cover",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "kitchen-door",
+      "title": {
+        "th": "คนในบ้านเข้าทางครัว",
+        "en": "Family Uses the Kitchen Door"
+      },
+      "text": {
+        "th": "อาทิตย์ถัดมาคุณเข้าทางครัว พ่อแนะนำคุณกับเพื่อนบ้านเสียงดังฟังชัด \"แฟนแพรว ขายไหมขัดฟัน\" แล้วเว้นไปหน่อย ก่อนพูดเบาๆ ว่า \"เก่งด้วย\"",
+        "en": "The next Sunday you come in by the kitchen. Dad presents you to the neighbours at full volume: “Praew’s sweetheart. Sells floss.” Then a pause, and more quietly: “Very good at it.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "มีไก่ทอด ...พ่อเลาะกระดูกให้แล้ว",
+            "en": "There is fried chicken. ...I took the bones out for you, child."
+          },
+          "who": "dad-somsak",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "one-roll",
+      "title": {
+        "th": "หนึ่งม้วน ส่งธรรมดา",
+        "en": "One Roll, Standard Delivery"
+      },
+      "text": {
+        "th": "พ่อจ่ายคุณสามสิบเก้าบาท ไม่ขาดไม่เกิน แล้วขับรถกลับ วนวงเวียนแค่รอบเดียว สิ้นเดือน ร้านคุณมีออเดอร์ใหม่ ผู้รับ: พลทหารสมศักดิ์ หมายเหตุ: \"ยังเจ็บอยู่นิดหน่อย\"",
+        "en": "Dad pays you thirty-nine baht, to the coin, and drives home, only once round the roundabout. At the end of the month your shop has a new order. Name: Private Somsak. Remarks: “Still hurts a little.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "แก... พ่อรีวิวร้านแกสี่ดาว หักหนึ่งดาวเพราะ \"คนขายเต้นไม่พร้อมเพลง\"",
+            "en": "Hey... Dad gave your shop four stars. One off because “the seller dances out of time”."
+          },
+          "who": "ally-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไหมขัดฟัน",
+        "en": "floss"
+      },
+      {
+        "th": "ไก่ทอด",
+        "en": "chicken"
+      },
+      {
+        "th": "พลทหาร",
+        "en": "private"
+      },
+      {
+        "th": "อ้าปาก",
+        "en": "open wide"
+      },
+      {
+        "th": "ไฟฉาย",
+        "en": "torch"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "ของปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "ไม่เจ็บหรอก",
+        "en": "won’t hurt"
+      },
+      {
+        "th": "กลับบ้าน",
+        "en": "go home"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "first-patient": {
+      "th": "มีคนเคยโกหกเก่งกว่าคุณ เมื่อสี่สิบปีก่อน หลักฐานอยู่ข้างตู้แฟ้ม",
+      "en": "Somebody once told a better lie than yours. The proof stands by the filing cabinet"
+    },
+    "dad-413": {
+      "th": "มีคนรออยู่คลิปเดียว ให้สัญญากับเขา แล้วให้พ่อไว้ใจ",
+      "en": "Somebody is waiting for one clip. Make a promise, and win Dad over"
+    },
+    "twelve-patients": {
+      "th": "เป็นหมอให้เก่งเกินไป",
+      "en": "Be far too good at being a dentist"
+    },
+    "kitchen-door": {
+      "th": "ให้พ่อไว้ใจคนที่คุณเป็นจริงๆ",
+      "en": "Let him trust the person you really are"
+    },
+    "one-roll": {
+      "th": "ทำฟันให้เสร็จ แต่ไม่ได้ใจเขา",
+      "en": "Finish the operation without winning him over"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-dentist-floss-lie",
+    "line": {
+      "th": "หมอตัวจริงขอซื้อไหมขัดฟันคุณสามสิบกล่อง แล้วกระซิบว่า \"อย่าบอกคนไข้ฉันนะ\"",
+      "en": "The real dentist orders thirty boxes of your floss and whispers: “Not a word to my patients”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-praew",
+      "ask": {
+        "th": "พ่อถามว่าทำไมหมอฟันโพสต์รูปตอนบ่ายวันทำงาน ตอบว่าอะไรดีคะที่รัก",
+        "en": "Dad asks why a dentist posts photos on a weekday afternoon. What do we say, darling?"
+      },
+      "ideas": [
+        {
+          "th": "คนไข้ยิ้มสวยเลยปิดเร็ว",
+          "en": "they all smiled, so I closed early"
+        },
+        {
+          "th": "ลาพักให้ฟันได้พัก",
+          "en": "teeth need holidays too"
+        },
+        {
+          "th": "รูปเก่า ฟันก็เก่า",
+          "en": "old photo, old teeth"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

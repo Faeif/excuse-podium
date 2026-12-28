@@ -1,0 +1,310 @@
+import { z } from 'zod'
+import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
+import { CatalogSeasonId } from './catalog.ts'
+import { ITEM_LIMITS, StoryItem } from './item.ts'
+import { StoryMood } from './mood.ts'
+import { OLD_LIE_LIMITS, OldLieShape } from './oldLie.ts'
+import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
+import { cleanSingleLineText } from './player.ts'
+import { AssetId, Locale, Slug } from './scenario.ts'
+import { AnswerTone, Staging } from './staging.ts'
+import { EndingKeepsake, PromptWeek } from './storyExtras.ts'
+import { StoryThing, THING_LIMITS } from './thing.ts'
+import { CastPose } from './turn.ts'
+
+/** Leads to whichever ending fits, instead of to another scene. */
+export const FINISH = 'finish'
+
+export const CREATED_STORY_LIMITS = {
+  cast: 6,
+  meters: 3,
+  scenes: 30,
+  endings: 8,
+  lines: 8,
+  options: 4,
+  words: 8,
+  stake: 40,
+  title: 80,
+  tagline: 140,
+  synopsis: 600,
+  name: 40,
+  sceneName: 64,
+  about: 200,
+  label: 90,
+  say: 320,
+  word: 32,
+  parts: 12,
+} as const
+const LIMITS = CREATED_STORY_LIMITS
+
+// Texts may be empty here so that a half-written story can be saved; publishing checks them.
+const text = (max: number) => cleanSingleLineText(0, max)
+const Id = Slug.max(40)
+const Level = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
+const Change = z.record(Id, Level)
+
+const Spoken = z
+  .object({ who: Id.optional(), say: text(LIMITS.say), pose: CastPose.optional() })
+  .strict()
+const Lines = z.array(Spoken.extend({ stage: Staging.optional() })).max(LIMITS.lines)
+export const StoryLines = Lines
+export type StoryLine = z.infer<typeof Lines>[number]
+
+/** All of it has to be true. */
+const StoryCondition = z
+  .object({
+    meters: z
+      .array(z.object({ id: Id, min: Level.optional(), max: Level.optional() }).strict())
+      .max(3)
+      .default([]),
+    picked: z.array(Id).max(3).default([]),
+    /** Things the player has looked at closely or was given. */
+    found: z.array(Id).max(3).optional(),
+  })
+  .strict()
+export type StoryCondition = z.infer<typeof StoryCondition>
+export const isOpen = (when: StoryCondition | undefined) =>
+  !when || when.meters.length + when.picked.length + (when.found?.length ?? 0) === 0
+
+/** `reply` is what somebody answers right away, before the story goes on. */
+const Outcome = z.object({ change: Change.optional(), reply: Spoken.optional(), next: Id }).strict()
+export type StoryOutcome = z.infer<typeof Outcome>
+
+/** Somebody gives, takes, swaps or sells something while the player stands in front of them. */
+export const StoryDeal = z
+  .object({
+    id: Id,
+    who: Id,
+    /** What the player has to hand over. */
+    wants: Id.optional(),
+    /** Taken off a meter, like money or patience. */
+    price: z
+      .object({
+        meter: Id,
+        amount: z
+          .number()
+          .int()
+          .min(1)
+          .max(2 * BOND_LIMIT),
+      })
+      .strict()
+      .optional(),
+    /** What the player gets for it. */
+    gives: Id.optional(),
+    /** Nobody can tap it: the character has to be talked into it. */
+    byTalk: z.literal(true).optional(),
+    needs: StoryCondition.optional(),
+    change: Change.optional(),
+    reply: Spoken.optional(),
+    /** Where the story goes then. Without it, they just go on talking. */
+    next: Id.optional(),
+  })
+  .strict()
+export type StoryDeal = z.infer<typeof StoryDeal>
+
+/** A place on the map: from there, the player can walk to every other one. */
+export const MapPlace = z.object({ scene: Id, needs: StoryCondition.optional() }).strict()
+export type MapPlace = z.infer<typeof MapPlace>
+
+const After = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('go'), next: Id }).strict(),
+  z
+    .object({
+      kind: z.literal('ask'),
+      prompt: text(LIMITS.say),
+      options: z
+        .array(
+          Outcome.extend({
+            id: Id,
+            label: text(LIMITS.label),
+            tone: AnswerTone.optional(),
+            needs: StoryCondition.optional(),
+          }).strict(),
+        )
+        .max(LIMITS.options),
+      /** The player talks to this character in their own words. */
+      say: z.object({ to: Id, believed: Outcome, doubted: Outcome }).strict().optional(),
+    })
+    .strict(),
+])
+
+export const CreatedScene = z
+  .object({
+    id: Id,
+    name: text(LIMITS.sceneName),
+    backdrop: AssetId,
+    things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
+    /** Nothing can be found here before there is some light. */
+    dark: z.literal(true).optional(),
+    deals: z.array(StoryDeal).max(ITEM_LIMITS.deals).optional(),
+    lines: Lines.min(1),
+    after: After,
+  })
+  .strict()
+export type CreatedScene = z.infer<typeof CreatedScene>
+
+export const CreatedEnding = z
+  .object({
+    id: Id,
+    title: text(LIMITS.title),
+    text: text(LIMITS.say),
+    tone: z.enum(['good', 'bad', 'funny', 'secret']),
+    backdrop: AssetId.optional(),
+    lines: Lines.default([]),
+    when: StoryCondition.optional(),
+    /** Optional keepsake trophy granted when this ending is unlocked. */
+    keepsake: EndingKeepsake.optional(),
+  })
+  .strict()
+export type CreatedEnding = z.infer<typeof CreatedEnding>
+
+const Words = z.array(text(LIMITS.word)).max(LIMITS.words).default([])
+export const StoryWords = z.object({ must: Words, banned: Words }).strict()
+
+export const CreatedCastMember = z
+  .object({
+    id: Id,
+    name: text(LIMITS.name),
+    portrait: AssetId,
+    /** Whose voice they speak with: a game portrait, a catalog speaker (`speaker.<name>`), or a cloned voice. */
+    voice: AssetId.optional(),
+    about: text(LIMITS.about),
+    secret: text(LIMITS.about).optional(),
+  })
+  .strict()
+
+export const CreatedMeter = z
+  .object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level, ...MeterFace })
+  .strict()
+
+export const StoryRules = z
+  .object({
+    /** Who decides whether an excuse works: the character, or only the mission words. */
+    judge: z.enum(['ai', 'words']).default('ai'),
+    rounds: z.number().int().min(1).max(5).default(3),
+    strictness: z.enum(['easy', 'normal', 'strict']).default('normal'),
+    /** The player may ask somebody to back them up before they answer. On unless switched off. */
+    witness: z.boolean().optional(),
+    /** The cast bets on the player in a group chat. On unless switched off. */
+    bets: z.boolean().optional(),
+    /** What they bet, like "a pack of noodles". */
+    stake: text(LIMITS.stake).optional(),
+  })
+  .strict()
+export type StoryRules = z.infer<typeof StoryRules>
+
+export const OldLie = z.object({ id: Id, who: Id, ...OldLieShape }).strict()
+export type OldLie = z.infer<typeof OldLie>
+
+/** How a part opens for somebody whose last part ended like that; without `ending`, for everybody else. */
+export const StoryOpening = z
+  .object({
+    ending: Id.optional(),
+    /** What that ending is called, for whoever writes this part. */
+    title: text(LIMITS.title).optional(),
+    lines: Lines,
+  })
+  .strict()
+export type StoryOpening = z.infer<typeof StoryOpening>
+
+/** The part before this one. This one stays closed until the player has finished that. */
+export const StoryFollows = z
+  .object({
+    story: Slug,
+    title: text(LIMITS.title),
+    /** Which part this one is. */
+    part: z.number().int().min(2).max(LIMITS.parts),
+    openings: z.array(StoryOpening).max(LIMITS.endings + 1),
+  })
+  .strict()
+export type StoryFollows = z.infer<typeof StoryFollows>
+
+/** What the card and the page of a story show. Whatever is left out comes from its first scene. */
+export const StoryCover = z
+  .object({ who: Id.optional(), pose: CastPose.optional(), backdrop: AssetId.optional() })
+  .strict()
+export type StoryCover = z.infer<typeof StoryCover>
+
+/** A story the way its creator sees it: scenes that lead on, and endings tried in order. */
+export const CreatedStory = z
+  .object({
+    locale: Locale,
+    title: text(LIMITS.title),
+    tagline: text(LIMITS.tagline),
+    /** What it is about, for somebody who is deciding whether to play. */
+    synopsis: text(LIMITS.synopsis).optional(),
+    mood: StoryMood.optional(),
+    cover: StoryCover.optional(),
+    cast: z.array(CreatedCastMember).min(1).max(LIMITS.cast),
+    meters: z.array(CreatedMeter).max(LIMITS.meters),
+    scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
+    /** What characters hand over and what is hidden in things. */
+    items: z.array(StoryItem).max(ITEM_LIMITS.inStory).optional(),
+    /** One of these is asked before the story begins; the answer stands wherever a line says {lie}. */
+    oldLies: z.array(OldLie).max(OLD_LIE_LIMITS.inStory).optional(),
+    /** Scenes to walk between freely. A scene that is not on it holds the player until they answer. */
+    map: z.array(MapPlace).max(ITEM_LIMITS.map).optional(),
+    /** Whom a stuck player can call for a hint. */
+    helper: Id.optional(),
+    endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
+    /** Effects made for this story; its lines name them. */
+    effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
+    words: StoryWords.prefault({}),
+    rules: StoryRules.prefault({}),
+    /** Others may start their own story from this one, and then see all of it, secrets included. */
+    remix: z.boolean().default(false),
+    follows: StoryFollows.optional(),
+    /** Where it stands on the public page, next to the stories of the game. */
+    genre: CatalogSeasonId.optional(),
+    /** Only for players who said they are 18 or older. */
+    adult: z.literal(true).optional(),
+    /** Optional ISO week tag when written for the weekly prompt. */
+    promptWeek: PromptWeek.optional(),
+    /** The story this one was started from. */
+    basedOn: z
+      .object({ slug: Slug, title: z.string().max(LIMITS.title) })
+      .strict()
+      .optional(),
+  })
+  .strict()
+export type CreatedStory = z.infer<typeof CreatedStory>
+
+export const coverOf = ({
+  cover,
+  cast,
+  scenes,
+}: Pick<CreatedStory, 'cover' | 'cast' | 'scenes'>) => {
+  const lead = cast.find(({ id }) => id === cover?.who) ?? cast[0]
+  return {
+    backdrop: cover?.backdrop ?? (scenes[0]?.backdrop as string),
+    portrait: lead?.portrait as string,
+    pose: cover?.pose ?? ('neutral' as const),
+  }
+}
+
+/** How this part opens, or nothing when it is a story of its own. */
+export const openingsOf = ({ follows }: Pick<CreatedStory, 'follows'>) => follows?.openings ?? []
+
+/** The same change for the lines of every opening. */
+export const withOpeningLines = (
+  { follows }: Pick<CreatedStory, 'follows'>,
+  change: (lines: StoryLine[]) => StoryLine[],
+) =>
+  follows && {
+    follows: {
+      ...follows,
+      openings: follows.openings.map((opening) => ({ ...opening, lines: change(opening.lines) })),
+    },
+  }
+
+export const thingsIn = ({ scenes }: Pick<CreatedStory, 'scenes'>) =>
+  scenes.flatMap(({ things = [] }) => things)
+
+/** Things stay where they are: coming back to the same picture finds them again, unless the scene has its own list. */
+export const thingsHere = (
+  { scenes }: Pick<CreatedStory, 'scenes'>,
+  { backdrop, things }: Pick<CreatedScene, 'backdrop' | 'things'>,
+) => things ?? scenes.find((other) => other.backdrop === backdrop && other.things)?.things
+
+export const optionsOf = ({ after }: Pick<CreatedScene, 'after'>) =>
+  after.kind === 'ask' ? after.options : []

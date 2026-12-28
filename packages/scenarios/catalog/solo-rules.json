@@ -1,0 +1,28 @@
+{
+  "meterStep": 5,
+  "goalAboveStart": { "lead": 3, "crowd": 3 },
+  "minExcuseChars": 14,
+  "maxExcuseChars": 240,
+  "roomPass": 500,
+  "speakSeconds": 20,
+  "pauseMs": 2000,
+  "talk": { "rounds": 3, "winAt": 3, "maxSway": 2, "wordBonus": 1 },
+  "swings": {
+    "believed": { "lead": 3, "crowd": 1 },
+    "doubted": { "lead": -3, "crowd": 1 },
+    "rightOffer": { "lead": 0, "crowd": 0 },
+    "wrongOffer": { "lead": -2, "crowd": 2 },
+    "allyPayoff": { "lead": 2, "crowd": 0 },
+    "gossipPayoff": { "lead": 1, "crowd": 2 }
+  },
+  "copy": {
+    "answer": { "th": "คุณจะตอบยังไง", "en": "How do you answer?" },
+    "whoToSee": {
+      "th": "มีเวลาแอบคุยกับใครได้หนึ่งคนก่อนรอบสุดท้าย",
+      "en": "You can slip away to talk to one person before the last round"
+    },
+    "see": { "th": "แอบไปคุยกับ {name}", "en": "Slip away to see {name}" },
+    "alone": { "th": "ไม่พึ่งใคร ไปรอบสุดท้ายเลย", "en": "Go it alone, straight to the last round" },
+    "offer": { "th": "จะเอาอะไรไปแลกให้ {name} ช่วย", "en": "What will win {name} over?" }
+  }
+}

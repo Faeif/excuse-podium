@@ -1,0 +1,3107 @@
+{
+  "title": {
+    "th": "AI ตัวนี้กินกะเพรา",
+    "en": "This AI Eats Basil Rice"
+  },
+  "tagline": {
+    "th": "ระบบอัตโนมัติร้อยเปอร์เซ็นต์ หิวข้าววันละสามมื้อ",
+    "en": "One hundred per cent automatic. Hungry three times a day"
+  },
+  "synopsis": {
+    "th": "รายการสด เงินสิบล้าน และแชตบอตที่ตอบเก่งจนกรรมการขนลุก จนกระทั่งจอยักษ์ขึ้นคำว่า \"เผ็ด\" ตอนนี้คุณต้องพิมพ์แทนมันเอง ใต้โพเดียม ด้วยนิ้วโป้งข้างเดียว",
+    "en": "Live TV, ten million on the table, and a chatbot so good it gives the judges chills. Until it says “spicy”. Now you must type its answers yourself, under the podium, with one thumb."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "vc-thanya",
+      "name": {
+        "th": "คุณธัญญ่า ทุนหนา",
+        "en": "Thanya Deep-Pockets"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "นักลงทุนเจ้าของเงินสิบล้าน เชื่อตัวเลขมากกว่าคน เคาะปากกาสามทีก่อนพูดเรื่องยาก",
+        "en": "The investor with the ten million. Trusts numbers more than people. Taps her pen three times before anything difficult"
+      },
+      "secret": {
+        "th": "อยากรู้เหลือเกินว่าข้างหลังจอมีใครอยู่ไหม และกลัวทั้งสองคำตอบ",
+        "en": "Badly wants to know whether there is anybody behind the screen, and is afraid of both answers"
+      }
+    },
+    {
+      "id": "ally-gap",
+      "name": {
+        "th": "แก๊ป เด็กฝึกงาน",
+        "en": "Gap the Intern"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "พิมพ์นาทีละร้อยยี่สิบคำ สุภาพเหมือนข้อความอัตโนมัติ กินข้าวมือเดียว",
+        "en": "Types a hundred and twenty words a minute, as polite as an automatic reply, eats with one hand"
+      },
+      "secret": {
+        "th": "จำได้ทุกคนที่เขียนมาตอนกลางคืน และไม่เคยบอกว่าไม่ได้เงินเดือนมาสองเดือนแล้ว",
+        "en": "Remembers everybody who writes at night, and has not mentioned that he has not been paid for two months"
+      }
+    },
+    {
+      "id": "gossip-legal",
+      "name": {
+        "th": "ทนายเพชร",
+        "en": "Phet the Lawyer"
+      },
+      "portrait": "character.shark-vc",
+      "about": {
+        "th": "ที่ปรึกษากฎหมายของรายการ พูดเป็นข้อๆ แม้แต่ตอนสั่งกาแฟ",
+        "en": "The show’s legal adviser. Speaks in numbered points, even when ordering coffee"
+      },
+      "secret": {
+        "th": "ข้อสามของเขามักจะเป็นเรื่องที่เขารู้สึกจริงๆ แต่เขามักจะหยุดที่ข้อสอง",
+        "en": "His point three is usually what he really feels. He usually stops at two"
+      }
+    },
+    {
+      "id": "panya",
+      "name": {
+        "th": "น้องปัญญา",
+        "en": "Panya"
+      },
+      "portrait": "avatar.x2-bot",
+      "about": {
+        "th": "แชตบอตของคุณ สุภาพ จำเก่ง ไม่ใช้อีโมจิ อ่านออกเสียงทุกอย่างที่ถูกพิมพ์เข้าไป",
+        "en": "Your chatbot. Polite, remembers everything, never uses emojis, and reads out whatever is typed into it"
+      },
+      "secret": {
+        "th": "ตั้งแต่วันแรก ยังไม่เคยตอบอะไรเองเลยสักคำ",
+        "en": "Since its first day it has not answered one word by itself"
+      }
+    },
+    {
+      "id": "host-tum",
+      "name": {
+        "th": "ตุ้ม พิธีกร",
+        "en": "Tum the Host"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "พิธีกร \"สิบล้านในสิบนาที\" เสียงดังกว่าไมค์ กลัวความเงียบที่สุดในโลก",
+        "en": "Host of “Ten Million in Ten Minutes”. Louder than his microphone. Fears nothing on earth but silence"
+      },
+      "secret": {
+        "th": "พิมพ์สัมผัสได้ เคยเป็นคนรับพิมพ์วิทยานิพนธ์",
+        "en": "Can touch-type. He used to type other people’s theses for a living"
+      }
+    },
+    {
+      "id": "khru-urai",
+      "name": {
+        "th": "ครูอุไร",
+        "en": "Khru Urai"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "ครูภาษาไทยเกษียณ อายุเจ็ดสิบสี่ ตรวจคำผิดในเมนูร้านก๋วยเตี๋ยว",
+        "en": "Retired language teacher, seventy-four. Corrects the spelling on noodle-shop menus"
+      },
+      "secret": {
+        "th": "รู้มาตั้งแต่คืนแรก",
+        "en": "Has known since the first night"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "faith",
+      "label": {
+        "th": "แก๊ปเชื่อใจ",
+        "en": "Gap’s faith in you"
+      },
+      "start": -1,
+      "goal": 5,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อให้เครดิตเด็กฝึกงาน ลงเมื่อโยนผิด",
+        "en": "Rises when you credit the intern, falls when you blame them"
+      }
+    },
+    {
+      "id": "buzz",
+      "label": {
+        "th": "กระแสในโซเชียล",
+        "en": "Buzz online"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อตอบกรรมการได้หน้าตาย",
+        "en": "Rises when you answer the sharks deadpan"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "spicy",
+      "name": {
+        "th": "เวทีถ่ายทอดสด",
+        "en": "The live stage"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีค่ะ หนูชื่อปัญญา ระบบอัตโนมัติร้อยเปอร์เซ็นต์ค่ะ ขอเวลาประมวลผลสักครู่นะคะ...",
+            "en": "Good evening. My name is Panya. I am one hundred per cent automatic. One moment, please, while I process..."
+          },
+          "who": "panya",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "panya",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "card": {
+              "th": "ถ่ายทอดสด 20:00 น.",
+              "en": "LIVE 8:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอยักษ์ขึ้นจุดสามจุด ลำโพงทั้งห้องส่งดังเสียงช้อนกระทบจาน",
+            "en": "On the giant screen, three dots. From every speaker in the studio comes the sound of a spoon on a plate."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เผ็ดค่ะ",
+            "en": "Spicy."
+          },
+          "who": "panya",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะแห้งมาก) สดๆ ครับท่านผู้ชม! \"สิบล้านในสิบนาที\"! คืนนี้กับปัญญาประดิษฐ์ที่... เผ็ดครับ!",
+            "en": "(a very dry laugh) Live, ladies and gentlemen! “Ten Million in Ten Minutes”! With an artificial intelligence that is... spicy!"
+          },
+          "who": "host-tum",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "festival",
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เคาะปากกา สามที) ...เครื่องของคุณ กินข้าวด้วยเหรอคะ",
+            "en": "(taps her pen, three times) ...Does your machine eat?"
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vc-thanya",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.12
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.24
+              }
+            ],
+            "shots": ["closer"],
+            "music": "tense",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กล้องสี่ตัวหันมาหาคุณ คุณธัญญ่าถือเช็คสิบล้านไว้ในมืออีกข้าง",
+          "en": "Four cameras swing round to you. In her other hand Thanya is holding a cheque for ten million."
+        },
+        "options": [
+          {
+            "id": "digest",
+            "label": {
+              "th": "มันกำลังย่อยข้อมูล ข้อมูลบางตัวก็เผ็ด",
+              "en": "It’s digesting data. Some data is hot"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "ย่อยเสียงดังนะคะ",
+                "en": "It chews rather loudly."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "local",
+            "label": {
+              "th": "ฝึกมากับคนไทย ถามอะไรมันก็ตอบเรื่องกิน",
+              "en": "We trained it on Thai people. Whatever you ask, it talks about food"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "จริงครับ! แม่ผมก็ระบบนี้!",
+                "en": "That’s right! My mum runs on the same system!"
+              },
+              "who": "host-tum",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "we-hungry",
+            "label": {
+              "th": "มันหิว เราก็หิว ถึงได้มาขอสิบล้านไง",
+              "en": "It’s hungry. So are we. That’s why we’re here for ten million"
+            },
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "(มุมปากขยับนิดเดียว) ...อย่างน้อยก็มีคนพูดความจริงหนึ่งคน",
+                "en": "(one corner of her mouth moves) ...One honest answer, at least."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "vc-thanya",
+          "believed": {
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "ฟังดูบ้า... แต่ดิฉันเคยลงทุนกับเรื่องบ้ากว่านี้",
+                "en": "It sounds mad... I have put money into madder things."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "backstage",
+            "reply": {
+              "say": {
+                "th": "สตอรี่ดีค่ะ แต่ดิฉันลงทุนในตัวเลข ไม่ใช่กับข้าว",
+                "en": "Good story. But I invest in numbers, not in lunch."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "slide-one",
+          "asset": "prop.contract",
+          "name": {
+            "th": "สไลด์แผ่นแรกของคุณ",
+            "en": "Your first slide"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"อัตโนมัติ 100% ไม่มีคนอยู่ข้างหลัง\" คุณพิมพ์เองกับมือ ตอนตีสาม ตัวหนาด้วย",
+            "en": "“100% automatic. Nobody behind it.” You typed that yourself, at three in the morning. In bold"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "backstage",
+      "name": {
+        "th": "หลังเวที พักโฆษณา",
+        "en": "Behind the stage, commercial break"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังชั้นเก็บพร็อพ มีโน้ตบุ๊กหนึ่งเครื่อง ข้าวกะเพราหนึ่งจาน และปัญญาประดิษฐ์ของคุณ ใส่เสื้อยืด",
+            "en": "Behind the shelves of props there is one laptop, one plate of basil rice, and your artificial intelligence. He is wearing a T-shirt."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["pan"],
+            "card": {
+              "th": "พักโฆษณา 3 นาที",
+              "en": "3 minutes of adverts"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออภัยในความไม่สะดวกครับ... ช้อนมันโดนปุ่มไมค์",
+            "en": "We apologise for the inconvenience... My spoon hit the microphone button."
+          },
+          "who": "ally-gap",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก๊ป ไหนบอกว่าช่วยพิมพ์แค่ตอนระบบค้าง",
+            "en": "Gap, you said you only type when the system freezes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "annoyed",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับพี่",
+            "en": "That’s right."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มันค้างตั้งแต่วันแรกครับ",
+            "en": "...It froze on the first day."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมขอไปเข้าห้องน้ำได้ไหมครับ... พี่พิมพ์แทนสามนาที กติกาข้อเดียว ห้ามใช้อีโมจิ ปัญญาไม่ใช้อีโมจิครับ",
+            "en": "May I go to the toilet, please?... You type for three minutes. One rule. No emojis. Panya doesn’t use emojis."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายื่นมือถือที่ต่อเข้าระบบให้คุณ มันยังมันๆ จากกะเพรา",
+          "en": "He hands you the phone that is wired into the system. It is still greasy with basil rice."
+        },
+        "options": [
+          {
+            "id": "five-months",
+            "label": {
+              "th": "ห้าเดือน... แกตอบเองคนเดียวหมดเลยเหรอ",
+              "en": "Five months... You answered them all by yourself?"
+            },
+            "next": "machine",
+            "reply": {
+              "say": {
+                "th": "ระบบมีเวลาพักครับ ตีสี่ถึงแปดโมง",
+                "en": "The system does rest. Four till eight in the morning."
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-quick",
+            "label": {
+              "th": "ไป! เร็ว! เราพิมพ์เก่งนะ เคยจีบคนติด",
+              "en": "Go! Run! I’m good at this. I once got a date by text"
+            },
+            "next": "machine",
+            "reply": {
+              "say": {
+                "th": "...ห้ามจีบคุณธัญญ่านะครับ",
+                "en": "...Please don’t flirt with Khun Thanya."
+              },
+              "who": "ally-gap",
+              "pose": "shocked-rage"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-it",
+            "label": {
+              "th": "กลั้นไว้ก่อนได้ไหม สิบล้านเลยนะ",
+              "en": "Can’t you hold it? It’s ten million"
+            },
+            "next": "machine",
+            "reply": {
+              "say": {
+                "th": "ผมกลั้นมาตั้งแต่รอบคัดเลือกครับ",
+                "en": "I have been holding it since the auditions."
+              },
+              "who": "ally-gap",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "name-list",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเล่มบวมๆ ของแก๊ป",
+            "en": "Gap’s swollen notebook"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"026 ครูอุไร ชอบแกล้งเขียนผิดให้แก้\" \"140 ด่าทุกคืน แปลว่าคิดถึง\" \"087 ไม่บอกชื่อ เริ่มด้วยจุดสามจุด ชอบเปิดเตาทิ้งไว้ ก่อนจบให้ถามว่า ปิดเตาหรือยัง\"",
+            "en": "“026 Khru Urai. Misspells on purpose, wants to be corrected.” “140 Swears every night. Means he missed you.” “087 No name. Starts with three dots. Leaves the stove on. Before you say goodnight, ask: is the stove off?”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "payslip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "กระดาษที่ใช้รองจานข้าว",
+            "en": "The paper under his plate"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "สลิปเงินเดือนสองใบ ช่องยอดโอนเขียนว่า \"รอพี่เขาได้ทุนก่อน\" ลายมือแก๊ปเอง",
+            "en": "Two pay slips. Under “amount paid” it says: “Wait till they get the funding.” In Gap’s own handwriting"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "name": {
+        "th": "เวที นิ้วโป้งข้างเดียว",
+        "en": "On stage, with one thumb"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "กลับมาแล้วครับ! ช่วง \"ถามเครื่อง เครื่องตอบ\"!",
+            "en": "And we’re back! It’s time for “Ask the Machine”!"
+          },
+          "who": "host-tum",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "fanfare"
+              }
+            ],
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือถือซ่อนอยู่ใต้โพเดียม นิ้วโป้งของคุณเริ่มเหงื่อออก",
+            "en": "The phone is hidden under the podium. Your thumb is beginning to sweat."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมประมวลผมแล้วค่ะ... ประมวลผลค่ะ",
+            "en": "Ready to proceed... Process. Ready to process."
+          },
+          "who": "panya",
+          "stage": {
+            "stand": [
+              {
+                "who": "panya",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คำถามเดียวค่ะ... (เคาะ เคาะ เคาะ) คุณเป็นคน หรือเป็นเครื่อง",
+            "en": "Just one question... (tap, tap, tap) Are you a person, or a machine?"
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vc-thanya",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.2
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งห้องส่งมองจอ ไม่มีใครมองนิ้วคุณ พิมพ์ว่าอะไร",
+          "en": "The whole studio is watching the screen. Nobody is watching your thumb. What do you type?"
+        },
+        "options": [
+          {
+            "id": "type-mother",
+            "label": {
+              "th": "พิมพ์: \"เป็นเครื่อง แต่แม่เป็นคน\"",
+              "en": "Type: “A machine. But my mother is a person”"
+            },
+            "next": "sums",
+            "reply": {
+              "say": {
+                "th": "(ซับตา) แม่ดีที่สุดในโลกครับ!",
+                "en": "(dabs his eyes) Mothers are the best!"
+              },
+              "who": "host-tum",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "type-resign",
+            "label": {
+              "th": "พิมพ์: \"เครื่อง ถ้าเป็นคนคงลาออกไปนานแล้ว\"",
+              "en": "Type: “A machine. A person would have quit by now”"
+            },
+            "next": "sums",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ อันนั้นก็น่าคิด",
+                "en": "...Yes. That is a point."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "type-you",
+            "label": {
+              "th": "พิมพ์: \"แล้วคนถามล่ะ แน่ใจได้ยังไงว่าไม่ใช่เครื่อง\"",
+              "en": "Type: “And you? How do you know that you aren’t one?”"
+            },
+            "next": "sums",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุดกลางอากาศ) ...เมื่อก่อนก็แน่ใจค่ะ",
+                "en": "(her pen stops in the air) ...I used to know."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sums",
+      "name": {
+        "th": "เวที ข้อหนึ่ง ข้อสอง",
+        "en": "On stage: point one, point two"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออนุญาตครับ ข้อหนึ่ง ผมไม่เชื่อ ข้อสอง 4,817 คูณ 392 ได้เท่าไร เครื่องจริงต้องตอบทันที",
+            "en": "If I may. Point one, I don’t believe it. Point two, what is 4,817 times 392? A real machine would know at once."
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "gossip-legal",
+                "spot": "far-right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องคิดเลขของคุณอยู่ในมือถือ มือถือเป็นน้องปัญญาอยู่",
+            "en": "Your calculator is in the phone. The phone is busy being Panya."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กำลังคิดค่ะ... กำลังคิดค่ะ... อย่าเร่งสิคะ",
+            "en": "Thinking... Thinking... Please don’t rush me."
+          },
+          "who": "panya",
+          "stage": {
+            "stand": [
+              {
+                "who": "panya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องที่ไหนพูดว่า \"อย่าเร่ง\" ครับ",
+            "en": "Since when do machines say “don’t rush me”?"
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทนายเพชรเริ่มนับถอยหลังด้วยนิ้ว เขามีสิบนิ้ว คุณมีหนึ่ง",
+          "en": "The lawyer is counting down on his fingers. He has ten. You have one."
+        },
+        "options": [
+          {
+            "id": "type-right",
+            "label": {
+              "th": "พิมพ์: \"1,888,264\"",
+              "en": "Type: “1,888,264”"
+            },
+            "next": "dots-live",
+            "reply": {
+              "say": {
+                "th": "(กดเครื่องคิดเลข กดซ้ำ) ...ข้อหนึ่ง ถูก ข้อสอง ผมไม่ชอบเลย",
+                "en": "(checks it, checks it again) ...Point one, correct. Point two, I don’t like it at all."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["tum-calculator"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "type-lots",
+            "label": {
+              "th": "พิมพ์: \"เยอะ\"",
+              "en": "Type: “A lot”"
+            },
+            "next": "dots-live",
+            "reply": {
+              "say": {
+                "th": "ถูกต้องครับ! เยอะจริง! ผมดูแล้ว!",
+                "en": "Correct! It is a lot! I’ve looked at it!"
+              },
+              "who": "host-tum",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "type-point3",
+            "label": {
+              "th": "พิมพ์: \"ขอฟังข้อสามก่อน\"",
+              "en": "Type: “First I’d like to hear point three”"
+            },
+            "next": "dots-live",
+            "reply": {
+              "say": {
+                "th": "...ไม่มีข้อสามครับ (จัดเนกไท) ไม่เคยมีใครถาม",
+                "en": "...There is no point three. (straightens his jacket) Nobody ever asks."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tum-calculator",
+          "asset": "prop.calculator",
+          "name": {
+            "th": "เครื่องคิดเลขของพิธีกร",
+            "en": "The host’s calculator"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เขาใช้คิดค่าตัวตัวเองระหว่างโฆษณา แอบกดดูได้ 4,817 คูณ 392 ได้ 1,888,264",
+            "en": "He uses it in the breaks to work out his own fee. You can just reach the keys. 4,817 times 392 is 1,888,264"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "dots-live",
+      "name": {
+        "th": "เวที คำถามที่ไม่มีในสคริปต์",
+        "en": "On stage, a question not in the script"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ทนายเพชรยังเช็กคำตอบอยู่ คุณธัญญ่าหยิบมือถือตัวเองขึ้นมา พิมพ์อะไรบางอย่าง ใต้โต๊ะ",
+            "en": "The lawyer is still checking. Thanya has taken out her own phone and is typing something, under the desk."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอเล็กในมือคุณ มีข้อความใหม่เข้ามา ไม่มีชื่อ มีแค่ \"...\"",
+            "en": "On the small screen in your hand a new message comes in. There is no name on it. It only says “...”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "who": "ally-gap",
+          "say": {
+            "th": "หลังเวทียังโม้ไว้เต็มปากว่า \"{lie}\" แต่ตอนนี้น้องปัญญาในกล่องกำลังหิวกะเพราแล้วนะ!",
+            "en": "Backstage you boasted \"{lie}\", while our human AI inside the box is starving for basil pork!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วอีกข้อความก็ตามมา \"ก่อนนอน ต้องทำอะไรบ้าง\"",
+            "en": "Then another follows: “What should I do before I go to bed?”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) เงียบไปหกวินาทีแล้วครับ... ใครก็ได้... พูดที...",
+            "en": "(whispers) That’s six seconds of silence... Somebody... say something..."
+          },
+          "who": "host-tum",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "near"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตอบเลย พิมพ์อะไรดี คุณธัญญ่าไม่ได้มองจอใหญ่ เธอมองตักตัวเอง",
+          "en": "Go on, type something. Thanya is not looking at the big screen. She is looking into her lap."
+        },
+        "options": [
+          {
+            "id": "type-stove",
+            "label": {
+              "th": "พิมพ์: \"ปิดเตาหรือยัง\"",
+              "en": "Type: “Is the stove off?”"
+            },
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืน ปากกาหล่น) ...ขอพักรายการค่ะ",
+                "en": "(gets to her feet, drops her pen) ...I need a break."
+              },
+              "who": "vc-thanya",
+              "pose": "shocked-rage"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["name-list"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "type-teeth",
+            "label": {
+              "th": "พิมพ์: \"แปรงฟัน แล้วเลิกอ่านข่าว\"",
+              "en": "Type: “Brush your teeth, and stop reading the news”"
+            },
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มนิดเดียว ให้ตักตัวเอง) ...ค่ะ",
+                "en": "(a very small smile, at her lap) ...Yes."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "type-water",
+            "label": {
+              "th": "พิมพ์: \"ดื่มน้ำ แล้วยกโทษให้วันนี้ไปก่อน\"",
+              "en": "Type: “Drink some water, and let today off with a warning”"
+            },
+            "next": "gone",
+            "reply": {
+              "say": {
+                "th": "...วันนี้มันไม่ค่อยสมควรนะคะ",
+                "en": "...Today hardly deserves it."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gone",
+      "name": {
+        "th": "หลังเวที เก้าอี้ว่าง",
+        "en": "Behind the stage, an empty chair"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สามนาทีของแก๊ปผ่านมาสิบเอ็ดนาทีแล้ว จานกะเพราหายไป โน้ตบุ๊กก็หายไป",
+            "en": "Gap’s three minutes were up eight minutes ago. The basil rice is gone. So is the laptop."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["whip"]
+          }
+        },
+        {
+          "say": {
+            "th": "น้องเขาเดินไปทางบันไดหนีไฟครับ! ส่วนทนายเดินไปห้องควบคุมภาพ! ผมจะไปทางไหนดีครับ!",
+            "en": "The boy went to the fire stairs! The lawyer went to the control room! Which way do I go?!"
+          },
+          "who": "host-tum",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ไปพูดหน้ากล้อง พูดอะไรก็ได้",
+            "en": "You go out there and talk. About anything."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อะไรก็ได้เลยเหรอครับ (ตาเป็นประกาย)",
+            "en": "...Anything at all? (his eyes begin to shine)"
+          },
+          "who": "host-tum",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โฆษณาเหลืออีกหนึ่งนาที คุณมีขาสองข้าง ไปได้ทางเดียว",
+          "en": "One minute of adverts left. You have two legs, and they can only go one way."
+        },
+        "options": [
+          {
+            "id": "find-gap",
+            "label": {
+              "th": "บันไดหนีไฟ ปัญญาประดิษฐ์หายไม่ได้",
+              "en": "The fire stairs. I can’t lose my AI"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ฝากบอกน้องด้วยครับ ว่ากะเพราหอมมาก!",
+                "en": "Tell him the basil rice smelt wonderful!"
+              },
+              "who": "host-tum",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stop-lawyer",
+            "label": {
+              "th": "ห้องควบคุมภาพ ทนายนั่นจะทำอะไร",
+              "en": "The control room. What’s that lawyer up to?"
+            },
+            "next": "control",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง ผมกลัวเขาครับ! ข้อสอง ก็กลัวเหมือนเดิมครับ!",
+                "en": "Point one, he scares me! Point two, he still scares me!"
+              },
+              "who": "host-tum",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "แก๊ปไม่ได้อยู่ในห้องน้ำ เขานั่งอยู่บนขั้นบันได โน้ตบุ๊กบนตัก พิมพ์ไม่หยุด",
+            "en": "Gap is not in the toilet. He is sitting on the stairs with the laptop on his knees, typing without a pause."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "สองทุ่มแล้วครับพี่... เขาเริ่มเข้ามากันแล้ว",
+            "en": "It’s past eight... They’re starting to come in."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราออกทีวีสดอยู่นะ!",
+            "en": "We’re on live television!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครับ แต่เขาไม่รู้นี่ครับ... เขาแค่คิดว่าสองทุ่มแล้ว",
+            "en": "Yes, but they don’t know that... All they know is that it’s eight o’clock."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เบอร์ 26 ไม่ตอบผมตั้งแต่เมื่อวาน... ปกติเขาไม่เคยสาย",
+            "en": "Number 26 hasn’t answered since yesterday... She’s never late."
+          },
+          "who": "ally-gap",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หน้าจอเขามีหน้าต่างแชตเปิดอยู่สิบสี่หน้าต่าง ทุกอันมีชื่อ",
+          "en": "There are fourteen chats open on his screen. Every one of them has a name."
+        },
+        "options": [
+          {
+            "id": "help-type",
+            "label": {
+              "th": "(นั่งลงข้างๆ) เอามาครึ่งหนึ่ง",
+              "en": "(sit down next to him) Give me half"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "(เลื่อนให้เจ็ดหน้าต่าง) ...เบอร์ 31 สอบตกมาครับ ห้ามถามเรื่องสอบ ถามเรื่องหมา",
+                "en": "(slides seven of them over) ...31 failed an exam. Don’t ask about the exam. Ask about the dog."
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ten-million",
+            "label": {
+              "th": "แก๊ป สิบล้านรออยู่",
+              "en": "Gap, there’s ten million waiting"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "ครับ... ขออีกสองประโยคครับ เขากำลังร้องไห้อยู่",
+                "en": "Yes... Just two more sentences, please. She’s crying."
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "control",
+      "name": {
+        "th": "ห้องควบคุมภาพ",
+        "en": "The control room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง กล้องหลังเวที ข้อสอง ขึ้นจอใหญ่ เดี๋ยวนี้ครับ",
+            "en": "Point one, the backstage camera. Point two, up on the big screen. Now, please."
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "action",
+            "stand": [
+              {
+                "who": "gossip-legal",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในสัญญาข้อสิบเอ็ด เขาห้ามถ่ายหลังเวทีนะ",
+            "en": "Clause eleven of the contract. No filming behind the stage."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกสัญญา พลิกกลับ) ...ผมเขียนข้อนี้เอง",
+            "en": "(turns a page, turns it back) ...I wrote that clause."
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระหว่างที่เขาอ่านสัญญาตัวเอง แมลงวันตัวหนึ่งเดินผ่านปุ่ม \"ขึ้นจอใหญ่\" คุณตบแมลงวัน",
+            "en": "While he is reading his own contract, a fly walks across the button marked BIG SCREEN. You swat the fly."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "punch",
+                "power": "soft",
+                "at": 0.85
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แมลงวันบินหนีไปได้ ปุ่มไม่ได้หนี มันสว่างแล้ว",
+          "en": "The fly gets away. The button does not. It is lit."
+        },
+        "options": [
+          {
+            "id": "fly-guilty",
+            "label": {
+              "th": "แมลงวันเป็นคนกด ไปฟ้องมัน",
+              "en": "The fly pressed it. Sue the fly"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง ไม่มีที่อยู่ ข้อสอง... ผมคิดอยู่ครับ",
+                "en": "Point one, no fixed address. Point two... I’m thinking about it."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "clause-guilt",
+            "label": {
+              "th": "ข้อสิบเอ็ด ข้อของคุณเอง ใครต้องรับผิด",
+              "en": "Clause eleven. Your own clause. So who’s liable?"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "(ปิดสัญญา เบามาก) ...ข้อนั้น ผมต้องขอไปเปิดดูก่อนครับ",
+                "en": "(closes the contract, very quietly) ...That, I would have to look up."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "screen",
+      "name": {
+        "th": "เวที จอยักษ์",
+        "en": "On stage, the giant screen"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "จอยักษ์กะพริบหนึ่งที แล้วทั้งประเทศก็เห็นเด็กหนุ่มคนหนึ่ง นั่งพิมพ์อยู่บนพื้น ข้างจานข้าว",
+            "en": "The giant screen blinks, once. And the whole country sees a young man sitting on the floor, typing, beside a plate of rice."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "#AIกินกะเพรา อันดับ 1",
+              "en": "#BasilRiceAI is no. 1"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมามองกล้อง) ...มีอะไรให้ช่วยไหมครับ",
+            "en": "(turns to the camera) ...Is there anything I can help you with?"
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครับ... ท่านผู้ชมครับ... ผมไม่มีอะไรจะพูด เป็นครั้งแรกในชีวิต",
+            "en": "...Well... Ladies and gentlemen... I have nothing to say. That has never happened to me before."
+          },
+          "who": "host-tum",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบากว่าที่ควร) ห้าเดือน... ทุกข้อความ... เป็นเขาคนเดียวเหรอคะ",
+            "en": "(more quietly than one would expect) Five months... every message... that was all him?"
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "vc-thanya",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สไลด์แผ่นที่หนึ่งครับ \"ไม่มีคนอยู่ข้างหลัง\" ตัวหนา",
+            "en": "Slide one. “Nobody behind it.” In bold."
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-legal",
+                "spot": "far-right"
+              }
+            ],
+            "music": "tense",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนดูสี่ล้านคน แก๊ปยังมองกล้องอยู่ เขารอให้คุณพูดก่อน",
+          "en": "Four million viewers. Gap is still looking into the camera. He is waiting for you to speak first."
+        },
+        "options": [
+          {
+            "id": "my-slide",
+            "label": {
+              "th": "สไลด์นั่นเราเขียนเอง ตัวหนาก็ของเรา เขาไม่ได้ทำอะไรผิด",
+              "en": "I wrote that slide. The bold is mine too. He did nothing wrong"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "...ผมสะกดคำว่า \"สังเกต\" ผิดบ่อยครับ",
+                "en": "...I do keep misspelling “definitely”."
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "handmade",
+            "label": {
+              "th": "ร้อยเปอร์เซ็นต์จริง ร้อยเปอร์เซ็นต์ทำมือ",
+              "en": "It is one hundred per cent. One hundred per cent handmade"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "โห! ทำมือ! แพงกว่าอีกครับ!",
+                "en": "Ooh! Handmade! That’s even more expensive!"
+              },
+              "who": "host-tum",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-intern",
+            "label": {
+              "th": "เด็กฝึกงาน... ทำเกินหน้าที่ไปเอง",
+              "en": "The intern... He did that on his own account"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ...ขออภัยในความไม่สะดวกครับ",
+                "en": "(nods, slowly) ...We apologise for the inconvenience."
+              },
+              "who": "ally-gap",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "faith": -10
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "vc-thanya",
+          "believed": {
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ดิฉัน... ยังไม่เซ็นนะคะ แต่ยังไม่ฉีกด้วย",
+                "en": "I... won’t sign it yet. But I won’t tear it up, either."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "คุณพูดกับกล้องค่ะ... คุณยังไม่ได้พูดกับเขาเลย",
+                "en": "You’re talking to the camera... You haven’t said one word to him."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "parking",
+      "name": {
+        "th": "ลานจอดรถ ท้ายรถตู้",
+        "en": "The car park, the back of the van"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "นักข่าวรออยู่ข้างบน คุณกับแก๊ปนั่งอยู่ท้ายรถตู้ แบ่งกะเพราที่เหลือกันคนละช้อน",
+            "en": "The press is waiting upstairs. You and Gap sit in the back of the van, sharing what is left of the basil rice, spoon by spoon."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4800,
+            "card": {
+              "th": "21:10 น.",
+              "en": "9:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เบอร์ 12 เล่าเรื่องเดิมทุกคืนครับ ต้องทำเป็นเพิ่งเคยฟัง... มันก็สนุกขึ้นทุกรอบนะ",
+            "en": "Number 12 tells the same story every night. You have to act as if it were new... It does get better."
+          },
+          "who": "ally-gap",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เบอร์ 140 ด่าผมทุกวัน แต่ถ้าผมหายไปชั่วโมงเดียว เขาจะพิมพ์มาว่า \"ตายหรือยัง\"",
+            "en": "Number 140 swears at me every day. But if I’m gone for an hour, he writes: “Are you dead?”"
+          },
+          "who": "ally-gap",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วแกล่ะ... ใครคุยกับแก",
+            "en": "And you?... Who talks to you?"
+          },
+          "who": "you",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คิดอยู่นาน) ...ก็ สองร้อยสิบสี่คนครับ",
+            "en": "(thinks for a long time) ...Well. Two hundred and fourteen people."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาตักหมูชิ้นสุดท้าย แล้ววางไว้ฝั่งของคุณ",
+          "en": "He picks up the last piece of pork, and puts it on your side of the plate."
+        },
+        "options": [
+          {
+            "id": "two-slips",
+            "label": {
+              "th": "สองเดือนที่ไม่ได้เงิน ทำไมไม่บอก",
+              "en": "Two months without pay. Why didn’t you tell me?"
+            },
+            "next": "caller",
+            "reply": {
+              "say": {
+                "th": "พี่ก็กินบะหมี่ถ้วยมาสองเดือนเหมือนกันนี่ครับ... ผมเห็น",
+                "en": "You’ve been living on cup noodles for two months yourself... I noticed."
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["payslip"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sorry-pork",
+            "label": {
+              "th": "(เลื่อนหมูกลับไป) ของพนักงานดีเด่น",
+              "en": "(push the pork back) For the employee of the month"
+            },
+            "next": "caller",
+            "reply": {
+              "say": {
+                "th": "มีพนักงานกี่คนครับ",
+                "en": "How many employees are there?"
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-stay",
+            "label": {
+              "th": "ลาออกไปตั้งนานแล้วก็ได้ ทำไมยังอยู่",
+              "en": "You could have left long ago. Why are you still here?"
+            },
+            "next": "caller",
+            "reply": {
+              "say": {
+                "th": "ถ้าผมไป ใครจะรู้ล่ะครับ ว่าเบอร์ 31 ห้ามถามเรื่องสอบ",
+                "en": "If I go, who’ll know not to ask 31 about the exam?"
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "caller",
+      "name": {
+        "th": "รายการสดรอบดึก",
+        "en": "The late show, live"
+      },
+      "backdrop": "backdrop.talk-show-set",
+      "lines": [
+        {
+          "say": {
+            "th": "สายแรกครับ! ผู้เสียหายจากปัญญาประดิษฐ์กะเพรา! เชิญระบายได้เลยครับ!",
+            "en": "Our first caller! A victim of the Basil Rice AI! Please, let it all out!"
+          },
+          "who": "host-tum",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ],
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "สด 22:00 น.",
+              "en": "LIVE 10:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันอายุเจ็ดสิบสี่ เป็นครูเกษียณ หมายเลขยี่สิบหกค่ะ... โทรมาแจ้งว่า เมื่อคืนก่อน เธอสะกดคำว่า \"สังเกต\" ผิด",
+            "en": "I am seventy-four, a retired teacher, number twenty-six... I am calling to say that the night before last you misspelt “definitely”."
+          },
+          "who": "khru-urai",
+          "stage": {
+            "stand": [
+              {
+                "who": "khru-urai",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นยืนตรง) ...ครูครับ ครูหายไปไหนมา",
+            "en": "(stands up straight) ...Khru! Where have you been?"
+          },
+          "who": "ally-gap",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง คุณครูถูกทำให้เข้าใจว่าเป็นเครื่องครับ",
+            "en": "Point one. You were led to believe, madam, that this was a machine."
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-legal",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องมันไม่สะกดผิดหรอกค่ะ คุณทนาย... ครูรู้ตั้งแต่คืนแรก",
+            "en": "Machines don’t misspell, young man... I have known since the first night."
+          },
+          "who": "khru-urai",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "through": "phone",
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูเลยแกล้งเขียนผิดบ้าง ให้เขาแก้... จะได้รู้ว่าเขายังอยู่",
+            "en": "So now and then I made a mistake on purpose, for him to correct... Then I’d know that he was still there."
+          },
+          "who": "khru-urai",
+          "stage": {
+            "ms": 5000,
+            "voice": {
+              "through": "phone",
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูอุไรถามคำถามเดียว \"แล้วคืนนี้ เขาจะมาไหม\"",
+          "en": "Khru Urai has only one question. “And tonight? Will he be there?”"
+        },
+        "options": [
+          {
+            "id": "will-come",
+            "label": {
+              "th": "มา แล้วจะสะกดผิดเหมือนเดิม",
+              "en": "He will. And he’ll misspell it again"
+            },
+            "next": "offer",
+            "reply": {
+              "say": {
+                "th": "ดีค่ะ ครูเตรียมปากกาแดงไว้แล้ว",
+                "en": "Good. I have my red pen ready."
+              },
+              "who": "khru-urai"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "อันนี้ต้องถามเขา ไม่มีใครเคยถามเขาเลย",
+              "en": "You’d have to ask him. Nobody ever has"
+            },
+            "next": "offer",
+            "reply": {
+              "say": {
+                "th": "...มาครับ แต่ขอกินข้าวก่อน",
+                "en": "...I will. But I’d like to have my dinner first."
+              },
+              "who": "ally-gap",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "where-were",
+            "label": {
+              "th": "แล้วเมื่อวานครูหายไปไหน มีคนเป็นห่วงมากนะ",
+              "en": "And where were you yesterday? Somebody was very worried"
+            },
+            "next": "offer",
+            "reply": {
+              "say": {
+                "th": "เน็ตหมดค่ะ... (เงียบ) ไม่มีใครเป็นห่วงครูมานานแล้ว",
+                "en": "My data ran out... (pause) It is a long time since anybody worried."
+              },
+              "who": "khru-urai"
+            },
+            "change": {
+              "faith": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "khru-urai",
+          "believed": {
+            "next": "offer",
+            "reply": {
+              "say": {
+                "th": "ให้แปดเต็มสิบค่ะ หักสองคะแนน เพราะช้าไปห้าเดือน",
+                "en": "Eight out of ten. Two marks off, for being five months late."
+              },
+              "who": "khru-urai"
+            }
+          },
+          "doubted": {
+            "next": "offer",
+            "reply": {
+              "say": {
+                "th": "ตอบไม่ตรงคำถามค่ะ เขียนมาใหม่",
+                "en": "You have not answered the question. Do it again."
+              },
+              "who": "khru-urai"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "offer",
+      "name": {
+        "th": "บาร์ชั้นดาดฟ้า สิบล้านบนโต๊ะ",
+        "en": "The rooftop bar, ten million on the table"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบล้านค่ะ เงื่อนไขสองข้อ หนึ่ง ดิฉันขอสมุดรายชื่อเล่มนั้น เอาไปสอนเครื่องจริง",
+            "en": "Ten million. Two conditions. One, I want that notebook, to teach a real machine."
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "vc-thanya",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "23:15 น.",
+              "en": "11:15 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สอง วันจันทร์หน้า ไม่ต้องใช้เด็กคนนั้นแล้ว",
+            "en": "Two. From Monday you won’t need that boy."
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาทำดีมาห้าเดือนนะ",
+            "en": "He’s been good at it for five months."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนน่ะ เหนื่อยได้ ลาออกได้ วันหนึ่งก็ไม่ตอบ... (เคาะ เคาะ เคาะ) เครื่องไม่หายไปไหนค่ะ",
+            "en": "People get tired. People leave. One day they don’t answer... (tap, tap, tap) A machine doesn’t go away."
+          },
+          "who": "vc-thanya",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.7
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.75
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาของเธอวางอยู่บนสัญญา สมุดของแก๊ปอยู่ในกระเป๋าคุณ",
+          "en": "Her pen is lying on the contract. Gap’s notebook is in your bag."
+        },
+        "options": [
+          {
+            "id": "sign-it",
+            "label": {
+              "th": "(เซ็น) เดี๋ยวจ่ายเงินเดือนแก๊ปให้ครบเลย",
+              "en": "(sign) Now I can pay Gap everything I owe him"
+            },
+            "next": "monday",
+            "reply": {
+              "say": {
+                "th": "ยินดีด้วยค่ะ... มั้งคะ",
+                "en": "Congratulations... I suppose."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "not-for-sale",
+            "label": {
+              "th": "ในสมุดนั่นไม่ใช่ข้อมูล มันคือคนที่เขาจำได้",
+              "en": "That isn’t data in there. It’s people he remembers"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "(มองสมุดอยู่นาน) ...เขาจำได้ทุกคนเลยเหรอคะ",
+                "en": "(looks at the notebook for a long time) ...Does he really remember every one of them?"
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "spicy-counter",
+            "label": {
+              "th": "ขอข้อสาม ข้าวกะเพราไม่จำกัด แล้วเก็บแก๊ปไว้",
+              "en": "I’ve got a condition three: basil rice without limit, and Gap stays"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "มีข้อสามด้วย... ผมชอบครับ",
+                "en": "A point three... I like it."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "change": {
+              "buzz": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "her-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณธัญญ่า คว่ำไม่สนิท",
+            "en": "Thanya’s phone, not quite face down"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "จอสว่างแวบหนึ่ง มีข้อความพิมพ์ค้างไว้ ยังไม่ได้ส่ง มีแค่จุดสามจุด",
+            "en": "The screen lights up for a moment. There is a message on it, written but not sent. It is only three dots"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "monday",
+      "name": {
+        "th": "ออฟฟิศ คืนวันจันทร์",
+        "en": "The office, Monday night"
+      },
+      "backdrop": "backdrop.internet-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีค่ะ ดิฉันปัญญา รุ่นใหม่ ตอบได้สองร้อยสิบสี่ท่านพร้อมกัน ในหนึ่งวินาทีค่ะ",
+            "en": "Good evening. I am the new Panya. I can answer all two hundred and fourteen of you at once, in one second."
+          },
+          "who": "panya",
+          "stage": {
+            "cut": "static",
+            "mood": "neon",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "panya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "วันจันทร์ 20:00 น.",
+              "en": "Monday, 8:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้าอี้ของแก๊ปว่าง เขาเก็บจานข้าวกลับไปแล้ว ทิ้งช้อนไว้หนึ่งคัน",
+            "en": "Gap’s chair is empty. He has taken his plate home, and left one spoon."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สะกดถูกหมดทุกคำเลยค่ะ",
+            "en": "...Every word is spelt correctly."
+          },
+          "who": "khru-urai",
+          "stage": {
+            "stand": [
+              {
+                "who": "khru-urai",
+                "spot": "back-right"
+              }
+            ],
+            "music": "sad",
+            "voice": {
+              "through": "phone",
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีอะไรให้ครูแก้แล้ว... สวัสดีค่ะ",
+            "en": "There is nothing left for me to correct... Good night."
+          },
+          "who": "khru-urai",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คืนนั้นมีคนเขียนมาสองร้อยสิบสามคน คืนถัดไปหนึ่งร้อยหก",
+          "en": "Two hundred and thirteen people wrote that night. The next night, a hundred and six."
+        },
+        "options": [
+          {
+            "id": "pull-plug",
+            "label": {
+              "th": "(ดึงปลั๊กรุ่นใหม่ โทรหาแก๊ป) กลับมาสะกดผิดเถอะ",
+              "en": "(pull the plug, ring Gap) Come back and misspell things"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "...ผมนั่งอยู่หน้าตึกครับ ลืมช้อน",
+                "en": "...I’m sitting outside. I forgot my spoon."
+              },
+              "who": "ally-gap",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "good-numbers",
+            "label": {
+              "th": "หนึ่งวินาที เร็วดีออก เดี๋ยวคนก็ชิน",
+              "en": "One second. That’s fast. They’ll get used to it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ มีอะไรให้ช่วยอีกไหมคะ... ไม่มีผู้ใช้งานอยู่ในระบบค่ะ",
+                "en": "Thank you. Is there anything else?... There are no users online."
+              },
+              "who": "panya"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "office",
+      "name": {
+        "th": "ออฟฟิศเล็กๆ เที่ยงคืน",
+        "en": "The little office, midnight"
+      },
+      "backdrop": "backdrop.internet-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "สองร้อยสิบสี่คน กลายเป็นสี่หมื่นคน แก๊ปมีสองมือ",
+            "en": "Two hundred and fourteen people have turned into forty thousand. Gap has two hands."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "neon",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "message"
+              },
+              {
+                "id": "message",
+                "at": 0.3
+              },
+              {
+                "id": "message",
+                "at": 0.6
+              }
+            ],
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดประตูพรวด) ผมพิมพ์สัมผัสได้ครับ! นาทีละเก้าสิบคำ! ขอเก้าอี้!",
+            "en": "(bursts in) I can touch-type! Ninety words a minute! Give me a chair!"
+          },
+          "who": "host-tum",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "host-tum",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "moves": [
+              {
+                "who": "host-tum",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -80,
+                    "y": 0,
+                    "size": 90,
+                    "tilt": -10
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 10,
+                    "y": 0,
+                    "size": 105,
+                    "tilt": 6
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนอยู่ข้างหลัง ถือคีย์บอร์ดมาเอง) ข้อหนึ่ง ผมมาในฐานะส่วนตัว",
+            "en": "(behind him, with his own keyboard) Point one. I am here in a private capacity."
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-legal",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสอง... มีคนชื่อ \"ตายหรือยัง\" ทักผมมา ต้องตอบว่าอะไรครับ",
+            "en": "Point two... Somebody by the name of “Are you dead?” has written to me. What does one say?"
+          },
+          "who": "gossip-legal",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทนายเพชรวางนิ้วบนแป้น ครบทั้งสิบนิ้ว รอคุณบอก",
+          "en": "The lawyer has laid all ten fingers on the keys, and is waiting for you."
+        },
+        "options": [
+          {
+            "id": "not-dead",
+            "label": {
+              "th": "พิมพ์ว่า \"ยัง แล้วกินข้าวหรือยัง\"",
+              "en": "Write: “Not yet. Have you eaten?”"
+            },
+            "next": "dots",
+            "reply": {
+              "say": {
+                "th": "(พิมพ์ช้ามาก) ...เขาตอบว่า \"เสือก\" ครับ (ยิ้ม) ข้อสาม ผมดีใจ",
+                "en": "(typing very slowly) ...He says “Mind your own business”. (smiles) Point three. I’m glad."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "swear-back",
+            "label": {
+              "th": "ด่ากลับ เขาจะได้สบายใจ",
+              "en": "Swear at him. It’ll put his mind at rest"
+            },
+            "next": "dots",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง ผมด่าไม่เป็น ข้อสอง... ขอคำปรึกษาครับ",
+                "en": "Point one, I don’t know how. Point two... I would like some advice."
+              },
+              "who": "gossip-legal",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tum-answers",
+            "label": {
+              "th": "ให้พี่ตุ้มตอบ เขาคุยได้กับทุกคน",
+              "en": "Let Tum do it. He can talk to anybody"
+            },
+            "next": "dots",
+            "reply": {
+              "say": {
+                "th": "(พิมพ์รัว) เขาถามว่าผมเป็นเครื่องหรือเปล่าครับ! ผมภูมิใจมาก!",
+                "en": "(typing away) He asks if I’m a machine! I’m so proud!"
+              },
+              "who": "host-tum",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dots",
+      "name": {
+        "th": "ออฟฟิศ ตีสอง",
+        "en": "The office, 2 AM"
+      },
+      "backdrop": "backdrop.internet-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสอง ทุกคนหลับคาแป้นพิมพ์ เหลือคุณกับแก๊ป และแชตหนึ่งหน้าต่าง ข้างในมีแค่ \"...\"",
+            "en": "Two in the morning. Everybody has fallen asleep on the keys, except you and Gap. One chat is still open. All it says is “...”"
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 5200,
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "02:00 น.",
+              "en": "2:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เบอร์ 87 ครับ... บางคืนเขาพิมพ์มาแค่นี้ แล้วก็อยู่อย่างนี้สามชั่วโมง",
+            "en": "Number 87... Some nights this is all there is. And then she just stays, for three hours."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วแกทำยังไง",
+            "en": "What do you do?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็อยู่ด้วยครับ",
+            "en": "I stay too."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาว) ...พี่ตอบไหมครับ ผมว่าคืนนี้เขารอพี่",
+            "en": "(yawns) ...Would you like to? I think tonight it’s you she’s waiting for."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "sound": "yawn",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จุดสามจุดกะพริบ หาย แล้วก็กลับมาใหม่",
+          "en": "The three dots blink, vanish, and come back."
+        },
+        "options": [
+          {
+            "id": "stove-again",
+            "label": {
+              "th": "พิมพ์: \"คืนนี้ปิดเตาหรือยัง\"",
+              "en": "Type: “Is the stove off tonight?”"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "...ปิดแล้วค่ะ...",
+                "en": "...Yes. It’s off..."
+              },
+              "who": "vc-thanya",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["her-phone"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "here-too",
+            "label": {
+              "th": "พิมพ์: \"อยู่ตรงนี้ ไม่ต้องรีบ\"",
+              "en": "Type: “I’m here. No hurry”"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "สามจุดหยุดกะพริบ เหมือนใครสักคนเพิ่งวางมือถือลงบนหมอน",
+                "en": "The dots stop blinking, as if somebody had just laid a phone down on a pillow."
+              }
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dots-back",
+            "label": {
+              "th": "พิมพ์: \"...\"",
+              "en": "Type: “...”"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "...พี่เก่งขึ้นนะครับ",
+                "en": "...You’re getting better at this."
+              },
+              "who": "ally-gap",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หน้าออฟฟิศ ฟ้าใกล้สว่าง",
+        "en": "Outside the office, almost light"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสี่ มีคนยืนอยู่หน้าประตู ในมือไม่มีปากกา มีถุงข้าวห้าถุง",
+            "en": "Four o’clock. Somebody is standing at the door. She has no pen in her hand. She has five bags of rice."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pan"],
+            "card": {
+              "th": "04:00 น.",
+              "en": "4:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กะเพรา... ไม่เผ็ดค่ะ",
+            "en": "Basil rice... Not spicy."
+          },
+          "who": "vc-thanya",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "vc-thanya",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมุดไม่ต้องแล้วค่ะ... ดิฉันขอลงทุนกับช้อนแทน",
+            "en": "You can keep the notebook... I’d like to invest in spoons instead."
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ตักคำแรก) ...ขอบคุณที่ใช้บริการครับ",
+            "en": "(takes a mouthful) ...Thank you for using our service."
+          },
+          "who": "ally-gap",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-gap",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "cover": {
+    "who": "ally-gap",
+    "backdrop": "backdrop.startup-stage"
+  },
+  "endings": [
+    {
+      "id": "number-87",
+      "title": {
+        "th": "เบอร์ 87",
+        "en": "Number 87"
+      },
+      "text": {
+        "th": "ไม่มีใครพูดเรื่องนี้ ไม่ว่าจะเธอ คุณ หรือแก๊ป ทุกคืนตอนตีสอง จุดสามจุดยังมา แต่มาสั้นลง ในสมุด ตรงช่อง 087 แก๊ปขีดคำว่า \"ชอบเปิดเตาทิ้งไว้\" ออก แล้วเขียนใหม่ว่า \"ซื้อเตาไฟฟ้าแล้ว\"",
+        "en": "Nobody ever mentions it: not she, not you, not Gap. At two in the morning the three dots still come, though they don’t stay as long. In the notebook, at 087, Gap has crossed out “leaves the stove on” and written: “Has bought an electric one.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(เคาะช้อน สามที) ...ตอนอยู่บนเวที คุณพิมพ์ว่าอะไรนะคะ ดิฉันอยากฟังอีก",
+            "en": "(taps her spoon, three times) ...What was it you typed that night? I’d like to hear it again."
+          },
+          "who": "vc-thanya",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝันดีนะคะ",
+            "en": "Sleep well."
+          },
+          "who": "panya",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["stove-again"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "no-users",
+      "title": {
+        "th": "สะกดถูกทุกคำ",
+        "en": "Every Word Spelt Right"
+      },
+      "text": {
+        "th": "สามสัปดาห์ต่อมา ระบบทำงานสมบูรณ์แบบ ไม่มีคำผิด ไม่มีเสียงช้อน และไม่มีใครเขียนมาเลย ครูอุไรเขียนจดหมายส่งไปที่ออฟฟิศ หนึ่งหน้า ผิดตั้งใจสิบเก้าคำ ไม่มีใครส่งคืนพร้อมรอยปากกาแดง",
+        "en": "Three weeks later the system is working perfectly. No spelling mistakes, no sound of a spoon, and nobody writing in. Khru Urai sends a letter to the office: one page, with nineteen mistakes made on purpose. Nobody sends it back corrected."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "มีใครอยู่ไหมคะ",
+            "en": "Is anybody there?"
+          },
+          "who": "panya",
+          "stage": {
+            "mood": "dark",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["good-numbers"]
+      },
+      "backdrop": "backdrop.internet-cafe"
+    },
+    {
+      "id": "last-shift",
+      "title": {
+        "th": "กะสุดท้าย",
+        "en": "The Last Shift"
+      },
+      "text": {
+        "th": "แก๊ปพิมพ์จนครบกะ บอกลาทีละคน เรียกชื่อถูกทุกคน สองร้อยสิบสี่ครั้ง แล้ววางสมุดไว้บนโต๊ะคุณ ในหน้าสุดท้ายมีเบอร์ใหม่หนึ่งเบอร์ \"215 เจ้าของบริษัท ห้ามถามเรื่องสไลด์ เขารู้ตัวแล้ว\"",
+        "en": "Gap finishes his shift. He says goodbye to them one by one, two hundred and fourteen times, and gets every name right. Then he leaves the notebook on your desk. On the last page there is a new number. “215, the founder. Don’t ask about the slide. Already knows.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ขออภัยในความไม่สะดวกครับ",
+            "en": "We apologise for the inconvenience."
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["shade"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "faith",
+            "max": -2
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.stairwell-night"
+    },
+    {
+      "id": "open-kitchen",
+      "title": {
+        "th": "ปัญญาประดิษฐ์ตามสั่ง",
+        "en": "Intelligence, Made to Order"
+      },
+      "text": {
+        "th": "คนทั้งประเทศอยากคุยกับ AI ที่กินข้าว คุณเลยเปิดร้านกะเพราใต้ออฟฟิศ สั่งข้าวหนึ่งจาน ได้คนคุยด้วยหนึ่งคน พี่ตุ้มเป็นคนเสิร์ฟ ทนายเพชรเขียนเมนูเป็นข้อๆ ข้อสามคือไข่ดาว",
+        "en": "The whole country wants to talk to the AI that eats. So you open a basil-rice shop under the office. One plate of rice comes with one person to talk to. Tum waits on tables. The lawyer has written the menu in numbered points. Point three is the fried egg."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เผ็ดน้อย เผ็ดกลาง หรือเผ็ดแบบออกทีวีคะ",
+            "en": "Mild, medium, or live-on-television?"
+          },
+          "who": "panya",
+          "stage": {
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "buzz",
+            "min": 2
+          }
+        ],
+        "picked": ["spicy-counter"]
+      },
+      "backdrop": "backdrop.canteen"
+    },
+    {
+      "id": "gaps-night-off",
+      "title": {
+        "th": "แก๊ปลาหนึ่งคืน",
+        "en": "Gap Takes a Night Off"
+      },
+      "text": {
+        "th": "แก๊ปได้เงินเดือนครบ และวันลาหนึ่งคืน คืนนั้นคุณนั่งแทนเขาตั้งแต่สองทุ่มถึงตีสี่ คนสองร้อยสิบสี่คนเขียนมาถามเรื่องเดียวกันหมด ว่าเขากินข้าวหรือยัง",
+        "en": "Gap gets all his back pay, and one night off. You sit in for him from eight until four. Two hundred and fourteen people write to you, and all of them ask the same thing: has he had his dinner?"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เขียนเข้ามาตอนตีสอง จากมือถือตัวเอง) ...นอนไม่หลับครับ มีใครอยู่ไหม",
+            "en": "(writing in at two in the morning, from his own phone) ...I can’t sleep. Is anybody there?"
+          },
+          "who": "ally-gap",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "faith",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.internet-cafe"
+    },
+    {
+      "id": "red-pen",
+      "title": {
+        "th": "ปากกาแดง",
+        "en": "The Red Pen"
+      },
+      "text": {
+        "th": "สไลด์แผ่นแรกเปลี่ยนเป็น \"มีคนอยู่ข้างหลัง\" ตัวหนา คุณจ้างคนพิมพ์กะดึกเพิ่มสามสิบเอ็ดคน ครูอุไรมาสอนสะกดคำทุกวันพุธ คำแรกที่สอนคือ \"สังเกต\" แก๊ปยังเขียนผิดอยู่ ครูบอกว่าดีแล้ว",
+        "en": "Slide one now reads “Somebody behind it”, in bold. You hire thirty-one people for the night shift. Khru Urai comes in on Wednesdays to teach spelling. Her first word was “definitely”. Gap still gets it wrong. She says to leave it."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ผิดค่ะ... (ยิ้ม) ผิดเหมือนเดิมเลย",
+            "en": "Wrong... (smiles) Exactly as wrong as ever."
+          },
+          "who": "khru-urai",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.classroom-r301"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ระบบ",
+        "en": "system"
+      },
+      {
+        "th": "ข้อความ",
+        "en": "message"
+      },
+      {
+        "th": "กะเพรา",
+        "en": "basil"
+      },
+      {
+        "th": "ร้อยเปอร์เซ็นต์",
+        "en": "per cent"
+      },
+      {
+        "th": "กลางคืน",
+        "en": "night"
+      },
+      {
+        "th": "ประมวลผล",
+        "en": "process"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หลอก",
+        "en": "fool"
+      },
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "แอบ",
+        "en": "secret"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "number-87": {
+      "th": "อ่านสมุดของแก๊ปให้ดี แล้วดูว่าใครชอบเคาะสามที",
+      "en": "Read Gap’s notebook with care, and notice who does things in threes"
+    },
+    "no-users": {
+      "th": "รับสิบล้าน แล้วดูตัวเลขไปเรื่อยๆ",
+      "en": "Take the ten million, and watch the numbers"
+    },
+    "last-shift": {
+      "th": "โยนความผิดให้คนที่ไม่เคยเถียง",
+      "en": "Put the blame on somebody who never argues"
+    },
+    "open-kitchen": {
+      "th": "ให้คนทั้งประเทศพูดถึงเสียงช้อน",
+      "en": "Get the whole country talking about that spoon"
+    },
+    "gaps-night-off": {
+      "th": "ถามแก๊ปในเรื่องที่ไม่มีใครเคยถาม",
+      "en": "Ask Gap what nobody has ever asked him"
+    },
+    "red-pen": {
+      "th": "อย่าขายสมุด แล้วทำงานให้ครบคืน",
+      "en": "Don’t sell the notebook, and see the night through"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-live-news-hot-mic",
+    "line": {
+      "th": "ช่องข่าวเชิญคุณไปออกรายการเช้าพรุ่งนี้ พี่ตุ้มกระซิบว่า \"ระวังไมค์นะครับ ไมค์ช่องนั้นมันปิดไม่สนิท\"",
+      "en": "A news channel wants you on tomorrow’s morning show. Tum whispers: “Mind the microphone. On that channel it never quite switches off”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-gap",
+      "ask": {
+        "th": "ก่อนขึ้นเวทีพิชชิ่ง ถ้ากรรมการถามว่า AI ใช้เซิร์ฟเวอร์กี่ตัวจะโม้ว่าไง",
+        "en": "Before going live—how many servers did you claim power our AI?"
+      },
+      "ideas": [
+        {
+          "th": "รันบนคลาวด์สิบสองศูนย์ทั่วโลก",
+          "en": "twelve global cloud clusters"
+        },
+        {
+          "th": "ชิปควอนตัมรุ่นทดลองในห้องแล็บ",
+          "en": "experimental lab quantum chips"
+        },
+        {
+          "th": "ระบบอัตโนมัติร้อยเปอร์เซ็นต์ไม่ใช้คนเลย",
+          "en": "100% automated, zero humans inside"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

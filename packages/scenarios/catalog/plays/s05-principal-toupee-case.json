@@ -1,0 +1,2662 @@
+{
+  "title": {
+    "th": "นักสืบจิ๋วกับคดีวิกผมผู้อำนวยการ",
+    "en": "The Teen Detective and the Principal’s Toupee"
+  },
+  "tagline": {
+    "th": "กฎข้อสาม: เบาะแสตกลงพื้นเสมอ ห้ามมองขึ้นข้างบน",
+    "en": "Rule Three: clues always fall down. Never look up"
+  },
+  "synopsis": {
+    "th": "ของสำคัญของ ผอ. หายก่อนเข้าแถว ทุกคนรู้ว่าคืออะไร แต่ไม่มีใครพูด เต้ ชมรมนักสืบที่มีสมาชิกคนเดียว ชี้นิ้วมาที่คุณ เพราะขนสีดำเส้นหนึ่งติดอยู่บนรองเท้า",
+    "en": "Something of the principal’s has vanished before assembly. Everybody knows what, and nobody will say. Tae, the only member of the Detective Club, points at you. There is something black on your shoe."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "detective-tae",
+      "name": {
+        "th": "เต้ ชมรมนักสืบ",
+        "en": "Tae of the Detective Club"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "ประธาน เลขา และสมาชิกคนเดียวของชมรมนักสืบ ใส่แว่นไม่มีเลนส์ มีกฎเป็นข้อๆ",
+        "en": "President, secretary and only member of the Detective Club. Wears glasses with no glass in them. Has numbered rules"
+      },
+      "secret": {
+        "th": "ไขคดีแรกได้ตอนหกขวบ และไม่เคยเล่าให้ใครฟัง",
+        "en": "Solved his first case when he was six, and has never told anybody"
+      }
+    },
+    {
+      "id": "captain-joke",
+      "name": {
+        "th": "กัปตันโจ๊ก",
+        "en": "Captain Joke"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "ตัวตลกประจำโรงเรียน ย้อมผมสีส้มไว้ล่วงหน้า เผื่อวันนี้กฎผมถูกยกเลิก",
+        "en": "The school clown. Has dyed his hair orange in advance, in case the hair rules end today"
+      },
+      "secret": {
+        "th": "ชอบเล่นมุกก่อนคนอื่นหนึ่งวินาทีเสมอ",
+        "en": "Always gets his joke in one second before anybody else can"
+      }
+    },
+    {
+      "id": "gossip-queen-fon",
+      "name": {
+        "th": "ฝน หัวหน้าข่าว",
+        "en": "Fon, Head of News"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "\"ตายแล้ว!\" รู้ทุกเรื่องในโรงเรียนก่อนที่มันจะเกิด",
+        "en": "“No WAY!” Knows everything that happens at school, generally before it does"
+      },
+      "secret": {
+        "th": "มีข่าวหนึ่งข่าวที่ไม่เคยปล่อย",
+        "en": "Has one piece of news that she has never spread"
+      }
+    },
+    {
+      "id": "coop-uncle",
+      "name": {
+        "th": "ลุงสหกรณ์",
+        "en": "The Co-op Uncle"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "ลุงใส่ผ้ากันเปื้อนหลังเคาน์เตอร์ร้านสหกรณ์ คิดเงินด้วยลูกคิด เพิ่งเห็นหน้าวันนี้วันแรก",
+        "en": "A man in an apron behind the counter of the school shop. Adds up on an abacus. Nobody has seen him there before today"
+      },
+      "secret": {
+        "th": "ในสมุดบัญชีของเขาไม่มีตัวเลขเลย",
+        "en": "There are no sums in his account book"
+      }
+    },
+    {
+      "id": "auntie-phai",
+      "name": {
+        "th": "ป้าไพ แม่บ้าน",
+        "en": "Auntie Phai the Cleaner"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "กวาดโรงเรียนนี้มายี่สิบสองปี รู้จักทุกคนจากสิ่งที่ตกอยู่บนพื้น",
+        "en": "Has swept this school for twenty-two years. Knows everybody by what they leave on the floor"
+      },
+      "secret": {
+        "th": "ไม่เคยเทที่ตักผงลงถังขยะในวันตรวจผม",
+        "en": "Never empties her dustpan into the bin on inspection days"
+      }
+    }
+  ],
+  "meters": [],
+  "scenes": [
+    {
+      "id": "flagpole",
+      "name": {
+        "th": "หน้าเสาธง",
+        "en": "At the flagpole"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "ลำโพงโรงเรียนดังซ่า \"นักเรียนทุกคนโปรดทราบ ของสำคัญของผู้อำนวยการหายไป หากใครพบ... ห้ามมอง ห้ามถาม ห้ามถ่ายรูป\"",
+            "en": "The school loudspeaker crackles. “Attention, all pupils. Something important of the principal’s has been lost. If you find it... do not look at it, ask about it, or take pictures.”"
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 7200,
+            "card": {
+              "th": "08:05 น.",
+              "en": "08:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครขยับ! ...เธอ! (ชี้นิ้ว) มาสาย หอบ แล้วบนรองเท้ามีอะไรดำๆ ติดอยู่!",
+            "en": "NOBODY MOVE! ...You! (points) Late. Out of breath. And there is something BLACK on your shoe!"
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              },
+              {
+                "id": "punch",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โห คดีปิดในสามวิ! ปรบมือครับ!",
+            "en": "Wow! Case closed in three seconds! Give him a hand!"
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "sound": "laugh",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กฎข้อหนึ่ง ทุกคนผิดไว้ก่อน จนกว่าจะพักเที่ยง",
+            "en": "Rule One. Everybody is guilty until lunch."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนทั้งโรงเรียนพันสองร้อยคนหันมามองรองเท้าคุณ",
+          "en": "Twelve hundred pupils turn round and look at your shoe."
+        },
+        "options": [
+          {
+            "id": "own-hair",
+            "label": {
+              "th": "เส้นผมของฉันเอง ร่วงเพราะเครียดเรื่องสอบ",
+              "en": "It’s my own hair. It falls out when there are exams"
+            },
+            "next": "club",
+            "reply": {
+              "say": {
+                "th": "ผมคน... ไม่มีก้านตรงกลาง",
+                "en": "Human hair... does not have a stalk down the middle."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-what",
+            "label": {
+              "th": "ก่อนอื่น ของสำคัญที่ว่าคืออะไร",
+              "en": "First of all, what IS this important thing?"
+            },
+            "next": "club",
+            "reply": {
+              "say": {
+                "th": "(ไอ) (ทั้งแถวไอตาม)",
+                "en": "(coughs) (the whole line coughs after him)"
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "run-late",
+            "label": {
+              "th": "มาสายเพราะช่วยคนแก่ข้ามถนน สามคน",
+              "en": "I’m late because I helped an old lady across the road. Three of them"
+            },
+            "next": "club",
+            "reply": {
+              "say": {
+                "th": "ถนนหน้าโรงเรียนปิดซ่อมตั้งแต่เมื่อวาน",
+                "en": "That road has been closed since yesterday."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "detective-tae",
+          "believed": {
+            "next": "club",
+            "reply": {
+              "say": {
+                "th": "แถได้ลื่นมาก... ใช่เลย เธอนี่แหละที่ฉันต้องการ",
+                "en": "That was very smooth... Yes. You are exactly what I need."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "club",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครเชื่อ แต่ทุกคนฟัง... ใช้ได้ ตามมา",
+                "en": "Nobody believed that. But everybody listened... That will do. Come."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "club",
+      "name": {
+        "th": "ชมรมนักสืบ",
+        "en": "The Detective Club"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ชมรมนักสืบอยู่หลังชั้นหนังสือที่ไม่มีใครยืม มีเก้าอี้สองตัว ตัวหนึ่งยังห่อพลาสติกอยู่",
+            "en": "The Detective Club is behind the shelf of books that nobody borrows. It has two chairs. One is still in its plastic."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "mystery",
+            "shots": ["pan"],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "กฎข้อสอง ห้ามไว้ใจคนที่เพิ่งหวีผม กฎข้อสาม เบาะแสตกลงพื้นเสมอ เพราะฉะนั้น... ห้ามมองขึ้นข้างบน",
+            "en": "Rule Two. Never trust anybody who has just combed his hair. Rule Three. Clues always fall down. Therefore... never look up."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 6400,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสามนี่มีคนใช้จริงเหรอ",
+            "en": "Does anybody really use that last one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เร็วไปนิดหนึ่ง) ใช้ทุกคน",
+            "en": "(a little too fast) Everybody."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ของที่หายคือวิก ทั้งโรงเรียนรู้หมด แต่ไม่มีใครพูด ความลับนี้มีคนช่วยกันเก็บอยู่พันสองร้อยคน",
+            "en": "(whispering) It’s a wig. The whole school knows, and nobody says so. There are twelve hundred people keeping this secret."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 6400,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบโมงครึ่ง ผอ. ต้องประกาศเลิกกฎผม ถ้าหาไม่เจอ... เขาจะไม่ออกมา",
+            "en": "At half past ten he has to announce the end of the hair rules. If we don’t find it... he won’t come out."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เต้แกะพลาสติกออกจากเก้าอี้ตัวที่สอง แล้วเลื่อนมาให้",
+          "en": "Tae takes the plastic off the second chair, and pushes it over to you."
+        },
+        "options": [
+          {
+            "id": "go-joke",
+            "label": {
+              "th": "เริ่มที่โจ๊ก หัวสีส้มแบบนั้นมีแรงจูงใจ",
+              "en": "Start with Joke. With hair that orange he’s got a motive"
+            },
+            "next": "joke",
+            "reply": {
+              "say": {
+                "th": "กฎข้อสี่ คนตลกมีเรื่องปิดบังเสมอ ไป",
+                "en": "Rule Four. Funny people are always hiding something. Come on."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-fon",
+            "label": {
+              "th": "เริ่มที่ฝน เธอรู้ข่าวก่อนข่าวเกิด",
+              "en": "Start with Fon. She gets the news before it happens"
+            },
+            "next": "fon",
+            "reply": {
+              "say": {
+                "th": "กฎข้อห้า พกขนมไปด้วย ไป",
+                "en": "Rule Five. Bring a snack. Come on."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "rulebook",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดกฎของเต้",
+            "en": "Tae’s book of rules"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กฎข้อสามหมึกยังเปียก เขียนทับของเดิมที่ขีดฆ่าไว้ ส่องกับแสงพออ่านได้ว่า \"ข้อสาม: รักษาสัญญา\"",
+            "en": "The ink of Rule Three is still wet. It has been written over an older one. Held up to the light, that says: “Three. Keep your promises”"
+          },
+          "act": "open"
+        },
+        {
+          "id": "feather",
+          "asset": "prop.evidence-bag",
+          "name": {
+            "th": "ของกลางจากรองเท้าคุณ",
+            "en": "The evidence from your shoe"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เส้นดำเงา มีก้านแข็งตรงกลาง เต้เขียนบนถุงว่า \"ผม (น่าจะ)\"",
+            "en": "It is black and glossy, with a stiff stalk. On the bag Tae has written: “Hair (probably)”"
+          },
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "joke",
+      "name": {
+        "th": "ผู้ต้องสงสัยหมายเลขสอง",
+        "en": "Suspect Number Two"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ใช่! ฉันมีวิก! (หยิบไม้ถูพื้นมาสวมหัว) สวัสดีครับนักเรียน ผมยาวเกินตีนผม หักสิบคะแนน!",
+            "en": "Yes! I’ve got a wig! (puts a mop on his head) Good MORNING, pupils! Hair below the collar! Ten points OFF!"
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              },
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "sound": "laugh"
+            },
+            "card": {
+              "th": "08:40 น.",
+              "en": "08:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กฎข้อสอง เขาเพิ่งหวีไม้ถูพื้น",
+            "en": "Rule Two. He has just combed that mop."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เกลียด ผอ. เหรอ",
+            "en": "Do you hate him?"
+          },
+          "who": "you",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยังยิ้มอยู่ แต่ช้าลง) ม.1 หน้าเสาธง เขาตัดผมฉันแหว่งไปข้างหนึ่ง คนหัวเราะทั้งโรงเรียน",
+            "en": "(still smiling, but more slowly) First year. At the flagpole. He cut my hair, and it came out crooked. The whole school laughed."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่นั้นฉันเลยเล่นมุกก่อนเสมอ ถ้าฉันเริ่ม มันก็นับว่าหัวเราะด้วยกัน",
+            "en": "Since then I always go first. If I start it, it counts as laughing WITH me."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "ms": 5400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โจ๊กถอดไม้ถูพื้นออก ผมสีส้มข้างหนึ่งยาวไม่เท่าอีกข้าง เขาไม่เคยให้ใครตัดเลยตั้งแต่วันนั้น",
+          "en": "Joke takes off the mop. His orange hair is longer on one side. He has not let anybody cut it since."
+        },
+        "options": [
+          {
+            "id": "no-laugh",
+            "label": {
+              "th": "ฉันไม่ได้หัวเราะ วันนั้น",
+              "en": "I didn’t laugh, that day"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "เธอมาสาย ...แต่ขอบใจ",
+                "en": "You were late. ...Thanks, though."
+              },
+              "who": "captain-joke",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "mop-suits",
+            "label": {
+              "th": "ไม้ถูพื้นเข้ากับหน้านะ",
+              "en": "That mop really suits you"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "เนอะ! ห้าร้อยบาท ให้ยืมวันรับปริญญา!",
+                "en": "I know! Five hundred, and you can borrow it for your graduation!"
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fon",
+      "name": {
+        "th": "ศูนย์ข่าวโรงอาหาร",
+        "en": "The canteen news desk"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ตายแล้ว! มีแปดเวอร์ชันค่ะ! ลมพัด! โดนลักพาตัว! มันเดินออกไปเอง!",
+            "en": "No WAY! There are EIGHT versions! The wind took it! It was kidnapped! It got up and left!"
+          },
+          "who": "gossip-queen-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-queen-fon",
+                "spot": "left"
+              },
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "08:40 น.",
+              "en": "08:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเวอร์ชันจริงล่ะ",
+            "en": "And the true one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เก็บมือถือ) ...ไม่มีค่ะ เรื่องนี้ไม่มีข่าว",
+            "en": "(puts her phone away) ...There isn’t one. There’s no news about this."
+          },
+          "who": "gossip-queen-fon",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันปล่อยข่าวทุกเรื่องในโรงเรียนนี้ ยกเว้นเรื่องเดียว จริงปะเนี่ย... ใช่ จริง",
+            "en": "I’ve spread every story in this school but one. You think I’m joking... I’m not."
+          },
+          "who": "gossip-queen-fon",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเคยตัดผมฉันนะ ตอน ม.2 ฉันร้องไห้สามวัน ...แต่ถ้าลมแรง ฉันก็ยังเป็นคนวิ่งไปปิดหน้าต่าง",
+            "en": "He cut MY hair, you know. In second year. I cried for three days. ...And when it’s windy I’m still the one who runs to shut the windows."
+          },
+          "who": "gossip-queen-fon",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 6400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือถือของฝนสั่นอยู่ในกระเป๋า สั่นอีก แล้วก็สั่นอีก",
+          "en": "Fon’s phone buzzes in her pocket. It buzzes again, and again."
+        },
+        "options": [
+          {
+            "id": "why-shut",
+            "label": {
+              "th": "ทำไมไปปิดให้",
+              "en": "Why do you shut them?"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "...ก็ถ้าเขาอาย เขาก็จะไม่เปิดประตูห้องไง แล้วใครจะเซ็นใบลา",
+                "en": "...If he got embarrassed he’d never open his door. And then who’d sign the sick notes?"
+              },
+              "who": "gossip-queen-fon",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ninth",
+            "label": {
+              "th": "ฉันมีเวอร์ชันที่เก้า มันไปเรียนต่อเมืองนอก",
+              "en": "I’ve got a ninth version. It’s gone to study abroad"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "ตายแล้ว! ขอยืมนะ!",
+                "en": "No WAY! Can I use that?"
+              },
+              "who": "gossip-queen-fon",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "fon-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของฝน",
+            "en": "Fon’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กลุ่มแชตที่มีสมาชิกพันสองร้อยคน",
+            "en": "A group chat with twelve hundred members"
+          },
+          "phone": {
+            "owner": {
+              "th": "ฝน",
+              "en": "Fon"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "พยากรณ์อากาศบนยอดเขา",
+                  "en": "Weather on the Summit"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ลมแรงมาก ตึก 2 ปิดหน้าต่างด้วย ยอดเขากำลังเดินผ่าน",
+                      "en": "Strong wind. Building 2, shut your windows. The summit is on its way past"
+                    },
+                    "at": "12:04"
+                  },
+                  {
+                    "text": {
+                      "th": "ปิดแล้ว!",
+                      "en": "Shut!"
+                    },
+                    "at": "12:04"
+                  },
+                  {
+                    "text": {
+                      "th": "ยอดเขาเอียงซ้ายเล็กน้อย ใครก็ได้ชวนคุยให้ส่องกระจกที",
+                      "en": "The summit is leaning a bit to the left. Somebody get him to walk past a mirror"
+                    },
+                    "at": "13:20"
+                  },
+                  {
+                    "text": {
+                      "th": "เรียบร้อย ทัศนวิสัยดี",
+                      "en": "Done. Visibility good"
+                    },
+                    "mine": true,
+                    "at": "13:22"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "name": {
+        "th": "ห้องผู้อำนวยการ",
+        "en": "The principal’s office"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูไม่ได้ล็อก ในห้องไม่มีใคร หน้าต่างเปิดอยู่ ม่านปลิว",
+            "en": "The door is not locked. There is nobody in the room. The window is open, and the curtain moves."
+          },
+          "stage": {
+            "cut": "doors",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "wind",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "09:10 น.",
+              "en": "09:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนบอกว่าเขาไม่ยอมออกมา",
+            "en": "You said he wouldn’t come out."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "who": "gossip-queen-fon",
+          "say": {
+            "th": "เมื่อเช้ายังแก้ตัวไว้ว่า \"{lie}\" แต่ขนนกสีดำดันหล่นอยู่หน้าโต๊ะ ผอ. พอดี!",
+            "en": "This morning you claimed \"{lie}\", right where that black feather landed by his desk!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เขาออกมาแล้ว แต่ไม่ได้ออกมาในฐานะเขา",
+            "en": "...He has come out. Just not as himself."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลำโพงบนผนังดังซ่า \"ผู้อำนวยการยังอยู่ในห้องครับ ไม่ต้องเข้ามาตรวจ\" ข้างหลังเสียงนั้น มีเสียงลูกคิด",
+            "en": "The loudspeaker on the wall crackles. “The principal is still in his office. There is no need to look.” Behind the voice you can hear the click of an abacus."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 6400
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินไปที่หน้าต่าง) นี่ ข้างนอกมี...",
+            "en": "(going to the window) Look, out there..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กฎข้อสาม! (ดึงแขนเสื้อคุณ) พื้น! ดูพื้น!",
+            "en": "RULE THREE! (pulls at your sleeve) The floor! Look at the FLOOR!"
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["whip"],
+            "voice": {
+              "tone": "nervous",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เต้ยืนบังหน้าต่างไว้ แว่นที่ไม่มีเลนส์เลื่อนลงมาที่ปลายจมูก",
+          "en": "Tae is standing in front of the window. His glasses with no glass in them have slid down to the tip of his nose."
+        },
+        "options": [
+          {
+            "id": "from-inside",
+            "label": {
+              "th": "ไม่มีรอยงัด คนเอาออกจากหัว คือคนที่ใส่มัน",
+              "en": "Nothing was forced. Whoever took it off was the one wearing it"
+            },
+            "next": "coop",
+            "reply": {
+              "say": {
+                "th": "(เงียบ) ...เธอเก่งกว่าที่ฉันวางแผนไว้",
+                "en": "(is silent) ...You are better than I had planned."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["pins"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "nervous-tae",
+            "label": {
+              "th": "นักสืบดูร้อนตัวนะ",
+              "en": "You seem nervous, for a detective"
+            },
+            "next": "coop",
+            "reply": {
+              "say": {
+                "th": "กฎข้อหก นักสืบเหงื่อออกได้",
+                "en": "Rule Six. Detectives may sweat."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "follow-abacus",
+            "label": {
+              "th": "ได้ยินเสียงลูกคิดไหม ที่ไหนในโรงเรียนมีลูกคิด",
+              "en": "Did you hear that abacus? Who’s got an abacus here?"
+            },
+            "next": "coop",
+            "reply": {
+              "say": {
+                "th": "...ร้านสหกรณ์ เราไปซื้อยางลบกัน",
+                "en": "...The school shop. Let us go and buy an eraser."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pins",
+          "asset": "prop.comb-hair",
+          "name": {
+            "th": "บนขอบหน้าต่าง",
+            "en": "On the window ledge"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กิ๊บสี่ตัววางเรียงเป็นแถวตรงเป๊ะข้างหวี คนถูกแย่งของไม่มีเวลาเรียงกิ๊บ ข้างๆ มีรอยเท้าเล็กๆ สามแฉก",
+            "en": "Four hairpins, laid out in a perfectly straight row beside a comb. Nobody who has been robbed has time for that. Next to them are some small footprints, with three toes"
+          },
+          "act": "look"
+        },
+        {
+          "id": "desk-diary",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ตารางงานของ ผอ.",
+            "en": "The principal’s timetable"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"07:30 ถั่วลิสงให้ท่านรอง 10:30 พูดความจริงหน้าเสาธง (ขีดฆ่า) ประกาศเรื่องระเบียบ\"",
+            "en": "“07:30, peanuts for the Deputy. 10:30, tell them the truth (crossed out) make announcement about regulations”"
+          },
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "coop",
+      "name": {
+        "th": "ร้านสหกรณ์",
+        "en": "The school shop"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าร้านสหกรณ์มีคนต่อแถวสี่สิบคน ยาวที่สุดในประวัติศาสตร์ ทุกคนซื้อยางลบคนละก้อน",
+            "en": "There are forty people in the queue at the school shop. It has never had so many. Everybody is buying one eraser."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "coin",
+                "power": "soft"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5400,
+            "card": {
+              "th": "09:30 น.",
+              "en": "09:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าบาทจ้ะ (ดีดลูกคิด) ขอบใจนะลูก... โอ้โห วันนี้ขายดีจัง ทั้งปีขายได้สองก้อน",
+            "en": "Five baht, my dear. (clicks his abacus) Thank you... My word, business is good. We generally sell two a year."
+          },
+          "who": "coop-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "coop-uncle",
+                "spot": "right"
+              },
+              {
+                "who": "detective-tae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงเพิ่งมาใหม่เหรอ",
+            "en": "Are you new here?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก่าจ้ะ เมื่อก่อนลุงสอนเลข เฝ้าร้านนี้ตอนพักเที่ยง เด็กๆ เดินมาคุยด้วยทุกวัน ...แล้วลุงก็ได้เลื่อนตำแหน่ง",
+            "en": "Old, my dear. I used to teach sums, and mind this shop at lunch. The children came and talked to me every day. ...Then I was promoted."
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้ยังไม่มีใครยืนตรงใส่ลุงเลยสักคน (ยิ้มกว้าง) ...ลืมไปแล้วว่ามันเป็นยังไง",
+            "en": "Not one person has stood to attention for me today. (beams) ...I’d forgotten what that was like."
+          },
+          "who": "coop-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "ms": 5400,
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จ้องยางลบ) ...เอาก้อนหนึ่งครับ คุณลุง",
+            "en": "(staring at the erasers) ...One, please. Uncle."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงห่อยางลบให้เหมือนห่อของขวัญ แล้วเหลือบมองนาฬิกา",
+          "en": "He wraps up the eraser as if it were a present, and glances at the clock."
+        },
+        "options": [
+          {
+            "id": "buy-two",
+            "label": {
+              "th": "สองก้อน ฉันเขียนผิดบ่อย",
+              "en": "Two, please. I make a lot of mistakes"
+            },
+            "next": "broom",
+            "reply": {
+              "say": {
+                "th": "ก้อนที่สองแถมจ้ะ ลุงก็เหมือนกัน",
+                "en": "The second one’s free. So do I."
+              },
+              "who": "coop-uncle",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "if-principal",
+            "label": {
+              "th": "ถ้าลุงเป็น ผอ. วันนี้จะพูดว่าอะไร",
+              "en": "If you were the principal, what would you say today?"
+            },
+            "next": "broom",
+            "reply": {
+              "say": {
+                "th": "(ลูกคิดหยุด) ...คงขอเวลาอีกยี่สิบสองปีจ้ะ",
+                "en": "(the abacus stops) ...I expect I’d ask for another twenty-two years."
+              },
+              "who": "coop-uncle",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "discount",
+            "label": {
+              "th": "ลดหน่อยสิลุง",
+              "en": "Any discount?"
+            },
+            "next": "broom",
+            "reply": {
+              "say": {
+                "th": "ห้าบาทหารสองคน คนละสองบาทห้าสิบ ...นี่ข้อสอบนะ",
+                "en": "Five baht between two is two-fifty each. ...That was a test, by the way."
+              },
+              "who": "coop-uncle",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "broom",
+      "name": {
+        "th": "ใต้ต้นจามจุรี",
+        "en": "Under the rain tree"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "นั่งก่อน กินขนมครกก่อน เบาะแสไม่หนีไปไหนหรอก ป้ากวาดมันทุกวัน",
+            "en": "Sit down. Have a coconut cake. Clues don’t run away. I sweep them up every day."
+          },
+          "who": "auntie-phai",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "auntie-phai",
+                "spot": "left"
+              },
+              {
+                "who": "captain-joke",
+                "spot": "right"
+              },
+              {
+                "who": "detective-tae",
+                "spot": "far-right"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "09:45 น.",
+              "en": "09:45"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า ผมถามจริง วันตรวจผมป้าเอาผมไปไหน เป็นกระสอบเลยนะ",
+            "en": "Seriously, Auntie. On inspection days, where did it all go? There were SACKS of hair."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองไม้กวาด) ทิ้งถังขยะไม่ลงหรอกลูก หัวเด็กทั้งนั้น ป้าก็... เคาะไว้แถวนี้ ให้ลมพาไป",
+            "en": "(looks at her broom) I couldn’t put it in the bin, dear. Those were children’s heads. So I... shook it out round here, and let the wind have it."
+          },
+          "who": "auntie-phai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงาดำบินผ่านเหนือหัว อะไรบางอย่างร่วงลงมาบนขนมครกของคุณ เป็นขนสีดำ มีก้านแข็งตรงกลาง",
+            "en": "A black shadow goes over your heads. Something drops on your coconut cake. It is black, with a stiff stalk down the middle."
+          },
+          "stage": {
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["drop"],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าม...",
+            "en": "Don’t..."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนเงียบ มีเสียงร้องแหบๆ จากที่ไหนสักแห่งข้างบน",
+          "en": "Nobody speaks. Somewhere above you something gives a hoarse cry."
+        },
+        "options": [
+          {
+            "id": "look-up",
+            "label": {
+              "th": "(มองขึ้นไป)",
+              "en": "(look up)"
+            },
+            "next": "nest",
+            "reply": {
+              "say": {
+                "th": "...กฎข้อสาม",
+                "en": "...Rule Three."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "look-tae",
+            "label": {
+              "th": "(ไม่มองขึ้น มองเต้แทน) เธอรู้มาตั้งแต่แรก",
+              "en": "(don’t look up; look at Tae) You’ve known all along"
+            },
+            "next": "nest",
+            "reply": {
+              "say": {
+                "th": "(ถอดแว่นที่ไม่มีเลนส์) ...มองขึ้นไปเถอะ",
+                "en": "(takes off his glasses with no glass in them) ...You may as well look up."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "hair-broom",
+          "asset": "prop.trash-bag",
+          "name": {
+            "th": "กระสอบของป้าไพ",
+            "en": "Auntie Phai’s sack"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "ว่างเปล่าและพับไว้อย่างดี เขียนข้างกระสอบว่า \"วันตรวจผม ห้ามทิ้ง\" ที่โคนต้นไม้มีเส้นผมสั้นๆ ติดเปลือกไม้เต็มไปหมด ยี่สิบสองปีแล้ว",
+            "en": "It is empty, and neatly folded. On the side it says: “Inspection day. Not for the bin.” All over the bark of the tree there are short hairs. Twenty-two years of them"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "nest",
+      "name": {
+        "th": "กฎข้อสาม",
+        "en": "Rule Three"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "บนยอดเสาไฟสนามบอล มีรังอีกาหนึ่งรัง และในรังมีผมทรงเรียบแปล้แสกข้าง หวีไว้อย่างดี",
+            "en": "At the top of the floodlight pole is a crow’s nest. In the nest is a very neat head of hair, with a side parting."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "09:55 น.",
+              "en": "09:55"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงหาย) ...มันหวีให้ด้วยอะ",
+            "en": "(has lost his voice) ...It’s even COMBED it."
+          },
+          "who": "captain-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเห็นตั้งแต่เจ็ดโมงห้าสิบห้า ถ้าใครมองขึ้นไป พันสองร้อยคนจะหัวเราะพร้อมกัน ฉันเลย... หาคนที่แถเก่งที่สุดในโรงเรียน",
+            "en": "I saw it at five to eight. If one person looked up, twelve hundred people would laugh. So I... looked for the best liar in the school."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "ms": 7000,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ให้ทุกคนมองฉันแทน",
+            "en": "So that they’d look at me instead."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนหกขวบ ฉันเก็บของแบบนี้ได้ที่สนามเด็กเล่น เอาไปคืน เขาบอกว่า \"อย่าบอกใครนะ นักสืบ\" ...ไม่เคยมีใครเรียกฉันแบบนั้นมาก่อน",
+            "en": "When I was six I found one of those in the playground. I took it back to him. “Don’t tell anyone, Detective,” he said. ...Nobody had ever called me that."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 7400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกาบนเสาไฟเอียงคอ มองลงมาที่พวกคุณ เหมือนรองผู้อำนวยการ",
+          "en": "The crow puts its head on one side and looks down at you, like a deputy principal."
+        },
+        "options": [
+          {
+            "id": "forgive-tae",
+            "label": {
+              "th": "คราวหลังขอดีๆ ก็ได้ ฉันแถให้ฟรี",
+              "en": "Next time just ask. I’d have done it for nothing"
+            },
+            "next": "tower",
+            "reply": {
+              "say": {
+                "th": "...กฎข้อเจ็ด ขอดีๆ (จด)",
+                "en": "...Rule Seven. Just ask. (writes it down)"
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "you-owe",
+            "label": {
+              "th": "ฉันถูกมองรองเท้าพันสองร้อยคนนะ",
+              "en": "Twelve hundred people looked at my SHOE"
+            },
+            "next": "tower",
+            "reply": {
+              "say": {
+                "th": "รองเท้าสะอาดดี ฉันตรวจแล้วก่อนเลือก",
+                "en": "It is a clean shoe. I checked before I chose you."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "nest-look",
+          "asset": "prop.magnifier",
+          "name": {
+            "th": "แว่นขยายของเต้",
+            "en": "Tae’s magnifying glass"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ส่องขึ้นไป รังไม่ได้ทำจากกิ่งไม้ มันสานจากเส้นผมสั้นๆ ดำ น้ำตาล ดำ หลายพันเส้น วิกอยู่บนสุดเหมือนหลังคา ข้างใต้มีอะไรขยับ",
+            "en": "Through it you can see that the nest is not made of twigs. It is woven out of thousands of short hairs, black, brown, black. The wig sits on top like a roof. Something is moving underneath"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "name": {
+        "th": "ปฏิบัติการไม้กวาด",
+        "en": "Operation Broom"
+      },
+      "backdrop": "backdrop.school-football-field",
+      "lines": [
+        {
+          "say": {
+            "th": "แผนง่ายมาก! ป้าอยู่ล่าง ฉันขี่คอป้า เต้ขี่คอฉัน เธอถือไม้กวาด!",
+            "en": "It’s simple! Auntie at the bottom, me on Auntie, Tae on me, and you hold the BROOM!"
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "action",
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "centre"
+              },
+              {
+                "who": "auntie-phai",
+                "spot": "left"
+              },
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "10:05 น.",
+              "en": "10:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าอยู่ล่างทำไม!",
+            "en": "Why am I at the BOTTOM?"
+          },
+          "who": "auntie-phai",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "annoyed",
+              "gap": "quick"
+            },
+            "moves": [
+              {
+                "who": "auntie-phai",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -6,
+                    "y": 10,
+                    "size": 94,
+                    "tilt": -6
+                  },
+                  {
+                    "at": 1,
+                    "x": 4,
+                    "y": 12,
+                    "size": 92,
+                    "tilt": 5
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หอคอยมนุษย์สูงสี่เมตรครึ่ง เสาไฟสูงสิบสองเมตร ไม่มีใครในชมรมนักสืบเก่งเลข",
+            "en": "The human tower is four and a half metres high. The pole is twelve. Nobody in the Detective Club is good at sums."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกาบินลงมา คาบไม้กวาดไปอีกอัน",
+            "en": "The crow flies down, and takes the broom as well."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "wind"
+              },
+              {
+                "id": "punch",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "shots": ["whip"],
+            "ms": 3400
+          }
+        },
+        {
+          "say": {
+            "th": "...กฎข้อแปด อย่าสู้กับรอง ผอ.",
+            "en": "...Rule Eight. Do not fight the Deputy."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระฆังดัง อีกยี่สิบนาทีสิบโมงครึ่ง จากร้านสหกรณ์ ไม่มีเสียงลูกคิดแล้ว",
+            "en": "The bell rings. Twenty minutes to half past ten. From the school shop there is no more clicking."
+          },
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "ledger"
+      }
+    },
+    {
+      "id": "ledger",
+      "name": {
+        "th": "สมุดบัญชี",
+        "en": "The account book"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ร้านปิดไฟแล้ว ลุงสหกรณ์นั่งบนลังน้ำ สมุดบัญชีเปิดอยู่บนตัก",
+            "en": "The lights of the shop are off. The Co-op Uncle is sitting on a water crate, with his account book open on his lap."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "rain",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "coop-uncle",
+                "spot": "right"
+              }
+            ],
+            "ms": 5400,
+            "card": {
+              "th": "10:15 น.",
+              "en": "10:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้กันหมดแล้วใช่ไหม ...ว่าลุงเป็นใคร",
+            "en": "You all know, don’t you... who I am."
+          },
+          "who": "coop-uncle",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยางลบสี่สิบก้อน ไม่มีใครเขียนผิดขนาดนั้น",
+            "en": "Forty erasers. Nobody makes that many mistakes."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พันสี่ร้อยแปดชื่อ เด็กที่ผมตัดผมให้หน้าเสาธง ผมจดไว้ทุกคน กะว่าวันสุดท้ายจะขอโทษให้ครบ",
+            "en": "One thousand four hundred and eight names. Every child whose hair I cut in front of that flagpole. I wrote them down. On my last day I was going to say sorry to them all."
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 7600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วผมจะไปยืนบอกเขาว่า \"ผมเป็นของพวกเธอ\" ทั้งที่ใส่อันนั้นอยู่บนหัวได้ยังไง ผมเลยถอดมันเอง แล้วอีกาก็...",
+            "en": "And how could I stand there and tell them that their hair’s their own, with that thing on my head? So I took it off. And then the crow..."
+          },
+          "who": "coop-uncle",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 7000,
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าเขาหัวเราะล่ะ",
+            "en": "What if they laugh?"
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างนอก พันสองร้อยคนกำลังเดินเข้าหอประชุม",
+          "en": "Outside, twelve hundred pupils are walking into the hall."
+        },
+        "options": [
+          {
+            "id": "laugh-with",
+            "label": {
+              "th": "โจ๊กบอกว่า ถ้าเราเริ่มก่อน มันนับว่าหัวเราะด้วยกัน",
+              "en": "If you start it yourself, it counts as laughing with you. Joke says so"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "...ธนกร ชั้น ม.1 ทับ 4 วันที่ 9 มิถุนายน (ปิดสมุด) เขาพูดแบบนั้นเหรอ",
+                "en": "...Thanakorn, class 1/4, the ninth of June. (closes the book) He said that?"
+              },
+              "who": "coop-uncle",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "buy-time",
+            "label": {
+              "th": "เดี๋ยวฉันขึ้นเวทีก่อน ลุงค่อยคิด ฉันแถได้ทั้งวัน",
+              "en": "I’ll go up first. Take your time. I can talk rubbish all day"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "นักเรียนที่มาสายทุกวันใช่ไหม ...ผมไม่เคยเชื่อเรื่องคนแก่ข้ามถนนเลยนะ",
+                "en": "You’re the one who’s late every day. ...I never did believe in those old ladies."
+              },
+              "who": "coop-uncle",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "coop-uncle",
+          "believed": {
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(เช็ดตาด้วยผ้ากันเปื้อน) ...ขอเวลาผมห้านาที",
+                "en": "(wipes his eyes on his apron) ...Give me five minutes."
+              },
+              "who": "coop-uncle",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "พูดเพราะ แต่ผมเป็น ผอ. มานาน ฟังออก ...ไปก่อนเถอะ",
+                "en": "Prettily said. But I’ve been a principal a long time, and I can tell. ...You go on ahead."
+              },
+              "who": "coop-uncle",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "names",
+          "asset": "prop.diary",
+          "name": {
+            "th": "สมุดบัญชีที่ไม่มีตัวเลข",
+            "en": "The account book with no sums"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"มิถุนายน 9: ธนกร ม.1/4 ตัดเบี้ยว เด็กหัวเราะ เขาหัวเราะด้วย แต่มือเขากำอยู่\" ทุกบรรทัดเป็นแบบนี้ พันสี่ร้อยแปดบรรทัด",
+            "en": "“June 9. Thanakorn, 1/4. I cut it crooked. They laughed. He laughed too, but his fists were clenched.” Every line is like that. There are one thousand four hundred and eight"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "หอประชุม สิบโมงครึ่ง",
+        "en": "The hall, half past ten"
+      },
+      "backdrop": "backdrop.graduation-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ไมค์ตั้งอยู่กลางเวที ไม่มีคน พันสองร้อยคนเงียบ แล้วเริ่มกระซิบ",
+            "en": "There is a microphone in the middle of the stage, and nobody behind it. Twelve hundred people are silent. Then they begin to whisper."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["pan"],
+            "ms": 5400,
+            "card": {
+              "th": "10:30 น.",
+              "en": "10:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตายแล้ว... มีคนบอกว่าเห็นบางอย่างบนเสาไฟ ฉันกดไว้ได้อีกสองนาที",
+            "en": "No WAY... Somebody says they’ve seen something on the floodlight. I can sit on it for two more minutes."
+          },
+          "who": "gossip-queen-fon",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-queen-fon",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดันคุณขึ้นเวที) ผู้ต้องสงสัย... ขอดีๆ นะ ช่วยแถที",
+            "en": "(pushes you towards the stage) Suspect... I am just asking. Please talk some rubbish."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "detective-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์หอนเบาๆ พันสองร้อยคนมองคุณ ครั้งนี้มองที่หน้า",
+          "en": "The microphone hums. Twelve hundred people are looking at you. This time they are looking at your face."
+        },
+        "options": [
+          {
+            "id": "take-blame",
+            "label": {
+              "th": "ฉันเอาไปเอง ทิ้งแม่น้ำแล้ว ผอ. ไม่ต้องออกมาก็ได้ ปิดประชุม",
+              "en": "I took it. It’s in the river. He needn’t come out. You can all go home"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ...ไม่ใช่แบบนี้",
+                "en": "(whispering) ...Not like this."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "weather",
+            "label": {
+              "th": "พยากรณ์อากาศ... ยอดเขากำลังจะมา ขอให้ทุกคนเปิดหน้าต่าง",
+              "en": "Here is the weather... The summit is on its way. Please open your windows"
+            },
+            "next": "bare",
+            "reply": {
+              "say": {
+                "th": "(มือปิดปาก) ...เปิดค่ะ ทุกตึก เปิดให้หมด",
+                "en": "(a hand over her mouth) ...Open them. Every building. All of them."
+              },
+              "who": "gossip-queen-fon",
+              "pose": "facepalm-done"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stall",
+            "label": {
+              "th": "ระหว่างรอ ขอเล่าเรื่องคนแก่สามคนข้ามถนน",
+              "en": "While we’re waiting, let me tell you about three old ladies and a road"
+            },
+            "next": "bare",
+            "reply": {
+              "say": {
+                "th": "เย้! เอาตอนที่คนที่สองวิ่งนำ!",
+                "en": "YES! Do the bit where the second one overtakes!"
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-queen-fon",
+          "believed": {
+            "next": "bare",
+            "reply": {
+              "say": {
+                "th": "เชื่อก็บ้าแล้ว! ...แต่ไม่มีใครมองเสาไฟเลยค่ะ",
+                "en": "You’d have to be mad to believe that! ...But nobody’s looking at the floodlight."
+              },
+              "who": "gossip-queen-fon",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "bare",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครเชื่อเลยค่ะ ดีมาก พูดต่อ!",
+                "en": "Nobody believes a word. It’s perfect. Keep going!"
+              },
+              "who": "gossip-queen-fon",
+              "pose": "roast-laugh"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bare",
+      "name": {
+        "th": "คนที่เดินขึ้นเวที",
+        "en": "The man who walks on"
+      },
+      "backdrop": "backdrop.graduation-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงฝีเท้าดังจากข้างเวที ลุงสหกรณ์เดินออกมาทั้งผ้ากันเปื้อน ไม่มีหมวก ไม่มีอะไรเลย",
+            "en": "There are steps at the side of the stage. The Co-op Uncle walks on in his apron. He has no hat. He has nothing on his head at all."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "coop-uncle",
+                "spot": "centre"
+              }
+            ],
+            "ms": 6200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับ ผม... ผู้อำนวยการของพวกเธอ",
+            "en": "Good morning. I am... your principal."
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครหัวเราะ พันสองร้อยคนกลั้นหายใจ เหมือนกำลังถือของที่แตกง่ายอยู่ด้วยกัน",
+            "en": "Nobody laughs. Twelve hundred people hold their breath, as if they were all carrying something that might break."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กฎข้อเดียวที่เหลือตั้งแต่วันนี้ ผมบนหัวเธอ เป็นของเธอ (เปิดสมุด) ส่วนที่ผมเอาไปแล้ว... ผมขอโทษ ธนกร กมลวรรณ ปิยะ...",
+            "en": "From today there is one rule left. The hair on your head is yours. (opens the book) And for what I’ve taken already... I am sorry. Thanakorn. Kamolwan. Piya..."
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 8600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาอ่านไปสามสิบชื่อ แล้วก็มีคนหนึ่งลุกขึ้นยืน โจ๊กเดินขึ้นเวที มือกำแน่น",
+            "en": "When he has read thirty names, somebody stands up. Joke walks on to the stage. His fists are clenched."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "scissors"
+      }
+    },
+    {
+      "id": "scissors",
+      "name": {
+        "th": "กรรไกร",
+        "en": "The scissors"
+      },
+      "backdrop": "backdrop.graduation-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "(หยิบกรรไกรตรวจผมออกจากผ้ากันเปื้อน ยื่นด้ามให้) ข้างหลังหูผมยังเหลืออยู่นิดหน่อย ...ถ้าเธออยาก",
+            "en": "(takes the inspection scissors out of his apron, and holds them out by the blades) There’s still a bit left, behind my ears. ...If you’d like to."
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "coop-uncle",
+                "spot": "right"
+              },
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              }
+            ],
+            "ms": 6400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับกรรไกร ไม่ยิ้ม ครั้งแรกที่ใครเคยเห็น)",
+            "en": "(takes the scissors. He is not smiling. Nobody has ever seen that before)"
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เธอว่าไง ฉันควรเล่นมุกก่อนไหม",
+            "en": "...What do you think? Should I go first?"
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โจ๊กถามคุณ เต้ถือสมุดกฎรออยู่ข้างเวที หน้ากระดาษข้างในยังว่าง",
+          "en": "Joke is asking you. Tae is waiting by the stage with his book of rules, open at an empty page."
+        },
+        "options": [
+          {
+            "id": "let-cut",
+            "label": {
+              "th": "ตัดเลย หน้าเสาธงก็ได้ ทุกคนดูอยู่",
+              "en": "Go on. Cut it. Everybody’s watching, just like then"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "นั่งนิ่งๆ นะครับ... ผมไม่เคยตัดให้ใคร",
+                "en": "Sit still, sir... I’ve never done this before."
+              },
+              "who": "captain-joke",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "headband",
+            "label": {
+              "th": "(ชี้ที่ผ้าคาดหัวของโจ๊ก) ให้เขายืมอันนั้น",
+              "en": "(point at Joke’s headband) Lend him that"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อันนี้เหรอ! สีส้มนะครับ ผอ.!",
+                "en": "THIS? It’s ORANGE, sir!"
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "nest-truth",
+            "label": {
+              "th": "เส้นผมที่ตัดไปไม่ได้หายไปไหนนะ ออกไปดูบนเสาไฟกัน ทุกคนเลย",
+              "en": "The hair you cut never went away. Come and look up at the floodlight. Everybody"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ข้างเวที กอดกระสอบ) ...ป้านึกว่าลมพาไปหมดแล้ว",
+                "en": "(at the side, hugging her sack) ...I thought the wind had taken it all."
+              },
+              "who": "auntie-phai",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["hair-broom"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "close-case",
+            "label": {
+              "th": "เต้ ปิดคดีเถอะ เขียนว่าอะไรดี",
+              "en": "Tae, close the case. What will you write?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ถอดแว่น) ...ขอคิดกับผู้ช่วยก่อน",
+                "en": "(takes off his glasses) ...I must talk to my assistant."
+              },
+              "who": "detective-tae",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "detective-tae",
+    "backdrop": "backdrop.school-football-field"
+  },
+  "endings": [
+    {
+      "id": "nest-of-us",
+      "title": {
+        "th": "รังของทุกคน",
+        "en": "Everybody’s Nest"
+      },
+      "text": {
+        "th": "พันสองร้อยคนยืนกลางสนาม แหงนหน้าพร้อมกัน รังนั้นสานจากผมของทุกคนตลอดยี่สิบสองปี ใต้วิกมีลูกอีกาสามตัว ผอ. มองอยู่นาน แล้วบอกว่าไม่ต้องเอาลงมา ป้ายใหม่ใต้เสาไฟเขียนว่า ห้ามปีน มีเด็กนอนอยู่",
+        "en": "Twelve hundred people stand on the field and look up. The nest is woven out of twenty-two years of their own hair. Under the wig are three small crows. The principal looks for a long time. Then he says to leave it there. There is a new sign on the pole: “No climbing. Children asleep.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "...อุ่นดีนะ ผมใส่มาหลายปี ผมรู้",
+            "en": "...It’s nice and warm, that one. I should know."
+          },
+          "who": "coop-uncle",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกาเอียงคอ แล้วทิ้งไม้กวาดคืนลงมา",
+            "en": "The crow puts its head on one side, and drops the broom."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["nest-truth"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "in-the-river",
+      "title": {
+        "th": "ในแม่น้ำ",
+        "en": "In the River"
+      },
+      "text": {
+        "th": "ไม่มีใครเชื่อ แต่ก็ไม่มีใครถามต่อ ประชุมเลิก กฎผมยังไม่ได้ถูกยกเลิก เพราะไม่มีใครได้ยินว่ายกเลิก วันจันทร์ ผอ. ใส่วิกอันใหม่ ร้านสหกรณ์ปิด คุณถูกทำโทษให้กวาดสนาม และทุกครั้งที่ลมแรง คุณก็วิ่งไปปิดหน้าต่าง",
+        "en": "Nobody believes you, and nobody asks. Assembly is over. The hair rules have not ended, since nobody has heard that they did. On Monday the principal has a new wig, and the school shop is shut. You are made to sweep the field. Whenever the wind gets up, you run to shut the windows."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "กฎข้อเก้า ...บางทีก็ไม่ควรปิดคดีเร็วเกินไป",
+            "en": "Rule Nine. ...One can close a case too soon."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["pull"],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["take-blame"]
+      },
+      "backdrop": "backdrop.library"
+    },
+    {
+      "id": "even",
+      "title": {
+        "th": "เท่ากันแล้ว",
+        "en": "Even"
+      },
+      "text": {
+        "th": "โจ๊กตัดฉับเดียว เบี้ยว ผอ. ลูบข้างหลังหู แล้วหัวเราะออกมาก่อนใคร โจ๊กหัวเราะตาม แล้วทั้งหอประชุมก็หัวเราะ คราวนี้นับว่าหัวเราะด้วยกัน บ่ายวันนั้นโจ๊กเดินเข้าร้านตัดผมเป็นครั้งแรกในรอบสี่ปี ขอให้ตัดข้างที่ยาวออก",
+        "en": "Joke makes one cut. It is crooked. The principal feels behind his ear, and he is the first to laugh. Joke laughs. Then the whole hall does, and this time it counts as laughing together. That afternoon Joke goes to a barber, for the first time in four years, and has the long side taken off."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เอียงหัวดู) ...เบี้ยวเลยครับ ผอ.",
+            "en": "(puts his head on one side) ...It’s crooked, sir."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นก็... เท่ากันแล้ว",
+            "en": "Then... we’re even."
+          },
+          "who": "coop-uncle",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["let-cut"]
+      },
+      "backdrop": "backdrop.graduation-hall"
+    },
+    {
+      "id": "orange",
+      "title": {
+        "th": "ผอ. คาดผ้าส้ม",
+        "en": "The Orange Headband"
+      },
+      "text": {
+        "th": "ผอ. คาดผ้าส้มทั้งวัน เดินผ่านทุกตึก หน้าต่างเปิดทุกบาน เย็นนั้นมีคนซื้อผ้าคาดหัวที่ร้านสหกรณ์แปดร้อยผืน กลุ่มแชตเปลี่ยนชื่อเป็น \"ยอดเขาฤดูใบไม้ร่วง\" และโจ๊กได้รับหนังสือตักเตือน ฉบับแรกที่มีลายเซ็นพร้อมรูปหัวเราะ",
+        "en": "The principal wears the orange headband all day. He walks past every building, and every window is open. The school shop sells eight hundred headbands. The chat is now called “The Summit in Autumn”. Joke is given a written warning, the first ever to be signed with a smiley face."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ตายแล้ว! ข่าวแรกที่ฉันขอรูปประกอบ! ผอ. คะ ยิ้มหน่อย!",
+            "en": "No WAY! This one needs a PICTURE! Smile, sir!"
+          },
+          "who": "gossip-queen-fon",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["headband"]
+      },
+      "backdrop": "backdrop.school-football-field"
+    },
+    {
+      "id": "two-chairs",
+      "title": {
+        "th": "เก้าอี้สองตัว",
+        "en": "Two Chairs"
+      },
+      "text": {
+        "th": "ในสมุดคดี เต้เขียนว่า \"คนร้าย: ไม่มี ของหาย: ไม่ได้หาย\" แล้วขีดฆ่ากฎข้อสาม เขียนของเดิมกลับลงไป วันรุ่งขึ้นหน้าชมรมมีป้ายใหม่ สมาชิกสองคน บนโต๊ะมียางลบห่อของขวัญก้อนหนึ่ง กับโน้ตว่า \"ถึงคุณนักสืบ ขอบใจ\"",
+        "en": "In his case book Tae writes: “Culprit: none. Lost: nothing.” He crosses out Rule Three, and puts the old one back. The next day there is a new sign outside the club: two members. On the desk is an eraser wrapped up like a present, with a note. “To the Detective. Thank you.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "กฎข้อสิบ... (มองเก้าอี้อีกตัว) ข้อนี้เธอเขียน",
+            "en": "Rule Ten... (looks at the other chair) You write this one."
+          },
+          "who": "detective-tae",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.library"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "วิก",
+        "en": "wig"
+      },
+      {
+        "th": "อีกา",
+        "en": "crow"
+      },
+      {
+        "th": "ไม้กวาด",
+        "en": "broom"
+      },
+      {
+        "th": "เสาธง",
+        "en": "flagpole"
+      },
+      {
+        "th": "ชมรม",
+        "en": "club"
+      }
+    ],
+    "banned": [
+      {
+        "th": "หัวล้าน",
+        "en": "bald"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "ซ่อน",
+        "en": "hide"
+      },
+      {
+        "th": "แกล้ง",
+        "en": "prank"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "nest-of-us": {
+      "th": "ป้าไพไม่เคยทิ้งอะไรที่มาจากหัวเด็ก และแว่นขยายส่องขึ้นข้างบนก็ได้",
+      "en": "Auntie Phai never threw away what came off a child’s head. And a magnifying glass works upwards, too"
+    },
+    "in-the-river": {
+      "th": "รับผิดแทนเขา ก่อนที่เขาจะได้พูด",
+      "en": "Take the blame, before he has had a chance to speak"
+    },
+    "even": {
+      "th": "คืนกรรไกรให้คนที่เคยนั่งอยู่ใต้มัน",
+      "en": "Give the scissors to somebody who once sat under them"
+    },
+    "orange": {
+      "th": "ยืมของจากคนที่ไม่กลัวถูกหัวเราะ",
+      "en": "Borrow something from somebody who isn’t afraid of being laughed at"
+    },
+    "two-chairs": {
+      "th": "นักสืบคนนี้มีเก้าอี้สองตัวมาตั้งแต่แรก",
+      "en": "This detective has always had two chairs"
+    }
+  },
+  "leadsTo": {
+    "id": "s03-sports-day-mascot-head",
+    "line": {
+      "th": "วันกีฬาสีสัปดาห์หน้า หัวมาสคอตหายไปหนึ่งหัว เต้พบขนสีดำอีกเส้น แต่คราวนี้อีกามีพยานยืนยันที่อยู่",
+      "en": "Next week is sports day, and the mascot has lost its head. Tae has found another black feather. This time the crow has an alibi"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "gossip-queen-fon",
+      "ask": {
+        "th": "ก่อนชมรมนักสืบจิ๋วจะเรียกสอบ เมื่อเช้าเห็นคุณอยู่หน้าห้อง ผอ. ไปทำอะไรมา",
+        "en": "Before the kid detectives question you—what were you doing by the principal’s door?"
+      },
+      "ideas": [
+        {
+          "th": "เดินผ่านไปซื้อขนมที่สหกรณ์",
+          "en": "walking past toward the school co-op"
+        },
+        {
+          "th": "ช่วยป้าไพเก็บใบไม้หน้าห้อง",
+          "en": "helping Auntie Phai sweep leaves"
+        },
+        {
+          "th": "มาดูตารางสอนที่บอร์ดข้างประตู",
+          "en": "checking the timetable on the wall"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -1,0 +1,3159 @@
+{
+  "title": {
+    "th": "ผู้โดยสารเตียง 13",
+    "en": "The Passenger in Berth 13"
+  },
+  "tagline": {
+    "th": "เตียงว่างที่สุดในขบวน คือเตียงที่มีเจ้าของ",
+    "en": "The emptiest bed on the train is the one that belongs to somebody"
+  },
+  "synopsis": {
+    "th": "คุณแอบมานอนเตียงชั้นหนึ่งที่ว่างอยู่ ตีสี่พนักงานรถไฟเปิดม่าน แต่สิ่งแรกที่เขาห่วงไม่ใช่ตั๋วของคุณ เขาห่วงหมอน",
+    "en": "You crept into an empty first-class berth. At four in the morning the conductor opens the curtain, and what he worries about is not your ticket. It is the pillow."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "conductor-prasert",
+      "name": {
+        "th": "ลุงประเสริฐ",
+        "en": "Uncle Prasert"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "พนักงานตรวจตั๋วสายเหนือ 35 ปี สุภาพเหมือนเสียงประกาศ บอกเวลาเป็นนาที กดที่เจาะตั๋วดังแกร๊กเวลาคิดอะไรไม่ออก",
+        "en": "Conductor on the northern line for 35 years. Polite as an announcement, tells time to the minute, clicks his ticket punch when he is lost for words"
+      },
+      "secret": {
+        "th": "คืนนี้เมื่อสามสิบปีก่อน เขานัดพิมพ์ใจไว้แล้วไปถึงช้า 40 นาที ทุกปีคืนนี้เขาจะเดินทั้งคืน ไม่ยอมนอน",
+        "en": "Thirty years ago tonight he was to meet Pimjai and came forty minutes late. Every year on this night he walks the train and will not lie down"
+      }
+    },
+    {
+      "id": "ally-golf",
+      "name": {
+        "th": "กอล์ฟ แบกเป้",
+        "en": "Golf the Backpacker"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "เพื่อนร่วมทริปสายชิล เชื่อเพื่อนทุกเรื่อง ตื่นมาทีไรหิวทุกที",
+        "en": "Your easy-going travel friend. Believes whatever you say and wakes up hungry every time"
+      },
+      "secret": {
+        "th": "กล้องที่เสียบเป้ถ่ายทิ้งไว้ทั้งคืน และเขากลัวผีมากกว่าที่ยอมรับ",
+        "en": "The camera on his bag has been filming all night, and he is far more scared of ghosts than he admits"
+      }
+    },
+    {
+      "id": "gossip-madame-lada",
+      "name": {
+        "th": "มาดามลดา เตียง 14",
+        "en": "Madame Lada, Berth 14"
+      },
+      "portrait": "cast.office-meeting.vip-client.neutral",
+      "about": {
+        "th": "นักรีวิวผู้ดีที่นอนไม่หลับ จดทุกอย่าง ให้ดาวกับทุกสิ่งรวมทั้งพระจันทร์",
+        "en": "A well-bred reviewer who cannot sleep. Writes everything down and gives stars to all things, the moon included"
+      },
+      "secret": {
+        "th": "นั่งขบวนนี้ทุกปีเพราะอยากเห็นว่าใครจองเตียง 13",
+        "en": "Takes this train every year to find out who books berth 13"
+      }
+    },
+    {
+      "id": "auntie-mon",
+      "name": {
+        "th": "ป้าหมอน ร้านกาแฟสถานี",
+        "en": "Auntie Mon of the Station Café"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "เปิดร้านรอรถไฟขบวนเดียวต่อคืน พูดน้อย ชงกาแฟเผื่อหนึ่งแก้วเสมอ",
+        "en": "Opens for one train a night. Says little, and always brews one cup too many"
+      },
+      "secret": {
+        "th": "เป็นคนรับเงินค่าจองเตียง 13 ทุกปี จากมือที่เย็นมาก",
+        "en": "Takes the money for berth 13 every year, from a very cold hand"
+      }
+    },
+    {
+      "id": "pimjai",
+      "name": {
+        "th": "คุณพิมพ์ใจ",
+        "en": "Miss Pimjai"
+      },
+      "portrait": "avatar.f2-cafe",
+      "about": {
+        "th": "พูดเบา ใจเย็น รอเก่ง",
+        "en": "Soft voice, no hurry, very good at waiting"
+      },
+      "secret": {
+        "th": "ไม่เคยโกรธเขาเลย",
+        "en": "Was never angry with him at all"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "ลุงไว้ใจ",
+        "en": "His trust"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อฟังลุงและไม่รีบเดา",
+        "en": "Rises when you listen and do not rush to guess"
+      }
+    },
+    {
+      "id": "tale",
+      "label": {
+        "th": "เรื่องน่าเล่า",
+        "en": "A tale worth telling"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อเล่าให้คืนนี้น่าจำ",
+        "en": "Rises when you make the night worth telling"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "berth",
+      "name": {
+        "th": "ตู้นอนชั้นหนึ่ง ตีสี่",
+        "en": "First-class sleeper, 4 AM"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ตึก... ตึก... ตึก... คุณไม่ได้หลับสบายแบบนี้มาสองคืนแล้ว",
+            "en": "Clack... clack... clack... You have not slept this well in two days."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "ขบวนที่ 13 · 04:00 น.",
+              "en": "Train 13 · 04:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วม่านก็เปิด ไฟฉายไม่ได้ส่องหน้าคุณ มันหยุดที่หมอน ปักชื่อไว้ว่า \"พิมพ์ใจ\"",
+            "en": "Then the curtain opens. The torch does not go to your face. It stops at the pillow. The name on it is “Pimjai”."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "spot",
+                "at": 0.2
+              }
+            ],
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ดับไฟฉายเอง) ลุกเบาๆ นะครับ... อย่าให้หมอนยับ",
+            "en": "(switches the torch off) Get up gently, please... Mind the pillow."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เตียง 13 มีคนนอนด้วยหรือคะ ปีนี้ให้สองดาว... ไม่สิ สามดาว",
+            "en": "Somebody is in berth 13? Two stars this year... no. Three."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            },
+            "moves": [
+              {
+                "who": "gossip-madame-lada",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 45,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตั๋วของคุณตู้เก้านะครับ ห่างไปหกตู้ มาอยู่ตรงนี้ได้ยังไง",
+            "en": "Your ticket says car nine. That is six cars away. How did you come to be here?"
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงรอฟัง ที่เจาะตั๋วในมือยังไม่ดัง",
+          "en": "He waits. The punch in his hand is silent."
+        },
+        "options": [
+          {
+            "id": "blame-her",
+            "label": {
+              "th": "เจ้าของเตียงมาชวนเอง บอกว่าคืนนี้ไม่ง่วง",
+              "en": "The owner asked me in. She said she wasn’t sleepy"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "เธอ... พูดว่าอะไรนะครับ",
+                "en": "She... said what?"
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "tale": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "two-nights",
+            "label": {
+              "th": "ไม่ได้นอนมาสองคืนแล้ว ขาพามาเอง",
+              "en": "Two nights without sleep. My legs brought me"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "สองคืน... ลุงรู้ว่ามันเป็นยังไงครับ",
+                "en": "Two nights... I know what that is like."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "guarding",
+            "label": {
+              "th": "มาเฝ้าให้ เตียงว่างร้องไห้ได้นะ ไม่ได้ยินเหรอ",
+              "en": "Keeping watch. Empty beds cry, you know. Can’t you hear it?"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "ฉันได้ยินค่ะ จดไว้แล้วด้วย",
+                "en": "I heard it. I even wrote it down."
+              },
+              "who": "gossip-madame-lada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tale": 2,
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "conductor-prasert",
+          "believed": {
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "ครับ... ลุงเคยได้ยินเรื่องแปลกกว่านี้ บนขบวนนี้แหละ",
+                "en": "I see... I have heard stranger. On this very train."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "car-nine",
+            "reply": {
+              "say": {
+                "th": "เชิญตู้เก้าครับ ระวังช่องต่อระหว่างตู้",
+                "en": "Car nine, please. Mind the gap between the cars."
+              },
+              "who": "conductor-prasert",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "suitcase",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กระเป๋าใต้เตียง 13",
+            "en": "The case under berth 13"
+          },
+          "x": 18,
+          "y": 94,
+          "size": 13,
+          "note": {
+            "th": "ป้ายชื่อเขียนว่า พิมพ์ใจ ฝุ่นไม่จับเลย เหมือนมีคนเช็ดให้ทุกปี",
+            "en": "The tag says Pimjai. Not a speck of dust, as if somebody wipes it every year"
+          },
+          "hidden": {
+            "gives": "half-photo",
+            "hint": {
+              "th": "ซับในมีรอยเย็บมือ ลองดูอีกที",
+              "en": "The lining was sewn by hand. Look again"
+            }
+          },
+          "act": "open"
+        },
+        {
+          "id": "punch",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วเตียง 13",
+            "en": "Ticket for berth 13"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เจาะแล้วสองรู ทุกปีลุงเจาะให้ ทั้งที่ไม่มีใครขึ้น",
+            "en": "Punched twice. He punches it every year, though nobody ever boards"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "car-nine",
+      "name": {
+        "th": "ตู้เก้า ชั้นสาม",
+        "en": "Car nine, third class"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "หกตู้ เดินผ่านคนหลับทีละแถว จนถึงที่นั่งไม้ของคุณ",
+            "en": "Six cars, past row after row of sleepers, back to your wooden seat."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(งัวเงีย) เฮ้ย กลับมาแล้วเหรอ... แล้วพี่ผู้หญิงที่มาด้วยไปไหนแล้วอะ",
+            "en": "(half asleep) Oh, you’re back... Where did the lady go? The one with you."
+          },
+          "who": "ally-golf",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ผู้หญิงไหน",
+            "en": "What lady?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลืมตาเต็มที่) ...คนที่ยืนอยู่ข้างหลังไง",
+            "en": "(wide awake now) ...The one standing behind you."
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "fear"
+              }
+            ],
+            "mood": "fog",
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "ally-golf",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.7,
+                    "x": -14,
+                    "y": 0,
+                    "size": 92,
+                    "tilt": -4,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟตู้เก้ากะพริบหนึ่งที",
+          "en": "The lights of car nine flicker, once."
+        },
+        "options": [
+          {
+            "id": "see-clip",
+            "label": {
+              "th": "กล้องนายถ่ายอยู่ใช่ไหม เปิดดูเดี๋ยวนี้",
+              "en": "Your camera’s running, right? Play it. Now"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "ดูด้วยกันนะ ดูคนเดียวไม่เอา",
+                "en": "Only if we watch it together."
+              },
+              "who": "ally-golf",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tale": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "back-to-uncle",
+            "label": {
+              "th": "กลับไปหาลุง ลุงรู้อะไรแน่ๆ",
+              "en": "Back to the old man. He knows something"
+            },
+            "next": "watch",
+            "reply": {
+              "say": {
+                "th": "ไปด้วย! ...ไม่ได้กลัวนะ แค่หิว",
+                "en": "I’m coming! ...Not scared. Just hungry."
+              },
+              "who": "ally-golf",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินตู้นอน",
+        "en": "The sleeper corridor"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงประเสริฐพับม่านเตียง 13 ช้าๆ เหมือนห่มผ้าให้ใคร",
+            "en": "Uncle Prasert folds the curtain of berth 13 slowly, as if tucking somebody in."
+          },
+          "stage": {
+            "cut": "none",
+            "shots": ["pull"],
+            "music": "quiet"
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบปีแล้วนะคะ จองทุกปี วันนี้วันเดียว ไม่เคยมีใครขึ้นมานอน",
+            "en": "Thirty years. Booked every year, for this one night. Nobody has ever slept in it."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินมาจากตู้เก้า) เพื่อน กล้องถ่ายติดอะไรไม่รู้ ชิลๆ นะ... แต่มาดูหน่อย",
+            "en": "(coming from car nine) Mate, my camera caught something. It’s chill... but come and look."
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            },
+            "moves": [
+              {
+                "who": "ally-golf",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 120,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 26,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(แกร๊ก) ...ตีสี่สิบนาทีแล้ว ลุงขอไปเดินตรวจขบวนนะครับ",
+            "en": "(click) ...Ten past four. I must walk the train."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นาฬิกาบนผนังบอกตีสี่ห้านาที ลุงไม่เคยบอกเวลาผิด",
+          "en": "The clock on the wall says 04:05. He never gets the time wrong."
+        },
+        "options": [
+          {
+            "id": "go-clip",
+            "label": {
+              "th": "ไปดูคลิปกับกอล์ฟ",
+              "en": "Go and watch Golf’s clip"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "เห็นแล้วห้ามกรี๊ดนะ เดี๋ยวกรี๊ดตาม",
+                "en": "Don’t scream. If you do, I will."
+              },
+              "who": "ally-golf",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "tale": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-watch",
+            "label": {
+              "th": "ตามลุงไป ทำไมนาฬิกาลุงไม่ตรง",
+              "en": "Follow him. Why is his watch wrong?"
+            },
+            "next": "watch",
+            "reply": {
+              "say": {
+                "th": "...คุณเป็นคนแรกที่ถามครับ",
+                "en": "...You are the first who ever asked."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clip",
+      "name": {
+        "th": "จอกล้องของกอล์ฟ",
+        "en": "On Golf’s little screen"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "เที่ยงคืนสิบสอง ทางเดินว่างเปล่า แล้วม่านเตียง 13 ก็ขยับ ทั้งที่ไม่มีลม",
+            "en": "Twelve past midnight. An empty corridor. Then the curtain of berth 13 moves, and there is no wind."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["blur", "closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงนี้ๆ ดูเงาที่พื้น... มีคนยืน แต่ไม่มีคน",
+            "en": "Here, here, look at the floor... somebody’s shadow, and no somebody."
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในคลิป คุณเดินละเมอเข้ามา เงานั้นถอยให้ แล้วก้มลงห่มผ้าให้คุณ",
+            "en": "In the clip you stumble in, half asleep. The shadow steps aside. Then it bends down and pulls the blanket over you."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4500,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผีบ้าอะไรใจดีกว่าแม่เราอีก",
+            "en": "...What kind of ghost is nicer than my mum?"
+          },
+          "who": "ally-golf",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก้วกระทบกันเบาๆ จากตู้เสบียง มีคนยังไม่นอนเหมือนกัน",
+            "en": "Glasses clink softly in the dining car. Somebody else is still up."
+          },
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "galley"
+      }
+    },
+    {
+      "id": "watch",
+      "name": {
+        "th": "รอยต่อระหว่างตู้ ลมแรง",
+        "en": "Between two cars, in the wind"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงประเสริฐเปิดนาฬิกาพก เข็มหยุดที่ 04:10 ในฝามีรูปถ่าย ฉีกเหลือครึ่งเดียว",
+            "en": "He opens his pocket watch. The hands stopped at 04:10. In the lid is a photograph, torn in half."
+          },
+          "stage": {
+            "cut": "none",
+            "show": "prop.pocket-watch",
+            "shots": ["closer"],
+            "mood": "night",
+            "sounds": [
+              {
+                "id": "wind"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "มันเดินไม่ได้มาสามสิบปีแล้วครับ ลุงไม่ได้ซ่อม",
+            "en": "It has not run for thirty years. I never had it repaired."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วลุงนอนตอนไหน",
+            "en": "When do you sleep, then?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนอื่นนอนครับ... คืนนี้ไม่",
+            "en": "On other nights. Not on this one."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนาวไหมครับ ไปตู้เสบียงกัน ลุงต้องอุ่นนมให้เด็กเตียงสี่",
+            "en": "Are you cold? Come to the dining car. The child in berth four needs her milk."
+          },
+          "who": "conductor-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "galley"
+      }
+    },
+    {
+      "id": "galley",
+      "name": {
+        "th": "ตู้เสบียง ตีสี่ยี่สิบ",
+        "en": "The dining car, 4:20 AM"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงประเสริฐอุ่นนมสามแก้ว ผูกเชือกรองเท้าให้เด็กที่ละเมอออกมา แล้วจูงกลับไปส่งถึงเตียง",
+            "en": "He warms three glasses of milk, ties the shoelace of a sleepwalking child, and leads her back to bed."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4500
+          }
+        },
+        {
+          "say": {
+            "th": "เตียงสี่กลัวมืด เตียงเก้าลงผิดสถานีทุกที เตียงสิบเอ็ดเพิ่งเลิกกับแฟนครับ อย่าไปเปิดเพลงเศร้าใกล้เขา",
+            "en": "Berth four fears the dark. Berth nine always gets off too early. Berth eleven has just had his heart broken, so no sad songs near him, please."
+          },
+          "who": "conductor-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงจำได้หมดเลยเหรอ... แล้วเตียง 13 ล่ะ",
+            "en": "You know them all by heart... And berth 13?"
+          },
+          "who": "ally-golf",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แกร๊ก... แกร๊ก) ...ชอบนมอุ่น ไม่ใส่น้ำตาลครับ",
+            "en": "(click... click) ...Warm milk. No sugar."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนถาดมีนมสี่แก้ว เขาวางแก้วสุดท้ายไว้ริมหน้าต่าง ตรงที่ไม่มีใครนั่ง",
+            "en": "There are four glasses on his tray. He sets the last one by the window, where nobody sits."
+          },
+          "stage": {
+            "ms": 3800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้วนั้นยังอุ่นอยู่",
+          "en": "The glass is still warm."
+        },
+        "options": [
+          {
+            "id": "sit-there",
+            "label": {
+              "th": "นั่งลงตรงข้ามแก้วนั้น ไม่พูดอะไร",
+              "en": "Sit down across from the glass. Say nothing"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณครับ ไม่ค่อยมีใครทำแบบนี้",
+                "en": "...Thank you. People don’t, as a rule."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "toast-her",
+            "label": {
+              "th": "ยกนมชนแก้ว แด่คนที่มาไม่ทัน",
+              "en": "Raise your milk: to everyone who came too late"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "ประโยคนี้ดิฉันขอไปขึ้นหน้าแรกนะคะ",
+                "en": "That one goes on my front page."
+              },
+              "who": "gossip-madame-lada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tale": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-name",
+            "label": {
+              "th": "ลุงรักเขาใช่ไหม",
+              "en": "You loved her, didn’t you?"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "(ปิดเตา) ...อีกสี่นาทีถึงสะพานครับ จับราวไว้ด้วย",
+                "en": "(turns off the stove) ...Four minutes to the bridge. Hold on to the rail."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1,
+              "tale": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "milk",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "ถาดนมของลุง",
+            "en": "His milk tray"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "นมสี่แก้ว รายชื่อเด็กที่ต้องปลุกให้ลงถูกสถานี และขนมที่ซื้อด้วยเงินตัวเอง",
+            "en": "Four glasses, a list of children to wake for their stops, and sweets he paid for himself"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "rota",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ตารางเวร",
+            "en": "The duty rota"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลุงลาพักร้อนได้สามสิบปี ไม่เคยลาคืนนี้เลย ทั้งที่คืนนี้เป็นวันหยุดของลุงทุกปี",
+            "en": "Thirty years of holidays he could have taken. He always works this night, and it has been his night off every single year"
+          },
+          "as": "paper"
+        }
+      ]
+    },
+    {
+      "id": "rounds",
+      "name": {
+        "th": "เดินตรวจขบวน",
+        "en": "Walking the train"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ตู้ละสองร้อยสิบสี่ก้าวครับ ลุงนับทุกคืน",
+            "en": "Two hundred and fourteen steps to a car. I count them every night."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "right"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "warm"
+            },
+            "card": {
+              "th": "04:28 น.",
+              "en": "04:28"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหยุดที่ม่านเตียงสี่ เงี่ยหูฟังลมหายใจเด็ก แล้ววางแก้วนมไว้ตรงที่มือเล็กๆ จะคลำเจอ",
+            "en": "He stops at the curtain of berth four, listens to the child breathing, and puts the milk where a small hand will find it."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดวงจันทร์คืนนี้สี่ดาวค่ะ หักหนึ่งดาว เพราะมันตามเรามา",
+            "en": "The moon tonight, four stars. I took one off, because it is following us."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อกี้ลุงหยุดเดินแล้วนะ... ทำไมยังมีเสียงก้าวอีกหนึ่งก้าว",
+            "en": "You’d already stopped... So why was there one more step?"
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงสะท้อนครับ มีเฉพาะคืนนี้ของทุกปี... สองร้อยสิบห้า",
+            "en": "An echo. Only on this night, every year... Two hundred and fifteen."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lights"
+      },
+      "things": [
+        {
+          "id": "curtain-four",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ชายม่านเตียงสี่",
+            "en": "The curtain of berth four"
+          },
+          "x": 80,
+          "y": 91,
+          "size": 9,
+          "note": {
+            "th": "เด็กหลับอยู่ หายใจเบาๆ แล้วถ้าฟังนานพอ จะได้ยินใครอีกคนฮัมเพลงอยู่ข้างใน เบากว่าเสียงล้อรถ",
+            "en": "The child is asleep and breathing softly. And if you listen long enough, somebody else in there is humming, lower than the sound of the wheels"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "lights",
+      "name": {
+        "th": "กลางสะพาน",
+        "en": "On the bridge"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "รถเข้าสะพาน ไฟทั้งขบวนดับพรึบ เหลือแค่เสียงล้อกับลมหายใจตัวเอง",
+            "en": "The train rolls on to the bridge. Every light goes out. There are only the wheels, and your own breath."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "tense",
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "strong"
+              }
+            ],
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "horn"
+              },
+              {
+                "id": "train"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ชิลๆ... ชิลๆ... ใครจับมือเราอยู่",
+            "en": "Chill... chill... Who’s holding my hand?"
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ใช่ดิฉันค่ะ ดิฉันจดอยู่ สองมือ",
+            "en": "Not I. I am taking notes. With both hands."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟกลับมา ไม่มีใครอยู่ตรงนั้น แต่ผ้าห่มของเตียง 13 พาดอยู่บนไหล่ลุงประเสริฐ",
+            "en": "The lights return. There is nobody there. But the blanket from berth 13 is lying across Uncle Prasert’s shoulders."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "flash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "(แตะผ้าห่ม ไม่พูดอะไร) ...ใกล้ถึงแล้วครับ",
+            "en": "(touches the blanket, says nothing of it) ...We are nearly there."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "missing"
+      }
+    },
+    {
+      "id": "missing",
+      "name": {
+        "th": "เตียงสี่ว่างเปล่า",
+        "en": "Berth four is empty"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงคะ! เตียงสี่! เด็กไม่อยู่!",
+            "en": "Conductor! Berth four! The little girl is gone!"
+          },
+          "who": "gossip-madame-lada",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "shots": ["whip"],
+            "mood": "dark",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "04:36 น.",
+              "en": "04:36"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดประตูทุกตู้ครับ! กอล์ฟไปหัวขบวน คุณไปท้าย ห้าม... ห้ามให้ใครหายไปจากขบวนลุงอีก",
+            "en": "Every door shut! Golf, to the engine. You, to the rear. Nobody... nobody else goes missing on my line."
+          },
+          "who": "conductor-prasert",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งกลับมา) ไม่มี! ในห้องน้ำก็ไม่มี! มีแต่ผู้ชายร้องไห้ เตียงสิบเอ็ดอะ!",
+            "en": "(running back) Not there! Not in the toilet either! Only a man crying! It’s berth eleven!"
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-madame-lada",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทุกคนก็ได้ยิน หลังม่านเตียง 13 มีเสียงผู้หญิงฮัมเพลงกล่อมเด็ก",
+            "en": "Then all of them hear it. Behind the curtain of berth 13 a woman is humming a lullaby."
+          },
+          "stage": {
+            "music": "lullaby",
+            "shots": ["pull"],
+            "effects": [],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงประเสริฐเปิดม่าน เด็กนอนหลับปุ๋ย ผ้าห่มสอดชายไว้เรียบร้อยทั้งสี่ด้าน ไม่มีใครอื่น",
+            "en": "He draws the curtain. The child is fast asleep, with the blanket tucked in on all four sides. There is nobody else."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพลงนั้น... บนโลกนี้มีคนร้องเป็นอยู่สองคนครับ",
+            "en": "That song... There are two people in the world who know it."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เด็กละเมอพึมพำว่า พี่ผู้หญิงบอกว่าไฟดับแป๊บเดียว ไม่ต้องกลัว",
+          "en": "The child mumbles in her sleep: the lady said it’s only dark for a minute."
+        },
+        "options": [
+          {
+            "id": "hum-along",
+            "label": {
+              "th": "ลุงร้องต่อให้จบสิ เด็กจะได้หลับยาว",
+              "en": "Sing her the rest of it. She’ll sleep through"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "(ร้องเบาๆ เพี้ยนทุกตัวโน้ต) ...ท่อนนี้ลุงลืมทุกทีครับ เธอเป็นคนจำ",
+                "en": "(sings softly, not one note right) ...I always forget this part. She was the one who remembered."
+              },
+              "who": "conductor-prasert",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "lullaby-stars",
+            "label": {
+              "th": "มาดาม เพลงนี้กี่ดาว",
+              "en": "Madame, how many stars for the song?"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "(ปิดสมุด) ...เพลงนี้ดิฉันไม่จดค่ะ",
+                "en": "(shuts her notebook) ...That one I’m not writing down."
+              },
+              "who": "gossip-madame-lada",
+              "pose": "neutral"
+            },
+            "change": {
+              "tale": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-is-two",
+            "label": {
+              "th": "สองคนนั้นคือใคร",
+              "en": "Which two?"
+            },
+            "next": "stop",
+            "reply": {
+              "say": {
+                "th": "(แกร๊ก) ...คนหนึ่งยืนอยู่ตรงนี้ครับ",
+                "en": "(click) ...One of them is standing here."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "tale": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "name": {
+        "th": "สถานีที่ไม่มีในตาราง",
+        "en": "A station not on the timetable"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "รถไฟค่อยๆ หยุด นอกหน้าต่างมีแต่หมอก กับไฟร้านกาแฟดวงเดียว",
+            "en": "The train rolls to a stop. Outside there is only fog, and the one light of a café."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "fog",
+            "music": "spooky",
+            "shots": ["pull", "rise"],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "whistle",
+                "power": "soft"
+              },
+              {
+                "id": "train",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "card": {
+              "th": "รอหลีกขบวน 40 นาที",
+              "en": "Held for 40 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สถานีนี้... (หยุดไปนาน) ...ลงไปยืดเส้นได้ครับ แต่อย่าไปไกล",
+            "en": "This station... (a long pause) ...You may stretch your legs. Do not go far."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบนาทีเป๊ะ ทุกปี คืนนี้ สถานีนี้ ไม่มีใครเคยอธิบายได้",
+            "en": "Forty minutes exactly. Every year, this night, this station. Nobody has ever explained it."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบนาที... พอสั่งข้าวไหมครับ",
+            "en": "Forty minutes... Is that enough to order food?"
+          },
+          "who": "ally-golf",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อย่าสั่งอะไรที่ต้องรอเลยครับ",
+            "en": "...Nothing one has to wait for, please."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "berth-nine"
+      }
+    },
+    {
+      "id": "berth-nine",
+      "name": {
+        "th": "ประตูตู้นอน เปิดค้างอยู่",
+        "en": "The open door of the sleeping car"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้ชายในชุดนอนลายเป็ด หอบกระเป๋าสองใบ เดินหลับตาตรงมาที่ประตู เตียงเก้านั่นเอง",
+            "en": "A man in duck pyjamas, a bag in each hand, comes walking up to the open door with his eyes shut. Berth nine."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "at": 0.1
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ยังไม่ถึงครับ! ...ปีก่อนเขาลงที่ลำปาง ปีโน้นลงที่อู่ซ่อมรถไฟ นอนอยู่สองวันครับ",
+            "en": "Not yet, sir! ...Last year he got off at Lampang. The year before, at the repair yard. He was there for two days."
+          },
+          "who": "conductor-prasert",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุง... มีกระดาษติดหลังเขาอยู่",
+            "en": "Uncle... there’s a note pinned to his back."
+          },
+          "who": "ally-golf",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ลงเชียงใหม่ค่ะ รบกวนช่วยหันเขากลับด้วย\" ลายมือผู้หญิง หมึกยังไม่แห้ง",
+            "en": "“Chiang Mai, please. Kindly turn him round.” A woman’s handwriting. The ink is still wet."
+          },
+          "stage": {
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกร๊ก... เสียงที่เจาะตั๋ว ทุกคนมองมือลุงประเสริฐ มือลุงว่างเปล่า",
+            "en": "Click... A ticket punch. Everybody looks at the conductor’s hands. They are empty."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "effects": [],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลุงเคยให้ที่เจาะตั๋วใครไว้อันหนึ่งครับ เขาบอกว่าอยากช่วยงาน",
+            "en": "...I gave somebody a punch of her own, once. She said she would like to help."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในมือชายชุดเป็ดมีตั๋วใบหนึ่ง เพิ่งเจาะ รูเป็นรูปดาว",
+          "en": "In the sleeping man’s hand is his ticket, freshly punched. The hole is shaped like a star."
+        },
+        "options": [
+          {
+            "id": "good-worker",
+            "label": {
+              "th": "ลุงมีเพื่อนร่วมงานที่ดีมากนะ ไม่เคยลาเลยด้วย",
+              "en": "You have a very good colleague. Never takes a day off, either"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "(เก็บตั๋วใส่กระเป๋าเสื้อ ข้างหัวใจ) ...ครับ ขยันกว่าลุงอีก",
+                "en": "(puts the ticket in his breast pocket) ...No. She works harder than I do."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "turn-duck",
+            "label": {
+              "th": "หันเป็ดกลับไปก่อน เดี๋ยวได้ไปอยู่อู่อีกสองวัน",
+              "en": "Turn the ducks round first, or it’s two more days in the yard"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "(หมุนตัวชายชุดเป็ด) เชียงใหม่ทางนี้ครับพี่ ...เขาตอบว่า \"เอาไข่ดาวสองฟอง\"",
+                "en": "(turning him round) Chiang Mai’s this way, sir. ...He says: “Two fried eggs.”"
+              },
+              "who": "ally-golf",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tale": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "count-staff",
+            "label": {
+              "th": "คืนนี้ขบวนนี้มีพนักงานตรวจตั๋วกี่คนกันแน่",
+              "en": "How many conductors are there on this train tonight?"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "ในรายงานเขียนว่าหนึ่งครับ... ลุงเป็นคนเขียนเอง",
+                "en": "The report says one... I write the report."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "tale": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "note-nine",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "กระดาษที่หลังเตียงเก้า",
+            "en": "The note on berth nine"
+          },
+          "x": 82,
+          "y": 92,
+          "size": 8,
+          "note": {
+            "th": "ข้างใต้ยังมีอีกหลายใบ สีซีดไล่กันไป ใบล่างสุดเขียนว่า \"ปีแรกค่ะ ฝากด้วยนะคะ เขาขี้เซามาก\"",
+            "en": "There are more underneath, each one paler than the last. The lowest says: “My first year. Please look after him. He is a very deep sleeper”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": {
+        "th": "ร้านกาแฟสถานี",
+        "en": "The station café"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าเจ้าของร้านวางกาแฟสี่แก้ว นับแล้ว คุณมากันสามคน",
+            "en": "The owner sets down four coffees. You count. There are three of you."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "fog",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อีกแก้วของเขา ปีนี้มาช้าไปนิด",
+            "en": "That one is hers. A little late this year."
+          },
+          "who": "auntie-mon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-mon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของ... ใครนะป้า",
+            "en": "Whose... did you say?"
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินขนมปังไปลูก ท้องอิ่มแล้วผีจะน่ากลัวน้อยลงครึ่งหนึ่ง",
+            "en": "Eat some bread, dear. On a full stomach a ghost is only half as bad."
+          },
+          "who": "auntie-mon",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ควันลอยจากแก้วที่สี่ เหมือนมีคนเพิ่งเป่า",
+          "en": "Steam curls off the fourth cup, as if somebody had just blown on it."
+        },
+        "options": [
+          {
+            "id": "ask-booker",
+            "label": {
+              "th": "ใครเป็นคนจ่ายค่าเตียง 13",
+              "en": "Who pays for berth 13?"
+            },
+            "next": "cafe-more",
+            "reply": {
+              "say": {
+                "th": "มือเย็น จ่ายเงินสด ไม่เคยขอเงินทอน",
+                "en": "Cold hands. Cash. Never waits for the change."
+              },
+              "who": "auntie-mon",
+              "pose": "neutral"
+            },
+            "change": {
+              "tale": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "drink-together",
+            "label": {
+              "th": "ยกแก้วชนกับแก้วที่ไม่มีคน",
+              "en": "Clink your cup against the one with nobody"
+            },
+            "next": "cafe-more",
+            "reply": {
+              "say": {
+                "th": "กริ๊ก... แก้วนั้นชนกลับ",
+                "en": "Clink... The cup clinks back."
+              }
+            },
+            "change": {
+              "tale": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "auntie-mon",
+          "believed": {
+            "next": "cafe-more",
+            "reply": {
+              "say": {
+                "th": "พูดจาดี... งั้นป้าเล่าให้ฟังก็ได้",
+                "en": "You talk nicely... All right. I will tell you."
+              },
+              "who": "auntie-mon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "cafe-more",
+            "reply": {
+              "say": {
+                "th": "กินกาแฟไปก่อน เดี๋ยวเย็น",
+                "en": "Drink up before it goes cold."
+              },
+              "who": "auntie-mon",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "wall-clock",
+          "asset": "prop.clock-stopped",
+          "name": {
+            "th": "นาฬิกาผนังร้าน",
+            "en": "The café clock"
+          },
+          "x": 15,
+          "y": 34,
+          "size": 11,
+          "note": {
+            "th": "หยุดที่ 04:10 ป้าบอกว่ามันหยุดเองเมื่อสามสิบปีก่อน คืนที่ผู้หญิงคนหนึ่งเลิกรอ",
+            "en": "Stopped at 04:10. It stopped by itself thirty years ago, the night a young woman gave up waiting"
+          },
+          "flat": true
+        },
+        {
+          "id": "guestbook",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเยี่ยมร้าน",
+            "en": "The guest book"
+          },
+          "x": 84,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หน้าเก่าสุดเขียนว่า \"ถ้าเขามา ฝากบอกว่าไม่ได้โกรธ รถคงเสีย เขาไม่ใช่คนผิดนัด\"",
+            "en": "The oldest page: “If he comes, tell him I’m not angry. The train must have broken down. He is not a man who forgets.”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cafe-more",
+      "name": {
+        "th": "ร้านกาแฟสถานี ไฟหรี่ลง",
+        "en": "The café, lights low"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "สามสิบปีก่อน เด็กสาวคนหนึ่งนั่งตรงนี้ รอแฟนที่ทำงานรถไฟ จะหนีไปอยู่ด้วยกัน",
+            "en": "Thirty years ago a girl sat here, waiting for her sweetheart. A railway man. They were going to run away together."
+          },
+          "who": "auntie-mon",
+          "pose": "neutral",
+          "stage": {
+            "mood": "memory",
+            "music": "romantic",
+            "shots": ["shade", "closer"],
+            "stand": [
+              {
+                "who": "auntie-mon",
+                "spot": "near"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสามครึ่งเธอขึ้นรถบัสไป... ตีสี่สิบนาที รถไฟเขาถึง",
+            "en": "At half past three she got on the bus... At ten past four, his train came in."
+          },
+          "who": "auntie-mon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนก่อนมันให้ผมบอกแม่ว่า \"{lie}\" ...แม่มันยังรอฟังว่าถึงหรือยังอยู่เลยป้า",
+            "en": "I was told to tell this one's mum \"{lie}\"... She is still up, waiting to hear we arrived."
+          },
+          "who": "ally-golf",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วรถบัสล่ะป้า",
+            "en": "And the bus?"
+          },
+          "who": "ally-golf",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่เคยถึง",
+            "en": "...It never arrived."
+          },
+          "who": "auntie-mon",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 3600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผ่านกระจกฝ้า ลุงประเสริฐยืนอยู่คนเดียวที่ชานชาลา ไม่ยอมเข้าร้าน",
+          "en": "Through the misted glass, Uncle Prasert stands alone on the platform. He will not come in."
+        },
+        "options": [
+          {
+            "id": "to-him",
+            "label": {
+              "th": "เดินออกไปยืนข้างลุง",
+              "en": "Go out and stand beside him"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "(ยื่นแก้วให้) เอาไปให้เขาด้วย ปีไหนเขาก็ไม่กล้าเข้ามา",
+                "en": "(hands you a cup) Take him this. He never dares to come in."
+              },
+              "who": "auntie-mon",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-more",
+            "label": {
+              "th": "ขอดูหลักฐานการจองเตียง",
+              "en": "Ask to see who made the booking"
+            },
+            "next": "receipts",
+            "reply": {
+              "say": {
+                "th": "ดูได้ แต่อ่านให้จบบรรทัดล่างนะ คนชอบอ่านไม่จบ",
+                "en": "You may. But read the last line. People never read to the end."
+              },
+              "who": "auntie-mon",
+              "pose": "neutral"
+            },
+            "change": {
+              "tale": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "receipts",
+      "name": {
+        "th": "หลังเคาน์เตอร์",
+        "en": "Behind the counter"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "ใบจองสามสิบใบ ลายมือเดียวกัน ผู้โดยสาร: พิมพ์ใจ ทุกใบ",
+            "en": "Thirty booking slips in the same hand. Passenger: Pimjai, on every one."
+          },
+          "stage": {
+            "mood": "fog",
+            "show": "prop.receipt",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ชะโงกมา) ดิฉันตามเรื่องนี้มาเจ็ดปี... ขออ่านบรรทัดล่างหน่อยค่ะ",
+            "en": "(leaning in) Seven years I have been after this... Let me see the last line."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bench"
+      },
+      "things": [
+        {
+          "id": "slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบจองปีนี้",
+            "en": "This year’s slip"
+          },
+          "x": 50,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เตียง 13 หนึ่งคืน หมายเหตุ: \"ให้คนตรวจตั๋วได้นอนบ้าง เขาเดินมาทั้งคืนทุกปีแล้ว\"",
+            "en": "Berth 13, one night. Remarks: “For the conductor. Let him lie down. He walks all night, every year.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "ม้านั่งหน้าร้าน",
+        "en": "The bench outside the café"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "หน้าร้านมีม้านั่งตัวเดียว มาดามลดานั่งอยู่ปลายข้างหนึ่ง เว้นที่ไว้ตรงกลาง",
+            "en": "There is one bench outside. Madame Lada is sitting at one end of it. She has left the middle free."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "fog",
+            "music": "sad",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-madame-lada",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันก็เคยนัดคนไว้ที่สถานีค่ะ... รออยู่สิบนาที แล้วก็กลับ",
+            "en": "I once had somebody to meet at a station, too... I waited ten minutes. Then I went home."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขามาไหม",
+            "en": "Did they come?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ทราบค่ะ นั่นแหละที่นอนไม่หลับ... เลยอยากเห็นหน้าคนที่รอเป็น",
+            "en": "I don’t know. That is what keeps me awake... So I wanted to see the face of somebody who knew how to wait."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงฝีเท้าเบาๆ เดินมาบนพื้นไม้ หยุดตรงที่ว่างกลางม้านั่ง ไม้ลั่นเอี๊ยดหนึ่งที",
+            "en": "Light steps come along the boards and stop at the free place in the middle. The wood creaks, once."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              },
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.8
+              }
+            ],
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่กล้าหันไปมอง น้ำตาคลอ) ...ห้าดาวค่ะ",
+            "en": "(does not dare to look round; her eyes are wet) ...Five stars."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "platform"
+      }
+    },
+    {
+      "id": "platform",
+      "name": {
+        "th": "ชานชาลาในหมอก",
+        "en": "The platform, in the fog"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่หันมา) อีกเก้านาทีรถออกครับ ลุงต้องเขียนรายงาน ว่าคืนนี้ใครนอนเตียง 13",
+            "en": "(does not turn) We leave in nine minutes. I must write in my report who slept in berth 13 tonight."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "fog",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "back"
+              }
+            ],
+            "moves": [
+              {
+                "who": "conductor-prasert",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 18,
+                    "y": 0,
+                    "size": 88
+                  },
+                  {
+                    "at": 1,
+                    "x": 10,
+                    "y": 0,
+                    "size": 96
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกปีลุงเขียนว่า \"ว่าง\" ... มันไม่จริงครับ แต่ลุงไม่รู้จะเขียนว่าอะไร",
+            "en": "Every year I write “empty”... It isn’t true. But I never knew what to put."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "conductor-prasert",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาจ่ออยู่บนกระดาษ",
+          "en": "His pen waits above the paper."
+        },
+        "options": [
+          {
+            "id": "for-you",
+            "label": {
+              "th": "ลุงอ่านบรรทัดนี้ก่อน เตียงนั้นไม่ใช่ของเธอ",
+              "en": "Read this line first. That bed was never hers"
+            },
+            "next": "lie-down",
+            "reply": {
+              "say": {
+                "th": "(อ่านซ้ำสามรอบ) ...ให้ลุง... นอนเหรอครับ",
+                "en": "(reads it three times) ...For me... to sleep?"
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 6
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": -1
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "two-halves",
+            "label": {
+              "th": "วางรูปครึ่งใบลงข้างนาฬิกาของลุง",
+              "en": "Lay the half photo next to his watch"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "(มือสั่น) ต่อกันสนิทเลยครับ...",
+                "en": "(his hand shakes) It fits..."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["half-photo"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sell-it",
+            "label": {
+              "th": "เขียนว่า \"ผู้โดยสารพิเศษ\" สิลุง คนจะแห่มาจอง",
+              "en": "Put “special guest”. People will queue for it"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "ห้าดาวค่ะ! ห้าดาวตั้งแต่ยังไม่ได้เขียน!",
+                "en": "Five stars! Before you have written a word!"
+              },
+              "who": "gossip-madame-lada",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "tale": 5
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "put-me",
+            "label": {
+              "th": "เขียนชื่อฉันเถอะ ฉันนอนจริง ปรับได้เลย",
+              "en": "Put my name. I slept there. Fine me"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "คุณเป็นคนแรกในสามสิบปี ที่ทำให้รายงานลุงเป็นเรื่องจริงครับ",
+                "en": "In thirty years, you are the first to make my report true."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "conductor-prasert",
+          "believed": {
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "ครับ... ลุงจะเขียนตามนั้น ทุกคำ",
+                "en": "Yes... I will write exactly that. Every word."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "(แกร๊ก) ระเบียบก็คือระเบียบครับ",
+                "en": "(click) Rules are rules."
+              },
+              "who": "conductor-prasert",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lie-down",
+      "name": {
+        "th": "เตียง 13",
+        "en": "Berth 13"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงประเสริฐนั่งลงที่ขอบเตียง ถอดหมวก วางที่เจาะตั๋ว เป็นครั้งแรกที่คุณเห็นเขาไม่ถืออะไรเลย",
+            "en": "He sits down on the edge of the bed. Takes off his cap. Puts down the punch. You have never seen his hands empty before."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5000,
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าลุงหลับ... แล้วใครจะตรวจขบวนล่ะครับ",
+            "en": "If I fall asleep... who will look after the train?"
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในหมอกนอกหน้าต่าง มีคนยืนรอคำตอบอยู่เหมือนกัน",
+          "en": "In the fog outside, somebody else is waiting for the answer too."
+        },
+        "options": [
+          {
+            "id": "i-will",
+            "label": {
+              "th": "คืนนี้ฉันเดินแทน ลุงนอนเถอะ",
+              "en": "I’ll walk tonight. You sleep"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "(ยื่นที่เจาะตั๋วให้ ช้ามาก) ...ปลุกลุงด้วยนะครับ ถึงเชียงใหม่เจ็ดโมงสิบห้า",
+                "en": "(hands you the punch, very slowly) ...Wake me, will you? Chiang Mai is at seven fifteen."
+              },
+              "who": "conductor-prasert",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "she-will",
+            "label": {
+              "th": "ลุงฟังสิ มีคนเดินให้อยู่แล้ว",
+              "en": "Listen. Somebody is already walking it for you"
+            },
+            "next": "whistle",
+            "reply": {
+              "say": {
+                "th": "ตึก... ตึก... เสียงฝีเท้าเบาๆ จากหัวขบวน ไปจนสุดท้ายขบวน",
+                "en": "Tap... tap... Light footsteps, from the engine down to the very last car."
+              }
+            },
+            "change": {
+              "tale": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "whistle",
+      "name": {
+        "th": "หวูดสุดท้าย",
+        "en": "The last whistle"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "หวูดดังยาวทะลุหมอก ป้าหมอนเก็บแก้วทีละใบ แก้วที่สี่ว่างเปล่า ทั้งที่ไม่มีใครเห็นใครดื่ม",
+            "en": "The whistle goes long through the fog. Auntie Mon gathers the cups one by one. The fourth is empty, and nobody saw anyone drink."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "fog",
+            "music": "romantic",
+            "shots": ["rise"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "card": {
+              "th": "05:05 น.",
+              "en": "05:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดูนาฬิกาที่หยุดไปแล้ว) ทุกปีสี่สิบนาทีเป๊ะ... ปีนี้สี่สิบเอ็ด",
+            "en": "(looks at the clock that stopped long ago) Every year it is forty minutes, to the second... This year, forty-one."
+          },
+          "who": "auntie-mon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-mon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีนี้เธออยู่นานกว่าทุกปี",
+            "en": "She stayed longer this year."
+          },
+          "who": "auntie-mon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-mon",
+                "spot": "right"
+              },
+              {
+                "who": "pimjai",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อน... เมื่อกี้มีคนโบกมือให้เราจากชานชาลาไหม",
+            "en": "Mate... was somebody waving to us just now? From the platform?"
+          },
+          "who": "ally-golf",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-golf",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โบกกลับสิ",
+            "en": "Then wave back."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "half-photo",
+      "asset": "prop.photo-torn",
+      "name": {
+        "th": "รูปถ่ายครึ่งใบ",
+        "en": "Half a photograph"
+      },
+      "note": {
+        "th": "หญิงสาวยิ้มอยู่ข้างใครสักคนที่ถูกฉีกออก ด้านหลังเขียนว่า \"อีกครึ่งอยู่กับเขา เจอกันค่อยต่อ\"",
+        "en": "A young woman smiling beside somebody torn away. On the back: “He has the other half. We’ll join them when we meet.”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "conductor-prasert",
+    "backdrop": "backdrop.sleeper-train"
+  },
+  "endings": [
+    {
+      "id": "for-him",
+      "title": {
+        "th": "ให้คนตรวจตั๋วได้นอนบ้าง",
+        "en": "Let the conductor sleep"
+      },
+      "text": {
+        "th": "ลุงประเสริฐหลับสนิทครั้งแรกในรอบสามสิบปี รถถึงเชียงใหม่ตรงเวลา ปีถัดมา ไม่มีใครจองเตียง 13 อีก มีแต่โปสการ์ดไม่มีที่อยู่ เขียนว่า \"ตื่นสายได้แล้วนะ\"",
+        "en": "He sleeps soundly for the first time in thirty years, and the train is on time. Next year nobody books berth 13. There is only a postcard with no address: “You can sleep in now.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่สิบนาทีเอง... ไม่ได้นานเลย",
+            "en": "Forty minutes... That wasn’t long at all."
+          },
+          "who": "pimjai",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "dream",
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตา) ...ครับ",
+            "en": "(eyes closed) ...No. It wasn’t."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4000,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["for-you"]
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "late",
+      "title": {
+        "th": "ช้าไปสามสิบปี",
+        "en": "Thirty Years Late"
+      },
+      "text": {
+        "th": "รูปสองครึ่งต่อกันพอดี นาฬิกาพกเริ่มเดิน ลุงเขียนในรายงานว่า ถึงสถานี 04:10 น. แล้วขีดฆ่า เขียนใหม่ว่า \"ช้าไปสามสิบปี แต่ถึงแล้ว\"",
+        "en": "The two halves meet, and the watch starts to tick. In his report he writes: arrived 04:10. He crosses it out. “Thirty years late. But arrived.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอโทษที่ให้รอนะ",
+            "en": "I’m sorry I kept you waiting."
+          },
+          "who": "conductor-prasert",
+          "pose": "neutral",
+          "stage": {
+            "mood": "fog",
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาแล้วก็ดีแล้ว",
+            "en": "You’re here now."
+          },
+          "who": "pimjai",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "shots": ["rise"],
+            "ms": 4200,
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["two-halves"]
+      },
+      "backdrop": "backdrop.misty-pier"
+    },
+    {
+      "id": "five-stars",
+      "title": {
+        "th": "ขบวนผีห้าดาว",
+        "en": "Five Stars, One Ghost"
+      },
+      "text": {
+        "th": "รีวิวของมาดามลดาดังข้ามคืน เตียง 13 เต็มยาวถึงปีหน้า มีคนร้องเรียนข้อเดียว: \"ห่มผ้าให้ดีเกินไป ตื่นสายตกสถานี\"",
+        "en": "Madame Lada’s review is famous by breakfast. Berth 13 is booked out for a year. There is only one complaint: “Tucked in too well. Missed my stop.”"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ดิฉันขอจองคืนนี้ของปีหน้าไว้เลยค่ะ เตียงข้างๆ นะคะ ไม่ใช่เตียงนั้น",
+            "en": "I should like to book this night next year. The berth beside it, mind. Not that one."
+          },
+          "who": "gossip-madame-lada",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "playful",
+              "sound": "chuckle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "tale",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "your-name",
+      "title": {
+        "th": "ผู้โดยสารเตียง 13 คือคุณ",
+        "en": "You, in Berth 13"
+      },
+      "text": {
+        "th": "ลุงเขียนชื่อคุณลงไป ชื่อแรกในสามสิบปีที่ไม่ใช่คำว่า \"ว่าง\" เขาไม่คิดค่าปรับ แต่ขออย่างเดียว ปีหน้าคืนนี้ มานั่งคุยเป็นเพื่อนลุงหน่อย",
+        "en": "He writes your name: the first in thirty years that is not the word “empty”. He takes no fine. He asks for one thing. Next year, this night, come and keep him company."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงเตรียมหมอนไว้ให้สองใบนะครับ",
+            "en": "I shall bring two pillows."
+          },
+          "who": "conductor-prasert",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.night-train"
+    },
+    {
+      "id": "fine",
+      "title": {
+        "th": "ค่าปรับหกตู้",
+        "en": "A Fine for Six Cars"
+      },
+      "text": {
+        "th": "ค่าปรับคิดเป็นตู้ คุณนั่งตู้เก้าจนเช้า หนาวจนตัวงอ แต่ทุกครั้งที่ผล็อยหลับ จะมีผ้าห่มมาคลุมให้ ทั้งที่ไม่มีใครเดินผ่าน",
+        "en": "You are fined by the car. You sit in number nine till dawn, curled up with cold. But whenever you nod off there is a blanket over you, and nobody has walked past."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ผ้าห่มนายเอามาจากไหนอะ... มันปักชื่อใครไว้",
+            "en": "Where’d you get the blanket... Whose name is that on it?"
+          },
+          "who": "ally-golf",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "fear",
+                "at": 0.5
+              }
+            ],
+            "mood": "dark",
+            "music": "spooky",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.night-train"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "เตียง 13",
+        "en": "berth 13"
+      },
+      {
+        "th": "ตั๋ว",
+        "en": "ticket"
+      },
+      {
+        "th": "หมอก",
+        "en": "fog"
+      },
+      {
+        "th": "สถานี",
+        "en": "station"
+      },
+      {
+        "th": "หมอน",
+        "en": "pillow"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แอบนอน",
+        "en": "sneak"
+      },
+      {
+        "th": "ฟรี",
+        "en": "free"
+      },
+      {
+        "th": "ลาออก",
+        "en": "quit"
+      },
+      {
+        "th": "ขี้เกียจ",
+        "en": "lazy"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "for-him": {
+      "th": "อ่านให้จบบรรทัดล่าง แล้วเอาไปให้คนที่ควรได้อ่าน",
+      "en": "Read to the last line, and give it to whoever it was written for"
+    },
+    "late": {
+      "th": "ของในกระเป๋าใต้เตียง มีอีกครึ่งหนึ่งอยู่กับใครบางคน",
+      "en": "What is in the case under the bed has another half, and somebody carries it"
+    },
+    "five-stars": {
+      "th": "ทำให้เรื่องคืนนี้น่าเล่าที่สุด",
+      "en": "Make tonight a tale people want to retell"
+    },
+    "your-name": {
+      "th": "ทำให้ลุงไว้ใจ แม้ยังไม่รู้ความจริงทั้งหมด",
+      "en": "Win his trust, even without the whole truth"
+    },
+    "fine": {
+      "th": "โกหกลุงไปเรื่อยๆ",
+      "en": "Keep lying to the conductor"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-dorm-ghost-roll-call",
+    "line": {
+      "th": "ลุงประเสริฐฝากสมุดเล่มหนึ่งไปส่งที่หอพักเก่า หน้าปกเขียนว่า \"เช็กชื่อ\"",
+      "en": "Uncle Prasert asks you to take a book to an old dormitory. On the cover: “Roll Call”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-golf",
+      "ask": {
+        "th": "เพื่อน พรุ่งนี้ขึ้นรถไฟแล้ว แม่แกถามว่าไปทำอะไรที่เชียงใหม่ ให้ตอบว่าไร",
+        "en": "We take the train tomorrow. Your mum asks why Chiang Mai. What do I say?"
+      },
+      "ideas": [
+        {
+          "th": "ไปรับลมหนาวมาฝาก",
+          "en": "to bring her some cold air"
+        },
+        {
+          "th": "ไปทวงร่มที่ลืมไว้ปีก่อน",
+          "en": "to get back last year's umbrella"
+        },
+        {
+          "th": "ไปดูงานเรื่องข้าวซอย",
+          "en": "a study trip on noodles"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

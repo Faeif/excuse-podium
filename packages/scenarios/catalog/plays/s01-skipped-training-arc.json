@@ -1,0 +1,2983 @@
+{
+  "title": {
+    "th": "ภาคฝึกวิชาสิบปีที่ไม่เคยไปฝึก",
+    "en": "The Ten-Year Training Arc I Never Attended"
+  },
+  "tagline": {
+    "th": "พรุ่งนี้ศึกสุดท้าย ท่าไม้ตายของคุณคือลาเต้อาร์ต",
+    "en": "The last battle is tomorrow. Your secret move is latte art"
+  },
+  "synopsis": {
+    "th": "อาจารย์ส่งคุณขึ้นเขาไปฝึกวิชาสิบปี คุณแวะกินกาแฟระหว่างทาง แล้วก็ได้งาน พรุ่งนี้จอมมารมา วันนี้อาจารย์มาตรวจการบ้าน",
+    "en": "Your master sent you up a mountain to train for ten years. You stopped for a coffee on the way, and got a job. The demon comes tomorrow. Your master has come today, to see your homework."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "master-mek",
+      "name": {
+        "th": "อาจารย์เมฆ",
+        "en": "Master Mek"
+      },
+      "portrait": "character.charm-uncle",
+      "about": {
+        "th": "ปรมาจารย์สำนักหมอก พูดเป็นคำคม หลับตาฟังลมก่อนตอบทุกครั้ง",
+        "en": "Grand master of the School of Mist. Speaks in proverbs, and shuts his eyes to listen to the wind before he answers"
+      },
+      "secret": {
+        "th": "หลับตาเพราะกำลังคิดไม่ออก",
+        "en": "He shuts his eyes when he can’t think of anything"
+      }
+    },
+    {
+      "id": "cafe-owner-fah",
+      "name": {
+        "th": "ป้าฟ้า",
+        "en": "Auntie Fah"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "เจ้าของคาเฟ่บนเขา เรียกทุกคนว่าลูก รวมทั้งคนที่แก่กว่า",
+        "en": "Owns the café on the mountain. Calls everybody sweetheart, including people older than she is"
+      },
+      "secret": {
+        "th": "เป็นคนแต่งตำนานเรื่องแรกของเขาลูกนี้ ตอนอายุสิบเก้า",
+        "en": "She made up this mountain’s first legend, at nineteen"
+      }
+    },
+    {
+      "id": "mage-rin",
+      "name": {
+        "th": "ริน จอมเวท",
+        "en": "Rin the Mage"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "เก็บสถิติทุกอย่างของทีมลงสมุดเวท อ่านออกเสียงเรียบๆ แม้แต่ข่าวร้าย",
+        "en": "Keeps figures on everything the party does, and reads them out in a flat voice, bad news included"
+      },
+      "secret": {
+        "th": "รู้มาเก้าปีแล้วว่าคุณอยู่ที่คาเฟ่ เพราะเธอเป็นลูกค้าประจำ",
+        "en": "Has known for nine years that you work at the café. She is a regular"
+      }
+    },
+    {
+      "id": "demon-dusk",
+      "name": {
+        "th": "จอมมารสนธยา",
+        "en": "The Demon of Dusk"
+      },
+      "portrait": "character.gen-9b46d0",
+      "about": {
+        "th": "มาทุกสิบปี พร้อมทหารหนึ่งพัน ไม่เคยเผาอะไรเลยสักหลัง",
+        "en": "Comes every ten years with a thousand soldiers, and has never burned down a single house"
+      },
+      "secret": {
+        "th": "ไม่เคยมีใครให้อะไรเธอ โดยไม่ขอชีวิตแลก นอกจากครั้งเดียว",
+        "en": "Nobody has ever given her anything without asking for their life in return. Except once"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "nerve",
+      "label": {
+        "th": "อาจารย์กล้าพูดความจริง",
+        "en": "The master finds his nerve"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้อาจารย์ไม่ต้องเป็นตำนาน",
+        "en": "Rises when he needn’t be a legend in front of you"
+      }
+    },
+    {
+      "id": "craft",
+      "label": {
+        "th": "วิชาที่คุณมีจริง",
+        "en": "What you can really do"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "skill",
+      "about": {
+        "th": "ขึ้นเมื่อใช้วิชากาแฟแบบไม่อาย",
+        "en": "Rises when you use your coffee skills without shame"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrive",
+      "name": {
+        "th": "คาเฟ่ยอดเขา",
+        "en": "The café on the mountain"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หมอกลงจัด ประตูคาเฟ่เปิด ชายแก่ก้าวเข้ามา ผ้าคลุมปลิวทั้งที่ไม่มีลม",
+            "en": "Thick mist. The café door opens. An old man walks in, his cloak streaming, though there is no wind."
+          },
+          "stage": {
+            "mood": "fog",
+            "music": "epic",
+            "cut": "doors",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "ms": 5400,
+            "card": {
+              "th": "หนึ่งวันก่อนศึกสุดท้าย",
+              "en": "One day before the last battle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอก... ไม่เคยโกหกภูเขา",
+            "en": "Mist... does not lie to the mountain."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในมือมีเหยือกนม) ...รับอะไรดี— อาจารย์!",
+            "en": "(holding a jug of milk) ...What can I get y— MASTER!"
+          },
+          "who": "you",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "voice": {
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตา) สิบปี... ศิษย์ข้าเปลี่ยนไป แขนขวาใหญ่กว่าแขนซ้ายสองเท่า",
+            "en": "(shuts his eyes) Ten years... My pupil has changed. The right arm is twice the size of the left."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5600,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นคือแขนที่ใช้กดกาแฟ วันละสองร้อยแก้ว",
+            "en": "That is the arm you press coffee with. Two hundred cups a day."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "shots": ["hand"],
+            "ms": 3800
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้รุ่งสาง จอมมารจะมา วันนี้ข้ามาตรวจผลการฝึก สี่บทเรียน",
+            "en": "The demon comes at dawn. Today I have come to see what you have learned. Four lessons."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "music": "epic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณใส่ผ้ากันเปื้อนอยู่ บนผ้าปักว่า \"พนักงานดีเด่น\"",
+          "en": "You are wearing an apron. On it is embroidered: “Employee of the Month”."
+        },
+        "options": [
+          {
+            "id": "armour",
+            "label": {
+              "th": "นี่คือเกราะ ...กันของร้อน",
+              "en": "This is armour. ...Against hot things"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "(ลูบผ้า) บาง... แต่ไม่มีรอยไหม้แม้แต่จุดเดียว ...ศิษย์ข้าหลบเก่ง",
+                "en": "(feels the cloth) Thin... and not one burn. ...My pupil dodges well."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "undercover",
+            "label": {
+              "th": "แฝงตัวอยู่ ไม่ให้จอมมารรู้",
+              "en": "I’m undercover. So the demon won’t know"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "สิบปี... โดยไม่มีใครสงสัย (พยักหน้าช้าๆ) ข้ายังไม่สงสัยเลย",
+                "en": "For ten years... and nobody suspected. (nods slowly) Not even I."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "drink-first",
+            "label": {
+              "th": "เดินขึ้นมาตั้งไกล ดื่มอะไรก่อนไหม",
+              "en": "It’s a long way up. Something to drink first?"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "จอมยุทธ์ไม่ดื่มกาแฟ ...(จมูกขยับ) ...เมล็ดใหม่หรือ",
+                "en": "A warrior does not drink coffee. ...(his nose twitches) ...Are those new beans?"
+              },
+              "who": "master-mek",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "master-mek",
+          "believed": {
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "(หลับตานานมาก) ...ลมเห็นด้วยกับเจ้า",
+                "en": "(shuts his eyes for a very long time) ...The wind agrees with you."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 1
+            }
+          },
+          "doubted": {
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "หมอกไม่เชื่อ ...แต่หมอกมีเวลา",
+                "en": "The mist doubts you. ...But the mist has time."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "odd-cup",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "ถ้วยบนชั้นสูงสุด",
+            "en": "The cup on the top shelf"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "แตกแล้วต่อด้วยยางไม้ ก้นถ้วยเขียนวันที่ไว้ สี่สิบปีก่อน กับคำว่า \"พนักงานฝึกงาน วันเดียว\"",
+            "en": "It has been broken, and mended with tree gum. On the bottom is a date forty years ago, and: “Trainee, one day”"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "name": {
+        "th": "บทเรียนที่หนึ่ง ฟัง",
+        "en": "Lesson One: Listen"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผูกผ้าปิดตาให้คุณ) จงบอกข้า ว่าภัยอยู่ตรงไหน",
+            "en": "(ties a cloth over your eyes) Tell me where the danger is."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "card": {
+              "th": "บทที่ 1 ฟัง",
+              "en": "1. Listen"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มืดสนิท มีเสียงฟู่เบาๆ ทางขวา ต่ำลง ต่ำลง แล้วเริ่มแหลม",
+            "en": "Darkness. On your right there is a soft hiss. It goes lower, and lower, and then begins to rise."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bubbles"
+              },
+              {
+                "id": "static",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "effects": [],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ขวามือ หกสิบห้าองศา อีกสองวินาทีจะสาย!",
+            "en": "On the right! Sixty-five degrees! Two seconds and it’s too late!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณคว้าเหยือกนมออกจากหัวไอน้ำ โดยไม่ลืมตา ไม่หกสักหยด",
+            "en": "You snatch the milk away from the steam without opening your eyes. Not a drop is spilt."
+          },
+          "stage": {
+            "mood": "fog",
+            "cut": "white",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "magic"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "...หกสิบห้าองศา (มองรอบตัวหาศัตรู) ...ข้าไม่ได้ยินอะไรเลย",
+            "en": "...Sixty-five degrees. (looks round for the enemy) ...I didn’t hear a thing."
+          },
+          "who": "master-mek",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกเอ๊ย โต๊ะสามขอนมเพิ่ม",
+            "en": "Sweetheart, table three wants more milk."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cafe-owner-fah",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์ถามว่า \"โต๊ะสาม\" คือรหัสลับหรือไม่",
+          "en": "Your master asks whether “table three” is a code."
+        },
+        "options": [
+          {
+            "id": "code-yes",
+            "label": {
+              "th": "รหัส แปลว่าศัตรูหิว",
+              "en": "It is. It means the enemy is thirsty"
+            },
+            "next": "graph",
+            "reply": {
+              "say": {
+                "th": "ลึกซึ้ง... (จดลงฝ่ามือ)",
+                "en": "Profound... (writes it on his palm)"
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "teach-listen",
+            "label": {
+              "th": "อาจารย์ลองฟังดูสิ นมมันจะร้องก่อนไหม้",
+              "en": "You try, Master. Milk cries out before it burns"
+            },
+            "next": "graph",
+            "reply": {
+              "say": {
+                "th": "(เอียงหู) ...มันร้อง... จริงด้วย ...ทำไมไม่มีใครเคยบอกข้า",
+                "en": "(leans in) ...It cries... So it does. ...Why did nobody ever tell me?"
+              },
+              "who": "master-mek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "craft": 2,
+              "nerve": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "did-hear",
+            "label": {
+              "th": "อาจารย์ก็ได้ยินใช่ไหม ตำนานว่าหูทิพย์",
+              "en": "You heard it too, didn’t you? The legends say you have magic ears"
+            },
+            "next": "graph",
+            "reply": {
+              "say": {
+                "th": "(หลับตา) ...ลมวันนี้... พูดไม่ชัด",
+                "en": "(shuts his eyes) ...The wind... is mumbling today."
+              },
+              "who": "master-mek",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": -1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graph",
+      "name": {
+        "th": "สมุดเวทของริน",
+        "en": "Rin’s spellbook"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "รายงานผลฝึกสิบปี พลังโจมตี เพิ่มขึ้นสองหน่วย",
+            "en": "Ten-year progress report. Attack power: up by two."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mage-rin",
+                "spot": "right"
+              },
+              {
+                "who": "master-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "ริน มาถึงพร้อมกราฟ",
+              "en": "Rin arrives, with graphs"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สอง... ร้อย?",
+            "en": "Two... hundred?"
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สอง ...ทักษะตีฟองนม เพิ่มขึ้นเก้าร้อย เส้นกราฟทะลุหน้ากระดาษไปหน้าถัดไป",
+            "en": "Two. ...Milk frothing: up by nine hundred. The line goes off the top of the page and on to the next."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ริน!",
+            "en": "RIN!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อมูลไม่มีความรู้สึก ...ขอเหมือนเดิม หวานน้อย",
+            "en": "Data has no feelings. ...The usual, please. Not too sweet."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองกราฟ มองคุณ มองกราฟ) ...บทเรียนต่อไป... ต้องไปนอกสถานที่",
+            "en": "(looks at the graph, at you, at the graph) ...The next lesson... will be outdoors."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์ถามว่าทุกเช้าคุณฝึกที่ไหน มีสองที่บนแผนที่ที่เขาวาดให้เมื่อสิบปีก่อน",
+          "en": "He asks where you train in the mornings. There are two places on the map he drew you ten years ago."
+        },
+        "options": [
+          {
+            "id": "to-falls",
+            "label": {
+              "th": "น้ำตก ...ตรงนั้นแหละ น่าจะ",
+              "en": "The waterfall. ...It’s over there. I should think"
+            },
+            "next": "falls",
+            "reply": {
+              "say": {
+                "th": "น้ำตก (หน้าซีดลงนิดหนึ่ง) ...ดี ...เย็นดี",
+                "en": "The waterfall. (goes a little pale) ...Good. ...Nice and cold."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-hut",
+            "label": {
+              "th": "กระท่อมฝึกวิชา ไปทุกวัน ...ไปเอาของ",
+              "en": "The training hut. I’m there every day. ...Fetching things"
+            },
+            "next": "hut",
+            "reply": {
+              "say": {
+                "th": "บันทึก: ข้อความนี้ เป็นจริงในทางเทคนิค",
+                "en": "Noted: that statement is technically true."
+              },
+              "who": "mage-rin",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "nine-years",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "บัตรสะสมแต้มของริน",
+            "en": "Rin’s loyalty card"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ซื้อสิบแก้วแถมหนึ่ง ใบที่สองร้อยสามสิบ ใบแรกลงวันที่ไว้ เก้าปีก่อน เธอรู้มาตลอด",
+            "en": "Buy ten, get one free. This is card number two hundred and thirty. The first is dated nine years ago. She has known all along"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "falls",
+      "name": {
+        "th": "บทเรียนที่สอง ทน",
+        "en": "Lesson Two: Endure"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "น้ำตกเย็นจัด เสียงดังเหมือนฟ้าถล่ม คุณอยู่บนเขานี้มาสิบปี เพิ่งเคยเห็นมันวันนี้",
+            "en": "The waterfall is ice-cold and sounds like the end of the world. You have lived on this mountain for ten years. This is the first time you have seen it."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "fog",
+            "music": "epic",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "strong"
+              }
+            ],
+            "ms": 6000,
+            "card": {
+              "th": "บทที่ 2 ทน",
+              "en": "2. Endure"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยืนใต้น้ำ จนกว่าน้ำจะอบอุ่น",
+            "en": "Stand beneath it until the water feels warm."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หนึ่งวินาที) หนาววววว!",
+            "en": "(one second later) COOOOLD!"
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ข้าก็พูดแบบนั้น",
+            "en": "...That is what I said."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนไหน",
+            "en": "When?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตา) ...ลมแรง ไม่ได้ยินคำถาม",
+            "en": "(shuts his eyes) ...Such a wind. I didn’t catch the question."
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใต้ตะไคร่บนหินริมน้ำ มีรอยสลักเก่าๆ อาจารย์ขยับมายืนบัง",
+          "en": "There is some old carving under the moss on the rock. He moves to stand in front of it."
+        },
+        "options": [
+          {
+            "id": "warm-hands",
+            "label": {
+              "th": "(เอามือที่จับแก้วร้อนมาสิบปี จับมืออาจารย์)",
+              "en": "(Take his hand in yours, which have held hot cups for ten years)"
+            },
+            "next": "fah",
+            "reply": {
+              "say": {
+                "th": "...มือเจ้าอุ่น ...น้ำตกทำแบบนี้ไม่ได้",
+                "en": "...Your hands are warm. ...No waterfall can do that."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2,
+              "craft": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "read-stone",
+            "label": {
+              "th": "อาจารย์ ช่วยขยับซ้ายหน่อย",
+              "en": "Master, would you move to the left a little?"
+            },
+            "next": "fah",
+            "reply": {
+              "say": {
+                "th": "ซ้าย... มีงู",
+                "en": "On the left... there is a snake."
+              },
+              "who": "master-mek",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "lesson-tea",
+            "label": {
+              "th": "ต้มน้ำก่อนไหม แล้วค่อยยืน",
+              "en": "Why not boil it first? Then stand in it"
+            },
+            "next": "fah",
+            "reply": {
+              "say": {
+                "th": "...เหตุใดสำนักเราไม่เคยคิดข้อนี้ ห้าร้อยปี",
+                "en": "...Five hundred years, and nobody in our school ever thought of that."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stone",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "รอยสลักใต้ตะไคร่",
+            "en": "The carving under the moss"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลูบออกมาเป็นตัวหนังสือ \"เมฆ ฝึกวันที่ 1 หนาว\" ไม่มีวันที่ 2",
+            "en": "You can feel the letters. “Mek. Day 1. Cold.” There is no Day 2"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "hut",
+      "name": {
+        "th": "บทเรียนที่สอง ทน",
+        "en": "Lesson Two: Endure"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูกระท่อมฝึกวิชาฝืดมาก ข้างในมีกระสอบกาแฟซ้อนถึงเพดาน หุ่นไม้ซ้อมมวยใส่ผ้ากันเปื้อนอยู่",
+            "en": "The door of the training hut sticks. Inside, sacks of coffee are stacked to the ceiling. The wooden sparring dummy is wearing an apron."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "ms": 6000,
+            "card": {
+              "th": "บทที่ 2 ทน",
+              "en": "2. Endure"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระสอบพวกนี้...",
+            "en": "These sacks..."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกสิบโล แบกขึ้นเขาอาทิตย์ละสี่ใบ",
+            "en": "Sixty kilos. I carry four up the mountain every week."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลองยก ไม่ขยับ ลองใหม่ ไม่ขยับ) ...หนักพอใช้",
+            "en": "(tries to lift one; nothing happens; tries again) ...Adequate."
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "groan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนเตียงไม้ พลาสติกหุ้มที่นอนยังไม่ได้แกะ มีฝุ่นหนาหนึ่งนิ้ว ข้างหมอนมีสมุดฝึกวิชาเล่มเก่า ไม่ใช่ของคุณ",
+            "en": "The mattress is still in its plastic, under an inch of dust. By the pillow is an old training diary. It isn’t yours."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "mystery",
+            "ms": 6000
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์เห็นสมุดเล่มนั้นแล้ว เขาพยายามจะนั่งทับมัน",
+          "en": "He has seen the diary. He is trying to sit on it."
+        },
+        "options": [
+          {
+            "id": "dummy-name",
+            "label": {
+              "th": "หุ่นตัวนี้ชื่อสมชาย กะเช้า",
+              "en": "The dummy’s name is Somchai. He does mornings"
+            },
+            "next": "fah",
+            "reply": {
+              "say": {
+                "th": "(โค้งให้หุ่น) ...ยินดีที่ได้รู้จัก",
+                "en": "(bows to the dummy) ...A pleasure."
+              },
+              "who": "master-mek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "craft": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "share-load",
+            "label": {
+              "th": "(ยกกระสอบอีกข้างให้) ยกด้วยกันก็ไหว",
+              "en": "(Take the other end of the sack) It goes up if there are two"
+            },
+            "next": "fah",
+            "reply": {
+              "say": {
+                "th": "...ข้าสอนศิษย์มาสี่สิบปี ว่าต้องยกคนเดียว",
+                "en": "...For forty years I have taught my pupils to lift alone."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "whose-diary",
+            "label": {
+              "th": "สมุดนั่นของใคร",
+              "en": "Whose diary is that?"
+            },
+            "next": "fah",
+            "reply": {
+              "say": {
+                "th": "(นั่งทับสำเร็จ) สมุดอะไร",
+                "en": "(manages to sit on it) What diary?"
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sat-on-diary",
+          "asset": "prop.diary",
+          "name": {
+            "th": "สมุดใต้อาจารย์",
+            "en": "The diary he sat on"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"เมฆ ฝึกวันที่ 1 หนาว\" หน้าถัดไปเป็นใบเสร็จคาเฟ่ หน้าถัดไปก็ใบเสร็จ จนหมดเล่ม",
+            "en": "“Mek. Day 1. Cold.” The next page is a receipt from the café. So is the next one. So are all the others"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "fah",
+      "name": {
+        "th": "พนักงานดีเด่น",
+        "en": "Employee of the Month"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "กลับมาแล้วเหรอลูก! มาๆ ป้าจะอวดของดีให้แขกดู!",
+            "en": "You’re back, sweetheart! Come here, let me show your visitor something!"
+          },
+          "who": "cafe-owner-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "cafe-owner-fah",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผนังหลังเคาน์เตอร์มีกรอบรูปหนึ่งร้อยยี่สิบกรอบ ทุกกรอบเป็นหน้าคุณ เดือนละกรอบ สิบปีเต็ม",
+            "en": "On the wall behind the counter are a hundred and twenty frames. All of them are you: one a month, for ten years."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เคยลาสักวัน! เด็กคนนี้ไม่ได้ไปไหนเลยค่ะ อยู่กับป้าทั้งสิบปี!",
+            "en": "Never took a day off! This one hasn’t been anywhere, you know. Ten years, right here with me!"
+          },
+          "who": "cafe-owner-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบ รินหยุดจด หยดกาแฟหยดหนึ่งตกลงในถ้วย ดังมาก",
+            "en": "Silence. Rin stops writing. One drop of coffee falls into a cup. It is very loud."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ได้หลับตา) ...ทั้งสิบปีเลยหรือ",
+            "en": "(his eyes are open) ...All ten years?"
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์ถามคุณ ไม่ใช่ถามลม นี่เป็นครั้งแรก",
+          "en": "He is asking you, not the wind. It’s the first time."
+        },
+        "options": [
+          {
+            "id": "own-up",
+            "label": {
+              "th": "ทั้งสิบปี ...แวะกินกาแฟแก้วเดียว แล้วก็ไม่ได้ไปต่อ",
+              "en": "All ten. ...I stopped for one coffee, and never went on"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "(ไหล่ตกลง ช้าๆ เหมือนวางอะไรหนักๆ) ...ดี ...ดีแล้ว",
+                "en": "(his shoulders come down, slowly, as if he had put something down) ...Good. ...That’s good."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ten-lessons",
+            "label": {
+              "th": "ฝึกอยู่ทุกวัน แค่ไม่ได้ฝึกที่อาจารย์สั่ง",
+              "en": "I trained every day. Just not in what you told me to"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "กราฟนั่น... เก้าร้อย... (มองมือตัวเอง) ...มากกว่าข้าแปดร้อยเก้าสิบเก้า",
+                "en": "That graph... nine hundred... (looks at his own hands) ...That’s eight hundred and ninety-nine more than me."
+              },
+              "who": "master-mek",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "craft": 2,
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-path",
+            "label": {
+              "th": "ก็ทางขึ้นเขามันผ่านหน้าร้านพอดี",
+              "en": "Well, the path goes right past the door"
+            },
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "ผ่านร้านป้าทุกทางแหละลูก เขาลูกนี้มีทางเดียว ...เมฆก็รู้",
+                "en": "Every path does, sweetheart. There’s only the one. ...Mek knows that."
+              },
+              "who": "cafe-owner-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "master-mek",
+          "believed": {
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "...ข้าขอลาเต้หนึ่งแก้ว",
+                "en": "...I should like a latte."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "letter",
+            "reply": {
+              "say": {
+                "th": "บันทึก: อาจารย์หายใจออก เป็นครั้งแรกในรอบสี่ชั่วโมง",
+                "en": "Noted: the Master has breathed out, for the first time in four hours."
+              },
+              "who": "mage-rin",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "frame-zero",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "กรอบที่หนึ่งร้อยยี่สิบเอ็ด",
+            "en": "Frame one hundred and twenty-one"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "แขวนอยู่หลังประตู เก่ากว่ากรอบอื่นมาก หนุ่มผมดำใส่ผ้ากันเปื้อนกลับด้าน ป้าฟ้าตอนสาวๆ หัวเราะอยู่ข้างๆ",
+            "en": "It hangs behind the door, and is far older than the rest. A black-haired young man wears his apron inside out. Beside him a very young Fah is laughing"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "name": {
+        "th": "สาสน์ท้ารบ",
+        "en": "The challenge"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "อีกาบินชนกระจก คาบซองสีม่วงมา ประทับตราจอมมาร",
+            "en": "A crow flies into the window. In its beak is a violet envelope with the demon’s seal."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "\"รุ่งสาง สถานที่เดิม เวลาเดิม ...โต๊ะริมหน้าต่าง ถ้าว่าง\"",
+            "en": "“Dawn. The same place, the same hour. ...The table by the window, if it’s free.”"
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mage-rin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...โต๊ะริมหน้าต่าง?",
+            "en": "...The table by the window?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เทียบสาสน์สี่ฉบับ ทุกสิบปี ข้อความเหมือนกันหมด ไม่มีใครเคยอ่านถึงบรรทัดสุดท้าย เพราะหนีก่อน",
+            "en": "I’ve compared all four challenges. One every ten years, word for word the same. Nobody ever read to the last line. They’d run away by then."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "ms": 7000,
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็ดถ้วยใบเดิมซ้ำ ไม่มองใคร) ...เมฆเขาไปไหนแล้วล่ะลูก",
+            "en": "(wiping the same cup again and again; not looking at anyone) ...Where’s Mek got to, sweetheart?"
+          },
+          "who": "cafe-owner-fah",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "cafe-owner-fah",
+                "spot": "left"
+              },
+              {
+                "who": "master-mek",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เก้าอี้ของอาจารย์ว่าง ประตูหลังร้านแง้มอยู่ ลาเต้ยังอุ่น",
+          "en": "Your master’s chair is empty. The back door is ajar. His latte is still warm."
+        },
+        "options": [
+          {
+            "id": "follow-him",
+            "label": {
+              "th": "(คว้าตะเกียง ตามออกไป)",
+              "en": "(Take the lantern and go after him)"
+            },
+            "next": "path",
+            "reply": {
+              "say": {
+                "th": "เอาผ้าห่มไปด้วยลูก ...เขาขี้หนาว",
+                "en": "Take a blanket, sweetheart. ...He feels the cold."
+              },
+              "who": "cafe-owner-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stay-pour",
+            "label": {
+              "th": "ปล่อยให้เขาคิดก่อน คืนนี้ขอฝึกจริงๆ สักที",
+              "en": "Let him think. Tonight I’m going to train, for once"
+            },
+            "next": "practice",
+            "reply": {
+              "say": {
+                "th": "กางกราฟหน้าใหม่ให้แล้ว",
+                "en": "I’ve ruled you a new page."
+              },
+              "who": "mage-rin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "craft": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "seal",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองจากจอมมาร",
+            "en": "The demon’s envelope"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กระดาษหอมกลิ่นกาแฟเก่าๆ มุมซองมีรอยก้นแก้วเป็นวง จางมาก เหมือนกระดาษแผ่นนี้เคยใช้รองถ้วย",
+            "en": "The paper smells of old coffee. In one corner is a very faint ring, as if a cup had once stood on it"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "name": {
+        "th": "ทางลงเขาทางเดียว",
+        "en": "The only way down"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "อาจารย์นั่งอยู่ข้างทาง มีห่อผ้าบนหลัง เขาเดินมาได้แค่สองร้อยก้าว",
+            "en": "Your master is sitting by the path, his bundle on his back. He got two hundred steps."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "crickets"
+              }
+            ],
+            "shots": ["pan"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าจะไปดู... ลม",
+            "en": "I was going to look at... the wind."
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ห่มผ้าให้) ลมอยู่ข้างหลังนะ",
+            "en": "(puts the blanket round him) It’s behind you."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สี่สิบปีก่อน ข้ายืนต่อหน้านาง ดาบก็ไม่ได้ชัก วิชาก็ไม่ได้ใช้ ข้ากลัวจนมือสั่น แล้วข้าก็... ยัดของในมือใส่มือนาง แล้ววิ่ง",
+            "en": "Forty years ago I stood in front of her. I never drew my sword. I used no art. I was so afraid that my hands shook. And I... pushed what I was holding into her hands, and ran."
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 9000,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของอะไร",
+            "en": "What were you holding?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลาเต้ แก้วแรกในชีวิตที่ข้าทำเอง หัวใจมันเบี้ยว",
+            "en": "...A latte. The first I ever made. The heart was crooked."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไกลออกไปในหุบเขา มีคบไฟหนึ่งพันดวงกำลังเดินขึ้นมาเป็นแถว เป็นระเบียบมาก",
+          "en": "Far down in the valley a thousand torches are coming up the mountain. They keep a very tidy line."
+        },
+        "options": [
+          {
+            "id": "why-send",
+            "label": {
+              "th": "รู้อยู่แล้วใช่ไหม ว่าทางนี้ผ่านร้าน ตอนส่งศิษย์ขึ้นมา",
+              "en": "You knew the path went past the café, didn’t you? When you sent me up here"
+            },
+            "next": "cupboard",
+            "reply": {
+              "say": {
+                "th": "...ข้าหวังว่าเจ้าจะแวะ ...ข้าไม่อยากให้ใครพร้อมไปตาย",
+                "en": "...I hoped you would stop. ...I didn’t want anybody to be ready to die."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "run-too",
+            "label": {
+              "th": "งั้นหนีด้วยกันไหม",
+              "en": "Shall we both run, then?"
+            },
+            "next": "cupboard",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้น เดินสามก้าว หยุด) ...ลาเต้แก้วเมื่อกี้ ข้ายังดื่มไม่หมด",
+                "en": "(gets up, walks three steps, stops) ...I haven’t finished that latte."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fear-ok",
+            "label": {
+              "th": "กลัวแล้วไง มือสั่นก็ยังยื่นให้เขาได้นี่",
+              "en": "So you were scared. Your hands shook, and you still held it out to her"
+            },
+            "next": "cupboard",
+            "reply": {
+              "say": {
+                "th": "(มองมือตัวเองนานมาก) ...ไม่เคยมีใครเล่าเรื่องนี้แบบนั้น",
+                "en": "(looks at his hands for a long time) ...Nobody has ever told it that way."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "practice",
+      "name": {
+        "th": "ภาคฝึกวิชา ฉบับย่อ",
+        "en": "The training arc, abridged"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "แก้วที่หนึ่ง หัวใจ แก้วที่สอง หัวใจ แก้วที่สามสิบ มังกรสองหัว",
+            "en": "Cup one: a heart. Cup two: a heart. Cup thirty: a dragon with two heads."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mage-rin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "ฝึกจริง คืนเดียว",
+              "en": "Real training. One night"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชิมทุกแก้ว ตาค้าง) ป้า... ไม่ง่วง... เลยลูก",
+            "en": "(has tasted every one, and is staring) I’m not... sleepy... at ALL, sweetheart."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "stand": [
+              {
+                "who": "cafe-owner-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวยทุกแก้ว ...แต่ไม่มีแก้วไหน ที่ใครจะจำได้สี่สิบปี",
+            "en": "All of them beautiful. ...Not one that anybody would remember for forty years."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "music": "mystery",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ใครจำได้สี่สิบปี",
+            "en": "...Who’s remembered one for forty years?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยิบถ้วยแตกจากชั้นบนสุด วางลงเบาๆ) ใบนี้ มีคนเอามาคืน เช้าวันนั้น ล้างมาสะอาดเลย ...วางไว้หน้าประตู มีดอกไม้ป่าหนึ่งดอก",
+            "en": "(takes the mended cup from the top shelf, and sets it down gently) This one came back. That same morning, washed. ...It was on the step, with a wild flower in it."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 8000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถ้วยเปล่าอยู่ตรงหน้าคุณ นมในเหยือกเหลือแก้วเดียว",
+          "en": "The empty cup is in front of you. There’s milk for one more."
+        },
+        "options": [
+          {
+            "id": "who-returned",
+            "label": {
+              "th": "จอมมาร... ล้างแก้วมาคืนเหรอ",
+              "en": "The demon... washed it up and brought it back?"
+            },
+            "next": "cupboard",
+            "reply": {
+              "say": {
+                "th": "ป้าไม่ได้เห็นหรอกลูก ป้าอยู่ในตู้ กับเมฆ",
+                "en": "I didn’t see, sweetheart. I was in the cupboard. With Mek."
+              },
+              "who": "cafe-owner-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2,
+              "craft": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "left-hand",
+            "label": {
+              "th": "(ลองเทด้วยมือซ้าย ให้มันเบี้ยว)",
+              "en": "(Pour with the left hand, so that it comes out crooked)"
+            },
+            "next": "cupboard",
+            "reply": {
+              "say": {
+                "th": "บันทึก: แก้วที่สามสิบเอ็ด น่าเกลียดมาก ...ฉันชอบแก้วนี้",
+                "en": "Noted: cup thirty-one is very ugly. ...I like this one."
+              },
+              "who": "mage-rin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "craft": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sleep-now",
+            "label": {
+              "th": "นอนเถอะทุกคน พรุ่งนี้เปิดร้านเช้า",
+              "en": "Go to bed, all of you. We open early tomorrow"
+            },
+            "next": "cupboard",
+            "reply": {
+              "say": {
+                "th": "(ตาค้าง) นอน... นอนคืออะไรลูก",
+                "en": "(wide-eyed) Bed... What’s bed, sweetheart?"
+              },
+              "who": "cafe-owner-fah",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "craft": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cupboard",
+      "name": {
+        "th": "ตู้ใต้เคาน์เตอร์",
+        "en": "The cupboard under the counter"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสี่ ร้านมืด มีไฟดวงเดียวที่เคาน์เตอร์ ป้าฟ้านั่งบนพื้น หน้าตู้เก็บของใบเล็ก ประตูตู้เปิดอยู่",
+            "en": "Four in the morning. One lamp is lit, on the counter. Fah is sitting on the floor in front of a small cupboard. Its door is open."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "ms": 5600,
+            "card": {
+              "th": "ตีสี่",
+              "en": "Four in the morning"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าสิบเก้า เมฆยี่สิบ ตู้แค่นี้ อยู่กันสองคนสามวัน",
+            "en": "I was nineteen. Mek was twenty. Two of us, in this, for three days."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cafe-owner-fah",
+                "spot": "left"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ออกมา คนทั้งหมู่บ้านยืนอยู่หน้าร้าน ถามว่าเกิดอะไรขึ้น เมฆเขาพูดไม่ออก ...ป้าเลยพูดแทน",
+            "en": "When we came out, the whole village was standing there. What happened? they said. Mek couldn’t speak. ...So I did."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "ms": 6800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าบอกว่า \"เขายืนขวางนางไว้ สามวันสามคืน\" ...ลูกเอ๊ย ป้านึกว่าเรื่องจะอยู่แค่เช้าวันนั้น",
+            "en": "“He stood in her way,” I said. “Three days and three nights.” ...Oh, sweetheart. I thought it would last until lunch."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "ms": 7000,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อยู่ในตู้) ...ฟ้า ขยับหน่อย ขาชา",
+            "en": "(from inside the cupboard) ...Fah. Move over. My leg’s gone to sleep."
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "master-mek",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 30,
+                    "size": 84
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 6,
+                    "size": 96
+                  },
+                  {
+                    "at": 1,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าฟ้ามองคุณ คนเดียวบนเขานี้ที่ยังมีสิทธิ์โกรธ",
+          "en": "Fah looks at you. You’re the one person on this mountain with a right to be angry."
+        },
+        "options": [
+          {
+            "id": "good-lie",
+            "label": {
+              "th": "เรื่องนั้นช่วยเขาไว้นะ ป้า วันนั้น",
+              "en": "It saved him, Auntie. That day"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "วันนั้นใช่ ...ป้าลืมบอกเขา ว่าวันต่อมาเลิกได้แล้ว",
+                "en": "That day, yes. ...I forgot to tell him he could stop the day after."
+              },
+              "who": "cafe-owner-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ten-years-mine",
+            "label": {
+              "th": "แล้วสิบปีที่นอนไม่หลับ เพราะกลัววันนี้ ใครจะคืนให้",
+              "en": "And the ten years I couldn’t sleep, dreading today? Who gives me those back?"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(ออกจากตู้ ยืนตรง ก้มหัวให้คุณ ต่ำมาก) ...ข้าเอง ...ข้าขอโทษ",
+                "en": "(climbs out, stands up straight, and bows to you, very low) ...I do. ...I am sorry."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "squeeze-in",
+            "label": {
+              "th": "(มุดเข้าไปในตู้ด้วย) เขยิบหน่อย",
+              "en": "(Climb in as well) Budge up"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...สามคนอยู่ไม่ได้นาน ...แต่ก็อุ่นดี",
+                "en": "...It won’t hold three for long. ...It’s warm, though."
+              },
+              "who": "master-mek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 2,
+              "craft": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "รุ่งสาง สถานที่เดิม",
+        "en": "Dawn. The same place"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "หมอกแยกออก ทหารปีศาจหนึ่งพันนายยืนเข้าแถว เว้นระยะห่าง ไม่มีใครแซงคิว",
+            "en": "The mist parts. A thousand demon soldiers are standing in a queue, evenly spaced. Nobody pushes in."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "dawn",
+            "music": "epic",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "ms": 5600,
+            "card": {
+              "th": "ศึกสุดท้าย",
+              "en": "The Last Battle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้าแห่งขุนเขา! จงออกมา! สี่สิบปีที่ข้ารอ!",
+            "en": "Hero of the Mountain! COME FORTH! Forty years have I waited!"
+          },
+          "who": "demon-dusk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "demon-dusk",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["drop"],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนข้างหลังคุณ ใส่ผ้ากันเปื้อน กลับด้าน) ...ยินดีต้อนรับ ...กี่ที่",
+            "en": "(standing behind you in an apron, inside out) ...Welcome. ...For how many?"
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "back-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บันทึกสุดท้ายก่อนศึกเขียนว่า \"{lie}\" ...ฉันรู้ตั้งแต่ปีแรกแล้วล่ะ กลิ่นกาแฟมันติดเสื้อ",
+            "en": "The last entry before battle says \"{lie}\"... I have known since the first year. You smell of coffee."
+          },
+          "who": "mage-rin",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนึ่ง ...พันหนึ่ง",
+            "en": "...One. ...One thousand and one."
+          },
+          "who": "demon-dusk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นางเดินผ่านดาบ ผ่านโล่ ผ่านทุกคน ไปหยุดที่โต๊ะริมหน้าต่าง แล้วยืนรอให้มีคนบอกว่านั่งได้",
+            "en": "She walks past the swords, past the shields, past everybody, to the table by the window. There she stands, waiting to be told that she may sit."
+          },
+          "stage": {
+            "effects": [],
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 6400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จอมมารไม่ได้นั่ง ไม่ได้ชักดาบ นางมองมือคุณ",
+          "en": "The demon doesn’t sit, and doesn’t draw her sword. She is looking at your hands."
+        },
+        "options": [
+          {
+            "id": "please-sit",
+            "label": {
+              "th": "นั่งสิ โต๊ะนี้ว่างไว้ให้",
+              "en": "Do sit down. We kept it for you"
+            },
+            "next": "order",
+            "reply": {
+              "say": {
+                "th": "(นั่งลง หลังตรงมาก) ...ว่างไว้ให้ ...ข้าน่ะหรือ",
+                "en": "(sits, very straight) ...Kept it. ...For me?"
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "strike-pose",
+            "label": {
+              "th": "(ตั้งท่ากระบวนเหยือกนม) เข้ามาเลย!",
+              "en": "(Take up the stance of the Milk Jug) Come on, then!"
+            },
+            "next": "order",
+            "reply": {
+              "say": {
+                "th": "...ท่านั้น! (ลุกขึ้นยืนอีกที ตาเป็นประกาย) ท่าเดียวกับสี่สิบปีก่อน!",
+                "en": "...That stance! (on her feet again, eyes shining) The very same, forty years ago!"
+              },
+              "who": "demon-dusk",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "craft": 1,
+              "nerve": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-want",
+            "label": {
+              "th": "จริงๆ แล้ว อยากได้อะไร",
+              "en": "What is it you really want?"
+            },
+            "next": "order",
+            "reply": {
+              "say": {
+                "th": "...ไม่เคยมีใครถาม ทุกคนวิ่งก่อน",
+                "en": "...Nobody ever asked. They always ran."
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "demon-dusk",
+          "believed": {
+            "next": "order",
+            "reply": {
+              "say": {
+                "th": "เสียงเจ้าไม่สั่นเลย ...แปลก",
+                "en": "Your voice doesn’t shake. ...How odd."
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 2
+            }
+          },
+          "doubted": {
+            "next": "order",
+            "reply": {
+              "say": {
+                "th": "ข้าฟังไม่ออก ว่านั่นคือคำขู่ หรือคำทักทาย ...ข้าแยกไม่ออกมานานแล้ว",
+                "en": "I can’t tell if that was a threat or a greeting. ...I haven’t been able to for years."
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "order",
+      "name": {
+        "th": "สิ่งที่จอมมารสั่ง",
+        "en": "What the demon ordered"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้าขอ... แบบเดิม",
+            "en": "I would like... the same as last time."
+          },
+          "who": "demon-dusk",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "demon-dusk",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบเดิม คือแบบไหน",
+            "en": "What was it, last time?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันร้อน มันขมนิดหน่อย ข้างบนมีรูป... (วาดกลางอากาศ เบี้ยวไปข้างหนึ่ง) ข้าหาคนวาดได้หมดทั้งอาณาจักร สวยทุกคน ...ไม่มีใครวาดได้แบบนั้นเลย",
+            "en": "It was hot. It was a little bitter. There was a picture on it... (draws in the air; it leans to one side) I’ve had every artist in my realm try. They were all beautiful. ...Nobody could do it like that."
+          },
+          "who": "demon-dusk",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "ms": 9500,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชายคนนั้นยื่นให้ข้า แล้ววิ่งไป ไม่ขอชีวิต ไม่ขออะไรเลย ...เขาคงรีบ",
+            "en": "The man held it out to me, and ran. He didn’t beg for his life. He didn’t ask for anything. ...I expect he was in a hurry."
+          },
+          "who": "demon-dusk",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "ms": 7000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังคุณ มีเสียงถ้วยกระทบจานรองเบาๆ รัวๆ มืออาจารย์สั่น",
+            "en": "Behind you a cup is rattling very softly in its saucer. Your master’s hands are shaking."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทหารหนึ่งพันนายกลั้นหายใจ นมกำลังร้อน หกสิบสาม... หกสิบสี่...",
+          "en": "A thousand soldiers hold their breath. The milk is warming. Sixty-three... sixty-four..."
+        },
+        "options": [
+          {
+            "id": "perfect-pour",
+            "label": {
+              "th": "(เทเอง ให้สวยที่สุดในชีวิต)",
+              "en": "(Pour it yourself, the finest of your life)"
+            },
+            "next": "pour",
+            "reply": {
+              "say": {
+                "th": "งาม... (มองอยู่นาน) ...งามเหมือนทุกคน ขอบใจ",
+                "en": "Beautiful... (looks at it for a long time) ...As beautiful as all the others. Thank you."
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "craft": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "give-jug",
+            "label": {
+              "th": "(ยื่นเหยือกให้อาจารย์) แก้วนี้ของอาจารย์",
+              "en": "(Hold the jug out to your master) This one’s yours"
+            },
+            "next": "pour",
+            "reply": {
+              "say": {
+                "th": "มือข้าสั่น!",
+                "en": "My hands are shaking!"
+              },
+              "who": "master-mek",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-her",
+            "label": {
+              "th": "คนนั้นเขาไม่ได้รีบ เขากลัว",
+              "en": "He wasn’t in a hurry. He was frightened"
+            },
+            "next": "pour",
+            "reply": {
+              "say": {
+                "th": "...กลัว (วางมือลงบนโต๊ะ เบามาก) ...แต่เขายื่นให้ข้าก่อนนะ",
+                "en": "...Frightened. (lays her hands on the table, very gently) ...But he gave it to me first."
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pour",
+      "name": {
+        "th": "บทเรียนที่สี่",
+        "en": "Lesson Four"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "...ศิษย์ บทเรียนที่สี่ ข้าลืมบอก ว่ามันคืออะไร",
+            "en": "...Pupil. I never told you what Lesson Four was."
+          },
+          "who": "master-mek",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "stand": [
+              {
+                "who": "master-mek",
+                "spot": "left"
+              },
+              {
+                "who": "demon-dusk",
+                "spot": "right"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft"
+            },
+            "card": {
+              "th": "บทที่ 4",
+              "en": "4."
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืออะไร",
+            "en": "What was it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่รู้ ...ข้าเรียนมาแค่สาม แล้วก็วิ่ง",
+            "en": "I don’t know. ...I only had three. Then I ran."
+          },
+          "who": "master-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดตู้ใต้เคาน์เตอร์) ตู้ยังว่างนะเมฆ ...ถ้าจะเอา",
+            "en": "(opens the cupboard under the counter) The cupboard’s free, Mek. ...If you want it."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "cafe-owner-fah",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อาจารย์มองตู้ มองประตู แล้วเดินไปล้างมือ",
+            "en": "He looks at the cupboard. He looks at the door. Then he goes and washes his hands."
+          },
+          "stage": {
+            "effects": [],
+            "music": "lullaby",
+            "shots": ["hand"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถ้วยแตกใบเก่ารออยู่บนเคาน์เตอร์ ทุกคนรอว่าคุณจะว่ายังไง",
+          "en": "The mended cup is waiting on the counter. They are all waiting for you."
+        },
+        "options": [
+          {
+            "id": "hold-wrist",
+            "label": {
+              "th": "(จับข้อมืออาจารย์ไว้ ไม่ให้นิ่ง แค่ไม่ให้หนี)",
+              "en": "(Hold his wrist. Not to steady it. Only so that it won’t run away)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เท) ...เบี้ยว",
+                "en": "(pours) ...It’s crooked."
+              },
+              "who": "master-mek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["odd-cup"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "open-doors",
+            "label": {
+              "th": "ป้า เปิดประตูใหญ่เลย ข้างนอกมีอีกพันที่",
+              "en": "Auntie, open the big doors. There are a thousand more outside"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(พับแขนเสื้อ) ริน! ถือกระดาษจดออร์เดอร์!",
+                "en": "(rolls up her sleeves) Rin! Take the ORDERS!"
+              },
+              "who": "cafe-owner-fah",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "craft": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "decaf",
+            "label": {
+              "th": "แก้วนี้ไม่ใส่กาแฟ ใส่แค่นมอุ่น ...ได้นอนบ้างหรือยัง",
+              "en": "No coffee in this one. Just warm milk. ...Have you been sleeping?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...สี่สิบปี ข้ารอเช้าวันนี้อยู่ ...นอนไม่ค่อยหลับ",
+                "en": "...I’ve been waiting forty years for this morning. ...Not very well."
+              },
+              "who": "demon-dusk",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "craft": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "draw-sword",
+            "label": {
+              "th": "(วางเหยือก หยิบดาบของอาจารย์) ผู้กล้าต้องสู้",
+              "en": "(Put down the jug, and take your master’s sword) A hero has to fight"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...อ้อ (ลุกขึ้น ช้าๆ) ...นั่นสินะ",
+                "en": "...Oh. (rises, slowly) ...Yes. Of course."
+              },
+              "who": "demon-dusk",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": -4,
+              "craft": -4
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "master-mek",
+    "backdrop": "backdrop.misty-mountain-cafe"
+  },
+  "endings": [
+    {
+      "id": "crooked-heart",
+      "title": {
+        "th": "หัวใจเบี้ยว",
+        "en": "A Crooked Heart"
+      },
+      "text": {
+        "th": "หัวใจเอียงไปทางซ้าย หางแตกเป็นสองแฉก จอมมารมองมันอยู่จนฟองยุบ แล้วพูดว่า \"แบบเดิม\" ก่อนกลับนางล้างถ้วยเอง วางดอกไม้ป่าไว้หนึ่งดอก ปีต่อมาอาจารย์เมฆได้กรอบรูปบนผนังหนึ่งกรอบ ข้างใต้เขียนว่า \"พนักงานฝึกงาน วันที่ 2\"",
+        "en": "The heart leans to the left, and its tail is split in two. The demon looks at it until the foam has gone. “The same,” she says. Before she leaves she washes the cup herself, and puts a wild flower in it. The next year Master Mek gets a frame on the wall. Under it is written: “Trainee. Day 2.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "สิบปีหน้า... ข้ามาคนเดียวได้ไหม",
+            "en": "In ten years... may I come by myself?"
+          },
+          "who": "demon-dusk",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พรุ่งนี้ก็เปิด",
+            "en": "...We’re open tomorrow."
+          },
+          "who": "master-mek",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["hold-wrist"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "thousand-cups",
+      "title": {
+        "th": "พันหนึ่งที่",
+        "en": "One Thousand and One"
+      },
+      "text": {
+        "th": "หวานน้อยสามร้อย นมโอ๊ตสองร้อย ร้อนมากเพราะมาจากนรกเก้าสิบ แพ้ถั่วหนึ่ง แขนขวาของคุณใหญ่ขึ้นอีก อาจารย์เมฆยืนรับเงิน หลับตาฟังเสียงเหรียญก่อนทอนทุกครั้ง ทอนผิดทุกครั้ง ไม่มีใครกล้าทัก เขาเป็นตำนาน",
+        "en": "Three hundred not too sweet. Two hundred with oat milk. Ninety extra hot, being from hell. One nut allergy. Your right arm grows some more. Master Mek takes the money. He shuts his eyes and listens to the coins before he gives any change, and gets it wrong every time. Nobody dares to say so. He is a legend."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "บันทึก: ยอดขายวันนี้ ทะลุหน้ากระดาษ ทะลุสมุด ทะลุโต๊ะ",
+            "en": "Noted: today’s takings have gone off the page, out of the book and through the table."
+          },
+          "who": "mage-rin",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "cash"
+              },
+              {
+                "id": "cash",
+                "at": 0.5
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "craft",
+            "min": 8
+          }
+        ],
+        "picked": ["open-doors"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "long-sleep",
+      "title": {
+        "th": "หลับเสียที",
+        "en": "Asleep at Last"
+      },
+      "text": {
+        "th": "จอมมารหลับไปบนโต๊ะริมหน้าต่างก่อนนมหมดแก้ว ทหารหนึ่งพันนายถอดรองเท้าบูต เดินเขย่งลงเขา นางหลับอยู่สามวัน ป้าฟ้าเอาผ้าห่มมาคลุม ร้านเปิดตามปกติ ทุกคนกระซิบ นักประวัติศาสตร์บันทึกว่านี่คือสงครามที่เงียบที่สุดในโลก",
+        "en": "The demon falls asleep at the table by the window before the cup is empty. A thousand soldiers take off their boots, and tiptoe down the mountain. She sleeps for three days. Fah puts a blanket over her. The café stays open, and everybody whispers. Historians call it the quietest war there has ever been."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) รับอะไรดีลูก ...เบาๆ นะ จอมมารหลับอยู่",
+            "en": "(whispering) What can I get you, sweetheart? ...Quietly. The demon’s asleep."
+          },
+          "who": "cafe-owner-fah",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "lullaby",
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["decaf"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "statue",
+      "title": {
+        "th": "อนุสาวรีย์",
+        "en": "The Statue"
+      },
+      "text": {
+        "th": "นางไม่ได้ชักดาบ แค่เดินกลับลงเขา คุณชนะ เขาสร้างอนุสาวรีย์ให้ จับดาบผิดข้าง คาเฟ่ย้ายไปแล้ว เพราะทุกคนอยากดูสนามรบมากกว่า อีกสิบปีไม่มีใครขึ้นเขามาอีก ที่ฐานอนุสาวรีย์มีถ้วยเปล่าใบหนึ่ง ล้างสะอาด ไม่มีดอกไม้",
+        "en": "She doesn’t draw her sword. She walks back down the mountain. You have won. They put up a statue. It is holding the sword the wrong way round. The café has moved: people would rather see a battlefield. Ten years later nobody comes. At the foot of the statue stands an empty cup. It has been washed. There is no flower."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองอนุสาวรีย์) ...ศิษย์ข้า ...แขนขวาเล็กไปนะ",
+            "en": "(looking up at the statue) ...My pupil. ...They’ve made the right arm too small."
+          },
+          "who": "master-mek",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "fog",
+            "music": "sad",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["draw-sword"]
+      },
+      "backdrop": "backdrop.misty-pier"
+    },
+    {
+      "id": "regular",
+      "title": {
+        "th": "ลูกค้าประจำ",
+        "en": "A Regular"
+      },
+      "text": {
+        "th": "จอมมารดื่มจนหมดแก้ว รินยื่นบัตรสะสมแต้มให้ นางถามว่าต้องฆ่าใครไหมถึงจะได้แต้ม รินบอกว่าแค่ซื้อสิบแก้ว นางเงียบไปนาน แล้วเก็บบัตรไว้ในเกราะ ตรงที่ใกล้หัวใจที่สุด",
+        "en": "The demon drinks it to the last drop. Rin hands her a loyalty card. She asks whom she has to kill to get a stamp. Rin says it’s ten coffees. She is silent for a long time. Then she puts the card inside her armour, as close to the heart as it will go."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลืออีกเก้า",
+            "en": "Nine to go."
+          },
+          "who": "demon-dusk",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "playful",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.misty-mountain-cafe"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "นม",
+        "en": "milk"
+      },
+      {
+        "th": "ฟอง",
+        "en": "foam"
+      },
+      {
+        "th": "หัวใจ",
+        "en": "heart"
+      },
+      {
+        "th": "ลม",
+        "en": "wind"
+      },
+      {
+        "th": "ฝึก",
+        "en": "train"
+      },
+      {
+        "th": "แก้ว",
+        "en": "cup"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "โกหก",
+        "en": "lied"
+      },
+      {
+        "th": "ขี้เกียจ",
+        "en": "lazy"
+      },
+      {
+        "th": "แพ้",
+        "en": "lose"
+      },
+      {
+        "th": "หนี",
+        "en": "ran away"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "crooked-heart": {
+      "th": "ถ้วยบนชั้นสูงสุดกับซองสีม่วง เคยอยู่ด้วยกันมาก่อน",
+      "en": "The cup on the top shelf and the violet envelope have met before"
+    },
+    "thousand-cups": {
+      "th": "ข้างนอกยังมีคนยืนต่อคิวอยู่",
+      "en": "There are still people queueing outside"
+    },
+    "long-sleep": {
+      "th": "บางคนไม่ได้อยากรบ แค่ไม่ได้นอน",
+      "en": "Some people don’t want a war. They want some sleep"
+    },
+    "statue": {
+      "th": "ชนะแล้วได้อะไรกลับบ้าน",
+      "en": "What do you take home when you win?"
+    },
+    "regular": {
+      "th": "ไม่ว่าแก้วไหน ถ้ายื่นให้ เขาก็ดื่ม",
+      "en": "Whichever cup it is, if you hold it out she’ll drink it"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-rainy-cafe-anonymous-notes",
+    "line": {
+      "th": "รินเปิดสมุดหน้าใหม่ \"มีคาเฟ่อีกแห่งในเมือง ฝนตกทุกวัน มีคนทิ้งโน้ตไว้ใต้แก้ว ไม่ลงชื่อ\"",
+      "en": "Rin turns to a new page. “There’s another café, down in the city. It rains there every day. Somebody leaves notes under the cups, and never signs them.”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "mage-rin",
+      "ask": {
+        "th": "ลงสมุดเวทประจำวัน: วันนี้ฝึกอะไรไปบ้าง ขอรายละเอียดด้วย",
+        "en": "For today's entry in the book: what did you train? Details, please."
+      },
+      "ideas": [
+        {
+          "th": "นั่งสมาธิใต้น้ำตกอุ่นๆ",
+          "en": "meditation under a warm waterfall"
+        },
+        {
+          "th": "ฟันอากาศจนอากาศขอโทษ",
+          "en": "cut the air until it apologised"
+        },
+        {
+          "th": "วิ่งแข่งกับหมอก เสมอกัน",
+          "en": "raced the fog, a draw"
+        }
+      ],
+      "by": "letter"
+    }
+  ]
+}

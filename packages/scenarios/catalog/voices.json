@@ -1,0 +1,719 @@
+{
+  "narrator": "Sloane",
+  "tones": {
+    "calm": "[calm]",
+    "warm": "[warm]",
+    "happy": "[happy]",
+    "excited": "[excited]",
+    "playful": "[playful]",
+    "sarcastic": "[sarcastic]",
+    "deadpan": "[deadpan]",
+    "stern": "[stern]",
+    "serious": "[serious]",
+    "dramatic": "[dramatically]",
+    "flirty": "[flirty]",
+    "angry": "[angry]",
+    "annoyed": "[annoyed]",
+    "sad": "[sad]",
+    "nervous": "[nervous]",
+    "scared": "[fearful]",
+    "surprised": "[surprised]",
+    "curious": "[curious]",
+    "relieved": "[relieved]",
+    "whisper": "[whispering]",
+    "soft": "[softly]",
+    "loud": "[loudly]",
+    "shout": "[shouting]",
+    "mutter": "[muttering]",
+    "low": "[low voice]",
+    "shaky": "[trembling voice]",
+    "slow": "[slowly]",
+    "fast": "[quickly]",
+    "hesitant": "[hesitantly]"
+  },
+  "sounds": {
+    "laugh": "[laughs]",
+    "chuckle": "[chuckles]",
+    "giggle": "[giggles]",
+    "sigh": "[sighs]",
+    "gasp": "[gasps]",
+    "sob": "[sobs]",
+    "sniffle": "[sniffles]",
+    "groan": "[groans]",
+    "throat": "[clears throat]",
+    "cough": "[coughs]",
+    "yawn": "[yawns]"
+  },
+  "poses": {
+    "roast-laugh": [
+      {
+        "sound": "chuckle"
+      },
+      {
+        "tone": "playful"
+      },
+      {},
+      {
+        "tone": "warm"
+      },
+      {
+        "sound": "laugh"
+      },
+      {
+        "tone": "happy"
+      }
+    ],
+    "shocked-rage": [
+      {
+        "tone": "annoyed"
+      },
+      {
+        "sound": "gasp"
+      },
+      {
+        "tone": "stern"
+      },
+      {},
+      {
+        "tone": "angry"
+      },
+      {
+        "tone": "surprised"
+      }
+    ],
+    "facepalm-done": [
+      {
+        "sound": "sigh"
+      },
+      {
+        "tone": "deadpan"
+      },
+      {},
+      {
+        "tone": "annoyed"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "words": ["กระซิบ", "whisper"],
+      "tone": "whisper"
+    },
+    {
+      "words": ["ตะโกน", "ลั่น", "shout", "yell", "bellow"],
+      "tone": "shout"
+    },
+    {
+      "words": ["หัวเราะเขิน", "คิกคิก", "giggle"],
+      "sound": "giggle"
+    },
+    {
+      "words": ["หลุดขำ", "กลั้นขำ", "chuckle", "snicker"],
+      "sound": "chuckle"
+    },
+    {
+      "words": ["หัวเราะ", "laugh"],
+      "sound": "laugh"
+    },
+    {
+      "words": ["ถอนหายใจ", "sigh"],
+      "sound": "sigh"
+    },
+    {
+      "words": ["หาว", "yawn"],
+      "sound": "yawn"
+    },
+    {
+      "words": ["กระแอม", "clears throat", "clears his throat", "clears her throat"],
+      "sound": "throat"
+    },
+    {
+      "words": ["ไอค่อก", "cough"],
+      "sound": "cough"
+    },
+    {
+      "words": ["สะดุ้ง", "อ้าปากค้าง", "gasp"],
+      "sound": "gasp"
+    },
+    {
+      "words": ["สะอื้น", "ร้องไห้", "weeps", "weeping", "sobs", "sobbing"],
+      "sound": "sob"
+    },
+    {
+      "words": ["น้ำตาคลอ", "สูดจมูก", "sniff"],
+      "sound": "sniffle"
+    },
+    {
+      "words": ["เสียงสั่น", "เสียงแตก", "voice shak", "voice crack", "trembl"],
+      "tone": "shaky"
+    },
+    {
+      "words": ["เสียงเบา", "เสียงอ่อน", "เบาๆ", "softly", "quietly", "gently"],
+      "tone": "soft"
+    },
+    {
+      "words": ["พึมพำ", "บ่น", "mutter", "mumble"],
+      "tone": "mutter"
+    },
+    {
+      "words": ["เสียงทุ้ม", "เสียงต่ำ", "low voice"],
+      "tone": "low"
+    },
+    {
+      "words": ["ยิ้ม", "smil", "grins", "grinning"],
+      "tone": "warm"
+    },
+    {
+      "words": ["กัดฟัน", "จ้อง", "glare"],
+      "tone": "stern"
+    },
+    {
+      "words": ["ช้าๆ", "slowly"],
+      "tone": "slow"
+    },
+    {
+      "words": ["เงียบ", "หยุด", "เว้นวรรค", "นิ่ง", "silen", "pause", "quiet"],
+      "pause": true
+    }
+  ],
+  "places": [
+    {
+      "words": [
+        "วิทยุ",
+        "ผ่านวอ",
+        "อินเอียร์",
+        "อินเตอร์คอม",
+        "radio",
+        "in-ear",
+        "earpiece",
+        "intercom",
+        "walkie"
+      ],
+      "through": "radio"
+    },
+    {
+      "words": ["ปลายสาย", "ทางโทรศัพท์", "on the line", "over the phone"],
+      "through": "phone"
+    }
+  ],
+  "thinking": {
+    "th": ["หืม...", "อืม... เดี๋ยวนะ...", "ฮะ... เดี๋ยวๆ..."],
+    "en": ["Hmm...", "Um... hold on...", "Wait... what?"]
+  },
+  "portraits": {
+    "avatar.f1-creator": {
+      "voice": "Piper",
+      "accent": "american",
+      "gender": "female",
+      "speed": 1.06
+    },
+    "avatar.f2-cafe": {
+      "voice": "Linh",
+      "accent": "southeast_asian",
+      "enVoice": "Harper",
+      "gender": "female"
+    },
+    "avatar.f3-scholar": {
+      "voice": "Yuki",
+      "accent": "japanese",
+      "enVoice": "Emma",
+      "gender": "female"
+    },
+    "avatar.f4-chaotic": {
+      "voice": "Renata",
+      "accent": "latin_american",
+      "enVoice": "Ruby",
+      "gender": "female",
+      "speed": 1.06
+    },
+    "avatar.m1-eng": {
+      "voice": "Haruto",
+      "accent": "japanese",
+      "enVoice": "Nathan",
+      "gender": "male"
+    },
+    "avatar.m2-street": {
+      "voice": "Trevor",
+      "accent": "american",
+      "gender": "male"
+    },
+    "avatar.m3-sporty": {
+      "voice": "Owen",
+      "accent": "australian",
+      "gender": "male",
+      "speed": 1.06
+    },
+    "avatar.m4-biz": {
+      "voice": "Giulio",
+      "accent": "italian",
+      "enVoice": "Sebastian",
+      "gender": "male"
+    },
+    "avatar.u1-highschool": {
+      "voice": "Freddie",
+      "accent": "british",
+      "gender": "male",
+      "speed": 1.04
+    },
+    "avatar.u2-sleepy": {
+      "voice": "Sota",
+      "accent": "japanese",
+      "enVoice": "Emerson",
+      "gender": "male",
+      "manner": "slow",
+      "speed": 0.92
+    },
+    "avatar.x1-cat": {
+      "voice": "Poppy",
+      "accent": "british",
+      "gender": "female",
+      "speed": 1.08
+    },
+    "avatar.x2-bot": {
+      "voice": "Nanami",
+      "accent": "japanese",
+      "enVoice": "Iris",
+      "gender": "female",
+      "manner": "deadpan"
+    },
+    "cast.classroom-r301.ajarn-pae.neutral": {
+      "voice": "Adrian",
+      "accent": "american",
+      "gender": "male",
+      "speed": 0.96
+    },
+    "cast.classroom-r301.captain-joke.neutral": {
+      "voice": "Shane",
+      "accent": "american",
+      "gender": "male",
+      "speed": 1.1
+    },
+    "cast.classroom-r301.gossip-queen.neutral": {
+      "voice": "Reyna",
+      "accent": "southeast_asian",
+      "enVoice": "Kayla",
+      "gender": "female",
+      "speed": 1.08
+    },
+    "cast.dorm-night.jay.neutral": {
+      "voice": "Gilang",
+      "accent": "southeast_asian",
+      "enVoice": "Evan",
+      "gender": "male",
+      "speed": 1.02
+    },
+    "cast.dorm-night.somjeed.neutral": {
+      "voice": "Rina",
+      "accent": "japanese",
+      "enVoice": "Reese",
+      "gender": "female",
+      "speed": 1.1
+    },
+    "cast.dorm-night.ton.neutral": {
+      "voice": "Bryce",
+      "accent": "american",
+      "gender": "male",
+      "speed": 1.06
+    },
+    "cast.fantasy-throne.king.neutral": {
+      "voice": "Arthur",
+      "accent": "british",
+      "gender": "male",
+      "speed": 0.92
+    },
+    "cast.fantasy-throne.mage.neutral": {
+      "voice": "Freya",
+      "accent": "british",
+      "gender": "female"
+    },
+    "cast.fantasy-throne.pawn-uncle.neutral": {
+      "voice": "Russell",
+      "accent": "american",
+      "gender": "male",
+      "speed": 1.04
+    },
+    "cast.office-meeting.hr-head.neutral": {
+      "voice": "Margo",
+      "accent": "american",
+      "gender": "female",
+      "manner": "deadpan",
+      "speed": 0.95
+    },
+    "cast.office-meeting.senior-hype.neutral": {
+      "voice": "Marco",
+      "accent": "italian",
+      "enVoice": "Bennett",
+      "gender": "male",
+      "manner": "excited",
+      "speed": 1.06
+    },
+    "cast.office-meeting.vip-client.neutral": {
+      "voice": "Victoria",
+      "accent": "british",
+      "gender": "female",
+      "speed": 0.95
+    },
+    "cast.rooftop-mookata.guy.neutral": {
+      "voice": "Hyunwoo",
+      "accent": "korean",
+      "enVoice": "Oliver",
+      "gender": "male",
+      "speed": 0.98
+    },
+    "cast.rooftop-mookata.mind.neutral": {
+      "voice": "Aoi",
+      "accent": "japanese",
+      "enVoice": "Hazel",
+      "gender": "female",
+      "speed": 1.02
+    },
+    "cast.rooftop-mookata.palm.neutral": {
+      "voice": "Nina",
+      "accent": "british",
+      "gender": "female",
+      "speed": 1.08
+    },
+    "character.bride": {
+      "voice": "Valeria",
+      "accent": "italian",
+      "enVoice": "Arabella",
+      "gender": "female"
+    },
+    "character.chairman": {
+      "voice": "Lorenzo",
+      "accent": "latin_american",
+      "enVoice": "Preston",
+      "gender": "male",
+      "speed": 0.95
+    },
+    "character.charm-uncle": {
+      "voice": "Budi",
+      "accent": "southeast_asian",
+      "enVoice": "Silas",
+      "gender": "male",
+      "speed": 0.98
+    },
+    "character.chef": {
+      "voice": "Matthias",
+      "accent": "german",
+      "enVoice": "Alistair",
+      "gender": "male"
+    },
+    "character.detective": {
+      "voice": "Miles",
+      "accent": "british",
+      "gender": "male",
+      "manner": "low",
+      "speed": 0.96
+    },
+    "character.gen-1c00f7": {
+      "voice": "Isla",
+      "accent": "british",
+      "gender": "female"
+    },
+    "character.gen-1f3449": {
+      "voice": "Curtis",
+      "accent": "american",
+      "gender": "male"
+    },
+    "character.gen-2031ce": {
+      "voice": "Bianca",
+      "accent": "brazilian",
+      "enVoice": "Brooke",
+      "gender": "female"
+    },
+    "character.gen-2f2e50": {
+      "voice": "Noemie",
+      "accent": "french",
+      "enVoice": "Imogen",
+      "gender": "female"
+    },
+    "character.gen-4c5c4c": {
+      "voice": "Davide",
+      "accent": "italian",
+      "enVoice": "Wesley",
+      "gender": "male"
+    },
+    "character.gen-7f37d1": {
+      "voice": "Riku",
+      "accent": "japanese",
+      "enVoice": "Reid",
+      "gender": "male"
+    },
+    "character.gen-98bcc0": {
+      "voice": "Logan",
+      "accent": "american",
+      "gender": "male"
+    },
+    "character.gen-9b46d0": {
+      "voice": "Camille",
+      "accent": "french",
+      "enVoice": "Juliet",
+      "gender": "female"
+    },
+    "character.gen-b68b42": {
+      "voice": "Jiwoo",
+      "accent": "korean",
+      "enVoice": "Nora",
+      "gender": "female"
+    },
+    "character.gen-f9ab95": {
+      "voice": "Colleen",
+      "accent": "american",
+      "gender": "female"
+    },
+    "character.glasses-guy": {
+      "voice": "Seojun",
+      "accent": "korean",
+      "enVoice": "Elliot",
+      "gender": "male"
+    },
+    "character.head-nurse": {
+      "voice": "Grace",
+      "accent": "american",
+      "gender": "female",
+      "speed": 0.98
+    },
+    "character.market-auntie": {
+      "voice": "Maricel",
+      "accent": "southeast_asian",
+      "enVoice": "Bonnie",
+      "gender": "female",
+      "speed": 1.05
+    },
+    "character.monk": {
+      "voice": "Wahyu",
+      "accent": "southeast_asian",
+      "enVoice": "Harlan",
+      "gender": "male",
+      "speed": 0.92
+    },
+    "character.moto-rider": {
+      "voice": "Cooper",
+      "accent": "australian",
+      "gender": "male",
+      "speed": 1.05
+    },
+    "character.sergeant": {
+      "voice": "Walter",
+      "accent": "american",
+      "gender": "male",
+      "speed": 0.96
+    },
+    "character.shark-founder": {
+      "voice": "Alessandro",
+      "accent": "italian",
+      "enVoice": "Daniel",
+      "gender": "male",
+      "speed": 1.04
+    },
+    "character.shark-vc": {
+      "voice": "Dominic",
+      "accent": "american",
+      "gender": "male"
+    },
+    "character.street-vendor": {
+      "voice": "Sari",
+      "accent": "southeast_asian",
+      "enVoice": "Piper",
+      "gender": "female",
+      "speed": 1.04
+    },
+    "character.teacher": {
+      "voice": "Cordelia",
+      "accent": "american",
+      "gender": "female",
+      "manner": "stern",
+      "speed": 0.96
+    },
+    "character.gen-e94f8c": {
+      "voice": "Reinhard",
+      "accent": "german",
+      "enVoice": "Nigel",
+      "gender": "male",
+      "speed": 0.92
+    },
+    "character.shark-legal": {
+      "voice": "Celine",
+      "accent": "french",
+      "enVoice": "Brooke",
+      "gender": "female",
+      "speed": 0.96
+    },
+    "cast.case.dorm-ghost.neutral": {
+      "voice": "Walter",
+      "accent": "american",
+      "gender": "male",
+      "manner": "deadpan",
+      "speed": 0.94
+    },
+    "cast.case.guard-uncle.neutral": {
+      "voice": "Curtis",
+      "accent": "american",
+      "gender": "male",
+      "manner": "slow",
+      "speed": 0.92
+    },
+    "cast.case.inspector.neutral": {
+      "voice": "Victoria",
+      "accent": "british",
+      "gender": "female",
+      "manner": "stern",
+      "speed": 0.96
+    },
+    "cast.case.forensic.neutral": {
+      "voice": "Elliot",
+      "accent": "british",
+      "gender": "male",
+      "manner": "excited",
+      "speed": 1.06
+    },
+    "cast.case.medium.neutral": {
+      "voice": "Valeria",
+      "accent": "italian",
+      "enVoice": "Arabella",
+      "gender": "female",
+      "manner": "dramatic",
+      "speed": 0.94
+    },
+    "cast.case.landlady.neutral": {
+      "voice": "Colleen",
+      "accent": "american",
+      "gender": "female"
+    },
+    "cast.case.rider.neutral": {
+      "voice": "Seojun",
+      "accent": "korean",
+      "enVoice": "Reid",
+      "gender": "male",
+      "speed": 1.05
+    },
+    "cast.case.janitor.neutral": {
+      "voice": "Sari",
+      "accent": "southeast_asian",
+      "enVoice": "Grace",
+      "gender": "female"
+    },
+    "cast.case.heir.neutral": {
+      "voice": "Lorenzo",
+      "accent": "latin_american",
+      "enVoice": "Preston",
+      "gender": "male"
+    },
+    "cast.case.butler.neutral": {
+      "voice": "Matthias",
+      "accent": "german",
+      "enVoice": "Alistair",
+      "gender": "male",
+      "manner": "calm",
+      "speed": 0.95
+    },
+    "character.pharmacist": {
+      "voice": "Linh",
+      "accent": "southeast_asian",
+      "enVoice": "Harper",
+      "gender": "female",
+      "manner": "warm"
+    },
+    "character.gym-coach": {
+      "voice": "Mason",
+      "accent": "australian",
+      "gender": "male",
+      "manner": "excited",
+      "speed": 1.06
+    },
+    "character.news-anchor": {
+      "voice": "Victoria",
+      "accent": "british",
+      "gender": "female",
+      "manner": "serious"
+    },
+    "character.tuk-tuk-driver": {
+      "voice": "Budi",
+      "accent": "southeast_asian",
+      "enVoice": "Silas",
+      "gender": "male",
+      "manner": "playful",
+      "speed": 1.06
+    }
+  },
+  "speakers": [
+    { "id": "Adrian", "accent": "american", "gender": "male", "age": "middle_aged" },
+    { "id": "Bryce", "accent": "american", "gender": "male", "age": "young" },
+    { "id": "Shane", "accent": "american", "gender": "male", "age": "young" },
+    { "id": "Walter", "accent": "american", "gender": "male", "age": "middle_aged" },
+    { "id": "Grace", "accent": "american", "gender": "female", "age": "middle_aged" },
+    { "id": "Harper", "accent": "american", "gender": "female", "age": "young" },
+    { "id": "Margo", "accent": "american", "gender": "female", "age": "young" },
+    { "id": "Piper", "accent": "american", "gender": "female", "age": "young" },
+    { "id": "Arthur", "accent": "british", "gender": "male", "age": "old" },
+    { "id": "Daniel", "accent": "british", "gender": "male", "age": "middle_aged" },
+    { "id": "Freddie", "accent": "british", "gender": "male", "age": "young" },
+    { "id": "Miles", "accent": "british", "gender": "male", "age": "middle_aged" },
+    { "id": "Emma", "accent": "british", "gender": "female", "age": "young" },
+    { "id": "Freya", "accent": "british", "gender": "female", "age": "young" },
+    { "id": "Poppy", "accent": "british", "gender": "female", "age": "young" },
+    { "id": "Victoria", "accent": "british", "gender": "female", "age": "middle_aged" },
+    { "id": "Cooper", "accent": "australian", "gender": "male", "age": "middle_aged" },
+    { "id": "Mason", "accent": "australian", "gender": "male", "age": "middle_aged" },
+    { "id": "Owen", "accent": "australian", "gender": "male", "age": "young" },
+    { "id": "Bonnie", "accent": "australian", "gender": "female", "age": "middle_aged" },
+    { "id": "Ruby", "accent": "australian", "gender": "female", "age": "young" },
+    { "id": "Aiman", "accent": "southeast_asian", "gender": "male", "age": "young" },
+    { "id": "Budi", "accent": "southeast_asian", "gender": "male", "age": "old" },
+    { "id": "Gilang", "accent": "southeast_asian", "gender": "male", "age": "middle_aged" },
+    { "id": "Wahyu", "accent": "southeast_asian", "gender": "male", "age": "middle_aged" },
+    { "id": "Linh", "accent": "southeast_asian", "gender": "female", "age": "young" },
+    { "id": "Maricel", "accent": "southeast_asian", "gender": "female", "age": "middle_aged" },
+    { "id": "Reyna", "accent": "southeast_asian", "gender": "female", "age": "middle_aged" },
+    { "id": "Sari", "accent": "southeast_asian", "gender": "female", "age": "middle_aged" },
+    { "id": "Haruto", "accent": "japanese", "gender": "male", "age": "young" },
+    { "id": "Kenji", "accent": "japanese", "gender": "male", "age": "middle_aged" },
+    { "id": "Riku", "accent": "japanese", "gender": "male", "age": "young" },
+    { "id": "Sota", "accent": "japanese", "gender": "male", "age": "young" },
+    { "id": "Aoi", "accent": "japanese", "gender": "female", "age": "middle_aged" },
+    { "id": "Nanami", "accent": "japanese", "gender": "female", "age": "middle_aged" },
+    { "id": "Rina", "accent": "japanese", "gender": "female", "age": "young" },
+    { "id": "Sakura", "accent": "japanese", "gender": "female", "age": "middle_aged" },
+    { "id": "Daeho", "accent": "korean", "gender": "male", "age": "old" },
+    { "id": "Hyunwoo", "accent": "korean", "gender": "male", "age": "young" },
+    { "id": "Jihoon", "accent": "korean", "gender": "male", "age": "middle_aged" },
+    { "id": "Seojun", "accent": "korean", "gender": "male", "age": "middle_aged" },
+    { "id": "Jiwoo", "accent": "korean", "gender": "female", "age": "middle_aged" },
+    { "id": "Mina", "accent": "korean", "gender": "female", "age": "middle_aged" },
+    { "id": "Haoran", "accent": "chinese", "gender": "male", "age": "young" },
+    { "id": "Wei", "accent": "chinese", "gender": "male", "age": "young" },
+    { "id": "Meilin", "accent": "chinese", "gender": "female", "age": "middle_aged" },
+    { "id": "Zihan", "accent": "chinese", "gender": "female", "age": "young" },
+    { "id": "Antoine", "accent": "french", "gender": "male", "age": "middle_aged" },
+    { "id": "Julien", "accent": "french", "gender": "male", "age": "middle_aged" },
+    { "id": "Olivier", "accent": "french", "gender": "male", "age": "middle_aged" },
+    { "id": "Camille", "accent": "french", "gender": "female", "age": "middle_aged" },
+    { "id": "Celine", "accent": "french", "gender": "female", "age": "middle_aged" },
+    { "id": "Elodie", "accent": "french", "gender": "female", "age": "young" },
+    { "id": "Alessandro", "accent": "italian", "gender": "male", "age": "middle_aged" },
+    { "id": "Davide", "accent": "italian", "gender": "male", "age": "middle_aged" },
+    { "id": "Giulio", "accent": "italian", "gender": "male", "age": "young" },
+    { "id": "Marco", "accent": "italian", "gender": "male", "age": "young" },
+    { "id": "Giulia", "accent": "italian", "gender": "female", "age": "young" },
+    { "id": "Valeria", "accent": "italian", "gender": "female", "age": "middle_aged" },
+    { "id": "Florian", "accent": "german", "gender": "male", "age": "middle_aged" },
+    { "id": "Matthias", "accent": "german", "gender": "male", "age": "middle_aged" },
+    { "id": "Reinhard", "accent": "german", "gender": "male", "age": "old" },
+    { "id": "Annika", "accent": "german", "gender": "female", "age": "middle_aged" },
+    { "id": "Lena", "accent": "german", "gender": "female", "age": "young" },
+    { "id": "Marlene", "accent": "german", "gender": "female", "age": "middle_aged" },
+    { "id": "Alvaro", "accent": "spanish", "gender": "male", "age": "middle_aged" },
+    { "id": "Mateo", "accent": "spanish", "gender": "male", "age": "young" },
+    { "id": "Rafael", "accent": "spanish", "gender": "male", "age": "middle_aged" },
+    { "id": "Carmen", "accent": "spanish", "gender": "female", "age": "middle_aged" },
+    { "id": "Lucia", "accent": "spanish", "gender": "female", "age": "middle_aged" },
+    { "id": "Marta", "accent": "spanish", "gender": "female", "age": "middle_aged" },
+    { "id": "Emilio", "accent": "latin_american", "gender": "male", "age": "young" },
+    { "id": "Lorenzo", "accent": "latin_american", "gender": "male", "age": "middle_aged" },
+    { "id": "Santiago", "accent": "latin_american", "gender": "male", "age": "middle_aged" },
+    { "id": "Camila", "accent": "latin_american", "gender": "female", "age": "young" },
+    { "id": "Renata", "accent": "latin_american", "gender": "female", "age": "young" },
+    { "id": "Valentina", "accent": "latin_american", "gender": "female", "age": "young" }
+  ]
+}

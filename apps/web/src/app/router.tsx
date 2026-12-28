@@ -1,0 +1,115 @@
+import { Suspense, useEffect } from 'react'
+import { Redirect, Route, Switch } from 'wouter'
+import { HomePage } from '../features/entry/HomePage.tsx'
+import { AppShell } from '../ui/AppShell.tsx'
+import { BrandLogo } from '../ui/BrandLogo.tsx'
+import { lazyPage } from './lazyPage.ts'
+import {
+  CasePage,
+  ChallengePage,
+  CommunityPage,
+  ConnectPage,
+  CreatePage,
+  CreatorPage,
+  DraftPlayPage,
+  EpisodeDetailPage,
+  EpisodesPage,
+  HostRoomPage,
+  InboxPage,
+  LibraryPage,
+  LoginPage,
+  MadeStoryPage,
+  MyEpisodesPage,
+  NotFoundPage,
+  OpenRoomsPage,
+  PhoneJoinPage,
+  PrivacyPage,
+  ReviewPage,
+  RoomSetupPage,
+  SettingsPage,
+  SharedEpisodePage,
+  SoloPlayPage,
+  SoloWatchPage,
+  StoryDetailPage,
+  StudioPage,
+  SwipePage,
+  TermsPage,
+  TrophiesPage,
+  warmPrimaryRoutes,
+} from './prefetch.ts'
+
+const StagePreview = import.meta.env.DEV
+  ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
+  : null
+
+/** Any page may be behind it, so it promises none in particular. */
+const PageOnItsWay = () => (
+  <div className="flex min-h-dvh animate-bone items-center justify-center bg-ink motion-reduce:animate-bone-still">
+    <BrandLogo />
+  </div>
+)
+
+/** A page somebody opens starts at its top. Going back stays with the browser. */
+if (typeof window !== 'undefined') {
+  window.addEventListener('pushState', () => window.scrollTo(0, 0))
+}
+
+export function AppRouter() {
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(warmPrimaryRoutes, { timeout: 2_500 })
+      return () => win.cancelIdleCallback?.(id)
+    }
+    const timer = window.setTimeout(warmPrimaryRoutes, 1_200)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  return (
+    <AppShell>
+      <Suspense fallback={<PageOnItsWay />}>
+        <Switch>
+          <Route path="/" component={HomePage} />
+          {StagePreview && <Route path="/preview" component={StagePreview} />}
+          <Route path="/login" component={LoginPage} />
+          <Route path="/episodes" component={EpisodesPage} />
+          <Route path="/episodes/mine" component={MyEpisodesPage} />
+          <Route path="/episodes/:id" component={EpisodeDetailPage} />
+          <Route path="/stories/:id" component={StoryDetailPage} />
+          <Route path="/cases/:id" component={CasePage} />
+          <Route path="/stories/:id/play" component={SoloPlayPage} />
+          <Route path="/trophies" component={TrophiesPage} />
+          <Route path="/inbox" component={InboxPage} />
+          <Route path="/challenge/:id" component={ChallengePage} />
+          <Route path="/watch/:code" component={SoloWatchPage} />
+          <Route path="/shared/:slug" component={SharedEpisodePage} />
+          <Route path="/s/:slug" component={MadeStoryPage} />
+          <Route path="/community" component={CommunityPage} />
+          <Route path="/c/:id" component={CreatorPage} />
+          <Route path="/rooms" component={OpenRoomsPage} />
+          <Route path="/swipe" component={SwipePage} />
+          <Route path="/review" component={ReviewPage} />
+          <Route path="/library" component={LibraryPage} />
+          <Route path="/create" component={CreatePage} />
+          {/* Group episodes had a creator of their own once. */}
+          <Route path="/create/party">
+            <Redirect to="/create" replace />
+          </Route>
+          <Route path="/create/:id" component={StudioPage} />
+          <Route path="/create/:id/play" component={DraftPlayPage} />
+          <Route path="/room/:code/setup" component={RoomSetupPage} />
+          <Route path="/room/:code" component={HostRoomPage} />
+          <Route path="/j/:code" component={PhoneJoinPage} />
+          <Route path="/settings" component={SettingsPage} />
+          <Route path="/connect" component={ConnectPage} />
+          <Route path="/terms" component={TermsPage} />
+          <Route path="/privacy" component={PrivacyPage} />
+          <Route component={NotFoundPage} />
+        </Switch>
+      </Suspense>
+    </AppShell>
+  )
+}

@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "s10-dentist-floss-lie",
+    "episodeNumber": 91,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": true,
+    "titleTh": "ไหมขัดฟันในตำนาน: หมอถามว่าใช้ทุกวันจริงไหม",
+    "titleEn": "The Legendary Floss: Do You Really Use It Every Day?",
+    "hookTh": "คุณตอบหมอฟันอย่างมั่นใจว่าใช้ไหมขัดฟันทุกคืน แต่เหงือกคุณเลือดออกตั้งแต่หมอแตะครั้งแรก และกล้องส่องฟันกำลังฉายขึ้นจอใหญ่",
+    "hookEn": "You told the dentist, with total confidence, that you floss every night. Your gums bleed at the first touch, and the intraoral camera is feeding a big screen.",
+    "tropeInspirationTh": "ซีรีส์หมอสืบสวนที่อ่านความลับคนไข้จากร่องรอยเล็กๆ",
+    "tropeInspirationEn": "Medical detective dramas where the doctor reads secrets from tiny clues",
+    "difficulty": 2,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.dental-clinic",
+    "secondaryBackdropId": "backdrop.mall-food-court",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของหมอ",
+      "primaryLabelEn": "Dentist's Trust",
+      "secondaryLabelTh": "ความดังทั่วห้าง",
+      "secondaryLabelEn": "Mall-Wide Fame",
+      "startPrimary": 50,
+      "startSecondary": 30,
+      "initialStatusTh": "หมออ้าปากคุณค้างไว้และยังไม่พูดอะไรเลย",
+      "initialStatusEn": "The dentist holds your mouth open in silence"
+    },
+    "cast": [
+      {
+        "id": "dr-pimpan",
+        "role": "lead",
+        "nameTh": "หมอพิมพ์พรรณ",
+        "nameEn": "Dr. Pimpan",
+        "titleTh": "ทันตแพทย์ผู้จำฟันคนไข้ได้ทุกซี่",
+        "titleEn": "Dentist Who Remembers Every Patient's Teeth",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "ใจดีแต่ช่างสังเกตระดับนักสืบ ยิ้มหวานที่สุดตอนที่รู้แล้วว่าคุณโกหก",
+        "personalityEn": "Kind but observant like a detective; smiles sweetest the moment she knows you are lying",
+        "speechStyleTh": "พูดช้าๆ นุ่มๆ ลงท้ายว่า 'นะคะ' แล้วตามด้วยข้อเท็จจริงทางการแพทย์ที่เจ็บกว่าเข็ม",
+        "speechStyleEn": "Soft and slow, ends lines politely, then follows with a medical fact that stings more than the needle",
+        "catchphraseTh": "เหงือกไม่เคยโกหกนะคะ คนไข้ต่างหากที่ชอบโกหก",
+        "catchphraseEn": "Gums never lie. Patients, on the other hand, often do.",
+        "relationshipTh": "หมอประจำตัวที่คุณเลื่อนนัดมาสามรอบ",
+        "relationshipEn": "Your regular dentist whose appointment you postponed three times",
+        "secretTipTh": "หมอแพ้ความจริงใจครึ่งๆ กลางๆ ยอมรับเล็กน้อยแล้วสัญญาเป็นตัวเลขชัดเจน เธอจะใจอ่อน",
+        "secretTipEn": "Admit a small truth and promise something measurable; she melts for specific numbers",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-nampueng",
+        "role": "ally",
+        "nameTh": "น้ำผึ้ง ผู้ช่วยหน้าเคาน์เตอร์",
+        "nameEn": "Nampueng the Front Desk",
+        "titleTh": "ผู้ช่วยทันตแพทย์และเพื่อนสมัยมัธยม",
+        "titleEn": "Dental Assistant and Old High School Friend",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "อยากช่วยเพื่อนสุดใจ แต่ช่วยทีไรต้องหยิบอุปกรณ์ผิดชิ้นทุกที",
+        "personalityEn": "Desperate to help her friend, but always hands over the wrong instrument",
+        "speechStyleTh": "กระซิบผ่านหน้ากากอนามัยจนฟังไม่รู้เรื่อง ชอบขยิบตาส่งซิกที่ไม่มีใครเข้าใจ",
+        "speechStyleEn": "Whispers through her face mask unintelligibly and winks signals nobody understands",
+        "catchphraseTh": "เดี๋ยวเราช่วยเอง แกอ้าปากกว้างๆ แล้วทำหน้าเหมือนคนขัดฟันเก่ง",
+        "catchphraseEn": "I got you. Open wide and look like someone who flosses professionally.",
+        "relationshipTh": "เพื่อนเก่าที่นัดคิวให้คุณแบบลัดคิว",
+        "relationshipEn": "Old friend who sneaked you into an earlier slot",
+        "secretTipTh": "ถ้าคุณยกเรื่องไหมขัดฟันรสมิ้นต์ที่เธอแจกฟรีเมื่อปีที่แล้ว น้ำผึ้งจะเออออเป็นพยานให้ทันที",
+        "secretTipEn": "Mention the free mint floss she gave you last year and she instantly becomes your witness",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-auntie-jum",
+        "role": "gossip",
+        "nameTh": "ป้าจุ๋ม ห้องรอคิว",
+        "nameEn": "Auntie Jum of the Waiting Room",
+        "titleTh": "คนไข้ประจำผู้รู้เรื่องทุกคนในซอย",
+        "titleEn": "Regular Patient Who Knows Everyone on Your Street",
+        "assetId": "character.market-auntie",
+        "personalityTh": "นั่งรอคิวทุกวันพฤหัสแม้ไม่มีนัด เพราะห้องนี้มีแอร์เย็นและข่าวสด",
+        "personalityEn": "Waits here every Thursday without an appointment, for the air-con and fresh gossip",
+        "speechStyleTh": "พูดเสียงดังทั้งที่คิดว่ากระซิบ ชอบเปรียบเทียบทุกอย่างกับลูกชายตัวเองที่เป็นหมอ",
+        "speechStyleEn": "Loud while believing she is whispering; compares everything to her son the doctor",
+        "catchphraseTh": "ตายแล้ว เลือดออกขนาดนี้ เดี๋ยวป้าเล่าให้แม่หนูฟังนะ",
+        "catchphraseEn": "Oh my, that much blood! I'll be sure to tell your mother.",
+        "relationshipTh": "เพื่อนบ้านที่เล่นไลน์กลุ่มเดียวกับแม่คุณ",
+        "relationshipEn": "Neighbor in the same family LINE circle as your mom",
+        "secretTipTh": "ชวนป้าคุยเรื่องลูกชายหมอของแก แกจะลืมสนใจเหงือกคุณไปสามนาทีเต็ม",
+        "secretTipEn": "Ask about her doctor son and she forgets your gums for three full minutes",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "หมอประกาศว่าวันนี้คลินิกจัดกิจกรรมสาธิตการใช้ไหมขัดฟันที่ลานฟู้ดคอร์ทชั้นล่าง และเลือกคุณเป็นนายแบบสาธิตสดต่อหน้าคนทั้งห้าง!",
+    "plotTwistEn": "The dentist announces today's live flossing demo in the food court downstairs, and picks you as the demonstration model in front of the whole mall!",
+    "carryOverItemTh": "ม้วนไหมขัดฟันรสมิ้นต์ที่ยังไม่แกะซีล",
+    "carryOverItemEn": "Mint floss roll with the seal still on",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.dental-clinic",
+        "locationHeaderTh": "คลินิกทันตกรรม ห้องตรวจ 2 บ่ายวันพฤหัส",
+        "locationHeaderEn": "Dental Clinic, Room 2, Thursday Afternoon",
+        "narrationTh": "ไฟส่องฟันสว่างจ้าจนเห็นอนาคต หมอพิมพ์พรรณถามประโยคเดียวที่คนไทยทุกคนกลัว ใช้ไหมขัดฟันทุกวันไหมคะ คุณตอบว่าทุกคืนครับ ก่อนเครื่องมือแตะเหงือกครั้งแรก เลือดก็ซึมออกมาเหมือนเปิดก๊อก",
+        "narrationEn": "The dental lamp is bright enough to show your future. Dr. Pimpan asks the one question every patient fears: do you floss daily? You say every night. At the first touch of her probe, your gums bleed like a tap.",
+        "leadLineTh": "ทุกคืนเลยเหรอคะ... แปลกจังนะคะ เหงือกคุณเหมือนคนที่ไม่เคยเจอไหมขัดฟันมาตั้งแต่สมัยรัฐบาลที่แล้วเลยค่ะ",
+        "leadLineEn": "Every night? How odd. Your gums look like they haven't met floss since the previous government.",
+        "choices": [
+          {
+            "id": "c1-technique",
+            "labelTh": "บอกว่าใช้ทุกคืนจริง แต่ใช้เทคนิคแรงเกินไปจนเหงือกบอบช้ำ",
+            "labelEn": "Insist you floss nightly, just too aggressively, so your gums are bruised",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-spicy",
+            "labelTh": "โทษส้มตำปูปลาร้าเผ็ดสิบเม็ดเมื่อเช้าว่ากัดเหงือกพัง",
+            "labelEn": "Blame this morning's ten-chili papaya salad for wrecking your gums",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-halftruth",
+            "labelTh": "ยอมรับว่าทุกคืนที่ว่าคือทุกคืนที่จำได้ ซึ่งมีไม่กี่คืน",
+            "labelEn": "Admit 'every night' means every night you remember, which is few",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.dental-clinic",
+        "locationHeaderTh": "เก้าอี้ทำฟัน กล้องส่องในช่องปากเปิดแล้ว",
+        "locationHeaderEn": "Dental Chair, Intraoral Camera On",
+        "narrationTh": "หมอเปิดกล้องส่องฟัน ภาพเศษผักบุ้งไฟแดงติดซอกฟันกรามขึ้นจอใหญ่ในห้องรอคิว ป้าจุ๋มชะโงกหน้าเข้ามาทางประตูพร้อมโทรศัพท์ในมือ ส่วนน้ำผึ้งยื่นไม้กดลิ้นมาให้หมอแทนไหมขัดฟันอย่างมั่นใจ",
+        "narrationEn": "The intraoral camera goes live. A strand of stir-fried morning glory stuck between your molars appears on the waiting-room TV. Auntie Jum leans through the door with her phone out, while Nampueng confidently hands the dentist a tongue depressor instead of floss.",
+        "leadLineTh": "ผักบุ้งเส้นนี้น่าจะอยู่กับคุณมาตั้งแต่วันจันทร์นะคะ ถ้าขัดฟันทุกคืนจริง เขาคงไม่ได้อยู่นานจนได้สิทธิ์พักอาศัยถาวรแบบนี้ค่ะ",
+        "leadLineEn": "This morning glory has probably lived here since Monday. If you flossed nightly, it wouldn't have qualified for permanent residency.",
+        "choices": [
+          {
+            "id": "c2-diet",
+            "labelTh": "อ้างว่าเก็บผักไว้ในซอกฟันเพื่อเพิ่มใยอาหารระหว่างวันตามสูตรสุขภาพ",
+            "labelEn": "Claim you store vegetables in your teeth as an all-day fiber diet",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-witness",
+            "labelTh": "ส่งซิกให้น้ำผึ้งยืนยันว่าเธอแจกไหมขัดฟันรสมิ้นต์ให้คุณเมื่อปีที่แล้ว",
+            "labelEn": "Signal Nampueng to confirm she gave you mint floss last year",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "ลานฟู้ดคอร์ทชั้นล่าง เวทีสาธิตสุขภาพช่องปาก",
+        "locationHeaderEn": "Food Court Downstairs, Oral Health Demo Stage",
+        "narrationTh": "พลิกล็อก! หมอพาคุณลงบันไดเลื่อนมาที่ลานฟู้ดคอร์ท ป้ายไวนิลเขียนว่า สาธิตการใช้ไหมขัดฟันที่ถูกวิธี คนที่กำลังกินข้าวมันไก่หันมามองพร้อมกัน ป้าจุ๋มไลฟ์สดแล้ว ยอดคนดูขึ้นเป็นร้อยภายในนาทีเดียว",
+        "narrationEn": "Twist! The dentist escorts you down the escalator to the food court, where a vinyl banner reads Proper Flossing Demonstration. People eating chicken rice all turn at once. Auntie Jum is already live-streaming, and viewers pass a hundred within a minute.",
+        "leadLineTh": "ทุกท่านคะ วันนี้เรามีคนไข้ที่ใช้ไหมขัดฟันทุกคืนมาสาธิตให้ดูค่ะ เชิญเลยค่ะ โชว์ท่าที่คุณทำทุกคืนให้ทุกคนดูหน่อยนะคะ",
+        "leadLineEn": "Everyone, today we have a patient who flosses every single night here to demonstrate. Please, show everyone the technique you use nightly.",
+        "choices": [
+          {
+            "id": "c3-dance",
+            "labelTh": "ทำท่าขัดฟันประกอบเพลงลูกทุ่งจากร้านข้างๆ จนคนปรบมือตามจังหวะ",
+            "labelEn": "Floss in rhythm to the luk thung song from the next stall until people clap along",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-confess",
+            "labelTh": "หันหาไมค์แล้วสารภาพว่าคุณคือตัวอย่างของคนที่ไม่ควรเลียนแบบ",
+            "labelEn": "Take the mic and confess you are the example of what not to do",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-redirect",
+            "labelTh": "ชวนป้าจุ๋มขึ้นเวทีมาสาธิตด้วย เพราะแกเล่าว่าลูกชายแกสอนท่าพิเศษ",
+            "labelEn": "Invite Auntie Jum on stage since she says her doctor son taught her a special move",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "หน้าเวทีสาธิต คิวผู้ชมเริ่มยาว",
+        "locationHeaderEn": "In Front of the Demo Stage, Crowd Growing",
+        "narrationTh": "เด็กประถมกลุ่มหนึ่งเริ่มทำท่าตามคุณ ร้านก๋วยเตี๋ยวเรือหยุดลวกเส้นมาดู น้ำผึ้งวิ่งลงมาพร้อมไหมขัดฟันยี่สิบม้วนแจกฟรี หมอพิมพ์พรรณกอดอกยิ้มแบบที่คุณอ่านไม่ออกว่าจะชมหรือจะประจาน",
+        "narrationEn": "A group of schoolkids starts copying you. The boat-noodle stall stops cooking to watch. Nampueng runs down with twenty free floss rolls, and Dr. Pimpan folds her arms with a smile you cannot read as praise or public shaming.",
+        "leadLineTh": "เอาล่ะค่ะ ประโยคสุดท้ายก่อนหมอจะสรุปให้คนทั้งห้างฟังว่าเหงือกของคุณบอกอะไรเรา ขอให้คิดดีๆ นะคะ",
+        "leadLineEn": "All right. One last sentence before I tell the whole mall what your gums are telling us. Choose carefully.",
+        "choices": [
+          {
+            "id": "c4-promise",
+            "labelTh": "สัญญาต่อหน้าทุกคนว่าจะขัดฟันทุกคืนสามสิบวันแล้วส่งรูปให้หมอดู",
+            "labelEn": "Publicly promise to floss nightly for thirty days and send the dentist photo proof",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-ambassador",
+            "labelTh": "ประกาศตั้งตัวเป็นทูตไหมขัดฟันประจำห้างแล้วขอถ่ายรูปกับเด็กๆ",
+            "labelEn": "Declare yourself the mall's Floss Ambassador and pose for photos with the kids",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "บทสรุปที่ลานฟู้ดคอร์ท",
+        "locationHeaderEn": "Food Court Verdict",
+        "narrationTh": "หมอพิมพ์พรรณยกไมค์ขึ้นช้าๆ ทั้งลานเงียบจนได้ยินเสียงช้อนกระทบจาน ไลฟ์ของป้าจุ๋มกำลังส่งเสียงแจ้งเตือนรัวๆ ชะตาของคุณจะเป็นฮีโร่หรือเป็นภาพประกอบคำเตือน อยู่ที่คำแถที่เพิ่งพูดออกไป",
+        "narrationEn": "Dr. Pimpan slowly raises the mic. The food court goes so quiet you hear spoons on plates. Auntie Jum's livestream pings nonstop. Whether you become a hero or a warning poster depends on the excuse you just gave.",
+        "leadLineTh": "สรุปจากหลักฐานในช่องปากของคนไข้ท่านนี้นะคะ หมอขอบอกทุกคนว่า...",
+        "leadLineEn": "Based on the evidence in this patient's mouth, I would like to tell everyone that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "คนไข้กลับใจประจำคลินิก",
+        "titleEn": "The Clinic's Reformed Patient",
+        "epilogueTh": "หมอชมว่าความจริงใจคือขั้นแรกของเหงือกที่ดี คุณได้นัดครั้งหน้าพร้อมส่วนลดยี่สิบเปอร์เซ็นต์ ส่วนป้าจุ๋มไปเล่าให้แม่คุณฟังว่าลูกคุณเป็นคนดีที่กล้ายอมรับผิด",
+        "epilogueEn": "The dentist praises honesty as the first step to healthy gums. You get a follow-up with twenty percent off, and Auntie Jum tells your mom her child is brave enough to admit mistakes.",
+        "badgeTh": "เหงือกสำนึกผิด",
+        "badgeEn": "Repentant Gums",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจของหมอให้สูงด้วยการยอมรับความจริงทีละนิด",
+        "unlockHintEn": "Keep the Dentist's Trust high by admitting the truth bit by bit"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "แดนเซอร์ไหมขัดฟันแห่งชั้นบี",
+        "titleEn": "The Floss Dancer of Basement Level",
+        "epilogueTh": "ไม่มีใครเชื่อว่าคุณขัดฟันทุกคืน แต่คลิปท่าขัดฟันประกอบเพลงลูกทุ่งกลายเป็นชาเลนจ์ในแอปวิดีโอสั้น หมอยอมปล่อยคุณไปเพราะคนไข้จองคิวเพิ่มสามสิบคน",
+        "epilogueEn": "Nobody believes you floss nightly, but your luk thung flossing routine becomes a short-video challenge. The dentist lets you go because thirty new patients just booked.",
+        "badgeTh": "ชาเลนจ์ซอกฟัน",
+        "badgeEn": "Gum-Line Challenge",
+        "secret": false,
+        "unlockHintTh": "ดันความอายต่อหน้าคนทั้งห้างให้พุ่งสุดจนกลายเป็นความบันเทิง",
+        "unlockHintEn": "Push Mall-Wide Embarrassment so high it turns into entertainment"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โปสเตอร์คำเตือนหน้าคลินิก",
+        "titleEn": "The Warning Poster by the Door",
+        "epilogueTh": "หมอขออนุญาตใช้ภาพผักบุ้งในซอกฟันคุณทำโปสเตอร์รณรงค์ ติดหน้าคลินิกตัวเบ้อเริ่ม แม่คุณเห็นในไลน์กลุ่มก่อนคุณกลับถึงบ้านด้วยซ้ำ",
+        "epilogueEn": "The dentist asks to use your morning-glory close-up for a campaign poster, now huge at the clinic entrance. Your mom sees it in the family LINE group before you even get home.",
+        "badgeTh": "นายแบบผักบุ้งค้างซอก",
+        "badgeEn": "Morning Glory Model",
+        "secret": false,
+        "unlockHintTh": "แถเรื่องเกินจริงต่อไปเรื่อยๆ จนความเชื่อใจของหมอหมด",
+        "unlockHintEn": "Keep stacking wild excuses until the Dentist's Trust runs out"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ป้าจุ๋มคือคนไข้ตัวจริง",
+        "titleEn": "Auntie Jum Was the Real Patient",
+        "epilogueTh": "พอป้าจุ๋มขึ้นเวทีสาธิตท่าพิเศษของลูกชาย ฟันปลอมแกหลุดกลางลานฟู้ดคอร์ท ทั้งห้างลืมเรื่องคุณทันที หมอกระซิบขอบคุณที่ช่วยให้ป้ายอมมาทำฟันปลอมชุดใหม่ซะที",
+        "epilogueEn": "When Auntie Jum demonstrates her son's special move, her dentures pop out mid-stage. The whole mall forgets you instantly, and the dentist whispers thanks for finally getting Auntie to replace them.",
+        "badgeTh": "ผู้เปิดโปงฟันปลอม",
+        "badgeEn": "Denture Revealer",
+        "secret": true,
+        "unlockHintTh": "ชวนป้าจุ๋มขึ้นเวที แล้วไปนั่งฟังแกเล่าเรื่องลูกชายให้จบ",
+        "unlockHintEn": "Get Auntie Jum onto the stage, then sit down and really listen about her son"
+      }
+    ],
+    "situationsTh": [
+      "เหงือกเลือดออกตั้งแต่หมอแตะเครื่องมือครั้งแรก",
+      "ภาพผักบุ้งค้างซอกฟันขึ้นจอใหญ่ในห้องรอคิว",
+      "ป้าจุ๋มขู่ว่าจะเล่าให้แม่คุณฟังในไลน์กลุ่มหมู่บ้าน",
+      "หมอให้คุณสาธิตท่าขัดฟันสดๆ กลางลานฟู้ดคอร์ท"
+    ],
+    "situationsEn": [
+      "Your gums bleed at the dentist's very first touch",
+      "A morning glory strand in your molars appears on the waiting-room TV",
+      "Auntie Jum threatens to report to your mom in the village LINE group",
+      "The dentist makes you demonstrate flossing live in the food court"
+    ],
+    "words": {
+      "must": ["ไหมขัดฟัน", "เหงือก", "ผักบุ้ง", "ทุกคืน", "ฟู้ดคอร์ท"],
+      "banned": ["ขี้เกียจ", "ลืม", "ไม่เคย", "โกหก", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "If the player blames spicy food, Dr. Pimpan should note that chili does not explain a vegetable living in the teeth since Monday.",
+      "Nampueng never actually gave the player floss; she gave them a mint candy, and will mix the two up under pressure.",
+      "Reward excuses that turn the public demo into honest self-mockery or that redirect the crowd to Auntie Jum."
+    ]
+  },
+  {
+    "id": "s10-fake-sick-leave-ward",
+    "episodeNumber": 92,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": true,
+    "titleTh": "ลาป่วยระดับโรงพยาบาล: บอสขอวิดีโอคอลดูอาการ",
+    "titleEn": "Hospital-Grade Sick Leave: The Boss Wants a Video Call",
+    "hookTh": "คุณลาป่วยวันจันทร์เพื่อไปคอนเสิร์ต แต่บอสขอวิดีโอคอลดูอาการ คุณเลยรีบไปนอนแอบในวอร์ดโรงพยาบาลจริง แล้วบอสก็เดินเข้ามาเยี่ยมแม่ที่เตียงข้างๆ",
+    "hookEn": "You called in sick Monday to see a concert. The boss demands a video call, so you sneak into a real hospital ward to fake it, and the boss walks in to visit her mother in the next bed.",
+    "tropeInspirationTh": "ละครออฟฟิศที่พนักงานหนีงานแล้วดันเจอหัวหน้าในที่ไม่คาดคิด",
+    "tropeInspirationEn": "Office comedies where a skiving employee runs into the boss in the worst place",
+    "difficulty": 4,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.hospital-ward",
+    "secondaryBackdropId": "backdrop.office-meeting",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อของบอส",
+      "primaryLabelEn": "Boss's Belief",
+      "secondaryLabelTh": "ความสมจริงของอาการป่วย",
+      "secondaryLabelEn": "Illness Realism",
+      "startPrimary": 40,
+      "startSecondary": 35,
+      "initialStatusTh": "คุณนอนห่มผ้าในวอร์ดที่ไม่ได้ลงทะเบียน",
+      "initialStatusEn": "You lie in a ward bed you never registered for"
+    },
+    "cast": [
+      {
+        "id": "boss-wanwisa",
+        "role": "lead",
+        "nameTh": "คุณวันวิสา",
+        "nameEn": "Khun Wanwisa",
+        "titleTh": "ผู้อำนวยการฝ่ายที่ไม่เคยลาป่วยเลยสิบปี",
+        "titleEn": "Department Director with Zero Sick Days in Ten Years",
+        "assetId": "character.head-nurse",
+        "personalityTh": "เข้มงวดกับเอกสารแต่ใจอ่อนกับคนที่ดูแลพ่อแม่ ถามคำถามเป็นข้อๆ เหมือนตรวจรายงาน",
+        "personalityEn": "Strict about paperwork, soft on anyone who cares for their parents; asks questions in numbered points",
+        "speechStyleTh": "พูดสั้น ห้วน เป็นข้อหนึ่งข้อสอง ชอบลงท้ายว่า 'ขอใบรับรองแพทย์ด้วยนะ'",
+        "speechStyleEn": "Short, clipped, numbered points; loves to finish with 'and I'll need the medical certificate'",
+        "catchphraseTh": "ข้อหนึ่ง ป่วยจริงไหม ข้อสอง ทำไมเสื้อคุณมีสติกเกอร์คอนเสิร์ต",
+        "catchphraseEn": "Point one, are you really sick? Point two, why is there a concert sticker on your shirt?",
+        "relationshipTh": "หัวหน้าที่กำลังจะพิจารณาโบนัสคุณสัปดาห์หน้า",
+        "relationshipEn": "Boss who reviews your bonus next week",
+        "secretTipTh": "ถ้าคุณช่วยดูแลแม่ของเธอที่เตียงข้างๆ อย่างจริงใจ เธอจะมองข้ามรายละเอียดเล็กๆ ไปได้",
+        "secretTipEn": "Genuinely help her mother in the next bed and she will overlook small details",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-tong",
+        "role": "ally",
+        "nameTh": "ต๋อง พนักงานเปล",
+        "nameEn": "Tong the Porter",
+        "titleTh": "พนักงานเข็นเปลและเพื่อนร่วมก๊วนคอนเสิร์ต",
+        "titleEn": "Hospital Porter and Concert Buddy",
+        "assetId": "avatar.m2-street",
+        "personalityTh": "รู้ทุกซอกทุกมุมของโรงพยาบาล ใจถึงแต่ชอบด้นสดจนเรื่องบานปลาย",
+        "personalityEn": "Knows every corner of the hospital; brave but improvises until things spiral",
+        "speechStyleTh": "พูดภาษาวัยรุ่นปนศัพท์หมอที่จำมาผิดๆ เรียกทุกคนว่า 'พี่ชาย' แม้แต่ผู้หญิง",
+        "speechStyleEn": "Street slang mixed with misremembered medical terms; calls everyone 'big bro', even women",
+        "catchphraseTh": "ใจเย็นพี่ชาย อาการแบบนี้ต๋องเรียกว่าไข้หวัดคอนเสิร์ตลงกระเพาะ",
+        "catchphraseEn": "Chill, big bro. Tong calls this concert flu spreading to the stomach.",
+        "relationshipTh": "เพื่อนที่แอบเอาเตียงว่างให้คุณยืม",
+        "relationshipEn": "Friend who lent you an empty bed off the books",
+        "secretTipTh": "ถ้าคุณเรียกต๋องให้เอาเปลมาเข็นคุณไปเอกซเรย์ เขาจะพาหนีออกจากวอร์ดได้ทันเวลา",
+        "secretTipEn": "Ask Tong to wheel you off for an X-ray and he can extract you from the ward in time",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-kong",
+        "role": "gossip",
+        "nameTh": "พี่ก้อง สายไฮป์",
+        "nameEn": "Senior Kong the Hype Guy",
+        "titleTh": "รุ่นพี่ในทีมผู้โพสต์ทุกอย่างลงสตอรี่",
+        "titleEn": "Team Senior Who Posts Everything to Stories",
+        "assetId": "cast.office-meeting.senior-hype.neutral",
+        "personalityTh": "ไปคอนเสิร์ตเดียวกับคุณเมื่อคืนและแท็กทุกคนที่เห็นในรูป",
+        "personalityEn": "Was at the same concert last night and tags everyone he spots in photos",
+        "speechStyleTh": "พูดเหมือนพิธีกรงานอีเวนต์ ใส่คำว่า 'ไฟลุก' ทุกสามประโยค",
+        "speechStyleEn": "Talks like an event MC, says 'on fire' every third sentence",
+        "catchphraseTh": "เมื่อคืนไฟลุกมาก เอ๊ะ น้องคนนี้ในรูปหน้าคุ้นๆ นะ",
+        "catchphraseEn": "Last night was on fire! Wait, that face in my photo looks familiar.",
+        "relationshipTh": "รุ่นพี่ที่ถือหลักฐานในโทรศัพท์โดยไม่รู้ตัว",
+        "relationshipEn": "Senior unknowingly carrying evidence on his phone",
+        "secretTipTh": "ชมว่าสตอรี่ของพี่ก้องสวยจนอยากให้ลบไปทำใหม่ให้ดีกว่านี้ เขาจะยอมลบทันที",
+        "secretTipEn": "Praise his story so much he wants to delete and remake it even better",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "บอสเปิดประชุมออนไลน์ทั้งบริษัทจากข้างเตียงแม่ และกดแชร์กล้องให้คุณขึ้นจอใหญ่ในห้องประชุมเพื่อให้ทุกคนส่งกำลังใจคนป่วย!",
+    "plotTwistEn": "The boss starts a company-wide online meeting from her mother's bedside and puts your camera on the meeting-room big screen so everyone can send get-well wishes!",
+    "carryOverItemTh": "ริสแบนด์คอนเสิร์ตที่ซ่อนไว้ใต้สายน้ำเกลือปลอม",
+    "carryOverItemEn": "Concert wristband hidden under a fake IV line",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.hospital-ward",
+        "locationHeaderTh": "วอร์ดสามัญชั้น 6 เช้าวันจันทร์",
+        "locationHeaderEn": "General Ward, 6th Floor, Monday Morning",
+        "narrationTh": "ต๋องแอบเอาเตียงว่างให้คุณนอนพร้อมแปะสายน้ำเกลือเปล่าไว้ที่แขน คุณเพิ่งกดรับวิดีโอคอลจากบอสได้สามวินาที ม่านเตียงข้างๆ ก็เปิดออก บอสตัวจริงยืนถือกระเช้าผลไม้มาเยี่ยมแม่ของเธอ ห่างจากคุณไม่ถึงสองเมตร",
+        "narrationEn": "Tong slipped you into an empty bed with a dry IV line taped to your arm. Three seconds into the boss's video call, the curtain next to you slides open. The real boss stands there holding a fruit basket for her mother, less than two meters away.",
+        "leadLineTh": "ข้อหนึ่ง ทำไมเสียงในโทรศัพท์กับเสียงหลังม่านเป็นเสียงเดียวกัน ข้อสอง คุณป่วยเป็นอะไรถึงต้องแอดมิทวันเดียวกับแม่ฉัน",
+        "leadLineEn": "Point one, why is the voice on my phone the same as the one behind this curtain? Point two, what illness got you admitted the same day as my mother?",
+        "choices": [
+          {
+            "id": "c1-fate",
+            "labelTh": "บอกว่าเป็นพรหมลิขิต อาการป่วยพาคุณมาดูแลแม่บอสโดยไม่ได้นัด",
+            "labelEn": "Call it fate: your illness brought you here to look after her mother",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-food",
+            "labelTh": "อ้างว่าอาหารเป็นพิษจากหมูกระทะร้านเปิดใหม่ ร่วงตั้งแต่ตีสาม",
+            "labelEn": "Claim food poisoning from a new grill-pork buffet that floored you at 3 AM",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-volunteer",
+            "labelTh": "บอกว่าเป็นอาสาสมัครทดลองเตียงใหม่ของโรงพยาบาล ได้ค่าตอบแทนเป็นนม",
+            "labelEn": "Say you are a volunteer bed tester for the hospital, paid in boxed milk",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.hospital-ward",
+        "locationHeaderTh": "ข้างเตียงคุณแม่ของบอส",
+        "locationHeaderEn": "Beside the Boss's Mother's Bed",
+        "narrationTh": "พี่ก้องโผล่มาเยี่ยมแม่บอสพร้อมช่อดอกไม้ แล้วเปิดสตอรี่คอนเสิร์ตเมื่อคืนอวดคุณแม่ ในรูปมีคนหน้าเหมือนคุณกำลังเต้นอยู่แถวหน้าสุด ต๋องรีบเข็นเสาน้ำเกลือมาบังหน้าจอ แต่ล้อดันติดสายชาร์จของคุณแม่",
+        "narrationEn": "Senior Kong arrives with flowers and shows the mother his concert story from last night. One photo has someone with your face dancing in the front row. Tong rushes the IV pole over to block the screen, but its wheel snags the mother's charger cable.",
+        "leadLineTh": "ข้อสาม คนในรูปที่ใส่เสื้อลายเดียวกับที่แขวนอยู่ปลายเตียงคุณคือใคร และข้อสี่ ทำไมแม่ฉันบอกว่าเมื่อเช้าคุณป้อนโจ๊กให้แกเก่งกว่าพยาบาล",
+        "leadLineEn": "Point three, who is the person in that photo wearing the same shirt hanging at the foot of your bed? Point four, why does my mother say you fed her congee better than the nurse this morning?",
+        "choices": [
+          {
+            "id": "c2-twin",
+            "labelTh": "ยืนยันว่าคนในรูปคือแฝดที่บ้านไม่เคยเปิดตัว ชื่อเล่นว่าแฝดคอนเสิร์ต",
+            "labelEn": "Insist the photo shows your never-mentioned twin, nicknamed Concert Twin",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-congee",
+            "labelTh": "เปลี่ยนเรื่องไปเล่าว่าคุณแม่ชอบโจ๊กใส่ขิงเยอะ แล้วจัดหมอนให้แกอย่างจริงใจ",
+            "labelEn": "Change topic to her mother's love of extra-ginger congee and fix her pillow sincerely",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมใหญ่บริษัท จอโปรเจกเตอร์",
+        "locationHeaderEn": "Company Main Meeting Room, Projector Screen",
+        "narrationTh": "หักมุม! บอสเปิดประชุมออนไลน์ทั้งบริษัทจากข้างเตียง แล้วแชร์กล้องคุณขึ้นจอใหญ่ในห้องประชุม เพื่อนร่วมงานสามสิบคนเห็นคุณนอนบนเตียงพร้อมริสแบนด์คอนเสิร์ตโผล่ใต้เทปน้ำเกลือ ฝ่ายบัญชีพิมพ์ในแชตว่า หายไวๆ นะ ตามด้วยอีโมจิไมโครโฟน",
+        "narrationEn": "Twist! The boss launches a company-wide online meeting from the bedside and shares your camera onto the meeting-room big screen. Thirty coworkers see you in bed with a concert wristband peeking under the IV tape. Accounting types get well soon in the chat, followed by a microphone emoji.",
+        "leadLineTh": "ทุกคน นี่คือเพื่อนร่วมงานที่ป่วยหนักจนต้องแอดมิท ข้อห้า ช่วยบอกทุกคนหน่อยว่าคุณเป็นโรคอะไร เผื่อจะได้ระวังกันทั้งออฟฟิศ",
+        "leadLineEn": "Everyone, this is our colleague who was sick enough to be admitted. Point five, please tell everyone your diagnosis so the whole office can take precautions.",
+        "choices": [
+          {
+            "id": "c3-wristband",
+            "labelTh": "บอกว่าริสแบนด์คือป้ายข้อมือคนไข้รุ่นใหม่ที่เรืองแสงได้ตอนมืด",
+            "labelEn": "Claim the wristband is a new glow-in-the-dark patient ID band",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-honest",
+            "labelTh": "ยอมรับต่อหน้าทุกคนว่าป่วยใจ แต่เช้านี้ได้ดูแลแม่บอสจนหายแล้ว",
+            "labelEn": "Admit to everyone you were heart-sick, and caring for her mother cured you",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-xray",
+            "labelTh": "กดสัญญาณเรียกต๋องให้เข็นเปลพาคุณไปเอกซเรย์ด่วนกลางการประชุม",
+            "labelEn": "Ring for Tong to wheel you away for an urgent X-ray mid-meeting",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมใหญ่ ช่วงถามตอบ",
+        "locationHeaderEn": "Main Meeting Room, Q&A Segment",
+        "narrationTh": "คนในห้องประชุมเริ่มแบ่งเป็นสองฝ่าย ฝ่ายหนึ่งส่งดอกไม้ในแชต อีกฝ่ายส่งรูปคอนเสิร์ตเมื่อคืน พี่ก้องเผลอเปิดไมค์ว่าเมื่อคืนไฟลุกมาก คุณแม่ของบอสยกนิ้วโป้งให้คุณผ่านกล้องอย่างไม่รู้อะไรเลย",
+        "narrationEn": "The meeting room splits into two camps: one sends flowers in chat, the other posts last night's concert photos. Senior Kong accidentally unmutes to say last night was on fire. The boss's mother gives you an innocent thumbs-up on camera.",
+        "leadLineTh": "ข้อสุดท้าย ฉันจะพิจารณาโบนัสหลังประชุมนี้ คุณมีอะไรจะพูดให้ทุกคนได้ยินก่อนฉันปิดกล้องไหม",
+        "leadLineEn": "Final point. I review bonuses after this meeting. Anything you want everyone to hear before I turn off the camera?",
+        "choices": [
+          {
+            "id": "c4-mom",
+            "labelTh": "ขออนุญาตลาพักร้อนวันนี้แทนลาป่วย เพื่ออยู่เฝ้าคุณแม่ของบอสต่อ",
+            "labelEn": "Ask to convert today into vacation leave so you can keep watching over her mother",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-concert",
+            "labelTh": "ชวนทั้งบริษัทไปคอนเสิร์ตรอบหน้าด้วยกันเป็นกิจกรรมทีมบิลดิ้ง",
+            "labelEn": "Invite the whole company to the next concert as a team-building outing",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "บทสรุปประชุมทั้งบริษัท",
+        "locationHeaderEn": "Company-Wide Meeting Verdict",
+        "narrationTh": "หน้าจอในห้องประชุมค้างอยู่ที่ใบหน้าบอสซึ่งอ่านไม่ออก เสียงเครื่องวัดชีพจรของคุณแม่ดังติ๊ดเป็นจังหวะกลองรัว ทุกคนในบริษัทกำลังรอฟังว่าคำแถของคุณจะได้โบนัสหรือได้ใบเตือน",
+        "narrationEn": "The meeting screen freezes on the boss's unreadable face. The mother's heart monitor beeps like a drumroll. The entire company waits to learn whether your excuse earns a bonus or a written warning.",
+        "leadLineTh": "เอาล่ะ ฉันตัดสินใจเรื่องการลาของคุณแล้ว และผลก็คือ...",
+        "leadLineEn": "All right. I have made my decision about your leave, and the result is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ลูกน้องคนโปรดของคุณแม่",
+        "titleEn": "The Mother's Favorite Employee",
+        "epilogueTh": "บอสแปลงวันลาป่วยเป็นลาพักร้อนให้ แล้วขอบคุณที่ดูแลแม่ของเธอ คุณแม่ขอเบอร์คุณไว้ชวนกินโจ๊กทุกเช้าวันอาทิตย์ ส่วนโบนัสยังอยู่ครบทุกบาท",
+        "epilogueEn": "The boss converts your sick day into vacation and thanks you for caring for her mother. The mother asks for your number for Sunday congee, and your bonus survives intact.",
+        "badgeTh": "พนักงานกตัญญูดีเด่น",
+        "badgeEn": "Outstanding Caretaker",
+        "secret": false,
+        "unlockHintTh": "ดูแลคุณแม่ของบอสอย่างจริงใจและรักษาความเชื่อของบอสให้สูง",
+        "unlockHintEn": "Care for the boss's mother sincerely and keep Boss's Belief high"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "หัวหน้าแผนกทีมบิลดิ้งคอนเสิร์ต",
+        "titleEn": "Head of Concert Team-Building",
+        "epilogueTh": "บอสไม่เชื่อสักคำ แต่ทั้งบริษัทโหวตให้คุณจัดทริปคอนเสิร์ตปีหน้า คุณรอดใบเตือนแต่ต้องเขียนรายงานความปลอดภัยงานคอนเสิร์ตยาวยี่สิบหน้า",
+        "epilogueEn": "The boss believes nothing, but the company votes you organizer of next year's concert trip. You dodge the warning but must write a twenty-page concert safety report.",
+        "badgeTh": "ผู้จัดทริปจำเป็น",
+        "badgeEn": "Reluctant Trip Organizer",
+        "secret": false,
+        "unlockHintTh": "ทำให้ความสมจริงของอาการป่วยพังแต่สร้างกระแสในห้องประชุมแทน",
+        "unlockHintEn": "Let Illness Realism collapse but rally the meeting room instead"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ริสแบนด์เรืองแสงกลางจอ",
+        "titleEn": "Wristband Glowing on the Big Screen",
+        "epilogueTh": "พยาบาลเดินมาถามกลางประชุมว่าคนไข้เตียงนี้ไม่มีชื่อในระบบเลยค่ะ ทั้งบริษัทได้ยินชัด บอสพิมพ์ในแชตว่า ข้อหก เข้ามาพบที่ห้องพรุ่งนี้เก้าโมง",
+        "epilogueEn": "A nurse walks in mid-meeting asking why this bed's patient isn't in the system. The whole company hears it. The boss types in chat: Point six, my office, 9 AM tomorrow.",
+        "badgeTh": "ผู้ป่วยไร้ชื่อในระบบ",
+        "badgeEn": "Unregistered Patient",
+        "secret": false,
+        "unlockHintTh": "แถเรื่องเกินจริงจนทั้งความเชื่อและความสมจริงตกพร้อมกัน",
+        "unlockHintEn": "Over-stretch your story until both meters crash together"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "บอสก็แอบไปคอนเสิร์ต",
+        "titleEn": "The Boss Was at the Concert Too",
+        "epilogueTh": "ตอนต๋องเข็นเปลพาคุณหนี รูปในสตอรี่พี่ก้องเลื่อนไปเจอบอสยืนเต้นแถวหลังพร้อมแท่งไฟ บอสปิดกล้องทันที แล้วส่งข้อความส่วนตัวมาว่า เราไม่เคยเจอกันเมื่อคืน ตกลงไหม",
+        "epilogueEn": "As Tong wheels you away, Kong's story scrolls to the boss dancing in the back row with a light stick. She kills her camera and messages you privately: We never saw each other last night. Deal?",
+        "badgeTh": "สนธิสัญญาแท่งไฟ",
+        "badgeEn": "Light Stick Treaty",
+        "secret": true,
+        "unlockHintTh": "หนีออกจากการประชุมด้วยเปลของต๋องในจังหวะที่ถูกต้อง",
+        "unlockHintEn": "Escape the meeting on Tong's stretcher at just the right moment"
+      }
+    ],
+    "situationsTh": [
+      "บอสเปิดม่านเตียงข้างๆ มาเยี่ยมแม่ของเธอพอดี",
+      "สตอรี่คอนเสิร์ตของพี่ก้องมีหน้าคุณอยู่แถวหน้าสุด",
+      "ริสแบนด์คอนเสิร์ตโผล่ใต้เทปสายน้ำเกลือปลอม",
+      "บอสแชร์กล้องคุณขึ้นจอใหญ่ในห้องประชุมทั้งบริษัท"
+    ],
+    "situationsEn": [
+      "The boss opens the next curtain to visit her mother",
+      "Senior Kong's concert story shows your face in the front row",
+      "A concert wristband peeks out under your fake IV tape",
+      "The boss shares your camera on the company meeting-room screen"
+    ],
+    "words": {
+      "must": ["ใบรับรองแพทย์", "น้ำเกลือ", "โจ๊ก", "ริสแบนด์", "โบนัส"],
+      "banned": ["คอนเสิร์ต", "แกล้งป่วย", "โดดงาน", "สนุก", "เต้น"]
+    },
+    "directorSecretNotes": [
+      "The boss secretly attended the same concert in the back row; if the player never mentions the concert directly, she quietly softens.",
+      "If the player claims food poisoning, Khun Wanwisa should ask the restaurant name and then say her family ate there yesterday and was fine.",
+      "Reward genuine kindness toward the boss's mother over clever lies; the mother is the real judge here."
+    ]
+  },
+  {
+    "id": "s10-pharmacy-awkward-cart",
+    "episodeNumber": 93,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "ร้านยาหน้าปากซอย: ครีมทาเชื้อราในมือคนที่แอบชอบ",
+    "titleEn": "The Corner Pharmacy: Fungus Cream in Your Crush's Hand",
+    "hookTh": "คุณเดินเข้าร้านยาเพื่อซื้อครีมทาเชื้อราที่เท้าแบบเงียบๆ แต่เภสัชกรคนใหม่คือคนที่คุณแอบชอบมาสามปี และเธออ่านชื่อยาเสียงดังฟังชัด",
+    "hookEn": "You slip into the pharmacy to quietly buy athlete's foot cream, but the new pharmacist is your three-year crush, and she reads the product name loud and clear.",
+    "tropeInspirationTh": "โรแมนติกคอมเมดี้ที่พระเอกเจอนางเอกในจังหวะน่าอายที่สุด",
+    "tropeInspirationEn": "Rom-coms where the lead meets the love interest at the most embarrassing moment",
+    "difficulty": 2,
+    "mood": "heart",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.pharmacy",
+    "secondaryBackdropId": "backdrop.canteen",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "คะแนนในใจเภสัชกร",
+      "primaryLabelEn": "Pharmacist's Impression",
+      "secondaryLabelTh": "ความลับเรื่องเท้า",
+      "secondaryLabelEn": "Foot Secret Safety",
+      "startPrimary": 45,
+      "startSecondary": 70,
+      "initialStatusTh": "หลอดครีมวางอยู่บนเคาน์เตอร์ระหว่างคุณกับเธอ",
+      "initialStatusEn": "The cream tube sits on the counter between you two"
+    },
+    "cast": [
+      {
+        "id": "pharm-praewa",
+        "role": "lead",
+        "nameTh": "เภสัชแพรวา",
+        "nameEn": "Pharmacist Praewa",
+        "titleTh": "เภสัชกรคนใหม่ผู้ซื่อตรงต่อฉลากยา",
+        "titleEn": "New Pharmacist Devoted to Label Accuracy",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "ใส่ใจคนไข้มาก ซักประวัติละเอียดทุกเม็ด ไม่เคยรู้ตัวว่าพูดเสียงดังแค่ไหน",
+        "personalityEn": "Deeply caring, takes thorough histories, never realizes how loud she is",
+        "speechStyleTh": "พูดชัดถ้อยชัดคำเหมือนประกาศเสียงตามสาย ถามคำถามสุขภาพตรงๆ โดยไม่อ้อม",
+        "speechStyleEn": "Crisp and clear like a PA announcement, asks health questions with zero tact",
+        "catchphraseTh": "คันมากี่วันแล้วคะ ระหว่างนิ้วก้อยหรือนิ้วนางคะ",
+        "catchphraseEn": "How many days has it itched? Between the pinky or the ring toe?",
+        "relationshipTh": "คนที่คุณแอบชอบตั้งแต่สมัยเรียนพิเศษ",
+        "relationshipEn": "Your crush since cram school",
+        "secretTipTh": "เธอชื่นชมคนที่ดูแลสุขภาพตัวเองตรงไปตรงมา ความมั่นใจเรื่องเท้าทำคะแนนได้มากกว่าการแถ",
+        "secretTipEn": "She admires people who own their health; confidence about your feet beats dodging",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-mek",
+        "role": "ally",
+        "nameTh": "เมฆ ง่วงตลอด",
+        "nameEn": "Mek the Always Sleepy",
+        "titleTh": "เพื่อนร่วมห้องที่ตามมาซื้อยาแก้ง่วง",
+        "titleEn": "Roommate Here to Buy Anti-Drowsy Pills",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "ตาปรือตลอดเวลา แต่พอเห็นเพื่อนซวยจะตื่นเต็มตาทันทีเพราะอยากดู",
+        "personalityEn": "Permanently half-asleep, but fully awake the moment a friend is in trouble",
+        "speechStyleTh": "พูดยานคาง หาวกลางประโยค ช่วยแถได้แต่ช้ากว่าเหตุการณ์สองจังหวะ",
+        "speechStyleEn": "Drawls and yawns mid-sentence; helps with excuses but two beats too late",
+        "catchphraseTh": "เดี๋ยวนะ... ฮ้าว... มันของเรา... ใช่ เราเป็นเชื้อรา",
+        "catchphraseEn": "Wait... yawn... it's mine... yes, I'm the one with fungus.",
+        "relationshipTh": "รูมเมทที่ใส่รองเท้าแตะคู่เดียวกับคุณบ่อยๆ",
+        "relationshipEn": "Roommate who often borrows your flip-flops",
+        "secretTipTh": "ปลุกเมฆด้วยการบอกว่ามีของฟรี เขาจะรับเป็นเจ้าของครีมทันทีแบบไม่ถามอะไร",
+        "secretTipEn": "Wake Mek by mentioning freebies and he will claim the cream without questions",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-fai",
+        "role": "gossip",
+        "nameTh": "ฝ้าย รีวิวทุกอย่าง",
+        "nameEn": "Fai Reviews Everything",
+        "titleTh": "ไรเดอร์สายคอนเทนต์ที่ไลฟ์ระหว่างส่งของ",
+        "titleEn": "Delivery Rider Who Livestreams Every Drop-Off",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "ขยันส่งของและขยันเล่าเรื่องชาวบ้านพอๆ กัน คิดว่าทุกออเดอร์คือคอนเทนต์",
+        "personalityEn": "Equally hardworking at deliveries and storytelling; every order is content to her",
+        "speechStyleTh": "พูดเร็วแบบนักรีวิว ใส่คำว่า 'แม่' และ 'ปังมาก' ในทุกประโยค",
+        "speechStyleEn": "Rapid reviewer talk, sprinkling 'girl' and 'iconic' into every line",
+        "catchphraseTh": "ออเดอร์นี้ปังมากแม่ ใครสั่งครีมทาเชื้อราหลอดใหญ่คะ",
+        "catchphraseEn": "This order is iconic, girl! Who ordered the jumbo fungus cream?",
+        "relationshipTh": "ไรเดอร์ประจำออฟฟิศคุณ",
+        "relationshipEn": "The usual rider for your office",
+        "secretTipTh": "ให้ทิปฝ้ายแล้วขอให้รีวิวร้านยาแทนลูกค้า เธอจะหันกล้องไปที่หน้าร้านทันที",
+        "secretTipEn": "Tip Fai and ask her to review the pharmacy instead of the customer",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เภสัชแพรวากดส่งยาผ่านแอปให้แทนเพราะครีมหลอดเล็กหมด ไรเดอร์ฝ้ายเลยมาส่งถึงโรงอาหารออฟฟิศตอนเที่ยงพร้อมตะโกนชื่อสินค้ากลางคนทั้งตึก!",
+    "plotTwistEn": "Out of small tubes, Praewa sends the cream via delivery app. Rider Fai brings it to your office canteen at lunch and shouts the product name in front of everyone!",
+    "carryOverItemTh": "ถุงยาสีขาวเขียนว่าใช้ทาวันละสองครั้ง",
+    "carryOverItemEn": "White pharmacy bag: apply twice daily",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.pharmacy",
+        "locationHeaderTh": "ร้านยาปากซอย เจ็ดโมงครึ่งเช้า",
+        "locationHeaderEn": "Corner Pharmacy, 7:30 AM",
+        "narrationTh": "คุณใส่หมวกแก๊ปกับหน้ากากเดินเข้าร้านยาเหมือนสายลับ หยิบครีมทาเชื้อราวางบนเคาน์เตอร์แล้วเงยหน้า เภสัชกรคนใหม่คือแพรวา คนที่คุณแอบชอบตั้งแต่ ม.ห้า เธอยิ้มจำคุณได้ แล้วยกหลอดครีมขึ้นอ่านฉลาก",
+        "narrationEn": "You enter in a cap and mask like a spy, place the fungus cream on the counter, and look up. The new pharmacist is Praewa, your crush since eleventh grade. She smiles in recognition, then lifts the tube to read the label.",
+        "leadLineTh": "อ้าว จำได้ไหมเราเรียนพิเศษด้วยกัน ครีมรักษาเชื้อราที่เท้านะคะ ขอดูอาการหน่อยได้ไหม จะได้จ่ายยาถูกตัว",
+        "leadLineEn": "Oh! Remember me from cram school? This is antifungal foot cream. May I see the affected area so I dispense the right one?",
+        "choices": [
+          {
+            "id": "c1-roommate",
+            "labelTh": "บอกว่าซื้อให้รูมเมทที่ยืนหาวอยู่หลังร้าน เขาอายเลยส่งคุณมา",
+            "labelEn": "Say it is for your yawning roommate in the back; he was too shy to ask",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-research",
+            "labelTh": "อ้างว่ากำลังทำรีวิวเปรียบเทียบครีมทุกยี่ห้อให้เพจสุขภาพ",
+            "labelEn": "Claim you are comparing every cream brand for a health page review",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-own",
+            "labelTh": "ยอมรับเบาๆ ว่าของตัวเอง เพราะวิ่งตอนเย็นแล้วใส่ถุงเท้าชื้น",
+            "labelEn": "Quietly admit it's yours from evening runs in damp socks",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.pharmacy",
+        "locationHeaderTh": "หน้าเคาน์เตอร์ยา คิวเริ่มยาว",
+        "locationHeaderEn": "Pharmacy Counter, Queue Building Up",
+        "narrationTh": "ลูกค้าต่อคิวด้านหลังสามคน คุณป้าซื้อยาหอมกำลังเงี่ยหูฟัง เมฆตื่นเต็มตาแล้วเดินมาข้างคุณพร้อมรองเท้าแตะที่ยืมคุณใส่ แพรวาหยิบแผ่นพับวิธีรักษาเชื้อราขึ้นมาอธิบายทีละขั้นด้วยเสียงที่ได้ยินถึงหน้าร้าน",
+        "narrationEn": "Three customers queue behind you, and an auntie buying herbal inhalers is clearly eavesdropping. Mek is suddenly wide awake beside you, wearing your borrowed flip-flops. Praewa unfolds a fungus-care leaflet and explains every step loudly enough to reach the street.",
+        "leadLineTh": "ขั้นแรกล้างเท้าให้สะอาด ขั้นที่สองซับให้แห้งโดยเฉพาะซอกนิ้ว ขั้นที่สามห้ามใช้รองเท้าร่วมกับใครนะคะ เอ๊ะ รองเท้าแตะที่เพื่อนใส่อยู่ใช่ของคุณหรือเปล่าคะ",
+        "leadLineEn": "Step one, wash your feet. Step two, dry them, especially between the toes. Step three, never share footwear. Wait, are those flip-flops your friend is wearing yours?",
+        "choices": [
+          {
+            "id": "c2-mek",
+            "labelTh": "สะกิดเมฆด้วยคำว่าของฟรี ให้เขารับเป็นเจ้าของครีมกับรองเท้าทั้งหมด",
+            "labelEn": "Whisper 'freebies' to Mek so he claims both the cream and the flip-flops",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-notes",
+            "labelTh": "หยิบโทรศัพท์จดทุกขั้นตอนอย่างตั้งใจ แล้วชมว่าเธออธิบายเก่งมาก",
+            "labelEn": "Earnestly take notes on your phone and praise how well she explains",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.canteen",
+        "locationHeaderTh": "โรงอาหารออฟฟิศ เที่ยงตรง",
+        "locationHeaderEn": "Office Canteen, Noon Sharp",
+        "narrationTh": "หักมุม! ครีมหลอดเล็กหมด แพรวาเลยกดส่งผ่านแอปให้ตอนเที่ยง ฝ้ายไรเดอร์สายไลฟ์เดินเข้าโรงอาหารออฟฟิศพร้อมกล้องหน้า ชูถุงยาสีขาวขึ้นสูงกลางคนเข้าแถวซื้อข้าวราดแกงนับร้อย",
+        "narrationEn": "Twist! The small tubes were out, so Praewa sent one by app at noon. Fai, the livestreaming rider, strides into your office canteen with her front camera on, holding the white pharmacy bag high above a hundred people queuing for curry rice.",
+        "leadLineTh": "ออเดอร์จากร้านยาปากซอยค่ะแม่ ครีมรักษาเชื้อราที่เท้าหลอดใหญ่ เภสัชฝากบอกว่าทาวันละสองครั้งห้ามลืมนะคะ ใครสั่งคะ ยกมือหน่อย!",
+        "leadLineEn": "Order from the corner pharmacy, girl! Jumbo antifungal foot cream! The pharmacist says apply twice daily, don't forget! Who ordered? Hands up!",
+        "choices": [
+          {
+            "id": "c3-boss",
+            "labelTh": "ชี้ไปที่โต๊ะผู้บริหารแล้วบอกว่าเป็นของฝากสุขภาพที่ฝ่ายบุคคลสั่งให้ทุกคน",
+            "labelEn": "Point at the executives' table and say HR ordered it as a staff wellness gift",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-proud",
+            "labelTh": "ยืนขึ้นรับอย่างภูมิใจ แล้วเล่าว่าเภสัชกรเก่งที่สุดในซอยดูแลคุณอยู่",
+            "labelEn": "Stand up proudly and say the best pharmacist on the street is looking after you",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-review",
+            "labelTh": "ให้ทิปฝ้ายร้อยบาทแล้วขอให้หันกล้องไปรีวิวร้านยาแทนคุณ",
+            "labelEn": "Tip Fai a hundred baht and ask her to turn the camera to review the pharmacy",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.canteen",
+        "locationHeaderTh": "โต๊ะกลางโรงอาหาร ไลฟ์ยังไม่ตัด",
+        "locationHeaderEn": "Middle Canteen Table, Live Still Rolling",
+        "narrationTh": "ไลฟ์ของฝ้ายมีคนดูหลักพัน และหนึ่งในนั้นคือแพรวาที่เพิ่งพิมพ์คอมเมนต์ว่า อย่าลืมซับซอกนิ้วให้แห้งนะคะ เมฆที่ตามมากินข้าวด้วยถอดรองเท้าแตะออกเงียบๆ ใต้โต๊ะ เพื่อนร่วมงานเริ่มขยับเก้าอี้หนีห่างคุณทีละนิด",
+        "narrationEn": "Fai's live has thousands of viewers, one of whom is Praewa, who just commented: don't forget to dry between your toes! Mek, who tagged along for lunch, quietly kicks off the flip-flops under the table. Coworkers inch their chairs away from you.",
+        "leadLineTh": "แม่ๆ เภสัชคอมเมนต์มาด้วย ใครเป็นเจ้าของครีมพูดอะไรกับเภสัชหน่อยไหมคะ คนดูรออยู่!",
+        "leadLineEn": "Girl, the pharmacist is commenting! Owner of the cream, anything to say to her? Viewers are waiting!",
+        "choices": [
+          {
+            "id": "c4-ask",
+            "labelTh": "มองกล้องแล้วชวนเภสัชไปกินข้าวเย็น เผื่อเธออยากติดตามอาการต่อหน้า",
+            "labelEn": "Look into the camera and invite the pharmacist to dinner for an in-person follow-up",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-deny",
+            "labelTh": "ยืนยันเสียงแข็งว่าคุณแค่รับแทนเพื่อนบ้าน แล้วรีบเดินออกจากเฟรม",
+            "labelEn": "Firmly insist you only received it for a neighbor and hurry out of frame",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.canteen",
+        "locationHeaderTh": "บทสรุปที่โรงอาหาร",
+        "locationHeaderEn": "Canteen Verdict",
+        "narrationTh": "ช้อนทุกคันในโรงอาหารหยุดนิ่ง ไลฟ์ของฝ้ายเด้งแจ้งเตือนว่ามีคอมเมนต์ใหม่จากบัญชีของร้านยา หลอดครีมในถุงสีขาวกำลังจะกลายเป็นจุดเริ่มต้นของความรัก หรือจุดจบของชื่อเสียงคุณ",
+        "narrationEn": "Every spoon in the canteen freezes. Fai's live pings with a new comment from the pharmacy's account. The tube in the white bag is about to become the start of a romance, or the end of your reputation.",
+        "leadLineTh": "แม่ เภสัชตอบมาแล้วค่ะ อ่านให้ฟังนะ เธอบอกว่า...",
+        "leadLineEn": "Girl, the pharmacist replied! I'll read it out. She says...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นัดติดตามอาการครั้งแรก",
+        "titleEn": "The First Follow-Up Date",
+        "epilogueTh": "แพรวาตอบว่าชอบคนที่กล้าดูแลตัวเองแบบไม่อาย แล้วรับนัดกินข้าวเย็น เธอเอาแป้งโรยเท้ามาฝากด้วย ทั้งโรงอาหารปรบมือให้ครีมหลอดที่กลายเป็นกามเทพ",
+        "epilogueEn": "Praewa replies she likes people who look after themselves without shame and accepts dinner. She brings you foot powder as a gift, and the canteen applauds the tube that played Cupid.",
+        "badgeTh": "คู่รักเชื้อราหาย",
+        "badgeEn": "Fungus-Free Romance",
+        "secret": false,
+        "unlockHintTh": "เลือกความจริงใจกับเภสัชกรจนคะแนนในใจเธอสูง",
+        "unlockHintEn": "Be sincere with the pharmacist until her impression of you is high"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ฝ่ายบุคคลสั่งครีมให้ทั้งตึก",
+        "titleEn": "HR Orders Cream for the Whole Building",
+        "epilogueTh": "ผู้บริหารเชื่อว่าเป็นสวัสดิการจริง เลยสั่งครีมทาเชื้อราให้พนักงานทุกคนคนละหลอด ความลับคุณปลอดภัย แต่ร้านยาปากซอยต้องปิดรับออเดอร์ไปสามวัน",
+        "epilogueEn": "Management believes it was a real perk and orders every employee a tube. Your secret is safe, but the corner pharmacy has to pause orders for three days.",
+        "badgeTh": "สวัสดิการเท้าแห่งชาติ",
+        "badgeEn": "National Foot Benefit",
+        "secret": false,
+        "unlockHintTh": "ปกป้องความลับเรื่องเท้าด้วยการโยนเรื่องให้ใหญ่เกินจริง",
+        "unlockHintEn": "Protect the foot secret by blowing the story up to absurd size"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ฉายาใหม่ประจำออฟฟิศ",
+        "titleEn": "A New Office Nickname",
+        "epilogueTh": "แพรวาคอมเมนต์ว่า อ้าว เมื่อเช้ายอมรับแล้วนี่คะว่าของตัวเอง ทั้งไลฟ์แตกฮือ ตั้งแต่วันนั้นเพื่อนร่วมงานเรียกคุณว่าหลอดใหญ่ และไม่มีใครนั่งโต๊ะเดียวกับคุณอีกเลย",
+        "epilogueEn": "Praewa comments: but you admitted it was yours this morning! The live erupts. From then on coworkers call you Jumbo Tube, and nobody shares a table with you again.",
+        "badgeTh": "คุณหลอดใหญ่",
+        "badgeEn": "Mister Jumbo Tube",
+        "secret": false,
+        "unlockHintTh": "ยอมรับกับเภสัชตอนเช้าแล้วไปปฏิเสธกลางไลฟ์ตอนเที่ยง",
+        "unlockHintEn": "Admit it in the morning, then deny it on the noon livestream"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "รีวิวร้านยาที่เปลี่ยนชีวิต",
+        "titleEn": "The Pharmacy Review That Changed Everything",
+        "epilogueTh": "ฝ้ายหันกล้องไปรีวิวร้านยาจนไวรัล ร้านขายดีจนเจ้าของจ้างคุณเป็นพรีเซนเตอร์ แพรวาต้องมาถ่ายโฆษณาคู่กับคุณทุกสัปดาห์ โดยที่ไม่มีใครรู้ว่าหลอดนั้นเป็นของใคร",
+        "epilogueEn": "Fai's pharmacy review goes viral. Business booms so much the owner hires you as spokesperson, and Praewa shoots ads with you weekly, while nobody ever learns whose tube it was.",
+        "badgeTh": "พรีเซนเตอร์ร้านยาจำเป็น",
+        "badgeEn": "Accidental Pharmacy Spokesperson",
+        "secret": true,
+        "unlockHintTh": "เปลี่ยนเป้ากล้องของคนปล่อยข่าวให้หันไปหาร้านแทนตัวคุณ",
+        "unlockHintEn": "Redirect the gossip's camera from you to the shop itself"
+      }
+    ],
+    "situationsTh": [
+      "เภสัชกรคนใหม่คือคนที่คุณแอบชอบมาสามปี",
+      "เธออ่านชื่อครีมทาเชื้อราที่เท้าเสียงดังกลางร้าน",
+      "รูมเมทใส่รองเท้าแตะของคุณมายืนข้างๆ พอดี",
+      "ไรเดอร์ตะโกนชื่อยากลางโรงอาหารออฟฟิศตอนเที่ยง"
+    ],
+    "situationsEn": [
+      "The new pharmacist is your crush of three years",
+      "She reads the antifungal foot cream's name out loud",
+      "Your roommate is standing next to you in your flip-flops",
+      "A rider shouts the product name in your office canteen at noon"
+    ],
+    "words": {
+      "must": ["เภสัช", "ครีม", "ซอกนิ้ว", "รองเท้าแตะ", "ไรเดอร์"],
+      "banned": ["เชื้อรา", "คัน", "เหม็น", "ฮ่องกงฟุต", "ของเรา"]
+    },
+    "directorSecretNotes": [
+      "Praewa has had athlete's foot herself from pharmacy-school dorm days and reacts warmly to anyone honest about it.",
+      "If the player blames Mek, Mek should accept it so sleepily that he also admits to the player's other secrets by accident.",
+      "If the player admits ownership in act 1 and denies it in act 4, steer toward the busted ending."
+    ]
+  },
+  {
+    "id": "s10-gym-bubble-tea-bust",
+    "episodeNumber": 94,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "ชานมไข่มุกในล็อกเกอร์: เทรนเนอร์ขอตรวจกระเป๋า",
+    "titleEn": "Bubble Tea in the Locker: The Trainer Checks Your Bag",
+    "hookTh": "คุณบอกเทรนเนอร์ว่าคุมอาหารมาสองอาทิตย์ แต่เขาได้ยินเสียงไข่มุกถูกดูดดังจากหลังเครื่องลู่วิ่ง และน้ำหนักวันนี้ขึ้นมาสองกิโล",
+    "hookEn": "You told your trainer you have dieted for two weeks, but he hears tapioca pearls being slurped behind the treadmill, and today's weigh-in is up two kilos.",
+    "tropeInspirationTh": "หนังกีฬาสายโค้ชโหดที่ต้องพิสูจน์ตัวเองในสังเวียน",
+    "tropeInspirationEn": "Sports films with a tough coach and a do-or-die bout to prove yourself",
+    "difficulty": 3,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.gym",
+    "secondaryBackdropId": "backdrop.muay-thai-ring",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความศรัทธาของโค้ช",
+      "primaryLabelEn": "Coach's Faith",
+      "secondaryLabelTh": "พลังน้ำตาลในเลือด",
+      "secondaryLabelEn": "Sugar Rush Energy",
+      "startPrimary": 55,
+      "startSecondary": 60,
+      "initialStatusTh": "หลอดชานมยังคาอยู่ในกระเป๋ากางเกงคุณ",
+      "initialStatusEn": "A boba straw is still sticking out of your pocket"
+    },
+    "cast": [
+      {
+        "id": "coach-yod",
+        "role": "lead",
+        "nameTh": "โค้ชยอด กล้ามโต",
+        "nameEn": "Coach Yod",
+        "titleTh": "เทรนเนอร์ส่วนตัวผู้นับแคลอรีได้ด้วยสายตา",
+        "titleEn": "Personal Trainer Who Counts Calories by Sight",
+        "assetId": "avatar.m3-sporty",
+        "personalityTh": "จริงจังกับทุกกรัมของน้ำตาล แต่ใจอ่อนกับคนที่ไม่ยอมแพ้",
+        "personalityEn": "Serious about every gram of sugar, soft on anyone who refuses to quit",
+        "speechStyleTh": "ตะโกนนับเลขตลอดแม้ไม่ได้ออกกำลัง พูดทุกอย่างเป็นหน่วยแคลอรีและเซต",
+        "speechStyleEn": "Shouts counts even when not exercising; expresses everything in calories and sets",
+        "catchphraseTh": "ชานมหนึ่งแก้วเท่ากับวิ่งสี่สิบนาที อีกสามเซต ไม่มีข้อแม้!",
+        "catchphraseEn": "One bubble tea equals forty minutes of running. Three more sets, no excuses!",
+        "relationshipTh": "โค้ชที่คุณจ่ายคอร์สล่วงหน้าไปสามเดือน",
+        "relationshipEn": "Coach you prepaid for three months",
+        "secretTipTh": "ถ้าคุณขอแลกความผิดด้วยการออกกำลังเพิ่มแบบใจสู้ โค้ชจะนับถือมากกว่าการแก้ตัว",
+        "secretTipEn": "Offer to pay for the sin with extra reps and he respects it more than any excuse",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-tonkla",
+        "role": "ally",
+        "nameTh": "ต้นกล้า เพื่อนซี้สายกิน",
+        "nameEn": "Tonkla the Foodie Pal",
+        "titleTh": "เพื่อนสมัครยิมพร้อมกันที่ยังไม่เคยเหงื่อออก",
+        "titleEn": "Gym Buddy Who Has Never Broken a Sweat",
+        "assetId": "cast.dorm-night.ton.neutral",
+        "personalityTh": "ใจดี ขี้เกรงใจ ชวนกินเก่งกว่าชวนวิ่ง และพกขนมไว้ทุกกระเป๋า",
+        "personalityEn": "Kind and polite, better at suggesting snacks than sprints, with snacks in every pocket",
+        "speechStyleTh": "พูดอ้อมแอ้มเหมือนขอโทษตลอด ชอบใช้คำว่า 'นิดเดียวเอง'",
+        "speechStyleEn": "Mumbles apologetically and keeps saying 'just a tiny bit'",
+        "catchphraseTh": "หวานน้อยนะโค้ช นิดเดียวเอง ไข่มุกก็แค่สามสิบเม็ด",
+        "catchphraseEn": "It was low sugar, coach! Just a tiny bit, only thirty pearls.",
+        "relationshipTh": "ผู้ร่วมก่อการที่ซื้อชานมมาให้",
+        "relationshipEn": "Co-conspirator who bought the bubble tea",
+        "secretTipTh": "ให้ต้นกล้ารับว่าซื้อมาเองเพื่อเป็นรางวัลหลังเล่นครบเดือน โค้ชจะลดโทษลงครึ่งหนึ่ง",
+        "secretTipEn": "Have Tonkla say he bought it as a one-month milestone reward to halve the penalty",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-jenny",
+        "role": "gossip",
+        "nameTh": "เจนนี่ สายฟิตโพสต์ทุกเซต",
+        "nameEn": "Jenny the Fitfluencer",
+        "titleTh": "สมาชิกยิมที่ถ่ายกระจกทุกห้านาที",
+        "titleEn": "Gym Member Who Takes Mirror Selfies Every Five Minutes",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "เห็นทุกอย่างผ่านกระจกเงาในยิม และถือว่าเป็นหน้าที่ที่ต้องรายงานให้โค้ชรู้",
+        "personalityEn": "Sees everything through the gym mirrors and considers reporting it her civic duty",
+        "speechStyleTh": "พูดแบบอินฟลูฯ ใส่ภาษาอังกฤษคำสองคำ ชอบลากเสียงว่า 'ไม่โอเคนะคะ'",
+        "speechStyleEn": "Influencer cadence with English sprinkled in; drags out 'so not okay'",
+        "catchphraseTh": "โค้ชขา ในสตอรี่หนูติดแก้วชานมมุมซ้ายล่างนะคะ ไม่โอเคเลย",
+        "catchphraseEn": "Coach, there's a boba cup in the bottom-left of my story. So not okay.",
+        "relationshipTh": "ลูกศิษย์คนโปรดของโค้ชที่อยากได้ตำแหน่งเดียวกับคุณ",
+        "relationshipEn": "Coach's favorite student, eyeing your spot in his program",
+        "secretTipTh": "ถามเจนนี่ว่าเวย์รสช็อกโกแลตในกระบอกของเธอใส่น้ำตาลกี่ช้อน เธอจะเงียบทันที",
+        "secretTipEn": "Ask how many spoons of sugar are in her chocolate whey and she goes silent",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "โค้ชประกาศว่าวันนี้คือวันชั่งน้ำหนักชิงรางวัลเปลี่ยนรูปร่าง และพาคุณขึ้นเวทีมวยไทยหลังยิมเพื่อเผาผลาญชานมต่อหน้าสมาชิกทั้งหมด!",
+    "plotTwistEn": "The coach declares it Transformation Weigh-In Day and marches you into the Muay Thai ring behind the gym to burn off the bubble tea in front of every member!",
+    "carryOverItemTh": "หลอดชานมไข่มุกสีชมพูที่หักครึ่ง",
+    "carryOverItemEn": "Pink boba straw snapped in half",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "ยิมย่านออฟฟิศ หลังเลิกงานหกโมงเย็น",
+        "locationHeaderEn": "Office-District Gym, 6 PM After Work",
+        "narrationTh": "คุณแอบดูดชานมไข่มุกหวานร้อยเปอร์เซ็นต์หลังลู่วิ่งตัวสุดท้าย เสียงไข่มุกเม็ดสุดท้ายดังสะท้อนทั่วยิมเหมือนลำโพงซับวูฟเฟอร์ โค้ชยอดหันขวับ ตาชาร์จพลังเหมือนเห็นศัตรูของชาติ แล้วเดินมาพร้อมตาชั่งดิจิทัล",
+        "narrationEn": "You secretly sip a hundred-percent-sugar bubble tea behind the last treadmill. The final pearl's slurp echoes through the gym like a subwoofer. Coach Yod whips around, eyes charged like he spotted a national enemy, and marches over with a digital scale.",
+        "leadLineTh": "เมื่อกี้เสียงอะไร! สองอาทิตย์ที่แล้วคุณบอกผมว่าเลิกน้ำตาลแล้ว ขึ้นตาชั่งเดี๋ยวนี้ หนึ่ง สอง สาม!",
+        "leadLineEn": "What was that sound?! Two weeks ago you told me you quit sugar. On the scale, now! One, two, three!",
+        "choices": [
+          {
+            "id": "c1-air",
+            "labelTh": "อ้างว่าเป็นเสียงเครื่องดูดอากาศใหม่ของยิมที่เพิ่งติดตั้ง",
+            "labelEn": "Claim it was the gym's newly installed ventilation unit",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-carb",
+            "labelTh": "บอกว่านี่คือการโหลดคาร์บตามหลักนักกีฬาก่อนเล่นหนักวันนี้",
+            "labelEn": "Say it is athlete-style carb loading before today's heavy session",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-sorry",
+            "labelTh": "ยกมือไหว้แล้วขอวิ่งเพิ่มสี่สิบนาทีแลกกับชานมแก้วนี้",
+            "labelEn": "Bow apologetically and offer forty extra minutes of running for this cup",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "มุมตาชั่งหน้ากระจกยาว",
+        "locationHeaderEn": "Scale Corner by the Mirror Wall",
+        "narrationTh": "ตาชั่งขึ้นเลขบวกสองกิโลพร้อมเสียงปี๊บที่เหมือนตัดสินคดี เจนนี่ยื่นโทรศัพท์ให้โค้ชดูสตอรี่ที่มีแก้วชานมติดมุมจอ ต้นกล้าค่อยๆ ซ่อนถุงขนมโตเกียวไว้ข้างหลังแต่กลิ่นไส้ครีมลอยไปทั่วมุมตาชั่ง",
+        "narrationEn": "The scale beeps plus two kilos like a court verdict. Jenny hands the coach her phone, showing a story with your boba cup in the corner. Tonkla slowly hides a bag of Thai crepes behind his back, but the custard smell drifts across the scale corner.",
+        "leadLineTh": "สองกิโล! ในสองอาทิตย์! คุณกินอะไรเข้าไป อธิบายมาเป็นเซต เซตละหนึ่งประโยค ห้ามเกินสามเซต!",
+        "leadLineEn": "Two kilos! In two weeks! What did you eat? Explain in sets, one sentence per set, no more than three sets!",
+        "choices": [
+          {
+            "id": "c2-muscle",
+            "labelTh": "ยืนยันว่าน้ำหนักที่ขึ้นคือกล้ามเนื้อล้วนจากการยกขวดชานมทุกวัน",
+            "labelEn": "Insist the gain is pure muscle from lifting boba cups daily",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-tonkla",
+            "labelTh": "ส่งซิกให้ต้นกล้ารับว่าเขาซื้อมาเป็นรางวัลฉลองครบหนึ่งเดือน",
+            "labelEn": "Cue Tonkla to say he bought it as a one-month milestone reward",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.muay-thai-ring",
+        "locationHeaderTh": "เวทีมวยไทยหลังยิม ไฟสปอตไลต์เปิดแล้ว",
+        "locationHeaderEn": "Muay Thai Ring Behind the Gym, Spotlights On",
+        "narrationTh": "หักมุม! โค้ชเป่านกหวีดเรียกสมาชิกทั้งยิมมาที่เวทีมวยหลังร้าน ป้ายเขียนว่าวันชั่งน้ำหนักชิงรางวัลเปลี่ยนรูปร่าง คุณถูกสวมนวมสีแดงพร้อมมงคลบนหัว คู่ชกของคุณคือกระสอบทรายที่แปะรูปแก้วชานมไว้ตรงกลาง",
+        "narrationEn": "Twist! The coach whistles the whole gym over to the boxing ring out back. A banner reads Transformation Weigh-In Day. You are fitted with red gloves and a ceremonial headband, and your opponent is a punching bag with a bubble-tea photo taped to its center.",
+        "leadLineTh": "ทุกคนครับ วันนี้เรามีผู้ท้าชิงที่สะสมน้ำตาลมาสองกิโล จะเผาผลาญชานมต่อหน้าทุกคน ก่อนชก มีอะไรจะประกาศไหม!",
+        "leadLineEn": "Everyone! Today's challenger has stored up two kilos of sugar and will burn off that bubble tea before your eyes. Before the bout, any announcements?",
+        "choices": [
+          {
+            "id": "c3-wai",
+            "labelTh": "ร่ายรำไหว้ครูแบบจริงจังสุดใจจนสมาชิกเงียบกริบทั้งเวที",
+            "labelEn": "Perform a fully earnest pre-fight wai kru dance until the ring goes silent",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-sugar",
+            "labelTh": "ประกาศว่าพลังน้ำตาลคืออาวุธลับ แล้วต่อยกระสอบรัวแบบไม่หายใจ",
+            "labelEn": "Declare sugar your secret weapon and pummel the bag without breathing",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-jenny",
+            "labelTh": "ท้าให้เจนนี่ขึ้นมาชั่งน้ำหนักด้วย แล้วถามถึงเวย์ช็อกโกแลตของเธอ",
+            "labelEn": "Challenge Jenny to weigh in too and ask about her chocolate whey",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.muay-thai-ring",
+        "locationHeaderTh": "ยกที่สาม เหงื่อเริ่มท่วมสังเวียน",
+        "locationHeaderEn": "Round Three, Sweat Pooling in the Ring",
+        "narrationTh": "สมาชิกยิมเริ่มเชียร์ชื่อคุณเป็นจังหวะ ต้นกล้าโบกผ้าขนหนูข้างเวทีพร้อมกัดโตเกียวไปด้วย เจนนี่ไลฟ์สดและยอดคนดูพุ่งขึ้นเรื่อยๆ กระสอบทรายแกว่งจนรูปชานมหลุดปลิวไปติดหน้าโค้ช",
+        "narrationEn": "Gym members chant your name in rhythm. Tonkla waves a towel ringside while munching a crepe. Jenny goes live and viewers keep climbing. The punching bag swings so hard the boba photo flies off and sticks to the coach's face.",
+        "leadLineTh": "ยกสุดท้ายแล้ว! ตอบมาคำเดียว คุณจะเลิกชานมจริงไหม หรือจะเป็นนักมวยน้ำตาลตลอดไป!",
+        "leadLineEn": "Final round! One answer: will you truly quit bubble tea, or stay a sugar fighter forever?",
+        "choices": [
+          {
+            "id": "c4-zero",
+            "labelTh": "สาบานว่าจะสั่งหวานศูนย์เปอร์เซ็นต์ตลอดคอร์สที่เหลือ",
+            "labelEn": "Swear to order zero-percent sugar for the rest of the program",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-brand",
+            "labelTh": "ประกาศตั้งค่ายมวยสายชานม ฝึกหนักแล้วกินรางวัลได้แก้วละหนึ่งยก",
+            "labelEn": "Announce a boba boxing camp: one cup earned per round fought",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.muay-thai-ring",
+        "locationHeaderTh": "บทสรุปกลางสังเวียน",
+        "locationHeaderEn": "Verdict in the Ring",
+        "narrationTh": "โค้ชยอดถอดรูปชานมออกจากหน้า แล้วยกตาชั่งขึ้นกลางเวที เสียงเชียร์เงียบลง เหลือแค่เสียงหอบของคุณกับเสียงต้นกล้าเคี้ยวโตเกียว ชะตาคอร์สสามเดือนของคุณกำลังจะถูกตัดสิน",
+        "narrationEn": "Coach Yod peels the boba photo off his face and sets the scale in the center of the ring. The cheering fades, leaving only your panting and Tonkla chewing a crepe. The fate of your three-month program is about to be decided.",
+        "leadLineTh": "ผมดูเซตนี้ทั้งหมดแล้ว และคำตัดสินของโค้ชก็คือ...",
+        "leadLineEn": "I've watched this entire set, and the coach's verdict is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ลูกศิษย์หัวใจนักสู้",
+        "titleEn": "The Student With a Fighter's Heart",
+        "epilogueTh": "โค้ชซึ้งกับการไหว้ครูและคำสาบานของคุณ ยกให้เป็นสมาชิกตัวอย่างประจำเดือน พร้อมสัญญาว่าถ้าครบคอร์สจะพาไปกินชานมหวานยี่สิบห้าเปอร์เซ็นต์ด้วยกันหนึ่งแก้ว",
+        "epilogueEn": "Moved by your wai kru and your vow, the coach names you Member of the Month and promises one shared twenty-five-percent-sugar bubble tea when you finish the program.",
+        "badgeTh": "นักชกหวานน้อย",
+        "badgeEn": "Low-Sugar Fighter",
+        "secret": false,
+        "unlockHintTh": "แสดงความใจสู้ให้ความศรัทธาของโค้ชพุ่งสูง",
+        "unlockHintEn": "Show real grit so the Coach's Faith climbs high"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ค่ายมวยไข่มุกแห่งแรกของโลก",
+        "titleEn": "The World's First Boba Boxing Camp",
+        "epilogueTh": "โค้ชไม่เชื่อเรื่องคาร์บโหลด แต่คลิปคุณชกกระสอบชานมไวรัลจนมีคนสมัครคลาสใหม่ห้าสิบคน ยิมเปิดคลาสมวยชานมทุกวันเสาร์ และคุณต้องเป็นผู้ช่วยสอนฟรีสามเดือน",
+        "epilogueEn": "The coach doesn't buy the carb-loading story, but your boba-bag clip goes viral and fifty people sign up. The gym launches Saturday Boba Boxing, and you assist for free for three months.",
+        "badgeTh": "ผู้ช่วยครูมวยน้ำตาล",
+        "badgeEn": "Sugar Boxing Assistant",
+        "secret": false,
+        "unlockHintTh": "ดันพลังน้ำตาลในเลือดให้สูงสุดจนกลายเป็นโชว์",
+        "unlockHintEn": "Max out Sugar Rush Energy until it becomes a show"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "แบล็กลิสต์ร้านชานมหน้ายิม",
+        "titleEn": "Blacklisted at the Boba Shop",
+        "epilogueTh": "โค้ชเดินไปติดรูปคุณที่ร้านชานมหน้ายิมพร้อมข้อความว่า ห้ามขายให้คนนี้ ต้นกล้าแอบซื้อมาให้ก็โดนจับได้ ทั้งคู่ต้องวิ่งรอบสวนสาธารณะทุกเช้าตีห้าพร้อมโค้ช",
+        "epilogueEn": "The coach posts your photo at the boba shop by the gym: Do not sell to this person. Tonkla gets caught smuggling you a cup, and now you both run park laps with the coach at 5 AM.",
+        "badgeTh": "บุคคลต้องห้ามร้านชานม",
+        "badgeEn": "Banned From Boba",
+        "secret": false,
+        "unlockHintTh": "แถเรื่องกล้ามเนื้อจนความศรัทธาของโค้ชหมดลง",
+        "unlockHintEn": "Push the muscle-gain story until the coach loses all faith"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ตาชั่งของเจนนี่",
+        "titleEn": "Jenny's Weigh-In",
+        "epilogueTh": "เจนนี่ขึ้นชั่งแล้วตาชั่งขึ้นบวกสามกิโล เพราะเวย์ช็อกโกแลตของเธอผสมโกโก้หวานเย็นทุกแก้ว โค้ชหันไปเทศนาเธอยาวสองชั่วโมง ส่วนคุณได้รับฉายาว่าคนซื่อสัตย์ที่สุดในยิม",
+        "epilogueEn": "Jenny steps on the scale: plus three kilos, thanks to iced sweet cocoa in every chocolate whey. The coach lectures her for two hours, and you are crowned the most honest member in the gym.",
+        "badgeTh": "ผู้เปิดโปงเวย์ปลอม",
+        "badgeEn": "Fake Whey Exposer",
+        "secret": true,
+        "unlockHintTh": "ลากคนปล่อยข่าวขึ้นตาชั่งต่อหน้าทุกคน",
+        "unlockHintEn": "Drag the gossip onto the scale in front of everyone"
+      }
+    ],
+    "situationsTh": [
+      "เสียงดูดไข่มุกเม็ดสุดท้ายดังสะท้อนทั่วยิม",
+      "ตาชั่งดิจิทัลขึ้นเลขบวกสองกิโลต่อหน้าโค้ช",
+      "สตอรี่ของเจนนี่ติดแก้วชานมของคุณที่มุมจอ",
+      "คุณต้องขึ้นเวทีมวยชกกระสอบที่แปะรูปชานม"
+    ],
+    "situationsEn": [
+      "The final pearl's slurp echoes across the gym",
+      "The digital scale shows plus two kilos in front of the coach",
+      "Jenny's story caught your boba cup in the corner",
+      "You must enter the ring and punch a bag with a boba photo"
+    ],
+    "words": {
+      "must": ["ไข่มุก", "ตาชั่ง", "เซต", "คาร์บ", "นวม"],
+      "banned": ["ชานม", "น้ำตาล", "อ้วน", "หิว", "แอบ"]
+    },
+    "directorSecretNotes": [
+      "Coach Yod secretly drinks one bubble tea a month himself; if the player suggests a monthly reward system, he quietly agrees.",
+      "Jenny's chocolate whey is mixed with sweet iced cocoa; any question about it shuts her down.",
+      "Reward visible effort and grit over clever wordplay in the ring chapters."
+    ]
+  },
+  {
+    "id": "s10-temple-fair-dart-rig",
+    "episodeNumber": 95,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "ซุ้มปาลูกโป่งงานวัด: ลูกดอกทื่อของน้าแจ๋ว",
+    "titleEn": "The Temple Fair Dart Booth: Auntie Jaew's Blunt Darts",
+    "hookTh": "คุณมาเฝ้าซุ้มปาลูกโป่งแทนน้าแจ๋วหนึ่งคืน ลูกค้าคนแรกคือปลัดอำเภอที่ปาโดนลูกโป่งสิบครั้งแต่ไม่แตกสักลูก และเขาเริ่มสงสัยลูกดอกในมือ",
+    "hookEn": "You mind Auntie Jaew's balloon-dart booth for one night. Your first customer is the district officer, who hits ten balloons without popping one, and he is starting to eye the darts.",
+    "tropeInspirationTh": "หนังนักต้มตุ๋นที่ต้องเอาตัวรอดเมื่อเจ้าหน้าที่มาตรวจกะทันหัน",
+    "tropeInspirationEn": "Con-artist capers where the hustle must survive a surprise inspection",
+    "difficulty": 3,
+    "mood": "wild",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.temple-fair",
+    "secondaryBackdropId": "backdrop.concert-stage",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของปลัด",
+      "primaryLabelEn": "Officer's Trust",
+      "secondaryLabelTh": "ความครึกครื้นของงานวัด",
+      "secondaryLabelEn": "Fair Festivity",
+      "startPrimary": 40,
+      "startSecondary": 55,
+      "initialStatusTh": "ลูกโป่งสิบลูกยังเต่งตึงอยู่ครบบนกระดาน",
+      "initialStatusEn": "All ten balloons are still plump on the board"
+    },
+    "cast": [
+      {
+        "id": "officer-somchai",
+        "role": "lead",
+        "nameTh": "ปลัดสมชาย",
+        "nameEn": "Officer Somchai",
+        "titleTh": "ปลัดอำเภอผู้ตรวจความยุติธรรมทุกซุ้ม",
+        "titleEn": "District Officer Inspecting Fairness at Every Booth",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "ใจเย็น ชอบงานวัด อยากได้ตุ๊กตาไปฝากลูกสาวมาก จริงจังเรื่องกติกาแบบเกินจำเป็น",
+        "personalityEn": "Calm fair-lover desperate to win a plush for his daughter; overly serious about rules",
+        "speechStyleTh": "พูดภาษาทางการปนภาษาบ้านๆ ชอบดันแว่นก่อนถามคำถามสำคัญ",
+        "speechStyleEn": "Mixes official language with folksy talk; pushes up his glasses before key questions",
+        "catchphraseTh": "ในฐานะเจ้าพนักงาน และในฐานะพ่อ ผมขอตรวจลูกดอกหน่อยครับ",
+        "catchphraseEn": "As an official, and as a father, I'd like to inspect these darts.",
+        "relationshipTh": "ลูกค้าที่จ่ายไปแล้วห้าสิบบาท",
+        "relationshipEn": "Customer who has already paid fifty baht",
+        "secretTipTh": "ถ้าคุณช่วยให้เขาได้ตุ๊กตาไปฝากลูกสาวอย่างยุติธรรม เขาจะยอมจบเรื่องแบบไม่เขียนรายงาน",
+        "secretTipEn": "Help him fairly win a plush for his daughter and he will close the case with no report",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-somjeed",
+        "role": "ally",
+        "nameTh": "ส้มจี๊ด หลานน้าแจ๋ว",
+        "nameEn": "Somjeed, Auntie Jaew's Niece",
+        "titleTh": "ลูกพี่ลูกน้องผู้รู้ความลับทุกซุ้มในงาน",
+        "titleEn": "Cousin Who Knows Every Booth's Secret",
+        "assetId": "cast.dorm-night.somjeed.neutral",
+        "personalityTh": "ปากไวมือไว แก้สถานการณ์เก่งแต่ชอบแก้ด้วยวิธีที่ทำให้เรื่องใหญ่ขึ้น",
+        "personalityEn": "Quick-tongued, quick-handed fixer whose fixes make things bigger",
+        "speechStyleTh": "พูดสำเนียงอีสานปนกรุงเทพฯ เรียกทุกคนว่า 'อ้าย' และ 'เอื้อย' แบบสนิทใจ",
+        "speechStyleEn": "Isan-Bangkok mix, warmly calls everyone big brother or big sister",
+        "catchphraseTh": "บ่เป็นหยัง อ้ายปลัด เดี๋ยวจี๊ดเปลี่ยนลูกดอกชุดพิเศษให้",
+        "catchphraseEn": "No worries, Officer! Jeed will swap in the special darts for you.",
+        "relationshipTh": "ญาติที่มาช่วยเฝ้าซุ้มด้วยกัน",
+        "relationshipEn": "Relative helping you mind the booth",
+        "secretTipTh": "ส้มจี๊ดซ่อนลูกดอกคมชุดจริงไว้ใต้กล่องตุ๊กตา ถามหากล่องสีชมพูแล้วเธอจะเข้าใจ",
+        "secretTipEn": "She hid the real sharp darts under the plush box; ask for the pink box and she'll get it",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-mind",
+        "role": "gossip",
+        "nameTh": "มายด์ แม่ค้าลูกชิ้นซุ้มข้างๆ",
+        "nameEn": "Mind of the Meatball Stall Next Door",
+        "titleTh": "แม่ค้าลูกชิ้นทอดผู้เป็นคู่แข่งของน้าแจ๋ว",
+        "titleEn": "Fried Meatball Vendor and Auntie Jaew's Rival",
+        "assetId": "cast.rooftop-mookata.mind.neutral",
+        "personalityTh": "ทอดลูกชิ้นไปด้วยจับผิดไปด้วย รอวันที่ซุ้มน้าแจ๋วโดนปิดมาห้าปี",
+        "personalityEn": "Fries meatballs while hunting for dirt; has waited five years for Jaew's booth to close",
+        "speechStyleTh": "พูดหวานแต่เสียงดังทะลุลำโพงงานวัด ชอบเอาไม้เสียบลูกชิ้นชี้หน้าคน",
+        "speechStyleEn": "Sweet but louder than the fair speakers; points at people with meatball skewers",
+        "catchphraseTh": "ปลัดขา ซุ้มนี้ไม่เคยมีใครปาแตกตั้งแต่สงกรานต์ปีที่แล้วนะคะ",
+        "catchphraseEn": "Officer, nobody has popped a balloon at this booth since last Songkran!",
+        "relationshipTh": "เพื่อนบ้านในงานวัดที่จ้องจะแจ้งความ",
+        "relationshipEn": "Fair neighbor itching to file a complaint",
+        "secretTipTh": "ถามมายด์ว่าลูกชิ้นเนื้อของเธอมีเนื้อกี่เปอร์เซ็นต์ เธอจะรีบกลับไปทอดต่อเงียบๆ",
+        "secretTipEn": "Ask what percent of her beef balls is actually beef and she retreats to her fryer",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "กรรมการงานวัดประกาศผ่านลำโพงว่าคืนนี้มีการประกวดซุ้มซื่อสัตย์ที่สุดบนเวทีลูกทุ่ง และเรียกซุ้มปาลูกโป่งของคุณขึ้นไปสาธิตเป็นซุ้มแรก!",
+    "plotTwistEn": "The fair committee announces a Most Honest Booth contest on the luk thung stage tonight and calls your dart booth up to demonstrate first!",
+    "carryOverItemTh": "ลูกดอกหัวทื่อที่พันเทปใสไว้ปลายแหลม",
+    "carryOverItemEn": "Blunt dart with clear tape on the tip",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.temple-fair",
+        "locationHeaderTh": "งานวัดประจำปี ซุ้มปาลูกโป่งน้าแจ๋ว สองทุ่ม",
+        "locationHeaderEn": "Annual Temple Fair, Auntie Jaew's Dart Booth, 8 PM",
+        "narrationTh": "ไฟหลากสีกะพริบตามจังหวะเพลงลูกทุ่ง น้าแจ๋วฝากซุ้มไว้แล้วหายไปรำวง ปลัดสมชายปาลูกดอกครบสิบดอก โดนลูกโป่งทุกดอก แต่ทุกดอกเด้งกลับมาเหมือนปาใส่ยางรถ ลูกสาวปลัดยืนมองตุ๊กตาช้างตัวใหญ่ตาละห้อย",
+        "narrationEn": "Colored lights flash to luk thung music. Auntie Jaew left you the booth and vanished to the folk-dance circle. Officer Somchai throws all ten darts, hits a balloon every time, and every dart bounces off like it hit a tire. His daughter gazes sadly at the giant plush elephant.",
+        "leadLineTh": "สิบดอกสิบโดน แต่ไม่แตกสักลูก ในฐานะเจ้าพนักงาน ผมขอถามตรงๆ ลูกโป่งพวกนี้เป่าด้วยอะไรครับ",
+        "leadLineEn": "Ten darts, ten hits, zero pops. As an official, I must ask directly: what are these balloons inflated with?",
+        "choices": [
+          {
+            "id": "c1-premium",
+            "labelTh": "อธิบายว่าเป็นลูกโป่งเกรดพรีเมียมนำเข้า แข็งแรงเพื่อความปลอดภัยเด็ก",
+            "labelEn": "Explain they are imported premium balloons, extra tough for child safety",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-wind",
+            "labelTh": "โทษลมหนาวต้นเดือนธันวาที่ทำให้ยางลูกโป่งหนาขึ้นตามธรรมชาติ",
+            "labelEn": "Blame December's cold breeze for naturally thickening the rubber",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-free",
+            "labelTh": "ยื่นลูกดอกชุดใหม่ให้ปาฟรีอีกสิบดอกพร้อมยิ้มให้ลูกสาวปลัด",
+            "labelEn": "Hand over ten free new darts and smile at the officer's daughter",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.temple-fair",
+        "locationHeaderTh": "หน้าซุ้ม คนเริ่มมุงดู",
+        "locationHeaderEn": "In Front of the Booth, Crowd Gathering",
+        "narrationTh": "มายด์เดินมาจากซุ้มลูกชิ้นพร้อมไม้เสียบในมือ ชี้ไปที่ลูกดอกในถาดแล้วบอกให้ปลัดลองจับปลาย ส้มจี๊ดรีบเอาตัวบังกล่องตุ๊กตาสีชมพูไว้ คนมุงเริ่มยกโทรศัพท์ถ่าย ปลัดดันแว่นขึ้นช้าๆ",
+        "narrationEn": "Mind strolls over from her meatball stall, skewer in hand, pointing at the dart tray and telling the officer to feel a tip. Somjeed quickly blocks the pink plush box with her body. Onlookers raise their phones as the officer slowly pushes up his glasses.",
+        "leadLineTh": "ปลายลูกดอกพันเทปใสไว้ครับ ผมขอฟังเหตุผลหนึ่งข้อ ก่อนผมจะเรียกกรรมการงานวัดมาดู",
+        "leadLineEn": "The dart tips are wrapped in clear tape. I'd like one reason before I call the fair committee over.",
+        "choices": [
+          {
+            "id": "c2-safety",
+            "labelTh": "อ้างว่าพันเทปเพื่อกันลูกดอกไปโดนพระที่เดินผ่านหลังซุ้ม",
+            "labelEn": "Claim the tape protects passing monks behind the booth from stray darts",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-pinkbox",
+            "labelTh": "ขอกล่องสีชมพูจากส้มจี๊ดแล้วเปลี่ยนเป็นลูกดอกคมชุดจริงต่อหน้าปลัด",
+            "labelEn": "Ask Somjeed for the pink box and swap in the real sharp darts before him",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "เวทีลูกทุ่งกลางงานวัด ประกวดซุ้มซื่อสัตย์",
+        "locationHeaderEn": "Luk Thung Stage, Most Honest Booth Contest",
+        "narrationTh": "หักมุม! เสียงลำโพงประกาศว่าคืนนี้มีประกวดซุ้มซื่อสัตย์ที่สุด และเรียกซุ้มปาลูกโป่งขึ้นเวทีเป็นซุ้มแรก นักร้องลูกทุ่งยื่นไมค์ให้คุณ หางเครื่องยกกระดานลูกโป่งขึ้นมาตั้งกลางเวที คนทั้งงานวัดหันมามองพร้อมกัน",
+        "narrationEn": "Twist! The speakers announce a Most Honest Booth contest and summon the dart booth first. A luk thung singer hands you the mic while backup dancers carry the balloon board to center stage. The entire fair turns to watch.",
+        "leadLineTh": "ผมขอเป็นกรรมการพิเศษคืนนี้ครับ เชิญเจ้าของซุ้มสาธิตให้ชาวบ้านดูว่าลูกดอกของซุ้มนี้ปาแตกได้จริง",
+        "leadLineEn": "I'll serve as special judge tonight. Booth keeper, please show the villagers that your darts really pop balloons.",
+        "choices": [
+          {
+            "id": "c3-song",
+            "labelTh": "ร้องเพลงลูกทุ่งด้นสดเรื่องลูกดอกทื่อเพื่อขอขมาชาวบ้าน",
+            "labelEn": "Improvise a luk thung ballad about blunt darts to apologize to the village",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-daughter",
+            "labelTh": "เชิญลูกสาวปลัดขึ้นมาปาด้วยลูกดอกคมชุดจริงต่อหน้าทุกคน",
+            "labelEn": "Invite the officer's daughter up to throw the real sharp darts for all to see",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-meatball",
+            "labelTh": "ชวนกรรมการตรวจซุ้มลูกชิ้นของมายด์ต่อเป็นซุ้มที่สองทันที",
+            "labelEn": "Invite the judges to inspect Mind's meatball stall right after",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "กลางเวที ก่อนประกาศผล",
+        "locationHeaderEn": "Center Stage, Before the Results",
+        "narrationTh": "ลูกโป่งแตกดังปังสามลูกติด ชาวบ้านปรบมือ แต่มายด์ตะโกนว่าเพิ่งเปลี่ยนลูกดอกเมื่อกี้ ส้มจี๊ดเริ่มเต้นตามหางเครื่องเพื่อเบี่ยงความสนใจ น้าแจ๋วกลับมาจากรำวงพอดีและยืนอ้าปากค้างอยู่หน้าเวที",
+        "narrationEn": "Three balloons pop in a row and villagers cheer, but Mind shouts that the darts were swapped just now. Somjeed starts dancing with the backup dancers as a distraction. Auntie Jaew returns from the folk dance and freezes, jaw dropped, in front of the stage.",
+        "leadLineTh": "ก่อนผมจะให้คะแนน คุณมีอะไรจะพูดกับชาวบ้านและน้าแจ๋วไหมครับ",
+        "leadLineEn": "Before I score you, anything to say to the villagers and to Auntie Jaew?",
+        "choices": [
+          {
+            "id": "c4-refund",
+            "labelTh": "ประกาศคืนเงินทุกคนที่ปาไม่แตกคืนนี้ แล้วให้ปาใหม่ด้วยลูกดอกจริง",
+            "labelEn": "Announce refunds for anyone who failed tonight and a redo with real darts",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-show",
+            "labelTh": "เปลี่ยนซุ้มเป็นเกมท้าทายสุดโหด ปาแตกได้ตุ๊กตาสองตัวทันที",
+            "labelEn": "Rebrand as the Ultimate Challenge Booth: one pop wins two plushies",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "บทสรุปบนเวทีลูกทุ่ง",
+        "locationHeaderEn": "Verdict on the Luk Thung Stage",
+        "narrationTh": "วงดนตรีหยุดเล่น เหลือแค่เสียงกลองตุ้มๆ จากเครื่องเล่นปาหี่ข้างเวที ปลัดสมชายยกใบคะแนนขึ้นมา ลูกสาวของเขากอดตุ๊กตาช้างไว้แน่น ชะตาซุ้มน้าแจ๋วอยู่ในประโยคถัดไป",
+        "narrationEn": "The band stops, leaving only a drum thump from a sideshow nearby. Officer Somchai raises his scorecard while his daughter hugs the plush elephant tight. The fate of Auntie Jaew's booth rests on his next sentence.",
+        "leadLineTh": "ผลการประกวดซุ้มซื่อสัตย์ที่สุดประจำปีนี้ ผมขอประกาศว่า...",
+        "leadLineEn": "For this year's Most Honest Booth, I hereby announce that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ซุ้มซื่อสัตย์ประจำงานวัด",
+        "titleEn": "The Fair's Most Honest Booth",
+        "epilogueTh": "ปลัดมอบรางวัลซุ้มซื่อสัตย์ให้เพราะคุณคืนเงินและเปลี่ยนลูกดอกต่อหน้าทุกคน ลูกสาวปลัดได้ตุ๊กตาช้าง น้าแจ๋วโกรธอยู่ห้านาทีก่อนลูกค้าจะต่อแถวยาวถึงหน้าโบสถ์",
+        "epilogueEn": "The officer awards you Most Honest Booth for refunding and swapping darts publicly. His daughter gets the elephant. Auntie Jaew fumes for five minutes before customers queue all the way to the chapel.",
+        "badgeTh": "ลูกดอกคมความจริงคม",
+        "badgeEn": "Sharp Darts, Sharp Truth",
+        "secret": false,
+        "unlockHintTh": "เปลี่ยนเป็นลูกดอกจริงและรักษาความเชื่อใจของปลัดให้สูง",
+        "unlockHintEn": "Switch to real darts and keep the Officer's Trust high"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ดาวรุ่งเวทีลูกทุ่งงานวัด",
+        "titleEn": "Rising Star of the Fair Stage",
+        "epilogueTh": "ไม่มีใครเชื่อเรื่องลูกโป่งพรีเมียม แต่เพลงด้นสดเรื่องลูกดอกทื่อดังจนวงลูกทุ่งชวนคุณขึ้นร้องทุกคืน ซุ้มยังโดนปรับห้าร้อยบาท แต่คุณได้ค่าตัวมาจ่ายพอดี",
+        "epilogueEn": "Nobody buys the premium balloons, but your blunt-dart ballad is so popular the band books you nightly. The booth is still fined five hundred baht, which your singing fee covers exactly.",
+        "badgeTh": "นักร้องลูกดอกทื่อ",
+        "badgeEn": "Blunt Dart Balladeer",
+        "secret": false,
+        "unlockHintTh": "ดันความครึกครื้นของงานวัดให้สุดแม้ปลัดจะไม่เชื่อ",
+        "unlockHintEn": "Max out Fair Festivity even if the officer doubts you"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ซุ้มโดนปิดกลางงาน",
+        "titleEn": "Booth Shut Down Mid-Fair",
+        "epilogueTh": "มายด์ยื่นถุงเทปใสที่เก็บได้หลังซุ้มให้กรรมการ ปลัดเขียนใบเตือนต่อหน้าทุกคน น้าแจ๋วต้องเปลี่ยนไปขายน้ำแข็งใสข้างซุ้มลูกชิ้นของมายด์ไปจนจบงาน",
+        "epilogueEn": "Mind hands the committee a bag of clear tape found behind the booth. The officer writes a warning in front of everyone, and Auntie Jaew must sell shaved ice next to Mind's meatballs for the rest of the fair.",
+        "badgeTh": "เจ้าของเทปใสม้วนนั้น",
+        "badgeEn": "Owner of That Tape Roll",
+        "secret": false,
+        "unlockHintTh": "แถด้วยเหตุผลที่ตรวจสอบได้ง่ายจนความเชื่อใจหมด",
+        "unlockHintEn": "Use easily disproven excuses until trust runs out"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ลูกชิ้นแป้งล้วนของมายด์",
+        "titleEn": "Mind's All-Flour Meatballs",
+        "epilogueTh": "กรรมการเดินไปตรวจซุ้มลูกชิ้นแล้วพบว่าลูกชิ้นเนื้อของมายด์เป็นแป้งเกือบทั้งลูก ทั้งงานหันไปสนใจซุ้มนั้นแทน ปลัดแอบกระซิบว่า ซุ้มคุณยังต้องปรับปรุง แต่คืนนี้ถือว่ารอดไป",
+        "epilogueEn": "The judges inspect the meatball stall and find Mind's beef balls are almost entirely flour. The whole fair shifts its attention there. The officer whispers: your booth still needs work, but tonight you survive.",
+        "badgeTh": "นักสืบลูกชิ้นแป้ง",
+        "badgeEn": "Flour Ball Detective",
+        "secret": true,
+        "unlockHintTh": "เปลี่ยนเป็นลูกดอกจริงให้ปลัดเห็นก่อน แล้วค่อยชวนกรรมการไปตรวจซุ้มข้างๆ",
+        "unlockHintEn": "Swap in the real darts in front of the officer first, then invite the judges next door"
+      }
+    ],
+    "situationsTh": [
+      "ปลัดปาโดนลูกโป่งสิบครั้งแต่ไม่แตกสักลูก",
+      "แม่ค้าลูกชิ้นข้างซุ้มชี้ให้ปลัดจับปลายลูกดอก",
+      "ลูกสาวปลัดจ้องตุ๊กตาช้างตัวใหญ่ตาละห้อย",
+      "กรรมการงานวัดเรียกซุ้มคุณขึ้นเวทีประกวดซุ้มซื่อสัตย์"
+    ],
+    "situationsEn": [
+      "The officer hits ten balloons and pops none",
+      "The meatball vendor tells the officer to feel the dart tips",
+      "The officer's daughter stares longingly at the giant plush elephant",
+      "The fair committee calls your booth onto the honesty contest stage"
+    ],
+    "words": {
+      "must": ["ลูกดอก", "ลูกโป่ง", "ตุ๊กตาช้าง", "ปลัด", "รำวง"],
+      "banned": ["โกง", "ทื่อ", "เทป", "หลอก", "ไม่แตก"]
+    },
+    "directorSecretNotes": [
+      "Officer Somchai mostly wants a fair win for his daughter; any excuse that ends with her winning honestly softens him a lot.",
+      "Mind's meatballs are mostly flour; redirecting scrutiny to her stall at act 3 unlocks the secret ending.",
+      "Do not reward excuses that drag monks or the temple into the blame; let the officer push back gently."
+    ]
+  },
+  {
+    "id": "s10-floating-market-boat-bargain",
+    "episodeNumber": 96,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "ตลาดน้ำราคาพิเศษ: เรือพายสามพันกับว่าที่พ่อตาฝรั่ง",
+    "titleEn": "Special Price Floating Market: The 3,000-Baht Boat and Your Future Father-in-Law",
+    "hookTh": "คุณคุยโวกับว่าที่พ่อตาชาวต่างชาติว่ารู้จักคนในตลาดน้ำทุกคน แต่แม่ค้าเรือเรียกค่าล่องเรือสามพันบาท และพ่อตากำลังจะจ่ายด้วยแบงก์พันสามใบ",
+    "hookEn": "You bragged to your foreign future father-in-law that you know everyone at the floating market. The boat vendor quotes 3,000 baht, and he is about to pay with three thousand-baht notes.",
+    "tropeInspirationTh": "หนังครอบครัวข้ามวัฒนธรรมที่ลูกเขยต้องพิสูจน์ตัวเองต่อพ่อตา",
+    "tropeInspirationEn": "Cross-cultural family comedies where the suitor must prove himself to the in-laws",
+    "difficulty": 3,
+    "mood": "wild",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.floating-market",
+    "secondaryBackdropId": "backdrop.loy-krathong-river",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความประทับใจของพ่อตา",
+      "primaryLabelEn": "Father-in-Law's Approval",
+      "secondaryLabelTh": "ความศักดิ์สิทธิ์ของคำว่ารู้จัก",
+      "secondaryLabelEn": "Credibility of 'I Know a Guy'",
+      "startPrimary": 50,
+      "startSecondary": 45,
+      "initialStatusTh": "พ่อตากำลังหยิบกระเป๋าสตางค์ออกมาอย่างเต็มใจ",
+      "initialStatusEn": "Your future father-in-law is happily reaching for cash"
+    },
+    "cast": [
+      {
+        "id": "vendor-pa-noi",
+        "role": "lead",
+        "nameTh": "ป้าน้อย เรือพายสีส้ม",
+        "nameEn": "Auntie Noi of the Orange Boat",
+        "titleTh": "แม่ค้าเรือพายผู้ตั้งราคาตามสีผมลูกค้า",
+        "titleEn": "Boat Vendor Who Prices by the Customer's Hair Color",
+        "assetId": "character.street-vendor",
+        "personalityTh": "ใจดีกับคนรู้จักจริง โหดกับคนแอบอ้าง จำหน้าลูกค้าได้ย้อนหลังยี่สิบปี",
+        "personalityEn": "Kind to true acquaintances, ruthless to pretenders, remembers faces twenty years back",
+        "speechStyleTh": "พูดภาษาอังกฤษตลาดน้ำคล่องปรื๋อ สลับภาษาไทยภาคกลางสำเนียงแม่กลอง",
+        "speechStyleEn": "Fluent floating-market English switching to central Thai with a Mae Klong lilt",
+        "catchphraseTh": "เวรี่ชีพ เวรี่ชีพ สามพันบาทรวมพายให้ด้วยนะจ๊ะ",
+        "catchphraseEn": "Very cheap, very cheap! Three thousand includes the paddling, dear.",
+        "relationshipTh": "แม่ค้าที่คุณอ้างว่าเป็นป้าแท้ๆ",
+        "relationshipEn": "Vendor you claimed is your real aunt",
+        "secretTipTh": "ป้าน้อยแพ้คนที่จำร้านก๋วยเตี๋ยวเรือของสามีป้าที่เลิกขายไปแล้วได้ เอ่ยชื่อร้านลุงเปี๊ยกแล้วราคาจะลดทันที",
+        "secretTipEn": "She melts for anyone who remembers her late husband's closed noodle boat, Uncle Piak's",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-pete",
+        "role": "ally",
+        "nameTh": "พีท ล่ามจำเป็น",
+        "nameEn": "Pete the Reluctant Translator",
+        "titleTh": "เพื่อนสนิทสายธุรกิจที่มาเป็นล่ามให้",
+        "titleEn": "Business-Minded Best Friend Serving as Translator",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "ใจดีแต่เป็นนักเจรจาแบบออฟฟิศ ชอบแปลให้ดูดีกว่าความจริงสามเท่า",
+        "personalityEn": "Kind but negotiates like a sales meeting; translates three times nicer than reality",
+        "speechStyleTh": "พูดภาษาอังกฤษสำเนียงพรีเซนต์งาน ใส่คำว่า 'วินวิน' ในทุกข้อเสนอ",
+        "speechStyleEn": "Pitch-deck English accent; describes every offer as a 'win-win'",
+        "catchphraseTh": "ป้าครับ ดีลนี้วินวิน ลดหน่อยแล้วเราจะรีวิวห้าดาว",
+        "catchphraseEn": "Auntie, this is win-win. A little discount and we leave five stars.",
+        "relationshipTh": "เพื่อนที่รู้ว่าคุณไม่เคยมาตลาดน้ำเลย",
+        "relationshipEn": "Friend who knows you've never been to a floating market",
+        "secretTipTh": "ถ้าคุณให้พีทแปลแบบตรงตัวหนึ่งครั้ง พ่อตาจะเห็นว่าคุณไม่ปิดบัง",
+        "secretTipEn": "Let Pete translate literally once and the father-in-law sees you hide nothing",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-kaew",
+        "role": "gossip",
+        "nameTh": "แก้ว น้องสาวแฟน",
+        "nameEn": "Kaew, Your Partner's Sister",
+        "titleTh": "น้องสาวแฟนผู้รายงานทุกอย่างให้พี่สาว",
+        "titleEn": "Partner's Sister Who Reports Everything Back",
+        "assetId": "character.gen-b68b42",
+        "personalityTh": "สดใส ซุกซน ไม่เคยเชื่อว่าคุณรู้จักใครในตลาดน้ำ และอยากพิสูจน์ให้พี่สาวเห็น",
+        "personalityEn": "Bubbly prankster who never believed your floating-market claims and wants proof",
+        "speechStyleTh": "พูดแบบสาวมัธยมปลาย พิมพ์ไลน์ไปด้วยพูดไปด้วย ชอบถามว่า 'จริงดิ'",
+        "speechStyleEn": "Teen-speak, texts while talking, always asks 'for real?'",
+        "catchphraseTh": "จริงดิ ป้าเขาเป็นป้าพี่จริงดิ งั้นป้าชื่ออะไรคะ",
+        "catchphraseEn": "For real? She's really your aunt? Then what's her name?",
+        "relationshipTh": "น้องสาวแฟนที่ถือสายตรงถึงพี่สาว",
+        "relationshipEn": "Sister with a direct line to your partner",
+        "secretTipTh": "ซื้อมะพร้าวน้ำหอมให้แก้วหนึ่งลูก เธอจะลืมพิมพ์รายงานไปพักใหญ่",
+        "secretTipEn": "Buy Kaew a coconut and she forgets to report for a good while",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ป้าน้อยพายเรือพาทุกคนออกจากตลาดไปที่ท่าน้ำงานลอยกระทงหน้าวัด ซึ่งคืนนี้มีประกวดนางนพมาศ และเธอสมัครให้พ่อตาประกวดในฐานะแขกพิเศษ!",
+    "plotTwistEn": "Auntie Noi paddles everyone out of the market to the temple pier for tonight's Loy Krathong contest, and enters the father-in-law as a special guest contestant!",
+    "carryOverItemTh": "แบงก์พันสามใบที่พ่อตายังกำไว้",
+    "carryOverItemEn": "Three 1,000-baht notes in his fist",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.floating-market",
+        "locationHeaderTh": "ตลาดน้ำ ท่าเรือหน้าร้านผัดไทย สายๆ",
+        "locationHeaderEn": "Floating Market, Pier by the Pad Thai Boat, Late Morning",
+        "narrationTh": "คุณพาว่าที่พ่อตาชาวสวีเดนมาตลาดน้ำครั้งแรก เมื่อเช้าคุณบอกเขาว่ารู้จักแม่ค้าทุกลำ ป้าน้อยพายเรือสีส้มเข้ามาเทียบ มองผมสีทองของพ่อตาแล้วยิ้มกว้าง ก่อนชูสามนิ้วพร้อมพูดว่าสามพันบาท",
+        "narrationEn": "You bring your Swedish future father-in-law to a floating market for the first time. This morning you told him you know every vendor. Auntie Noi paddles her orange boat alongside, eyes his golden hair, smiles wide, and holds up three fingers: three thousand baht.",
+        "leadLineTh": "หลานคนนี้ใครเนี่ย ป้าไม่เคยเห็นหน้าเลยนะ ทรีเทาซันบาท โอเค? ล่องเรือรอบตลาด รวมเสียงป้าร้องเพลงให้ฟังด้วยจ้ะ",
+        "leadLineEn": "And who is this nephew? I've never seen that face. Three thousand baht, okay? Around the market, my singing included, dear.",
+        "choices": [
+          {
+            "id": "c1-aunt",
+            "labelTh": "ทักป้าเสียงดังว่าป้าน้อยจำหลานไม่ได้เหรอ หลานลูกพี่ลูกน้องฝั่งแม่ไง",
+            "labelEn": "Greet her loudly as your aunt who forgot you, from your mom's side",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-culture",
+            "labelTh": "อธิบายพ่อตาว่าราคานี้คือพิธีต้อนรับ เดี๋ยวคนไทยจะต่อลงเหลือสามร้อย",
+            "labelEn": "Tell him the price is a welcome ritual; Thais always haggle it down to 300",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-noodle",
+            "labelTh": "ถามป้าว่าใช่ป้าน้อยภรรยาลุงเปี๊ยกก๋วยเตี๋ยวเรือหรือเปล่า",
+            "labelEn": "Ask if she is Auntie Noi, wife of Uncle Piak of the noodle boat",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.floating-market",
+        "locationHeaderTh": "บนเรือพายสีส้ม กลางคลอง",
+        "locationHeaderEn": "On the Orange Boat, Mid-Canal",
+        "narrationTh": "ทุกคนขึ้นเรือแล้วแต่ยังไม่ได้ตกลงราคา แก้วถามป้าว่าหลานชื่ออะไร พีทแปลให้พ่อตาฟังว่าป้าชมคุณว่าหล่อมาก พ่อตาพยักหน้าพอใจ ป้าน้อยพายช้าลงเรื่อยๆ จนเรือเกือบหยุดกลางคลอง",
+        "narrationEn": "Everyone is aboard but the price isn't settled. Kaew asks the aunt what her nephew's name is. Pete tells the father-in-law the aunt just called you handsome, and he nods happily. Auntie Noi paddles slower and slower until the boat almost stops mid-canal.",
+        "leadLineTh": "ถ้าเป็นหลานป้าจริง ตอบมาสิว่าบ้านป้าอยู่ฝั่งไหนของคลอง ตอบถูกป้าลดให้ ตอบผิดป้าคิดเพิ่มค่าเสียเวลาอีกห้าร้อย",
+        "leadLineEn": "If you're really my nephew, tell me which side of the canal my house is on. Right answer gets a discount. Wrong answer costs five hundred more for wasted time.",
+        "choices": [
+          {
+            "id": "c2-guess",
+            "labelTh": "ชี้ไปที่บ้านทาสีฟ้ามีกระถางโหระพาเยอะที่สุดแล้วตอบอย่างมั่นใจ",
+            "labelEn": "Point confidently at the blue house with the most basil pots",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-literal",
+            "labelTh": "ขอให้พีทแปลให้พ่อตาฟังแบบตรงตัวว่าคุณเพิ่งมาตลาดน้ำครั้งแรก",
+            "labelEn": "Ask Pete to translate literally that this is your first floating market",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.loy-krathong-river",
+        "locationHeaderTh": "ท่าน้ำหน้าวัด งานลอยกระทงหัวค่ำ",
+        "locationHeaderEn": "Temple Pier, Loy Krathong Evening",
+        "narrationTh": "หักมุม! ป้าน้อยไม่พายกลับท่า แต่พายยาวออกแม่น้ำจนถึงท่าน้ำหน้าวัดที่กำลังจัดงานลอยกระทง ป้ากระโดดขึ้นฝั่งไปสมัครประกวดให้พ่อตาในฐานะแขกพิเศษ พิธีกรประกาศชื่อพ่อตาผิดเป็นคุณสมศักดิ์จากสวีเดน",
+        "narrationEn": "Twist! Instead of returning to the pier, Auntie Noi paddles out to the river and the temple pier hosting Loy Krathong. She hops ashore, enters the father-in-law as a special guest contestant, and the MC mispronounces his name as Mr. Somsak from Sweden.",
+        "leadLineTh": "เอาล่ะหลาน ถ้าจะให้ป้าลดราคา ต้องช่วยพ่อตาชนะประกวดกระทงสวยคืนนี้ ป้าลงชื่อให้แล้ว ชนะป้าคืนเงินหมด แพ้คิดเพิ่มค่าน้ำมันเรือ",
+        "leadLineEn": "All right, nephew. Want a discount? Help your father-in-law win tonight's prettiest krathong contest. I signed him up. Win and I refund everything; lose and I add fuel costs.",
+        "choices": [
+          {
+            "id": "c3-craft",
+            "labelTh": "นั่งพับใบตองทำกระทงกับพ่อตาด้วยกันแบบตั้งใจทุกกลีบ",
+            "labelEn": "Sit down and fold banana-leaf krathong petals with him, carefully together",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-speech",
+            "labelTh": "แย่งไมค์พิธีกรเล่าตำนานกระทงสวีเดนที่คุณแต่งขึ้นสดๆ",
+            "labelEn": "Grab the MC's mic and narrate a Swedish krathong legend you invent on the spot",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-piak",
+            "labelTh": "ขอให้ป้าน้อยขึ้นเวทีด้วยในฐานะป้าของครอบครัว เพื่อระลึกถึงลุงเปี๊ยก",
+            "labelEn": "Ask Auntie Noi on stage as family, in memory of Uncle Piak",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.loy-krathong-river",
+        "locationHeaderTh": "ริมท่าน้ำ กรรมการเดินตรวจกระทง",
+        "locationHeaderEn": "Riverbank, Judges Inspecting Krathongs",
+        "narrationTh": "กระทงของพ่อตาเอียงไปข้างหนึ่งแต่มีธงชาติสวีเดนเล็กๆ ปักอยู่ กรรมการยิ้ม แก้วถ่ายวิดีโอส่งให้พี่สาวพร้อมพิมพ์ว่า เขาไม่รู้จักใครในตลาดเลย พีทกระซิบว่าพ่อตาบอกว่านี่คือวันที่ดีที่สุดในเมืองไทย",
+        "narrationEn": "The father-in-law's krathong tilts to one side but carries a tiny Swedish flag, and the judges smile. Kaew films it for her sister, typing: he doesn't know anyone at the market. Pete whispers that the father-in-law calls this his best day in Thailand.",
+        "leadLineTh": "กรรมการจะประกาศผลแล้วหลาน มีอะไรจะบอกพ่อตากับป้าก่อนไหม พูดดีๆ นะ ป้ายังถือไม้พายอยู่",
+        "leadLineEn": "The judges are about to announce, nephew. Anything to tell your father-in-law and me first? Choose well, I'm still holding the paddle.",
+        "choices": [
+          {
+            "id": "c4-truth",
+            "labelTh": "บอกพ่อตาตรงๆ ว่าไม่รู้จักใครเลย แต่อยากให้วันนี้พิเศษสำหรับเขา",
+            "labelEn": "Tell him honestly you knew no one but wanted today to be special for him",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-double",
+            "labelTh": "ยืนยันว่าป้าน้อยคือป้าแท้ๆ แล้วกอดป้าต่อหน้ากล้องของแก้ว",
+            "labelEn": "Double down that Noi is your real aunt and hug her on Kaew's camera",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.loy-krathong-river",
+        "locationHeaderTh": "บทสรุปริมท่าน้ำ",
+        "locationHeaderEn": "Verdict at the Riverbank",
+        "narrationTh": "พลุลูกแรกแตกเหนือแม่น้ำ กระทงนับร้อยลอยวิบวับ ป้าน้อยกำไม้พายแน่น พ่อตายังกำแบงก์พันสามใบไว้ในมือ คำแถทั้งวันของคุณกำลังจะลอยไปกับสายน้ำ หรือจมลงต่อหน้าครอบครัว",
+        "narrationEn": "The first firework bursts over the river as hundreds of krathongs glimmer. Auntie Noi grips her paddle, and the father-in-law still clutches three thousand-baht notes. Your whole day of excuses is about to float away, or sink in front of the family.",
+        "leadLineTh": "กรรมการประกาศแล้วจ้ะหลาน และป้าก็ตัดสินใจเรื่องค่าเรือแล้วว่า...",
+        "leadLineEn": "The judges have spoken, nephew, and I have decided about the boat fare...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "หลานบุญธรรมของตลาดน้ำ",
+        "titleEn": "The Floating Market's Adopted Nephew",
+        "epilogueTh": "พ่อตาซึ้งที่คุณยอมรับความจริง ป้าน้อยคิดค่าเรือแค่สามร้อยแล้วประกาศรับคุณเป็นหลานบุญธรรมจริงๆ คราวหน้าคุณรู้จักคนในตลาดน้ำหนึ่งคนแล้วของจริง",
+        "epilogueEn": "Moved by your honesty, the father-in-law beams. Auntie Noi charges only 300 and officially adopts you as her nephew. Next time, you genuinely know one person at the floating market.",
+        "badgeTh": "หลานป้าน้อยตัวจริง",
+        "badgeEn": "Auntie Noi's Real Nephew",
+        "secret": false,
+        "unlockHintTh": "บอกความจริงกับพ่อตาและทำกระทงด้วยกันอย่างตั้งใจ",
+        "unlockHintEn": "Tell the father-in-law the truth and craft the krathong together"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตำนานกระทงสวีเดน",
+        "titleEn": "The Legend of the Swedish Krathong",
+        "epilogueTh": "ไม่มีใครเชื่อว่าป้าน้อยเป็นป้าคุณ แต่ตำนานกระทงสวีเดนที่คุณแต่งสดได้รางวัลขวัญใจกรรมการ ป้าคิดค่าเรือเต็มราคา แต่แถมให้พ่อตาร้องเพลงเรือคู่กับป้าตลอดทางกลับ",
+        "epilogueEn": "Nobody believes Noi is your aunt, but your improvised Swedish krathong legend wins the judges' favorite award. She charges full fare but lets the father-in-law duet boat songs with her all the way back.",
+        "badgeTh": "นักแต่งตำนานริมน้ำ",
+        "badgeEn": "Riverside Mythmaker",
+        "secret": false,
+        "unlockHintTh": "ดันความศักดิ์สิทธิ์ของคำว่ารู้จักด้วยการแต่งเรื่องให้อลังการ",
+        "unlockHintEn": "Boost your I-Know-a-Guy credibility with grand invented stories"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ค่าเรือสามพันห้ากับวิดีโอของแก้ว",
+        "titleEn": "A 3,500-Baht Ride and Kaew's Video",
+        "epilogueTh": "บ้านสีฟ้าที่คุณชี้เป็นบ้านคู่แข่งของป้า ป้าคิดเพิ่มห้าร้อย แก้วส่งวิดีโอให้พี่สาวพร้อมแคปชันว่า ป้าแท้ๆ ของพี่เขาไง คืนนั้นคุณต้องอธิบายยาวกว่าเรือทั้งตลาดเรียงกัน",
+        "epilogueEn": "The blue house you picked belongs to Noi's rival, so she adds five hundred. Kaew sends the video to her sister captioned: his 'real aunt'. That night you explain for longer than the whole market's boats in a row.",
+        "badgeTh": "หลานปลอมบ้านสีฟ้า",
+        "badgeEn": "Fake Nephew of the Blue House",
+        "secret": false,
+        "unlockHintTh": "เดามั่วเรื่องบ้านป้าและยืนยันคำโกหกจนจบ",
+        "unlockHintEn": "Guess wildly about her house and stick to the lie to the end"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ลุงเปี๊ยกกลับมาขายอีกครั้ง",
+        "titleEn": "Uncle Piak's Noodle Boat Returns",
+        "epilogueTh": "พอคุณเอ่ยถึงลุงเปี๊ยก ป้าน้อยร้องไห้แล้วเล่าว่าสูตรก๋วยเตี๋ยวยังอยู่ พ่อตาชาวสวีเดนประทับใจจนลงทุนเปิดเรือก๋วยเตี๋ยวลุงเปี๊ยกใหม่ คุณกลายเป็นหุ้นส่วนตลาดน้ำโดยไม่ต้องแถอีกเลย",
+        "epilogueEn": "When you mention Uncle Piak, Auntie Noi tears up and reveals his noodle recipe survives. The Swedish father-in-law is so moved he funds a revived Uncle Piak's boat, and you become a market partner with nothing left to bluff.",
+        "badgeTh": "หุ้นส่วนก๋วยเตี๋ยวเรือ",
+        "badgeEn": "Noodle Boat Partner",
+        "secret": true,
+        "unlockHintTh": "เอ่ยชื่อลุงเปี๊ยกตั้งแต่แรก แล้วชวนป้าน้อยขึ้นเวทีในฐานะครอบครัว",
+        "unlockHintEn": "Mention Uncle Piak from the start, then bring Auntie Noi on stage as family"
+      }
+    ],
+    "situationsTh": [
+      "แม่ค้าเรือพายเรียกค่าล่องเรือสามพันบาทจากพ่อตาผมทอง",
+      "คุณเคยคุยว่ารู้จักแม่ค้าในตลาดน้ำทุกลำ",
+      "น้องสาวแฟนถามว่าป้าแท้ๆ ของคุณชื่ออะไร",
+      "ป้าพาทุกคนไปประกวดกระทงที่ท่าน้ำหน้าวัด"
+    ],
+    "situationsEn": [
+      "The boat vendor quotes 3,000 baht to your blond father-in-law",
+      "You bragged you know every vendor at the floating market",
+      "Your partner's sister asks for your 'real aunt's' name",
+      "The aunt takes everyone to a krathong contest at the temple pier"
+    ],
+    "words": {
+      "must": ["เรือพาย", "ไม้พาย", "กระทง", "พ่อตา", "ใบตอง"],
+      "banned": ["แพง", "โกง", "ไม่รู้จัก", "ต่อราคา", "ฝรั่ง"]
+    },
+    "directorSecretNotes": [
+      "Auntie Noi's late husband ran Uncle Piak's noodle boat; mentioning him at any point drops the price and unlocks warmth.",
+      "Pete always translates three times more flattering than reality; if the player asks for literal translation, the father-in-law respects it.",
+      "The blue house with basil pots belongs to Noi's rival; guessing it triggers the extra 500 baht."
+    ]
+  },
+  {
+    "id": "s10-wedding-envelope-hundred",
+    "episodeNumber": 97,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "ซองร้อยงานแต่ง: เจ้าสาวเปิดซองกลางเวที",
+    "titleEn": "The 100-Baht Wedding Envelope: The Bride Opens It On Stage",
+    "hookTh": "คุณใส่ซองงานแต่งเพื่อนร้อยบาทพร้อมเขียนชื่อตัวโตๆ แต่ปีนี้เจ้าสาวจัดกิจกรรมเปิดซองขอบคุณแขกบนเวที และซองคุณถูกจับได้เป็นซองแรก",
+    "hookEn": "You put 100 baht in your friend's wedding envelope with your name written big. This year the bride runs an on-stage envelope thank-you game, and yours is drawn first.",
+    "tropeInspirationTh": "ซีรีส์งานแต่งวุ่นวายที่ทุกความลับถูกเปิดเผยกลางงานเลี้ยง",
+    "tropeInspirationEn": "Chaotic wedding comedies where every secret surfaces at the reception",
+    "difficulty": 4,
+    "mood": "heat",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.wedding",
+    "secondaryBackdropId": "backdrop.hotel-lobby",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "มิตรภาพกับเจ้าสาว",
+      "primaryLabelEn": "Friendship With the Bride",
+      "secondaryLabelTh": "หน้าตาในวงเพื่อนเก่า",
+      "secondaryLabelEn": "Face Among Old Friends",
+      "startPrimary": 60,
+      "startSecondary": 50,
+      "initialStatusTh": "ซองสีชมพูของคุณอยู่ในมือเจ้าสาวแล้ว",
+      "initialStatusEn": "Your pink envelope is in the bride's hand"
+    },
+    "cast": [
+      {
+        "id": "bride-ploy",
+        "role": "lead",
+        "nameTh": "เจ้าสาวพลอย",
+        "nameEn": "Ploy the Bride",
+        "titleTh": "เจ้าสาวผู้จดยอดซองทุกงานในสมุดเล่มเล็ก",
+        "titleEn": "Bride Who Logs Every Envelope in a Tiny Notebook",
+        "assetId": "character.bride",
+        "personalityTh": "ร่าเริง รักเพื่อน แต่ความจำเรื่องตัวเลขแม่นเหมือนนักบัญชี",
+        "personalityEn": "Cheerful and loyal, with an accountant's memory for numbers",
+        "speechStyleTh": "พูดผ่านไมค์ด้วยเสียงหวาน ลากเสียงคำว่า 'เพื่อนรัก' จนน่ากลัว",
+        "speechStyleEn": "Sweet on the mic, stretching 'best friend' until it sounds ominous",
+        "catchphraseTh": "เพื่อนรัก ตอนงานแต่งแก ฉันใส่ไปสองพันห้านะ จำได้ไหมจ๊ะ",
+        "catchphraseEn": "Bestie, I gave two thousand five hundred at your wedding. Remember, dear?",
+        "relationshipTh": "เพื่อนสนิทสมัยมหาลัยที่คุณเป็นเพื่อนเจ้าสาวให้",
+        "relationshipEn": "College best friend; you're her bridesmaid",
+        "secretTipTh": "พลอยแพ้ของขวัญที่มีความหมายมากกว่าเงิน ถ้าคุณมีความทรงจำร่วมกันจะเล่า เธอจะยอมทุกอย่าง",
+        "secretTipEn": "She values meaning over money; share a real memory and she forgives everything",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-palm",
+        "role": "ally",
+        "nameTh": "ปาล์ม เพื่อนเจ้าบ่าว",
+        "nameEn": "Palm the Groomsman",
+        "titleTh": "เพื่อนเจ้าบ่าวผู้ดูแลกล่องใส่ซอง",
+        "titleEn": "Groomsman in Charge of the Envelope Box",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "ใจดี ซื่อๆ อยากให้งานแต่งราบรื่นที่สุด ยอมทำทุกอย่างเพื่อไม่ให้ใครอาย",
+        "personalityEn": "Kind and naive, wants the wedding smooth, will do anything to spare anyone shame",
+        "speechStyleTh": "พูดสุภาพแบบพนักงานโรงแรม ลงท้าย 'ครับผม' ทุกประโยคแม้ตอนตื่นตกใจ",
+        "speechStyleEn": "Polite like a hotel clerk, ends every line with 'yes sir', even when panicking",
+        "catchphraseTh": "ใจเย็นครับผม ซองนี้อาจจะเป็นซองตัวอย่างครับผม",
+        "catchphraseEn": "Stay calm, sir. This may be a sample envelope, sir.",
+        "relationshipTh": "คนที่ถือกล่องซองและรู้ว่ามีซองว่างอีกใบ",
+        "relationshipEn": "Envelope-box keeper who knows another envelope is empty",
+        "secretTipTh": "ปาล์มรู้ว่ามีซองหนึ่งในกล่องใส่ทองคำแท่งเล็กๆ แต่ไม่ได้เขียนชื่อ ถามเขาเรื่องซองสีทองดู",
+        "secretTipEn": "Palm knows one unnamed envelope holds a tiny gold bar; ask him about the gold one",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-nok",
+        "role": "gossip",
+        "nameTh": "นก เพื่อนร่วมรุ่นตัวท็อป",
+        "nameEn": "Nok the Class Celebrity",
+        "titleTh": "เพื่อนร่วมรุ่นที่เปิดไลฟ์ทุกงานแต่ง",
+        "titleEn": "Classmate Who Livestreams Every Wedding",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "ใส่ชุดสวยกว่าเจ้าสาวทุกงาน และจำได้ว่าใครใส่ซองเท่าไหร่ย้อนหลังสิบปี",
+        "personalityEn": "Outdresses every bride and remembers who gave what for the past ten years",
+        "speechStyleTh": "พูดเสียงสูงแบบพิธีกรประกวดนางงาม ชอบหัวเราะ 'โอ๊ะโฮะ' ก่อนเปิดโปงใคร",
+        "speechStyleEn": "High pageant-host voice, laughs 'oh-ho' before exposing anyone",
+        "catchphraseTh": "โอ๊ะโฮะ ร้อยเดียว ไลฟ์นี้ยอดวิวพุ่งแน่ค่ะทุกคน",
+        "catchphraseEn": "Oh-ho, just one hundred? This live is going to explode, everyone!",
+        "relationshipTh": "เพื่อนร่วมรุ่นที่แข่งกับคุณมาตั้งแต่ประกวดดาวคณะ",
+        "relationshipEn": "Classmate rivaling you since the faculty star pageant",
+        "secretTipTh": "ถามนกว่าซองของเธอเองใส่เท่าไหร่ เธอจะรีบปิดไลฟ์ทันที",
+        "secretTipEn": "Ask how much her own envelope held and she will end the live immediately",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ผู้จัดการโรงแรมเชิญคุณไปที่ล็อบบี้เพราะซองเงินจากโต๊ะเจ้าภาพหายไปหนึ่งกล่อง และกล้องวงจรปิดเห็นคุณเดินผ่านพร้อมซองสีชมพูพอดี!",
+    "plotTwistEn": "The hotel manager calls you to the lobby: a box of envelopes vanished from the hosts' table, and CCTV shows you walking past holding a pink envelope!",
+    "carryOverItemTh": "ซองสีชมพูที่มีแบงก์ร้อยหนึ่งใบ",
+    "carryOverItemEn": "Pink envelope holding one 100-baht note",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.wedding",
+        "locationHeaderTh": "ห้องจัดเลี้ยงโรงแรม งานฉลองมงคลสมรส",
+        "locationHeaderEn": "Hotel Ballroom, Wedding Reception",
+        "narrationTh": "หลังตัดเค้กเสร็จ พลอยประกาศกิจกรรมใหม่ จับซองขอบคุณแขกกลางเวที เธอล้วงกล่องแล้วหยิบซองสีชมพูขึ้นมา ชื่อคุณเขียนตัวโตด้วยปากกาเมจิก พลอยเปิดซองต่อหน้าแขกสามร้อยคน แบงก์สีแดงใบเดียวปลิวลงพื้นเวที",
+        "narrationEn": "After the cake cutting, Ploy announces a new game: drawing envelopes on stage to thank guests. She pulls out a pink one with your name in giant marker, opens it before three hundred guests, and a single red 100-baht note flutters to the stage floor.",
+        "leadLineTh": "เพื่อนรัก ขึ้นมาบนเวทีหน่อยจ้ะ ทุกคนคะ นี่คือเพื่อนเจ้าสาวที่สนิทที่สุดของพลอย และนี่คือ... แบงก์ร้อยหนึ่งใบค่ะ",
+        "leadLineEn": "Bestie, come up on stage, dear. Everyone, this is my closest bridesmaid, and this is... one hundred-baht note.",
+        "choices": [
+          {
+            "id": "c1-fallen",
+            "labelTh": "บอกว่าแบงก์พันอีกเก้าใบน่าจะหล่นอยู่ในกล่อง เดี๋ยวช่วยหา",
+            "labelEn": "Say the other nine thousand-baht notes must have fallen into the box",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-symbol",
+            "labelTh": "อธิบายว่าแบงก์ร้อยคือสัญลักษณ์ของความรักร้อยปีที่ตั้งใจให้",
+            "labelEn": "Explain the 100 note symbolizes a hundred years of love, on purpose",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-gift",
+            "labelTh": "ยิ้มแล้วบอกว่าของขวัญจริงอยู่ในห้องพัก เพราะห่อไม่เสร็จทันงาน",
+            "labelEn": "Smile and say the real gift is in your hotel room, not wrapped in time",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.wedding",
+        "locationHeaderTh": "บนเวทีงานแต่ง ใต้ซุ้มดอกไม้",
+        "locationHeaderEn": "Wedding Stage, Under the Flower Arch",
+        "narrationTh": "นกเปิดไลฟ์จากโต๊ะหน้าสุดพร้อมหัวเราะโอ๊ะโฮะ ปาล์มกอดกล่องซองไว้แน่นแล้วส่งสายตาว่ามีอะไรจะบอก พลอยหยิบสมุดเล่มเล็กออกมาจากกระเป๋าเจ้าสาว เปิดไปหน้าที่เขียนชื่องานแต่งของคุณเมื่อสามปีก่อน",
+        "narrationEn": "Nok goes live from the front table with an oh-ho laugh. Palm hugs the envelope box and gives you a look that says he knows something. Ploy pulls a tiny notebook from her bridal purse and flips to the page about your wedding three years ago.",
+        "leadLineTh": "ในสมุดเขียนว่างานแกพลอยใส่สองพันห้า ค่าเดินทางอีกพัน แถมเป็นเพื่อนเจ้าสาวให้ทั้งวันนะจ๊ะ อธิบายให้แขกฟังหน่อยสิว่าร้อยนี้คิดยังไง",
+        "leadLineEn": "My notebook says I gave two thousand five hundred at yours, plus a thousand in travel, and was your bridesmaid all day. Explain to the guests how you came up with this hundred.",
+        "choices": [
+          {
+            "id": "c2-inflation",
+            "labelTh": "บรรยายเรื่องเศรษฐกิจฝืดเคืองจนแขกทั้งห้องพยักหน้าตาม",
+            "labelEn": "Deliver a speech on the tough economy until the whole room nods along",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-gold",
+            "labelTh": "กระซิบถามปาล์มเรื่องซองสีทองไม่มีชื่อที่อยู่ในกล่อง",
+            "labelEn": "Whisper to Palm about the unnamed gold envelope in the box",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรม หน้าจอกล้องวงจรปิด",
+        "locationHeaderEn": "Hotel Lobby, CCTV Monitor",
+        "narrationTh": "หักมุม! ผู้จัดการโรงแรมมาขอเชิญคุณไปล็อบบี้ด่วน กล่องซองจากโต๊ะเจ้าภาพหายไปหนึ่งกล่อง กล้องวงจรปิดจับภาพคุณเดินผ่านโต๊ะนั้นพร้อมซองสีชมพู พลอยเดินตามมาในชุดเจ้าสาว นกไลฟ์ต่อแบบไม่ยอมตัดภาพ",
+        "narrationEn": "Twist! The hotel manager urgently invites you to the lobby. A box of envelopes vanished from the hosts' table, and CCTV shows you walking past with a pink envelope. Ploy follows in her wedding gown while Nok keeps streaming without a single cut.",
+        "leadLineTh": "เพื่อนรัก พลอยไม่อยากเชื่อเลยนะ แต่ในกล้องแกเดินผ่านโต๊ะซองตอนสองทุ่มสิบห้า แกไปทำอะไรตรงนั้นจ๊ะ",
+        "leadLineEn": "Bestie, I don't want to believe it, but the camera shows you passing the envelope table at 8:15. What were you doing there, dear?",
+        "choices": [
+          {
+            "id": "c3-memory",
+            "labelTh": "เล่าว่าแอบไปวางรูปถ่ายสมัยเรียนของเราสองคนไว้บนโต๊ะเจ้าภาพ",
+            "labelEn": "Reveal you snuck a photo of you two from college onto the hosts' table",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-detective",
+            "labelTh": "ขอดูกล้องตัวอื่นแล้วสืบเองจนเห็นคนถือกล่องเดินไปทางห้องน้ำ",
+            "labelEn": "Demand the other cameras and investigate until you spot someone carrying a box",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-nok",
+            "labelTh": "ถามนกกลางไลฟ์ว่าซองของเธอเองใส่ไปเท่าไหร่",
+            "labelEn": "Ask Nok on her own livestream how much her envelope held",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรม แขกเริ่มมามุง",
+        "locationHeaderEn": "Hotel Lobby, Guests Gathering",
+        "narrationTh": "ปาล์มวิ่งมาพร้อมกล่องซองที่หายไป เขาบอกว่าแค่ย้ายไปเก็บในห้องเจ้าบ่าวเพื่อความปลอดภัยแต่ลืมบอกใคร แขกถอนหายใจโล่งอก แต่ทุกสายตายังจ้องซองร้อยบาทในมือพลอย",
+        "narrationEn": "Palm runs in with the missing envelope box. He just moved it to the groom's suite for safety and forgot to tell anyone. Guests sigh in relief, but every eye is still on the 100-baht envelope in Ploy's hand.",
+        "leadLineTh": "เรื่องกล่องจบแล้ว แต่เรื่องซองร้อยของเรายังไม่จบนะเพื่อนรัก แกมีอะไรจะพูดกับพลอยก่อนกลับเข้างานไหม",
+        "leadLineEn": "The box mystery is over, but our hundred-baht envelope isn't, bestie. Anything to say to me before we go back in?",
+        "choices": [
+          {
+            "id": "c4-honest",
+            "labelTh": "ยอมรับว่าช่วงนี้ตกงาน แต่สัญญาว่าจะช่วยดูแลงานครบรอบปีแรกให้เอง",
+            "labelEn": "Admit you're between jobs, and promise to organize their first anniversary",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-installment",
+            "labelTh": "เสนอผ่อนซองเป็นงวด งวดละร้อยทุกเดือนพร้อมดอกเบี้ยเป็นขนม",
+            "labelEn": "Offer to pay in monthly 100-baht installments, with snacks as interest",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "บทสรุปที่ล็อบบี้โรงแรม",
+        "locationHeaderEn": "Verdict in the Hotel Lobby",
+        "narrationTh": "วงดนตรีในห้องจัดเลี้ยงเริ่มเล่นเพลงช้า พลอยยกชายชุดเจ้าสาวแล้วมองหน้าคุณนาน ไลฟ์ของนกค้างอยู่ที่ภาพคุณสองคน มิตรภาพสิบปีกำลังจะถูกตัดสินด้วยแบงก์ร้อยใบเดียว",
+        "narrationEn": "The ballroom band starts a slow song. Ploy lifts the hem of her gown and looks at you for a long moment. Nok's live is frozen on the two of you. A ten-year friendship is about to be judged by a single 100-baht note.",
+        "leadLineTh": "พลอยคิดดีแล้วนะเพื่อนรัก และพลอยตัดสินใจว่า...",
+        "leadLineEn": "I've thought it through, bestie, and I've decided that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ซองที่มีค่าที่สุดในงาน",
+        "titleEn": "The Most Valuable Envelope",
+        "epilogueTh": "พลอยร้องไห้กับรูปถ่ายสมัยเรียนแล้วกอดคุณกลางล็อบบี้ เธอเขียนในสมุดว่าซองร้อยนี้ล้ำค่าที่สุด และให้คุณเป็นแม่งานจัดครบรอบปีแรกแทนการคืนเงิน",
+        "epilogueEn": "Ploy cries over the college photo and hugs you in the lobby. She writes in her notebook that this hundred is the most precious, and makes you organizer of their first anniversary instead of repayment.",
+        "badgeTh": "เพื่อนรักราคาร้อย",
+        "badgeEn": "Hundred-Baht Bestie",
+        "secret": false,
+        "unlockHintTh": "เลือกความทรงจำและความจริงใจมากกว่าตัวเลข",
+        "unlockHintEn": "Choose memories and honesty over numbers"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "นักเศรษฐศาสตร์ประจำงานแต่ง",
+        "titleEn": "The Wedding Economist",
+        "epilogueTh": "สุนทรพจน์เศรษฐกิจของคุณทำให้แขกครึ่งห้องยอมรับว่าใส่ซองน้อยเหมือนกัน งานแต่งกลายเป็นวงคุยเรื่องค่าครองชีพ พลอยหัวเราะทั้งน้ำตาแต่เพิ่มคุณในสมุดหน้าค้างชำระ",
+        "epilogueEn": "Your economy speech makes half the room confess they gave little too. The reception becomes a cost-of-living forum. Ploy laughs through tears but adds you to her notebook's outstanding page.",
+        "badgeTh": "ผู้ปลุกกระแสซองน้อย",
+        "badgeEn": "Small Envelope Movement",
+        "secret": false,
+        "unlockHintTh": "ดันหน้าตาในวงเพื่อนเก่าด้วยการทำให้ทุกคนอินตาม",
+        "unlockHintEn": "Boost your face by getting the whole room to relate"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ร้อยเดียวทะลุล้านวิว",
+        "titleEn": "One Hundred Baht, One Million Views",
+        "epilogueTh": "คลิปไลฟ์ของนกที่พลอยอ่านสมุดเทียบยอดซองไวรัลไปทั่ว คุณถูกถอดจากกลุ่มไลน์เพื่อนเจ้าสาว และได้รับการ์ดงานแต่งของคนอื่นพร้อมโน้ตแนบว่าขั้นต่ำห้าร้อยนะจ๊ะ",
+        "epilogueEn": "Nok's clip of Ploy reading her notebook goes viral. You're removed from the bridesmaids' LINE group, and the next wedding invite you get has a note attached: minimum five hundred, dear.",
+        "badgeTh": "ตำนานซองแดงใบเดียว",
+        "badgeEn": "Legend of the Lone Red Note",
+        "secret": false,
+        "unlockHintTh": "แถเรื่องเงินหล่นจนเพื่อนหมดความเชื่อใจ",
+        "unlockHintEn": "Keep claiming the money fell out until trust is gone"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "เจ้าของซองทองคำนิรนาม",
+        "titleEn": "Owner of the Anonymous Gold Envelope",
+        "epilogueTh": "ปาล์มเปิดซองทองไม่มีชื่อแล้วพบทองคำแท่งเล็กกับโน้ตลายมือคุณสมัยเรียน เพราะคุณสลับซองกันตอนรีบ พลอยกรี๊ดลั่นล็อบบี้ นกปิดไลฟ์ทันที คุณกลายเป็นแขกที่ใส่ซองเยอะที่สุดแบบไม่ตั้งใจ",
+        "epilogueEn": "Palm opens the unnamed gold envelope: a tiny gold bar and a note in your college handwriting, because you swapped envelopes in a rush. Ploy shrieks, Nok kills her live, and you're accidentally the most generous guest.",
+        "badgeTh": "ทองคำสลับซอง",
+        "badgeEn": "The Envelope Swap Gold",
+        "secret": true,
+        "unlockHintTh": "สืบเรื่องซองที่ไม่มีชื่อในกล่องกับคนถือกล่อง",
+        "unlockHintEn": "Ask the box keeper about the unnamed envelope"
+      }
+    ],
+    "situationsTh": [
+      "เจ้าสาวเปิดซองร้อยบาทของคุณกลางเวทีต่อหน้าแขกสามร้อยคน",
+      "เจ้าสาวมีสมุดจดยอดซองงานแต่งของคุณเมื่อสามปีก่อน",
+      "เพื่อนร่วมรุ่นไลฟ์สดทุกวินาทีจากโต๊ะหน้าสุด",
+      "กล้องวงจรปิดเห็นคุณเดินผ่านโต๊ะซองที่หายไป"
+    ],
+    "situationsEn": [
+      "The bride opens your 100-baht envelope on stage before 300 guests",
+      "The bride's notebook records what she gave at your wedding",
+      "A classmate livestreams every second from the front table",
+      "CCTV shows you passing the table where envelopes vanished"
+    ],
+    "words": {
+      "must": ["ซอง", "เพื่อนรัก", "สมุด", "ซุ้มดอกไม้", "ครบรอบ"],
+      "banned": ["งก", "ร้อยบาท", "ไม่มีเงิน", "ขี้เหนียว", "ลืม"]
+    },
+    "directorSecretNotes": [
+      "The player actually prepared a gold bar envelope but swapped it with a spare in a rush; Palm can reveal this only if asked about the gold envelope.",
+      "Ploy forgives anything tied to a genuine shared memory; reward sentimental, specific excuses.",
+      "Nok gave only 200 herself; asking her directly ends her livestream."
+    ]
+  },
+  {
+    "id": "s10-food-court-tissue-claim",
+    "episodeNumber": 98,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "ทิชชู่จองโต๊ะ: ศึกฟู้ดคอร์ทกับคุณป้าแปดคน",
+    "titleEn": "The Tissue Reservation: Food Court War With Eight Aunties",
+    "hookTh": "คุณวางห่อทิชชู่จองโต๊ะฟู้ดคอร์ทแล้วไปต่อคิวข้าวมันไก่ กลับมาเจอคุณป้าแปดคนนั่งเต็มโต๊ะ และหัวหน้าแก๊งคือแม่ของแฟนใหม่ที่คุณยังไม่เคยเจอ",
+    "hookEn": "You claimed a food court table with a tissue pack and went to queue for chicken rice. You return to eight aunties filling it, led by your new partner's mother, whom you've never met.",
+    "tropeInspirationTh": "หนังสงครามแย่งพื้นที่ที่สุดท้ายศัตรูกลายเป็นครอบครัว",
+    "tropeInspirationEn": "Territorial-war comedies where the enemy turns out to be family",
+    "difficulty": 3,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.mall-food-court",
+    "secondaryBackdropId": "backdrop.parents-living-room",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเอ็นดูของแม่แฟน",
+      "primaryLabelEn": "Future Mom's Fondness",
+      "secondaryLabelTh": "ศักดิ์ศรีนักจองโต๊ะ",
+      "secondaryLabelEn": "Table-Claimer Pride",
+      "startPrimary": 35,
+      "startSecondary": 65,
+      "initialStatusTh": "ห่อทิชชู่ของคุณถูกเลื่อนไปไว้ขอบโต๊ะแล้ว",
+      "initialStatusEn": "Your tissue pack was pushed to the table's edge"
+    },
+    "cast": [
+      {
+        "id": "auntie-ratree",
+        "role": "lead",
+        "nameTh": "ป้าราตรี หัวหน้าแก๊งรำไทเก๊ก",
+        "nameEn": "Auntie Ratree, Tai Chi Gang Leader",
+        "titleTh": "แม่ของแฟนใหม่และประธานชมรมรำไทเก๊กสวนลุม",
+        "titleEn": "Your New Partner's Mom and Park Tai Chi Club President",
+        "assetId": "character.market-auntie",
+        "personalityTh": "เด็ดขาด ยุติธรรมแบบของตัวเอง เชื่อว่าโต๊ะเป็นของคนที่นั่ง ไม่ใช่ของทิชชู่",
+        "personalityEn": "Decisive, fair by her own rules; believes tables belong to people, not tissues",
+        "speechStyleTh": "พูดเหมือนครูใหญ่ เรียกทุกคนว่า 'หนู' และตัดสินทุกเรื่องในประโยคเดียว",
+        "speechStyleEn": "Talks like a headmistress, calls everyone 'kiddo', rules on everything in one sentence",
+        "catchphraseTh": "หนู ทิชชู่ไม่มีก้น นั่งไม่ได้จ้ะ",
+        "catchphraseEn": "Kiddo, tissues don't have bottoms. They can't sit, dear.",
+        "relationshipTh": "ว่าที่แม่ยายที่คุณกำลังจะไปกินข้าวที่บ้านคืนนี้",
+        "relationshipEn": "Future mother-in-law you're having dinner with tonight",
+        "secretTipTh": "ป้าราตรีเคารพคนที่ยอมเสียสละให้ผู้สูงวัย ถ้าคุณยกโต๊ะให้อย่างสุภาพเธอจะจำได้ทันที",
+        "secretTipEn": "She respects anyone who yields to elders; give up the table gracefully and she remembers",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-fern",
+        "role": "ally",
+        "nameTh": "เฟิร์น แฟนใหม่",
+        "nameEn": "Fern, Your New Partner",
+        "titleTh": "แฟนใหม่ที่มาสายเพราะติดประชุม",
+        "titleEn": "New Partner Running Late From a Meeting",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "ใจเย็น ฉลาด รักคุณ แต่กลัวแม่ตัวเองมากกว่าอะไรทั้งหมด",
+        "personalityEn": "Calm, smart, loves you, but fears her mother more than anything",
+        "speechStyleTh": "พิมพ์ไลน์รัวๆ เป็นข้อความสั้นๆ พูดสุภาพจนแข็งทื่อทุกครั้งที่แม่อยู่ใกล้",
+        "speechStyleEn": "Sends rapid short texts; becomes stiffly formal whenever her mom is near",
+        "catchphraseTh": "อย่าเถียงแม่นะ อย่าเถียงแม่ เดี๋ยวเฟิร์นไปถึงแล้ว",
+        "catchphraseEn": "Don't argue with Mom. Don't argue with Mom. I'm almost there.",
+        "relationshipTh": "แฟนที่นัดให้คุณเจอแม่คืนนี้",
+        "relationshipEn": "Partner who set up tonight's meet-the-mom dinner",
+        "secretTipTh": "ถ้าคุณบอกแม่เฟิร์นว่ารู้จักท่ารำไทเก๊กท่าดอกบัวคลี่ที่เฟิร์นเคยสอน แม่จะตาเป็นประกาย",
+        "secretTipEn": "Mention the Blooming Lotus tai chi move Fern taught you and her mom lights up",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-captain",
+        "role": "gossip",
+        "nameTh": "กัปตัน หลานป้าราตรี",
+        "nameEn": "Captain, Auntie Ratree's Nephew",
+        "titleTh": "หลานชายสายแกล้งผู้ถือถาดสุกี้",
+        "titleEn": "Prankster Nephew Carrying a Suki Tray",
+        "assetId": "cast.classroom-r301.captain-joke.neutral",
+        "personalityTh": "ตลกโปกฮา ชอบป่วนผู้ใหญ่ และรีบรายงานทุกอย่างให้ป้าฟังเพื่อเอาหน้า",
+        "personalityEn": "Clownish troublemaker who reports everything to his aunt to score points",
+        "speechStyleTh": "พูดเหมือนนักพากย์ฟุตบอล ทำเสียงประกอบทุกจังหวะ",
+        "speechStyleEn": "Talks like a football commentator, with sound effects for every moment",
+        "catchphraseTh": "และแล้ว! ผู้ท้าชิงถือข้าวมันไก่เข้ามาในสนาม! ป้าครับ คนนี้แหละครับ!",
+        "catchphraseEn": "And here comes the challenger, chicken rice in hand! Auntie, that's the one!",
+        "relationshipTh": "ญาติฝั่งแฟนที่จะเล่าทุกอย่างตอนกินข้าวเย็น",
+        "relationshipEn": "Partner's cousin who'll retell everything at dinner",
+        "secretTipTh": "แบ่งน้ำจิ้มข้าวมันไก่ให้กัปตัน เขาจะเปลี่ยนข้างมาพากย์เชียร์คุณแทน",
+        "secretTipEn": "Share your chicken rice sauce with Captain and he switches to cheering for you",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เฟิร์นมาถึงแล้วร้องเรียกแม่ คุณได้รู้ว่าป้าคือแม่แฟน และมื้อเย็นที่บ้านถูกเลื่อนมาเป็นเดี๋ยวนี้ พร้อมคุณป้าทั้งแปดคนตามไปนั่งในห้องรับแขก!",
+    "plotTwistEn": "Fern arrives calling 'Mom!' The auntie is her mother, tonight's dinner moves to right now, and all eight aunties follow you into the family living room!",
+    "carryOverItemTh": "ห่อทิชชู่ยับที่ใช้จองโต๊ะ",
+    "carryOverItemEn": "Crumpled tissue pack used to claim the table",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "ฟู้ดคอร์ทห้างใหญ่ เที่ยงวันเสาร์",
+        "locationHeaderEn": "Big Mall Food Court, Saturday Noon",
+        "narrationTh": "ฟู้ดคอร์ทวันเสาร์คือสนามรบ คุณวางห่อทิชชู่บนโต๊ะสุดท้ายตามกฎที่คนไทยรู้กันดี แล้วไปต่อคิวข้าวมันไก่สิบห้านาที กลับมาเจอคุณป้าในชุดรำไทเก๊กแปดคนนั่งเต็มโต๊ะ ห่อทิชชู่ของคุณถูกใช้เช็ดโต๊ะไปแล้วสองแผ่น",
+        "narrationEn": "Saturday food court is a battlefield. You placed a tissue pack on the last table by the sacred unwritten rule and queued fifteen minutes for chicken rice. You return to eight aunties in tai chi uniforms filling the table, and two sheets of your tissue have already wiped it.",
+        "leadLineTh": "หนูจ๊ะ ป้าเห็นโต๊ะว่างก็นั่ง ทิชชู่ไม่มีก้น นั่งไม่ได้จ้ะ ป้ารำมาสองชั่วโมง หนูยังหนุ่มยังสาว ยืนกินได้ใช่ไหม",
+        "leadLineEn": "Kiddo, I saw an empty table and sat. Tissues don't have bottoms, they can't sit. I've done tai chi for two hours. You're young, you can eat standing, right?",
+        "choices": [
+          {
+            "id": "c1-law",
+            "labelTh": "อธิบายกฎหมายจารีตประเพณีของทิชชู่จองโต๊ะอย่างเป็นทางการ",
+            "labelEn": "Formally explain the customary law of tissue-pack table claims",
+            "tone": "bold",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-share",
+            "labelTh": "ยิ้มแล้วขอนั่งหัวโต๊ะเล็กๆ ถ้าป้าไม่ว่าอะไร",
+            "labelEn": "Smile and ask to squeeze in at the corner if they don't mind",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-allergy",
+            "labelTh": "บอกว่าทิชชู่ห่อนั้นมีคนแพ้ฝุ่นจองไว้ให้ทั้งครอบครัวที่กำลังเดินมา",
+            "labelEn": "Claim the tissue held seats for an allergy-prone family on their way",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "โต๊ะกลางฟู้ดคอร์ท ข้าวมันไก่เริ่มเย็น",
+        "locationHeaderEn": "Middle Food Court Table, Chicken Rice Cooling",
+        "narrationTh": "กัปตันเดินมาพร้อมถาดสุกี้และพากย์ทุกการเคลื่อนไหวของคุณ ป้าคนอื่นเริ่มแบ่งกันกินลูกชิ้นปิ้งเหมือนไม่มีคุณอยู่ตรงนั้น โทรศัพท์คุณสั่นรัว เฟิร์นพิมพ์มาว่าแม่เฟิร์นอยู่ฟู้ดคอร์ทเดียวกันนะ ใส่ชุดรำไทเก๊กสีแดง",
+        "narrationEn": "Captain arrives with a suki tray, narrating your every move. The other aunties share grilled meatballs as if you're not there. Your phone buzzes nonstop: Fern texts that her mom is in this same food court, wearing a red tai chi uniform.",
+        "leadLineTh": "หนูถือข้าวยืนนานแล้วนะ ป้าถามจริง ทำไมหนูไม่ไปหาโต๊ะอื่น หรือหนูคิดว่าทิชชู่ของหนูใหญ่กว่าผู้ใหญ่",
+        "leadLineEn": "You've been standing with your rice a while. Honestly, why not find another table? Or do you think your tissue outranks your elders?",
+        "choices": [
+          {
+            "id": "c2-lotus",
+            "labelTh": "ชมท่ารำของป้าแล้วเล่าว่าคุณฝึกท่าดอกบัวคลี่อยู่เหมือนกัน",
+            "labelEn": "Compliment her tai chi and mention you practice the Blooming Lotus move",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-captain",
+            "labelTh": "แบ่งน้ำจิ้มข้าวมันไก่ให้กัปตันเพื่อซื้อตัวนักพากย์มาอยู่ฝั่งคุณ",
+            "labelEn": "Share your chicken rice sauce with Captain to buy the commentator's loyalty",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.parents-living-room",
+        "locationHeaderTh": "ห้องรับแขกบ้านเฟิร์น บ่ายโมงตรง",
+        "locationHeaderEn": "Fern's Family Living Room, 1 PM Sharp",
+        "narrationTh": "หักมุม! เฟิร์นวิ่งมาถึงแล้วร้องว่าแม่ ป้าราตรีหันมามองคุณช้าๆ มื้อเย็นที่บ้านถูกเลื่อนเป็นเดี๋ยวนี้ อีกสามสิบนาทีต่อมา คุณนั่งอยู่ในห้องรับแขก คุณป้าทั้งแปดคนล้อมวงพร้อมห่อทิชชู่ของคุณวางกลางโต๊ะเหมือนหลักฐานในศาล",
+        "narrationEn": "Twist! Fern runs up shouting 'Mom!' Auntie Ratree turns to you very slowly. Dinner is moved to right now. Thirty minutes later you're in the family living room, encircled by all eight aunties, your tissue pack centered on the coffee table like court evidence.",
+        "leadLineTh": "หนูจ๊ะ ป้าขอถามในฐานะแม่ของเฟิร์นนะ คนที่จะดูแลลูกป้า ทำไมถึงหวงโต๊ะกับคนแก่ขนาดนั้น",
+        "leadLineEn": "Kiddo, I'm asking now as Fern's mother. Why would someone who wants to look after my daughter guard a table so fiercely from elders?",
+        "choices": [
+          {
+            "id": "c3-protect",
+            "labelTh": "บอกว่าคุณจองโต๊ะไว้ให้เฟิร์นนั่งพักเพราะเธอเพิ่งเลิกประชุมเหนื่อย",
+            "labelEn": "Say you saved the table so Fern could rest after her exhausting meeting",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-demo",
+            "labelTh": "ลุกขึ้นรำท่าดอกบัวคลี่กลางห้องรับแขกให้คุณป้าทั้งแปดดู",
+            "labelEn": "Stand and perform the Blooming Lotus move for all eight aunties",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tissue",
+            "labelTh": "ยืนยันว่าทิชชู่จองโต๊ะคือประเพณีชาติที่ต้องรักษาไว้ให้ลูกหลาน",
+            "labelEn": "Insist tissue-claiming is a national tradition to preserve for future generations",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.parents-living-room",
+        "locationHeaderTh": "ห้องรับแขก คุณป้าเริ่มลงคะแนน",
+        "locationHeaderEn": "Living Room, the Aunties Start Voting",
+        "narrationTh": "คุณป้าทั้งแปดเริ่มซุบซิบกันเป็นภาษาจีนแต้จิ๋วปนไทย กัปตันพากย์ว่าคะแนนสูสีมาก เฟิร์นนั่งตัวตรงแข็งเหมือนรูปปั้น จับมือคุณไว้ใต้โต๊ะแน่นจนเจ็บ ป้าราตรีหยิบห่อทิชชู่ขึ้นมาหมุนดูช้าๆ",
+        "narrationEn": "The eight aunties whisper in a Teochew-Thai mix. Captain announces the score is neck and neck. Fern sits stiff as a statue, squeezing your hand under the table painfully hard. Auntie Ratree picks up the tissue pack and turns it over slowly.",
+        "leadLineTh": "ป้าจะตัดสินแล้วนะหนู พูดอะไรสักอย่างที่ทำให้ป้ามั่นใจว่าหนูจะไม่เอาทิชชู่มาจองที่ในใจลูกสาวป้าแล้วหายไปต่อคิวข้าว",
+        "leadLineEn": "I'm about to decide, kiddo. Say something that convinces me you won't claim a spot in my daughter's heart with a tissue and then vanish to queue for rice.",
+        "choices": [
+          {
+            "id": "c4-promise",
+            "labelTh": "สัญญาว่าทุกเสาร์จะพาป้ากับชมรมไปกินข้าว และไปจองโต๊ะด้วยตัวเอง",
+            "labelEn": "Promise to take her club to lunch every Saturday and hold the table in person",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-pride",
+            "labelTh": "ยืนยันว่าทิชชู่คือสัญลักษณ์ความรักที่ไม่ต้องเฝ้าก็ไม่มีใครแย่ง",
+            "labelEn": "Declare the tissue a symbol of love so true no one would dare take it",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.parents-living-room",
+        "locationHeaderTh": "บทสรุปในห้องรับแขก",
+        "locationHeaderEn": "Verdict in the Living Room",
+        "narrationTh": "นาฬิกาแขวนผนังเดินดังติ๊กต็อก คุณป้าทั้งแปดหยุดเคี้ยวลูกชิ้นพร้อมกัน ป้าราตรีวางห่อทิชชู่ลงบนโต๊ะเบาๆ เหมือนวางค้อนผู้พิพากษา อนาคตความรักของคุณขึ้นอยู่กับประโยคถัดไป",
+        "narrationEn": "The wall clock ticks loudly. All eight aunties stop chewing at once. Auntie Ratree sets the tissue pack down gently, like a judge's gavel. The future of your romance hangs on her next sentence.",
+        "leadLineTh": "ป้าตัดสินใจแล้วจ้ะหนู เรื่องหนูกับเฟิร์น ป้าขอบอกว่า...",
+        "leadLineEn": "I've decided, kiddo. About you and Fern, I'll say this...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ลูกหลานคนใหม่ของชมรมไทเก๊ก",
+        "titleEn": "Honorary Member of the Tai Chi Club",
+        "epilogueTh": "ป้าราตรียิ้มครั้งแรกแล้วบอกว่าคนที่จองโต๊ะเพื่อคนอื่นใช้ได้ คุณได้เป็นสมาชิกกิตติมศักดิ์ชมรมรำไทเก๊ก ต้องตื่นตีห้ามารำกับป้าทุกเช้าวันอาทิตย์ แต่เฟิร์นยิ้มไม่หุบ",
+        "epilogueEn": "Auntie Ratree smiles for the first time: someone who claims tables for others will do. You become an honorary tai chi member, up at 5 AM every Sunday with her, but Fern can't stop smiling.",
+        "badgeTh": "ผู้จองโต๊ะเพื่อคนอื่น",
+        "badgeEn": "Table Saver for Others",
+        "secret": false,
+        "unlockHintTh": "แสดงให้แม่แฟนเห็นว่าคุณจองโต๊ะเพื่อคนที่รัก",
+        "unlockHintEn": "Show the mom you claimed the table for someone you love"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ราชาทิชชู่แห่งฟู้ดคอร์ท",
+        "titleEn": "Tissue Monarch of the Food Court",
+        "epilogueTh": "คุณป้าทั้งแปดเถียงกันเรื่องประเพณีทิชชู่จนลืมเรื่องคุณ สุดท้ายโหวตให้คุณเป็นผู้จองโต๊ะประจำชมรมทุกวันเสาร์ ป้าราตรียังไม่ยอมรับคุณ แต่ก็ไม่ไล่ออกจากบ้าน",
+        "epilogueEn": "The aunties argue about tissue tradition until they forget you, then vote you the club's official Saturday table claimer. Auntie Ratree hasn't accepted you yet, but she doesn't kick you out either.",
+        "badgeTh": "เจ้าหน้าที่จองโต๊ะจำเป็น",
+        "badgeEn": "Official Table Claimer",
+        "secret": false,
+        "unlockHintTh": "ดันศักดิ์ศรีนักจองโต๊ะให้สูงจนคุณป้าเถียงกันเอง",
+        "unlockHintEn": "Push Table-Claimer Pride until the aunties argue among themselves"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ทิชชู่ไม่มีก้น คุณก็ไม่มีที่ยืน",
+        "titleEn": "No Bottom for the Tissue, No Place for You",
+        "epilogueTh": "ป้าราตรีบอกว่าคนที่เถียงผู้ใหญ่เพื่อโต๊ะตัวเดียวยังไม่พร้อมดูแลลูกสาวป้า กัปตันพากย์ว่าผู้ท้าชิงตกรอบ คุณกลับบ้านพร้อมข้าวมันไก่เย็นชืดและห่อทิชชู่ยับหนึ่งห่อ",
+        "epilogueEn": "Auntie Ratree says anyone who argues with elders over a table isn't ready for her daughter. Captain announces the challenger is eliminated. You go home with cold chicken rice and one crumpled tissue pack.",
+        "badgeTh": "ผู้แพ้สงครามทิชชู่",
+        "badgeEn": "Tissue War Casualty",
+        "secret": false,
+        "unlockHintTh": "เถียงเรื่องกฎทิชชู่กับผู้ใหญ่จนความเอ็นดูหมด",
+        "unlockHintEn": "Argue tissue law with elders until all fondness is gone"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ศิษย์เอกท่าดอกบัวคลี่",
+        "titleEn": "Star Pupil of the Blooming Lotus",
+        "epilogueTh": "ท่ารำดอกบัวคลี่ของคุณเหมือนต้นฉบับจนป้าราตรีน้ำตาซึม เพราะเป็นท่าที่ป้าคิดเองแล้วสอนเฟิร์นตอนเด็ก ป้าประกาศให้คุณเป็นตัวแทนชมรมไปแข่งรำระดับเขต และเรื่องทิชชู่ไม่มีใครพูดถึงอีกเลย",
+        "epilogueEn": "Your Blooming Lotus is so faithful that Auntie Ratree tears up; she invented it and taught it to little Fern. She names you club representative for the district tai chi contest, and nobody mentions the tissue again.",
+        "badgeTh": "ทายาทดอกบัวคลี่",
+        "badgeEn": "Heir of the Lotus",
+        "secret": true,
+        "unlockHintTh": "จำท่ารำที่แฟนเคยสอนแล้วโชว์ให้ถูกจังหวะ",
+        "unlockHintEn": "Remember the move your partner taught you and show it at the right time"
+      }
+    ],
+    "situationsTh": [
+      "คุณป้าแปดคนนั่งเต็มโต๊ะที่คุณวางทิชชู่จองไว้",
+      "ห่อทิชชู่ของคุณถูกใช้เช็ดโต๊ะไปแล้วสองแผ่น",
+      "หลานชายป้าพากย์ทุกการเคลื่อนไหวของคุณเหมือนแข่งบอล",
+      "หัวหน้าแก๊งป้าคือแม่ของแฟนใหม่ที่คุณยังไม่เคยเจอ"
+    ],
+    "situationsEn": [
+      "Eight aunties fill the table you reserved with tissues",
+      "Two sheets of your tissue pack were used to wipe the table",
+      "The auntie's nephew narrates your every move like a football match",
+      "The gang leader is your new partner's mother, never met before"
+    ],
+    "words": {
+      "must": ["ทิชชู่", "ข้าวมันไก่", "ไทเก๊ก", "ดอกบัวคลี่", "หนู"],
+      "banned": ["ของฉัน", "จองแล้ว", "ป้าแก่", "ลุก", "ไม่ยอม"]
+    },
+    "directorSecretNotes": [
+      "Auntie Ratree invented the Blooming Lotus move; performing it in act 3 unlocks the secret ending.",
+      "Fern is texting the player hints throughout; if the player mentions Fern's meeting, Ratree softens immediately.",
+      "Punish any excuse that calls the aunties old or useless; reward excuses about caring for others."
+    ]
+  },
+  {
+    "id": "s10-reunion-karaoke-star",
+    "episodeNumber": 99,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "งานเลี้ยงรุ่นสิบปี: นักร้องดังที่ญี่ปุ่นที่ไม่มีใครเคยได้ยินเสียง",
+    "titleEn": "Ten-Year Reunion: The Famous Singer in Japan Nobody Has Heard",
+    "hookTh": "สิบปีที่ผ่านมาคุณโพสต์ว่าเป็นนักร้องดังในโตเกียว ทั้งที่จริงทำงานไอทีที่บางนา และงานเลี้ยงรุ่นคืนนี้ครูประจำชั้นยื่นไมค์คาราโอเกะให้คุณเป็นคนแรก",
+    "hookEn": "For ten years you posted that you're a famous singer in Tokyo, when you actually do IT in Bang Na. At tonight's reunion, your old homeroom teacher hands you the karaoke mic first.",
+    "tropeInspirationTh": "หนังคืนสู่เหย้าที่ตัวเอกต้องรักษาภาพลักษณ์ชีวิตดีเกินจริง",
+    "tropeInspirationEn": "Reunion films where the lead must maintain an exaggerated perfect-life image",
+    "difficulty": 4,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.karaoke",
+    "secondaryBackdropId": "backdrop.rooftop-bar",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความภูมิใจของครู",
+      "primaryLabelEn": "Teacher's Pride",
+      "secondaryLabelTh": "ภาพลักษณ์ซุปตาร์",
+      "secondaryLabelEn": "Superstar Image",
+      "startPrimary": 70,
+      "startSecondary": 80,
+      "initialStatusTh": "ไมค์คาราโอเกะอยู่ในมือคุณ เพลงเริ่มอินโทรแล้ว",
+      "initialStatusEn": "The karaoke mic is in your hand; the intro has started"
+    },
+    "cast": [
+      {
+        "id": "teacher-prasert",
+        "role": "lead",
+        "nameTh": "ครูประเสริฐ",
+        "nameEn": "Teacher Prasert",
+        "titleTh": "ครูประจำชั้น ม.หกที่เก็บโพสต์ของลูกศิษย์ทุกคน",
+        "titleEn": "Grade 12 Homeroom Teacher Who Saves Every Student's Posts",
+        "assetId": "cast.classroom-r301.ajarn-pae.neutral",
+        "personalityTh": "อบอุ่น ภูมิใจในลูกศิษย์สุดหัวใจ เล่าเรื่องคุณให้นักเรียนรุ่นน้องฟังทุกปี",
+        "personalityEn": "Warm and endlessly proud of his students; tells juniors about you every year",
+        "speechStyleTh": "พูดช้าๆ แบบครูเช็กชื่อ เรียกทุกคนด้วยเลขที่ประจำตัวสมัยเรียน",
+        "speechStyleEn": "Speaks slowly like taking roll call, addresses everyone by their old class number",
+        "catchphraseTh": "เลขที่สิบเจ็ด ครูเปิดคลิปเธอให้น้องๆ ดูทุกปีเลยนะ",
+        "catchphraseEn": "Number seventeen, I show the juniors your clips every single year.",
+        "relationshipTh": "ครูที่เชื่อทุกโพสต์ของคุณมาสิบปี",
+        "relationshipEn": "Teacher who has believed every post for ten years",
+        "secretTipTh": "ครูภูมิใจในความซื่อสัตย์มากกว่าชื่อเสียง ถ้าคุณบอกความจริงในจังหวะที่จริงใจ ครูจะยืนข้างคุณ",
+        "secretTipEn": "He values honesty over fame; tell the truth sincerely and he will stand by you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-jay",
+        "role": "ally",
+        "nameTh": "เจ เพื่อนซี้ร่วมโต๊ะ",
+        "nameEn": "Jay, Your Old Deskmate",
+        "titleTh": "เพื่อนซี้คนเดียวที่รู้ว่าคุณทำงานบางนา",
+        "titleEn": "The Only Friend Who Knows You Work in Bang Na",
+        "assetId": "cast.dorm-night.jay.neutral",
+        "personalityTh": "เงียบ ขี้อาย แต่ร้องเพลงเพราะมาก และพร้อมแบกเพื่อนทุกสถานการณ์",
+        "personalityEn": "Quiet and shy, but sings beautifully and will carry a friend through anything",
+        "speechStyleTh": "พูดน้อย ตอบเป็นคำๆ แต่พอจับไมค์เสียงจะเปลี่ยนเป็นนักร้องอาชีพทันที",
+        "speechStyleEn": "Speaks in single words, but becomes a pro vocalist the moment he holds a mic",
+        "catchphraseTh": "เอาไง... ให้เราร้องคอรัสแอบหลังม่านไหม",
+        "catchphraseEn": "What's the plan... want me to sing backup behind the curtain?",
+        "relationshipTh": "เพื่อนที่ช่วยถ่ายคลิปปลอมให้คุณมาสิบปี",
+        "relationshipEn": "Friend who's helped film your fake clips for ten years",
+        "secretTipTh": "เจอยากร้องเพลงต่อหน้าคนมานานแล้ว ถ้าคุณดึงเขาขึ้นมาร้องคู่ ความจริงจะกลายเป็นของขวัญ",
+        "secretTipEn": "Jay has always wanted to sing publicly; pull him up for a duet and the truth becomes a gift",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-praew",
+        "role": "gossip",
+        "nameTh": "แพรว ประธานรุ่น",
+        "nameEn": "Praew the Class President",
+        "titleTh": "ประธานรุ่นผู้จัดงานและแอดมินเพจรุ่น",
+        "titleEn": "Class President, Organizer, and Alumni Page Admin",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "พลังล้นเหลือ จัดทุกอย่างเกินจริง ตั้งใจไลฟ์งานคืนนี้ลงเพจรุ่นแบบเต็มจอ",
+        "personalityEn": "Boundless energy, overdoes everything, plans to stream tonight full-screen to the alumni page",
+        "speechStyleTh": "พูดเร็ว เสียงแหลม ชอบประกาศผ่านไมค์ว่า 'ทุกคนนนน' ก่อนเรื่องใหญ่",
+        "speechStyleEn": "Fast and shrill, loves announcing 'everyoneeee' into the mic before big news",
+        "catchphraseTh": "ทุกคนนนน ซุปตาร์รุ่นเรามาแล้ว ไลฟ์เปิดแล้วนะ!",
+        "catchphraseEn": "Everyoneeee! Our class superstar is here, and the live is on!",
+        "relationshipTh": "เพื่อนร่วมรุ่นที่ยอมจ่ายค่าห้องวีไอพีเพื่อให้คุณร้อง",
+        "relationshipEn": "Classmate who paid for the VIP room so you would sing",
+        "secretTipTh": "ถามแพรวว่าธุรกิจครีมที่เธอโพสต์ขายดีจริงไหม เธอจะลดเสียงไลฟ์ลงทันที",
+        "secretTipEn": "Ask if her much-posted skincare business really sells and she mutes her live",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "แพรวประกาศว่าเช่าบาร์ดาดฟ้าชั้นสามสิบไว้ให้คุณแสดงคอนเสิร์ตเซอร์ไพรส์ พร้อมเชิญแมวมองค่ายเพลงตัวจริงมานั่งดูโต๊ะหน้าสุด!",
+    "plotTwistEn": "Praew reveals she rented a 30th-floor rooftop bar for your surprise concert and invited a real record-label scout to sit front row!",
+    "carryOverItemTh": "ไมค์คาราโอเกะที่หุ้มผ้าเช็ดหน้าลายแมว",
+    "carryOverItemEn": "Karaoke mic wrapped in a cat handkerchief",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะวีไอพี งานเลี้ยงรุ่นสิบปี",
+        "locationHeaderEn": "VIP Karaoke Room, Ten-Year Reunion",
+        "narrationTh": "ป้ายผ้าใบหน้าห้องเขียนว่า ยินดีต้อนรับซุปตาร์โตเกียวของรุ่นเรา เพื่อนสามสิบคนถือแท่งไฟชื่อคุณ ครูประเสริฐยื่นไมค์ให้พร้อมน้ำตาคลอ เพลงที่ขึ้นจอคือเพลงที่คุณอ้างว่าแต่งเองที่ญี่ปุ่น ทั้งที่จริงคุณร้องเพี้ยนตั้งแต่ประถม",
+        "narrationEn": "The banner reads Welcome Home, Our Tokyo Superstar. Thirty classmates hold light sticks with your name. Teacher Prasert hands you the mic, teary-eyed. On screen is the song you claimed you wrote in Japan, though you've sung off-key since primary school.",
+        "leadLineTh": "เลขที่สิบเจ็ด ครูรอวันนี้มาสิบปี ร้องให้ครูฟังสักเพลงนะ เพลงที่เธอแต่งเองที่โตเกียวน่ะ",
+        "leadLineEn": "Number seventeen, I've waited ten years for this. Sing me one song, the one you wrote yourself in Tokyo.",
+        "choices": [
+          {
+            "id": "c1-throat",
+            "labelTh": "ชี้ที่คอแล้วกระซิบว่าค่ายห้ามร้องนอกเวทีเพราะประกันเส้นเสียง",
+            "labelEn": "Point at your throat and whisper the label forbids off-stage singing for vocal insurance",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-jay",
+            "labelTh": "บอกว่าเพลงนี้ต้องร้องคู่ แล้วดึงเจขึ้นมาถือไมค์อีกตัว",
+            "labelEn": "Say this song is a duet and pull Jay up with the second mic",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-teacher",
+            "labelTh": "ขอให้ครูร้องก่อน เพราะคุณอยากฟังเสียงครูที่สอนร้องเพลงชาติทุกเช้า",
+            "labelEn": "Ask the teacher to sing first, since he led the anthem every morning",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะ ไลฟ์เพจรุ่นเปิดแล้ว",
+        "locationHeaderEn": "Karaoke Room, Alumni Page Live Is On",
+        "narrationTh": "แพรวไลฟ์ลงเพจรุ่นและมีศิษย์เก่าทั้งโรงเรียนเข้ามาดู เพื่อนคนหนึ่งพิมพ์ถามว่าทำไมเห็นคุณใส่เสื้อบริษัทไอทีบางนาในรูปงานบวชเพื่อนเมื่อเดือนก่อน เจกำไมค์แน่นจนมือสั่น ครูประเสริฐยังยิ้มรออยู่",
+        "narrationEn": "Praew is live on the alumni page and the whole school is watching. Someone comments asking why you wore a Bang Na IT company shirt in an ordination photo last month. Jay grips his mic until his hand trembles. Teacher Prasert is still smiling, waiting.",
+        "leadLineTh": "เลขที่สิบเจ็ด ครูไม่ได้อ่านคอมเมนต์หรอก แต่ครูอยากรู้ ชีวิตที่โตเกียวเป็นยังไงบ้าง เล่าให้น้องๆ ในไลฟ์ฟังหน่อยสิ",
+        "leadLineEn": "Number seventeen, I don't read comments, but I'd love to know: how is life in Tokyo? Tell the juniors watching the live.",
+        "choices": [
+          {
+            "id": "c2-double",
+            "labelTh": "อ้างว่าเสื้อไอทีคือชุดปลอมตัวหนีแฟนคลับเวลากลับไทย",
+            "labelEn": "Claim the IT shirt is a disguise to escape fans when you visit Thailand",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-vague",
+            "labelTh": "เล่าเรื่องรถไฟใต้ดินโตเกียวที่ดูจากคลิปมาอย่างละเอียดและซาบซึ้ง",
+            "labelEn": "Describe the Tokyo subway in loving detail, learned entirely from videos",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "บาร์ดาดฟ้าชั้นสามสิบ เวทีคอนเสิร์ตเซอร์ไพรส์",
+        "locationHeaderEn": "30th-Floor Rooftop Bar, Surprise Concert Stage",
+        "narrationTh": "หักมุม! แพรวพาทุกคนขึ้นลิฟต์ไปบาร์ดาดฟ้า ป้ายไฟเขียนว่าคอนเสิร์ตกลับบ้านครั้งแรก วงดนตรีสดรอเล่น โต๊ะหน้าสุดมีผู้ชายใส่สูทนั่งจดโน้ต แพรวกระซิบว่านั่นคือแมวมองค่ายเพลงตัวจริงที่เธอเชิญมา",
+        "narrationEn": "Twist! Praew takes everyone up to the rooftop bar. A neon sign reads First Homecoming Concert, a live band stands ready, and a man in a suit takes notes at the front table. Praew whispers he's a real record-label scout she invited.",
+        "leadLineTh": "เลขที่สิบเจ็ด ครูอยากเห็นเธอบนเวทีจริงๆ สักครั้งในชีวิต วงพร้อมแล้ว คนดูพร้อมแล้ว ครูก็พร้อมแล้ว",
+        "leadLineEn": "Number seventeen, I want to see you on a real stage once in my life. The band is ready, the crowd is ready, and so am I.",
+        "choices": [
+          {
+            "id": "c3-truth",
+            "labelTh": "จับไมค์แล้วสารภาพต่อหน้าทุกคนว่าคุณทำงานไอทีที่บางนามาตลอด",
+            "labelEn": "Take the mic and confess to everyone you've worked IT in Bang Na all along",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-duet",
+            "labelTh": "ประกาศว่าคืนนี้ขอแนะนำศิลปินคนใหม่ แล้วดันเจขึ้นร้องนำ",
+            "labelEn": "Announce tonight's new artist and push Jay up to sing lead",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-lipsync",
+            "labelTh": "เปิดเพลงจากโทรศัพท์แล้วลิปซิงก์อย่างมั่นใจพร้อมท่าเต้นเต็มที่",
+            "labelEn": "Play a track from your phone and lip-sync confidently with full choreography",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "หน้าเวทีดาดฟ้า แมวมองลุกขึ้นยืน",
+        "locationHeaderEn": "Rooftop Stage, the Scout Stands Up",
+        "narrationTh": "ลมบนดาดฟ้าพัดป้ายไฟจนกะพริบ เพื่อนร่วมรุ่นเงียบกริบ แมวมองค่ายเพลงลุกขึ้นยืนแล้วเดินมาหน้าเวที เขาหยิบนามบัตรออกมาโดยที่ยังไม่มีใครรู้ว่าจะยื่นให้ใคร ครูประเสริฐกุมมือแน่น",
+        "narrationEn": "Rooftop wind makes the neon flicker, and the classmates fall silent. The scout stands and walks to the stage, pulling out a business card, and nobody knows yet who it's meant for. Teacher Prasert clasps his hands tight.",
+        "leadLineTh": "เลขที่สิบเจ็ด ก่อนเขาจะพูดอะไร ครูอยากให้เธอพูดอะไรสักอย่างกับเพื่อนๆ ที่รอเธอมาสิบปี",
+        "leadLineEn": "Number seventeen, before he says anything, I'd like you to say something to the friends who've waited ten years for you.",
+        "choices": [
+          {
+            "id": "c4-thanks",
+            "labelTh": "ขอบคุณครูที่เชื่อในตัวคุณ แล้วบอกว่าความฝันจริงคือการได้เห็นเจร้อง",
+            "labelEn": "Thank the teacher for believing in you; your real dream was hearing Jay sing",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-tour",
+            "labelTh": "ประกาศทัวร์รียูเนียนสิบจังหวัด โดยมีครูเป็นผู้จัดการวง",
+            "labelEn": "Announce a ten-province reunion tour with the teacher as band manager",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "บทสรุปบนดาดฟ้า",
+        "locationHeaderEn": "Verdict on the Rooftop",
+        "narrationTh": "ไฟเมืองกรุงเทพฯ ระยิบระยับอยู่ใต้เท้า แมวมองยื่นนามบัตรออกไปช้าๆ ไลฟ์ของแพรวมีคนดูทะลุหมื่น ภาพซุปตาร์สิบปีของคุณกำลังจะพังทลาย หรือกลายเป็นตำนานใหม่ของรุ่น",
+        "narrationEn": "Bangkok's lights glitter below. The scout slowly extends his card. Praew's live passes ten thousand viewers. Your ten-year superstar image is about to collapse, or become the class's new legend.",
+        "leadLineTh": "แมวมองเขาเลือกแล้ว และครูขอบอกเลขที่สิบเจ็ดว่า...",
+        "leadLineEn": "The scout has chosen, and I'd like to tell number seventeen that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ลูกศิษย์ที่ครูภูมิใจที่สุด",
+        "titleEn": "The Student the Teacher Is Proudest Of",
+        "epilogueTh": "ครูกอดคุณแล้วบอกว่าภูมิใจที่เลขที่สิบเจ็ดกล้าพูดความจริง แมวมองยื่นนามบัตรให้เจ คุณได้เป็นผู้จัดการส่วนตัวของเพื่อนซี้ และครูเปิดคลิปคืนนี้ให้รุ่นน้องดูแทนคลิปปลอมทุกปี",
+        "epilogueEn": "The teacher hugs you, proud that number seventeen told the truth. The scout gives Jay his card, you become your best friend's manager, and the teacher now shows tonight's clip to juniors instead of the fake ones.",
+        "badgeTh": "เลขที่สิบเจ็ดตัวจริง",
+        "badgeEn": "The Real Number Seventeen",
+        "secret": false,
+        "unlockHintTh": "บอกความจริงกับครูและยกเวทีให้เพื่อนซี้",
+        "unlockHintEn": "Tell the teacher the truth and give the stage to your best friend"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ทัวร์รียูเนียนสิบจังหวัด",
+        "titleEn": "The Ten-Province Reunion Tour",
+        "epilogueTh": "ไม่มีใครเชื่อว่าคุณเป็นซุปตาร์แล้ว แต่ไลฟ์ลิปซิงก์ของคุณฮาจนเพื่อนทุกรุ่นอยากจัดงานแบบนี้ คุณต้องพาวงรียูเนียนออกทัวร์งานเลี้ยงรุ่นทั่วประเทศโดยมีครูเป็นผู้จัดการ",
+        "epilogueEn": "Nobody believes you're a superstar anymore, but your lip-sync live is so funny every class wants one. You now tour reunion parties nationwide with the teacher as manager.",
+        "badgeTh": "ซุปตาร์งานเลี้ยงรุ่น",
+        "badgeEn": "Reunion Circuit Star",
+        "secret": false,
+        "unlockHintTh": "รักษาภาพลักษณ์ซุปตาร์ด้วยการโชว์ให้สุดแม้ความจริงจะพัง",
+        "unlockHintEn": "Keep the Superstar Image alive with a full show even as the truth cracks"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "เสียงเพี้ยนทะลุหมื่นวิว",
+        "titleEn": "Off-Key at Ten Thousand Views",
+        "epilogueTh": "โทรศัพท์ที่ใช้ลิปซิงก์ดันมีสายเข้าจากหัวหน้าที่บางนากลางเพลง เสียงริงโทนดังทั่วดาดฟ้า แพรวตัดคลิปลงเพจรุ่นทันที ครูประเสริฐยิ้มเศร้าแล้วบอกว่าครูแค่อยากให้เธอบอกครูตรงๆ",
+        "epilogueEn": "Mid-song, the lip-sync phone rings with a call from your Bang Na boss, blaring across the rooftop. Praew posts the clip instantly. Teacher Prasert smiles sadly: I only wished you'd told me directly.",
+        "badgeTh": "ซุปตาร์สายเรียกเข้า",
+        "badgeEn": "Incoming Call Superstar",
+        "secret": false,
+        "unlockHintTh": "ปิดบังความจริงด้วยคำแถซ้อนกันจนความภูมิใจของครูหมด",
+        "unlockHintEn": "Stack cover-ups until the Teacher's Pride runs out"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "แมวมองคือรุ่นพี่ที่โกหกเหมือนกัน",
+        "titleEn": "The Scout Faked It Too",
+        "epilogueTh": "แมวมองกระซิบว่าจริงๆ เขาคือรุ่นพี่ที่โพสต์ว่าเป็นผู้บริหารค่ายเพลง ทั้งที่ขายประกันอยู่ แพรวจ้างมาโดยไม่รู้ ทั้งคู่ตั้งชมรมคนเคยโพสต์เกินจริง และครูเป็นที่ปรึกษากิตติมศักดิ์",
+        "epilogueEn": "The scout whispers that he's an alum who posted that he runs a record label while actually selling insurance; Praew hired him unknowingly. You found the Former Exaggerators Club together, with the teacher as honorary advisor.",
+        "badgeTh": "ชมรมคนโพสต์เกินจริง",
+        "badgeEn": "Former Exaggerators Club",
+        "secret": true,
+        "unlockHintTh": "ดึงเจมาจับไมค์ตั้งแต่เพลงแรก แล้วยกเวทีใหญ่ให้เขา",
+        "unlockHintEn": "Get Jay on the mic from the first song, then hand him the big stage"
+      }
+    ],
+    "situationsTh": [
+      "ครูประจำชั้นยื่นไมค์ให้คุณร้องเพลงที่อ้างว่าแต่งเองที่โตเกียว",
+      "เพื่อนคอมเมนต์ในไลฟ์ว่าเห็นคุณใส่เสื้อบริษัทไอทีบางนา",
+      "ประธานรุ่นเช่าบาร์ดาดฟ้าจัดคอนเสิร์ตเซอร์ไพรส์ให้คุณ",
+      "แมวมองค่ายเพลงตัวจริงนั่งโต๊ะหน้าสุด"
+    ],
+    "situationsEn": [
+      "Your homeroom teacher hands you the mic for your 'Tokyo original'",
+      "A classmate comments that you wore a Bang Na IT company shirt",
+      "The class president rented a rooftop bar for your surprise concert",
+      "A real record-label scout sits at the front table"
+    ],
+    "words": {
+      "must": ["ไมค์", "โตเกียว", "เลขที่สิบเจ็ด", "แท่งไฟ", "คอรัส"],
+      "banned": ["บางนา", "ไอที", "โกหก", "ร้องไม่เป็น", "ปลอม"]
+    },
+    "directorSecretNotes": [
+      "Teacher Prasert already suspected the truth years ago; he responds best to a sincere confession, not a perfect performance.",
+      "The scout is an alum who also faked a music career; pushing Jay to sing lead lets the scout reveal himself.",
+      "Jay's voice is genuinely professional-grade; giving him the spotlight is the strongest move in act 3."
+    ]
+  },
+  {
+    "id": "s10-condo-secret-cat",
+    "episodeNumber": 100,
+    "seasonId": "s10-slice-of-absurd",
+    "flagship": false,
+    "titleTh": "คอนโดห้ามเลี้ยงสัตว์: ส้มโอนั่งอยู่ในลิฟต์",
+    "titleEn": "No-Pets Condo: Som-O Is Sitting in the Elevator",
+    "hookTh": "คอนโดของคุณห้ามเลี้ยงสัตว์เด็ดขาด แต่แมวส้มชื่อส้มโอที่คุณแอบเลี้ยงหนีออกจากห้องไปนั่งรอในลิฟต์ พร้อมผู้จัดการนิติบุคคลที่เพิ่งกดเปิดประตูพอดี",
+    "hookEn": "Your condo strictly bans pets, but Som-O, the orange cat you secretly keep, escaped and is sitting in the elevator just as the building manager presses the door open.",
+    "tropeInspirationTh": "หนังซ่อนสัตว์เลี้ยงที่ต้องหลบสายตาเจ้าของตึกทุกฉาก",
+    "tropeInspirationEn": "Hidden-pet comedies dodging the landlord's gaze in every scene",
+    "difficulty": 3,
+    "mood": "laugh",
+    "minutes": 4,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.condo-elevator-lobby",
+    "secondaryBackdropId": "backdrop.company-meeting-room",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเห็นใจของนิติบุคคล",
+      "primaryLabelEn": "Manager's Sympathy",
+      "secondaryLabelTh": "ความลับของส้มโอ",
+      "secondaryLabelEn": "Som-O's Cover",
+      "startPrimary": 40,
+      "startSecondary": 55,
+      "initialStatusTh": "ส้มโอเลียอุ้งเท้าอยู่ในลิฟต์อย่างสบายใจ",
+      "initialStatusEn": "Som-O is calmly licking a paw in the elevator"
+    },
+    "cast": [
+      {
+        "id": "manager-wichai",
+        "role": "lead",
+        "nameTh": "ผู้จัดการวิชัย",
+        "nameEn": "Manager Wichai",
+        "titleTh": "ผู้จัดการนิติบุคคลผู้ท่องระเบียบคอนโดได้ทุกข้อ",
+        "titleEn": "Building Manager Who Can Recite Every Condo Rule",
+        "assetId": "character.shark-vc",
+        "personalityTh": "เคร่งระเบียบ แพ้ขนแมวจริงๆ แต่แอบใจอ่อนกับสัตว์ตัวเล็กมาก",
+        "personalityEn": "Rule-bound, genuinely allergic to cat fur, secretly melts for small animals",
+        "speechStyleTh": "พูดอ้างเลขข้อระเบียบตลอด จามแทรกกลางประโยคทุกครั้งที่ใกล้แมว",
+        "speechStyleEn": "Cites rule numbers constantly, sneezes mid-sentence whenever near a cat",
+        "catchphraseTh": "ตามระเบียบข้อที่สิบสอง วรรคสอง... ฮัดชิ่ว... ห้ามเลี้ยงสัตว์ทุกชนิดครับ",
+        "catchphraseEn": "Per rule twelve, paragraph two... achoo... no animals of any kind.",
+        "relationshipTh": "ผู้จัดการที่เพิ่งชมว่าห้องคุณเงียบที่สุดในตึก",
+        "relationshipEn": "Manager who just praised your unit as the quietest in the building",
+        "secretTipTh": "ถ้าคุณเสนอทางออกที่ทำตามระเบียบได้จริง เช่น ใบรับรองสัตว์ช่วยบำบัด เขาจะยอมรับฟัง",
+        "secretTipEn": "Offer a solution that fits the rules, like an emotional-support certificate, and he listens",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-som-o",
+        "role": "ally",
+        "nameTh": "ส้มโอ แมวส้มลับสุดยอด",
+        "nameEn": "Som-O the Top-Secret Orange Cat",
+        "titleTh": "แมวส้มผู้เชื่อว่าตัวเองเป็นเจ้าของคอนโด",
+        "titleEn": "Orange Cat Convinced She Owns the Condo",
+        "assetId": "avatar.x1-cat",
+        "personalityTh": "มั่นใจในตัวเองสูงมาก ทำทุกอย่างตรงข้ามกับแผนของคุณ แต่ชอบคนแพ้ขนแมวเป็นพิเศษ",
+        "personalityEn": "Supremely confident, does the opposite of your plan, loves allergic people most",
+        "speechStyleTh": "สื่อสารด้วยเสียงเหมียวสามแบบ เหมียวสั้นแปลว่าหิว เหมียวยาวแปลว่าแฉ เหมียวคู่แปลว่าช่วยแล้ว",
+        "speechStyleEn": "Three meows: short means hungry, long means snitching, double means 'I'm helping'",
+        "catchphraseTh": "เหมียววว... (แปล: ห้องนี้ของฉัน มนุษย์แค่มาเช่า)",
+        "catchphraseEn": "Meowww... (Translation: this unit is mine; the human just rents.)",
+        "relationshipTh": "รูมเมทขนปุยที่จ่ายค่าห้องด้วยความน่ารัก",
+        "relationshipEn": "Fluffy roommate who pays rent in cuteness",
+        "secretTipTh": "เขย่าถุงขนมแมวสามครั้ง ส้มโอจะวิ่งกลับมาหาคุณทุกครั้งแม้อยู่กลางห้องประชุม",
+        "secretTipEn": "Shake the treat bag three times and Som-O returns to you, even mid-meeting",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-auntie-pen",
+        "role": "gossip",
+        "nameTh": "ป้าเพ็ญ ห้อง 1204",
+        "nameEn": "Auntie Pen of Unit 1204",
+        "titleTh": "กรรมการคอนโดผู้เฝ้ากล้องวงจรปิดเป็นงานอดิเรก",
+        "titleEn": "Condo Committee Member Who Watches CCTV as a Hobby",
+        "assetId": "character.market-auntie",
+        "personalityTh": "ว่างมาก ช่างสังเกต รู้ว่าใครสั่งอาหารกี่ครั้งต่อสัปดาห์ และอยากเป็นประธานคอนโด",
+        "personalityEn": "Very free, very observant, knows everyone's weekly delivery count, wants to be chair",
+        "speechStyleTh": "พูดเหมือนผู้ประกาศข่าวภาคค่ำ ชอบเปิดประโยคว่า 'จากหลักฐานที่ป้ามี'",
+        "speechStyleEn": "News-anchor tone, opens with 'according to the evidence I hold'",
+        "catchphraseTh": "จากหลักฐานที่ป้ามี ห้อง 1207 สั่งทรายแมวทุกวันอังคารนะคะ",
+        "catchphraseEn": "According to my evidence, unit 1207 orders cat litter every Tuesday.",
+        "relationshipTh": "เพื่อนบ้านห้องตรงข้ามที่เก็บกล่องพัสดุคุณไว้ดูทุกกล่อง",
+        "relationshipEn": "Neighbor across the hall who inspects every parcel box you get",
+        "secretTipTh": "ถามป้าเพ็ญว่ากระถางต้นไม้สามสิบกระถางหน้าห้องแกผิดระเบียบทางเดินไหม แกจะเงียบทันที",
+        "secretTipEn": "Ask if her thirty hallway plant pots break corridor rules and she goes quiet",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ผู้จัดการเรียกประชุมใหญ่เจ้าของร่วมฉุกเฉินในห้องประชุมชั้นสอง และส้มโอดันกระโดดขึ้นไปนั่งเก้าอี้ประธานต่อหน้าลูกบ้านห้าสิบคน!",
+    "plotTwistEn": "The manager calls an emergency co-owners' meeting on the second floor, and Som-O leaps into the chairperson's seat in front of fifty residents!",
+    "carryOverItemTh": "ถุงขนมแมวรสทูน่าที่เขย่าแล้วมีเสียง",
+    "carryOverItemEn": "Rattling bag of tuna cat treats",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.condo-elevator-lobby",
+        "locationHeaderTh": "โถงลิฟต์ชั้น 12 คอนโดห้ามเลี้ยงสัตว์ สองทุ่ม",
+        "locationHeaderEn": "12th-Floor Elevator Lobby, No-Pets Condo, 8 PM",
+        "narrationTh": "คุณลืมปิดประตูห้องสนิทแค่สามวินาที ส้มโอก็หายตัว คุณวิ่งตามมาที่โถงลิฟต์พอดีกับเสียงติ๊ง ประตูลิฟต์เปิดออก ผู้จัดการวิชัยยืนอยู่ข้างใน และส้มโอนั่งเลียอุ้งเท้าอยู่ข้างรองเท้าหนังของเขา",
+        "narrationEn": "You left the door ajar for three seconds and Som-O vanished. You sprint to the elevator lobby just as it dings open. Manager Wichai stands inside, and Som-O sits beside his leather shoes, calmly licking a paw.",
+        "leadLineTh": "ห้อง 1207 ครับ ตามระเบียบข้อที่สิบสอง... ฮัดชิ่ว... สิ่งมีชีวิตสีส้มตัวนี้เป็นของใครครับ",
+        "leadLineEn": "Unit 1207. Per rule twelve... achoo... whose orange life form is this?",
+        "choices": [
+          {
+            "id": "c1-stray",
+            "labelTh": "ทำหน้าตกใจแล้วบอกว่าเป็นแมวจรที่ขึ้นลิฟต์มาเอง คุณก็เพิ่งเห็น",
+            "labelEn": "Act shocked and say it's a stray that rode up alone; you just saw it too",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-plush",
+            "labelTh": "อ้างว่าเป็นตุ๊กตาแมวหุ่นยนต์รุ่นใหม่ที่เลียอุ้งเท้าได้เหมือนจริง",
+            "labelEn": "Claim it's a new robot cat plush that licks its paws realistically",
+            "tone": "playful",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-sorry",
+            "labelTh": "อุ้มส้มโอแล้วยกมือไหว้ขอโทษ พร้อมขอเวลาอธิบายห้านาที",
+            "labelEn": "Scoop up Som-O, bow apologetically, and ask for five minutes to explain",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.condo-elevator-lobby",
+        "locationHeaderTh": "หน้าลิฟต์ ป้าเพ็ญเปิดประตูห้องออกมา",
+        "locationHeaderEn": "By the Elevator, Auntie Pen Opens Her Door",
+        "narrationTh": "ป้าเพ็ญห้อง 1204 เปิดประตูออกมาพร้อมแท็บเล็ตที่เปิดภาพกล้องวงจรปิดค้างไว้ ส้มโอร้องเหมียวยาวหนึ่งที แล้วเดินไปถูตัวกับขาผู้จัดการที่กำลังจามติดกันสามครั้ง ถุงขนมทูน่าในกระเป๋าเสื้อคุณดังกรอบแกรบ",
+        "narrationEn": "Auntie Pen of 1204 steps out holding a tablet with CCTV paused on screen. Som-O lets out one long meow, then rubs against the manager's legs as he sneezes three times in a row. The tuna treat bag in your shirt pocket crinkles.",
+        "leadLineTh": "จากหลักฐานที่ป้ามีนะคะผู้จัดการ ห้อง 1207 รับพัสดุทรายแมวทุกวันอังคาร แล้วเมื่อกี้ป้าก็ได้ยินเสียงถุงขนมแมวดังจากกระเป๋าเสื้อเขาด้วยค่ะ",
+        "leadLineEn": "According to the evidence I hold, manager, unit 1207 receives cat litter every Tuesday, and I just heard a treat bag rustle in their pocket.",
+        "choices": [
+          {
+            "id": "c2-litter",
+            "labelTh": "อธิบายว่าทรายแมวใช้ดูดความชื้นในตู้เสื้อผ้า เป็นเคล็ดลับคนเมือง",
+            "labelEn": "Explain the cat litter absorbs closet humidity, a city-living hack",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-plants",
+            "labelTh": "ถามป้าเพ็ญเบาๆ ว่ากระถางต้นไม้สามสิบกระถางหน้าห้องผิดระเบียบไหม",
+            "labelEn": "Gently ask Auntie Pen whether her thirty hallway plant pots break the rules",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมชั้นสอง ประชุมเจ้าของร่วมฉุกเฉิน",
+        "locationHeaderEn": "2nd-Floor Meeting Room, Emergency Co-Owners' Meeting",
+        "narrationTh": "หักมุม! ผู้จัดการประกาศเสียงตามสายเรียกประชุมเจ้าของร่วมฉุกเฉิน ลูกบ้านห้าสิบคนเดินเข้าห้องประชุมในชุดนอน คุณถือกรงแมวเข้าไปนั่งแถวหลัง แต่ส้มโอหลุดออกจากกรงแล้วกระโดดขึ้นไปนั่งเก้าอี้ประธานกลางห้อง",
+        "narrationEn": "Twist! The manager calls an emergency co-owners' meeting over the PA. Fifty residents shuffle in wearing pajamas. You sit in the back row holding a cat carrier, but Som-O slips out and leaps into the chairperson's seat at the front.",
+        "leadLineTh": "ท่านเจ้าของร่วมครับ วาระเดียวของคืนนี้คือสิ่งมีชีวิตที่นั่งบนเก้าอี้ประธาน... ฮัดชิ่ว... ห้อง 1207 เชิญชี้แจงครับ",
+        "leadLineEn": "Dear co-owners, tonight's sole agenda item is the life form in the chairperson's seat... achoo... Unit 1207, please explain.",
+        "choices": [
+          {
+            "id": "c3-therapy",
+            "labelTh": "ยื่นใบรับรองแพทย์ว่าส้มโอคือสัตว์ช่วยบำบัดความเครียดของคุณ",
+            "labelEn": "Present a doctor's note certifying Som-O as your emotional-support animal",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-candidate",
+            "labelTh": "ประกาศว่าส้มโอลงสมัครเป็นกรรมการคอนโดฝ่ายกำจัดหนูอย่างเป็นทางการ",
+            "labelEn": "Announce Som-O is officially running for the committee's pest-control seat",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-treats",
+            "labelTh": "เขย่าถุงขนมสามครั้งเพื่อเรียกส้มโอกลับมาก่อนใครจะถ่ายรูป",
+            "labelEn": "Shake the treat bag three times to recall Som-O before anyone snaps a photo",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมชั้นสอง ลูกบ้านเริ่มลงมติ",
+        "locationHeaderEn": "2nd-Floor Meeting Room, Residents Begin Voting",
+        "narrationTh": "ลูกบ้านครึ่งห้องยกโทรศัพท์ถ่ายรูปส้มโอ อีกครึ่งเริ่มเล่าว่าห้องตัวเองก็แอบเลี้ยงเต่ากับปลาทอง ป้าเพ็ญพยายามฉายภาพกล้องวงจรปิดขึ้นจอแต่ส้มโอนอนทับรีโมท ผู้จัดการจามจนแว่นเบี้ยวแต่ก็แอบยิ้ม",
+        "narrationEn": "Half the room photographs Som-O, while the other half confesses to secretly keeping turtles and goldfish. Auntie Pen tries to project CCTV footage, but Som-O is lying on the remote. The manager sneezes his glasses crooked, yet sneaks a smile.",
+        "leadLineTh": "ก่อนลงมติ ห้อง 1207 มีอะไรจะเสนอที่ประชุมไหมครับ ขอเป็นข้อเสนอที่ผมเขียนลงรายงานได้นะครับ",
+        "leadLineEn": "Before the vote, does unit 1207 have a proposal for the meeting? Preferably one I can actually write into the minutes.",
+        "choices": [
+          {
+            "id": "c4-zone",
+            "labelTh": "เสนอแก้ระเบียบให้เลี้ยงสัตว์ตัวเล็กได้ พร้อมจ่ายค่าทำความสะอาดพิเศษ",
+            "labelEn": "Propose amending the rules for small pets, with a special cleaning fee",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-mascot",
+            "labelTh": "เสนอให้ส้มโอเป็นมาสคอตประจำคอนโด แล้วขายสติกเกอร์เข้ากองทุนส่วนกลาง",
+            "labelEn": "Propose Som-O as condo mascot, selling stickers for the common fund",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "บทสรุปการประชุมเจ้าของร่วม",
+        "locationHeaderEn": "Co-Owners' Meeting Verdict",
+        "narrationTh": "ผู้จัดการวิชัยเคาะปากกากับโต๊ะสามครั้ง ลูกบ้านห้าสิบคนเงียบกริบ ส้มโอยืดตัวบนเก้าอี้ประธานแล้วหาวกว้าง ชะตาของแมวส้มลับสุดยอดและห้อง 1207 อยู่ในมติถัดไป",
+        "narrationEn": "Manager Wichai taps his pen on the table three times. Fifty residents fall silent. Som-O stretches on the chairperson's seat and yawns wide. The fate of the top-secret orange cat and unit 1207 rests on the next resolution.",
+        "leadLineTh": "ที่ประชุมได้ลงมติแล้ว... ฮัดชิ่ว... ผมขอประกาศว่า...",
+        "leadLineEn": "The meeting has voted... achoo... and I hereby announce...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ระเบียบข้อสิบสองฉบับแก้ไข",
+        "titleEn": "Rule Twelve, Amended Edition",
+        "epilogueTh": "ที่ประชุมโหวตแก้ระเบียบให้เลี้ยงสัตว์ตัวเล็กได้ ผู้จัดการเขียนรายงานด้วยรอยยิ้มทั้งที่จามไม่หยุด ส้มโอได้บัตรผู้พักอาศัยของตัวเอง และลูกบ้านห้าคนพาเต่ากับปลาทองออกมาลงทะเบียนตามกัน",
+        "epilogueEn": "The meeting votes to allow small pets. The manager writes the minutes smiling through nonstop sneezes. Som-O gets her own resident card, and five neighbors register their turtles and goldfish too.",
+        "badgeTh": "ผู้แก้ระเบียบเพื่อแมว",
+        "badgeEn": "Rule-Changer for Cats",
+        "secret": false,
+        "unlockHintTh": "เสนอทางออกที่ทำได้จริงตามระเบียบจนผู้จัดการเห็นใจ",
+        "unlockHintEn": "Offer rule-compliant solutions until the manager sympathizes"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "กรรมการคอนโดสี่ขา",
+        "titleEn": "The Four-Legged Committee Member",
+        "epilogueTh": "ลูกบ้านโหวตให้ส้มโอเป็นกรรมการฝ่ายกำจัดหนูแบบไม่มีใครค้าน ระเบียบยังไม่แก้ แต่ไม่มีใครกล้าไล่กรรมการ คุณต้องเข้าประชุมทุกเดือนในฐานะล่ามแปลเสียงเหมียว",
+        "epilogueEn": "Residents unanimously elect Som-O to the pest-control seat. The rules remain unchanged, but nobody dares evict a committee member. You must attend every monthly meeting as her meow interpreter.",
+        "badgeTh": "ล่ามประจำกรรมการแมว",
+        "badgeEn": "Official Meow Interpreter",
+        "secret": false,
+        "unlockHintTh": "ทำให้ความลับของส้มโอกลายเป็นกระแสในห้องประชุม",
+        "unlockHintEn": "Turn Som-O's cover into the meeting's big hit"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "จดหมายเตือนฉบับที่หนึ่ง",
+        "titleEn": "Warning Letter Number One",
+        "epilogueTh": "ป้าเพ็ญฉายภาพคุณแบกกระสอบทรายแมวเข้าลิฟต์ทุกวันอังคารขึ้นจอ ผู้จัดการออกจดหมายเตือนให้หาบ้านใหม่ให้ส้มโอในสามสิบวัน คุณตัดสินใจย้ายออกตามแมวแทน",
+        "epilogueEn": "Auntie Pen projects footage of you hauling cat litter into the elevator every Tuesday. The manager issues a letter: rehome Som-O within thirty days. You decide to move out with your cat instead.",
+        "badgeTh": "ผู้อพยพตามแมว",
+        "badgeEn": "Moved Out for the Cat",
+        "secret": false,
+        "unlockHintTh": "แถว่าแมวเป็นของคนอื่นจนหลักฐานของป้าเพ็ญชนะ",
+        "unlockHintEn": "Keep denying the cat until Auntie Pen's evidence wins"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "แมวของผู้จัดการ",
+        "titleEn": "The Manager's Cat",
+        "epilogueTh": "ส้มโอกระโดดลงจากเก้าอี้ประธานแล้วไปนอนตักผู้จัดการ เขาหยุดจามทันที เพราะส้มโอเป็นแมวพันธุ์ที่ขนไม่ทำให้แพ้ ผู้จัดการขอเป็นพ่อทูนหัวของส้มโอ และให้ห้อง 1207 เป็นห้องทดลองนโยบายสัตว์เลี้ยง",
+        "epilogueEn": "Som-O hops down from the chair and curls up in the manager's lap. His sneezing stops instantly: her breed is hypoallergenic. He asks to be Som-O's godfather and makes unit 1207 the pet-policy pilot unit.",
+        "badgeTh": "พ่อทูนหัวของส้มโอ",
+        "badgeEn": "Som-O's Godfather",
+        "secret": true,
+        "unlockHintTh": "ส่งส้มโอลงสมัครกรรมการ แล้วปล่อยให้เดินไปหาคนที่มันชอบเอง",
+        "unlockHintEn": "Put Som-O up for the committee, then let her walk to whoever she likes best"
+      }
+    ],
+    "situationsTh": [
+      "แมวที่คุณแอบเลี้ยงนั่งอยู่ในลิฟต์กับผู้จัดการนิติบุคคล",
+      "ผู้จัดการแพ้ขนแมวและจามทุกครั้งที่แมวเข้าใกล้",
+      "ป้าห้องตรงข้ามมีภาพกล้องวงจรปิดตอนคุณขนทรายแมว",
+      "แมวกระโดดขึ้นนั่งเก้าอี้ประธานกลางประชุมเจ้าของร่วม"
+    ],
+    "situationsEn": [
+      "Your secret cat is sitting in the elevator with the building manager",
+      "The manager is allergic and sneezes whenever the cat comes close",
+      "The neighbor across the hall has CCTV of you carrying cat litter",
+      "The cat jumps into the chairperson's seat mid co-owners' meeting"
+    ],
+    "words": {
+      "must": ["ระเบียบ", "ลิฟต์", "ขนมทูน่า", "เจ้าของร่วม", "ฮัดชิ่ว"],
+      "banned": ["แมว", "เลี้ยง", "ซ่อน", "ไม่รู้", "ของใคร"]
+    },
+    "directorSecretNotes": [
+      "Som-O is a hypoallergenic breed; the manager's sneezing is actually from Auntie Pen's hallway plants, revealed only in the secret ending.",
+      "Manager Wichai keeps a cat photo as his phone wallpaper; any rule-compliant proposal wins him over quickly.",
+      "Reward excuses that offer real rule-based solutions; punish claims that the cat belongs to a neighbor."
+    ]
+  }
+]

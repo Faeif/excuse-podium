@@ -1,0 +1,237 @@
+{
+  "home": {
+    "heading": "Talk your way out",
+    "hostHeading": "For hosts",
+    "signIn": "Sign in",
+    "browseEpisodes": "See every story",
+    "joinHeading": "Got a room code?",
+    "code": "Room code",
+    "join": "Join a room",
+    "invalidCode": "Enter the 4-character room code from your host.",
+    "onAir": "ON AIR",
+    "pitch": "Caught red-handed? Grab the mic and sell your excuse live to the whole room.",
+    "joinHint": "Ask the host for the 4-character code.",
+    "codePlaceholder": "R327",
+    "hostHint": "Everyone on their own screen, or together around a big one.",
+    "hostCta": "Host a room",
+    "playHeading": "Play now, free",
+    "playHint": "Talk to the characters out loud or by typing, and see if you survive",
+    "playCta": "Start talking",
+    "resumeCta": "Pick up where you left off",
+    "shelfHeading": "Today's picks",
+    "shuffle": "Shuffle"
+  },
+  "login": {
+    "eyebrow": "For room hosts",
+    "heading": "Open tonight’s show",
+    "registerHeading": "New here?",
+    "google": "Sign in with Google",
+    "or": "or use email",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Choose a password (10+ characters)",
+    "signInCta": "Sign in",
+    "registerCta": "Create account",
+    "pending": "Opening the stage door…",
+    "needAccount": "No account yet? Create one",
+    "haveAccount": "I already have an account",
+    "perkRoom": "Host a room",
+    "perkEpisodes": "Keep your episodes",
+    "perkCoins": "Keep your coins",
+    "playerHint": "Friend already has a room? No sign-in needed.",
+    "playerLink": "Enter the room code",
+    "privacyHint": "What do we keep about you?",
+    "privacyLink": "Read the privacy policy",
+    "failed": {
+      "credentials": "That email and password don’t match. The judges reject this excuse.",
+      "emailTaken": "This email already has an account. Try signing in instead.",
+      "register": "Could not create the account. Check your email and password.",
+      "google": "Google sign-in didn’t work. Try again or use email.",
+      "network": "Can’t reach the server. Check your connection and try again.",
+      "tooMany": "Too many tries. Wait a moment, then try again.",
+      "unreachable": "This address cannot get mail. Check the spelling after the @.",
+      "throwaway": "Temporary addresses do not work here. Use one you can keep.",
+      "short": "That password is too short. Use at least 10 characters.",
+      "personal": "That is too close to your name or email. Add other words.",
+      "leaked": "That password has leaked from another site before. Pick a new one."
+    },
+    "passwordHint": "A phrase you can remember works best. Spaces are fine, symbols are not required.",
+    "passwordMissing": "{{count}} more to go",
+    "passwordFine": "Long enough",
+    "show": "Show",
+    "hide": "Hide",
+    "meant": "Did you mean",
+    "code": {
+      "sent": "We sent a 6-digit code to",
+      "label": "Code from the email",
+      "hint": "It works for 10 minutes. Can't find it? Look in your spam folder",
+      "resend": "Send a new code",
+      "wait": "Send again in {{seconds}} s",
+      "back": "Use another email",
+      "failed": {
+        "wrong": "That code doesn't match. Check the email again",
+        "expired": "That code no longer works. Send a new one",
+        "wait": "We just sent one. Wait a moment and try again",
+        "network": "Couldn't reach the server. Check your connection and try again",
+        "short": "That password is too short. Use at least 10 characters.",
+        "personal": "That is too close to your name or email. Add other words.",
+        "leaked": "That password has leaked from another site before. Pick a new one."
+      }
+    },
+    "forgot": {
+      "link": "Forgot your password?",
+      "heading": "Forgot your password?",
+      "explain": "Tell us the email of the account. We’ll send a 6-digit code to set a new password.",
+      "send": "Send me a code",
+      "sent": "If {{email}} has an account, a code will be there within a minute.",
+      "save": "Set password and sign in",
+      "back": "Back to sign in"
+    },
+    "playEyebrow": "Free, and you go straight back to your story",
+    "tryHint": "Not ready to sign up?",
+    "tryLink": "Try the first case"
+  },
+  "episodes": {
+    "situations": "{{count}} situations",
+    "lead": "Lead",
+    "bubble": "Supporting cast",
+    "notFound": "Episode not found"
+  },
+  "setup": {
+    "timeout": "Room creation could not be confirmed.",
+    "rateLimit": "Please wait before creating another room.",
+    "configError": "Play modes could not be loaded.",
+    "locale": "Room language",
+    "auth": "Sign in free to open a room — includes +100 Play Bonus (unlimited free hosting)",
+    "guestHint": "Hosting requires a free sign-in · friends can join by code without signing in"
+  },
+  "flow": {
+    "title": "Arrange the show yourself",
+    "first": "Always opens with the prompt",
+    "last": "Ends on stage with the verdict",
+    "up": "Move {{step}} up",
+    "down": "Move {{step}} down",
+    "remove": "Remove {{step}}",
+    "add": "Add {{step}}"
+  },
+  "lost": {
+    "heading": "Detective Somjeed can't find this page",
+    "excuses": [
+      "This page called in sick with a 404-degree fever",
+      "It was right here. My cat walked over the keyboard",
+      "The file got corrupted, professor. Honestly",
+      "It said it was almost there. It was still in the shower"
+    ],
+    "again": "Try another excuse",
+    "home": "Back to home"
+  },
+  "turnOrder": {
+    "label": "Who speaks when",
+    "oneByOne": "One at a time, everyone watches",
+    "together": "All together, faster"
+  },
+  "scoring": {
+    "title": "Who picks the winner",
+    "split": "Judges {{judges}} · Votes {{votes}}",
+    "presets": "Styles",
+    "preset": {
+      "judges": "Judges rule",
+      "even": "Half and half",
+      "room": "The room rules",
+      "votes": "Votes only"
+    },
+    "share": "What counts",
+    "judges": "Judges {{share}}%",
+    "votes": "Votes {{share}}%",
+    "noVotes": "If nobody votes, the judges decide it all.",
+    "banned": {
+      "label": "Banned words cost",
+      "light": "A little",
+      "normal": "Normal",
+      "heavy": "A lot"
+    },
+    "typing": {
+      "label": "Typing instead of talking",
+      "less": "Worth 90%",
+      "equal": "Worth the same"
+    },
+    "challenge": {
+      "label": "Doing the challenge",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "Final vote when it is close",
+      "never": "Never",
+      "close": "Very close",
+      "often": "Fairly close"
+    },
+    "mood": {
+      "label": "Judges’ mood",
+      "kind": "Kind",
+      "normal": "Normal",
+      "harsh": "Harsh"
+    },
+    "archetype": {
+      "label": "Weird judge personality",
+      "classic": "By the book",
+      "classicHint": "Plays straight to the stage cast",
+      "narcissist": "Vain diva",
+      "narcissistHint": "Flattery gets you everywhere; ignoring them hurts",
+      "mishearer": "Mishears everything",
+      "mishearerHint": "Twists one word into absurd chaos",
+      "fortuneteller": "Astrology mystic",
+      "fortunetellerHint": "Judges your aura, zodiac, and bad omens",
+      "feuding": "Feuding bench",
+      "feudingHint": "Judges argue with each other mid-verdict",
+      "impatient": "Zero patience",
+      "impatientHint": "Hates rambling; rewards bold one-liners",
+      "pet": "Talking house pet",
+      "petHint": "Judges lies by snacks, naps, and betrayal"
+    },
+    "customRule": {
+      "label": "Custom judge quirk (1 optional line)",
+      "placeholder": "e.g. Hates excuses about rain, or melts if you mention cats"
+    },
+    "format": {
+      "label": "Game format",
+      "classic": "Classic Podium",
+      "classicHint": "Throw trap cards, defend on stage, and vote",
+      "alibi-sync": "Alibi Sync",
+      "alibi-syncHint": "Interrogated separately — judges catch contradicting stories",
+      "courtroom-duel": "Evidence Duel",
+      "courtroom-duelHint": "Weaponize a stage evidence twist before cross-examination"
+    },
+    "taste": {
+      "label": "What judges reward",
+      "all": "Everything",
+      "own": "Choose",
+      "believable": "Believable",
+      "funny": "Funny",
+      "creative": "Creative",
+      "inCharacter": "In character"
+    }
+  },
+  "pacing": {
+    "title": "Timers and cards",
+    "summary": "Prep {{prep}}s · Speak {{record}}s · {{cards}} cards",
+    "presets": "Game pace",
+    "preset": {
+      "quick": "Quick",
+      "standard": "Standard",
+      "relaxed": "Relaxed"
+    },
+    "unit": {
+      "seconds": "{{count}}s",
+      "cards": "{{count}} cards"
+    },
+    "field": {
+      "sabotage": "Card throw time",
+      "prep": "Prep time",
+      "record": "Speaking time",
+      "sabotagePerJuror": "Cards per juror",
+      "sabotagePerDefendant": "Max cards per speaker"
+    }
+  }
+}

@@ -52,6 +52,28 @@ resource "google_storage_bucket_iam_member" "worker_audio_read" {
   member = "serviceAccount:${google_service_account.worker.email}"
 }
 
+# Spoken story lines, made once and played to everyone after. Script only, no player data, so no TTL.
+resource "google_storage_bucket" "story_voices" {
+  name                        = "${var.project_id}-story-voices"
+  project                     = var.project_id
+  location                    = var.region
+  storage_class               = "STANDARD"
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+
+  soft_delete_policy {
+    retention_duration_seconds = 0
+  }
+
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_storage_bucket_iam_member" "api_story_voices_rw" {
+  bucket = google_storage_bucket.story_voices.name
+  role   = "roles/storage.objectUser"
+  member = "serviceAccount:${google_service_account.api.email}"
+}
+
 # Pub/Sub topics with 1-day retention cap (FinOps Layer 3)
 resource "google_pubsub_topic" "turns" {
   project                    = var.project_id
@@ -136,7 +158,16 @@ resource "google_artifact_registry_repository" "containers" {
   format        = "DOCKER"
   description   = "Container images for Excuse Podium API, Web, and Worker"
 
-  # FinOps Layer 3: keep only the 5 newest tags so storage stays within the 0.5 GB free tier
+  # FinOps Layer 3: GCP AR KEEP policies only exempt versions from a paired DELETE policy.
+  # Delete versions older than 3 days while always keeping the 5 newest versions per package.
+  cleanup_policies {
+    id     = "delete-stale-images"
+    action = "DELETE"
+    condition {
+      older_than = "259200s"
+    }
+  }
+
   cleanup_policies {
     id     = "keep-recent-images"
     action = "KEEP"
@@ -151,15 +182,24 @@ resource "google_artifact_registry_repository" "containers" {
 # Secret Manager shells (secret versions are populated out-of-band via gcloud, never stored in tfstate)
 locals {
   secret_names = toset([
+    "DATABASE_URL",
+    "REDIS_URL",
     "GEMINI_API_KEY",
     "OPENROUTER_API_KEY",
     "SONIOX_API_KEY",
+    "LIVEKIT_URL",
     "LIVEKIT_API_KEY",
     "LIVEKIT_API_SECRET",
     "BETTER_AUTH_SECRET",
     "ROOM_TOKEN_SECRET",
+    "GOOGLE_CLIENT_ID",
     "GOOGLE_CLIENT_SECRET",
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "STRIPE_LIVE_SECRET_KEY",
+    "STRIPE_LIVE_WEBHOOK_SECRET",
     "DISCORD_WEBHOOK_URL",
+    "INTERNAL_PROXY_SECRET",
   ])
 }
 

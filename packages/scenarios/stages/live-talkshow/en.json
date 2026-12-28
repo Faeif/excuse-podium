@@ -1,0 +1,55 @@
+{
+  "title": "Live Drama Talk Show",
+  "tagline": "Face the nation live on air as rivals slam receipts onto the screen!",
+  "cast": {
+    "host-kanyee": {
+      "name": "The Grilling Host",
+      "criterion": "Direct Answers"
+    },
+    "lawyer-pe": {
+      "name": "TV Legal Eagle",
+      "criterion": "Loopholes"
+    },
+    "netizen-keng": {
+      "name": "Chat Commentator",
+      "criterion": "Meme Potential"
+    }
+  },
+  "situations": {
+    "s1": "You gave a restaurant a 1-star review claiming only two shrimp, then the owner released CCTV of you packing six shrimp into a takeout box first.",
+    "s2": "You collected five thousand each for a luxury pool villa trip, but the 'infinity pool' turned out to be a red plastic tub.",
+    "s3": "You sold rare mystery designer toy boxes for a fortune, and buyers unboxed five-baht snack-bag plastic figurines.",
+    "s4": "You blocked the condo exit for four hours with a note saying 'saving the world', while cameras caught you napping at the massage shop downstairs.",
+    "s5": "You livestreamed millionaire money tips while forgetting to hide three overdue phone-bill notifications flashing across your screen.",
+    "s6": "You went viral claiming a cafe skipped your order, until the barista showed receipts proving you never ordered and only walked in for the AC."
+  },
+  "words": {
+    "must": [
+      "Misunderstanding",
+      "Good intentions",
+      "Camera angle",
+      "Fairness",
+      "Allegedly",
+      "Community"
+    ],
+    "banned": ["Lie", "Scam", "On purpose", "My fault", "Cheated", "Forgot"]
+  },
+  "twists": [
+    {
+      "id": "talk-t1",
+      "text": "Producers patch the rival onto live speakerphone — and they have a voice note of you bragging!"
+    },
+    {
+      "id": "talk-t2",
+      "text": "A viral gossip page leaks your text saying: 'Just tear up on live TV and everyone will forgive me.'"
+    },
+    {
+      "id": "talk-t3",
+      "text": "Live chat screenshots your story from two hours ago flexing a lavish dinner funded by that exact money!"
+    },
+    {
+      "id": "talk-t4",
+      "text": "The studio lawyer flashes the bank slip on air — the receiving account is your own gacha-game top-up!"
+    }
+  ]
+}

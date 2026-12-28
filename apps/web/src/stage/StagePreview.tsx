@@ -3,7 +3,7 @@ import type { CastMember } from '@ep/contracts'
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type StageView, stages } from '../content.ts'
+import { type StageView, stagesIn } from '../content.ts'
 import { isMuted, play, setMuted } from '../sfx/sfx.ts'
 import { Stage } from './Stage.tsx'
 
@@ -13,7 +13,8 @@ const CAST_SIDE_PX = 380
 
 const castNeutralId = (assetPrefix: string): AssetId | undefined => {
   const id = `${assetPrefix}.neutral`
-  return hasAsset(id) ? id : undefined
+  if (hasAsset(id)) return id
+  return hasAsset(assetPrefix) ? assetPrefix : undefined
 }
 
 const pressable =
@@ -113,6 +114,8 @@ function CastFigure({
     </motion.figure>
   )
 }
+
+const stages = stagesIn('th')
 
 export function StagePreview() {
   const { t } = useTranslation()

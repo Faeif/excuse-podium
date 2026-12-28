@@ -1,0 +1,3357 @@
+{
+  "title": {
+    "th": "โอทีกลิ่นหมูสามชั้น",
+    "en": "Overtime Smells of Pork Belly"
+  },
+  "tagline": {
+    "th": "เย็นนี้มีคนติดโอทีจริงๆ แค่คนเดียว",
+    "en": "Only one person is really working late tonight"
+  },
+  "synopsis": {
+    "th": "คุณบอกแฟนว่าติดโอที แฟนก็บอกว่าติดโอที ยี่สิบนาทีต่อมา ลิฟต์เปิด แล้วเจอกันหน้ากระทะหมูบนดาดฟ้า ใครจะพูดก่อน",
+    "en": "You told your girlfriend you were working late. So did she. Twenty minutes later a lift opens, and there you both are, at the same barbecue. Who goes first?"
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "praew-girlfriend",
+      "name": {
+        "th": "แพรว",
+        "en": "Praew"
+      },
+      "portrait": "cast.case.inspector.neutral",
+      "about": {
+        "th": "แฟนคุณ จำทุกคำพูดย้อนหลังได้สามปี ยิ่งสงสัยยิ่งนิ่ง แล้วพูดว่า \"อ๋อ... เหรอ\"",
+        "en": "Your girlfriend. Remembers every word of the last three years. The more she suspects, the calmer she gets: “Oh... really”"
+      },
+      "secret": {
+        "th": "ขายกล้องสุดรักไปซื้อหมวกกันน็อกให้คุณ คืนนี้เพิ่งโกหกเป็นครั้งแรกในสามปี",
+        "en": "Has sold the camera she loves to buy you a helmet. Tonight is her first lie in three years"
+      }
+    },
+    {
+      "id": "guy-bestfriend",
+      "name": {
+        "th": "กาย",
+        "en": "Guy"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "เพื่อนซี้ โกหกไม่เป็น เสียงสูงขึ้นทุกคำ เติมช่องว่างด้วย \"ประมาณว่า\"",
+        "en": "Your best friend. Cannot lie. His voice climbs with every word and he fills the gaps with “kind of”"
+      },
+      "secret": {
+        "th": "ซื้อทั้งเจ้าเต่าและกล้องไว้เอง แล้วล้างจานที่นี่ทุกคืนเพื่อใช้หนี้",
+        "en": "Bought both the bike and the camera himself, and washes dishes here every night to pay for them"
+      }
+    },
+    {
+      "id": "palm-cousin",
+      "name": {
+        "th": "ปาล์ม",
+        "en": "Palm"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ลูกพี่ลูกน้องแพรว ไลฟ์ทุกมื้อให้คนดูสิบสองคน ซึ่งเป็นสิบสองคนเดิมเสมอ",
+        "en": "Praew’s cousin. Streams every meal to twelve viewers, always the same twelve"
+      },
+      "secret": {
+        "th": "รู้ชื่อคนดูครบทั้งสิบสองคน และกลัววันที่จะเหลือสิบเอ็ด",
+        "en": "Knows all twelve by name, and dreads the day there will be eleven"
+      }
+    },
+    {
+      "id": "boss-table-four",
+      "name": {
+        "th": "หัวหน้าอร โต๊ะสี่",
+        "en": "Ms Orn, table four"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "หัวหน้าของคุณ กินมูกระทะคนเดียวหลังตรงเป๊ะ ตอบทุกอย่างตามบัญชี",
+        "en": "Your boss. Eats barbecue alone with a perfectly straight back and talks like a balance sheet"
+      },
+      "secret": {
+        "th": "เป็นคนดูไลฟ์หมายเลขเจ็ด",
+        "en": "Is viewer number seven"
+      }
+    },
+    {
+      "id": "owner-jae-hong",
+      "name": {
+        "th": "เจ๊หงส์ เจ้าของร้าน",
+        "en": "Jae Hong, the owner"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "เสียงดังกว่าเตา ใจดีกว่าหน้า",
+        "en": "Louder than the grill, kinder than she looks"
+      },
+      "secret": {
+        "th": "รู้ว่ากายล้างจานใช้หนี้ให้ใคร",
+        "en": "Knows whose debt Guy is washing off"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "แพรวไว้ใจ",
+        "en": "Her trust"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อบอกว่าหายไปไหนมา ลงเมื่อทำเป็นไม่รู้",
+        "en": "Rises when you say where you were, falls when you play dumb"
+      }
+    },
+    {
+      "id": "live",
+      "label": {
+        "th": "คนดูไลฟ์อิน",
+        "en": "The live is hooked"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อดึงคนดูมาอยู่ฝั่งคุณ",
+        "en": "Rises when you win the viewers to your side"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "lift",
+      "name": {
+        "th": "ร้านมูกระทะบนดาดฟ้า",
+        "en": "The rooftop barbecue"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "หกโมงตรง คุณพิมพ์หาแฟนว่า \"ติดโอที\" แฟนตอบทันทีว่า \"เหมือนกันเลย สู้ๆ นะ\"",
+            "en": "Six o’clock. You text your girlfriend: “Stuck in overtime.” She answers at once: “Me too! Hang in there.”"
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 4400,
+            "card": {
+              "th": "18:20 น. · ติดโอทีทั้งคู่",
+              "en": "6:20 PM · Both working late"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกโมงยี่สิบ ลิฟต์เปิดตรงหน้ากระทะของคุณ ติ๊ง",
+            "en": "Twenty past six. The lift opens, right in front of your barbecue. Ding."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ออฟฟิศเธอ มีน้ำจิ้มด้วยเนอะ",
+            "en": "...So your office comes with dipping sauce."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "praew-girlfriend",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 88
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วออฟฟิศแพรว... อยู่ชั้นเดียวกันเหรอ",
+            "en": "And your office is... on the same floor?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ทำคีมหล่น) โอทีทั้งคู่เลย! ประมาณว่า... สำนักงานใหญ่!",
+            "en": "(drops the tongs) Both on overtime! It’s kind of... headquarters!"
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              },
+              {
+                "id": "sweat",
+                "at": 0.5
+              }
+            ],
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "guy-bestfriend",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ... เหรอ",
+            "en": "Oh... really."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวเอาเท้าเขี่ยถุงกระดาษใบใหญ่ไปซ่อนข้างหลัง แล้วรอให้คุณพูดก่อน",
+          "en": "With one foot she slides a very large paper bag behind her. Then she waits for you to go first."
+        },
+        "options": [
+          {
+            "id": "agenda",
+            "label": {
+              "th": "ประชุมนอกสถานที่ไง หมูสามชั้นคือวาระที่หนึ่ง",
+              "en": "Off-site meeting. Pork belly is item one on the agenda"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "แล้ววาระที่สองล่ะ... กุ้งเหรอ",
+                "en": "And item two is... prawns?"
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "count-three",
+            "label": {
+              "th": "นับสามแล้วสารภาพพร้อมกันนะ หนึ่ง สอง สาม",
+              "en": "We both confess on three. One, two, three"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "สาม... ไม่มีใครพูดเลย มีแต่หมูที่ฉ่า",
+                "en": "Three... Nobody says a word. Only the pork speaks up."
+              }
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-down",
+            "label": {
+              "th": "นั่งก่อนเถอะ เถียงกันตอนหมูไหม้ไม่อร่อย",
+              "en": "Sit down first. Fighting goes badly with burnt pork"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "ฉันไม่ได้เถียง ฉันแค่กำลังจำ",
+                "en": "I’m not fighting. I’m just memorising this."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "live": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "praew-girlfriend",
+          "believed": {
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "...ก็ได้ ฉันเชื่อครึ่งนึง ครึ่งที่เป็นหมู",
+                "en": "...Fine. I believe half of that. The pork half."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "อ๋อ... เหรอ... เล่าต่อสิ ฉันมีเวลา ฉันติดโอที",
+                "en": "Oh... really... Go on. I’ve got time. I’m on overtime."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "my-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "ของคุณ",
+              "en": "Yours"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "แพรว",
+                  "en": "Praew"
+                },
+                "portrait": "cast.case.inspector.neutral",
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ติดโอที กลับดึกนะ",
+                      "en": "Stuck in overtime. Home late"
+                    },
+                    "at": "18:00"
+                  },
+                  {
+                    "text": {
+                      "th": "เหมือนกันเลย สู้ๆ นะ",
+                      "en": "Me too! Hang in there"
+                    },
+                    "at": "18:00"
+                  },
+                  {
+                    "text": {
+                      "th": "กินข้าวด้วยล่ะ",
+                      "en": "And eat something"
+                    },
+                    "at": "18:01"
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "กาย",
+                  "en": "Guy"
+                },
+                "portrait": "cast.rooftop-mookata.guy.neutral",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "เต่าขายได้แล้วนะ 8,500 คนซื้อใจดีมาก",
+                      "en": "Turtle’s sold! 8,500. Very kind buyer"
+                    },
+                    "at": "1/11"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ใครซื้อ",
+                      "en": "Who bought it?"
+                    },
+                    "at": "1/11"
+                  },
+                  {
+                    "text": {
+                      "th": "ประมาณว่า... คน",
+                      "en": "Kind of... a person"
+                    },
+                    "at": "1/11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "timetable",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โพยของกาย",
+            "en": "Guy’s crib sheet"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "\"หกโมง นัดที่หนึ่ง / หนึ่งทุ่ม นัดที่สอง / ห้ามให้เจอกันเด็ดขาด\" ขีดเส้นใต้สามเส้น",
+            "en": "“6 PM, first one. 7 PM, second one. THEY MUST NOT MEET.” Underlined three times"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "name": {
+        "th": "หน้ากระทะ",
+        "en": "Around the pan"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "สามปีแล้ว แพรวคีบหมูริมกระทะชิ้นที่กรอบที่สุดให้คุณ คุณเขี่ยต้นหอมออกจากน้ำจิ้มให้แพรว ไม่เคยมีใครต้องขอ",
+            "en": "For three years she has given you the crispiest bits from the rim, and you have picked the spring onion out of her sauce. Nobody has ever had to ask."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "ms": 5200,
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "near"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฟิล์มแพง เลยถ่ายได้เดือนละใบ คืนนี้ทุ่มสิบสี่ ครบใบที่สามสิบหกพอดีนะ",
+            "en": "Film’s expensive, so it’s one photo a month. Tonight at 7:14 it’s number thirty-six."
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เออ แล้วกล้องล่ะ ไม่เห็นเอามา",
+            "en": "Hey, where is the camera? I don’t see it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลืม",
+            "en": "...Forgot it."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แพรวไม่เคยลืมอะไรเลย เธอจำได้แม้แต่วันที่คุณพูดว่า \"เดี๋ยวล้างจานให้\"",
+            "en": "Praew never forgets a thing. She remembers the exact date on which you said “I’ll do the dishes later”."
+          },
+          "stage": {
+            "shots": ["blur"]
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเจ้าเต่าล่ะ จอดไหน ข้างล่างไม่เห็นมี",
+            "en": "What about Turtle? I didn’t see it parked downstairs."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าเต่าคือมอเตอร์ไซค์ของคุณ วิ่งเต็มที่ได้สี่สิบ เดือนที่แล้วมันกลายเป็นฟิล์มสามสิบหกกล่อง ที่ซ่อนอยู่ในเป้คุณตอนนี้",
+            "en": "Turtle is your motorbike. Top speed: forty. Last month it turned into thirty-six packs of film, and they are in your backpack right now."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "playful"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวหยุดเคี้ยว นี่คือสัญญาณที่แย่มาก",
+          "en": "Praew stops chewing. This is a very bad sign."
+        },
+        "options": [
+          {
+            "id": "turtle-cold",
+            "label": {
+              "th": "เต่านอนอู่ ช่างบอกเป็นหวัด",
+              "en": "Turtle’s at the garage. The mechanic says it’s a cold"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "มอเตอร์ไซค์... เป็นหวัด",
+                "en": "A motorbike... with a cold."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "walked",
+            "label": {
+              "th": "เดินมา อยากผอมก่อนทุ่มสิบสี่",
+              "en": "I walked. I want to be thin by 7:14"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "เธอขี่เต่าไปหยิบจดหมายหน้าบ้านนะ",
+                "en": "You ride Turtle to the letterbox."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": -1,
+              "live": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "swap",
+            "label": {
+              "th": "แลกกันไหม แพรวเล่าเรื่องกล้อง ฉันเล่าเรื่องเต่า",
+              "en": "Let’s trade. You tell me about the camera, I’ll tell you about Turtle"
+            },
+            "next": "live",
+            "reply": {
+              "say": {
+                "th": "(คีบหมูใส่จานคุณรัวๆ) ...กินก่อนดีกว่าเนอะ",
+                "en": "(piles pork on your plate, fast) ...Let’s just eat."
+              },
+              "who": "praew-girlfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "album",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "รูปสามสิบห้าเดือน",
+            "en": "Thirty-five months of photos"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รูปแรก: ฝนตก คุณยื่นหมวกกันน็อกให้แพรว แล้วยืนหัวเปียก รูปล่าสุด: หมวกก็ยังมีใบเดียว อยู่บนหัวแพรวเหมือนเดิม",
+            "en": "The first: rain. You hand Praew the helmet and stand there with wet hair. The latest: there is still only one helmet, and it is still on her head"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "name": {
+        "th": "ไลฟ์คนดูสิบสองคน",
+        "en": "Live to an audience of twelve"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "เพื่อนๆ ในไลฟ์ดูนี่ค่า คืนนี้ดราม่าสดกว่ากุ้งอีก",
+            "en": "Friends on the live, look at this! Tonight’s drama is fresher than the prawns."
+          },
+          "who": "palm-cousin",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "palm-cousin",
+                "spot": "left"
+              },
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              },
+              {
+                "who": "guy-bestfriend",
+                "spot": "back"
+              }
+            ],
+            "music": "playful",
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "palm-cousin",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 70,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.35,
+                    "x": 0,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คนดูสิบสองคน เท่าเดิมทุกคืน",
+            "en": "Twelve viewers. The same as every night."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมายเลขสามถามว่า ทำไมพี่กายเหงื่อออกอยู่คนเดียว ลมเย็นจะตาย",
+            "en": "Number three wants to know why Guy’s the only one sweating. It’s freezing up here."
+          },
+          "who": "palm-cousin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประมาณว่า... เราเป็นคนอบอุ่นไง",
+            "en": "I’m kind of... a warm person."
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษแผ่นหนึ่งร่วงจากถุงของแพรว พับแปดทบ เล็กเท่าเล็บนิ้วก้อย",
+            "en": "Something falls out of Praew’s bag. A slip of paper, folded eight times, as small as a fingernail."
+          },
+          "stage": {
+            "show": "prop.receipt",
+            "shots": ["closer"],
+            "music": "quiet"
+          }
+        },
+        {
+          "say": {
+            "th": "พับเล็กขนาดนี้ คอมเมนต์ลงมติแล้วค่ะ ผิดจริง",
+            "en": "Folded that small? The comments have reached a verdict. Guilty."
+          },
+          "who": "palm-cousin",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ตะปบ) ใบเสร็จส้มตำ! ...เอ่อ ขอไปห้องน้ำแป๊บนึงนะ",
+            "en": "(slaps her hand on it) Papaya salad! ...Um. Just popping to the loo."
+          },
+          "who": "praew-girlfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นเราไปเอาผัก! ผักหมด! ผักหมดมาก!",
+            "en": "Then I’ll get vegetables! We’re out! We are so out!"
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "none",
+              "tone": "fast"
+            },
+            "moves": [
+              {
+                "who": "guy-bestfriend",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 1,
+                    "x": -70,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห้องน้ำอยู่ทางซ้าย แพรวไปทางขวา ส่วนผักยังกองเต็มถาด",
+          "en": "The toilets are on the left. Praew went right. And the vegetable tray is full."
+        },
+        "options": [
+          {
+            "id": "follow-praew",
+            "label": {
+              "th": "ตามแพรวไป เผื่อหลงไปเข้าห้องน้ำที่บันไดหนีไฟ",
+              "en": "Follow Praew. In case she’s looking for a toilet in the fire escape"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "คอมเมนต์บอกให้ถอดรองเท้าค่ะ จะได้เงียบ",
+                "en": "Comments say take your shoes off. It’s quieter."
+              },
+              "who": "palm-cousin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "follow-guy",
+            "label": {
+              "th": "ไปช่วยกาย คนนั้นกลัวแครอต",
+              "en": "Go and help Guy. That man is scared of carrots"
+            },
+            "next": "sink",
+            "reply": {
+              "say": {
+                "th": "ทีมแครอตมาแล้วค่ะ",
+                "en": "Team Carrot has joined the chat."
+              },
+              "who": "palm-cousin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "to-camera",
+            "label": {
+              "th": "สวัสดีทั้งสิบสองคน ฝากดูหมูให้หน่อย",
+              "en": "Hello, all twelve of you. Watch the pork for me"
+            },
+            "next": "sink",
+            "reply": {
+              "say": {
+                "th": "หมายเลขเจ็ดตอบว่า \"รับทราบค่ะ\" ...คนนี้สุภาพทุกคืนเลย",
+                "en": "Number seven says “Noted.” ...So polite, that one. Every night."
+              },
+              "who": "palm-cousin",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire escape"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงแพรวลอยขึ้นมาจากครึ่งชั้นข้างล่าง เธอกำลังกระซิบใส่โทรศัพท์",
+            "en": "Praew’s voice drifts up from half a floor below. She is whispering into her phone."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "far-right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าให้เขารู้นะ... ที่เหลือจ่ายสิ้นเดือน... ไม่ ห้ามบอกเด็ดขาด",
+            "en": "Don’t let on... I’ll pay the rest at the end of the month... No. Not one word."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใจคุณหล่นลงไปสามชั้น",
+            "en": "Your heart drops three floors."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วคุณก็ได้ยินเสียงปลายสาย มันดังมาจากในโทรศัพท์ และดังมาจากหลังร้าน พร้อมกันเป๊ะ",
+            "en": "Then you hear who she is talking to. You hear him in the phone. You also hear him from behind the kitchen. At exactly the same time."
+          },
+          "stage": {
+            "shots": ["blur"]
+          }
+        },
+        {
+          "say": {
+            "th": "ได้เลยแพรว! ประมาณว่า ความลับสุดยอด!",
+            "en": "You got it, Praew! It’s kind of top secret!"
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อย่าตะโกนชื่อสิ",
+            "en": "...Don’t shout my name."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แพรวเงยหน้าขึ้น เห็นถุงเท้าคุณพอดี",
+          "en": "She looks up, straight at your socks."
+        },
+        "options": [
+          {
+            "id": "no-signal",
+            "label": {
+              "th": "มาหาสัญญาณ ข้างบนมีขีดเดียว",
+              "en": "Looking for a signal. There’s only one bar upstairs"
+            },
+            "next": "hr-call",
+            "reply": {
+              "say": {
+                "th": "สัญญาณ... ในบันไดหนีไฟ ...ถอดรองเท้าหาด้วย",
+                "en": "A signal. In a fire escape... In your socks."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "heard-nothing",
+            "label": {
+              "th": "ไม่ได้ยินอะไรเลย โดยเฉพาะคำว่าสิ้นเดือน",
+              "en": "I heard nothing. Especially not “end of the month”"
+            },
+            "next": "hr-call",
+            "reply": {
+              "say": {
+                "th": "...เธอเป็นสายลับที่แย่ที่สุดที่ฉันเคยคบ",
+                "en": "...You’re the worst spy I’ve ever dated."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1,
+              "live": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "if-money",
+            "label": {
+              "th": "ถ้าเป็นเรื่องเงิน บอกกันได้นะ ไม่ต้องเก่งตลอดก็ได้",
+              "en": "If it’s about money, you can tell me. You don’t always have to cope"
+            },
+            "next": "hr-call",
+            "reply": {
+              "say": {
+                "th": "...เธอก็เหมือนกันนะ",
+                "en": "...Neither do you."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sink",
+      "name": {
+        "th": "ครัวหลังร้าน",
+        "en": "The back kitchen"
+      },
+      "backdrop": "backdrop.dorm-kitchen",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังร้านมีผักเต็มตู้เย็น ข้างอ่างมีภูเขาจาน และเสียงฮัมเพลงของคนที่ล้างจานจนชิน",
+            "en": "The fridge out here is full of vegetables. By the sink there is a mountain of plates, and somebody humming, the way you do when you have washed a great many."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              },
+              {
+                "id": "bubbles",
+                "power": "soft",
+                "at": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "มะ... มาช่วยเจ๊เฉยๆ! ประมาณว่า... จิตอาสาคราบมัน",
+            "en": "J-just helping out! I’m kind of... a grease volunteer."
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "guy-bestfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "who": "guy-bestfriend",
+          "say": {
+            "th": "เย็นนี้ยังพิมพ์บอกแพรวว่า \"{lie}\" แต่กลิ่นหมูสามชั้นติดเสื้อมาถึงครัวหลังร้านแล้ว!",
+            "en": "Earlier you texted Praew \"{lie}\", and now pork-belly smoke is soaked into your shirt!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกรู้ได้ไงว่าฟองน้ำอยู่ตรงไหน",
+            "en": "How do you know where the sponges are?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟองน้ำ... มันเรียกเรา",
+            "en": "The sponge... called to me."
+          },
+          "who": "guy-bestfriend",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหาวกว้างจนเห็นข้าวกลางวัน เหมือนคนไม่ได้นอนเต็มคืนมาทั้งเดือน",
+            "en": "He yawns so wide you can see his lunch, like a man who has not had a full night’s sleep in a month."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กายยืนบังอะไรบางอย่างบนผนังอยู่",
+          "en": "Guy is standing in front of something on the wall."
+        },
+        "options": [
+          {
+            "id": "ask-buyer",
+            "label": {
+              "th": "ตกลงใครซื้อเต่าไป บอกมา",
+              "en": "So who bought Turtle? Out with it"
+            },
+            "next": "hr-call",
+            "reply": {
+              "say": {
+                "th": "คน! สองขา! ใจดี! พอแล้ว!",
+                "en": "A person! Two legs! Kind! That’s all!"
+              },
+              "who": "guy-bestfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "take-sponge",
+            "label": {
+              "th": "ส่งฟองน้ำมา แกไปนั่งพักห้านาที",
+              "en": "Give me the sponge. Go and sit down for five minutes"
+            },
+            "next": "hr-call",
+            "reply": {
+              "say": {
+                "th": "...อย่าเพิ่งใจดีได้ไหม เดี๋ยวเราหลุดปาก",
+                "en": "...Don’t be nice to me now. I’ll talk."
+              },
+              "who": "guy-bestfriend",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "praew-called",
+            "label": {
+              "th": "เมื่อกี้แพรวโทรหาแกใช่ไหม",
+              "en": "That was Praew on the phone just now, wasn’t it?"
+            },
+            "next": "hr-call",
+            "reply": {
+              "say": {
+                "th": "แพรวไหน! ...อ๋อ แพรวนั้น",
+                "en": "What Praew! ...Oh. That Praew."
+              },
+              "who": "guy-bestfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 1,
+              "live": 1
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "rota",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ตารางกะร้าน",
+            "en": "The staff rota"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"ล้างจาน หกโมงครึ่งถึงเที่ยงคืน: กาย กาย กาย กาย กาย\" เริ่มวันเดียวกับที่คุณขายเจ้าเต่า",
+            "en": "“Dishes, 6:30 to midnight: Guy, Guy, Guy, Guy, Guy.” It starts on the day you sold Turtle"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hr-call",
+      "name": {
+        "th": "สายจากออฟฟิศ",
+        "en": "A call from the office"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือคุณดังกลางโต๊ะ หน้าจอขึ้นว่า \"ออฟฟิศ\" คุณไม่เคยบันทึกเบอร์ไหนด้วยชื่อนี้",
+            "en": "Your phone rings in the middle of the table. The screen says OFFICE. You have never saved a number under that name."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รับสิ... เปิดลำโพงด้วยนะ",
+            "en": "Go on, answer it... On speaker."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีค่า จากฝ่ายบุคคล ประมาณว่า... คืนนี้มีโอทีจริงๆ ค่า",
+            "en": "Hello-o! Human Resources here! It’s kind of... there really IS overtime tonight!"
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "guy-bestfriend",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังถังแก๊สมีคนใส่ถุงมือยางสีเหลือง ยืนหันหลัง เอามือบีบจมูก",
+            "en": "Behind the gas bottles stands somebody in yellow rubber gloves, with his back to you, holding his nose."
+          },
+          "stage": {
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบคุณนะคะ... ฝ่ายบุคคลชื่ออะไรคะ",
+            "en": "How kind... And who am I speaking to?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กาย... กาย... กายภาพบำบัดค่า!",
+            "en": "Guy... Guy... Guyana!"
+          },
+          "who": "guy-bestfriend",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากโต๊ะสี่) ฝ่ายบุคคลมีสองคนค่ะ คนหนึ่งลาคลอด อีกคนคือดิฉัน",
+            "en": "(from table four) There are two people in Human Resources. One is on maternity leave. The other is me."
+          },
+          "who": "boss-table-four",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "stand": [
+              {
+                "who": "boss-table-four",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปลายสายยังไม่วาง ได้ยินเสียงกลืนน้ำลาย ดังมาจากสองทาง",
+          "en": "The caller has not hung up. You can hear him swallow, from two directions."
+        },
+        "options": [
+          {
+            "id": "new-hire",
+            "label": {
+              "th": "เพิ่งเริ่มงานวันนี้ หัวหน้ายังไม่เคยเจอ",
+              "en": "Started today. You two haven’t met yet"
+            },
+            "next": "table-four",
+            "reply": {
+              "say": {
+                "th": "งั้นดิฉันขอเลิกจ้างวันนี้เลยค่ะ",
+                "en": "Then I should like to let him go today."
+              },
+              "who": "boss-table-four",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-me",
+            "label": {
+              "th": "แพรว อย่าโกรธกาย เขาโกหกไม่เป็น เขาแค่รักฉัน",
+              "en": "Don’t be cross with Guy. He can’t lie. He just likes me"
+            },
+            "next": "table-four",
+            "reply": {
+              "say": {
+                "th": "...อันนั้นฉันรู้ ฉันโกรธเธอต่างหาก",
+                "en": "...I know he does. It’s you I’m cross with."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bad-line",
+            "label": {
+              "th": "สายไม่ดีเลย เดินออกมาจากหลังถังแก๊สหน่อย",
+              "en": "It’s a bad line. Try coming out from behind the gas bottles"
+            },
+            "next": "table-four",
+            "reply": {
+              "say": {
+                "th": "ค่า! ...เอ๊ย ครับ! ...เอ๊ย ไม่ได้อยู่ตรงนี้!",
+                "en": "Yes, madam! ...I mean, mate! ...I mean, I’m not here!"
+              },
+              "who": "guy-bestfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 1,
+              "live": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-four",
+      "name": {
+        "th": "โต๊ะสี่",
+        "en": "Table four"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งโลกมีผู้หญิงคนเดียวที่กินมูกระทะคนเดียวด้วยหลังตรงขนาดนั้น หัวหน้าของคุณ และแพรวกำลังเดินไปหาเธอ",
+            "en": "Only one woman on earth eats barbecue alone with a back that straight. Your boss. And Praew is walking over to her."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีค่ะ ดิฉันมากินหมู ไม่ได้มาทำงาน กรุณาอย่าส่งไฟล์",
+            "en": "Good evening. I am here for the pork, not for work. Kindly do not send me any files."
+          },
+          "who": "boss-table-four",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-table-four",
+                "spot": "right"
+              },
+              {
+                "who": "praew-girlfriend",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้าคะ คืนนี้ที่ออฟฟิศมีโอทีใช่ไหมคะ",
+            "en": "You’re the boss, aren’t you? There’s overtime at the office tonight, right?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บริษัทไม่มีโอทีมาตั้งแต่ปีที่แล้วค่ะ ไม่มีงบ มีแต่กำลังใจ",
+            "en": "There has been no overtime since last year. We have no budget. We have encouragement."
+          },
+          "who": "boss-table-four",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แฟนคุณกลับห้าโมงตรงมาสามสิบวันแล้วค่ะ บอกดิฉันว่า กลับไปกินข้าวกับแฟน",
+            "en": "Your partner has left at five sharp for thirty days now. To have dinner with you, I was told."
+          },
+          "who": "boss-table-four",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สามสิบวัน ฉันกินข้าวคนเดียวนะคะ",
+            "en": "...Thirty days. I’ve been having dinner alone."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "near"
+              },
+              {
+                "who": "boss-table-four",
+                "spot": "back-right"
+              }
+            ],
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม้แต่กระทะก็เงียบ แพรวไม่ถามแล้ว แค่มอง",
+          "en": "Even the pan goes quiet. She has stopped asking. She just looks at you."
+        },
+        "options": [
+          {
+            "id": "not-here",
+            "label": {
+              "th": "มีเรื่องจริงอยู่ แต่ขอเล่าตรงที่ไม่มีคนดูสิบสองคน",
+              "en": "There is a true story. But not in front of twelve viewers"
+            },
+            "next": "edge",
+            "reply": {
+              "say": {
+                "th": "...ริมดาดฟ้า ห้านาที",
+                "en": "...By the railing. Five minutes."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "traffic",
+            "label": {
+              "th": "ในทางบัญชี รถติดนับเป็นโอทีได้ไหม",
+              "en": "In accounting terms, can traffic count as overtime?"
+            },
+            "next": "lift-down",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้ค่ะ",
+                "en": "It cannot."
+              },
+              "who": "boss-table-four",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wrong-face",
+            "label": {
+              "th": "หัวหน้าจำผิดคนแล้ว ฉันหน้าโหล",
+              "en": "She’s mixed me up with someone. I’ve got one of those faces"
+            },
+            "next": "lift-down",
+            "reply": {
+              "say": {
+                "th": "ดิฉันจำได้ทุกหน้าที่เบิกค่าแท็กซี่เกินค่ะ",
+                "en": "I remember every face that has ever over-claimed for a taxi."
+              },
+              "who": "boss-table-four",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2,
+              "live": 1
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "praew-girlfriend",
+          "believed": {
+            "next": "edge",
+            "reply": {
+              "say": {
+                "th": "...ขอฟังอีกที ตรงที่ไม่มีคนอื่น",
+                "en": "...Tell me that again. Somewhere without other people."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "lift-down",
+            "reply": {
+              "say": {
+                "th": "ฉันลงไปสูดอากาศหน่อยนะ",
+                "en": "I’m going down for some air."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "edge",
+      "name": {
+        "th": "ริมดาดฟ้า",
+        "en": "At the railing"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมพัดควันไปอีกทาง ข้างล่างรถเมล์สายแปดคลานจากไฟแดงหนึ่งไปอีกไฟแดงหนึ่ง",
+            "en": "The wind takes the smoke the other way. Far below, the number 8 bus crawls from one red light to the next."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              },
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "คืนแรกๆ ฉันทำกับข้าวเผื่อ... คืนหลังๆ ฉันแค่วางจานเผื่อ",
+            "en": "The first nights, I cooked for two... After that I just laid two plates."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันไม่ได้โกรธเรื่องหมูนะ... เธอไปไหนมา",
+            "en": "I’m not angry about the pork... Where do you go?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถเมล์ข้างล่างจอดป้าย คุณท่องชื่อป้ายของสายนั้นได้ครบทุกป้าย",
+          "en": "The bus pulls up at a stop. You know every stop on that line by heart."
+        },
+        "options": [
+          {
+            "id": "bus",
+            "label": {
+              "th": "นั่งรถเมล์ คืนละสองชั่วโมงครึ่ง หลับเลยป้ายเก่งมาก",
+              "en": "On the bus. Two and a half hours a night. I’m brilliant at missing my stop"
+            },
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "...เธอมีเต่า แล้วจะนั่งรถเมล์ทำไม",
+                "en": "...You’ve got Turtle. Why would you take the bus?"
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sold",
+            "label": {
+              "th": "เต่าไม่อยู่แล้ว ขายไปแล้ว ยังบอกไม่ได้ว่าทำไม",
+              "en": "Turtle’s gone. I sold it. I can’t tell you why yet"
+            },
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "ขาย... เธอขายเต่า! แล้วฉันจะ... ไม่มีอะไร!",
+                "en": "Sold... You sold Turtle! Then what do I... Nothing! Never mind!"
+              },
+              "who": "praew-girlfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "till-time",
+            "label": {
+              "th": "ขอเวลาถึงทุ่มสิบสี่ แล้วด่าทีเดียวให้ครบเลย",
+              "en": "Give me till 7:14. Then you can shout at me for everything at once"
+            },
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "ได้ ฉันจดเป็นข้อๆ ไว้แล้ว ถึงข้อยี่สิบสอง",
+                "en": "Deal. I’ve got a numbered list. I’m on twenty-two."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1,
+              "live": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "praew-girlfriend",
+          "believed": {
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "...เธอพูดแบบนี้แล้วฉันโกรธต่อไม่เป็น",
+                "en": "...When you talk like that I forget how to stay angry."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "ฉันอยากเชื่อนะ... อยากมากเลย",
+                "en": "I want to believe you... I really do."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lift-down",
+      "name": {
+        "th": "ในลิฟต์ขาลง",
+        "en": "In the lift, going down"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณแทรกตัวเข้าลิฟต์มาทัน สิบสี่ชั้น แพรวไม่พูดอะไรเลย",
+            "en": "You squeeze into the lift just in time. Fourteen floors, and Praew does not say a thing."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "far-left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นสิบเอ็ด ผู้ชายชุดนอนลายหมีก้าวเข้ามา มองมือถือ มองหน้าคุณ แล้วบอกว่า \"ทีมแพรวครับ\"",
+            "en": "Eleventh floor. A man in teddy-bear pyjamas steps in, looks at his phone, looks at you, and says: “Team Praew.”"
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นแปดเข้ามาอีกสอง ชั้นห้าเป็นคุณยายจูงหลาน ทุกคนถือไลฟ์เดียวกัน",
+            "en": "Two more on the eighth. On the fifth, a granny with her grandson. They are all holding the same live."
+          },
+          "stage": {
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อนๆ ในไลฟ์คะ ลิฟต์ถึงชั้นไหนแล้ว",
+            "en": "Friends on the live, how far down is the lift?"
+          },
+          "who": "palm-cousin",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันวางจานไว้สองใบทุกคืนเลยนะ... สามสิบคืน",
+            "en": "I laid two plates every night, you know... Thirty nights."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "near"
+              }
+            ],
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งลิฟต์ลดเสียงมือถือลงให้ แล้วก้มมองพื้น",
+          "en": "The whole lift turns its volume down for you, and looks at the floor."
+        },
+        "options": [
+          {
+            "id": "bus-lift",
+            "label": {
+              "th": "รถเมล์สายแปด คืนละสองชั่วโมงครึ่ง ไม่ได้ไปหาใครเลย",
+              "en": "The number 8 bus. Two and a half hours a night. There’s nobody else"
+            },
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "คุณยายพยักหน้า \"สายแปดนานจริงจ้ะลูก\"",
+                "en": "Granny nods. “The number 8 does take that long, dear.”"
+              }
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "vote",
+            "label": {
+              "th": "ถามคนดูเลย ในลิฟต์นี้ใครเชื่อฉันบ้าง",
+              "en": "Ask the viewers. Who in this lift believes me?"
+            },
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครยกมือ ยกเว้นหลานคุณยาย แล้วยายก็จับมือหลานลง",
+                "en": "No hands go up, except the grandson’s. Granny takes it down again."
+              }
+            },
+            "change": {
+              "live": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "press-up",
+            "label": {
+              "th": "กดขึ้นเถอะ หมูของแพรวยังไม่ได้พลิกเลย",
+              "en": "Press “up”. Nobody has turned your pork"
+            },
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "...ขึ้นไปพลิกหมู แค่นั้นนะ",
+                "en": "...To turn the pork. That’s all."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2,
+              "live": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "praew-girlfriend",
+          "believed": {
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "แพรวกดปุ่มชั้นบนสุด ผู้ชายลายหมีแอบเช็ดตา",
+                "en": "Praew presses the top button. The man in the teddy bears wipes his eyes."
+              }
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "smoke",
+            "reply": {
+              "say": {
+                "th": "...ขึ้นไปหยิบกระเป๋าก่อน แล้วฉันจะกลับ",
+                "en": "...I’ll go up and get my bag. Then I’m going home."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "smoke",
+      "name": {
+        "th": "หกโมงห้าสิบ",
+        "en": "Ten to seven"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "หมูสามชั้นกลายเป็นถ่าน ในถาดผักมีคนหลับอยู่คนหนึ่ง แก้มแนบผักกาด",
+            "en": "The pork belly is charcoal. In the vegetable tray somebody is fast asleep, cheek on the lettuce."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "18:50 น.",
+              "en": "6:50 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อนๆ ในไลฟ์คะ... พี่กายปิดเสียงไปแล้วค่ะ",
+            "en": "Friends on the live... Guy has gone on mute."
+          },
+          "who": "palm-cousin",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กาย! จานกองเท่าภูเขาแล้ว กะเข้าหกโมงครึ่งนะจ๊ะ!",
+            "en": "Guy! The plates are up to the ceiling, love! Your shift started at half past six!"
+          },
+          "who": "owner-jae-hong",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "owner-jae-hong",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กะ... กายทำงานที่นี่เหรอคะ",
+            "en": "His shift? ...Guy works here?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              },
+              {
+                "who": "palm-cousin",
+                "spot": "back"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดือนนึงแล้วไง มีโอทีเท่าไหร่ขอทำหมด... อ้าว ไม่รู้กันเหรอ",
+            "en": "A month now. Takes every hour of overtime I’ve got... What, he never said?"
+          },
+          "who": "owner-jae-hong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จากถาดผักมีเสียงละเมอ \"ประมาณว่า... อีกสองงวด\"",
+          "en": "From the vegetable tray comes a mumble: “Kind of... two more payments.”"
+        },
+        "options": [
+          {
+            "id": "charcoal",
+            "label": {
+              "th": "ปล่อยเขานอน เดี๋ยวฉันลงไปเอาถ่านให้เอง",
+              "en": "Let him sleep. I’ll go down for the charcoal"
+            },
+            "next": "basement",
+            "reply": {
+              "say": {
+                "th": "อยู่ชั้นใต้ดินจ้ะ ข้างๆ ผ้าใบของกาย... เอ๊ะ เจ๊ไม่ได้พูดนะ",
+                "en": "In the basement, next to Guy’s tarpaulin... Oh. You didn’t hear that from me."
+              },
+              "who": "owner-jae-hong",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "his-rota",
+            "label": {
+              "th": "หนึ่งเดือน ทุกคืน... เจ๊ เขาล้างจานใช้หนี้ใคร",
+              "en": "A month, every night... Jae, whose debt is he washing off?"
+            },
+            "next": "basement",
+            "reply": {
+              "say": {
+                "th": "...ลงไปดูใต้ดินเองเถอะลูก",
+                "en": "...Go and look in the basement, love."
+              },
+              "who": "owner-jae-hong",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["rota"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wake",
+            "label": {
+              "th": "กาย ตื่น จะทุ่มนึงแล้ว ท่องบทด้วย",
+              "en": "Guy. Wake up. It’s nearly seven. Remember your lines"
+            },
+            "next": "gifts",
+            "reply": {
+              "say": {
+                "th": "เราไม่รู้เรื่องกล้อง! ...เอ๊ย เรื่องเต่า! ...เอ๊ย!",
+                "en": "I know nothing about a camera! ...I mean Turtle! ...I mean!"
+              },
+              "who": "guy-bestfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "live": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "garnish",
+            "label": {
+              "th": "วางมะนาวข้างแก้มเขาซีกนึง แล้วถ่ายไว้ก่อน",
+              "en": "Put a slice of lime by his cheek and take a picture first"
+            },
+            "next": "gifts",
+            "reply": {
+              "say": {
+                "th": "เก้าเต็มสิบค่ะ หักหนึ่งเพราะไม่มีกระเทียม",
+                "en": "Nine out of ten. Minus one for no garlic."
+              },
+              "who": "palm-cousin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "basement",
+      "name": {
+        "th": "ชั้นใต้ดิน",
+        "en": "The basement"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "ชั้นใต้ดิน ผ้าใบสีเขียวคลุมอะไรบางอย่าง เตี้ยๆ กลมๆ คุณจำรูปทรงนี้ได้",
+            "en": "The basement. A green tarpaulin covers something low and round. You know that shape."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าเต่า ล้างสะอาด ลมยางเต็ม บนเบาะมีกล้องของแพรว ห่อไว้ในผ้ากันเปื้อนของร้าน",
+            "en": "Turtle. Washed, tyres pumped. And on the seat, wrapped in a restaurant apron, is Praew’s camera."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "show": "prop.instant-camera",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แพรวก็ขายกล้อง",
+            "en": "...She sold her camera."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้ย... แกไม่ควรเห็นนะ",
+            "en": "Oh... You weren’t supposed to see that."
+          },
+          "who": "guy-bestfriend",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft"
+            },
+            "moves": [
+              {
+                "who": "guy-bestfriend",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 45,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 20,
+                    "y": 0,
+                    "size": 98
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ลงประกาศขายให้แล้วจริงๆ... มีคนขอซื้อเต่าไปเป็นอะไหล่ เราก็เลย... กดลบประกาศ",
+            "en": "I did put the ad up, honest... Somebody wanted Turtle for parts. So I kind of... took it down."
+          },
+          "who": "guy-bestfriend",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กายเอาตัวบังสมุดเล่มเล็กไว้ แต่บังไม่มิด",
+          "en": "Guy tries to stand in front of a little notebook. He is not wide enough."
+        },
+        "options": [
+          {
+            "id": "bring-up",
+            "label": {
+              "th": "เข็นขึ้นลิฟต์ด้วยกัน คืนนี้แกนั่งโต๊ะ ไม่ใช่ล้างจาน",
+              "en": "Into the lift with it. Tonight you sit at the table, not at the sink"
+            },
+            "next": "three",
+            "reply": {
+              "say": {
+                "th": "...ลิฟต์รับได้ห้าร้อยโล เราเช็กไว้แล้ว",
+                "en": "...It takes five hundred kilos. I’ve already checked."
+              },
+              "who": "guy-bestfriend",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["ledger"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cover-up",
+            "label": {
+              "th": "คลุมไว้อย่างเดิม แล้วสอนฉันล้างจานหน่อย",
+              "en": "Cover it up again. And teach me how to wash dishes"
+            },
+            "next": "gifts",
+            "reply": {
+              "say": {
+                "th": "...แกจะบอกแพรวว่าติดโอทีอีกเหรอ",
+                "en": "...You’re going to tell Praew it’s overtime? Again?"
+              },
+              "who": "guy-bestfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "why-silent",
+            "label": {
+              "th": "บ้าเหรอ ทำไมไม่บอกกันสักคำ",
+              "en": "Are you mad? Why didn’t you say anything?"
+            },
+            "next": "gifts",
+            "reply": {
+              "say": {
+                "th": "บอกแล้ว! บอกว่า \"ประมาณว่า\" ไปตั้งกี่รอบ!",
+                "en": "I did! I said “kind of” about a hundred times!"
+              },
+              "who": "guy-bestfriend",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "turtle",
+          "asset": "prop.motorbike",
+          "name": {
+            "th": "เจ้าเต่า",
+            "en": "Turtle"
+          },
+          "x": 18,
+          "y": 91,
+          "size": 30,
+          "note": {
+            "th": "น้ำมันเต็มถัง ที่แฮนด์มีกระดาษแปะ ลายมือกาย: \"ห้ามขายจริง\"",
+            "en": "A full tank. Taped to the handlebar, in Guy’s writing: “NOT REALLY FOR SALE”"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "ledger",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเล่มเล็กของกาย",
+            "en": "Guy’s little notebook"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"เต่า 8,500 ผู้ซื้อ: เรา / กล้อง 6,500 ผู้ซื้อ: เรา / ล้างแล้ว 26 คืน เหลืออีก 2 งวด\"",
+            "en": "“Turtle 8,500. Buyer: me. Camera 6,500. Buyer: me. 26 nights washed. Two payments left.”"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "gifts",
+      "name": {
+        "th": "ฝั่งที่ไม่มีควัน",
+        "en": "The side without the smoke"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ๊หงส์ไล่ทุกคนหนีควันมาอีกฝั่งของดาดฟ้า ถุงใบใหญ่ของแพรววางอยู่ข้างเป้ของคุณ",
+            "en": "Jae Hong has chased everybody out of the smoke, to the other side of the roof. Praew’s big bag stands next to your backpack."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "card": {
+              "th": "19:12 น.",
+              "en": "7:12 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันนี้ฉันโกหกเธอครั้งแรกในสามปี... เหนื่อยมากเลย เธอทำได้ไงตั้งสามสิบวัน",
+            "en": "Today I lied to you for the first time in three years... It’s exhausting. How did you manage thirty days?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "sound": "sigh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝึกบนรถเมล์",
+            "en": "I practised on the bus."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เพื่อนๆ ในไลฟ์คะ ช่วงนี้ขอปิดกล้องก่อนนะ",
+            "en": "...Friends on the live, I’m switching off for this bit."
+          },
+          "who": "palm-cousin",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "palm-cousin",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถุงหนึ่งใบ เป้หนึ่งใบ กับอีกสองนาที",
+          "en": "One bag, one backpack, and two more minutes."
+        },
+        "options": [
+          {
+            "id": "on-three",
+            "label": {
+              "th": "นับสามแล้วเปิดพร้อมกัน คราวนี้ห้ามโกง",
+              "en": "On three, together. And no cheating this time"
+            },
+            "next": "open",
+            "reply": {
+              "say": {
+                "th": "คราวที่แล้วเธอก็เงียบนะ... หนึ่ง สอง",
+                "en": "You didn’t say a word last time either... One. Two."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["count-three"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "praew-first",
+            "label": {
+              "th": "แพรวเปิดก่อน ถ้าขำห้ามหยุดกลางทาง",
+              "en": "You first. If you start laughing, you have to finish"
+            },
+            "next": "open",
+            "reply": {
+              "say": {
+                "th": "ทำไมฉันต้องขำ... ทำไมมันหนัก",
+                "en": "Why would I laugh... Why is it so heavy?"
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "me-first",
+            "label": {
+              "th": "ขอเปิดก่อน ถุงใหญ่ขนาดนี้ ขอให้เป็นตู้เย็น",
+              "en": "Me first. A bag that big... please let it be a fridge"
+            },
+            "next": "open",
+            "reply": {
+              "say": {
+                "th": "ถ้าเป็นตู้เย็น ฉันให้เธอแบกขึ้นมาแล้ว",
+                "en": "If it was a fridge, I’d have made you carry it up."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open",
+      "name": {
+        "th": "ทุ่มสิบสี่",
+        "en": "7:14"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ในถุงของแพรวคือหมวกกันน็อก ขนาดเท่าหัวคุณพอดี",
+            "en": "In Praew’s bag there is a helmet. Exactly the size of your head."
+          },
+          "stage": {
+            "cut": "none",
+            "show": "prop.helmet",
+            "shots": ["closer"],
+            "music": "quiet",
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "สามปี เธอให้ฉันใส่หมวกใบเดียวที่มี แล้วตัวเองขับหัวเปียก... ฉันนั่งข้างหลัง กลัวทุกโค้งเลยรู้ไหม",
+            "en": "Three years you’ve given me the only helmet and driven with wet hair... I sat behind you, scared at every single corner. Did you know that?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในเป้ของคุณคือฟิล์มสามสิบหกกล่อง ถ่ายได้วันละรูป ไปอีกเกือบปี",
+            "en": "In your backpack there are thirty-six packs of film. A picture a day, for very nearly a year."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "หมวกที่ไม่มีรถ กับฟิล์มที่ไม่มีกล้อง",
+            "en": "A helmet with no bike. And film with no camera."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในทางบัญชี เรียกว่าขาดทุนทั้งสองฝั่งค่ะ... สวยที่สุดที่ดิฉันเคยเห็น",
+            "en": "In accounting, that is called a loss on both sides... The most beautiful one I have ever seen."
+          },
+          "who": "boss-table-four",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "boss-table-four",
+                "spot": "back-right"
+              },
+              {
+                "who": "praew-girlfriend",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะทั้งน้ำตา) ใส่สิ... ใส่เดี๋ยวนี้เลย",
+            "en": "(laughing and crying) Put it on... Put it on right now."
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "near"
+              }
+            ],
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "hop",
+                "at": 0.3
+              }
+            ],
+            "voice": {
+              "sound": "laugh",
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมวกพอดีเป๊ะ เสียงข้างนอกหายไป เหลือแต่เสียงแพรว",
+          "en": "It fits. The world goes quiet, except for her."
+        },
+        "options": [
+          {
+            "id": "bus-helmet",
+            "label": {
+              "th": "พรุ่งนี้จะใส่ขึ้นรถเมล์สายแปด ปลอดภัยไว้ก่อน",
+              "en": "Tomorrow I’ll wear it on the number 8 bus. Safety first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คนทั้งคันต้องรักเธอแน่... แต่รักน้อยกว่าฉันนะ",
+                "en": "The whole bus will love you... Not as much as I do, though."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "draw-it",
+            "label": {
+              "th": "ไม่มีกล้องก็วาดเอา ฉันวาดแพรวได้นะ เป็นไม้ขีด",
+              "en": "No camera? We’ll draw them. I can do you as a stick figure"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอคิ้วด้วย คราวที่แล้วไม่มีคิ้ว",
+                "en": "With eyebrows. Last time I had none."
+              },
+              "who": "praew-girlfriend",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "two-plates",
+            "label": {
+              "th": "จานสามสิบใบนั้น ขอล้างให้ทั้งหมดเลย",
+              "en": "Those thirty plates. Let me wash every one of them"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ฉันจดวันที่ไว้แล้วนะ",
+                "en": "...I’m writing down the date."
+              },
+              "who": "praew-girlfriend",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "three",
+      "name": {
+        "th": "ทุ่มสิบสี่",
+        "en": "7:14"
+      },
+      "backdrop": "backdrop.rooftop-bar",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์เปิด ติ๊ง คราวนี้ที่ออกมาคือเจ้าเต่า บนเบาะมีกล้อง",
+            "en": "Ding. This time what rolls out of the lift is Turtle, with the camera on its seat."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "show": "prop.motorbike",
+            "ms": 4800,
+            "card": {
+              "th": "19:14 น.",
+              "en": "7:14 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถุงของแพรวมีหมวกกันน็อกขนาดเท่าหัวคุณ เป้ของคุณมีฟิล์มสามสิบหกกล่อง ตอนนี้ของครบทุกชิ้นแล้ว",
+            "en": "In Praew’s bag there is a helmet, exactly your size. In your backpack, thirty-six packs of film. Now nothing is missing."
+          },
+          "stage": {
+            "show": "prop.helmet",
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "(มองรถ มองกล้อง) ...อ๋อ ...เหรอ",
+            "en": "(looks at the bike, looks at the camera) ...Oh. ...Really."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "praew-girlfriend",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นายล้างจานยี่สิบหกคืน... เพื่อให้เราสองคนโกหกกันได้สำเร็จเหรอ กาย",
+            "en": "Twenty-six nights of dishes, Guy... so that the two of us could lie to each other in peace?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guy-bestfriend",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประมาณว่า...",
+            "en": "It’s kind of..."
+          },
+          "who": "guy-bestfriend",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ใช่",
+            "en": "...Yes."
+          },
+          "who": "guy-bestfriend",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guy-bestfriend",
+                "spot": "near"
+              }
+            ],
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เป็นครั้งแรกที่เสียงเขาไม่สูงขึ้นเลย แพรวใส่ฟิล์ม ยกกล้องขึ้น รูปที่สามสิบหก",
+          "en": "For once his voice did not go up at all. Praew loads the film and lifts the camera. Photo number thirty-six."
+        },
+        "options": [
+          {
+            "id": "middle",
+            "label": {
+              "th": "กายมายืนตรงกลาง ห้ามหลับตา",
+              "en": "Guy goes in the middle. Eyes open"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้หลับ... มันแฉะเอง",
+                "en": "They’re not shut... They’re just wet."
+              },
+              "who": "guy-bestfriend",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "with-plates",
+            "label": {
+              "th": "ถ่ายให้ติดภูเขาจานด้วย นั่นนางเอกของเรื่อง",
+              "en": "Get the mountain of plates in. That’s the star of the show"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "งั้นรีบถ่ายจ้ะ แล้วไปล้างต่อ",
+                "en": "Hurry up, then, love. They won’t wash themselves."
+              },
+              "who": "owner-jae-hong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "praew-girlfriend",
+    "backdrop": "backdrop.rooftop-mookata"
+  },
+  "endings": [
+    {
+      "id": "third-person",
+      "title": {
+        "th": "คนเดียวที่ทำโอทีจริง",
+        "en": "The Only One Who Really Worked Late"
+      },
+      "text": {
+        "th": "รูปที่ 36 มีสามคน คนกลางตาแดง แก้มมีผักกาด อีกสองงวดที่เหลือ พวกคุณล้างจานใช้ด้วยกันสามคืน เจ๊หงส์แขวนรูปนั้นไว้เหนืออ่าง ใต้คำว่า \"พนักงานดีเด่น\"",
+        "en": "There are three people in photo 36. The one in the middle has red eyes and lettuce on his cheek. You wash off the last two payments together, in three nights. Jae Hong hangs the picture over the sink: “Employees of the Month”."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "หมดโอทีแล้ว... กลับบ้านได้ยัง",
+            "en": "Overtime’s over... Can I go home now?"
+          },
+          "who": "guy-bestfriend",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่ไงบ้าน นั่งลง หมูจะไหม้",
+            "en": "This is home. Sit down. The pork’s burning."
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "ms": 4000,
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bring-up"]
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "foam",
+      "title": {
+        "th": "ติดโอทีของจริง",
+        "en": "Honestly Working Late"
+      },
+      "text": {
+        "th": "สองวันต่อมา คุณบอกแพรวว่าติดโอที แล้วแอบไปล้างจานแทนกาย ที่อ่างมีคนยืนล้างอยู่ก่อนแล้ว จมูกเธอเปื้อนฟอง",
+        "en": "Two days later you tell Praew you are working late, and sneak off to do Guy’s dishes for him. Somebody is at the sink already. She has foam on her nose."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...ฉันก็ติดโอที",
+            "en": "...I’m working late, too."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ... เหรอ",
+            "en": "Oh... really."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cover-up"]
+      },
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "twelve",
+      "title": {
+        "th": "ครบสิบสองคน",
+        "en": "All Twelve of Them"
+      },
+      "text": {
+        "th": "ลิฟต์เปิด คนดูไลฟ์ทั้งสิบสองคนเดินออกมาพร้อมช้อนส้อม ที่แท้อยู่ตึกนี้กันหมด คุณลายหมี คุณยาย หลาน นั่งกินหมูไหม้ด้วยกันถึงตีสอง แล้วลงมติว่าคุณสอบผ่าน แบบคาบเส้น",
+        "en": "The lift opens and all twelve viewers walk out with their own cutlery. They live in this building, every one. They eat burnt pork with you till two in the morning, and vote. You pass. Just."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "หมายเลขเจ็ดค่ะ... ดิฉันดูทุกคืน กินข้าวคนเดียวมันเงียบ",
+            "en": "Number seven... I watch every night. It is quiet, eating alone."
+          },
+          "who": "boss-table-four",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หัวหน้าคะ พรุ่งนี้มานั่งโต๊ะเดียวกันนะคะ",
+            "en": "...Tomorrow you’re sitting at our table. Okay?"
+          },
+          "who": "palm-cousin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "live",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rooftop-mookata"
+    },
+    {
+      "id": "bus-eight",
+      "title": {
+        "th": "สองชั่วโมงครึ่งมันสั้นไป",
+        "en": "Two and a Half Hours Is Too Short"
+      },
+      "text": {
+        "th": "คุณใส่หมวกกันน็อกขึ้นรถเมล์สายแปดทุกวัน คนขับเรียกคุณว่ากัปตัน แพรวนั่งข้างๆ วาดรูปคุณวันละใบ ในรูปคุณเป็นไม้ขีดสวมหมวก ยิ้มทุกใบ",
+        "en": "You wear the helmet on the number 8 every day. The driver calls you Captain. Praew sits beside you and draws you, one picture a day: a stick figure in a helmet, smiling in every one."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าว... ถึงแล้วเหรอ นั่งต่ออีกรอบไหม",
+            "en": "Oh... are we there already? Shall we go round again?"
+          },
+          "who": "praew-girlfriend",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "rain",
+            "music": "romantic",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 7
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "second-plate",
+      "title": {
+        "th": "จานใบที่สอง",
+        "en": "The Second Plate"
+      },
+      "text": {
+        "th": "แพรวกอดคุณแน่นมาก แล้วกลับบ้านคนเดียว \"ขอนับสามสิบคืนของฉันก่อนนะ\" วันรุ่งขึ้นคุณลงรถเมล์ถูกป้าย วิ่งขึ้นบันได ถึงบ้านหนึ่งทุ่มตรง บนโต๊ะมีจานใบเดียว",
+        "en": "She hugs you very tightly, and goes home alone. “Let me count my thirty nights first.” The next day you get off at the right stop, run up the stairs, and are home at seven sharp. There is one plate on the table."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...ยืนทำอะไร ไปหยิบจานเธอมาสิ",
+            "en": "...What are you standing there for? Go and get your plate."
+          },
+          "who": "praew-girlfriend",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "โอที",
+        "en": "overtime"
+      },
+      {
+        "th": "หมูสามชั้น",
+        "en": "pork belly"
+      },
+      {
+        "th": "หัวหน้า",
+        "en": "boss"
+      },
+      {
+        "th": "รถเมล์",
+        "en": "bus"
+      },
+      {
+        "th": "ใบเสร็จ",
+        "en": "receipt"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกหก",
+        "en": "lie"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "เซอร์ไพรส์",
+        "en": "surprise"
+      },
+      {
+        "th": "ครบรอบ",
+        "en": "anniversary"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "third-person": {
+      "th": "คนที่โกหกแย่ที่สุด ซ่อนเรื่องที่ใหญ่ที่สุด ลองไปดูที่ทำงานของเขา",
+      "en": "The worst liar is hiding the biggest thing. Go and see where he works"
+    },
+    "foam": {
+      "th": "รู้ความลับของกายแล้ว แต่ให้เขาเก็บมันไว้",
+      "en": "Learn Guy’s secret, and let him keep it"
+    },
+    "twelve": {
+      "th": "ให้คนดูทั้งสิบสองอินกับเรื่องของคุณให้สุด",
+      "en": "Give the twelve viewers a night to remember"
+    },
+    "bus-eight": {
+      "th": "ตอบแพรวเรื่องจานใบที่สอง ให้เธอกลับมาไว้ใจ",
+      "en": "Give her a real answer about the second plate"
+    },
+    "second-plate": {
+      "th": "ของขวัญสวยแค่ไหน ก็ไม่ได้ตอบคำถามที่เธอถาม",
+      "en": "The best present in the world does not answer the question she asked"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-hidden-camera-food-critic",
+    "line": {
+      "th": "โต๊ะหกมีคนชิมข้าวผัดจานละ 39 บาทช้ามาก แล้วพูดกับกระดุมเสื้อตัวเอง เขาทิ้งช้อนพลาสติกไว้ให้คุณหนึ่งคัน",
+      "en": "At table six somebody is tasting a 39-baht fried rice very slowly, and talking to his own shirt button. He leaves you a plastic spoon"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "guy-bestfriend",
+      "ask": {
+        "th": "เย็นนี้จะหายตัวไปหมูกระทะ พิมพ์บอกแพรวไปว่าติดอะไรอยู่",
+        "en": "Disappearing for barbecue tonight—what work excuse did you text Praew?"
+      },
+      "ideas": [
+        {
+          "th": "เซิร์ฟเวอร์ล่มต้องเฝ้าหน้าจอ",
+          "en": "server crashed, watching the monitor"
+        },
+        {
+          "th": "หัวหน้าเรียกแก้สไลด์ด่วนรอบห้า",
+          "en": "boss ordered fifth emergency slide edit"
+        },
+        {
+          "th": "เครื่องพิมพ์ค้างต้องนั่งแกะกระดาษ",
+          "en": "stuck unjamming the office printer"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

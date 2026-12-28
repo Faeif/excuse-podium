@@ -1,0 +1,3533 @@
+{
+  "title": {
+    "th": "คิวเจ็ดสิบเอ็ด ข้าวมันไก่",
+    "en": "Number Seventy-One, Chicken Rice"
+  },
+  "tagline": {
+    "th": "เดตแรกของคนสองคน กับหูฟังสองข้าง",
+    "en": "A first date for two people and two earpieces"
+  },
+  "synopsis": {
+    "th": "คุยในแอปมาสามเดือน วันนี้เจอกันครั้งแรกที่ฟู้ดคอร์ต คุณมีหูฟังซ่อนอยู่ในหู เพื่อนใส่หนวดปลอมบอกบทอยู่สองโต๊ะถัดไป แล้วทำไมอีกฝ่ายถึงเอามือแตะหูบ่อยจัง",
+    "en": "After three months of chatting, you finally meet at a food court. Friends in false moustaches feed you lines through an earpiece. So why does she keep touching her ear?"
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "crush-peach",
+      "name": {
+        "th": "พีช",
+        "en": "Peach"
+      },
+      "portrait": "cast.case.inspector.neutral",
+      "about": {
+        "th": "คนที่คุณคุยด้วยมาสามเดือน พูดช้า ตลกหน้าตาย เว้นสี่วินาทีก่อนตอบทุกครั้ง ใส่เสื้อโค้ตกันฝนมาเดินห้าง",
+        "en": "The one you have been chatting with. Speaks slowly, jokes with a straight face, takes four seconds before every answer. Wears a trench coat to a shopping mall"
+      },
+      "secret": {
+        "th": "มีหูฟังซ่อนอยู่เหมือนกัน เพราะเคยมีคนบอกว่าคุยกับเธอแล้วเหนื่อย",
+        "en": "Is wearing an earpiece too, because somebody once told her that talking to her was tiring"
+      }
+    },
+    {
+      "id": "ally-guy",
+      "name": {
+        "th": "กาย รหัสอินทรี",
+        "en": "Guy, Codename Eagle"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "หัวหน้าทีมบอกบทของคุณ พูดรหัสวิทยุแม้นั่งห่างสองโต๊ะ หนวดปลอมหลุดทุกครั้งที่ขำ",
+        "en": "Head of your prompting team. Talks in radio code from two tables away. His moustache falls off whenever he laughs"
+      },
+      "secret": {
+        "th": "หลงรักคนที่เขียนตอบกลับมาในแชตนั้น ซึ่งเขาคิดว่าคือพีช เลยไม่กล้าบอกคุณ",
+        "en": "Has fallen for whoever writes the replies in that chat. He thinks it is Peach, and has been too decent to tell you"
+      }
+    },
+    {
+      "id": "gossip-palm",
+      "name": {
+        "th": "ปาล์ม พากย์สด",
+        "en": "Palm, Live Commentary"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "อินกับความรักของทุกคนยกเว้นของตัวเอง ถ่ายทุกอย่าง กรี๊ดแล้วค่อยเอามือปิดปาก",
+        "en": "Lives for everybody’s love story but her own. Films everything. Screams first, covers her mouth second"
+      },
+      "secret": {
+        "th": "นับไว้หมดแล้วว่าข้อความไหนใครเขียน และรู้ว่าของจริงมีแค่สามสิบเจ็ด",
+        "en": "Has counted who wrote which message, and knows that only thirty-seven are real"
+      }
+    },
+    {
+      "id": "pink-prompter",
+      "name": {
+        "th": "พิงก์ แว่นดำ",
+        "en": "Pink in Dark Glasses"
+      },
+      "portrait": "character.gen-b68b42",
+      "about": {
+        "th": "ผู้หญิงถือชานมหลังเสา ตกใจเก่งมาก",
+        "en": "A girl behind a pillar with a bubble tea. Extremely easy to startle"
+      },
+      "secret": {
+        "th": "เพื่อนพีช คนเขียนบทฝั่งนั้น หลงรักคนที่ตอบกลับมา",
+        "en": "Peach’s friend, who writes the lines on the other side, and has fallen for whoever answers them"
+      }
+    },
+    {
+      "id": "uncle-kong",
+      "name": {
+        "th": "ลุงคง ข้าวมันไก่",
+        "en": "Uncle Kong, Chicken Rice"
+      },
+      "portrait": "character.chef",
+      "about": {
+        "th": "ขายข้าวมันไก่ที่นี่มาสามสิบปี หน้าดุ เรียกคิวผ่านวิทยุครัวช่องสี่",
+        "en": "Thirty years of chicken rice, one stern face. Calls out the orders over the kitchen radio, channel four"
+      },
+      "secret": {
+        "th": "คิว 71 ไม่มีจริง เขาเรียกมันทุกครั้งที่มีคู่ไหนเงียบกันนานเกินไป",
+        "en": "There is no number 71. He calls it whenever a couple has been silent for too long"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "real",
+      "label": {
+        "th": "คำของคุณเอง",
+        "en": "Your own words"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อพูดเอง ลงเมื่ออ่านตามเพื่อน",
+        "en": "Rises when the words are yours, falls when you read theirs"
+      }
+    },
+    {
+      "id": "script",
+      "label": {
+        "th": "ตามบทเป๊ะ",
+        "en": "On script"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "team",
+      "about": {
+        "th": "ขึ้นเมื่อพูดตามบทที่เพื่อนส่งมา",
+        "en": "Rises when you follow your friends' script"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "seat",
+      "name": {
+        "th": "โต๊ะริมเสา",
+        "en": "The table by the pillar"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "อินทรีถึงรังนก เป้าหมายลงบันไดเลื่อนมาแล้ว ใส่เสื้อโค้ตกันฝน ขอย้ำ กันฝน ในห้าง",
+            "en": "Eagle to Nest. Target on the escalator. Wearing a trench coat. I repeat, a trench coat. Indoors."
+          },
+          "who": "ally-guy",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-guy",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "low"
+            },
+            "card": {
+              "th": "เดตแรก · 16:00 น.",
+              "en": "First date · 16:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลง สี่วินาทีผ่านไป) ...ตัวจริงมีขาด้วย",
+            "en": "(sits down; four seconds go by) ...So you come with legs."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "crush-peach",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ดีมาก พูดตามนะ \"ดวงตาเธอเหมือนแกงจืด\" ...ขอโทษ ลายมือปาล์ม \"เหมือนดวงจันทร์\"",
+            "en": "Good. Repeat after me: “Your eyes are like clear soup.” ...Sorry. Palm’s handwriting. “Like the moon.”"
+          },
+          "who": "ally-guy",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-guy",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คิวเจ็ดสิบเอ็ด ข้าวมันไก่ คิวเจ็ดสิบเอ็ด",
+            "en": "Number seventy-one, chicken rice. Number seventy-one."
+          },
+          "who": "uncle-kong",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอวางมือบนโต๊ะ นิ้วเคาะเบาๆ รอฟังเสียงคุณเป็นครั้งแรก",
+          "en": "Her fingers tap the table. She is waiting to hear your voice for the first time."
+        },
+        "options": [
+          {
+            "id": "clear-soup",
+            "label": {
+              "th": "ดวงตาเธอเหมือน... แกงจืด",
+              "en": "Your eyes are like... clear soup"
+            },
+            "next": "voice-note",
+            "reply": {
+              "say": {
+                "th": "...ใส่วุ้นเส้นด้วยไหม",
+                "en": "...With noodles in?"
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 1,
+              "real": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "moon-eyes",
+            "label": {
+              "th": "ดวงตาเธอเหมือนดวงจันทร์",
+              "en": "Your eyes are like the moon"
+            },
+            "next": "voice-note",
+            "reply": {
+              "say": {
+                "th": "(แตะหู) ...หลุมเยอะเหรอ",
+                "en": "(touches her ear) ...Full of craters?"
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "six-laps",
+            "label": {
+              "th": "ฉันมาก่อนเวลาสี่สิบนาที เดินรอบห้างไปหกรอบ",
+              "en": "I got here forty minutes early. I’ve walked round the mall six times"
+            },
+            "next": "voice-note",
+            "reply": {
+              "say": {
+                "th": "...ฉันเจ็ด",
+                "en": "...Seven."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "crush-peach",
+          "believed": {
+            "next": "voice-note",
+            "reply": {
+              "say": {
+                "th": "...เสียงคุณช้ากว่าที่คิด ดี",
+                "en": "...You sound slower than I expected. Good."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            }
+          },
+          "doubted": {
+            "next": "voice-note",
+            "reply": {
+              "say": {
+                "th": "...อันนี้พูดเองหรืออ่านมา",
+                "en": "...Did you say that, or read it?"
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "spy-paper",
+          "asset": "prop.newspaper",
+          "name": {
+            "th": "หนังสือพิมพ์โต๊ะข้างๆ",
+            "en": "The next table’s newspaper"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "กลับหัวอยู่ เจาะรูไว้สองรูตรงข่าวพยากรณ์อากาศ ในรูมีตา",
+            "en": "It is upside down. Two holes have been cut in the weather forecast. There are eyes in the holes"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        },
+        {
+          "id": "slips",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบคิวข้าวมันไก่ของคุณ",
+            "en": "Your chicken rice slip"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "คิว 31 เวลา 15:58 น. ลูกค้าทั้งวันมีอยู่สามสิบเอ็ดคน แล้วใครคือคิวเจ็ดสิบเอ็ด",
+            "en": "Number 31, time 15:58. They have had thirty-one customers all day. So who is number seventy-one?"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "your-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 35,
+          "y": 93,
+          "size": 6,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "พีช",
+                  "en": "Peach"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ค่ำคืนนี้ดาวทุกดวงดูจืดไป เพราะเธอยิ้ม",
+                      "en": "Tonight the stars look dull, because you smiled"
+                    },
+                    "at": {
+                      "th": "21:10",
+                      "en": "21:10"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "คำพูดเธอทำให้ใจฉันเป็นฤดูใบไม้ผลิ",
+                      "en": "Your words make it spring in my heart"
+                    },
+                    "at": {
+                      "th": "21:14",
+                      "en": "21:14"
+                    }
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ทอดไข่ไหม้ แต่กินหมดเลย",
+                      "en": "Burnt my egg. Ate it anyway"
+                    },
+                    "at": {
+                      "th": "02:07",
+                      "en": "02:07"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "ขอดูรูปไข่",
+                      "en": "Show me the egg"
+                    },
+                    "at": {
+                      "th": "02:07",
+                      "en": "02:07"
+                    }
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "ปฏิบัติการรังนก",
+                  "en": "Operation Nest"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "กาย: ห้ามส่งข้อความเองตอนตีสองอีกนะ เสียภาพพจน์",
+                      "en": "Guy: No more 2 a.m. messages on your own. You’re ruining the image"
+                    },
+                    "at": {
+                      "th": "อังคาร",
+                      "en": "Tue"
+                    }
+                  },
+                  {
+                    "text": {
+                      "th": "ปาล์ม: ฉันซื้อหนวดมาสามอัน!!",
+                      "en": "Palm: I bought three moustaches!!"
+                    },
+                    "at": {
+                      "th": "วันนี้",
+                      "en": "Today"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-note",
+      "name": {
+        "th": "ข้อความเสียง",
+        "en": "A voice message"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือของพีชดัง เธอกดเปิด เสียงดังไปถึงร้านไอติมชั้นบน",
+            "en": "Peach’s phone pings. She presses play. It can be heard in the ice cream shop upstairs."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กรี๊ดดด สู้ๆ นะแก! จับมือเลย! จับมือเลย! จับ— อุ๊ย ผิดแชต",
+            "en": "Eeeek! You can do it! Hold hands! Hold hands! Hold— oh. Wrong chat."
+          },
+          "who": "gossip-palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองโต๊ะถัดไป คนใส่หนวดสองคนค่อยๆ ยกหนังสือพิมพ์ขึ้นบังหน้า พร้อมกัน",
+            "en": "Two tables away, two people in moustaches slowly raise their newspapers. In perfect time."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "back-right"
+              },
+              {
+                "who": "ally-guy",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองมือถือ มองโต๊ะนั้น มองคุณ สี่วินาที) ...มือข้างไหน",
+            "en": "(looks at the phone, at that table, at you; four seconds) ...Which hand?"
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในหูคุณ กายหายใจแรงมาก",
+          "en": "In your ear, Guy is breathing very hard."
+        },
+        "options": [
+          {
+            "id": "ringtone",
+            "label": {
+              "th": "อันนั้นเสียงเรียกเข้ารุ่นใหม่",
+              "en": "That’s the new ringtone. It’s motivational"
+            },
+            "next": "soup",
+            "reply": {
+              "say": {
+                "th": "...ของฉันเป็นเสียงไก่",
+                "en": "...Mine’s a chicken."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thats-palm",
+            "label": {
+              "th": "นั่นปาล์ม เก่งเรื่องดีใจแทนคนอื่นที่สุดในโลก",
+              "en": "That’s Palm. World champion at being happy for other people"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะขึ้นจมูกทีหนึ่ง) ...ฉันก็มีคนแบบนั้น",
+                "en": "(snorts, once) ...I’ve got one of those."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "left-hand",
+            "label": {
+              "th": "ซ้าย ...ขวาฉันเหงื่อออก",
+              "en": "The left. ...The right one’s sweating"
+            },
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "...ฉันทั้งสองข้าง",
+                "en": "...Both of mine are."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "crush-peach",
+          "believed": {
+            "next": "pillar",
+            "reply": {
+              "say": {
+                "th": "...โอเค ฉันเชื่อหมดเลย ยกเว้นหนวด",
+                "en": "...All right. I believe everything except the moustaches."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 1
+            }
+          },
+          "doubted": {
+            "next": "soup",
+            "reply": {
+              "say": {
+                "th": "...คุณเหงื่อออกที่คิ้วซ้ายนะ",
+                "en": "...Your left eyebrow is sweating."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "soup",
+      "name": {
+        "th": "หนวดในชามก๋วยเตี๋ยว",
+        "en": "A moustache in the noodles"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "กายกลั้นขำไม่อยู่ หนวดหลุด ลอยช้าๆ เป็นเกลียว ลงในชามก๋วยเตี๋ยวของตัวเอง",
+            "en": "Guy cannot hold it in. His moustache comes off, spirals gently through the air, and lands in his own noodles."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "splash",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-guy",
+                "spot": "left"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-palm",
+                "spot": "away"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(แปะกลับ มีถั่วงอกติดมาด้วย) ผม... มาตรวจความสะอาดโต๊ะครับ",
+            "en": "(sticks it back on, with a bean sprout in it) I’m... here to inspect the tables."
+          },
+          "who": "ally-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-guy",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนวดคุณมีผัก",
+            "en": "...There’s a vegetable in your moustache."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพื่อสุขภาพครับ",
+            "en": "It’s very healthy."
+          },
+          "who": "ally-guy",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หนวดหลุดอีกครั้ง คราวนี้ลงบนข้าวมันไก่ของพีช เธอหยิบขึ้นมาดูใกล้ๆ",
+          "en": "It falls off again, this time on to Peach’s chicken rice. She picks it up and studies it."
+        },
+        "options": [
+          {
+            "id": "call-it-pet",
+            "label": {
+              "th": "อย่าขยับ มันอาจจะกัด",
+              "en": "Don’t move. It might bite"
+            },
+            "next": "channel-four",
+            "reply": {
+              "say": {
+                "th": "...เชื่องดี (ลูบหนึ่งที แล้วส่งคืนกาย)",
+                "en": "...It’s quite tame. (strokes it once, and hands it back to Guy)"
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hire-inspector",
+            "label": {
+              "th": "โต๊ะนี้สะอาดดี เชิญโต๊ะอื่นเลย ไกลๆ",
+              "en": "This table’s very clean. Try another one. Far away"
+            },
+            "next": "channel-four",
+            "reply": {
+              "say": {
+                "th": "(เดินถอยหลัง ชนถังขยะ) อินทรีถอย อินทรีถอย",
+                "en": "(walks backwards into a bin) Eagle retreating. Eagle retreating."
+              },
+              "who": "ally-guy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "claim-guy",
+            "label": {
+              "th": "คนนี้เพื่อนฉัน เขาซ้อมใส่หนวดมาทั้งอาทิตย์ เพื่อฉัน",
+              "en": "He’s my friend. He’s been practising with that moustache all week, for me"
+            },
+            "next": "channel-four",
+            "reply": {
+              "say": {
+                "th": "(มองกายนานขึ้น) ...ดีจัง",
+                "en": "(looks at Guy a little longer) ...That’s nice."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pillar",
+      "name": {
+        "th": "หลังเสา",
+        "en": "Behind the pillar"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "(คุกเข่าไถลมาข้างโต๊ะ) ฉันผิดเอง! ลงโทษฉันเถอะ แต่อย่าลงโทษความรัก!",
+            "en": "(slides up to the table on her knees) It’s my fault! Punish me, but do not punish love!"
+          },
+          "who": "gossip-palm",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "right"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลุกเถอะค่ะ พื้นเพิ่งถู",
+            "en": "...Do get up. They’ve just mopped."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบข้างหูคุณ) แก หลังเสานั่นมีผู้หญิงใส่แว่นดำ ขยับปากพร้อมพีชเป๊ะเลย ทุกคำ",
+            "en": "(whispers in your ear) There’s a girl in dark glasses behind that pillar. Her lips are moving with Peach’s. Every single word."
+          },
+          "who": "gossip-palm",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "near"
+              }
+            ],
+            "music": "mystery",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังเสามีหลอดชานมยื่นออกมา สั่นนิดๆ แล้วหดกลับ",
+            "en": "A bubble tea straw is sticking out from behind the pillar. It trembles, and withdraws."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พีชขยับเก้าอี้มาบังเสา ช้าๆ เหมือนไม่ได้ตั้งใจ",
+          "en": "Very slowly, as if by accident, Peach moves her chair in front of the pillar."
+        },
+        "options": [
+          {
+            "id": "nice-pillar",
+            "label": {
+              "th": "เสาต้นนั้นสวยดีนะ",
+              "en": "That’s a lovely pillar"
+            },
+            "next": "channel-four",
+            "reply": {
+              "say": {
+                "th": "...รับน้ำหนักเก่ง",
+                "en": "...It’s under a lot of strain."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-nothing",
+            "label": {
+              "th": "ไม่พูดอะไร ดันน้ำจิ้มไปให้เธอ",
+              "en": "Say nothing. Push the sauce across to her"
+            },
+            "next": "channel-four",
+            "reply": {
+              "say": {
+                "th": "(สี่วินาที) ...ขอบคุณที่ไม่ถาม",
+                "en": "(four seconds) ...Thank you for not asking."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "palm-spy",
+            "label": {
+              "th": "ปาล์ม ไปสืบ เงียบๆ",
+              "en": "Palm, go and find out. Quietly"
+            },
+            "next": "channel-four",
+            "reply": {
+              "say": {
+                "th": "กรี๊ดดด ได้!",
+                "en": "Eeeek! Right!"
+              },
+              "who": "gossip-palm",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "channel-four",
+      "name": {
+        "th": "ช่องสี่",
+        "en": "Channel four"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "หูฟังดังซ่า แล้วเสียงในหูคุณก็ไม่ใช่กาย",
+            "en": "The earpiece crackles. And the voice in your ear is not Guy’s."
+          },
+          "stage": {
+            "cut": "static",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "พีช ถามเรื่องครอบครัวเลย แล้วห้ามพูดเรื่องผีเสื้อกลางคืนเด็ดขาดนะ!",
+            "en": "Peach, ask about the family. And do NOT talk about moths!"
+          },
+          "who": "pink-prompter",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "pink-prompter",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "who": "gossip-palm",
+          "say": {
+            "th": "ตอนแรกยังเตี๊ยมกันไว้ว่าจะอ้างว่า \"{lie}\" แต่ฝั่งพีชก็ใส่หูฟังคุยช่องสี่เหมือนกันเป๊ะ!",
+            "en": "We prepped \"{lie}\", and turns out Peach’s squad is whispering on channel four too!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือแตะหู ตาโต) ...ใครคือรังนก",
+            "en": "(hand on her ear, eyes wide) ...Who is “Nest”?"
+          },
+          "who": "crush-peach",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ใครห้ามพูดเรื่องผีเสื้อ",
+            "en": "...Who isn’t allowed to talk about moths?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คิวเจ็ดสิบเอ็ด ข้าวมันไก่ ...แล้วใครอยู่ช่องสี่ ออกไป นี่ช่องครัวผม",
+            "en": "Number seventy-one, chicken rice. ...And whoever is on channel four, get off. This is my kitchen."
+          },
+          "who": "uncle-kong",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หูฟังสองข้าง สลับทีมกัน เธอมองคุณ คุณมองเธอ ไม่มีใครยอมรับอะไรทั้งนั้น",
+          "en": "Two earpieces, each tuned to the wrong team. She looks at you. You look at her. Nobody admits a thing."
+        },
+        "options": [
+          {
+            "id": "tell-moths",
+            "label": {
+              "th": "เล่าเรื่องผีเสื้อกลางคืนหน่อย",
+              "en": "Tell me about the moths"
+            },
+            "next": "moths",
+            "reply": {
+              "say": {
+                "th": "(แปดวินาที) ...ไม่เคยมีใครขอ",
+                "en": "(eight seconds) ...Nobody’s ever asked."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "family-first",
+            "label": {
+              "th": "ที่บ้านมีพี่น้องกี่คน",
+              "en": "Any brothers or sisters?"
+            },
+            "next": "duel",
+            "reply": {
+              "say": {
+                "th": "...นั่นมันบทของฉัน",
+                "en": "...That was my line."
+              },
+              "who": "crush-peach",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mall-music",
+            "label": {
+              "th": "ห้างนี้เพลงเพราะดี ...ในหูข้างเดียว",
+              "en": "Nice music in this mall. ...In one ear"
+            },
+            "next": "duel",
+            "reply": {
+              "say": {
+                "th": "...ข้างไหน ของฉันข้างขวา",
+                "en": "...Which one? Mine’s the right."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1,
+              "real": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "moths",
+      "name": {
+        "th": "ไฟระเบียง",
+        "en": "The balcony light"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉัน... เปิดไฟระเบียงไว้ทุกคืน ให้ผีเสื้อกลางคืน",
+            "en": "I... leave my balcony light on. Every night. For the moths."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนชอบว่ามันโง่ บินเข้าหาไฟผิดดวง ...ฉันว่ามันแค่มาก่อนเวลา แล้วไม่รู้จะรอตรงไหน",
+            "en": "People say they’re stupid, flying to the wrong light. ...I think they’re just early, and don’t know where to wait."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีเสียงในหูเลย แล้วมีเสียงคนสูดน้ำมูก เบาๆ สองคน คนละทีม",
+            "en": "There is no sound in your ear at all. Then, very softly, somebody sniffs. Two people. One from each team."
+          },
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหยุดพูด แล้วทำหน้าเหมือนคนที่เพิ่งเดินเข้าผิดห้อง",
+          "en": "She stops, with the face of somebody who has just walked into the wrong room."
+        },
+        "options": [
+          {
+            "id": "go-on",
+            "label": {
+              "th": "แล้วมันมากี่ตัว",
+              "en": "How many come?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "เมื่อคืนสิบเอ็ด ...ตัวหนึ่งชื่อสมชาย",
+                "en": "Eleven, last night. ...One of them’s called Somchai."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "early-too",
+            "label": {
+              "th": "ฉันก็มาก่อนสี่สิบนาที แล้วไม่รู้จะรอตรงไหน",
+              "en": "I was forty minutes early too. I didn’t know where to wait either"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(สี่วินาที ยิ้มก่อนครบ) ...ตรงนี้ไง",
+                "en": "(four seconds, but the smile comes at three) ...Here."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "back-to-script",
+            "label": {
+              "th": "ความรักก็เหมือนผีเสื้อ...",
+              "en": "Love is like a butterfly..."
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "...ผีเสื้อกลางคืน คนละอย่างกัน",
+                "en": "...A moth. It’s a different thing."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "crush-peach",
+          "believed": {
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "...คุณฟังจริงๆ ด้วย",
+                "en": "...You were actually listening."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            }
+          },
+          "doubted": {
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "...ไม่เป็นไร คนส่วนใหญ่ก็งง",
+                "en": "...Never mind. Most people are puzzled."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "duel",
+      "name": {
+        "th": "ดวลบท",
+        "en": "A duel of scripts"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันชอบคนที่... หัวเราะเสียงดัง และรักการเดินทาง",
+            "en": "I like people who... laugh out loud and love to travel."
+          },
+          "who": "you",
+          "stage": {
+            "cut": "blinds",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันก็หลงใหลสายลมแห่งการผจญภัย ...พลิกหน้า",
+            "en": "I too adore the winds of adventure. ...Turn the page."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในหู เสียงสั่น) \"สายลมแห่งการผจญภัย\"... ประโยคนี้ใครเขียน ฉันขนลุกเลย",
+            "en": "(in your ear, trembling) “The winds of adventure”... Who writes these? I’ve got goosebumps."
+          },
+          "who": "ally-guy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-guy",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ในหูอีกข้าง) ฝั่งนั้นตอบเก่งมาก... ใจฉันเต้นแรงจัง พีชไม่ต้องพูดอันนี้นะ",
+            "en": "(on the same channel) They’re so good... My heart’s pounding. Peach, don’t say that bit."
+          },
+          "who": "pink-prompter",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "love",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pink-prompter",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใจฉันเต้นแรงจัง พีชไม่ต้องพูดอันนี้นะ",
+            "en": "My heart’s pounding. Peach, don’t say that bit."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหลับตาลงช้าๆ เหมือนคนกำลังรอให้พื้นเปิด",
+          "en": "She slowly closes her eyes, like somebody waiting for the floor to open."
+        },
+        "options": [
+          {
+            "id": "turn-page",
+            "label": {
+              "th": "...พลิกหน้า",
+              "en": "...Turn the page"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะขึ้นจมูก สองที) ...ขอบคุณ",
+                "en": "(snorts, twice) ...Thank you."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 1,
+              "script": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "next-line",
+            "label": {
+              "th": "สายลมพัดเรามาเจอกัน ณ ที่แห่งนี้",
+              "en": "And so the wind has blown us to this place"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ณ... ฟู้ดคอร์ต ชั้นใต้ดิน",
+                "en": "To this... food court. In the basement."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "my-heart-too",
+            "label": {
+              "th": "ของฉันก็เต้นแรง ...อันนี้ไม่ได้อยู่ในบท",
+              "en": "Mine’s pounding too. ...That’s not in the script"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(ลืมตา) ...บทอะไร",
+                "en": "(opens her eyes) ...What script?"
+              },
+              "who": "crush-peach",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "real": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ประชุมด่วนในลิฟต์",
+        "en": "Emergency meeting in the lift"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "แก! พูดนอกบทไปแล้วนะ เดี๋ยวเขารู้หมดว่าแกเป็นยังไง!",
+            "en": "You! You’re going off script! She’ll find out what you’re like!"
+          },
+          "who": "ally-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-guy",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-palm",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "card": {
+              "th": "ขอไปล้างมือห้านาที",
+              "en": "“Just washing my hands”"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันนับแล้วนะ สองพันหนึ่งร้อยสิบสี่ข้อความ แกพิมพ์เองสามสิบเจ็ด",
+            "en": "I’ve counted. Two thousand, one hundred and fourteen messages. You wrote thirty-seven."
+          },
+          "who": "gossip-palm",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นคนที่เขาอยากเจอวันนี้... ก็ไม่ใช่ฉันน่ะสิ",
+            "en": "Then the person she came to meet... isn’t me."
+          },
+          "who": "you",
+          "stage": {
+            "music": "sad",
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูลิฟต์เปิด ข้างนอก พีชยืนประชุมอยู่กับผู้หญิงแว่นดำ ทุกคนมองหน้ากัน ไม่มีใครหายใจ ประตูลิฟต์ปิด",
+            "en": "The lift doors open. Outside stands Peach, in an emergency meeting with a girl in dark glasses. Everybody stares. Nobody breathes. The doors close."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "door",
+                "at": 0.8
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "pink-prompter",
+                "spot": "back"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "back-right"
+              }
+            ],
+            "ms": 5400
+          }
+        },
+        {
+          "say": {
+            "th": "(มองจอมือถือ) ...เดี๋ยวนะ สามสิบเจ็ดข้อความนั้น เขาตอบเร็วที่สุดเลยว่ะ ทุกข้อความ",
+            "en": "(looking at her phone) ...Hang on. Those thirty-seven. They’re the ones she answered fastest. Every single one."
+          },
+          "who": "gossip-palm",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "near"
+              },
+              {
+                "who": "pink-prompter",
+                "spot": "away"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลิฟต์ขึ้นไปชั้นโรงหนัง หูฟังในหูคุณอุ่นๆ เพราะใส่มานาน",
+          "en": "The lift goes up to the cinema. The earpiece is warm. You have been wearing it for a long time."
+        },
+        "options": [
+          {
+            "id": "hand-over",
+            "label": {
+              "th": "ถอดหูฟัง วางบนมือกาย",
+              "en": "Take out the earpiece, and put it in Guy’s hand"
+            },
+            "next": "tray",
+            "reply": {
+              "say": {
+                "th": "(กำไว้แน่น) ...อินทรี รับทราบ",
+                "en": "(closes his fist on it) ...Eagle... copies."
+              },
+              "who": "ally-guy",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "real": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-ear",
+            "label": {
+              "th": "เปิดไว้เบาๆ เผื่อฉันตกใจ",
+              "en": "Keep it on low. In case I panic"
+            },
+            "next": "tray",
+            "reply": {
+              "say": {
+                "th": "ฉันจะพูดเฉพาะตอนไฟไหม้ ...หรือเธอยิ้ม",
+                "en": "I’ll only speak if there’s a fire. ...Or if she smiles."
+              },
+              "who": "ally-guy",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1,
+              "real": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "best-line",
+            "label": {
+              "th": "ขอประโยคที่ดีที่สุดที่แกมี ไว้ใช้ตอนไฟดับ",
+              "en": "Give me the best line you’ve got, for when the lights go down"
+            },
+            "next": "tray",
+            "reply": {
+              "say": {
+                "th": "(เขินผิดปกติ) ...ฉันเก็บไว้ให้คนที่ตอบแชตน่ะ เอ่อ ให้พีชไง",
+                "en": "(oddly shy) ...I was saving it for the one who writes back. I mean, for Peach."
+              },
+              "who": "ally-guy",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "palm-list",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของปาล์ม",
+            "en": "Palm’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "ปาล์ม",
+              "en": "Palm"
+            },
+            "notes": [
+              {
+                "title": {
+                  "th": "ข้อความที่แกพิมพ์เอง (37)",
+                  "en": "The ones you wrote yourself (37)"
+                },
+                "text": {
+                  "th": "02:07 \"ทอดไข่ไหม้ แต่กินหมดเลย\" ตอบใน 9 วินาที · 01:40 \"วันนี้ไม่มีเรื่องอะไรเลย ดีจัง\" ตอบใน 6 วินาที · 03:12 \"หลับยัง\" ตอบใน 4 วินาที",
+                  "en": "02:07 “Burnt my egg. Ate it anyway.” Answered in 9 seconds · 01:40 “Nothing happened today. It was nice.” Answered in 6 seconds · 03:12 “Asleep?” Answered in 4 seconds"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "lift-wall",
+          "asset": "prop.wall-phone",
+          "name": {
+            "th": "โทรศัพท์ฉุกเฉินในลิฟต์",
+            "en": "The lift’s emergency phone"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "สายพันกับลิฟต์ข้างๆ ผู้หญิงคนหนึ่งพูดเร็วมาก \"พีช คนที่ตอบแชตเขาน่ารักจริงๆ นะ ถ้าแกไม่เอา... ฉันล้อเล่น\" แล้วก็เงียบ \"...ครึ่งหนึ่ง\"",
+            "en": "The line is crossed with the next lift. A girl is talking very fast. “Peach, whoever writes those messages is lovely. If you don’t want... I’m joking.” Silence. “...Half joking”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "tray",
+      "name": {
+        "th": "คนขายป๊อปคอร์น",
+        "en": "The popcorn seller"
+      },
+      "backdrop": "backdrop.cinema",
+      "lines": [
+        {
+          "say": {
+            "th": "ทางเดินกลางโรง มีคนขายป๊อปคอร์นใส่หนวด สะพายถาดสูงถึงคาง คุณรู้จักรองเท้าคู่นั้น",
+            "en": "In the aisle stands a popcorn seller in a moustache, with a tray up to the chin. You know those shoes."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "playful",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "gossip-palm",
+                "spot": "left"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "right"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงต่ำผิดปกติ) รับป๊อปคอร์นไหม กระผมขายป๊อปคอร์น มาตั้งแต่เกิด",
+            "en": "(in a very low voice) Popcorn? I am a popcorn seller. I was born one."
+          },
+          "who": "gossip-palm",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เมื่อกี้คุณอยู่ในลิฟต์หรือเปล่า",
+            "en": "...Weren’t you in the lift a minute ago?"
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นฝาแฝดข้าพเจ้า! ถังใหญ่วันนี้แถมหนวด!",
+            "en": "That was my twin! Large buckets come with a free moustache!"
+          },
+          "who": "gossip-palm",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รับหนวดอันที่สามมา ใส่กระเป๋าเสื้อโค้ตอย่างระวัง) ...ไม่เคยได้ของแถมดีขนาดนี้",
+            "en": "(takes moustache number three, and puts it carefully in her coat pocket) ...Best free gift I’ve ever had."
+          },
+          "who": "crush-peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังคุณ คนจากโรงข้างๆ สี่คนเดินมาต่อแถว ปาล์มขายได้จริงๆ",
+            "en": "Behind you, four people from the film next door have come to queue. Palm is actually selling popcorn."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "cash"
+              }
+            ],
+            "shots": ["pan"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปาล์มส่งถังให้ ในตามีคำว่า \"จับมือเลย\" ตัวใหญ่มาก",
+          "en": "Palm hands over the bucket. Her eyes say “hold hands” in capital letters."
+        },
+        "options": [
+          {
+            "id": "one-bucket",
+            "label": {
+              "th": "ถังเดียว สองคน",
+              "en": "One bucket. Two people"
+            },
+            "next": "row-f",
+            "reply": {
+              "say": {
+                "th": "(กรี๊ดด้วยเสียงต่ำ) อู้วววว",
+                "en": "(screams, in a low voice) Ooooooh."
+              },
+              "who": "gossip-palm",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sweet-or-salt",
+            "label": {
+              "th": "หวานหรือเค็ม",
+              "en": "Sweet or salted?"
+            },
+            "next": "row-f",
+            "reply": {
+              "say": {
+                "th": "(สี่วินาที) ...อันที่ไหม้มีไหม",
+                "en": "(four seconds) ...Have they got any burnt?"
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tip-the-twin",
+            "label": {
+              "th": "ฝากบอกฝาแฝดด้วยนะ ว่าขอบคุณ",
+              "en": "Tell your twin I said thank you"
+            },
+            "next": "row-f",
+            "reply": {
+              "say": {
+                "th": "(หนวดเริ่มเปียก) ...เขา... ได้ยินแล้ว",
+                "en": "(the moustache is getting wet) ...He... he heard you."
+              },
+              "who": "gossip-palm",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "real": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "row-ticket",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วหนังที่ตกอยู่",
+            "en": "A dropped cinema ticket"
+          },
+          "x": 43,
+          "y": 92,
+          "size": 9,
+          "note": {
+            "th": "แถว F ที่นั่ง 1 ถึง 12 ซื้อเหมาทั้งแถวเมื่อเช้า ชื่อผู้จอง \"คนผ่านมาเฉยๆ\"",
+            "en": "Row F, seats 1 to 12. The whole row, bought this morning. Name on the booking: “Just Passing By”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "row-f",
+      "name": {
+        "th": "แถว F",
+        "en": "Row F"
+      },
+      "backdrop": "backdrop.cinema",
+      "lines": [
+        {
+          "say": {
+            "th": "หนังเข้ามาสองเดือนแล้ว ทั้งโรงว่าง ยกเว้นแถว F คุณ พีช คนใส่หนวดหนึ่งคน กับคนใส่แว่นดำ ในที่มืด",
+            "en": "The film came out two months ago. The cinema is empty, except for row F: you, Peach, a man in a moustache, and a girl in dark glasses. In the dark."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-guy",
+                "spot": "far-left"
+              },
+              {
+                "who": "pink-prompter",
+                "spot": "far-right"
+              }
+            ],
+            "ms": 5200,
+            "card": {
+              "th": "18:10 น.",
+              "en": "18:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ...แถวนี้ฮิตจัง",
+            "en": "(whispers) ...Popular row."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินคลำทาง นั่งทับตักกาย) อุ๊ย! ขอโทษค่ะ มองไม่เห็นเลย!",
+            "en": "(feeling her way, sits down on Guy’s lap) Oh! So sorry! I can’t see a thing!"
+          },
+          "who": "pink-prompter",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pink-prompter",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เป็นไรครับ... หนวดผมอยู่บนไหล่คุณ",
+            "en": "Not at all... My moustache is on your shoulder."
+          },
+          "who": "ally-guy",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เก็บไว้ก่อนได้ไหมคะ",
+            "en": "...May I hang on to it?"
+          },
+          "who": "pink-prompter",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป๊อปคอร์นถังเดียว สองมือ จังหวะเดียวกัน มือของเธอหยุด ของคุณก็หยุด",
+          "en": "One bucket of popcorn, two hands, the same moment. Hers stops. So does yours."
+        },
+        "options": [
+          {
+            "id": "last-corn",
+            "label": {
+              "th": "ให้เธอชิ้นที่ไหม้ ...ฉันว่ามันอร่อยสุด",
+              "en": "Give her the burnt one. ...I think they’re the best"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "(กรอบ) ...เหมือนไข่",
+                "en": "(crunch) ...Like the egg."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "yawn-arm",
+            "label": {
+              "th": "หาว แล้วเหยียดแขนแบบในหนัง",
+              "en": "Yawn, and stretch out an arm, like they do in films"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "...แขนคุณอยู่ในป๊อปคอร์น",
+                "en": "...Your arm’s in the popcorn."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-are-they",
+            "label": {
+              "th": "คนแว่นดำนั่น เพื่อนเธอใช่ไหม",
+              "en": "The one in the dark glasses. She’s with you, isn’t she?"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "...คนใส่หนวดนั่น เพื่อนคุณใช่ไหม",
+                "en": "...The one in the moustache. He’s with you, isn’t he?"
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blackout",
+      "name": {
+        "th": "จอดับ",
+        "en": "The screen goes dark"
+      },
+      "backdrop": "backdrop.cinema",
+      "lines": [
+        {
+          "say": {
+            "th": "ภาพหายไปกลางเรื่อง จอดับ เสียงกระซิบทุกทิศดับ มืดสนิท",
+            "en": "The picture vanishes in the middle of a scene. The screen goes. Every whisper in the room goes. It is completely dark."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "quiet",
+            "effects": [],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สี่วินาที) ...ครั้งก่อนมีคนบอกว่า คุยกับฉันแล้วเหนื่อย",
+            "en": "(four seconds) ...The last person said that talking to me was tiring."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเลยให้เพื่อนช่วย ...จะได้พูดทันคนอื่น",
+            "en": "So I asked a friend to help. ...So I’d be as quick as other people."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีเสียงคลิกเล็กๆ เธอถอดอะไรบางอย่างออกจากหู แล้ววางลงในถังป๊อปคอร์น",
+            "en": "There is a tiny click. She takes something out of her ear, and drops it into the popcorn."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครบอกบทคุณแล้ว มีแต่ความมืด กับคนที่รอได้",
+          "en": "Nobody is telling you what to say. There is only the dark, and somebody who can wait."
+        },
+        "options": [
+          {
+            "id": "four-seconds",
+            "label": {
+              "th": "ฉันชอบสี่วินาทีนั้นที่สุดเลย ...เหมือนเธอเลือกคำให้ฉันโดยเฉพาะ",
+              "en": "Those four seconds are my favourite part. ...As if you were choosing the words just for me"
+            },
+            "next": "lights-on",
+            "reply": {
+              "say": {
+                "th": "(หนึ่ง สอง สาม สี่) ...ใช่",
+                "en": "(one, two, three, four) ...I am."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "this-hand",
+            "label": {
+              "th": "จับมือเธอ ในถังป๊อปคอร์น",
+              "en": "Take her hand, in the popcorn"
+            },
+            "next": "lights-on",
+            "reply": {
+              "say": {
+                "th": "...อ๋อ ข้างนี้",
+                "en": "...Oh. That hand."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "own-egg",
+            "label": {
+              "th": "ข้อความตอนตีสอง ...พวกนั้นฉันพิมพ์เองนะ",
+              "en": "The ones at two in the morning. ...I wrote those myself"
+            },
+            "next": "lights-on",
+            "reply": {
+              "say": {
+                "th": "...ฉันรู้ ฉันก็ตื่นอยู่",
+                "en": "...I know. I was awake too."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["palm-list"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "best-line-now",
+            "label": {
+              "th": "เธอคือ... บทกวีที่ฉันยังแต่งไม่จบ",
+              "en": "You are... a poem I have not finished writing"
+            },
+            "next": "lights-on",
+            "reply": {
+              "say": {
+                "th": "...อันนี้คนใส่หนวดเขียนใช่ไหม",
+                "en": "...The one with the moustache wrote that, didn’t he?"
+              },
+              "who": "crush-peach",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "script": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["best-line"]
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "crush-peach",
+          "believed": {
+            "next": "lights-on",
+            "reply": {
+              "say": {
+                "th": "(แปดวินาที) ...ประโยคนี้ไม่มีใครเขียนให้แน่เลย",
+                "en": "(eight seconds) ...Nobody wrote that one for you."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 3
+            }
+          },
+          "doubted": {
+            "next": "lights-on",
+            "reply": {
+              "say": {
+                "th": "...ไม่เป็นไร ในนี้มืด ฉันไม่เห็นว่าคุณหน้าแดง",
+                "en": "...It’s all right. It’s dark. I can’t see you blushing."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lights-on",
+      "name": {
+        "th": "ไฟเปิด",
+        "en": "The lights come on"
+      },
+      "backdrop": "backdrop.cinema",
+      "lines": [
+        {
+          "say": {
+            "th": "พวกคุณ ยังไม่จ่ายค่าข้าวมันไก่ หกจาน",
+            "en": "You people have not paid for your chicken rice. Six plates."
+          },
+          "who": "uncle-kong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "white",
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "uncle-kong",
+                "spot": "back"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-guy",
+                "spot": "left"
+              },
+              {
+                "who": "pink-prompter",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "uncle-kong",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 80
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 90
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟสว่างทั้งโรง ไม่มีใครมีที่ซ่อน คนใส่หนวด คนใส่แว่นดำ และถังป๊อปคอร์นที่ส่งเสียงซ่า",
+            "en": "Every light is on. There is nowhere to hide. A moustache, a pair of dark glasses, and a bucket of popcorn that crackles."
+          },
+          "stage": {
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวนะคะ... \"ฝันดีนะ คนที่ทำให้ดาวตกงาน\" คุณเขียนเหรอ",
+            "en": "Wait... “Sleep well, you who put the stars out of work.” Did you write that?"
+          },
+          "who": "pink-prompter",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "romantic",
+            "stand": [
+              {
+                "who": "pink-prompter",
+                "spot": "centre"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คุณคือ \"ฤดูใบไม้ผลิในใจ\" เหรอครับ",
+            "en": "...Are you “spring in my heart”?"
+          },
+          "who": "ally-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "love",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบกับคุณ) ...สามเดือน เราเป็นบุรุษไปรษณีย์",
+            "en": "(whispers to you) ...Three months. We’ve been the postmen."
+          },
+          "who": "crush-peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กายกับพิงก์ยืนจ้องกัน ห่างกันหนึ่งเมตร ไม่มีใครบอกบทให้พวกเขาเลย",
+          "en": "Guy and Pink stand a metre apart, staring. Nobody is giving them any lines."
+        },
+        "options": [
+          {
+            "id": "swap-dates",
+            "label": {
+              "th": "พีช ...เรายืมหนวดกับแว่นเขาไหม",
+              "en": "Peach... shall we borrow the moustache and the glasses?"
+            },
+            "next": "twelve-plates",
+            "reply": {
+              "say": {
+                "th": "(ใส่แว่นดำแล้ว) อินทรีถึงรังนก",
+                "en": "(already in the dark glasses) Eagle to Nest."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "run-now",
+            "label": {
+              "th": "พีช ...หนีไหม",
+              "en": "Peach... shall we run?"
+            },
+            "next": "run",
+            "reply": {
+              "say": {
+                "th": "(ไม่ถึงครึ่งวินาที) หนี",
+                "en": "(not even half a second) Yes."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pay-chicken",
+            "label": {
+              "th": "ลุง เดี๋ยวจ่ายเอง หกจาน แล้วขอเพิ่มอีกหก",
+              "en": "I’ll pay, Uncle. Six plates. And six more, please"
+            },
+            "next": "twelve-plates",
+            "reply": {
+              "say": {
+                "th": "...หนังหรือเนื้อ",
+                "en": "...With skin, or without?"
+              },
+              "who": "uncle-kong",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "run",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณสองคนวิ่งลงบันไดหนีไฟเจ็ดชั้น เสื้อโค้ตกันฝนปลิวเหมือนในหนังสายลับ จนชายเสื้อไปติดราวชั้นสี่",
+            "en": "The two of you run down seven floors of fire stairs, her trench coat flying like something in a spy film. On the fourth floor it catches on the banister."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "strong"
+              }
+            ],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่ใช่เสื้อฉัน พิงก์บอกว่าใส่แล้วดูลึกลับ",
+            "en": "...It isn’t even my coat. Pink said it would make me look mysterious."
+          },
+          "who": "crush-peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "relieved",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ลึกลับนะ ...ตอนนี้ก็ยังติดอยู่",
+            "en": "It does. ...You’re still stuck, by the way."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะขึ้นจมูกจนเสียงก้องทั้งบันได)",
+            "en": "(snorts with laughter until the whole stairwell echoes)"
+          },
+          "who": "crush-peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "voice": {
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอเอามือปิดจมูกทันที เหมือนเสียงนั้นเป็นความผิด",
+          "en": "She claps a hand over her nose, as if the sound were a crime."
+        },
+        "options": [
+          {
+            "id": "again-please",
+            "label": {
+              "th": "ขออีกที เมื่อกี้ฟังไม่ทัน",
+              "en": "Do it again. I wasn’t ready"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "(ดังกว่าเดิม) ...พอใจหรือยัง",
+                "en": "(even louder) ...Happy?"
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mine-is-worse",
+            "label": {
+              "th": "ของฉันแย่กว่า เหมือนเป็ดตกใจ ฟังนะ",
+              "en": "Mine’s worse. Like a frightened duck. Listen"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "...เราห้ามไปดูหนังตลกด้วยกันนะ",
+                "en": "...We must never see a comedy together."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "laugh-line",
+            "label": {
+              "th": "เสียงหัวเราะเธอ เหมือนเสียงกระดิ่งในสายลม",
+              "en": "Your laugh is like bells upon the wind"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "...เหมือนหมู บอกมาตรงๆ",
+                "en": "...It’s like a pig. Just say it."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "twelve-plates",
+      "name": {
+        "th": "สิบสองจาน",
+        "en": "Twelve plates"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงคงชี้ให้เดินกลับลงไป ฟู้ดคอร์ตใกล้ปิด เก้าอี้คว่ำอยู่บนโต๊ะ เหลือไฟร้านเดียว ลุงคงสับไก่ ช้าลงกว่าตอนกลางวัน",
+            "en": "Uncle Kong marches you all back down. The food court is closing. The chairs are up on the tables. One stall still has its light on. Uncle Kong is chopping chicken, more slowly than he did by day."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "uncle-kong",
+                "spot": "back"
+              },
+              {
+                "who": "crush-peach",
+                "spot": "right"
+              },
+              {
+                "who": "pink-prompter",
+                "spot": "back-left"
+              },
+              {
+                "who": "ally-guy",
+                "spot": "left"
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "20:30 น.",
+              "en": "20:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผม... เอ่อ... คุณ... ไก่",
+            "en": "I... er... you... chicken."
+          },
+          "who": "ally-guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ค่ะ ไก่",
+            "en": "...Yes. Chicken."
+          },
+          "who": "pink-prompter",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองพันกว่าข้อความ ...พอเจอกัน เหลือแค่ไก่",
+            "en": "Two thousand messages. ...And in person they’re down to chicken."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คิวเจ็ดสิบเอ็ด",
+            "en": "Number seventy-one."
+          },
+          "who": "uncle-kong",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีลูกค้าเหลือแล้ว ไม่มีใครถือใบคิวสักคน",
+          "en": "There are no customers left. Nobody is holding a slip."
+        },
+        "options": [
+          {
+            "id": "who-is-71",
+            "label": {
+              "th": "ลุง ...คิวเจ็ดสิบเอ็ดคือใคร",
+              "en": "Uncle... who is number seventy-one?"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "(มีดหยุด) ...สามสิบปี เพิ่งมีคนถาม",
+                "en": "(the knife stops) ...Thirty years. You’re the first to ask."
+              },
+              "who": "uncle-kong",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["slips"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "prompt-guy",
+            "label": {
+              "th": "(ในหูกาย) \"ถามเขาว่าชอบหนังหรือเนื้อ\"",
+              "en": "(into Guy’s ear) “Ask her: with skin or without?”"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "หนังค่ะ! ...หนังตลอด",
+                "en": "With! ...Always with."
+              },
+              "who": "pink-prompter",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-them",
+            "label": {
+              "th": "ดับไฟโต๊ะเรา ปล่อยให้เขาเงียบกันเอง",
+              "en": "Turn off the light at our table. Let them be quiet by themselves"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "...เงียบแบบนี้ ดีแล้ว",
+                "en": "...That’s a good silence, that one."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "write-more",
+            "label": {
+              "th": "กาย เอาสมุดบทไหม เหลืออีกสี่สิบหน้า",
+              "en": "Guy, do you want the script? There are forty pages left"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "เอา! เอามา! ทั้งเล่ม!",
+                "en": "Yes! Give me that! All of it!"
+              },
+              "who": "ally-guy",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "script": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "platform",
+      "name": {
+        "th": "ชานชาลา",
+        "en": "The platform"
+      },
+      "backdrop": "backdrop.skytrain-platform",
+      "lines": [
+        {
+          "say": {
+            "th": "ชานชาลาว่าง รถขบวนต่อไปอีกหกนาที ไม่มีใครอยู่ในหูใครแล้ว",
+            "en": "An empty platform. The next train is in six minutes. There is nobody in anybody’s ear."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "กลับบ้าน",
+              "en": "Going home"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่ง สอง สาม สี่ เธอไม่พูด คุณก็ไม่พูด ไม่มีใครเรียกคิวเจ็ดสิบเอ็ด",
+            "en": "One. Two. Three. Four. She doesn’t speak. Neither do you. Nobody calls out number seventy-one."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ล้วงกระเป๋าเสื้อโค้ต แปะหนวดของแถมใต้จมูก) ...ขอโทษค่ะ มารอใครอยู่หรือเปล่า",
+            "en": "(feels in her coat pocket, and sticks the free moustache under her nose) ...Excuse me. Are you waiting for somebody?"
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รออยู่ ...สามเดือนแล้ว",
+            "en": "I am. ...I have been for three months."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาเป็นคนยังไง",
+            "en": "And what are they like?"
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "crush-peach",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟรถไฟโผล่มาไกลๆ หนวดเอียงไปข้างหนึ่ง เธอไม่ได้ขยับมันกลับ",
+          "en": "The lights of the train appear in the distance. The moustache is crooked. She does not straighten it."
+        },
+        "options": [
+          {
+            "id": "slow-one",
+            "label": {
+              "th": "พูดช้า เปิดไฟทิ้งไว้ ...ฉันอยากรู้จักจัง",
+              "en": "Talks slowly. Leaves the light on. ...I’d love to get to know her"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หนึ่ง สอง สาม สี่) ...วันพฤหัสเธอว่าง",
+                "en": "(one, two, three, four) ...She’s free on Thursday."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["tell-moths"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dont-know",
+            "label": {
+              "th": "ยังไม่รู้เลย เพิ่งเจอตัวจริงเมื่อกี้ ตอนไฟดับ",
+              "en": "I don’t know yet. We only met just now, when the lights went out"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...เหมือนกันเลย",
+                "en": "...Same here."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "burnt-egg",
+            "label": {
+              "th": "ไว้มากินไข่ไหม้ที่บ้านไหม ...ฉันทำเป็นอย่างเดียว",
+              "en": "Do you want to come over for a burnt egg? ...It’s all I can make"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ฉันเอาข้าวมันไก่ไปเผื่อนะ",
+                "en": "...I’ll bring chicken rice, just in case."
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "poem-end",
+            "label": {
+              "th": "เขาคือแสงจันทร์ในคืนไร้ดาว",
+              "en": "She is the moonlight on a starless night"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ลอกหนวดออก) ...เดี๋ยวฉันให้พิงก์ตอบนะ",
+                "en": "(peels off the moustache) ...I’ll have Pink get back to you."
+              },
+              "who": "crush-peach",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "script": 4,
+              "real": -4
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "script",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "crush-peach",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...รถมาแล้ว (ไม่ขึ้น)",
+                "en": "...That’s my train. (She doesn’t get on.)"
+              },
+              "who": "crush-peach",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "real": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...รถมาแล้ว",
+                "en": "...That’s my train."
+              },
+              "who": "crush-peach",
+              "pose": "neutral"
+            },
+            "change": {
+              "real": -3
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "crush-peach",
+    "backdrop": "backdrop.mall-food-court"
+  },
+  "endings": [
+    {
+      "id": "number-71",
+      "title": {
+        "th": "คิวเจ็ดสิบเอ็ด",
+        "en": "Number Seventy-One"
+      },
+      "text": {
+        "th": "สามสิบปีก่อน ผู้หญิงคนหนึ่งถือใบคิว 71 นั่งเงียบอยู่คนเดียว ลุงคงเรียกเลขนั้นสี่รอบกว่าจะกล้าพูดคำอื่น ตอนนี้เธอนั่งคิดเงินอยู่หลังร้าน ทุกครั้งที่เห็นคู่ไหนเงียบ เขาจะเรียก 71 แล้วเธอก็จะเงยหน้าขึ้นมา",
+        "en": "Thirty years ago a woman sat here alone with slip number 71. Uncle Kong called it four times before he dared to say anything else. She does the accounts at the back now. When a couple goes quiet he calls 71, and behind the till she looks up."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูกค้าคู่นั้นเหรอ ...ผมเรียกไปสามรอบ รอบที่สี่ไม่ต้องแล้ว",
+            "en": "That couple? ...I called it three times. They didn’t need the fourth."
+          },
+          "who": "uncle-kong",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["who-is-71"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "behind-the-pillar",
+      "title": {
+        "th": "โต๊ะหลังเสา",
+        "en": "The Table Behind the Pillar"
+      },
+      "text": {
+        "th": "เสาร์ถัดมา กายกับพิงก์นัดเดตแรกที่โต๊ะริมเสา สองโต๊ะถัดไป คนใส่หนวดหนึ่งคนกับคนใส่แว่นดำหนึ่งคน นั่งอ่านหนังสือพิมพ์กลับหัวเล่มเดียวกัน ใช้หูฟังคนละข้าง",
+        "en": "The next Saturday Guy and Pink have their first date, at the table by the pillar. Two tables away sit a moustache and a pair of dark glasses, reading one upside-down newspaper and sharing one pair of earphones."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "อินทรีถึงรังนก ...เขาพูดคำว่าไก่อีกแล้ว",
+            "en": "Eagle to Nest. ...He’s said “chicken” again."
+          },
+          "who": "crush-peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["swap-dates"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "writers-room",
+      "title": {
+        "th": "ห้องเขียนบท",
+        "en": "The Writers’ Room"
+      },
+      "text": {
+        "th": "หนึ่งปีผ่านไป เดตที่สี่สิบ ทุกประโยคไพเราะมาก ทีมเขียนบทมีหกคน มีวันลา และเพิ่งขอขึ้นเงินเดือน เมื่อคืนตีสอง คุณแอบส่งรูปไข่ไหม้ไปเอง เธอตอบในสี่วินาที ไม่ผ่านทีมงาน",
+        "en": "A year later, on your fortieth date, every sentence is exquisite. The writing team is six strong, has paid holidays, and has just asked for a rise. Last night at two you secretly sent a photo of a burnt egg. She answered in four seconds, without telling the team."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ใครส่งไข่! ไข่ไม่ได้อยู่ในบท!",
+            "en": "Who sent an egg? There’s no egg in the script!"
+          },
+          "who": "gossip-palm",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "script",
+            "min": 8
+          },
+          {
+            "id": "real",
+            "max": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.elevator-inside"
+    },
+    {
+      "id": "four-seconds-later",
+      "title": {
+        "th": "สี่วินาทีต่อมา",
+        "en": "Four Seconds Later"
+      },
+      "text": {
+        "th": "เดตที่สอง ที่ระเบียงห้องพีช ไข่ไหม้หนึ่งจาน ข้าวมันไก่สองจาน ไม่มีใครพูดอะไรสิบเอ็ดนาที ผีเสื้อกลางคืนมาสิบสองตัว ตัวที่สิบสอง คุณเป็นคนตั้งชื่อ",
+        "en": "The second date is on Peach’s balcony. One plate of burnt egg, two of chicken rice. Nobody says a word for eleven minutes. Twelve moths come. The twelfth one, you get to name."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...ชื่อ \"เจ็ดสิบเอ็ด\" เหรอ",
+            "en": "...You’re calling it “Seventy-One”?"
+          },
+          "who": "crush-peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "real",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks"
+    },
+    {
+      "id": "got-home",
+      "title": {
+        "th": "ถึงบ้านแล้ว",
+        "en": "Got Home Safe"
+      },
+      "text": {
+        "th": "\"ถึงบ้านแล้วนะ วันนี้เหมือนฝัน\" \"ฝันเดียวกันเลย\" ข้อความสวยทั้งสองฝั่ง ไม่รู้ว่าใครเขียน ตีสองคุณนอนไม่หลับ พิมพ์เองคำเดียวว่า \"หลับยัง\" แล้วนับ หนึ่ง สอง สาม สี่",
+        "en": "“Home safe. Today was like a dream.” “The same dream as mine.” Two beautiful messages, and no knowing who wrote them. At two in the morning you can’t sleep. You type one word yourself, “Asleep?”, and count. One. Two. Three. Four."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(พิมพ์มา) ยัง ...อันนี้ฉันพิมพ์เองนะ",
+            "en": "(texting) No. ...I’m typing this one myself."
+          },
+          "who": "crush-peach",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไก่",
+        "en": "chicken"
+      },
+      {
+        "th": "ผีเสื้อ",
+        "en": "moth"
+      },
+      {
+        "th": "ไข่ไหม้",
+        "en": "burnt egg"
+      },
+      {
+        "th": "สี่วินาที",
+        "en": "four seconds"
+      },
+      {
+        "th": "หนวด",
+        "en": "moustache"
+      }
+    ],
+    "banned": [
+      {
+        "th": "บทพูด",
+        "en": "script"
+      },
+      {
+        "th": "หูฟัง",
+        "en": "earpiece"
+      },
+      {
+        "th": "ดวงจันทร์",
+        "en": "moon"
+      },
+      {
+        "th": "เนื้อคู่",
+        "en": "soulmate"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "number-71": {
+      "th": "มีคิวหนึ่งที่ไม่มีใครมารับ",
+      "en": "One order is never collected"
+    },
+    "behind-the-pillar": {
+      "th": "ถ้าคนเขียนบทเจอกันเอง ใครจะเป็นคนบอกบท",
+      "en": "If the writers meet each other, who gives them their lines?"
+    },
+    "writers-room": {
+      "th": "พูดตามบททุกคำ",
+      "en": "Stick to the script, every word"
+    },
+    "four-seconds-later": {
+      "th": "พูดคำของตัวเอง แม้จะไม่สวย",
+      "en": "Use your own words, even the plain ones"
+    },
+    "got-home": {
+      "th": "มีประโยคสวยๆ มากมาย แต่ไม่รู้ว่าของใคร",
+      "en": "Plenty of lovely lines, but whose were they?"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-board-game-cafe-catfish",
+    "line": {
+      "th": "ในกระเป๋าเสื้อโค้ตที่ยืมมา มีลูกเต๋าที่ทอยกี่ทีก็ออกหก กับการ์ดเชิญ \"เดตแบบเกมกระดาน ผู้เล่นสองคน มีหนึ่งคนไม่ใช่ตัวจริง\"",
+      "en": "In the borrowed coat: a die that always shows six, and an invitation. “A date as a board game. Two players. One is not who they say they are”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-guy",
+      "ask": {
+        "th": "ก่อนเดินไปโต๊ะพีช ถ้าพีชถามว่าทำไมใส่หูฟังข้างเดียวในเดตแรกจะตอบว่าไง",
+        "en": "Before sitting with Peach—why are you wearing an earpiece on a first date?"
+      },
+      "ideas": [
+        {
+          "th": "รอสายพัสดุสำคัญมาส่งหน้าหอ",
+          "en": "waiting for an urgent parcel delivery call"
+        },
+        {
+          "th": "เปิดเพลงเบาๆ ลดอาการตื่นเต้น",
+          "en": "soft music to calm first-date nerves"
+        },
+        {
+          "th": "ใส่กันเสียงประกาศศูนย์อาหารดัง",
+          "en": "blocking loud food-court announcements"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -1,8 +1,22 @@
-.PHONY: setup doctor dev check ci e2e audit shots merge vm-up vm-down cost-check loadtest
+.PHONY: setup doctor dev check ci e2e audit shots merge deploy deploy-staging staging-worker deploy-prod prod-worker deploy-ops-fn vm-up vm-down cost-check loadtest
 
-GCP_PROJECT ?=
+GCP_PROJECT ?= excuse-podium-sda-240229
+GCP_REGION ?= asia-southeast1
 GCP_ZONE ?= asia-southeast1-b
 PROXMOX_VM ?= my-proxmox-host
+MIN_INSTANCES ?= 0
+MAX_INSTANCES ?= 4
+WORKER_INSTANCES ?= 1
+PROD_WORKER_POOL ?=
+PROD_WORKER_INSTANCES ?= 0
+LLM_MODE ?= mock
+VOICE_MODE ?= mock
+LIVE_MODE ?= off
+CREATE_MODE ?= on
+PLAY_MODES ?= party
+STORY_REVIEWERS ?=
+STRIPE_SECRET ?= STRIPE_SECRET_KEY
+STRIPE_WEBHOOK_SECRET ?= STRIPE_WEBHOOK_SECRET
 TARGET_URL ?= http://127.0.0.1:3001
 
 doctor: ## Verify required local tools (node, pnpm, uv, gitleaks, gh)
@@ -39,6 +53,34 @@ shots: ## Screenshots of every stage (host, projector, phone) into apps/web/scre
 
 merge: ## Merge a PR after local CI passes on merged state: make merge PR=1
 	scripts/merge-pr.sh $(PR)
+
+deploy: ## Build and deploy API, Web, and Worker images via Cloud Build
+	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
+	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
+	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
+	  --config=infra/cloudbuild.yaml \
+	  --substitutions=_TAG="$$TAG",_MIN_INSTANCES="$(MIN_INSTANCES)",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="$(CREATE_MODE)",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="$(STRIPE_SECRET)",_STRIPE_WEBHOOK_SECRET="$(STRIPE_WEBHOOK_SECRET)" .
+
+deploy-staging: ## Deploy isolated Staging services (web, API and worker; mock AI unless LLM_MODE=auto VOICE_MODE=soniox; Stripe test)
+	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
+	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
+	  --config=infra/cloudbuild.yaml \
+	  --substitutions=_TAG="stg-$$TAG",_API_SERVICE="ep-api-stg",_WEB_SERVICE="ep-web-stg",_WORKER_POOL="ep-worker-stg",_WORKER_INSTANCES="$(WORKER_INSTANCES)",_MIN_INSTANCES="0",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="off",_CREATE_MODE="on",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="STRIPE_SECRET_KEY",_STRIPE_WEBHOOK_SECRET="STRIPE_WEBHOOK_SECRET" .
+
+staging-worker: ## Turn the staging game worker on or off (it costs money while on): make staging-worker WORKER_INSTANCES=0
+	gcloud run worker-pools update ep-worker-stg --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" --instances="$(WORKER_INSTANCES)"
+
+deploy-prod: ## Deploy Production services (ep-api + ep-web; set PROD_WORKER_POOL=ep-worker PROD_WORKER_INSTANCES=1 if Proxmox K3s is offline)
+	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
+	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
+	  --config=infra/cloudbuild.yaml \
+	  --substitutions=_TAG="prod-$$TAG",_API_SERVICE="ep-api",_WEB_SERVICE="ep-web",_WORKER_POOL="$(PROD_WORKER_POOL)",_WORKER_INSTANCES="$(PROD_WORKER_INSTANCES)",_MIN_INSTANCES="$(MIN_INSTANCES)",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(if $(filter mock,$(LLM_MODE)),auto,$(LLM_MODE))",_VOICE_MODE="$(if $(filter mock,$(VOICE_MODE)),soniox,$(VOICE_MODE))",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="$(CREATE_MODE)",_PLAY_MODES="$(PLAY_MODES)",_STORY_REVIEWERS="$(STORY_REVIEWERS)",_STRIPE_SECRET="$(STRIPE_SECRET)",_STRIPE_WEBHOOK_SECRET="$(STRIPE_WEBHOOK_SECRET)" .
+
+prod-worker: ## Turn the production Cloud Run worker pool on or off: make prod-worker PROD_WORKER_INSTANCES=0
+	gcloud run worker-pools update ep-worker --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" --instances="$(PROD_WORKER_INSTANCES)"
+
+deploy-ops-fn: ## Deploy Cloud Functions Gen 2 (ep-ops-billing-alert & ep-ops-game-ended)
+	GCP_PROJECT="$(GCP_PROJECT)" GCP_REGION="$(GCP_REGION)" GCP_ZONE="$(GCP_ZONE)" PROXMOX_VM="$(PROXMOX_VM)" services/ops-fn/deploy.sh
 
 vm-up: ## Start Proxmox GCE VM when rehearsing (requires GCP_PROJECT; run make vm-down after!)
 	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }

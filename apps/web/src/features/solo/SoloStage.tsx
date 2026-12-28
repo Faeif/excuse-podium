@@ -1,0 +1,206 @@
+import { type AssetId, assetSrcSet, assetUrl, hasAsset, sceneSoundOf } from '@ep/assets'
+import {
+  CAST_POSES,
+  type SoloBeat,
+  type SoloTurnResponse,
+  type StagedSound,
+  type StageMood,
+} from '@ep/contracts'
+import { motion } from 'motion/react'
+import { type ReactNode, useEffect, useRef } from 'react'
+import { preload } from 'react-dom'
+import type { Cue } from '../../sfx/sfx.ts'
+import { Air, MoodTint } from '../../stage/effects/Air.tsx'
+import type { Direction } from '../../stage/effects/direct.ts'
+import { StageMoments } from '../../stage/effects/moments.ts'
+import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
+import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
+import { useMoves } from '../../stage/effects/useMoves.ts'
+import { useStageEffects, useStageMoments } from '../../stage/effects/useStageEffects.ts'
+import { useStageSounds } from '../../stage/effects/useStageSounds.ts'
+import { HeldUp } from '../../stage/HeldUp.tsx'
+import { PlacePicture } from '../../stage/PlacePicture.tsx'
+import { posed } from '../../stage/posed.ts'
+import { SceneCast } from '../../stage/SceneCast.tsx'
+import type { OnStage } from '../../stage/standing.ts'
+import { usePreferences } from '../settings/preferencesStore.ts'
+import { lineLength } from './lineReveal.ts'
+
+type Cast = SoloTurnResponse['cast']
+
+function usePreloadCast(cast: Cast) {
+  useEffect(() => {
+    for (const { portrait } of cast) {
+      for (const art of new Set(CAST_POSES.map((pose) => posed(portrait, pose)))) {
+        if (hasAsset(art))
+          preload(assetUrl(art, 1024), { as: 'image', imageSrcSet: assetSrcSet(art) })
+      }
+    }
+  }, [cast])
+}
+
+/** Whoever spoke last keeps the spotlight while the narrator or the player talks. */
+export function spotlight(beats: readonly SoloBeat[], beat: number, cast: Cast): SoloBeat | null {
+  const isCast = ({ who }: SoloBeat) => cast.some(({ id }) => id === who)
+  return beats.slice(0, beat + 1).findLast(isCast) ?? null
+}
+
+export function SoloStage({
+  turn,
+  beat,
+  present,
+  directions,
+  mood,
+  isHeld,
+  header,
+  isSpeaking,
+  isVoiced,
+  getVoiceRmsLevel,
+  onCue,
+  onSound,
+  children,
+}: {
+  turn: SoloTurnResponse
+  beat: number
+  /** Whoever has come on in this place, and where. */
+  present: readonly OnStage[]
+  directions: readonly Direction[]
+  mood: StageMood | undefined
+  /** Something covers the stage, so the line has not started yet. */
+  isHeld: boolean
+  isSpeaking: boolean
+  /** The line is read out loud, so it takes its time. */
+  isVoiced: boolean
+  getVoiceRmsLevel: () => number
+  onCue: (cue: Cue) => void
+  onSound: (sound: StagedSound) => void
+  header: ReactNode
+  children: ReactNode
+}) {
+  usePreloadCast(turn.cast)
+  const stage = useRef<HTMLElement>(null)
+  const { effects } = usePreferences()
+  const strength = useEffectStrength()
+  const words = useCrowdWords()
+  const line = turn.beats[beat]
+  const { place, who } = line ?? (turn.beats.at(-1) as SoloBeat)
+  const latest = spotlight(turn.beats, beat, turn.cast)
+  const speaker = present.some(({ id }) => id === latest?.who) ? latest : null
+  const direction = directions[beat]
+  const isOpening = direction?.opening !== undefined
+  useStageEffects(stage, isHeld ? undefined : line, {
+    direction,
+    placeName: place.name,
+    strength,
+    lineMs: lineLength(line, isVoiced),
+    words,
+    onCue,
+  })
+  const perform = useStageMoments(stage, { strength, words, onSound })
+  useStageSounds(isHeld ? undefined : line, lineLength(line, isVoiced), onSound)
+  const moves = line?.stage?.moves
+  const poses = useMoves(stage, moves, {
+    run: line,
+    ms: lineLength(line, isVoiced),
+    // Without motion, everybody is where they end up.
+    still: strength === 0 ? 1 : isHeld ? 0 : undefined,
+  })
+  const sound = sceneSoundOf(place.backdrop)
+  const shadow = direction?.shots?.includes('shade') && nextSpeaker(turn, beat)
+  return (
+    <main
+      ref={stage}
+      className="relative isolate flex min-h-dvh flex-col overflow-clip bg-ink text-cream"
+    >
+      {hasAsset(place.backdrop) && (
+        <motion.div
+          key={place.backdrop}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="@container-size absolute inset-0 -z-20"
+          data-stage="view"
+        >
+          <PlacePicture
+            backdrop={place.backdrop as AssetId}
+            things={place.things}
+            className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
+          />
+        </motion.div>
+      )}
+      {effects === 'full' && <Air place={sound} mood={mood} />}
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
+      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
+      <MoodTint mood={mood} />
+      {/* Under the words and the buttons, over everything else. */}
+      <div
+        data-stage="front"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-1 overflow-clip"
+      />
+      {effects === 'full' && strength > 0 && !isHeld && (
+        <OwnEffects
+          stage={stage}
+          effects={turn.effects}
+          line={line}
+          run={line}
+          lineMs={lineLength(line, isVoiced)}
+        />
+      )}
+      {shadow && (
+        <div
+          data-front="true"
+          className="pointer-events-none absolute inset-0 -z-10 flex items-end justify-center"
+        >
+          <img
+            data-pose="neutral"
+            src={assetUrl(shadow, 1024)}
+            alt=""
+            className="h-3/4 object-contain object-bottom opacity-0 brightness-0"
+          />
+        </div>
+      )}
+      {header}
+      {/* The cast fills the room left above the panel, so faces are never covered. */}
+      <div className="relative min-h-44 flex-1">
+        {line?.stage?.show && !isHeld && <HeldUp key={beat} asset={line.stage.show} />}
+        {!isOpening && (
+          <div data-stage="view" className="absolute inset-0 -z-10">
+            <SceneCast
+              actors={present.flatMap(({ id, spot }) => {
+                const member = turn.cast.find((one) => one.id === id)
+                if (!member) return []
+                const pose = poses[id] ?? poseIn(speaker, id, who)
+                const isPlaced = moves?.some((move) => move.who === id) ?? false
+                const asset = posed(member.portrait, pose)
+                return { id, name: member.name, pose, isPlaced, spot, asset }
+              })}
+              speakerId={speaker?.who ?? null}
+              isSpeaking={isSpeaking && speaker?.who === who}
+              getVoiceRmsLevel={getVoiceRmsLevel}
+              className="absolute inset-x-0 top-0 h-[calc(100%+3.5rem)] min-h-96 md:h-[calc(100dvh-5rem)]"
+            />
+          </div>
+        )}
+      </div>
+      <StageMoments value={perform}>{children}</StageMoments>
+    </main>
+  )
+}
+
+/** Laughing is catching, and nobody likes to stand next to an outburst. */
+const LISTENS = { 'roast-laugh': 'roast-laugh', 'shocked-rage': 'facepalm-done' } as const
+
+/** The face somebody makes at a line: their own, or what they think of the one who says it. */
+function poseIn(speaker: SoloBeat | null, id: string, who: string | undefined) {
+  const { pose = 'neutral' } = speaker ?? {}
+  if (id === speaker?.who) return pose
+  const isHearing = who !== undefined && who === speaker?.who
+  return (isHearing && LISTENS[pose as keyof typeof LISTENS]) || 'neutral'
+}
+
+/** Whoever is about to speak first in the place being shown. */
+function nextSpeaker({ beats, cast }: SoloTurnResponse, beat: number): AssetId | null {
+  const { who } = beats.slice(beat + 1).find((next) => cast.some(({ id }) => id === next.who)) ?? {}
+  const portrait = cast.find(({ id }) => id === who)?.portrait
+  return portrait && hasAsset(portrait) ? portrait : null
+}

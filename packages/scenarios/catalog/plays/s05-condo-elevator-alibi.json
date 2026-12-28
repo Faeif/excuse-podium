@@ -1,0 +1,3131 @@
+{
+  "title": {
+    "th": "อลิบายลิฟต์ชั้น 17: ใครหิ้วพัสดุตอนตีสอง",
+    "en": "The 17th-Floor Alibi: Who Carried the Box at 2 AM"
+  },
+  "tagline": {
+    "th": "ในกล้องไม่เห็นหน้าใคร เห็นแต่กล่อง กับรองเท้าแตะหน้าแมว",
+    "en": "The camera shows no face. Only a box, and a pair of cat slippers"
+  },
+  "synopsis": {
+    "th": "ตีสอง กล้องลิฟต์จับภาพกล่องใบใหญ่เดินได้ กับรองเท้าแตะหน้าแมวแบบที่คุณใส่อยู่ อลิบายของคุณสมบูรณ์แบบ แต่ถ้าพูดออกไป คุณจะเสียเพื่อน",
+    "en": "2 AM. The lift camera films a large box on legs, in cat slippers just like yours. You have a perfect alibi. Saying it out loud will cost you your best friend."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "inspector-khem",
+      "name": {
+        "th": "สารวัตรเข้ม",
+        "en": "Inspector Khem"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "จำเวลาได้ทุกวินาที พูดสั้นเหมือนนาฬิกา ไม่ชอบคำว่า \"ประมาณ\"",
+        "en": "Remembers every second. Talks like a clock. Cannot stand the word “roughly”"
+      },
+      "secret": {
+        "th": "อยู่ชั้นแปดของตึกนี้เอง และมีรองเท้าแตะหน้าแมวเหมือนกัน",
+        "en": "Lives on the eighth floor of this very building, and owns the same cat slippers"
+      }
+    },
+    {
+      "id": "roommate-jay",
+      "name": {
+        "th": "เจ รูมเมท",
+        "en": "Jay the Flatmate"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "พยานคนเดียวของคุณ เล่าเรื่องเดียวกันสามรอบได้สามเรื่อง ติดคำว่า \"แบบว่า\" กับ \"น่าจะนะ\"",
+        "en": "Your only witness. Tells one story three times and gets three stories. Says “like” and “probably”"
+      },
+      "secret": {
+        "th": "แอบดูตอนสิบสามไปแล้ว",
+        "en": "Has already watched episode 13"
+      }
+    },
+    {
+      "id": "auntie-praew",
+      "name": {
+        "th": "ป้าแพรว ห้อง 1701",
+        "en": "Auntie Praew, 1701"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "แอดมินกลุ่มลูกบ้าน แคปหน้าจอไวกว่าแสง พูดว่า \"ป้าไม่ได้ว่านะ\" ก่อนว่าทุกครั้ง ม้วนผมตั้งแต่ตีสี่ทุกวัน",
+        "en": "Runs the residents’ chat. Screenshots at the speed of light. Says “I’m not criticising” before criticising. In curlers from four every morning"
+      },
+      "secret": {
+        "th": "สั่งของทุกอังคารกับศุกร์ เพื่อให้มีคนมากดกริ่ง",
+        "en": "Orders something every Tuesday and Friday so that somebody will ring her bell"
+      }
+    },
+    {
+      "id": "bew-16",
+      "name": {
+        "th": "บิว ห้อง 1601",
+        "en": "Bew, 1601"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "นอนไม่หลับเป็นอาชีพ ห้องอยู่ใต้ห้องป้าแพรวพอดี ได้ยินทุกอย่าง",
+        "en": "A professional insomniac. Lives right under Auntie Praew and hears everything"
+      },
+      "secret": {
+        "th": "รู้มาตลอดว่าทุกสองทุ่ม ป้าเดินมารอที่ประตู",
+        "en": "Has always known that at eight every night she walks to her door and waits"
+      }
+    },
+    {
+      "id": "rider",
+      "name": {
+        "th": "น้องส่งของ",
+        "en": "The Rider"
+      },
+      "portrait": "cast.case.rider.neutral",
+      "about": {
+        "th": "ส่งของตึกนี้มาสองปี จำชื่อคนไม่ได้ จำเสียงกริ่งได้ทุกห้อง",
+        "en": "Two years on this building. Forgets names, knows every doorbell by its sound"
+      },
+      "secret": {
+        "th": "คิดถึงน้ำแดงใส่น้ำแข็งของห้อง 1701",
+        "en": "Misses the iced red syrup of 1701"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "alibi",
+      "label": {
+        "th": "อลิบาย",
+        "en": "Your alibi"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "clue",
+      "about": {
+        "th": "ขึ้นเมื่อมีอะไรยืนยันว่าอยู่ที่ไหน",
+        "en": "Rises when something proves where you were"
+      }
+    },
+    {
+      "id": "chat",
+      "label": {
+        "th": "กลุ่มลูกบ้าน",
+        "en": "The residents’ chat"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อให้ลูกบ้านมีเรื่องคุย",
+        "en": "Rises when the residents get something to chat about"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "footage",
+      "name": {
+        "th": "ห้องกล้องวงจรปิด",
+        "en": "The camera room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ในจอ ลิฟต์ว่างเปล่า ประตูเปิด แล้วกล่องใบใหญ่ก็เดินเข้ามา กล่องมีขาสองข้าง กับรองเท้าแตะหน้าแมว",
+            "en": "On the screen, an empty lift. The doors open and a large box walks in. The box has two legs, and cat slippers."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "ms": 4800,
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "card": {
+              "th": "04:52 น.",
+              "en": "04:52"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสอง สิบเจ็ดนาที สามสิบวินาที หม้อทอดรางวัลของลูกบ้านหายจากล็อบบี้ กล่องเท่ากันเป๊ะ เหลือแค่ถามว่า... เท้าใคร",
+            "en": "Two seventeen and thirty seconds. The residents’ raffle prize, one air fryer, is gone from the lobby. Same size of box. Which leaves one question... Whose feet?"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "centre"
+              },
+              {
+                "who": "auntie-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าไม่ได้ว่านะ แต่ดูเดินเข้าสิ ลากเท้า แอ่นหลัง บ้านไม่มีใครสอนเลยหรือไง",
+            "en": "I’m not criticising, but look at that walk. Shuffling, sticking its behind out. Was it raised in a barn?"
+          },
+          "who": "auntie-praew",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนในห้องก้มลงมองเท้าคุณ แมวสองตัวมองกลับ",
+            "en": "Everybody in the room looks down at your feet. Two cats look back."
+          },
+          "stage": {
+            "music": "playful",
+            "effects": [],
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเมื่อวานใครพิมพ์ในกลุ่มนะ \"ถ้ามีหม้อทอดนะ จะทอดทุกอย่างที่ขวางหน้า\" ป้าแคปไว้แล้วจ้ะ",
+            "en": "And who was it that wrote in the chat yesterday: “If I had an air fryer I’d fry everything that moves”? I’ve got the screenshot, dear."
+          },
+          "who": "auntie-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนนั้นคุณอยู่ที่ไหน ตอบเป็นเวลา ไม่เอาความรู้สึก",
+            "en": "Where were you? Answer in minutes. Not in feelings."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สารวัตรกดปากกา แกร๊ก นาฬิกาจับเวลาในมือเดินไปแล้วสี่วินาที",
+          "en": "He clicks his pen. The stopwatch in his hand is already at four seconds."
+        },
+        "options": [
+          {
+            "id": "deep-sleep",
+            "label": {
+              "th": "หลับอยู่ หลับลึกมาก ลึกจนไม่มีพยาน",
+              "en": "Asleep. Very deeply. So deeply there are no witnesses"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "จด: ลึก... ไม่มีหน่วยวัด",
+                "en": "Noted: “deeply”... No unit given."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": -1,
+              "chat": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "with-jay",
+            "label": {
+              "th": "ดูซีรีส์กับเจ ถามเจได้ทุกอย่างเลย ยกเว้นเรื่องเวลา",
+              "en": "Watching a series with Jay. Ask him anything. Except about time"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "เวลาคือเรื่องเดียวที่ผมถามครับ",
+                "en": "Time is the only thing I ask about."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "nice-feet",
+            "label": {
+              "th": "เท้าในจอสวยกว่าฉันเยอะ แต่ขอบคุณนะที่นึกว่าเป็นฉัน",
+              "en": "Those feet are far prettier than mine. But thanks for thinking of me"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(เพ่งจอ) เออ... จริง ข้อเท้าสวยด้วย",
+                "en": "(peers at the screen) Hm... True. Lovely ankles, too."
+              },
+              "who": "auntie-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "chat": 3
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "inspector-khem",
+          "believed": {
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้น... สิบเอ็ดวินาที เร็วกว่าคนโกหกทั่วไปสามวิ",
+                "en": "Plausible... Eleven seconds. Three faster than the average liar."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            }
+          },
+          "doubted": {
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "ผมถามเวลา คุณตอบเป็นนิทาน",
+                "en": "I asked for a time. You gave me a fairy tale."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "order",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบสั่งซื้อรวม",
+            "en": "A group order"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "รองเท้าแตะหน้าแมว 40 คู่ ผู้จัด: แพรว ห้อง 1701 หมายเหตุ: \"ไม่ต้องส่งถึงห้องค่ะ เดี๋ยวเดินไปกดกริ่งแจกเองทุกห้อง\"",
+            "en": "Cat slippers, 40 pairs. Organiser: Praew, 1701. Remarks: “No need to deliver to the flats. I’ll go round and ring every bell myself”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ในลิฟต์ จำลองเหตุการณ์",
+        "en": "In the lift: a reconstruction"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "จำลองเหตุการณ์ครับ คุณเป็นกล่อง ผมเป็นเวลา",
+            "en": "We shall reconstruct it. You are the box. I am the time."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "tense",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์เปิดที่ชั้นห้า เจยืนขยี้ตาอยู่ พยานคนเดียวในชีวิตคุณ",
+            "en": "The doors open on five. There stands Jay, rubbing his eyes: the only witness you have in this world."
+          },
+          "stage": {
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "แบบว่า... เราดูซีรีส์ด้วยกันทั้งคืนเลยครับ ถึงตีสาม... ตีหนึ่ง... มันก็เลขใกล้ๆ กันปะ น่าจะนะ",
+            "en": "We were, like, watching our series all night. Till three... or one... They’re kind of next to each other, right? Probably."
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            },
+            "moves": [
+              {
+                "who": "roommate-jay",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 10,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เจหลับไปตั้งแต่ตอนที่สาม คุณดูต่อ ตอนสี่ ตอนห้า จนถึงตอนสิบสอง คนเดียว ในความมืด โดยไม่บอกเขา",
+            "en": "Jay fell asleep in episode three. You went on. Four. Five. All the way to twelve, alone in the dark, and you have not told him."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "เราสัญญากันแล้วไง ว่าไม่มีใครดูล่วงหน้า (ยิ้ม) เนอะ",
+            "en": "We promised each other, didn’t we? Nobody watches ahead. (smiles) Right?"
+          },
+          "who": "roommate-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสองสิบเจ็ด ในจอกำลังมีเรื่องอะไร ผมเช็กได้ถึงวินาที",
+            "en": "At two seventeen, what was happening on the screen? I can check it to the second."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "stern",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ความจริงจะช่วยคุณได้ และเจกำลังยิ้มให้คุณอยู่",
+          "en": "The truth would save you. And Jay is smiling at you."
+        },
+        "options": [
+          {
+            "id": "spoil",
+            "label": {
+              "th": "พระเอกกำลังตาย... ตอนสิบสอง",
+              "en": "The hero was dying... Episode twelve"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "ตอน... สิบสอง? ...ธีร์ตายเหรอ",
+                "en": "Episode... twelve? ...Thee DIES?"
+              },
+              "who": "roommate-jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "alibi": 5
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "noodles",
+            "label": {
+              "th": "ตอนแปดไง ที่เขากินก๋วยเตี๋ยวกันอะ เนอะเจ",
+              "en": "Episode eight. The one with the noodles. Right, Jay?"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "ใช่ๆ! ก๋วยเตี๋ยว! ...มันมีก๋วยเตี๋ยวด้วยเหรอ",
+                "en": "Yes! The noodles! ...There were noodles?"
+              },
+              "who": "roommate-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": -1,
+              "chat": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "advert",
+            "label": {
+              "th": "โฆษณา นานมาก นานจนเริ่มผูกพัน",
+              "en": "An advert. A very long one. We’d grown close"
+            },
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ...คืนนี้มีคนพูดความจริงแล้วหนึ่งคน",
+                "en": "(nods slowly) ...One person has told me the truth tonight."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 2,
+              "alibi": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "inspector-khem",
+          "believed": {
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "ตรงกับผังรายการ... เกือบ",
+                "en": "It matches the schedule... almost."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            }
+          },
+          "doubted": {
+            "next": "lobby",
+            "reply": {
+              "say": {
+                "th": "แบบว่า... เราจำได้คนละเรื่องเลยอะ",
+                "en": "I, like, remember a totally different show."
+              },
+              "who": "roommate-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "alibi": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้ ที่เกิดเหตุ",
+        "en": "The lobby, scene of the crime"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "เมื่อคืนตรงนี้มีกล่องสองใบ ขนาดเท่ากัน วางคู่กัน เช้านี้เหลือใบเดียว",
+            "en": "Last night there were two boxes here. Same size, side by side. This morning there is one."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "centre"
+              },
+              {
+                "who": "auntie-praew",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แบบว่า... คนหยิบเขาไม่ดูชื่อเลยปะ",
+            "en": "So whoever took it, like, didn’t read the label?"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าไม่ได้ว่านะ แต่คนสมัยนี้หยิบของไม่ดูตาม้าตาเรือ น่าอายแทน",
+            "en": "I’m not criticising, but people these days just grab things without looking. I’d be mortified."
+          },
+          "who": "auntie-praew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือถือทั้งล็อบบี้สั่นพร้อมกัน กลุ่มลูกบ้าน อ่านแล้ว 312 คน สติกเกอร์หัวเราะ 40 ตัว",
+            "en": "Every phone in the lobby buzzes at once. The residents’ chat: read by 312. Forty laughing stickers."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กล้องมีแต่ภาพ ผมอยากได้เสียง ตีสองกว่าๆ ใครในตึกนี้ได้ยินอะไรบ้าง",
+            "en": "The camera has pictures. I want the sound. Around two... who in this building heard what?"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สารวัตรพูดว่า \"กว่าๆ\" ด้วยอะ",
+            "en": "Inspector... you just said “around”."
+          },
+          "who": "roommate-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลิฟต์ขึ้นไปชั้นสิบหก หรือบันไดลงไปลานจอดรถ",
+          "en": "The lift goes up to sixteen. The stairs go down to the parking."
+        },
+        "options": [
+          {
+            "id": "to-sixteen",
+            "label": {
+              "th": "ชั้นสิบหก คนที่นั่นนอนไม่หลับมาสามปีแล้ว",
+              "en": "Sixteen. There’s someone up there who hasn’t slept in three years"
+            },
+            "next": "sixteen",
+            "reply": {
+              "say": {
+                "th": "พยานที่ดีที่สุด คือคนที่นอนไม่หลับ",
+                "en": "The best witness is a man who cannot sleep."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-rider",
+            "label": {
+              "th": "ไปหาคนส่งของ เขารู้จักทุกห้องดีกว่าเจ้าของห้องอีก",
+              "en": "The rider. He knows every flat better than whoever lives in it"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "(จัดโรลผม) น้องคนนั้น... เขาอยู่ข้างล่างเหรอ",
+                "en": "(touches her curlers) That boy... he’s downstairs, is he?"
+              },
+              "who": "auntie-praew",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "notice",
+          "asset": "prop.contract",
+          "name": {
+            "th": "ประกาศนิติบุคคล",
+            "en": "A notice from the management"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"ตั้งแต่วันที่ 1 ห้ามคนส่งของขึ้นตึก พัสดุทุกชิ้นรับที่ล็อบบี้ เพื่อความสงบของทุกท่าน\"",
+            "en": "“From the 1st, no riders above the lobby. All parcels to be collected here. For everybody’s peace and quiet”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "other-box",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องที่เหลือ",
+            "en": "The boxes left behind"
+          },
+          "x": 16,
+          "y": 91,
+          "size": 20,
+          "note": {
+            "th": "ใบบนจ่าหน้าถึงห้อง 1701 ใหญ่เท่าหม้อทอด แต่เบามาก เขย่าแล้วมีเสียง ติ๊ง",
+            "en": "The top one is addressed to 1701. As big as an air fryer, and far too light. Shake it and something inside goes “ting”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "sixteen",
+      "name": {
+        "th": "ทางเดินชั้นสิบหก",
+        "en": "The sixteenth-floor corridor"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "(หาว) ตีสองเหรอพี่... ได้ยินสิ ได้ยินทุกคืนแหละ ห้องผมอยู่ใต้ห้องป้าแพรวพอดี",
+            "en": "(yawns) Two o’clock? ...Sure I heard it. I hear it every night. I’m right under Auntie Praew."
+          },
+          "who": "bew-16",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "bew-16",
+                "spot": "right"
+              },
+              {
+                "who": "inspector-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองทุ่มเป๊ะ แตะ แตะ แตะ เดินมาที่ประตู หยุดสิบนาที แล้วแตะ แตะ แตะ กลับไป",
+            "en": "Eight on the dot. Pat, pat, pat, to the front door. Stops for ten minutes. Then pat, pat, pat, back again."
+          },
+          "who": "bew-16",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อคืนล่ะ",
+            "en": "And last night?"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสองสิบเก้า กริ่งห้องแกดัง สามที เว้นเท่ากันเป๊ะ เหมือนคนลองกด",
+            "en": "Two nineteen, her doorbell. Three rings, evenly spaced. Like somebody trying it out."
+          },
+          "who": "bew-16",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครเปิดประตู",
+            "en": "Who opened?"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครเปิดพี่... แปลกดี กริ่งห้องนั้นไม่ดังมาสามอาทิตย์แล้ว",
+            "en": "Nobody... Weird, right? That bell hadn’t rung in three weeks."
+          },
+          "who": "bew-16",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บิวเอาหัวพิงประตู ที่พื้น รองเท้าแตะหน้าแมวอีกคู่มองคุณอยู่",
+          "en": "Bew leans his head on the door. On the floor, another pair of cat slippers is looking at you."
+        },
+        "options": [
+          {
+            "id": "second-suspect",
+            "label": {
+              "th": "หน้าแมว! สารวัตร ผู้ต้องสงสัยคนที่สอง!",
+              "en": "CATS! Inspector, a second suspect!"
+            },
+            "next": "duct",
+            "reply": {
+              "say": {
+                "th": "ทั้งตึกก็ใส่พี่ ป้าแกมากดกริ่งแจกเองทุกห้อง คุยห้องละครึ่งชั่วโมง",
+                "en": "The whole building’s got them. She rang every bell herself. Half an hour’s chat per door."
+              },
+              "who": "bew-16",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "was-i-loud",
+            "label": {
+              "th": "เมื่อคืนฉันร้องไห้ใส่ทีวี ดังไหม",
+              "en": "Last night, me crying at the TV... was it loud?"
+            },
+            "next": "duct",
+            "reply": {
+              "say": {
+                "th": "ตีสองสิบเจ็ดเป๊ะ \"อย่าตายนะธีร์!\" มาทางท่อแอร์ ผมยังไม่ได้ดูเลยพี่",
+                "en": "Two seventeen exactly. “DON’T DIE, THEE!” Through the air duct. I hadn’t SEEN it yet."
+              },
+              "who": "bew-16",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 4
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "who-waits",
+            "label": {
+              "th": "สองทุ่มทุกคืน... แกรอใคร",
+              "en": "Eight every night... Who is she waiting for?"
+            },
+            "next": "duct",
+            "reply": {
+              "say": {
+                "th": "ผมเคยจะขึ้นไปถามนะ... แต่ไม่รู้จะเอาอะไรไปอ้าง",
+                "en": "I nearly went up to ask once... I couldn’t think of an excuse."
+              },
+              "who": "bew-16",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parking",
+      "name": {
+        "th": "ลานจอดรถใต้ดิน",
+        "en": "The basement parking"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "ตึกนี้ผมขึ้นมาสองปีครับ จำได้ทุกกริ่ง ห้องห้าศูนย์สามเสียงเหมือนเป็ด",
+            "en": "Two years I’ve been going up and down this place. I know every bell. 503 sounds like a duck."
+          },
+          "who": "rider",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "chill",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "rider",
+                "spot": "right"
+              },
+              {
+                "who": "roommate-jay",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องเราเองครับ... ขอบคุณครับ",
+            "en": "That’s us... Thank you."
+          },
+          "who": "roommate-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้อง 1701 สั่งทุกอังคารกับศุกร์ แล้วก็ส่งคืนทุกชิ้น ไม่เคยแกะเลยสักกล่อง",
+            "en": "1701 orders every Tuesday and Friday. Sends every single thing back. Never opened one box."
+          },
+          "who": "rider",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบว่า... แกจะสั่งของที่ไม่อยากได้ไปทำไมอะ",
+            "en": "But, like... why order things you don’t want?"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หมุนกุญแจรถในมือ) ผมกดกริ่งสามที ยังไม่ครบสามเลย แกตะโกนแล้ว \"มาแล้วจ้า\" มีน้ำแดงใส่น้ำแข็งรออยู่แก้วนึง",
+            "en": "(turns his keys over) I ring three times. I never get to three. “Coming, dear!” There’s always one iced red syrup, already poured."
+          },
+          "who": "rider",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่วันที่หนึ่งเขาให้วางไว้ข้างล่าง ...เร็วขึ้นห้านาทีต่อเที่ยวครับ",
+            "en": "Since the 1st we leave it all down here. ...Saves me five minutes a trip."
+          },
+          "who": "rider",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขามองเพดาน เหมือนนับชั้นขึ้นไป",
+          "en": "He looks at the ceiling, as if counting floors."
+        },
+        "options": [
+          {
+            "id": "two-boxes",
+            "label": {
+              "th": "เมื่อคืนวางไว้กี่กล่อง",
+              "en": "How many boxes did you leave last night?"
+            },
+            "next": "duct",
+            "reply": {
+              "say": {
+                "th": "สองครับ เหมือนกันเป๊ะ อันนึงของป้า อันนึงเขียนว่าของรางวัล",
+                "en": "Two. Like twins. One for Auntie, one marked “raffle prize”."
+              },
+              "who": "rider",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "five-minutes",
+            "label": {
+              "th": "ห้านาทีนั้น คิดถึงไหม",
+              "en": "Those five minutes. Do you miss them?"
+            },
+            "next": "duct",
+            "reply": {
+              "say": {
+                "th": "เมื่อคืนผมซื้อขนมมาฝากแก... แต่ในแอปไม่มีช่องให้กด",
+                "en": "I bought her some sweets last night... There’s no button for that in the app."
+              },
+              "who": "rider",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "getaway",
+            "label": {
+              "th": "ถ้าฉันโดนไล่ออกจากตึก ขอซ้อนท้ายไปด้วยได้ไหม",
+              "en": "If they throw me out, can I ride on the back?"
+            },
+            "next": "duct",
+            "reply": {
+              "say": {
+                "th": "คิดเป็นพัสดุนะครับ ห้ามเกินยี่สิบโล",
+                "en": "I’d have to book you as a parcel. Limit’s twenty kilos."
+              },
+              "who": "rider",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "chat": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duct",
+      "name": {
+        "th": "ห้อง 503 ใต้ท่อแอร์",
+        "en": "Flat 503, under the air duct"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมขอฟังตึกนี้หนึ่งนาที ห้ามพูด ห้ามเคี้ยว",
+            "en": "I shall now listen to this building for one minute. No talking. No chewing."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "centre"
+              },
+              {
+                "who": "roommate-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "05:21 น.",
+              "en": "05:21"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุดเคี้ยว) ...แบบว่า ขนมมันกรอบเอง",
+            "en": "(stops chewing) ...It’s, like, the crisps. They do it by themselves."
+          },
+          "who": "roommate-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่อแอร์ในห้องคุณพูดได้ มีเสียงคนกรน เสียงแมวหกตัว แล้วจากข้างบนสุด เสียงคนวางจาน หนึ่ง สอง สาม... หกใบ",
+            "en": "The air duct in your flat can talk. Somebody is snoring. Six cats. And from the very top, somebody laying a table. One plate, two, three... six."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6000
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นสิบเจ็ดมีแขกเหรอ ตีห้าเนี่ยนะ",
+            "en": "Seventeen’s having people round? At five in the morning?"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีลิฟต์ขึ้นไปสักเที่ยวครับ",
+            "en": "The lift has not been up there once."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทีวีของคุณตื่นขึ้นมาเอง กลางจอขึ้นว่า \"ดูต่อจากตอนที่ 12 ไหม\"",
+            "en": "Your television wakes up by itself. Across the screen it says: “Continue with episode 12?”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct"
+              }
+            ],
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "shots": ["whip"]
+          }
+        },
+        {
+          "say": {
+            "th": "(เอาสมุดบังจอทันที) ปิดครับ ผมเพิ่งดูถึงตอนเก้า!",
+            "en": "(claps his notebook over the screen) Turn that off! I am only on episode NINE!"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สารวัตรยังเอาสมุดบังทีวีอยู่ เจมองสมุด มองคุณ แล้วมองขนม",
+          "en": "The inspector is still holding his notebook over the television. Jay looks at the notebook, at you, at the crisps."
+        },
+        "options": [
+          {
+            "id": "tv-ghost",
+            "label": {
+              "th": "ทีวีเครื่องนี้มันดูเองตอนเราหลับ ฉันก็กลัวเหมือนกัน",
+              "en": "This TV watches things by itself when we’re asleep. It scares me too"
+            },
+            "next": "soup",
+            "reply": {
+              "say": {
+                "th": "แบบว่า... ของเราก็เป็น",
+                "en": "Like... mine does that as well."
+              },
+              "who": "roommate-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "chat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "own-up",
+            "label": {
+              "th": "เจ... ที่จริงฉันดูไปถึงตอนสิบสองแล้ว คนเดียว",
+              "en": "Jay... I watched all the way to twelve. On my own"
+            },
+            "next": "soup",
+            "reply": {
+              "say": {
+                "th": "สามวัน... เราไม่คุยด้วยสามวันนะ (ยื่นถุงขนมให้) ...กินปะ",
+                "en": "Three days... I’m not talking to you for three days. (holds out the bag) ...Crisp?"
+              },
+              "who": "roommate-jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "six-plates",
+            "label": {
+              "th": "หกใบ... ห้องนั้นอยู่กันกี่คน",
+              "en": "Six plates... How many people live up there?"
+            },
+            "next": "soup",
+            "reply": {
+              "say": {
+                "th": "หนึ่งครับ (ปิดนาฬิกาจับเวลา) ...เราขึ้นไปเยี่ยมกัน",
+                "en": "One. (shuts his stopwatch) ...Let us pay a visit."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "duct-sound",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "วิทยุเก่าใต้ท่อแอร์",
+            "en": "The old radio under the duct"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ปิดอยู่ แต่มีเสียงผู้หญิงออกมาจากท่อเหนือวิทยุ ร้องเพลงเบาๆ ร้องอยู่ท่อนเดียว เหมือนคนรอหม้อเดือด",
+            "en": "It is off. The woman’s voice comes from the duct above it, singing under her breath, the same line again and again, like somebody waiting for a pot to boil"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "name": {
+        "th": "ห้อง 1701",
+        "en": "Flat 1701"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "สารวัตรกดกริ่งห้อง 1701 หนึ่งที ยังไม่ทันยกนิ้ว ประตูก็เปิด",
+            "en": "The inspector rings the bell of 1701. Once. The door opens before he has taken his finger off."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "card": {
+              "th": "05:40 น.",
+              "en": "05:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาแล้วจ้า! เข้ามาๆๆ ข้าวต้มเสร็จพอดี ป้าทำเผื่อไว้",
+            "en": "Coming, dears! In, in, in! The rice soup’s just ready. I made a bit extra."
+          },
+          "who": "auntie-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-praew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะจัดไว้เต็มทุกที่ ถ้วยทุกใบเช็ดจนเงา ห้องนี้อยู่คนเดียว",
+            "en": "The table is laid at every place. Every bowl has been polished. One person lives here."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชามที่สาม) แบบว่า... อร่อยจนลืมไปเลยว่าเรามาค้นห้องป้า",
+            "en": "(third bowl) It’s, like, so good I forgot we came to search the place."
+          },
+          "who": "roommate-jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "roommate-jay",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สารวัตรเป็นคนแรกเลยนะ ที่กดกริ่งห้องป้าตั้งแต่วันที่หนึ่ง ป้าก็นึกว่ากริ่งมันเสีย! (หัวเราะ)",
+            "en": "Do you know, Inspector, you’re the first to ring that bell since the 1st? I thought the thing was broken! (laughs)"
+          },
+          "who": "auntie-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอ้า กินสิ ป้าไม่ได้ว่านะ แต่ผู้ต้องหาอะไรผอมขนาดนี้",
+            "en": "Well, eat! I’m not criticising, but I’ve never seen such a thin suspect."
+          },
+          "who": "auntie-praew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอแจ้งความคุณตอนตีสี่ ตอนนี้เธอเลือกกุ้งตัวใหญ่สุดใส่ชามคุณ",
+          "en": "At four she reported you to the police. Now she is picking out the biggest prawn for your bowl."
+        },
+        "options": [
+          {
+            "id": "whisper",
+            "label": {
+              "th": "(กระซิบ) ป้า... กล่องบนสุดนั่น ป้าดูชื่อหรือยัง",
+              "en": "(whispering) Auntie... the box on top there. Did you read the label?"
+            },
+            "next": "heist",
+            "reply": {
+              "say": {
+                "th": "(หยุดตัก) ...ตายแล้ว ...ที่เดินแอ่นหลังนั่น ป้าเองเหรอ",
+                "en": "(the ladle stops) ...Oh, Lord. ...That behind. It’s MINE?"
+              },
+              "who": "auntie-praew",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["stack"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "distract",
+            "label": {
+              "th": "เจ ไปเล่าเรื่องย่อตอนแปดให้สารวัตรฟังหน่อย เอายาวๆ",
+              "en": "Jay, go and tell the Inspector the plot of episode eight. Take your time"
+            },
+            "next": "heist",
+            "reply": {
+              "say": {
+                "th": "แบบว่า... คือเรื่องมันเริ่มจากก๋วยเตี๋ยว... น่าจะนะ",
+                "en": "So, like... it all starts with noodles... probably."
+              },
+              "who": "roommate-jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["stack"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "six-places",
+            "label": {
+              "th": "ป้ารอใครเหรอ จัดโต๊ะไว้ขนาดนี้",
+              "en": "Who are you expecting, with a table like this?"
+            },
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "(จัดช้อนให้ตรง) ก็... จานมันมาเป็นชุดน่ะ จะวางใบเดียวก็กระไรอยู่",
+                "en": "(straightens a spoon) Well... they come as a set. It looks silly, putting out just the one."
+              },
+              "who": "auntie-praew",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "more-soup",
+            "label": {
+              "th": "ขออีกชาม เป็นผู้ต้องหามันเหนื่อย",
+              "en": "Another bowl, please. Being a suspect is hard work"
+            },
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "เอาไปสองเลย! สารวัตรด้วย! ไม่ต้องรีบกลับนะ!",
+                "en": "Have two! You too, Inspector! No need to rush off!"
+              },
+              "who": "auntie-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "chat": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "auntie-praew",
+          "believed": {
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "พูดเพราะแบบนี้ ป้าลบแคปให้รูปนึงก็ได้",
+                "en": "You do talk nicely. All right. I’ll delete one screenshot."
+              },
+              "who": "auntie-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 2
+            }
+          },
+          "doubted": {
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "ป้าไม่ได้ว่านะ... แต่ป้าไม่เชื่อ กินต่อเถอะ",
+                "en": "I’m not criticising... but I don’t believe you. Eat up."
+              },
+              "who": "auntie-praew",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "stack",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องข้างประตู",
+            "en": "Boxes by the door"
+          },
+          "x": 17,
+          "y": 91,
+          "size": 20,
+          "note": {
+            "th": "เรียงไว้อย่างดี ไม่เคยแกะสักใบ ใบบนสุดมีสติกเกอร์ \"ของรางวัลลูกบ้าน ห้ามเปิด\"",
+            "en": "Neatly stacked, not one of them ever opened. The top one has a sticker: “Residents’ raffle prize. Do not open”"
+          },
+          "act": "look"
+        },
+        {
+          "id": "guests",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดจดแขก",
+            "en": "Her visitors’ book"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"อังคาร: น้องส่งของ 5 นาที / ศุกร์: น้องส่งของ 7 นาที ฝนตก / วันที่ 1: ไม่มี / ไม่มี / ไม่มี / เช้านี้: สารวัตร!!!\"",
+            "en": "“Tues: the rider, 5 min. / Fri: the rider, 7 min., rain. / 1st: none. / None. / None. / This morning: INSPECTOR!!!”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "heist",
+      "name": {
+        "th": "ลิฟต์ตัวเดิม กล้องตัวเดิม",
+        "en": "Same lift, same camera"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "กล่องใบใหญ่ รองเท้าแตะหน้าแมว กล้องตัวเดิม ต่างกันอย่างเดียว คราวนี้เป็นคุณจริงๆ",
+            "en": "A large box. Cat slippers. The same camera. There is just one difference. This time it really is you."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["pull"],
+            "ms": 4400,
+            "card": {
+              "th": "05:58 น.",
+              "en": "05:58"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบว่า... เมื่อกี้เรายังบริสุทธิ์อยู่เลยเนอะ",
+            "en": "We were, like, innocent a minute ago."
+          },
+          "who": "roommate-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นสิบสอง ประตูเปิด สามคนกับแมวหกตัวมองกล่อง มองคุณ แล้วเอื้อมมือมากดปิดให้อย่างสุภาพ",
+            "en": "Twelve. The doors open. Three people and six cats look at the box, look at you, and politely reach in to press “close”."
+          },
+          "stage": {
+            "music": "playful",
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นแปด ประตูเปิด สารวัตรเข้มยืนอยู่",
+            "en": "Eight. The doors open. There stands Inspector Khem."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "shake",
+                "power": "soft"
+              }
+            ],
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...บ้านผมอยู่ชั้นนี้ ผมแวะมาเปลี่ยนรองเท้า",
+            "en": "...I live on this floor. I came to change my shoes."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            },
+            "moves": [
+              {
+                "who": "inspector-khem",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 8,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนก้มลงมอง แมวอีกสองตัว",
+            "en": "Everybody looks down. Two more cats."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pan"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สารวัตรมองกล่อง คุณมองเท้าสารวัตร ลิฟต์เงียบมาก เหลืออีกเจ็ดชั้น",
+          "en": "He looks at the box. You look at his feet. It is a very quiet lift, and there are seven floors to go."
+        },
+        "options": [
+          {
+            "id": "nice-shoes",
+            "label": {
+              "th": "น่ารักดีนะ สารวัตร",
+              "en": "They suit you, Inspector"
+            },
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "ป้าแกกดกริ่งมาให้ถึงห้อง... คุยสามสิบเอ็ดนาที ผมไม่มีเวลาปฏิเสธ",
+                "en": "She rang my bell to deliver them... Thirty-one minutes. I had no time to refuse."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dont-write",
+            "label": {
+              "th": "ป้าหยิบผิดใบ อย่าเพิ่งเขียนชื่อแกได้ไหม",
+              "en": "She took the wrong one. Could you not write her name down yet?"
+            },
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "(กดหยุดนาฬิกาจับเวลา เป็นครั้งแรกของคืนนี้)",
+                "en": "(stops his stopwatch, for the first time tonight)"
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "exercise",
+            "label": {
+              "th": "ออกกำลังกายเช้า กล่องเปล่า... เกือบเปล่า",
+              "en": "Morning exercise. It’s an empty box... nearly"
+            },
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "ท่าสควอตครับ แบบว่า... ท่ายกหม้อ",
+                "en": "Squats, sir. It’s, like... the fryer squat."
+              },
+              "who": "roommate-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "chat": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "inspector-khem",
+          "believed": {
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "ผมไม่เห็นกล่องอะไรครับ ผมเห็นแต่เวลา",
+                "en": "I see no box. I see only the time."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            }
+          },
+          "doubted": {
+            "next": "parcel",
+            "reply": {
+              "say": {
+                "th": "ภาพนี้ชัดกว่าเมื่อคืนเยอะครับ",
+                "en": "This footage will be far sharper than last night’s."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "parcel",
+      "name": {
+        "th": "กล่องที่ไม่มีใครมารับ",
+        "en": "The box nobody collected"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลือใบนี้ จ่าหน้าห้อง 1701 ของที่ป้าลงมาเอาจริงๆ เมื่อคืน",
+            "en": "That leaves this one. Addressed to 1701. What she really came down for last night."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กล่องใหญ่เท่าหม้อทอด ข้างในมีแต่กระดาษกันกระแทก กับของชิ้นเล็กเท่าฝ่ามือ",
+            "en": "A box as big as a fryer. Inside, wads and wads of paper, and one thing the size of a palm."
+          },
+          "stage": {
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กริ่งประตู",
+            "en": "A doorbell."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีโน้ตถึงร้านด้วย \"ขอแบบเสียงดังๆ นะจ๊ะ อันเก่าน่าจะเสีย ไม่ดังมาสามอาทิตย์แล้ว\"",
+            "en": "There’s a note to the shop. “A nice loud one, please, dear. I think mine is broken. It hasn’t rung for three weeks.”"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5000,
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แต่มันไม่ได้เสียอะ สารวัตรเพิ่งกดไปเอง",
+            "en": "...But it isn’t broken. You just rang it."
+          },
+          "who": "roommate-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าแคปแชตคุณส่งมาเป็นหลักฐานครับ \"{lie}\" ...ท้ายข้อความ เธอพิมพ์ว่า \"ดีจัง ยังมีคนตอบ\" แล้วลบออก",
+            "en": "She sent me your chat as evidence. \"{lie}\"... Below it she had typed \"how nice, somebody answers\", and deleted it."
+          },
+          "who": "inspector-khem",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มีกล้องอีกตัวครับ ชั้นสิบเจ็ด ผมยังไม่ได้เปิดดู เพราะไม่มีใครแจ้งว่าอะไรหาย",
+            "en": "...There is one more camera. Seventeen. I did not look at it, because nobody up there reported anything missing."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "corridor-cam"
+      }
+    },
+    {
+      "id": "corridor-cam",
+      "name": {
+        "th": "กล้องชั้นสิบเจ็ด",
+        "en": "The camera on seventeen"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสองสิบเก้า ภาพไม่มีเสียง เธอวางกล่องลง จัดโรลผมให้เข้าที่ แล้วกดกริ่งห้องตัวเอง",
+            "en": "Two nineteen. No sound. She sets the box down, straightens her curlers, and rings her own bell."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "dark",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5200,
+            "card": {
+              "th": "02:19 น.",
+              "en": "02:19"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนึ่งที สองที สามที แล้วเอียงหูฟัง",
+            "en": "Once. Twice. Three times. Then she tilts her head to listen."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันดังครับ ชั้นสิบหกได้ยินครบ",
+            "en": "It worked. Sixteen heard all three."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "right"
+              },
+              {
+                "who": "roommate-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอยังยืนอยู่หน้าประตูตัวเอง ห้านาทีเต็ม แล้วขยับปาก พูดอะไรสั้นๆ คำหนึ่ง",
+            "en": "She goes on standing there, in front of her own door, for five whole minutes. Then her lips move. Something short."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แกพูดว่าอะไรอะ",
+            "en": "What’s she saying?"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...\"มาแล้วจ้า\"",
+            "en": "...“Coming, dear.”"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 4600,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มือถือสั่นไม่หยุด \"ตกลงใครเอาไป\" 312 คนรอคำตอบ",
+          "en": "The phones will not stop buzzing. “So WHO took it?” 312 people are waiting."
+        },
+        "options": [
+          {
+            "id": "ring",
+            "label": {
+              "th": "ช่างกลุ่มก่อน ใครว่างขึ้นไปกดกริ่งบ้าง",
+              "en": "Never mind the chat. Who’s free to go and ring a bell?"
+            },
+            "next": "recruit",
+            "reply": {
+              "say": {
+                "th": "ผมว่างครับ ถึง... ประมาณแปดโมง",
+                "en": "I am free. Until... roughly eight."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "took-it",
+            "label": {
+              "th": "พิมพ์ไปว่าฉันหยิบผิดใบเอง เท้าในกล้องก็เท้าฉัน",
+              "en": "Tell them I took the wrong box. Those were my feet"
+            },
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "แบบว่า... แต่นายดูตอนสิบสองอยู่ไม่ใช่เหรอ ...เออ เรารู้ตั้งนานแล้ว",
+                "en": "But, like... weren’t you on episode twelve? ...Yeah. I’ve known all night."
+              },
+              "who": "roommate-jay",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cats",
+            "label": {
+              "th": "พิมพ์ว่า \"คนร้ายสวมรองเท้าหน้าแมว\" แค่นั้นพอ",
+              "en": "Write: “The culprit was wearing cat slippers.” That’s all"
+            },
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "เป็นความจริงทุกคำครับ",
+                "en": "Every word of it is true."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "tell",
+            "label": {
+              "th": "บอกไปตรงๆ ป้าแพรวหยิบผิด จบ",
+              "en": "Just tell them. Auntie Praew took it. Done"
+            },
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "ถูกต้องครับ (ไม่ได้ขยับ) ...ถูกต้อง",
+                "en": "That is correct. (does not move) ...Correct."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 3
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "inspector-khem",
+          "believed": {
+            "next": "recruit",
+            "reply": {
+              "say": {
+                "th": "ขึ้นลิฟต์ครับ กลุ่มรอได้ กริ่งรอมาสามอาทิตย์แล้ว",
+                "en": "To the lift. The chat can wait. That bell has been waiting for three weeks."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 2
+            }
+          },
+          "doubted": {
+            "next": "post",
+            "reply": {
+              "say": {
+                "th": "ผมต้องส่งรายงานหกโมงครึ่ง พิมพ์มาเถอะครับ",
+                "en": "My report is due at half past six. Type something."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": -3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "post",
+      "name": {
+        "th": "กำลังส่งข้อความ",
+        "en": "Sending"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณกดส่ง อ่านแล้ว 1... 40... 312",
+            "en": "You press send. Read by 1... by 40... by 312."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบว่า... ทุกคนขึ้นว่า \"กำลังพิมพ์\" พร้อมกันเลยอะ",
+            "en": "Like... it says all of them are typing. At once."
+          },
+          "who": "roommate-jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    },
+    {
+      "id": "recruit",
+      "name": {
+        "th": "บันไดหนีไฟ ประชุมด่วน",
+        "en": "An emergency meeting on the fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ปัญหาครับ เราต้องมีเหตุผลที่จะกดกริ่ง ผมเขียนไว้แล้วข้อหนึ่ง \"ตรวจกริ่งประจำปี\"",
+            "en": "We have a problem. One needs a reason to ring a bell. I have drafted one: “Annual Bell Inspection”."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "06:18 น.",
+              "en": "06:18"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินลงมาในผ้าห่ม) ผมคิดมาสามปี ได้มาข้อเดียวพี่ \"ลืมที่อุดหู\"",
+            "en": "(comes down in his blanket) I’ve worked on mine for three years. “I forgot my earplugs.”"
+          },
+          "who": "bew-16",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "bew-16",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลืมไว้ห้องแกเหรอ เคยเข้าไปเหรอ",
+            "en": "You left them at her place? Have you ever been in there?"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "roommate-jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ยังไม่ได้คิดถึงตรงนั้นพี่",
+            "en": "...I hadn’t got that far."
+          },
+          "who": "bew-16",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมโกหกไม่เป็นครับ ผมขอไปในนามความจริง... \"ข้าวต้มอร่อย\"",
+            "en": "I cannot lie. I shall go with the truth... “The soup was good.”"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนหันมาที่คุณ ผู้เชี่ยวชาญข้ออ้างที่สุดในตึก จะไปหาใครสักคนตอนหกโมงครึ่ง ต้องอ้างว่าอะไร",
+          "en": "They all turn to you, the building’s leading expert. What do you say when you turn up at somebody’s door at half past six for no reason?"
+        },
+        "options": [
+          {
+            "id": "ladle",
+            "label": {
+              "th": "เอาทัพพีมาคืน... ต้องไปขโมย เอ้ย ไปยืมมาก่อน",
+              "en": "We’re returning her ladle... Which we first have to, er, borrow"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(ล้วงกระเป๋า) แบบว่า... เราติดมือมาตั้งแต่ชามที่สามแล้วอะ",
+                "en": "(feels in his pocket) So, like... I’ve had it since the third bowl."
+              },
+              "who": "roommate-jay",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "chat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wrong-flat",
+            "label": {
+              "th": "กดผิดห้อง ทั้งห้าคน พร้อมกัน",
+              "en": "Wrong flat. All of us. At the same time"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "เป็นไปได้ทางสถิติครับ... หนึ่งในสี่ล้าน",
+                "en": "Statistically possible... One in four million."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "no-reason",
+            "label": {
+              "th": "ไม่ต้องมีหรอก แกไม่ถาม",
+              "en": "We don’t need one. She won’t ask"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(ยืนนิ่ง) ...สามปีของผม",
+                "en": "(stands very still) ...My three years."
+              },
+              "who": "bew-16",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "inspector-khem",
+          "believed": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(จด) ดีมาก... ผมขอใช้ข้อนี้วันอังคารหน้า",
+                "en": "(writes it down) Excellent... May I use that one next Tuesday?"
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "alibi": 1
+            }
+          },
+          "doubted": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "ฟังไม่ขึ้นเลยครับ... เหมาะมาก ไปกัน",
+                "en": "Utterly unconvincing... It is perfect. Come."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หน้าห้อง 1701",
+        "en": "Outside 1701"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังประตู มีเสียงรองเท้าแตะเดินมา แตะ แตะ แตะ แล้วหยุด เหมือนทุกคืน",
+            "en": "Behind the door, slippers. Pat, pat, pat. Then they stop. The way they do every night."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "inspector-khem",
+                "spot": "left"
+              },
+              {
+                "who": "bew-16",
+                "spot": "back-left"
+              }
+            ],
+            "card": {
+              "th": "06:30 น.",
+              "en": "06:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ ถือถุงขนม) สามทีครับ แกชอบสามที",
+            "en": "(out of breath, a bag of sweets in his hand) Three rings. She likes three."
+          },
+          "who": "rider",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            },
+            "moves": [
+              {
+                "who": "rider",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หกโมงสามสิบ ศูนย์ศูนย์... (มองนาฬิกาจับเวลา แล้วเก็บใส่กระเป๋า)",
+            "en": "Six thirty and zero seconds... (looks at the stopwatch, and puts it in his pocket)"
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ถ้าแกถามว่ามาทำไมอะ",
+            "en": "...What if she asks why we’re here?"
+          },
+          "who": "roommate-jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "roommate-jay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปุ่มกริ่งเล็กนิดเดียว ในมือคุณมีกริ่งอันใหม่ที่ไม่มีใครต้องใช้",
+          "en": "It is a very small button. In your hand is the new bell that nobody needs."
+        },
+        "options": [
+          {
+            "id": "three",
+            "label": {
+              "th": "กดสามที เว้นช่วงเท่ากัน",
+              "en": "Ring three times, evenly"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ยังไม่ครบสาม) มาแล้วจ้าาา!",
+                "en": "(before the third) COMING, dear!"
+              },
+              "who": "auntie-praew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "queue",
+            "label": {
+              "th": "ต่อแถว กดคนละที ให้สารวัตรจับเวลา",
+              "en": "Form a queue. One ring each. The Inspector keeps time"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คนละห้านาที ห้ามต่ำกว่าครับ",
+                "en": "Five minutes each. No less."
+              },
+              "who": "inspector-khem",
+              "pose": "neutral"
+            },
+            "change": {
+              "chat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "my-door",
+            "label": {
+              "th": "อันใหม่นี่ เอาไปติดห้องฉัน แล้วให้ป้ามาลองกด",
+              "en": "This new one goes on MY door. And she comes down to test it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เปลี่ยนเลย แบบว่า... เสียงเป็ดเราก็อายเขาอยู่",
+                "en": "Do it. I’ve, like, always been ashamed of the duck."
+              },
+              "who": "roommate-jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "alibi": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "inspector-khem",
+    "backdrop": "backdrop.cctv-room"
+  },
+  "endings": [
+    {
+      "id": "test-ring",
+      "title": {
+        "th": "แค่ลองดูว่ายังดังอยู่ไหม",
+        "en": "Just Checking It Still Works"
+      },
+      "text": {
+        "th": "กริ่งใหม่ติดอยู่หน้าห้อง 503 ทุกเช้าแปดโมง ดังสามที ป้าแพรวยืนอยู่หน้าประตูพร้อมปิ่นโต บอกว่าไม่ได้มาหาใคร แค่มาตรวจกริ่ง",
+        "en": "The new bell hangs outside 503. Every morning at eight it rings three times. There stands Auntie Praew with a stack of lunch tins. She has not come to see anybody. She is only testing the bell."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "กริ่งห้องนี้ไม่เสียนะ ป้าลองแล้ว... เดี๋ยวพรุ่งนี้มาลองใหม่",
+            "en": "Nothing wrong with this bell. I’ve tried it... I’ll try it again tomorrow."
+          },
+          "who": "auntie-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาแล้วจ้า",
+            "en": "Coming, dear."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["my-door"]
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    },
+    {
+      "id": "rota",
+      "title": {
+        "th": "ตารางกดกริ่งห้อง 1701",
+        "en": "The Bell Rota for 1701"
+      },
+      "text": {
+        "th": "กระดาษแผ่นหนึ่งโผล่ในลิฟต์ ลงชื่อกดกริ่ง ห้องละห้านาที เต็มถึงสิ้นปี อาทิตย์ต่อมาป้าแพรวติดป้ายหน้าประตูเป็นครั้งแรกในชีวิต: \"บ่ายสองถึงบ่ายสาม ป้านอน กดเบาๆ\"",
+        "en": "A sheet of paper appears in the lift: sign up to ring, five minutes a flat. It is full till New Year. A week later, for the first time in her life, she hangs up a sign: “Nap, 2 to 3. Ring softly.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าไม่ได้ว่านะ... แต่อังคารหน้าใครลงชื่อซ้อนกันสองห้อง",
+            "en": "I’m not criticising... but who has double-booked next Tuesday?"
+          },
+          "who": "auntie-praew",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "mood": "clear",
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["queue"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "five-minutes",
+      "title": {
+        "th": "มาแล้วจ้า",
+        "en": "Coming, Dear"
+      },
+      "text": {
+        "th": "เธอเปิดประตู เห็นคนห้าคนกับข้ออ้างห้าข้อ คนหนึ่งลืมที่อุดหู คนหนึ่งมาคืนทัพพี คนหนึ่งบอกว่ากดผิดห้อง เธอไม่ถามอะไรสักคำ แค่เดินไปหยิบแก้วเพิ่ม ในสมุดแขกหน้านั้นเขียนว่า \"ศุกร์: มากันหมดเลย กี่นาทีไม่ทันดู\"",
+        "en": "She opens the door on five people and five excuses. One has forgotten his earplugs, one is returning a ladle, one says wrong flat. She asks nothing. She just goes to fetch more glasses. In the visitors’ book, that page reads: “Friday: all of them. Did not notice how long.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(นาฬิกาจับเวลาอยู่ในกระเป๋า) ...ประมาณนี้แหละครับ",
+            "en": "(his stopwatch is in his pocket) ...Roughly like this."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "mood": "clear",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["three"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "your-own-bell",
+      "title": {
+        "th": "เท้าในกล้อง",
+        "en": "The Feet on the Camera"
+      },
+      "text": {
+        "th": "ทั้งกลุ่มแซวคุณอยู่สามวัน ป้าแพรวเงียบผิดปกติ เช้าวันที่สี่ กริ่งห้องคุณดังเป็นเสียงเป็ด เธอยืนถือกล้วยทอดจากหม้อทอดใบหนึ่ง ไม่กล้าสบตา",
+        "en": "The chat teases you for three days. Auntie Praew is strangely silent. On the fourth morning your bell quacks. She is standing there with bananas, fresh from a certain air fryer, and cannot quite look at you."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าไม่ได้ว่านะ... แต่แอ่นหลังแบบนั้นน่ะ ป้าส่องกระจกเจอทุกวัน",
+            "en": "I’m not criticising... but a behind like that? I see it in my mirror every day."
+          },
+          "who": "auntie-praew",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดินสวยออก",
+            "en": "It’s a lovely walk."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["took-it"]
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    },
+    {
+      "id": "forty-cats",
+      "title": {
+        "th": "ผู้ต้องสงสัยแปดสิบตัว",
+        "en": "Eighty Suspects, All Cats"
+      },
+      "text": {
+        "th": "สารวัตรเรียกชี้ตัวเท้าทั้งตึก แมวแปดสิบตัวยืนเรียงแถว ไม่มีตัวไหนให้การ สำนวนปิดด้วยบรรทัดเดียว \"ผู้ต้องสงสัยลำดับที่ 41: ข้าพเจ้าเอง\" หม้อทอดโผล่กลับมาที่ล็อบบี้ พร้อมกลิ่นข้าวต้ม",
+        "en": "He holds an identity parade of the building’s feet. Eighty cats stand in a row and none of them talks. The file ends on one line: “Suspect no. 41: myself.” The fryer turns up in the lobby again, smelling faintly of rice soup."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ขวาหัน... แมวตัวที่สิบเจ็ด อย่าหัวเราะ",
+            "en": "Right turn... Cat number seventeen, no laughing."
+          },
+          "who": "inspector-khem",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cats"]
+      },
+      "backdrop": "backdrop.condo-elevator-lobby"
+    },
+    {
+      "id": "left-the-group",
+      "title": {
+        "th": "แพรว 1701 ออกจากกลุ่ม",
+        "en": "Praew 1701 Has Left the Chat"
+      },
+      "text": {
+        "th": "คุณพ้นข้อหาทันที ไม่มีใครส่งสติกเกอร์ หม้อทอดกลับมาวางที่ล็อบบี้ เช็ดจนเงา สองทุ่มคืนนั้น บิวทักมาบอกว่า ชั้นบนไม่มีเสียงเดินมาที่ประตูแล้ว",
+        "en": "You are cleared at once. Nobody sends a sticker. The fryer is back in the lobby, polished. At eight that evening Bew writes to you. There were no footsteps to the door tonight."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้อง 1701 ไม่สั่งอะไรแล้วครับ... ศุกร์นี้ผมว่างห้านาที",
+            "en": "1701 has stopped ordering... I’ve got five minutes free this Friday."
+          },
+          "who": "rider",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "mood": "rain",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["tell"]
+      },
+      "backdrop": "backdrop.basement-parking"
+    },
+    {
+      "id": "episode-13",
+      "title": {
+        "th": "ตอนที่สิบสาม",
+        "en": "Episode Thirteen"
+      },
+      "text": {
+        "th": "อลิบายของคุณแม่นระดับวินาที มีท่อแอร์เป็นพยาน แต่เจไม่พูดกับคุณสามวัน คืนที่สี่เขานั่งลงข้างๆ แล้วสารภาพเสียงเบา",
+        "en": "Your alibi is good to the second, and an air duct will swear to it. Jay does not speak to you for three days. On the fourth night he sits down beside you and confesses, very quietly."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "แบบว่า... เราดูตอนสิบสามไปแล้วอะ ...ธีร์ไม่ตาย",
+            "en": "So, like... I’ve already seen thirteen. ...Thee’s alive."
+          },
+          "who": "roommate-jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ออกไปจากห้องฉัน",
+            "en": "...Get out of my room."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "alibi",
+            "min": 1
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "fire-stairs",
+      "title": {
+        "th": "บันไดหนีไฟ 17 ชั้น",
+        "en": "Seventeen Flights"
+      },
+      "text": {
+        "th": "คุณกลายเป็นสติกเกอร์ประจำกลุ่ม ชื่อ \"โจรเท้าแมว\" เลยเลิกใช้ลิฟต์ไปทั้งเดือน เดินขึ้นบันไดทุกคืน จนวันหนึ่งได้ยินเสียงรองเท้าแตะหยุดอยู่หลังประตูชั้นสิบเจ็ด ตอนสองทุ่มตรง",
+        "en": "You become the chat’s own sticker: “The Cat-Footed Thief”. You avoid the lift for a month and take the fire stairs every night, until one evening you hear a pair of slippers stop behind a door on seventeen. It is eight o’clock exactly."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณยืนอยู่ตรงนั้นสิบนาที นิ้วอยู่ห่างจากกริ่งแค่คืบเดียว",
+            "en": "You stand there for ten minutes, your finger a hand’s breadth from the bell."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.stairwell-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ลิฟต์",
+        "en": "lift"
+      },
+      {
+        "th": "กล้อง",
+        "en": "camera"
+      },
+      {
+        "th": "ซีรีส์",
+        "en": "series"
+      },
+      {
+        "th": "พัสดุ",
+        "en": "parcel"
+      },
+      {
+        "th": "รองเท้าแตะ",
+        "en": "slippers"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "หม้อทอด",
+        "en": "fryer"
+      },
+      {
+        "th": "จำไม่ได้",
+        "en": "forgot"
+      },
+      {
+        "th": "สาบาน",
+        "en": "swear"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "test-ring": {
+      "th": "ของที่ป้าสั่ง ไม่จำเป็นต้องอยู่ห้องป้า",
+      "en": "What she ordered does not have to stay at her place"
+    },
+    "rota": {
+      "th": "พัสดุที่ป้ารอจริงๆ ไม่ได้อยู่ในกล่อง",
+      "en": "The parcel she is really waiting for does not come in a box"
+    },
+    "five-minutes": {
+      "th": "กดกริ่ง โดยไม่ต้องมีเหตุผลดีๆ",
+      "en": "Ring the bell without a good reason"
+    },
+    "your-own-bell": {
+      "th": "ให้ทั้งตึกหัวเราะเท้าคุณแทน",
+      "en": "Let the whole building laugh at your feet instead"
+    },
+    "forty-cats": {
+      "th": "ความจริงที่กว้างพอจะใส่ได้ทั้งตึก",
+      "en": "A truth wide enough to fit the whole building"
+    },
+    "left-the-group": {
+      "th": "พูดความจริงให้ถูก แต่ผิดห้อง",
+      "en": "Tell the truth, in the wrong room"
+    },
+    "episode-13": {
+      "th": "ทำให้อลิบายแน่น แม้จะแลกด้วยเพื่อน",
+      "en": "Make the alibi airtight, whatever it does to a friendship"
+    },
+    "fire-stairs": {
+      "th": "ปล่อยให้คนอื่นเล่าเรื่องคืนนี้แทนคุณ",
+      "en": "Let somebody else tell the story of tonight"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-2am-store-ghost-customer",
+    "line": {
+      "th": "น้องส่งของเล่าว่ามีอีกคนที่ซื้อของเดิมทุกคืนตอนตีสอง ที่ร้านสะดวกซื้อหัวมุม แต่กล้องร้านไม่เคยถ่ายติดเลย",
+      "en": "The rider knows somebody else who buys the same thing every night at two, in the shop on the corner. The camera there has never once caught her"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "auntie-praew",
+      "ask": {
+        "th": "ป้าไม่ได้ว่านะ แต่เมื่อคืนไฟห้องหนูเปิดทั้งคืนเลย ทำอะไรอยู่จ๊ะ",
+        "en": "Not that I mind, but your light was on all night. Doing what, dear?"
+      },
+      "ideas": [
+        {
+          "th": "เฝ้าหม้อหุงข้าวคิดบัญชี",
+          "en": "watching the rice cooker do its accounts"
+        },
+        {
+          "th": "กลัวความมืดแทนต้นไม้",
+          "en": "the plant is afraid of the dark"
+        },
+        {
+          "th": "รอดูว่าไฟจะดับเองไหม",
+          "en": "waiting to see if it goes out by itself"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -1,0 +1,3541 @@
+{
+  "title": {
+    "th": "ห้องสมุดโซนเงียบ: เสียงที่สอง",
+    "en": "The Silent Zone: The Second Voice"
+  },
+  "tagline": {
+    "th": "ทั้งเรื่องนี้ห้ามพูดดัง",
+    "en": "Nobody in this story may raise their voice"
+  },
+  "synopsis": {
+    "th": "คุณมุดใต้โต๊ะแล้วร้อง \"โหยยย\" ครั้งเดียว เพื่อแย่งปลั๊กไฟตัวเดียวของห้องสมุด แต่ในคลิปมีเสียงร้องสองครั้ง",
+    "en": "You got under a table and howled, once, to win the only socket in the library. On the recording there are two howls."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "librarian-wipa",
+      "name": {
+        "th": "บรรณารักษ์วิภา",
+        "en": "Librarian Wipa"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "กระซิบทุกคำ แต่ทุกคำคม พกเครื่องวัดเสียง ปิดห้องสมุดเองทุกคืน ทีละดวง ทีละเก้าอี้",
+        "en": "Whispers every word, and every word cuts. Carries a sound meter. Closes the library herself each night, lamp by lamp, chair by chair"
+      },
+      "secret": {
+        "th": "มีหนังสือเล่มหนึ่งที่ยังไม่ได้คืน",
+        "en": "There is a book that she has not returned"
+      }
+    },
+    {
+      "id": "somjeed-cat",
+      "name": {
+        "th": "ท่านสมจีด",
+        "en": "Sir Somjeed"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "แมวประจำห้องสมุด รู้ทุกอย่าง แปลให้ฟังถ้ามีขนม",
+        "en": "The library cat. Knows everything. Will explain for a biscuit"
+      },
+      "secret": {
+        "th": "มีเพื่อนร่วมงานกะดึก",
+        "en": "Has a colleague on the night shift"
+      }
+    },
+    {
+      "id": "nan-ghostclub",
+      "name": {
+        "th": "แนน ชมรมล่าผี",
+        "en": "Nan of the Ghost Club"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "ไลฟ์ล่าผีมาสามปี ยังไม่เคยเจอสักตัว หัวเราะคิกในจังหวะที่ไม่ควรที่สุด",
+        "en": "Has hunted ghosts on camera for three years and never met one. Giggles at the worst possible moment"
+      },
+      "secret": {
+        "th": "กลัวว่าจะไม่มีอะไรอยู่ตรงนั้นจริงๆ",
+        "en": "Is afraid that there is really nothing there"
+      }
+    },
+    {
+      "id": "khru-praphat",
+      "name": {
+        "th": "ครูประภาส",
+        "en": "Khru Praphat"
+      },
+      "portrait": "cast.case.dorm-ghost.neutral",
+      "about": {
+        "th": "บรรณารักษ์รุ่นเก่า สุภาพ เจ้าระเบียบ นาฬิกาเดินช้าเสมอ",
+        "en": "A librarian of the old school. Courteous, exact, and always a little slow by his own watch"
+      },
+      "secret": {
+        "th": "ยังเลิกงานไม่ได้",
+        "en": "Cannot go home yet"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "วิภาไว้ใจ",
+        "en": "Wipa trusts you"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อฟังวิภาแทนที่จะหนี",
+        "en": "Rises when you listen to Wipha instead of running"
+      }
+    },
+    {
+      "id": "noise",
+      "label": {
+        "th": "เดซิเบล",
+        "en": "Decibels"
+      },
+      "start": 0,
+      "goal": 7,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อทำเสียงดังในที่ที่ห้ามดัง",
+        "en": "Rises when you are loud where nobody may be"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "outlet",
+      "name": {
+        "th": "โซนเงียบ",
+        "en": "The Silent Zone"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ทั้งห้องสมุดมีปลั๊กไฟตัวเดียว ตอนนี้มันเป็นของคุณ เพราะเมื่อชั่วโมงก่อน คุณมุดใต้โต๊ะแล้วร้องว่า \"โหยยย\"",
+            "en": "There is one socket in the whole library, and it is yours now, because an hour ago you got under the table and went “Ooooooh”."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5400,
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "ห้ามเกินสี่สิบเดซิเบล",
+              "en": "Forty decibels, at most"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนคะ... โต๊ะนี้แหละค่ะ โต๊ะที่มันร้อง คิกๆ",
+            "en": "Everybody... this is it. This is the table that howled. Tee-hee."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "giggle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้ป้าย) ชู่ว... คิกเมื่อกี้ สี่สิบเอ็ดเดซิเบลค่ะ",
+            "en": "(pointing at the sign) Shhh... That tee-hee was forty-one decibels."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูตั้งกล้องสามตัวเองค่ะ ขาตั้งใส่ถุงเท้าให้แล้วด้วย",
+            "en": "It’s only three cameras. I’ve even put socks on the tripods."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว (มองคุณ มองใต้โต๊ะ แล้วมองคุณอีกที)",
+            "en": "Miaow. (looks at you, looks under the table, looks at you again)"
+          },
+          "who": "somjeed-cat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อชั่วโมงก่อนมีเสียงโหยหวน ห้าสิบสองเดซิเบล... คุณนั่งอยู่ตรงนี้ ได้ยินอะไรไหมคะ",
+            "en": "An hour ago somebody howled. Fifty-two decibels... You were sitting right here. Did you hear anything?"
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "วิภาหันเครื่องวัดเสียงมาทางปากคุณ",
+          "en": "Wipa turns the sound meter towards your mouth."
+        },
+        "options": [
+          {
+            "id": "stomach",
+            "label": {
+              "th": "ท้องเราเอง ยังไม่ได้กินข้าวเที่ยง",
+              "en": "That was my stomach. I skipped lunch"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "ท้องคุณร้องเป็นทำนองเลยนะคะ",
+                "en": "Your stomach carries a tune, then."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "reserved",
+            "label": {
+              "th": "ได้ยิน มันบอกว่า \"โต๊ะนี้มีคนจองแล้ว\"",
+              "en": "I did. It said: “This table is taken”"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "ผีจองโต๊ะ! ทุกคนคะ ผีมีมารยาทกว่าคณะเราอีก!",
+                "en": "A ghost that books tables! Everybody, it has better manners than my whole faculty!"
+              },
+              "who": "nan-ghostclub",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "noise": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bribe-cat",
+            "label": {
+              "th": "(ยื่นขนมแมวให้พยานปากเอก)",
+              "en": "(offer the star witness a biscuit)"
+            },
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (นั่งทับหลักฐาน แล้วหลับตา)",
+                "en": "Miaow. (sits down on the evidence, and closes his eyes)"
+              },
+              "who": "somjeed-cat",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "librarian-wipa",
+          "believed": {
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "...ก็ได้ค่ะ ดิฉันจดว่า \"ลม\" ลมที่ชาร์จมือถืออยู่",
+                "en": "...Very well. I shall put down “wind”. Wind, charging its phone."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "clip",
+            "reply": {
+              "say": {
+                "th": "คุณกระซิบสี่สิบเก้าเดซิเบลค่ะ คนไม่ผิดกระซิบเบากว่านี้",
+                "en": "You whisper at forty-nine. Innocent people are quieter."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "กระดาษที่หนุนปลั๊ก",
+            "en": "The paper that props up the plug"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ปลั๊กมันหลวม คุณเลยพับกระดาษเก่าจากลิ้นชักโต๊ะมาหนุน คลี่ดูเป็นใบทวงหนังสือ \"กำหนดส่ง 14 มี.ค. 2530\"",
+            "en": "The socket is loose, so you folded some old paper from the drawer to hold the plug in. It is a library slip. “DUE 14 MAR 1987.”"
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "clip",
+      "name": {
+        "th": "กล้องตัวที่สาม",
+        "en": "Camera three"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "มาดูค่ะ กล้องตัวที่สาม ติดไว้ใต้เก้าอี้... นี่ค่ะ \"โหยยย\"",
+            "en": "Look at this. Camera three, under the chair... There. “Ooooooh.”"
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในคลิปเงียบไปสามวินาที แล้วมีเสียงร้องอีกครั้ง ต่ำกว่า ยาวกว่า และตรงคีย์ ...คุณร้องแค่ครั้งเดียว",
+            "en": "On the recording there are three seconds of silence, and then another howl: lower, longer, and in tune. ...You only howled once."
+          },
+          "stage": {
+            "music": "mystery",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีสองตัวค่ะ! ตัวที่สองร้องสวยมาก ส่วนตัวแรก... ตัวแรกนี่ไม่ไหวเลย",
+            "en": "There are TWO of them! The second one’s lovely. The first one, though... The first one’s hopeless."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตัวแรกมันไม่ดีตรงไหน",
+            "en": "...What’s wrong with the first one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันหยุดหายใจกลางคำค่ะ",
+            "en": "It stopped for breath."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านสมจีดกระโดดขึ้นเก้าอี้ว่างตัวหนึ่ง เงยหน้า หลับตา ยื่นคาง เหมือนมีใครเกาให้",
+            "en": "Sir Somjeed jumps on to an empty chair, lifts his head, shuts his eyes and holds out his chin, as if somebody were scratching it."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "right"
+              },
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกหนึ่งชั่วโมงห้องสมุดจะปิด เครื่องวัดเสียงของวิภาเดินผ่านหัวมุมชั้นไป",
+          "en": "The library closes in an hour. Wipa’s sound meter goes past the end of the shelves."
+        },
+        "options": [
+          {
+            "id": "go-pa",
+            "label": {
+              "th": "เสียงที่สองออกมาจากลำโพง ไปดูห้องกระจายเสียงกัน",
+              "en": "The second one came out of a loudspeaker. Let’s see the announcer’s room"
+            },
+            "next": "pa",
+            "reply": {
+              "say": {
+                "th": "ไปค่ะ! (เดินย่อง) ...รองเท้าหนูร้องเอี๊ยด ทุกคนทนเอาหน่อยนะคะ",
+                "en": "Let’s! (tiptoes) ...My shoes squeak. Bear with me, everybody."
+              },
+              "who": "nan-ghostclub",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-rounds",
+            "label": {
+              "th": "ไปช่วยบรรณารักษ์เก็บเก้าอี้ คนไม่ผิดเขาช่วยงาน",
+              "en": "I’ll help her put the chairs away. That’s what innocent people do"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (คนไม่ผิดไม่พูดประโยคนั้น)",
+                "en": "Miaow. (innocent people do not say that)"
+              },
+              "who": "somjeed-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "own-up-nan",
+            "label": {
+              "th": "แนน ตัวแรกน่ะเราเอง",
+              "en": "Nan. The first one was me"
+            },
+            "next": "rounds",
+            "reply": {
+              "say": {
+                "th": "อย่าถ่อมตัวค่ะ คนจริงๆ ร้องแย่ขนาดนั้นไม่ได้หรอก",
+                "en": "Oh, don’t be modest. No living person could be that bad."
+              },
+              "who": "nan-ghostclub",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pa",
+      "name": {
+        "th": "ห้องกระจายเสียง",
+        "en": "The announcer’s room"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝุ่นหนาเท่าพจนานุกรม สายลำโพงถูกตัดทิ้งไว้นานแล้ว ปลายสายห้อยอยู่เฉยๆ ไม่ได้ต่อกับอะไรเลย",
+            "en": "The dust is as thick as a dictionary. The loudspeaker cable was cut long ago. The end of it hangs in the air, connected to nothing at all."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "ms": 5400,
+            "card": {
+              "th": "18:20 น.",
+              "en": "18:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลำโพงไม่มีสายแต่ร้องได้... หนูอยากได้รุ่นนี้ค่ะ",
+            "en": "A speaker with no wire that still makes a noise... I want one of those."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟแดงบนไมค์ติดขึ้นเอง ค้างอยู่ครู่หนึ่ง แล้วดับไป เหมือนคนที่เปลี่ยนใจไม่พูด",
+            "en": "The red light on the microphone comes on by itself, stays for a moment, and goes out again, like somebody who has thought better of speaking."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อกี้แกกดเหรอ",
+            "en": "Did you press that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กดไม่ถึงค่ะ แขนหนูสั้น",
+            "en": "Can’t reach. I’ve got short arms."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์เก่ายังอุ่นอยู่ เหมือนเพิ่งมีคนวางมือ",
+          "en": "The old microphone is warm, as if somebody had only just let go of it."
+        },
+        "options": [
+          {
+            "id": "say-hello",
+            "label": {
+              "th": "(พูดใส่ไมค์) สวัสดี มีใครอยู่ไหม",
+              "en": "(into the microphone) Hello? Is anybody there?"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "ลำโพงทุกตัวในตึกกระแอมหนึ่งที อย่างสุภาพ",
+                "en": "Every loudspeaker in the building clears its throat, politely."
+              }
+            },
+            "change": {
+              "noise": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "squeak",
+            "label": {
+              "th": "ถ้าผีมีจริง ขอให้ถอดรองเท้าแนนที",
+              "en": "If there’s a ghost here, please take off Nan’s shoes"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "(ก้มมองเท้า) ...ใครแก้เชือกรองเท้าหนูคะ",
+                "en": "(looks down) ...Who’s untied my laces?"
+              },
+              "who": "nan-ghostclub",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "noise": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dust-mic",
+            "label": {
+              "th": "(เช็ดฝุ่นที่ไมค์ให้ แล้วดันเก้าอี้เข้าที่)",
+              "en": "(wipe the dust off the microphone, and push the chair in)"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "ไฟแดงกะพริบหนึ่งครั้ง เหมือนพยักหน้า",
+                "en": "The red light blinks once, like a nod."
+              }
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tape",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "เทปม้วนที่เขียนว่า \"ปิด\"",
+            "en": "A tape marked “Closing”"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "เสียงชายแก่ สุภาพมาก \"ห้องสมุดจะปิดในอีกสิบห้านาที... ใครยังอ่านไม่จบ อ่านต่อได้นะครับ ครูรอ\"",
+            "en": "An old man’s voice, very courteous: “The library will close in fifteen minutes... If you haven’t finished your book, do go on. I’ll wait.”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "rounds",
+      "name": {
+        "th": "ปิดทีละดวง",
+        "en": "Lamp by lamp"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "วิภาปิดห้องสมุดด้วยมือ ทีละดวง ทีละเก้าอี้ เธอดันเก้าอี้ทุกตัวเข้าที่ ยกเว้นตัวที่แมวนอน",
+            "en": "Wipa closes the library by hand, lamp by lamp, chair by chair. She pushes every one of them in, except the one with the cat on it."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 5000,
+            "card": {
+              "th": "18:20 น.",
+              "en": "18:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โคมดวงนี้ปิดไม่ลงค่ะ เสียมานานแล้ว",
+            "en": "This lamp won’t switch off. It’s been like that for years."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "centre"
+              },
+              {
+                "who": "somjeed-cat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เรียกช่างเหรอ",
+            "en": "Can’t somebody mend it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มากันสี่คนแล้วค่ะ คนสุดท้ายบอกว่า... มันไม่ได้เสียบปลั๊ก",
+            "en": "Four people have tried. The last of them told me that... it isn’t plugged in."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ประตูบานในสุด เธอหยุด มองกลับไปที่ห้องว่างๆ แล้วพูดเบากว่าทุกคำที่ผ่านมา",
+            "en": "At the last door she stops, looks back into the empty room, and says something more softly than anything she has said today."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ปิดแล้วนะคะ",
+            "en": "...We’re closed now."
+          },
+          "who": "librarian-wipa",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอหันมาเห็นว่าคุณยังยืนอยู่",
+          "en": "She turns, and sees that you are still there."
+        },
+        "options": [
+          {
+            "id": "to-whom",
+            "label": {
+              "th": "พูดกับใครเหรอ",
+              "en": "Who were you talking to?"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "กับบานพับค่ะ มันขี้หนาว",
+                "en": "The hinges. They feel the cold."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-chair",
+            "label": {
+              "th": "เก้าอี้ตัวนั้น ไม่ดันเข้าเหรอ",
+              "en": "You left that chair out"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (นั่งแข็ง หลบตา ไม่ขอให้การ)",
+                "en": "Miaow. (sits very still, avoids your eye, and declines to comment)"
+              },
+              "who": "somjeed-cat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "waited-too",
+            "label": {
+              "th": "เราก็เคยนั่งรอใครสักคน จนร้านเขาปิดเหมือนกัน",
+              "en": "I once waited for somebody till the shop closed, too"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "...ห้องสมุดไม่ได้รอใครค่ะ ห้องสมุดแค่ยังไม่ปิด",
+                "en": "...A library doesn’t wait for people. It is simply not closed yet."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lamp-cord",
+          "asset": "prop.lantern",
+          "name": {
+            "th": "โคมที่ปิดไม่ลง",
+            "en": "The lamp that will not go out"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "แตะดู อุ่นเหมือนถ้วยชาที่มีคนเพิ่งวาง สายไฟม้วนเก็บไว้เรียบร้อยใต้โต๊ะ รัดด้วยหนังยาง",
+            "en": "It is warm to the touch, like a cup that somebody has just put down. Its cord is rolled up under the table with a rubber band round it."
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "notice",
+      "name": {
+        "th": "ประกาศ",
+        "en": "The notice"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "วิภาติดกระดาษแผ่นหนึ่งที่เสา ใช้หมุดสี่ตัว กดทีละตัวจนไม่มีเสียง",
+            "en": "Wipa puts up a notice on the pillar, with four pins, and presses in each of them until it makes no sound."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4600,
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "18:50 น.",
+              "en": "18:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่พรุ่งนี้ โซนเงียบจะรื้อค่ะ ทำเป็นที่นั่งทำงาน มีปลั๊กไฟร้อยยี่สิบตัว",
+            "en": "The Silent Zone comes out tomorrow. It’s going to be a workspace. With a hundred and twenty sockets."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "who": "nan-ghostclub",
+          "say": {
+            "th": "ก่อนเข้าประตูยังกระซิบบอกว่า \"{lie}\" แต่ตอนนี้เสียงที่สองกำลังเรียกชื่ออยู่ข้างหลังแล้ว!",
+            "en": "At the door you whispered \"{lie}\", and now a second voice is answering right behind us!"
+          },
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รื้อทำไมล่ะคะ คนมาเยอะขึ้นตั้งเยอะ!",
+            "en": "But why? There’s never been so many people!"
+          },
+          "who": "nan-ghostclub",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาถ่ายรูปโต๊ะที่มีเสียงค่ะ สองอาทิตย์นี้ไม่มีใครเปิดหนังสือเลยสักเล่ม... เขาเลยบอกว่า ไหนๆ ก็ไม่มีคนอ่าน",
+            "en": "They come to photograph the table that howls. Not one book has been opened in two weeks... So the office said: well, if nobody’s reading."
+          },
+          "who": "librarian-wipa",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะตัวนี้ขึ้นรถขยะเจ็ดโมงเช้าค่ะ",
+            "en": "This table goes on the lorry at seven tomorrow morning."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โคมบนโต๊ะกะพริบหนึ่งครั้ง เหมือนคนกลืนน้ำลาย",
+            "en": "The lamp on the table flickers once, like somebody swallowing."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมุดตัวสุดท้ายยังอยู่ในมือเธอ",
+          "en": "She has one pin left in her hand."
+        },
+        "options": [
+          {
+            "id": "it-was-me",
+            "label": {
+              "th": "เสียงนั่นเราทำเอง เราแค่อยากชาร์จมือถือ",
+              "en": "That noise was me. I only wanted to charge my phone"
+            },
+            "next": "dark",
+            "reply": {
+              "say": {
+                "th": "(มองปลั๊กอยู่นาน) ...ค่ะ เสียงแรก แล้วเสียงที่สองล่ะคะ",
+                "en": "(looks at the socket for a long time) ...Yes. The first one was. And the second?"
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "till-close",
+            "label": {
+              "th": "งั้นคืนนี้ขอนั่งจนปิดนะ โต๊ะจะได้ไม่เหงา",
+              "en": "Let me sit here till you close, then. To keep it company"
+            },
+            "next": "dark",
+            "reply": {
+              "say": {
+                "th": "...นั่งได้ค่ะ หนังสือหนึ่งเล่มต่อหนึ่งคน ระเบียบ",
+                "en": "...You may. One person, one book. That’s the rule."
+              },
+              "who": "librarian-wipa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sockets",
+            "label": {
+              "th": "ร้อยยี่สิบตัวเลยเหรอ... (รีบเก็บสีหน้า)",
+              "en": "A hundred and TWENTY?... (rearrange your face)"
+            },
+            "next": "dark",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (น่าละอาย)",
+                "en": "Miaow. (for shame)"
+              },
+              "who": "somjeed-cat",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": -1,
+              "noise": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "librarian-wipa",
+          "believed": {
+            "next": "dark",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ... ไม่มีใครพูดกับโต๊ะตัวนี้ดีๆ มานานแล้ว",
+                "en": "Thank you... It’s a long time since anybody was nice about this table."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "dark",
+            "reply": {
+              "say": {
+                "th": "(ปักหมุดตัวสุดท้าย) ห้องสมุดปิดหกโมงห้าสิบห้าค่ะ",
+                "en": "(pushes in the last pin) The library closes at six fifty-five."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dark",
+      "name": {
+        "th": "หลังปิด",
+        "en": "After closing"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟดับ ประตูล็อก วิภากลับไปแล้ว ในตึกเหลือคุณ แนน แมวหนึ่งตัว กับเสียงฝีเท้าที่ไม่ใช่ของใครเลย",
+            "en": "Lights out. Doors locked. Wipa has gone. That leaves you, Nan, one cat, and some footsteps that belong to none of you."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft",
+                "at": 0.55
+              }
+            ],
+            "ms": 5800,
+            "card": {
+              "th": "20:00 น.",
+              "en": "20:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อกี้กี่เดซิเบลคะ",
+            "en": "How many decibels was that?"
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดูเครื่องวัด) ศูนย์",
+            "en": "(looks at the meter) None."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนูได้ยินชัดเลยนะคะ",
+            "en": "...But I heard it."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โหยยย... เสียงต่ำ ยาว ตรงคีย์ แล้วตามด้วยเสียงกระแอม เหมือนคนรอให้มีใครถามว่าเป็นอะไร",
+            "en": "Ooooooh... Low, long, and in tune. Then a small cough, as if somebody were waiting to be asked what was the matter."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["sway"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนคะ แมวเดินเข้าไปหาเลยค่ะ หางชี้ด้วย... แมวดีใจค่ะ",
+            "en": "Everybody, the cat’s going straight to it. Tail up... He’s PLEASED."
+          },
+          "who": "nan-ghostclub",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "surprised"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สุดทางเดิน มีแสงสีฟ้าจางๆ ลอดใต้ประตูห้องหนังสือเก่า",
+          "en": "At the end of the corridor a pale blue light shows under the door of the old reading room."
+        },
+        "options": [
+          {
+            "id": "howl-back",
+            "label": {
+              "th": "(โหยกลับไป ให้สุดเสียงเท่าที่กระซิบไหว)",
+              "en": "(howl back, as loudly as one can in a whisper)"
+            },
+            "next": "meet",
+            "reply": {
+              "say": {
+                "th": "ปลายทางเดินเงียบไป แล้วมีเสียงถอนหายใจ แบบครูที่เพิ่งตรวจการบ้าน",
+                "en": "There is a silence. Then a sigh, like that of a teacher marking homework."
+              }
+            },
+            "change": {
+              "noise": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "follow-tail",
+            "label": {
+              "th": "ตามหางไป ท่านสมจีดไม่เคยเลือกคนผิด",
+              "en": "Follow the tail. He’s never been wrong about people"
+            },
+            "next": "meet",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (เคย ก็คุณไง)",
+                "en": "Miaow. (once. You.)"
+              },
+              "who": "somjeed-cat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-sock",
+            "label": {
+              "th": "แนน ขอยืมถุงเท้าขาตั้งกล้องข้างนึง รองเท้าเราดัง",
+              "en": "Nan, lend me one of the tripod’s socks. My shoes are loud"
+            },
+            "next": "meet",
+            "reply": {
+              "say": {
+                "th": "เอาไปทั้งคู่เลยค่ะ หนูจะถือกล้องเอง ถ้าตายหนูขอตายแบบภาพชัด",
+                "en": "Take the pair. I’ll hold the camera. If I die I want to be in focus."
+              },
+              "who": "nan-ghostclub",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "meet",
+      "name": {
+        "th": "ห้องหนังสือเก่า",
+        "en": "The old reading room"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอประทานโทษครับ เมื่อบ่ายนี้... ใครร้อง",
+            "en": "I beg your pardon. This afternoon... which of you was that?"
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "back"
+              },
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "khru-praphat",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 70
+                  },
+                  {
+                    "at": 0.7,
+                    "x": 0,
+                    "y": 0,
+                    "size": 84
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังแนนมีชายแก่ผูกเนกไท ถือแฟ้ม เรืองแสงสีฟ้าอ่อนๆ แนนหันกล้องไปทุกทาง ยกเว้นทางนั้น",
+            "en": "Behind Nan stands an old man in a tie, holding a clipboard and glowing a pale blue. Nan points her camera everywhere but there."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "ว่างเปล่าค่ะทุกคน ไม่มีอะไรเลย... น่ากลัวมาก",
+            "en": "Empty, everybody. Nothing here at all... It’s terrifying."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพี้ยนไปครึ่งเสียง แล้วก็หยุดหายใจกลางคำ... สมัยครู เขาซ้อมกันก่อนนะครับ",
+            "en": "Half a tone flat, and you stopped for breath... In my day one rehearsed."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...วันนั้นเราเป็นหวัด",
+            "en": "...I had a cold."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นหวัดเหรอคะ หนูมียาดม",
+            "en": "You’ve got a cold? I’ve an inhaler somewhere."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วบอกคุณผู้หญิงคนนั้นด้วยครับ รองเท้าเธอห้าสิบเดซิเบล",
+            "en": "And do tell the young lady: those shoes are fifty decibels."
+          },
+          "who": "khru-praphat",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชายแก่จ่อดินสอที่แฟ้ม รอคำตอบคุณ แนนก็รอเหมือนกัน เธอนึกว่าคุณคุยกับเธอ",
+          "en": "The old man’s pencil is over his clipboard: he wants an answer. So does Nan, who thinks that you are talking to her."
+        },
+        "options": [
+          {
+            "id": "late-shift",
+            "label": {
+              "th": "ทำงานดึกจังนะ",
+              "en": "You’re working late"
+            },
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "เปล่าครับ ครูแค่ยังไม่ได้เลิกงาน",
+                "en": "Not at all. I simply haven’t finished."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "practise",
+            "label": {
+              "th": "คราวหน้าจะซ้อมมา",
+              "en": "I’ll practise before the next one"
+            },
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "(จด) \"ผู้มาใช้บริการสำนึก\" ...ขอบคุณครับ",
+                "en": "(writes) “Reader repentant.” ...Thank you."
+              },
+              "who": "khru-praphat",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dont-turn",
+            "label": {
+              "th": "แนน อย่าหันไปทางซ้ายนะ",
+              "en": "Nan, whatever you do, don’t look left"
+            },
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "(หันซ้าย) ...ไม่เห็นมีใครเลยค่ะ",
+                "en": "(looks left, straight at an old man who is waving to her) ...There’s nobody there."
+              },
+              "who": "nan-ghostclub",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "khru-praphat",
+          "believed": {
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "พูดเพราะครับ เบาด้วย... ไม่ค่อยเจอแล้ว",
+                "en": "Well said. And quietly... One doesn’t meet with that much now."
+              },
+              "who": "khru-praphat",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "สี่สิบแปดเดซิเบลครับ พูดใหม่ ไม่ต้องรีบ ครูมีเวลา",
+                "en": "Forty-eight decibels. Once more. Take your time. I have plenty."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": {
+        "th": "รายการปิดห้องสมุด",
+        "en": "The closing list"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไล่ดินสอ) หน้าต่าง ปิด โคม ปิด แมว หนึ่ง... หนังสือ ขาดหนึ่งเล่ม",
+            "en": "(running down his list) Windows, shut. Lamps, out. Cats, one... Books: one missing."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "centre"
+              },
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าหนังสือกลับไม่ครบ ครูก็ปิดห้องสมุดไม่ได้ครับ ระเบียบ",
+            "en": "If the books aren’t all back, I cannot close. That is the rule."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลยกำหนดมานานหรือยัง",
+            "en": "Is it long overdue?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกแฟ้ม พลิกอีก พลิกอีก) ...นิดหน่อยครับ",
+            "en": "(turns a page, and another, and another) ...A little."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณคลี่กระดาษที่ใช้หนุนปลั๊ก กำหนดส่ง 14 มีนาคม 2530",
+            "en": "You unfold the paper that held the plug. DUE 14 MARCH 1987."
+          },
+          "stage": {
+            "show": "prop.receipt",
+            "shots": ["closer"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "(เห็นแค่กระดาษ) ปรับวันละบาท... หมื่นสี่พันกว่าบาทค่ะ!",
+            "en": "(she can see the paper) A baht a day... That’s over fourteen thousand baht!"
+          },
+          "who": "nan-ghostclub",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่คิดค่าปรับครับ เด็กเขาอ่านช้า ไม่เป็นไร",
+            "en": "There’s no fine. Some children read slowly. It’s quite all right."
+          },
+          "who": "khru-praphat",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [],
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเปิดแฟ้มให้คุณดู หน้ากระดาษทุกหน้าเป็นรายการเดียวกัน ขาดหนึ่งเล่ม ทุกคืน",
+          "en": "He holds out the clipboard. Every page is the same list. One missing. Every night."
+        },
+        "options": [
+          {
+            "id": "see-shelf",
+            "label": {
+              "th": "ไปดูที่ชั้น ว่าเล่มไหนที่หายไป",
+              "en": "Let’s see the shelf. Which book is it?"
+            },
+            "next": "stacks",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (เดินนำ เหมือนไปมาแล้วหลายรอบ)",
+                "en": "Miaow. (leads the way, as if he had been there often)"
+              },
+              "who": "somjeed-cat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "see-card",
+            "label": {
+              "th": "ไปดูบัตรยืม ว่าเด็กคนนั้นคือใคร",
+              "en": "Let’s see the card. Who was the child?"
+            },
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "ทางนี้ครับ ระวังขั้นที่สาม มันจะร้อง",
+                "en": "This way. Mind the third step: it squeaks."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tomorrow",
+            "label": {
+              "th": "พรุ่งนี้เจ็ดโมงเขาจะรื้อโต๊ะแล้วนะ",
+              "en": "They’re taking the table out at seven tomorrow"
+            },
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "...งั้นครูคงต้องปิดให้ได้ คืนนี้ (เหน็บดินสอไว้หลังหู)",
+                "en": "...Then I shall have to close tonight. (puts the pencil behind his ear)"
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stacks",
+      "name": {
+        "th": "ช่องว่างหนึ่งช่อง",
+        "en": "One gap"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเก็บหนังสือชั้นล่าง ฝุ่นหนาทุกชั้น มีช่องว่างอยู่ช่องเดียว กว้างเท่าหนังสือหนึ่งเล่ม และช่องนั้นสะอาดเอี่ยม",
+            "en": "The stacks, downstairs. There is dust on every shelf. There is one gap, as wide as one book, and in that gap there is no dust at all."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["pan"],
+            "ms": 5800,
+            "card": {
+              "th": "20:40 น.",
+              "en": "20:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝุ่นไม่กล้าลงช่องนี้ค่ะทุกคน! ...หรือไม่ก็มีคนเช็ด",
+            "en": "Everybody, the dust is AFRAID of it! ...Or else somebody wipes it."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครจะมาเช็ดช่องว่างๆ",
+            "en": "Who’d dust a gap?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว (ดมชั้น แล้วทำหน้าเหมือนเจอคนรู้จัก)",
+            "en": "Miaow. (sniffs the shelf, and looks as if he has met somebody he knows)"
+          },
+          "who": "somjeed-cat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านป้าย) \"เด็กหญิงกับดาวหลงทาง\" ...หนังสือเด็กเหรอคะ ในมหาลัยเนี่ยนะ",
+            "en": "(reads the label) “The Girl and the Lost Star”... A children’s book? At a university?"
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แสงไฟฉายของแนนส่องทะลุช่องว่าง ไปเจอผนัง",
+          "en": "Nan’s torch shines through the gap and on to the wall."
+        },
+        "options": [
+          {
+            "id": "someone-waits",
+            "label": {
+              "th": "มีคนรอเล่มนี้อยู่สองคน คนหนึ่งยังต้องใช้ผ้าเช็ด",
+              "en": "Two people are waiting for this book. One of them still needs a duster"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "...ทุกคนคะ เพื่อนร่วมทีมหนูฉลาดมากค่ะ น่ากลัวกว่าผีอีก",
+                "en": "...Everybody, my colleague is very clever. It’s scarier than the ghost."
+              },
+              "who": "nan-ghostclub",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "stuff-it",
+            "label": {
+              "th": "ยัดพจนานุกรมใส่แทน เขาจะรู้ไหม",
+              "en": "Would he notice if we put a dictionary in?"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (ปัดพจนานุกรมร่วง ห้าสิบห้าเดซิเบล)",
+                "en": "Miaow. (knocks the dictionary off the shelf: fifty-five decibels)"
+              },
+              "who": "somjeed-cat",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "noise": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "measure-gap",
+            "label": {
+              "th": "(เอามือวัดช่อง) บางนิดเดียวเอง",
+              "en": "(measure it with your hand) It’s such a thin one"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "เล่มแค่นี้ เฝ้ากันมาขนาดนี้",
+                "en": "So small a book. And so much waiting."
+              },
+              "who": "nan-ghostclub",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "duster",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ผ้าเช็ดฝุ่น",
+            "en": "A duster"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ดมดู กลิ่นน้ำยามะนาว ยังชื้น เพิ่งใช้วันนี้ มุมผ้าปักเลขบัตรพนักงาน 0012",
+            "en": "It smells of lemon polish and is still damp: it was used today. A staff number is stitched in one corner. 0012."
+          },
+          "flat": true,
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "name": {
+        "th": "ตู้บัตรยืม ใต้หลังคา",
+        "en": "The card index, under the roof"
+      },
+      "backdrop": "backdrop.attic",
+      "lines": [
+        {
+          "say": {
+            "th": "ตู้บัตรยืมมีสองพันลิ้นชัก ครูประภาสเปิดลิ้นชักเดียว และเปิดถูกตั้งแต่ครั้งแรก เหมือนเปิดอยู่ทุกคืน",
+            "en": "There are two thousand little drawers. Khru Praphat opens one of them. It is the right one, as if he opened it every night."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 5400,
+            "card": {
+              "th": "20:40 น.",
+              "en": "20:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนนี้ครับ คนสุดท้ายของทุกวัน",
+            "en": "This one. The last to leave, every day."
+          },
+          "who": "khru-praphat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชื่อบนบัตรเขียนด้วยสีเทียน เลือนจนอ่านไม่ออก ช่อง \"อาชีพ\" เขียนว่า \"รอแม่\"",
+            "en": "The name on the card is in crayon, too faint to read. Under “Occupation” it says: “waiting for Mum”."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่เขาถูพื้นตึกนี้ครับ เลิกสองทุ่ม ห้องสมุดก็เลยต้องปิดสองทุ่มห้านาที",
+            "en": "Her mother mopped this building until eight. So the library had to close at five past."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในป้ายบอกว่าปิดหกโมง",
+            "en": "The sign says six."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาฬิกาครูเดินช้าครับ... ช้าอยู่สองปี",
+            "en": "My watch was slow... It was slow for two years."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังถือบัตรใบนั้นไว้ ด้วยสองมือ",
+          "en": "He is still holding the card, in both hands."
+        },
+        "options": [
+          {
+            "id": "where-gone",
+            "label": {
+              "th": "แล้วเด็กคนนั้นหายไปไหน",
+              "en": "What became of her?"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "ย้ายบ้านครับ กลางคืน... วันถัดมาเก้าอี้ก็ว่าง ครูเลยไม่ได้ดันเข้า",
+                "en": "They moved away. In the night... Next day the chair was empty. I didn’t push it in."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "same-job",
+            "label": {
+              "th": "อาชีพนี้เราก็เคยทำ",
+              "en": "I used to have that job"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "...งั้นคุณก็รู้ว่างานหนัก",
+                "en": "...Then you know that it’s hard work."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "no-student-card",
+            "label": {
+              "th": "ให้ยืมทั้งที่ไม่ใช่นักศึกษา ผิดระเบียบไม่ใช่เหรอ",
+              "en": "You lent to somebody who wasn’t a student? Isn’t that against the rules?"
+            },
+            "next": "lamp",
+            "reply": {
+              "say": {
+                "th": "(หันหน้าหนี) ...ครูอ่านระเบียบข้อนั้นไม่จบครับ",
+                "en": "(turns away) ...I never quite finished reading that rule."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "loan-card",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "บัตรยืมสีเทียน",
+            "en": "The crayon card"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "มีตราประทับ \"อยู่จนปิด\" สี่ร้อยสิบสองครั้ง ครั้งสุดท้าย 28 ก.พ. 2530 ข้างหลังวาดรูปผู้ชายผูกเนกไท ถือดาว",
+            "en": "It is stamped “stayed until closing” four hundred and twelve times. The last is 28 Feb 1987. On the back is a drawing of a man in a tie, holding a star."
+          },
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": {
+        "th": "ปลั๊กไฟตัวแรก",
+        "en": "The first socket"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูประภาสนั่งยองๆ เจาะผนังเอง ติดปลั๊กไฟตัวแรกของห้องสมุด เพราะมีคนตัวเล็กๆ นั่งอ่านหนังสือในที่มืด",
+            "en": "Khru Praphat squats by the wall with a drill. He is putting in the library’s first socket, because somebody small has been reading in the dark."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "ms": 6000,
+            "card": {
+              "th": "กุมภาพันธ์ 2530",
+              "en": "February 1987"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนวกหูหน่อยนะ แปดสิบเดซิเบล วันนี้วันเดียว",
+            "en": "It’ll be rather loud. Eighty decibels. Just this once."
+          },
+          "who": "khru-praphat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กผู้หญิงแกว่งขาอยู่บนเก้าอี้ ขายังไม่ถึงพื้น เธออ่านออกเสียงทีละคำ เขาจัดหนังสือชั้นเดิมอยู่สามรอบ เพื่อจะฟัง",
+            "en": "A little girl is swinging her legs on the chair. They don’t reach the floor. She reads aloud, one word at a time. He tidies the same shelf three times over, so as to listen."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6600
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วดาวมันกลับบ้านถูกไหม",
+            "en": "And does the star find its way home?"
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอบอกว่า ยังไม่รู้ ยังอ่านไม่ถึง",
+            "en": "She doesn’t know, she says. She hasn’t got there yet."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นเอากลับไปอ่านให้จบนะ แล้วมาเล่าให้ครูฟัง ครูก็อยากรู้",
+            "en": "Take it home, then, and finish it. And come and tell me. I should like to know, too."
+          },
+          "who": "khru-praphat",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปึก เขาประทับตราให้ แล้วเปิดโคมทิ้งไว้ เผื่อพรุ่งนี้เธอมาก่อนเขา",
+            "en": "Thump, goes the stamp. He leaves the lamp on, in case she should be there before him in the morning."
+          },
+          "stage": {
+            "show": "prop.stamp",
+            "effects": [],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "office"
+      }
+    },
+    {
+      "id": "office",
+      "name": {
+        "th": "ลิ้นชักล่างสุด",
+        "en": "The bottom drawer"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านสมจีดพาคุณกับแนนมาหยุดที่ห้องหัวหน้าบรรณารักษ์ แล้ววางอุ้งเท้าบนลิ้นชักล่างสุด",
+            "en": "Sir Somjeed takes you and Nan to the head librarian’s office, and lays one paw on the bottom drawer."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["pan"],
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "21:30 น.",
+              "en": "21:30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ที่ประตู) ลิ้นชักนั้นล็อกค่ะ ...และคุณก็ควรกลับไปตั้งแต่หกโมงห้าสิบห้า",
+            "en": "(in the doorway) That drawer is locked. ...And you were to be gone by six fifty-five."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บรรณารักษ์ก็เหมือนกันค่ะ!",
+            "en": "So were you!"
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ดิฉันลืมปิดไฟค่ะ",
+            "en": "...I forgot to turn out a light."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดวงที่ปิดไม่ลงน่ะเหรอ",
+            "en": "The one that won’t go out?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องวัดเสียงในมือเธอขึ้นเลขศูนย์ เธอไม่ได้หายใจ",
+            "en": "The meter in her hand says zero. She is not breathing."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กุญแจลิ้นชักอยู่ในมือเธอ เธอไม่ได้ซ่อน แค่ยังไม่ยื่น",
+          "en": "The key to the drawer is in her hand. She is not hiding it. She has just not held it out."
+        },
+        "options": [
+          {
+            "id": "give-slip",
+            "label": {
+              "th": "(ยื่นใบทวงปี 2530 ให้ ยังมีรอยพับปลั๊กไฟอยู่)",
+              "en": "(hold out the 1987 slip, creased where the plug was)"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "(อ่านวันที่) ...ดิฉันนึกว่าเขาไม่ได้ทวง",
+                "en": "(reads the date) ...I thought he had never asked for it back."
+              },
+              "who": "librarian-wipa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "star-home",
+            "label": {
+              "th": "มีคนฝากถามว่า ดาวมันกลับบ้านถูกไหม",
+              "en": "Somebody asked me to ask you: does the star get home?"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "(กุญแจหลุดมือ แนนรับไว้ได้ก่อนถึงพื้น) ...ใครฝากคะ",
+                "en": "(drops the key; Nan catches it an inch above the floor) ...Who did?"
+              },
+              "who": "librarian-wipa",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "lemon",
+            "label": {
+              "th": "ช่องว่างบนชั้นข้างล่าง มีคนเช็ดฝุ่นให้ทุกวัน",
+              "en": "Somebody dusts that gap downstairs, every day"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "(พลิกบัตรพนักงานซ่อน) ...ฝุ่นมันลงได้ทุกที่ค่ะ",
+                "en": "(turns her staff card over) ...Dust gets everywhere."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["see-shelf"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-looking",
+            "label": {
+              "th": "แมวพามา เราแค่มากับแมว",
+              "en": "The cat brought us. We’re with the cat"
+            },
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (ข้าไม่รู้จักคนพวกนี้)",
+                "en": "Miaow. (I have never seen these people before)"
+              },
+              "who": "somjeed-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "librarian-wipa",
+          "believed": {
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "(ไขกุญแจ) ...อย่าบอกใครนะคะ ดิฉันค้างส่งอยู่",
+                "en": "(turns the key) ...Please don’t tell anybody. I have something overdue."
+              },
+              "who": "librarian-wipa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "drawer",
+            "reply": {
+              "say": {
+                "th": "ดิฉันจะเปิดให้ดูค่ะ จะได้กลับบ้านกันสักที",
+                "en": "I’ll show you, and then we can all go home."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "drawer",
+      "name": {
+        "th": "หนังสือเล่มเดียว",
+        "en": "One book"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ในลิ้นชักมีหนังสือเล่มเดียว ห่อด้วยผ้าเช็ดหน้าเด็ก สันขาดแล้วเย็บใหม่ บนปกมีดาวดวงหนึ่ง",
+            "en": "In the drawer is one book, wrapped in a child’s handkerchief. The spine has come apart and been sewn up again. There is a star on the cover."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "sad",
+            "shots": ["hand"],
+            "ms": 5800,
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นแม่ถูกให้ออก เราย้ายกันตอนตีสอง ดิฉันไม่ได้ลาใครเลยค่ะ",
+            "en": "They let my mother go that night. We were gone by two in the morning. I never said goodbye to anybody."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอโต ดิฉันสมัครงานที่นี่ที่เดียว... จะมาคืนหนังสือ ได้เริ่มงานวันจันทร์",
+            "en": "When I grew up I applied for one job, here... So as to bring it back. I was to start on the Monday."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเสียวันศุกร์ค่ะ",
+            "en": "He died on the Friday."
+          },
+          "who": "librarian-wipa",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แล้วทำไมไม่เอาไปคืนที่ชั้น",
+            "en": "...Why didn’t you just put it back?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนแล้ว... ก็ไม่มีอะไรค้างกันแล้วสิคะ",
+            "en": "If I did... there’d be nothing left between us."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พับจอกล้อง) ...หนูปิดกล้องแล้วค่ะ ครั้งแรกเลย",
+            "en": "(folds the screen shut) ...I’ve turned it off. I’ve never done that before."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "nan-ghostclub",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "sniffle"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ก่อนหน้าสุดท้ายมีก้านไอติมคั่นอยู่ เธอไม่เคยเปิดเลยไปกว่านั้น",
+          "en": "There is an ice-lolly stick before the last page. She has never read past it."
+        },
+        "options": [
+          {
+            "id": "read-it",
+            "label": {
+              "th": "เขาอยากรู้ตอนจบ อ่านให้เขาฟังไหม",
+              "en": "He wants to know how it ends. Would you read it to him?"
+            },
+            "next": "tie",
+            "reply": {
+              "say": {
+                "th": "...เสียงดิฉันไม่เพราะเหมือนตอนเจ็ดขวบแล้วนะคะ",
+                "en": "...I don’t read as nicely as when I was seven."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fine-print",
+            "label": {
+              "th": "หมื่นสี่พันบาท ผ่อนได้ไหม เดี๋ยวช่วยหาร",
+              "en": "Fourteen thousand baht. We could split it"
+            },
+            "next": "tie",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะ สี่สิบห้าเดซิเบล แล้วรีบปิดปาก)",
+                "en": "(laughs: forty-five decibels, and claps a hand over her mouth)"
+              },
+              "who": "librarian-wipa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "keep-it",
+            "label": {
+              "th": "ไม่ต้องคืนก็ได้ บางเรื่องไม่ต้องรู้ตอนจบ",
+              "en": "Then keep it. One needn’t know how everything ends"
+            },
+            "next": "tie",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (มองไปทางโคมที่ยังเปิดอยู่)",
+                "en": "Miaow. (looks towards the lamp, which is still on)"
+              },
+              "who": "somjeed-cat",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tie",
+      "name": {
+        "th": "ก่อนฟ้าสาง",
+        "en": "Before daylight"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "เธอมาแล้วเหรอครับ... เดี๋ยว ครูยังไม่ได้หวีผม",
+            "en": "She’s here?... Wait. I haven’t combed my hair."
+          },
+          "who": "khru-praphat",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            },
+            "card": {
+              "th": "05:40 น.",
+              "en": "05:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้หวีมากี่ปีแล้ว",
+            "en": "When did you last?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เนกไทตรงไหมครับ",
+            "en": "Is my tie straight?"
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว (ไม่ แต่ท่านไม่เคยตรงเลย)",
+            "en": "Miaow. (no, but then it never was)"
+          },
+          "who": "somjeed-cat",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอโตแล้วนะ",
+            "en": "She’s grown up, you know."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โตแล้วเหรอครับ... (นิ่งไปนาน) ขาถึงพื้นหรือยัง",
+            "en": "Has she?... (a long pause) Do her feet touch the floor?"
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาจัดเนกไทเป็นครั้งที่สี่ เขากลัวเสียแล้ว",
+          "en": "He straightens his tie for the fourth time. The ghost is frightened."
+        },
+        "options": [
+          {
+            "id": "they-do",
+            "label": {
+              "th": "ถึงแล้ว ใส่รองเท้าเรียบร้อยเลย",
+              "en": "They do. In very sensible shoes"
+            },
+            "next": "read",
+            "reply": {
+              "say": {
+                "th": "ดีครับ... ดี พื้นตรงนั้นมันเย็น",
+                "en": "Good... Good. The floor’s cold just there."
+              },
+              "who": "khru-praphat",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "comb",
+            "label": {
+              "th": "(ยืมหวีจากกระเป๋าแนน ยื่นให้)",
+              "en": "(borrow the comb from Nan’s bag, and hold it out)"
+            },
+            "next": "read",
+            "reply": {
+              "say": {
+                "th": "หวีลอยอยู่กลางอากาศ แนนมองมันอยู่นาน แล้วยิ้มออกมา เงียบๆ",
+                "en": "The comb hangs in the air. Nan looks at it for a long time. Then, without a sound, she begins to smile."
+              }
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "she-waits",
+            "label": {
+              "th": "เธอเช็ดช่องว่างบนชั้นให้ครูทุกวัน",
+              "en": "She dusts the gap on the shelf for you, every day"
+            },
+            "next": "read",
+            "reply": {
+              "say": {
+                "th": "...ครูนึกว่าฝุ่นมันเกรงใจครู",
+                "en": "...I thought it was the dust being polite."
+              },
+              "who": "khru-praphat",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["see-shelf"]
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "khru-praphat",
+          "believed": {
+            "next": "read",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ... (หายใจเข้า ทั้งที่ไม่จำเป็น) ไปกันครับ",
+                "en": "Thank you... (takes a breath, though he has no need to) Shall we?"
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "read",
+            "reply": {
+              "say": {
+                "th": "ครูว่า... ครูยืนข้างหลังดีกว่า เธอจะได้ไม่เกร็ง",
+                "en": "I think... I’d better stand at the back. So as not to put her off."
+              },
+              "who": "khru-praphat",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "read",
+      "name": {
+        "th": "เก้าอี้ตัวที่ไม่ได้เก็บ",
+        "en": "The chair that was never pushed in"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "แดดแรกเข้ามาทางหน้าต่างสูง โคมยังเปิดอยู่ วิภานั่งลงบนเก้าอี้ตัวนั้น เท้าวางถึงพื้นพอดี",
+            "en": "The first sun comes in at the tall window. The lamp is still on. Wipa sits down on that chair, and her feet are flat on the floor."
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5800,
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "06:10 น.",
+              "en": "06:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูประภาสยืนอยู่ข้างหลัง ห่างไปหนึ่งชั้นหนังสือ เขาจัดหนังสือเล่มเดิม รอบที่หนึ่ง",
+            "en": "Khru Praphat stands behind her, one bookcase away. He tidies a shelf, once."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "back-left"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดหน้าสุดท้าย) \"แล้วดาว... ก็...\"",
+            "en": "(opens the last page) “And the star... it...”"
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(รอบที่สอง) ครูฟังอยู่",
+            "en": "(tidying it twice) I’m listening."
+          },
+          "who": "khru-praphat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หยุด หันมาหาคุณ) ...เขาอยู่ไหมคะ",
+            "en": "(stops, and turns to you) ...Is he here?"
+          },
+          "who": "librarian-wipa",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชายแก่ส่ายหน้าเบาๆ เขาไม่อยากให้เธอตกใจ แต่เธอยังมองคุณอยู่",
+          "en": "The old man gently shakes his head: he would not want to frighten her. But she is still looking at you."
+        },
+        "options": [
+          {
+            "id": "behind-you",
+            "label": {
+              "th": "อยู่ข้างหลัง ถือแฟ้ม หวีผมมาด้วย",
+              "en": "Behind you. With a clipboard. He’s combed his hair"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งที่น้ำตาไหล) ...เขาไม่เคยหวีผมค่ะ",
+                "en": "(laughing, and in tears) ...He never combs his hair."
+              },
+              "who": "librarian-wipa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cat-knows",
+            "label": {
+              "th": "ไม่รู้สิ แต่มีคนเกาคางแมวอยู่",
+              "en": "I couldn’t say. But somebody’s scratching the cat’s chin"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "เมี้ยว (ขวาอีกนิด)",
+                "en": "Miaow. (a little to the right)"
+              },
+              "who": "somjeed-cat",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "play-tape",
+            "label": {
+              "th": "(กดเล่นเทปม้วนที่เขียนว่า \"ปิด\")",
+              "en": "(press “play” on the tape marked “Closing”)"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "\"...ใครยังอ่านไม่จบ อ่านต่อได้นะครับ ครูรอ\" ลำโพงไม่มีสายทุกตัวในตึกพูดพร้อมกัน",
+                "en": "“...If you haven’t finished your book, do go on. I’ll wait.” It comes from every loudspeaker in the building. Not one of them has a wire."
+              }
+            },
+            "change": {
+              "trust": 3
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": 2
+                }
+              ],
+              "picked": [],
+              "found": []
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "just-read",
+            "label": {
+              "th": "อ่านต่อเถอะ คนฟังเขาจัดชั้นเดิมสองรอบแล้ว",
+              "en": "Go on. Your listener has tidied that shelf twice"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "(ยกมือปิดปาก) ...เขารู้เหรอคะ ว่าดิฉันรู้",
+                "en": "(a hand over her mouth) ...Did he know that I knew?"
+              },
+              "who": "librarian-wipa",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["star-home"]
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page",
+      "name": {
+        "th": "หน้าสุดท้าย",
+        "en": "The last page"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "\"แล้วดาวก็กลับบ้านถูก... เพราะมีคนเปิดไฟทิ้งไว้ให้\"",
+            "en": "“And the star found its way home... because somebody had left a light on.”"
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "ms": 6000,
+            "stand": [
+              {
+                "who": "librarian-wipa",
+                "spot": "centre"
+              },
+              {
+                "who": "khru-praphat",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อ๋อ กลับถูก",
+            "en": "...Ah. So it did."
+          },
+          "who": "khru-praphat",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเลียปลายดินสอ แล้วขีดช่องสุดท้ายในแฟ้ม หนังสือ ครบ",
+            "en": "He licks the end of his pencil and ticks the last box on his list. Books: all in."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วโคมบนโต๊ะก็ดับ เบาๆ เหมือนมีคนเอื้อมมือไปปิดเอง",
+            "en": "And the lamp on the table goes out, quite gently, as if somebody had reached over and done it."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "khru-praphat",
+                "spot": "away"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองที่ว่างข้างชั้นหนังสืออยู่นาน) เมี้ยว",
+            "en": "(looks for a long time at the empty place beside the shelf) Miaow."
+          },
+          "who": "somjeed-cat",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed-cat",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างนอกมีรถบรรทุกถอยเข้ามาจอด เจ็ดโมงตรง",
+            "en": "Outside, a lorry backs up to the door. It is seven o’clock."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "music": "tense",
+            "ms": 4400
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "วิภาปิดหนังสือ เธอมองโต๊ะ แล้วมองคุณ",
+          "en": "Wipa closes the book. She looks at the table, and then at you."
+        },
+        "options": [
+          {
+            "id": "stamp-it",
+            "label": {
+              "th": "ประทับตราคืนหนังสือให้เขาเถอะ เดี๋ยวเราไปขวางรถให้",
+              "en": "Stamp it in for him. I’ll go and stand in front of the lorry"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หยิบตราขึ้นมา เป่าหมึก) ...ห้านาทีค่ะ",
+                "en": "(picks up the stamp, and breathes on it) ...Give me five minutes."
+              },
+              "who": "librarian-wipa",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nan-film",
+            "label": {
+              "th": "แนน เปิดกล้อง เรื่องนี้ทุกคนต้องได้ยิน แบบกระซิบ",
+              "en": "Nan, camera on. Everybody has to hear this. In a whisper"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(น้ำตาเต็มหน้า ยกนิ้วโป้ง) ทุกคนคะ... ชู่ว",
+                "en": "(in floods of tears, thumb up) Everybody... shhh."
+              },
+              "who": "nan-ghostclub",
+              "pose": "neutral"
+            },
+            "change": {
+              "noise": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-confess",
+            "label": {
+              "th": "เราจะไปบอกเขาเอง ว่าเสียงแรกใครร้อง",
+              "en": "I’ll go and tell them who did the first howl"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ร้องให้เขาฟังด้วยนะคะ เขาจะได้เชื่อ",
+                "en": "Do it for them. Then they’ll believe you."
+              },
+              "who": "librarian-wipa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "borrow-next",
+            "label": {
+              "th": "ยืมเล่มต่อไปเลยไหม เผื่อมีใครอยากมาฟังอีก",
+              "en": "Take out another one? In case somebody would like to hear it"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ยืมได้เจ็ดวันค่ะ ดิฉันจะพยายามคืนช้า",
+                "en": "...One may keep them for seven days. I shall try to be late."
+              },
+              "who": "librarian-wipa",
+              "pose": "roast-laugh"
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "trust",
+                  "min": 9
+                }
+              ],
+              "picked": []
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s03-campus-dorm",
+  "cover": {
+    "who": "librarian-wipa",
+    "backdrop": "backdrop.library"
+  },
+  "endings": [
+    {
+      "id": "last-call",
+      "title": {
+        "th": "ครูรอ",
+        "en": "I’ll Wait"
+      },
+      "text": {
+        "th": "ไม่มีใครรื้อโต๊ะตัวนั้น ทุกเย็นเสียงในเทปบอกว่าใครยังอ่านไม่จบอ่านต่อได้ เดือนต่อมามีเด็กชายคนหนึ่งนั่งแกว่งขาอยู่ที่เก้าอี้ แม่เขาทำกะดึก วิภาก้มดูนาฬิกาข้อมือ แล้วหมุนเข็มถอยหลังไปหนึ่งชั่วโมง",
+        "en": "Nobody touches the table. Every evening the voice on the tape says that those who haven’t finished may go on. A month later a small boy is swinging his legs on that chair: his mother works nights. Wipa looks at her watch, and turns it back an hour."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องสมุดนี้ปิดหกโมงค่ะ... (ดูนาฬิกา) ยังอีกนาน",
+            "en": "We close at six... (looks at her watch) That’s ages yet."
+          },
+          "who": "librarian-wipa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["play-tape"]
+      },
+      "backdrop": "backdrop.library"
+    },
+    {
+      "id": "seven-days",
+      "title": {
+        "th": "ค้างส่งโดยเจตนา",
+        "en": "Overdue on Purpose"
+      },
+      "text": {
+        "th": "วิภายืมหนังสือเด็กสัปดาห์ละเล่ม อ่านให้เก้าอี้ว่างฟังตอนสองทุ่ม แล้วคืนช้าทุกเล่ม เธอปรับตัวเองวันละบาท ใส่โหลไว้ พอเต็มก็ซื้อโคมให้โต๊ะอื่น บางคืนโคมใหม่ดับเอง ตอนเรื่องจบพอดี",
+        "en": "Wipa takes out a children’s book a week, reads it at eight o’clock to an empty chair, and returns every one of them late. She fines herself a baht a day. When the jar is full she buys lamps for the other tables. Some nights they go out by themselves, just as the story ends."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เมี้ยว (เล่มนี้เขาไม่ชอบ เขาชอบเรื่องดาว)",
+            "en": "Miaow. (he doesn’t care for this one. He likes the one with the star)"
+          },
+          "who": "somjeed-cat",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["borrow-next"]
+      },
+      "backdrop": "backdrop.hidden-study"
+    },
+    {
+      "id": "closed",
+      "title": {
+        "th": "ปิดแล้วค่ะ",
+        "en": "Closed"
+      },
+      "text": {
+        "th": "ปึก \"คืนแล้ว\" ตราเดียวกับปี 2530 คุณขวางรถบรรทุกอยู่ห้านาที ด้วยแมวหนึ่งตัวกับเรื่องเล่าหนึ่งเรื่อง คนขับลงมายืนฟัง แล้วโทรหาเจ้านายว่ารถเสีย คืนนั้นวิภาดันเก้าอี้ตัวสุดท้ายเข้าที่",
+        "en": "Thump: “RETURNED”, with the stamp of 1987. For five minutes you hold up a lorry with one cat and one story. The driver gets down to listen, and rings his boss to say that he has broken down. That night Wipa pushes in the last chair."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงปกติ ครั้งแรกในชีวิต) ห้องสมุดปิดแล้วค่ะ กลับบ้านดีๆ นะคะ",
+            "en": "(aloud, for the first time) The library is closed. Go safely home."
+          },
+          "who": "librarian-wipa",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 8
+          }
+        ],
+        "picked": ["stamp-it"]
+      },
+      "backdrop": "backdrop.library"
+    },
+    {
+      "id": "whisper-tour",
+      "title": {
+        "th": "ทัวร์ที่เงียบที่สุดในประเทศ",
+        "en": "The Quietest Tour in the Country"
+      },
+      "text": {
+        "th": "คลิปที่ไม่มีใครพูดเกินสี่สิบเดซิเบล มีคนดูเจ็ดล้าน ทุกคืนวันศุกร์มีคนต่อแถวมาอ่านหนังสือให้เก้าอี้ว่างฟัง ใครคิกโดนปรับ แนนยังไม่เคยเห็นผีสักตัว แต่ทุกเช้าเชือกรองเท้าเธอผูกโบว์สวยมาก",
+        "en": "Nobody in the video speaks above forty decibels, and seven million people watch it. On Fridays they queue up to read to an empty chair. Giggles are fined. Nan has still not seen a single ghost. But every morning her shoelaces are tied in a beautiful bow."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ... วันนี้ก็ไม่มีอะไรเลยค่ะ (ยิ้ม) ขอบคุณนะคะ",
+            "en": "Everybody... there was nothing here today, either. (smiles) Thank you."
+          },
+          "who": "nan-ghostclub",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "voice": {
+              "tone": "soft",
+              "sound": "giggle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["nan-film"]
+      },
+      "backdrop": "backdrop.hidden-study"
+    },
+    {
+      "id": "shelf-duty",
+      "title": {
+        "th": "โทษฐานร้องเพี้ยน",
+        "en": "For Howling out of Tune"
+      },
+      "text": {
+        "th": "คุณร้องให้ฝ่ายอาคารฟังกลางที่ประชุม แย่จนไม่มีใครสงสัยอีกเลย โต๊ะได้อยู่ต่อ ส่วนคุณโดนโทษจัดหนังสือร้อยชั่วโมง บางคืนมีใครไม่รู้ จัดชั้นเดิมไว้ให้ก่อนแล้ว เรียบร้อยกว่าคุณมาก",
+        "en": "You howl for the buildings committee in the middle of its meeting, so badly that nobody ever doubts you again. The table stays. You get a hundred hours of shelving. Some nights somebody has already done the shelf for you, far more neatly than you do."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนนี้เหลืออีกชั้นเดียวค่ะ... แล้วช่วยหายใจให้น้อยลงด้วย",
+            "en": "One more shelf tonight... And do try to breathe less."
+          },
+          "who": "librarian-wipa",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["go-confess"]
+      },
+      "backdrop": "backdrop.evidence-room"
+    },
+    {
+      "id": "sockets-120",
+      "title": {
+        "th": "ปลั๊กร้อยยี่สิบตัว",
+        "en": "A Hundred and Twenty Sockets"
+      },
+      "text": {
+        "th": "รถออกไปตอนเจ็ดโมงสิบ ตราประทับค้างอยู่ในมือวิภา ที่ใหม่สว่างมาก ทุกโต๊ะมีปลั๊ก ทุกคนใส่หูฟัง ตอนสองทุ่มแมวมานั่งตรงที่ที่เคยมีเก้าอี้ เงยคางขึ้น แล้วรออยู่นาน",
+        "en": "The lorry leaves at ten past seven. Wipa is still holding the stamp. The new place is very bright. There is a socket at every seat, and everybody wears headphones. At eight the cat sits down where the chair used to be, lifts his chin, and waits for a long time."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Miaow."
+          },
+          "who": "somjeed-cat",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["pull"],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.company-meeting-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ปลั๊กไฟ",
+        "en": "socket"
+      },
+      {
+        "th": "ชู่ว",
+        "en": "shhh"
+      },
+      {
+        "th": "แมว",
+        "en": "cat"
+      },
+      {
+        "th": "หนังสือ",
+        "en": "book"
+      },
+      {
+        "th": "โคม",
+        "en": "lamp"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ตะโกน",
+        "en": "shout"
+      },
+      {
+        "th": "หลอก",
+        "en": "fake"
+      },
+      {
+        "th": "กลัว",
+        "en": "scared"
+      },
+      {
+        "th": "ตาย",
+        "en": "dead"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "last-call": {
+      "th": "มีเสียงหนึ่งบันทึกไว้ ในห้องที่ไม่มีสาย",
+      "en": "A voice is kept in a room without wires"
+    },
+    "seven-days": {
+      "th": "ทำให้คนที่ไม่กล้าคืน กล้ายืมใหม่",
+      "en": "She was afraid to return one. Get her to borrow another"
+    },
+    "closed": {
+      "th": "ให้หนังสือได้กลับ แล้วให้คนได้กลับ",
+      "en": "Let the book go home, and then the man"
+    },
+    "whisper-tour": {
+      "th": "ให้คนที่ชอบเล่า ได้เล่าเบาๆ",
+      "en": "Let the loud one tell it softly"
+    },
+    "shelf-duty": {
+      "th": "ร้องอีกครั้ง ต่อหน้าคนที่ควรได้ฟัง",
+      "en": "Do it again, for those who ought to hear it"
+    },
+    "sockets-120": {
+      "th": "ให้วิภาเผชิญรถบรรทุกโดยยังไม่ไว้ใจคุณ",
+      "en": "Leave Wipa to face the lorry without trusting you"
+    }
+  },
+  "leadsTo": {
+    "id": "s06-haunted-school-night-dare",
+    "line": {
+      "th": "แนนได้ข้อความจากโรงเรียนเก่าของเธอ \"ห้องดนตรีตึกเก่ามีเสียงแซกโซโฟนตอนเที่ยงคืน ...เพี้ยนมาก\"",
+      "en": "Nan has a message from her old school: “There’s a saxophone in the music room at midnight. ...It’s horribly out of tune.”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "nan-ghostclub",
+      "ask": {
+        "th": "ก่อนปิดไฟโซนเงียบ ถามเบาๆ เถอะ คืนนี้แอบเข้ามาห้องสมุดทำไม",
+        "en": "Whisper before lights out—why did you sneak into the quiet zone tonight?"
+      },
+      "ideas": [
+        {
+          "th": "ลืมปากกาด้ามโปรดไว้บนโต๊ะอ่าน",
+          "en": "left my favourite pen on a desk"
+        },
+        {
+          "th": "มาหาที่เงียบๆ นอนพักสายตา",
+          "en": "needed quiet to rest my eyes"
+        },
+        {
+          "th": "แวะมาคืนหนังสือที่ยืมตั้งแต่ปีหนึ่ง",
+          "en": "returning a book borrowed freshman year"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

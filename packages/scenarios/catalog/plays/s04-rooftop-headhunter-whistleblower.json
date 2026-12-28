@@ -1,0 +1,3258 @@
+{
+  "title": {
+    "th": "ซองเปล่าบนดาดฟ้า",
+    "en": "The Empty Envelope"
+  },
+  "tagline": {
+    "th": "ในมือคุณไม่มีอะไรเลย แต่ทั้งตึกกลัวมันมาก",
+    "en": "There is nothing in your hand, and the whole building is afraid of it"
+  },
+  "synopsis": {
+    "th": "เบอร์แปลกนัดคุณขึ้นดาดฟ้าไปคุยเรื่องงาน แต่ที่รออยู่คือผู้ตรวจสอบบัญชี เขายื่นซองให้หนึ่งซอง แล้วกระซิบว่า \"ตอนนี้คุณปลอดภัยแล้ว\" ซองนั้นว่างเปล่า",
+    "en": "A strange number asks you up to the roof to talk about a job. An auditor is waiting there. He hands you an envelope and whispers: “You’re safe now.” The envelope is empty."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "audit-pakorn",
+      "name": {
+        "th": "ผอ.ปกรณ์",
+        "en": "Director Pakorn"
+      },
+      "portrait": "character.shark-vc",
+      "about": {
+        "th": "ผู้ตรวจสอบภายใน ไม่เคยปล่อยผ่านแม้แต่บาทเดียว จ้องตาคนนานเกินไปสามวินาที",
+        "en": "Head of Internal Audit. Never let a single baht pass. Holds your gaze three seconds too long"
+      },
+      "secret": {
+        "th": "เงินที่เขาตามหามาสามปี เขาเป็นคนเอาไปเอง และรอให้มีคนถาม",
+        "en": "The money he has been hunting for three years: he took it himself. He is waiting for somebody to ask"
+      }
+    },
+    {
+      "id": "ally-lek",
+      "name": {
+        "th": "ลุงเล็ก รปภ.",
+        "en": "Uncle Lek the Guard"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "เฝ้าดาดฟ้ามายี่สิบปี มีเรื่องเล่าทุกเรื่อง ยกเว้นเรื่องเดียว",
+        "en": "Twenty years on this roof. He has a story about everything, except one thing"
+      },
+      "secret": {
+        "th": "รปภ. กะดึกโดนเลิกจ้างสิบสองคน เขาเป็นคนที่สิบสามที่ได้อยู่ต่อ",
+        "en": "Twelve night guards were let go. He is the thirteenth, who was kept"
+      }
+    },
+    {
+      "id": "gossip-mook",
+      "name": {
+        "th": "มุก ฝ่ายประชาสัมพันธ์",
+        "en": "Mook from PR"
+      },
+      "portrait": "avatar.f1-creator",
+      "about": {
+        "th": "ไลฟ์ทุกอย่างในชีวิต มีคนดูสามคน และหนึ่งในนั้นคือแม่",
+        "en": "Livestreams her whole life to three people. One of them is her mother"
+      },
+      "secret": {
+        "th": "ซื้อยอดผู้ติดตามด้วยงบบริษัท สามสิบเก้าบาท นอนไม่หลับมาหนึ่งปี",
+        "en": "Bought followers with company money. Thirty-nine baht. Has not slept well for a year"
+      }
+    },
+    {
+      "id": "senior-hype",
+      "name": {
+        "th": "พี่บอล รุ่นพี่ตัวชง",
+        "en": "Ball, the Hype Senior"
+      },
+      "portrait": "cast.office-meeting.senior-hype.neutral",
+      "about": {
+        "th": "พากย์ทุกอย่างเป็นมวย วันนี้พากย์เบาผิดปกติ",
+        "en": "Does boxing commentary on everything. Today he is oddly quiet"
+      },
+      "secret": {
+        "th": "กาแฟซองของบริษัทอยู่ที่บ้านเขาสี่ร้อยซอง",
+        "en": "Four hundred sachets of the company’s coffee are at his house"
+      }
+    },
+    {
+      "id": "hr-head",
+      "name": {
+        "th": "พี่นก",
+        "en": "Nok"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "จำวันเกิดได้ทุกคน รวมถึงคนที่ไม่อยู่แล้ว",
+        "en": "Remembers everyone’s birthday, even of those who are gone"
+      },
+      "secret": {
+        "th": "สามปีก่อนเธอต้องเซ็นใบเลิกจ้างสิบสองใบในวันเดียว",
+        "en": "Three years ago she had to sign twelve dismissals in one day"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "nerve",
+      "label": {
+        "th": "ผอ.ปกรณ์กล้าพูด",
+        "en": "Pakorn’s courage to speak"
+      },
+      "start": -3,
+      "goal": 5,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่อถามตรงๆ โดยไม่กล่าวหา",
+        "en": "Rises when you ask plainly and accuse nobody"
+      }
+    },
+    {
+      "id": "rumour",
+      "label": {
+        "th": "ข่าวลือทั้งตึก",
+        "en": "The rumour in the building"
+      },
+      "start": -1,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อทำเหมือนในซองมีของจริง",
+        "en": "Rises when you act as if there was something in the envelope"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้าตึกห้า",
+        "en": "The roof of Building 5"
+      },
+      "backdrop": "backdrop.rooftop-building-5",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูดาดฟ้ามีป้าย \"ปิดซ่อมหลังคา\" ฝุ่นจับจนอ่านแทบไม่ออก แต่ลูกบิดเงาวับ",
+            "en": "The door to the roof has a sign, “Closed for repairs”, almost hidden by dust. The handle shines from use."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "mystery",
+            "cut": "black",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บนดาดฟ้าไม่มีโต๊ะ ไม่มีเก้าอี้ ไม่มีบริษัทจัดหางาน มีถังขยะสีแดงหนึ่งใบ ยังอุ่นอยู่ กับผู้ชายหนึ่งคนที่ยืนหันหลังให้เมือง",
+            "en": "There is no table up here, no chair, no headhunter. There is a red bin, still warm, and a man with his back to the city."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "tense",
+            "cut": "doors",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "18:07 น.",
+              "en": "6:07 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ต้องกลัว ตอนนี้คุณปลอดภัยแล้ว",
+            "en": "Don’t be afraid. You’re safe now."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนหน้านี้ไม่ปลอดภัยเหรอ",
+            "en": "Wasn’t I before?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นซองปิดผนึก) ถือไว้ ถือให้คนเห็น เงินหายไปหนึ่งล้านสอง คนที่รู้เรื่องจะกลัวซองนี้",
+            "en": "(holds out a sealed envelope) Take it. Let them see it. One point two million is missing. Whoever knows will be afraid of this."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยกซองส่องกับแสงเย็น ข้างในไม่มีอะไรเลย",
+            "en": "You hold the envelope up to the evening light. There is nothing in it."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขารอให้คุณพูดอะไรสักอย่าง รอแบบคนที่รอมานาน",
+          "en": "He is waiting for you to say something, like a man who has waited a long time."
+        },
+        "options": [
+          {
+            "id": "its-empty",
+            "label": {
+              "th": "ซองนี้มันว่างนะ",
+              "en": "This is empty"
+            },
+            "next": "mook",
+            "reply": {
+              "say": {
+                "th": "...ไม่มีใครเคยยกส่องดูเลย",
+                "en": "...Nobody has ever held it up to the light before."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "play-along",
+            "label": {
+              "th": "(พับซองใส่กระเป๋า ช้าๆ) เข้าใจแล้ว",
+              "en": "(slowly puts it in the pocket) Understood"
+            },
+            "next": "mook",
+            "reply": {
+              "say": {
+                "th": "ดี... เดินช้าๆ คนมีหลักฐานไม่วิ่ง",
+                "en": "Good... Walk slowly. People with evidence don’t run."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "where-job",
+            "label": {
+              "th": "แล้วเรื่องงานล่ะ",
+              "en": "And the job?"
+            },
+            "next": "mook",
+            "reply": {
+              "say": {
+                "th": "นี่แหละงาน... ค่าตอบแทนคือความจริง หักภาษีแล้ว",
+                "en": "This is the job... It pays in truth. After tax."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 1,
+              "nerve": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "audit-pakorn",
+          "believed": {
+            "next": "mook",
+            "reply": {
+              "say": {
+                "th": "ปากคุณกล้ากว่าซอง... ผมเลือกคนไม่ผิด",
+                "en": "You’re braver than the envelope... I picked the right one."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "mook",
+            "reply": {
+              "say": {
+                "th": "คนที่นี่โกหกผมวันละสี่สิบเรื่อง ผมจดไว้หมด",
+                "en": "People here tell me forty lies a day. I write them all down."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "red-bin",
+          "asset": "prop.shredded-paper",
+          "name": {
+            "th": "ก้นถังขยะสีแดง",
+            "en": "The bottom of the red bin"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เถ้ากระดาษเป็นชั้นๆ เหมือนวงปีต้นไม้ นับได้สามสิบหกชั้น เดือนละแผ่น มุมหนึ่งไหม้ไม่หมด \"เรียนคณะกรรมการ ข้าพเจ้าขอ...\"",
+            "en": "Ash in layers, like the rings of a tree. Thirty-six of them, one a month. One corner did not burn: “To the Board. I wish to...”"
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "mook",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบใส่กล้อง) ทุกคนคะ มุกได้ยินมากับหู เขามีหลักฐาน อยู่ในซอง ตอนนี้มีคนดู... สามคนค่ะ สวัสดีค่ะแม่",
+            "en": "(whispers to her phone) Everyone, I heard it myself. There’s evidence. In an envelope. We’ve got... three viewers. Hi, Mum."
+          },
+          "who": "gossip-mook",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "gossip-mook",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีอะไรในซอง",
+            "en": "There’s nothing in it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนคะ! พยานปฏิเสธแล้วค่ะ! แปลว่าใหญ่มาก!",
+            "en": "Everyone! The witness denies it! It’s huge!"
+          },
+          "who": "gossip-mook",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนดูกระโดดจากสามเป็นสี่ร้อย ไฟทุกชั้นข้างล่างติดขึ้นพร้อมกัน",
+            "en": "Three viewers become four hundred. Below you the lights come on, on every floor at once."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              },
+              {
+                "id": "message",
+                "at": 0.12
+              },
+              {
+                "id": "message",
+                "at": 0.24
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "shots": ["drop"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดกล้อง หน้าซีด) ...ในนั้นมีเรื่องสามสิบเก้าบาทของมุกด้วยไหมคะ",
+            "en": "(switches off, pale) ...Is my thirty-nine baht in there too?"
+          },
+          "who": "gossip-mook",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "scared",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอจ้องซองเหมือนมันหายใจได้",
+          "en": "She stares at the envelope as if it were breathing."
+        },
+        "options": [
+          {
+            "id": "thirty-nine",
+            "label": {
+              "th": "สามสิบเก้าบาทนี่... เล่ามา",
+              "en": "Thirty-nine baht... Go on"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "มุกซื้อคนดูค่ะ! ด้วยงบบริษัท! ได้มาร้อยคน เป็นหุ่นยนต์หมดเลย!",
+                "en": "I bought viewers! With company money! I got a hundred. They were all robots!"
+              },
+              "who": "gossip-mook",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "look-inside",
+            "label": {
+              "th": "(เปิดซองให้ดู) ว่างจริงๆ",
+              "en": "(opens it for her) See? Empty"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "...มันถูกย้ายไปแล้วเหรอคะ",
+                "en": "...They’ve moved it?"
+              },
+              "who": "gossip-mook",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 1,
+              "rumour": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "sleep-now",
+            "label": {
+              "th": "สามสิบเก้าบาท คืนนี้นอนได้แล้ว",
+              "en": "It’s thirty-nine baht. You can sleep tonight"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "(สูดจมูก) ...หนึ่งปีแล้วค่ะ ที่ไม่มีใครบอกแบบนี้",
+                "en": "(sniffs) ...I’ve waited a year for somebody to say that."
+              },
+              "who": "gossip-mook",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "queue",
+      "name": {
+        "th": "โต๊ะริมสุด มีคิว",
+        "en": "The desk at the end, and a queue"
+      },
+      "backdrop": "backdrop.office-meeting",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณแค่นั่งพักที่โต๊ะริมสุด พอเงยหน้า มีคนต่อคิวสิบเก้าคน ทุกคนถือของ ที่เย็บกระดาษ แก้วน้ำ ต้นไม้หนึ่งต้น ไม่มีใครสบตา",
+            "en": "You only sat down for a minute, at the desk at the end. You look up. Nineteen people are queueing. They all carry something: a stapler, a mug, one potted plant. Nobody meets your eye."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "cut": "page",
+            "shots": ["pan"],
+            "card": {
+              "th": "แผนกรับสารภาพ",
+              "en": "Confessions"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกล่อง ไม่พากย์) กาแฟซอง สี่ร้อยซอง สี่ปี... พี่ไม่ได้ดื่มด้วยซ้ำ พี่แค่ชอบเสียงฉีก",
+            "en": "(sets down a box, no commentary) Coffee. Four hundred sachets. Four years... I don’t even drink it. I like the sound when they tear."
+          },
+          "who": "senior-hype",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่... ในซองไม่มีอะไร",
+            "en": "Ball... There’s nothing in the envelope."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้องนี่มัน... เชิงมวยระดับโลก! ไม่เปิดการ์ดเลย!",
+            "en": "What a fighter... World class! Never drops the guard!"
+          },
+          "who": "senior-hype",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนสุดท้ายในคิวไม่ได้เอาอะไรมา ลุงยามยืนถือร่ม ทั้งที่อยู่ในตึก หยดน้ำหยดหนึ่งตกลงบนร่ม",
+            "en": "The last one in the queue has brought nothing. An old guard, with his umbrella up, indoors. A drop of water falls on it."
+          },
+          "stage": {
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "plop",
+                "power": "soft"
+              }
+            ],
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ซองเปล่าในมือคุณ หนักขึ้นเรื่อยๆ",
+          "en": "The empty envelope is getting heavier."
+        },
+        "options": [
+          {
+            "id": "take-coffee",
+            "label": {
+              "th": "(ฉีกกาแฟหนึ่งซอง ข้างหูเขา)",
+              "en": "(tears one sachet, close to his ear)"
+            },
+            "next": "lek",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณครับน้อง",
+                "en": "...Thank you."
+              },
+              "who": "senior-hype",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "next-please",
+            "label": {
+              "th": "คนต่อไป เชิญ",
+              "en": "Next, please"
+            },
+            "next": "server",
+            "reply": {
+              "say": {
+                "th": "ยกที่สอง! ผู้ท้าชิงถือต้นไม้ครับ!",
+                "en": "Round two! The challenger carries a plant!"
+              },
+              "who": "senior-hype",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "umbrella",
+            "label": {
+              "th": "(เดินไปหาลุงถือร่ม)",
+              "en": "(goes over to the man with the umbrella)"
+            },
+            "next": "lek",
+            "reply": {
+              "say": {
+                "th": "ไอ้หนู... ตึกนี้ฝนตกข้างในมาสามปีแล้ว",
+                "en": "Kiddo... It has been raining inside this building for three years."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "honest"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "box-list",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "รายการของที่คนเอามาคืน",
+            "en": "The list of things handed back"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ที่เย็บกระดาษ 6 แก้ว 11 ต้นไม้ 1 กาแฟ 400 ซอง รวมมูลค่า 2,318 บาท ขาดอีก 1,197,682 บาท",
+            "en": "Staplers 6, mugs 11, plant 1, coffee 400. Total: 2,318 baht. Still missing: 1,197,682"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lek",
+      "name": {
+        "th": "ใต้รอยรั่ว ชั้นสิบสอง",
+        "en": "Under the leak, twelfth floor"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "กลางโถงมีโอ่งหนึ่งใบ รับน้ำจากเพดาน ติ๋ง... ติ๋ง... มีคนวาดหน้ายิ้มไว้ข้างโอ่ง",
+            "en": "A water jar stands in the middle of the hall, under the ceiling. Drip... drip... Somebody has drawn a smile on it."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "cut": "wipe",
+            "sounds": [
+              {
+                "id": "plop",
+                "power": "soft"
+              },
+              {
+                "id": "plop",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สมัยลุงนะ กะดึกมียามสิบสามคน เล่นหมากรุกกันบนดาดฟ้า ใครแพ้ต้องเดินตรวจชั้นใต้ดิน",
+            "en": "Back in my day there were thirteen of us at night. We played chess on the roof. The loser had to walk the basement."
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนนี้เหลือกี่คน",
+            "en": "And now?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เล่นคนเดียวก็สนุกดี ลุงแพ้ทุกคืนเลย",
+            "en": "...You can play it alone. I lose every night."
+          },
+          "who": "ally-lek",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำหยดลงโอ่ง หลังคานี้ในบัญชีบอกว่าซ่อมแล้ว",
+          "en": "A drop falls into the jar. In the books this roof has been repaired."
+        },
+        "options": [
+          {
+            "id": "twelve-where",
+            "label": {
+              "th": "อีกสิบสองคนไปไหน",
+              "en": "Where did the other twelve go?"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "เลิกจ้าง... ก่อนได้บำนาญหนึ่งเดือน พอดีเป๊ะ",
+                "en": "Let go... One month before their pension. To the day."
+              },
+              "who": "ally-lek",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "who-repaired",
+            "label": {
+              "th": "ใครบอกว่าหลังคาซ่อมแล้ว",
+              "en": "Who says this roof was repaired?"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "(หุบร่ม) ...ถามแบบนี้ ระวังจะได้คำตอบนะไอ้หนู",
+                "en": "(closes the umbrella) ...Careful, kiddo. You might get an answer."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "play-chess",
+            "label": {
+              "th": "ลุง เล่นหมากรุกกันไหม",
+              "en": "Uncle, how about a game of chess?"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนาน) ...ลุงให้ไอ้หนูเดินก่อน",
+                "en": "(after a long while) ...You move first."
+              },
+              "who": "ally-lek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "ally-lek",
+          "believed": {
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "ฟังแล้วอุ่นดี... เอากุญแจห้องเก็บเอกสารไป อย่าบอกใคร",
+                "en": "That warms an old man... Here’s the key to the archive. Not a word."
+              },
+              "who": "ally-lek",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "ลุงเฝ้าประตูมายี่สิบปี รู้หรอกว่าใครพูดไม่หมด",
+                "en": "I’ve watched doors for twenty years. I know when somebody’s leaving something out."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "jar",
+          "asset": "prop.water-jar",
+          "name": {
+            "th": "โอ่งหน้ายิ้ม",
+            "en": "The jar with a smile"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "น้ำเกือบเต็ม ก้นโอ่งมีหมากรุกจมอยู่สิบสองตัว ขัดสะอาดทุกตัว",
+            "en": "Almost full. Twelve chess pieces lie at the bottom. Every one of them has been polished"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "name": {
+        "th": "ลิฟต์ ลงชั้นใต้ดิน",
+        "en": "The lift, going down"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "(เข้ามายืนข้างๆ ไม่หันมา) มีคนสารภาพกี่คนแล้ว",
+            "en": "(steps in beside you without turning) How many have confessed?"
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "tense",
+            "cut": "doors",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบเก้า ไม่มีใครเอาหนึ่งล้านสองไป",
+            "en": "Nineteen. None of them took one point two million."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณรู้ไหม ทำไมคนถึงสารภาพเรื่องเล็ก... เพราะเรื่องใหญ่ ไม่มีใครถาม",
+            "en": "Do you know why people confess to little things?... Because nobody asks about the big ones."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือเขาเปื้อนเขม่าดำสองนิ้ว นิ้วที่ใช้จับไม้ขีด",
+            "en": "Two of his fingers are black with soot. The two that hold a match."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลิฟต์ลงช้ามาก หรือเขากดปุ่มผิดชั้นไว้",
+          "en": "The lift is very slow. Or he has pressed the wrong button on purpose."
+        },
+        "options": [
+          {
+            "id": "soot",
+            "label": {
+              "th": "นิ้วไปโดนอะไรมา",
+              "en": "What happened to your fingers?"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "(มองนิ้วตัวเองนาน) ...ผมทำอาหาร ไม่เก่ง",
+                "en": "(looks at them a long time) ...I cook. Badly."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "whats-big",
+            "label": {
+              "th": "แล้วเรื่องใหญ่ของคุณคืออะไร",
+              "en": "And what’s your big one?"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "(ลิฟต์ดังติ๊ง) ...ถึงแล้ว",
+                "en": "(the lift goes ding) ...We’re here."
+              },
+              "who": "audit-pakorn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "small-talk",
+            "label": {
+              "th": "(มองเลขชั้น) ลิฟต์นี้เพลงเพราะเนอะ",
+              "en": "(watches the numbers) Nice music in this lift"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "ไม่มีเพลงครับ... ผมฮัมเอง",
+                "en": "There’s no music... I was humming."
+              },
+              "who": "audit-pakorn",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "rumour": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive",
+      "name": {
+        "th": "ห้องเก็บเอกสาร ไฟเสีย",
+        "en": "The archive, no light"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเก็บเอกสารไม่มีไฟ ตู้เหล็กเรียงเป็นแถวเหมือนหลุมศพ บนโต๊ะมีโคมไฟเก่าหนึ่งดวง ลุงเล็กไม่ยอมเปิดเอง",
+            "en": "The archive has no light. Steel cabinets stand in rows like graves. There is an old lamp on the desk. Uncle Lek will not switch it on himself."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "mystery",
+            "cut": "iris",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "แฟ้มปีที่สาม",
+              "en": "The file from three years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แฟ้มสีเทา ชั้นล่างสุด... ลุงไม่เคยเปิดนะ ลุงแค่ปัดฝุ่นให้มันทุกอาทิตย์",
+            "en": "The grey one, lowest shelf... I’ve never opened it. I only dust it, every week."
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงปัดฝุ่นให้แฟ้มที่ไม่เคยเปิดเนี่ยนะ",
+            "en": "You dust a file you’ve never opened?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็... เผื่อวันไหนมีคนมาหา มันจะได้ไม่จาม",
+            "en": "Well... If somebody ever comes for it, I don’t want them sneezing."
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเบิกค่าซ่อมหลังคาตึกห้า หนึ่งล้านสองแสนบาท ผู้ขอเบิก... ลายเซ็นโดนน้ำหยดใส่จนเลือน",
+            "en": "A bill: repair of the roof, Building 5. 1,200,000 baht. Signed by... water has dripped on the name until it ran."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หนึ่งล้านสอง กับรปภ. สิบสองคน คนละแสนพอดี",
+          "en": "One point two million, and twelve guards. A hundred thousand each, exactly."
+        },
+        "options": [
+          {
+            "id": "do-sums",
+            "label": {
+              "th": "ลุง... สิบสองคนนั้น ได้ซองคนละใบใช่ไหม",
+              "en": "Uncle... Each of the twelve got an envelope, didn’t they?"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "(ถอยออกไปนอกแสง) ...ลุงไม่ได้ยิน ลุงแก่แล้ว",
+                "en": "(steps out of the light) ...I didn’t hear that. I’m old."
+              },
+              "who": "ally-lek",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "who-signed",
+            "label": {
+              "th": "ลายเซ็นนี้ของใคร",
+              "en": "Whose signature is this?"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "ของคนที่หมุนปากกาสามรอบก่อนเซ็น... ลุงพูดมากไปแล้ว",
+                "en": "Somebody who twirls his pen three times before he signs... I talk too much."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "put-back",
+            "label": {
+              "th": "(ปัดฝุ่นแฟ้ม แล้ววางไว้ที่เดิม)",
+              "en": "(dusts the file and puts it back)"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "...ขอบใจนะไอ้หนู",
+                "en": "...Thank you, kiddo."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "silent"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lamp",
+          "asset": "prop.desk-lamp",
+          "name": {
+            "th": "โคมไฟเก่า",
+            "en": "The old lamp"
+          },
+          "x": 50,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ฝุ่นหนา ยกเว้นตรงสวิตช์ มีคนเปิดมันบ่อยกว่าที่ลุงบอก",
+            "en": "Thick with dust, but not on the switch. Somebody turns it on more often than Uncle Lek admits"
+          },
+          "turnsOn": {
+            "lights": true
+          }
+        },
+        {
+          "id": "grey-file",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "แฟ้มสีเทา",
+            "en": "The grey file"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ทุกปีมีคนตรวจแฟ้มนี้ และเขียนประโยคเดิมด้วยลายมือเดิม \"รอผู้ถาม\" ปีที่หนึ่ง ปีที่สอง ปีที่สาม",
+            "en": "Every year somebody has checked this file and written the same words in the same hand: “Waiting to be asked.” Year one. Year two. Year three"
+          },
+          "act": "open"
+        },
+        {
+          "id": "names",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเข้าเวรกะดึก",
+            "en": "The night guards’ logbook"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หน้าสุดท้ายมีชื่อสิบสามชื่อ ขีดฆ่าไปสิบสอง ข้างชื่อที่ขีดฆ่ามีลายมือพี่นก เขียนวันเกิดไว้ครบทุกคน",
+            "en": "Thirteen names on the last page. Twelve are crossed out. Beside each of those, in Nok’s handwriting, is a birthday"
+          },
+          "act": "read"
+        }
+      ],
+      "dark": true
+    },
+    {
+      "id": "call",
+      "name": {
+        "th": "หน้าห้องประชุม สามทุ่ม",
+        "en": "Outside the boardroom, 9 PM"
+      },
+      "backdrop": "backdrop.ceo-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ! กรรมการมาแล้วค่ะ! เขาจะให้พยานเปิดซอง สดๆ ตอนนี้มีคนดูเจ็ดพันคน! ...แม่ออกไปแล้วค่ะ",
+            "en": "Everyone! The board is here! The witness is going to open the envelope, live! Seven thousand people!... Mum’s gone to bed."
+          },
+          "who": "gossip-mook",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "night",
+            "music": "tense",
+            "cut": "static",
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "21:00 น.",
+              "en": "9:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่เองนะ... สิบสองใบนั้น พี่เป็นคนเซ็นเลิกจ้าง วันรุ่งขึ้นทุกคนได้ซองจากคนไม่บอกชื่อ พี่ดีใจจนไม่กล้าถามว่าใคร",
+            "en": "It’s me... Those twelve dismissals, I signed them. The next day each of them got an envelope from nobody. I was so glad that I never dared to ask who."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือถือคุณยังมีเบอร์แปลกนั้นอยู่ เบอร์ที่ชวนคุณขึ้นดาดฟ้า คุณไม่เคยโทรกลับไปเลย",
+            "en": "The strange number is still in your phone, the one that asked you up to the roof. You have never called it back."
+          },
+          "stage": {
+            "music": "mystery",
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อีกห้านาทีประตูจะเปิด ผอ.ปกรณ์ยืนอยู่ปลายทางเดิน กำลังหมุนปากกา",
+          "en": "The doors open in five minutes. At the end of the corridor stands Pakorn, twirling his pen."
+        },
+        "options": [
+          {
+            "id": "ring-it",
+            "label": {
+              "th": "(กดโทรกลับเบอร์แปลก)",
+              "en": "(call the strange number)"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "ที่ปลายทางเดิน กระเป๋าเสื้อของผอ.ปกรณ์ดังขึ้น เขาไม่รับ เขาแค่มองคุณ แล้วหลับตาลงเหมือนคนได้นั่งพัก",
+                "en": "At the end of the corridor Pakorn’s breast pocket begins to ring. He does not answer. He looks at you, and closes his eyes like a man who may sit down at last."
+              }
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "bait",
+            "label": {
+              "th": "(ชูซองให้กล้อง) เดี๋ยวได้รู้กัน",
+              "en": "(holds the envelope up to the camera) You’ll all know soon"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ! หนึ่งหมื่นคนแล้วค่ะ!",
+                "en": "Everyone! We’re at ten thousand!"
+              },
+              "who": "gossip-mook",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "walk-to",
+            "label": {
+              "th": "(เดินไปยืนข้างเขา ไม่พูดอะไร)",
+              "en": "(goes to stand beside him and says nothing)"
+            },
+            "next": "pocket",
+            "reply": {
+              "say": {
+                "th": "...คุณเป็นพยานที่เงียบที่สุดที่ผมเคยมี",
+                "en": "...You’re the quietest witness I ever had."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pocket",
+      "name": {
+        "th": "ปลายทางเดิน",
+        "en": "The end of the corridor"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมตรวจเงินทุกบาทในตึกนี้มาสิบเก้าปี ไม่เคยหายสักบาท... จนมีวันหนึ่ง เขาให้ผมตรวจคนสิบสองคน แล้วเขียนว่า \"ส่วนเกิน\"",
+            "en": "For nineteen years I have checked every baht in this building. Not one was ever missing... Then one day they had me check twelve people. And write “surplus”."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "cut": "none",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมมตินะครับ... สมมติมีคนคนหนึ่ง ซ่อมหลังคาที่ไม่ได้ซ่อม",
+            "en": "Let us suppose... Suppose there was a man, who repaired a roof that was never repaired."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาก็รอ",
+            "en": "And then he waited."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาทิ้งร่องรอยไว้ทุกปีครับ ชัดขึ้นทุกปี... คนทั้งตึกชมว่าเขาทำงานละเอียด",
+            "en": "He left a trace every year. A clearer one every year... The whole building praised him for being thorough."
+          },
+          "who": "audit-pakorn",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขายังพูดว่า \"คนคนหนึ่ง\" อยู่ เขารอประโยคเดียวจากคุณ",
+          "en": "He is still saying “a man”. He is waiting for one sentence from you."
+        },
+        "options": [
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "ผอ. เงินหนึ่งล้านสอง คุณเอาไปใช่ไหม",
+              "en": "Director. The one point two million. Was it you?"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "(หายใจออกยาวที่สุดในรอบสามปี) ...ครับ ขอบคุณครับ ที่ถาม",
+                "en": "(lets out the longest breath in three years) ...Yes. Thank you. For asking."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 3
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "dont-say",
+            "label": {
+              "th": "ไม่ต้องพูด ฉันเผาซองนี้ให้ก็ได้",
+              "en": "Don’t say it. I can burn this envelope for you"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "ผมเผามาสามสิบหกใบแล้วครับ... มันไม่หมด",
+                "en": "I’ve burnt thirty-six of them... It never burns up."
+              },
+              "who": "audit-pakorn",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": -1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "why-me",
+            "label": {
+              "th": "ทำไมต้องเป็นฉัน",
+              "en": "Why me?"
+            },
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "ทั้งบริษัทมีข้อมูลหาย มีคนเดียวที่ยืนอยู่หน้าไมโครเวฟ แล้วไม่วิ่งหนี",
+                "en": "The whole company’s data was gone, and one person stood there at the microwave and did not run."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "dodge"
+          }
+        ],
+        "say": {
+          "to": "audit-pakorn",
+          "believed": {
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ...คุณพูดเหมือนคนที่เคยรับผิดแทนมาก่อน",
+                "en": "(nods slowly) ...You talk like someone who has taken the blame before."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "board",
+            "reply": {
+              "say": {
+                "th": "...เกือบแล้วครับ เกือบจะถามแล้ว",
+                "en": "...Almost. You almost asked."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "his-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือในกระเป๋าเสื้อเขา",
+            "en": "The phone in his breast pocket"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "ปกรณ์",
+              "en": "Pakorn"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "คุณไข่เจียว",
+                  "en": "The Omelette"
+                },
+                "messages": [
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "(ร่าง ไม่ได้ส่ง) ช่วยถามผมทีได้ไหมครับ",
+                      "en": "(draft, not sent) Could you please ask me"
+                    },
+                    "at": "17:31"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "(ร่าง ไม่ได้ส่ง) ผมเหนื่อยแล้วครับ",
+                      "en": "(draft, not sent) I am tired"
+                    },
+                    "at": "17:40"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ได้ยินว่าคุณล้มบริษัทด้วยไข่เจียว สนใจขึ้นมาคุยเรื่องงานบนดาดฟ้าไหม",
+                      "en": "I hear you brought down a company with an omelette. Care to come up to the roof and talk about a job?"
+                    },
+                    "at": "17:58"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "name": {
+        "th": "ห้องประชุมกรรมการ",
+        "en": "The boardroom"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "กรรมการเจ็ดคน กล้องหนึ่งตัว ซองหนึ่งใบวางอยู่กลางโต๊ะ ไม่มีใครกล้าวางแก้วน้ำใกล้มัน",
+            "en": "Seven directors, one camera, and an envelope in the middle of the table. Nobody dares to put a glass down near it."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "tense",
+            "cut": "doors",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-mook",
+                "spot": "far-left"
+              }
+            ],
+            "card": {
+              "th": "เปิดซอง",
+              "en": "The envelope is opened"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ยกสุดท้ายแล้วครับท่านผู้ชม ทั้งสนามเงียบกริบ...",
+            "en": "(whispers) The last round, ladies and gentlemen. You could hear a pin drop..."
+          },
+          "who": "senior-hype",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลุกขึ้นครึ่งตัว) ก่อนเปิดซอง ผมมีเรื่อง...",
+            "en": "(half rises) Before we open it, there’s something I..."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประตูเปิดผาง ลุงเล็กเดินเข้ามา ถอดหมวก วางลงข้างซอง",
+            "en": "The door flies open. Uncle Lek walks in, takes off his cap, and lays it next to the envelope."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "shots": ["whip"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงเอาไปเอง หนึ่งล้านสอง... เอาไปซื้อหวย ไม่ถูกสักงวด",
+            "en": "It was me. One point two million... I spent it on the lottery. Never won."
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "ally-lek",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากกาหลุดมือ) ลุง...",
+            "en": "(drops his pen) Lek..."
+          },
+          "who": "audit-pakorn",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กรรมการถอนหายใจโล่งอก คดีปิดง่ายดี ลุงเล็กขยิบตาให้คุณ อย่าพูดนะ",
+          "en": "The directors sigh with relief: an easy case. Uncle Lek winks at you. Don’t say a word."
+        },
+        "options": [
+          {
+            "id": "roof-leaks",
+            "label": {
+              "th": "ไม่ใช่ลุง ลองมองเพดานสิ หลังคานี้ซ่อมหรือยัง",
+              "en": "It wasn’t him. Look up. Was this roof ever repaired?"
+            },
+            "next": "stands",
+            "reply": {
+              "say": {
+                "th": "ทุกคนเงยหน้า น้ำหยดหนึ่งตกลงกลางซอง ติ๋ง ผอ.ปกรณ์ลุกขึ้นยืน",
+                "en": "Everybody looks up. One drop falls on the middle of the envelope. Plop. Pakorn gets to his feet."
+              }
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "turn-to-him",
+            "label": {
+              "th": "(ไม่มองกรรมการ มองผอ.ปกรณ์) ถึงคิวคุณแล้ว",
+              "en": "(looks at nobody but Pakorn) It’s your turn now"
+            },
+            "next": "stands",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้น เก้าอี้ล้ม) ...เก็บหมวกครับลุง",
+                "en": "(gets up, and his chair falls over) ...Pick up your cap, Lek."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "nerve",
+                  "min": 1
+                }
+              ],
+              "picked": []
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "it-was-everyone",
+            "label": {
+              "th": "ในซองมีชื่อทุกคนในตึก รวมถึงคนที่นั่งโต๊ะนี้",
+              "en": "Everyone’s name is in there. Yours too"
+            },
+            "next": "chaos",
+            "reply": {
+              "say": {
+                "th": "ทุกคนคะ! กรรมการวิ่งไปห้องน้ำสามคนแล้วค่ะ!",
+                "en": "Everyone! Three directors have run for the toilet!"
+              },
+              "who": "gossip-mook",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "keep-quiet",
+            "label": {
+              "th": "(มองหมวกบนโต๊ะ ไม่พูดอะไร)",
+              "en": "(looks at the cap on the table and says nothing)"
+            },
+            "next": "cap",
+            "reply": {
+              "say": {
+                "th": "(ยิ้ม) ...เด็กดี",
+                "en": "(smiles) ...Good kid."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": -2
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stands",
+      "name": {
+        "th": "ห้องเดิม เก้าอี้ล้มหนึ่งตัว",
+        "en": "The same room, one chair on the floor"
+      },
+      "backdrop": "backdrop.company-meeting-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมเองครับ ใบเบิกนั้นลายเซ็นผม เงินอยู่กับรปภ. สิบสองคนที่บริษัทไล่ออกก่อนได้บำนาญหนึ่งเดือน",
+            "en": "It was me. I signed that bill. The money went to the twelve guards this company dismissed a month before their pension."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไอ้กรณ์... ลุงเตรียมมาสามปี บทนี้ลุงท่องทุกคืน",
+            "en": "Korn, my boy... Three years I’ve had that speech ready. I practised it every night."
+          },
+          "who": "ally-lek",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมรู้ครับ... ผมได้ยินจากบันไดหนีไฟ",
+            "en": "I know... I could hear you from the fire stairs."
+          },
+          "who": "audit-pakorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดมือถือลง) ...มุกปิดกล้องแล้วค่ะ เรื่องนี้ไม่ต้องมีคนดู",
+            "en": "(lowers her phone) ...I’ve switched it off. This one doesn’t need viewers."
+          },
+          "who": "gossip-mook",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประธานถามคุณคำถามสุดท้าย \"พยานมีอะไรจะเพิ่มเติมไหม\" ทุกคนมองซองเปล่า",
+          "en": "“Has the witness anything to add?” asks the chairman. They all look at the empty envelope."
+        },
+        "options": [
+          {
+            "id": "fill-it",
+            "label": {
+              "th": "(วางปากกาบนซอง) มันว่างไว้ให้พวกคุณเขียนชื่อสิบสองคนนั้น",
+              "en": "(puts a pen on it) It’s empty so you can write the twelve names"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "ประธานหยิบปากกา แล้วพบว่าตัวเองไม่รู้จักชื่อใครเลยสักคน โทรศัพท์คุณดัง พี่นกอ่านให้ฟังทีละชื่อ พร้อมวันเกิด",
+                "en": "The chairman takes the pen, and finds that he does not know one of the names. Your phone rings. Nok reads them out, one by one, with their birthdays."
+              }
+            },
+            "change": {
+              "nerve": 1
+            },
+            "needs": {
+              "meters": [
+                {
+                  "id": "nerve",
+                  "min": 5
+                }
+              ],
+              "picked": []
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "honest-man",
+            "label": {
+              "th": "เขาตรวจคุณมาสิบเก้าปี ปีนี้ลองตรวจตัวเองบ้าง",
+              "en": "He has audited you for nineteen years. Try auditing yourselves"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) หมัดฮุกครับ... หมัดฮุก",
+                "en": "(whispers) A left hook... What a hook."
+              },
+              "who": "senior-hype",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "nothing-more",
+            "label": {
+              "th": "ไม่มี เขาพูดครบแล้ว",
+              "en": "No. He’s said it all"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(ก้มหัวให้คุณ) ครบทุกบาทครับ",
+                "en": "(bows to you) Every last baht."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chaos",
+      "name": {
+        "th": "โถงลิฟต์ โกลาหล",
+        "en": "The lift hall, in chaos"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ข่าวไปถึงทุกชั้นในสี่สิบวินาที คนวิ่งเอาของมาคืนจนโถงเต็ม มีคนคืนเก้าอี้ผู้บริหาร มีคนคืนประตู",
+            "en": "The news reaches every floor in forty seconds. People come running with what they took. Somebody returns an executive chair. Somebody returns a door."
+          },
+          "stage": {
+            "mood": "alarm",
+            "music": "festival",
+            "cut": "static",
+            "sounds": [
+              {
+                "id": "steps"
+              },
+              {
+                "id": "crash",
+                "at": 0.4
+              }
+            ],
+            "shots": ["pan"],
+            "effects": [
+              {
+                "id": "bars"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ลุกฮือทั้งเวทีครับ! ท่านรองประธานคืนต้นไทร! ต้นไทร! เอาออกไปได้ยังไง!",
+            "en": "It’s a riot! The vice-president is returning a fig tree! A whole tree! How did he get it out?"
+          },
+          "who": "senior-hype",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สวมหมวกคืน งง) แล้ว... ลุงยังโดนจับอยู่ไหม",
+            "en": "(puts his cap back on, lost) So... am I still arrested?"
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่มีใครฟังผมเลย",
+            "en": "...Nobody is listening to me."
+          },
+          "who": "audit-pakorn",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผอ.ปกรณ์ยืนอยู่กลางโถง อ้าปากมาสามรอบแล้ว ไม่มีใครได้ยิน",
+          "en": "Pakorn stands in the middle of the hall. Three times he has opened his mouth. Nobody hears him."
+        },
+        "options": [
+          {
+            "id": "megaphone",
+            "label": {
+              "th": "(ส่งโทรโข่งให้เขา)",
+              "en": "(hands him the megaphone)"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(ใส่โทรโข่ง เบามาก) ...ผมเองครับ",
+                "en": "(into the megaphone, very quietly) ...It was me."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "open-box",
+            "label": {
+              "th": "(ตั้งโต๊ะรับสารภาพ แจกบัตรคิว)",
+              "en": "(sets up a desk and hands out queue numbers)"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "เบอร์ 214 เชิญค่ะ! เบอร์ 214 คืนประตู!",
+                "en": "Number 214, please! Number 214, with the door!"
+              },
+              "who": "gossip-mook",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "megaphone",
+          "asset": "prop.megaphone",
+          "name": {
+            "th": "โทรโข่งที่มีคนเอามาคืน",
+            "en": "A megaphone somebody has returned"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "มีป้ายติด \"ขอยืม 5 นาที\" ลงวันที่เจ็ดปีก่อน",
+            "en": "There is a label on it: “Borrowed for five minutes”. It is seven years old"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "cap",
+      "name": {
+        "th": "ป้อมยาม ห้าทุ่ม",
+        "en": "The guard’s post, 11 PM"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "ลุงเล็กเก็บของใส่ถุงใบเดียว ร่ม กระติก กระดานหมากรุก ยี่สิบปีใส่ถุงได้ใบเดียว",
+            "en": "Uncle Lek packs his things into one bag: an umbrella, a flask, a chessboard. Twenty years go into one bag."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "cut": "black",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "23:00 น.",
+              "en": "11:00 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไอ้กรณ์มันมีลูกเล็ก ลุงมีแต่กระดานหมากรุก คิดเลขง่ายจะตาย",
+            "en": "Korn has a little one at home. I’ve got a chessboard. It’s an easy sum."
+          },
+          "who": "ally-lek",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนบันได ผอ.ปกรณ์ยืนอยู่ในเงา ถือปากกา ไม่ลงมา",
+            "en": "On the stairs, in the shadow, stands Pakorn with his pen. He does not come down."
+          },
+          "stage": {
+            "shots": ["shade"],
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูรั้วเลื่อนเปิด ลุงยังไม่เดิน เหมือนลืมอะไรไว้",
+          "en": "The gate slides open. He does not go yet, as if he had forgotten something."
+        },
+        "options": [
+          {
+            "id": "call-up",
+            "label": {
+              "th": "(ตะโกนขึ้นบันได) ผอ.! ลงมาถือถุงให้ลุงเอง!",
+              "en": "(shouts up the stairs) Director! Come and carry this bag yourself!"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(ลงมา ทีละขั้น หยิบถุง) ...กลับขึ้นไปครับลุง ผมพูดเอง",
+                "en": "(comes down, step by step, and takes the bag) ...Back upstairs, Lek. I’ll tell them myself."
+              },
+              "who": "audit-pakorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "one-game",
+            "label": {
+              "th": "(วางกระดานหมากรุก) ตาหนึ่งก่อนไป",
+              "en": "(sets out the chessboard) One game before you go"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(เดินเบี้ยหนึ่งตัว) ...ลุงชนะ คืนนี้ลุงชนะ",
+                "en": "(moves one pawn) ...I win. Tonight I win."
+              },
+              "who": "ally-lek",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-bye",
+            "label": {
+              "th": "โชคดีนะลุง",
+              "en": "Good luck, Uncle"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "ดาดฟ้าฝากด้วย... ฝนตก อย่าลืมเทโอ่ง",
+                "en": "Look after the roof... When it rains, empty the jar."
+              },
+              "who": "ally-lek",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": -1
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "morning",
+      "name": {
+        "th": "ดาดฟ้าตึกห้า เช้าวันใหม่",
+        "en": "The roof of Building 5, morning"
+      },
+      "backdrop": "backdrop.rooftop-building-5",
+      "lines": [
+        {
+          "say": {
+            "th": "เช้า ถังขยะสีแดงเย็นแล้ว เป็นครั้งแรกในสามปีที่ก้นถังไม่มีเถ้าใหม่",
+            "en": "Morning. The red bin is cold. For the first time in three years there is no new ash in it."
+          },
+          "stage": {
+            "mood": "dawn",
+            "music": "quiet",
+            "cut": "white",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "card": {
+              "th": "เช้าวันใหม่",
+              "en": "The next morning"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือกาแฟสองแก้ว) พี่ชงมาให้... จากซองที่คืนไปนั่นแหละ อย่าบอกใคร",
+            "en": "(with two cups) I made you a coffee... From the ones I gave back. Don’t tell."
+          },
+          "who": "senior-hype",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซองเปล่าอยู่ในกระเป๋าคุณทั้งคืน มันยับหมดแล้ว แต่ไม่มีใครขอคืน",
+            "en": "The empty envelope has been in your pocket all night. It is badly creased. Nobody has asked for it back."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จะทำยังไงกับซองนี้ดี",
+          "en": "What will you do with it?"
+        },
+        "options": [
+          {
+            "id": "keep-it",
+            "label": {
+              "th": "(เขียนหน้าซอง) \"ถามได้\" แล้วแปะไว้ที่ประตูดาดฟ้า",
+              "en": "(write “You may ask” on it and pin it to the roof door)"
+            },
+            "next": "finish",
+            "change": {
+              "nerve": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "burn-it",
+            "label": {
+              "th": "(โยนลงถังแดง) ใบสุดท้ายแล้วนะ",
+              "en": "(drop it into the red bin) The last one"
+            },
+            "next": "finish",
+            "tone": "bold"
+          },
+          {
+            "id": "sell-it",
+            "label": {
+              "th": "(ตั้งประมูล) ซองหลักฐาน ของแท้",
+              "en": "(put it up for auction) Genuine evidence"
+            },
+            "next": "finish",
+            "change": {
+              "rumour": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s04-office-startup",
+  "cover": {
+    "who": "audit-pakorn",
+    "backdrop": "backdrop.rooftop-building-5"
+  },
+  "follows": {
+    "story": "office-meeting",
+    "title": {
+      "th": "ข้อมูลบริษัทหายตอนเที่ยงตรง",
+      "en": "The Company Data Vanished at Noon"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "three-oclock",
+        "title": {
+          "th": "บ่ายสาม ตึกตรงข้าม",
+          "en": "Three O’Clock, Across the Street"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "เที่ยงนี้หน้าต่างตึกตรงข้ามมีกระดาษแปะเหมือนทุกวัน แต่ไม่ได้เขียนว่ากินข้าวยัง มันเขียนว่า \"อย่าขึ้นไปคนเดียว\"",
+              "en": "At noon there is a sheet of paper in the window across the street, as always. Today it does not say “Eaten yet?” It says: “Don’t go up alone.”"
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "mystery",
+              "shots": ["closer"],
+              "sounds": [
+                {
+                  "id": "paper",
+                  "power": "soft"
+                }
+              ]
+            }
+          },
+          {
+            "say": {
+              "th": "เบอร์ที่ส่งข้อความหาน้อง... พี่ไม่รู้จักนะ บริษัทพี่ก็ไม่ได้ส่ง",
+              "en": "That number that texted you... I don’t know it. It isn’t us."
+            },
+            "who": "hr-head",
+            "pose": "neutral",
+            "stage": {
+              "voice": {
+                "through": "phone",
+                "tone": "low",
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "no-rehearsal",
+        "title": {
+          "th": "ห้ามซ้อม",
+          "en": "No Rehearsals"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "วันนี้คุณพรีเซนต์เสร็จ โลโก้หล่นจากจอตามสัญญา ลูกค้าปรบมือ ทุกคนกลับบ้าน เหลือคุณกับข้อความจากเบอร์แปลก",
+              "en": "Your presentation is over. The logo fell off the screen, as the contract demands. The client clapped. Everybody has gone home but you, and a text from a strange number."
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "mystery",
+              "shots": ["closer"]
+            }
+          },
+          {
+            "say": {
+              "th": "ขึ้นดาดฟ้าเหรอ... คนที่บอกว่า \"{lie}\" ไม่ควรไปไหนคนเดียวนะน้อง",
+              "en": "The roof?... Somebody who said “{lie}” shouldn’t go anywhere alone."
+            },
+            "who": "senior-hype",
+            "pose": "neutral",
+            "stage": {
+              "stand": [
+                {
+                  "who": "senior-hype",
+                  "spot": "left"
+                }
+              ],
+              "voice": {
+                "tone": "nervous",
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "ask-first",
+        "title": {
+          "th": "ถามน้องก่อน",
+          "en": "Ask the New One First"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "ป้าย \"ถามน้องก่อน\" บนไมโครเวฟมีคนแปะโน้ตทับ ลายมือที่คุณไม่รู้จัก \"งั้นขึ้นมาถามผมบ้าง\"",
+              "en": "Somebody has stuck a note over “Ask the new one first” on the microwave. You do not know the handwriting. “Then come up,” it says, “and ask me.”"
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "mystery",
+              "shots": ["hand"],
+              "sounds": [
+                {
+                  "id": "paper",
+                  "power": "soft"
+                }
+              ]
+            }
+          },
+          {
+            "say": {
+              "th": "ลายมือนี้... พี่เคยเห็นในใบเบิกซ่อมหลังคา เมื่อสามปีก่อน",
+              "en": "That handwriting... I’ve seen it. On a bill for the roof, three years ago."
+            },
+            "who": "hr-head",
+            "pose": "neutral",
+            "stage": {
+              "stand": [
+                {
+                  "who": "hr-head",
+                  "spot": "right"
+                }
+              ],
+              "voice": {
+                "tone": "low",
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "two-boxes",
+        "title": {
+          "th": "กล่องสองใบ",
+          "en": "Two Boxes"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "คุณไม่ได้ทำงานที่นี่แล้ว คุณแค่กลับมาคืนบัตรพนักงาน เครื่องสแกนควรร้องเตือน แต่มันเปิดประตูให้ เหมือนมีคนลืมลบชื่อคุณ หรือตั้งใจไม่ลบ",
+              "en": "You no longer work here. You have only come to hand back your card. The gate ought to refuse it. It opens. Somebody forgot to delete your name, or chose not to."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "mystery",
+              "shots": ["closer"],
+              "sounds": [
+                {
+                  "id": "buzzer",
+                  "power": "soft"
+                }
+              ]
+            }
+          },
+          {
+            "say": {
+              "th": "มือถือสั่น เบอร์แปลก \"ชั้นบนสุด ผมรู้ว่าไม่ใช่ความผิดคุณ\"",
+              "en": "Your phone buzzes. The strange number: “Top floor. I know it was not your fault.”"
+            },
+            "stage": {
+              "sounds": [
+                {
+                  "id": "message"
+                }
+              ],
+              "voice": {
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "หกโมงเย็น ข้อความจากเบอร์แปลกยังอยู่ในมือ \"ได้ยินว่าคุณล้มบริษัทด้วยไข่เจียว ขึ้นมาคุยเรื่องงานบนดาดฟ้าไหม\"",
+              "en": "Six in the evening. The strange text is still in your hand: “I hear you brought down a company with an omelette. Care to come up to the roof and talk about a job?”"
+            },
+            "stage": {
+              "mood": "evening",
+              "music": "mystery",
+              "shots": ["closer"],
+              "sounds": [
+                {
+                  "id": "message"
+                }
+              ]
+            }
+          },
+          {
+            "say": {
+              "th": "งานอะไรคุยกันบนดาดฟ้า",
+              "en": "What job do you talk about on a roof?"
+            },
+            "who": "you",
+            "stage": {
+              "voice": {
+                "tone": "mutter",
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "twelve-names",
+      "title": {
+        "th": "สิบสองชื่อ",
+        "en": "Twelve Names"
+      },
+      "text": {
+        "th": "บริษัทคืนบำนาญให้สิบสองคนย้อนหลังทุกเดือน เช้าวันจันทร์ รปภ. สิบสองคนขึ้นมาบนดาดฟ้า แต่ละคนถือซองคืนหนึ่งใบ ผอ.ปกรณ์นับครบทุกบาท แล้วเซ็นแฟ้มสีเทาว่า \"มีผู้ถามแล้ว\"",
+        "en": "The company pays the twelve their pensions, for every month since. On Monday twelve old guards come up to the roof, each with an envelope to give back. Pakorn counts it to the last baht. Then he signs the grey file: “Somebody asked.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(กางกระดาน) สิบสามคนครบ ใครแพ้ลงไปเฝ้าชั้นใต้ดิน",
+            "en": "(sets out the board) All thirteen of us. The loser walks the basement."
+          },
+          "who": "ally-lek",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "cut": "white",
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมต้องไปรายงานตัวบ่ายสองครับ... ทันตานึงไหม",
+            "en": "I have to turn myself in at two... Is there time for a game?"
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สำหรับเอ็ง มีทั้งวัน",
+            "en": "For you, my boy, there’s all day."
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกพี่ๆ ลืมไปแล้วแน่เลย ว่าวันนี้วันเกิดใคร",
+            "en": "I bet none of you remember whose birthday it is today."
+          },
+          "who": "hr-head",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนเงียบ แล้วหันไปมองผอ.ปกรณ์พร้อมกัน เขากำลังหาอะไรในกระเป๋า หาไม่เจอ เขาใช้ซองเปล่าของคุณเช็ดตา",
+            "en": "They all fall silent. Then they all turn to look at Pakorn. He is searching his pockets for something. In the end he wipes his eyes on your empty envelope."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["pull"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["fill-it"]
+      },
+      "backdrop": "backdrop.rooftop-building-5"
+    },
+    {
+      "id": "confession-desk",
+      "title": {
+        "th": "แผนกรับสารภาพ",
+        "en": "The Confessions Department"
+      },
+      "text": {
+        "th": "คุณได้เลื่อนตำแหน่งเป็นหัวหน้าแผนกใหม่ มีพนักงานคนเดียวคือซองเปล่าหนึ่งใบ ใส่กรอบไว้บนผนัง ของในบริษัทไม่เคยหายอีกเลย มีแต่เพิ่ม เดือนนี้มีคนเอาต้นไทรมาคืนต้นที่สอง ทั้งที่หายไปแค่ต้นเดียว",
+        "en": "You are made head of a new department. It has one employee: an empty envelope, framed, on the wall. Nothing ever goes missing again. There is only more of everything. This month somebody returned a second fig tree. Only one was ever stolen."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนคะ วันนี้วันครบรอบหนึ่งเดือนของซอง! มีเค้กค่ะ!",
+            "en": "Everyone, the envelope is one month old today! There’s cake!"
+          },
+          "who": "gossip-mook",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "festival",
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-mook",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ท้าชิงรายต่อไป! ถือ... นั่นลิฟต์เหรอครับ?!",
+            "en": "The next challenger! Carrying... is that a lift?!"
+          },
+          "who": "senior-hype",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "senior-hype",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(บัตรคิวเบอร์หนึ่ง ยับมาก) ...ผมมาทุกวันเลยครับ คิวมันไม่ถึงผมสักที",
+            "en": "(a very worn ticket, number one) ...I come every day. They never seem to call my number."
+          },
+          "who": "audit-pakorn",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เบอร์หนึ่ง เชิญ",
+            "en": "...Number one, please."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["it-was-everyone"]
+      },
+      "backdrop": "backdrop.office-meeting"
+    },
+    {
+      "id": "thirty-seven",
+      "title": {
+        "th": "ใบที่สามสิบเจ็ด",
+        "en": "The Thirty-Seventh"
+      },
+      "text": {
+        "th": "คณะกรรมการหาหวยไม่เจอสักใบ เลยบันทึกว่า \"หลักฐานไม่เพียงพอ\" ลุงเล็กได้กลับเข้ากะ ผอ.ปกรณ์กลับเข้าห้อง ทุกอย่างเหมือนเดิม ยกเว้นอย่างเดียว ตอนนี้มีสามคนที่รู้ และทุกเย็นหกโมง ทั้งสามคนกินข้าวด้วยกันบนดาดฟ้า",
+        "en": "The board cannot find a single lottery ticket. “Insufficient evidence,” it writes. Uncle Lek is back on his shift, Pakorn is back in his room. Nothing has changed but one thing. Three people know now. And at six every evening the three of them eat together on the roof."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เดือนนี้ผมเขียนอีกใบครับ... ใบที่สามสิบเจ็ด",
+            "en": "I wrote another one this month... The thirty-seventh."
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม้ขีดอยู่นี่",
+            "en": "Matches are here."
+          },
+          "who": "ally-lek",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เดือนนี้ผมยังไม่เผาครับ ฝากไว้ก่อนได้ไหม",
+            "en": "...I won’t burn it this time. Would you keep it for me?"
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายื่นซองให้คุณ คราวนี้มันหนัก",
+            "en": "He holds out an envelope to you. This time it is heavy."
+          },
+          "stage": {
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "paper",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["one-game"]
+      },
+      "backdrop": "backdrop.rooftop-building-5"
+    },
+    {
+      "id": "wrong-man",
+      "title": {
+        "th": "หมวกบนโต๊ะ",
+        "en": "The Cap on the Table"
+      },
+      "text": {
+        "th": "ลุงเล็กถูกจารึกว่าเป็นคนโกงหวย ผอ.ปกรณ์ได้โล่พนักงานตรวจสอบดีเด่น เขาวางโล่ไว้ใต้รอยรั่ว รองน้ำ คุณเดินผ่านทุกวัน และทุกวันก็คิดว่าพรุ่งนี้จะพูด",
+        "en": "They put it down in writing: Lek, thief, lottery. Pakorn is given a shield for outstanding audit. He puts it under the leak, to catch the water. You walk past it every day. And every day you think: tomorrow I’ll say something."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ปลายปี แฟ้มสีเทามีบรรทัดใหม่ ลายมือเดิม \"รอผู้ถาม ปีที่สี่\"",
+            "en": "At the end of the year there is a new line in the grey file, in the same hand: “Waiting to be asked. Year four.”"
+          },
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "plop",
+                "power": "soft"
+              },
+              {
+                "id": "plop",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินสวนกันหน้าลิฟต์) ...คุณมีอะไรจะถามผมไหมครับ",
+            "en": "(passing you at the lift) ...Is there anything you want to ask me?"
+          },
+          "who": "audit-pakorn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...",
+            "en": "..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์เปิด เขาเดินเข้าไป ประตูค่อยๆ ปิด ยังพอมีเวลาพูดหนึ่งประโยค",
+            "en": "The lift opens. He walks in. The doors begin to close. There is just time for one sentence."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["say-bye"]
+      },
+      "backdrop": "backdrop.condo-elevator-lobby"
+    },
+    {
+      "id": "dry-night",
+      "title": {
+        "th": "คืนแรกที่หลังคาไม่รั่ว",
+        "en": "The First Dry Night"
+      },
+      "text": {
+        "th": "ผอ.ปกรณ์รับโทษ รอลงอาญา ทำงานบริการสังคมสองร้อยชั่วโมง เขาขอเลือกงานเอง ซ่อมหลังคาตึกห้า ลุงเล็กถือบันไดให้ คราวนี้มีใบเสร็จจริงทุกใบ",
+        "en": "Pakorn gets a suspended sentence and two hundred hours of community work. He asks to choose the work himself: the roof of Building 5. Uncle Lek holds the ladder. This time every receipt is real."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนนั้นฝนตกหนัก ทุกคนยืนล้อมโอ่งหน้ายิ้ม รอ",
+            "en": "That night it pours. They all stand round the jar with the smile, waiting."
+          },
+          "stage": {
+            "mood": "rain",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "thunder",
+                "power": "soft"
+              }
+            ],
+            "shots": ["drop"]
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่หยดว่ะ",
+            "en": "...Not a drop."
+          },
+          "who": "ally-lek",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-lek",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่าซ่อมจริง สองหมื่นสามครับ... ถูกกว่าที่ผมเบิกไปห้าสิบสองเท่า",
+            "en": "The real repair came to twenty-three thousand... I overcharged them fifty-two times."
+          },
+          "who": "audit-pakorn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "audit-pakorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงเล็กเอาหมากรุกสิบสองตัวขึ้นจากโอ่ง เช็ดทีละตัว วางบนกระดาน เหลือที่ว่างฝั่งตรงข้ามไว้ให้คุณ",
+            "en": "Uncle Lek takes the twelve pieces out of the jar, dries them one by one, and sets them on the board. The seat across from him is for you."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "chill",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.rooftop-building-5"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ซอง",
+        "en": "envelope"
+      },
+      {
+        "th": "หลังคา",
+        "en": "roof"
+      },
+      {
+        "th": "ถาม",
+        "en": "ask"
+      },
+      {
+        "th": "ความจริง",
+        "en": "truth"
+      },
+      {
+        "th": "หมากรุก",
+        "en": "chess"
+      },
+      {
+        "th": "กาแฟ",
+        "en": "coffee"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "ตำรวจ",
+        "en": "police"
+      },
+      {
+        "th": "ไม่รู้",
+        "en": "no idea"
+      },
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "โกง",
+        "en": "cheat"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "twelve-names": {
+      "th": "เขาทิ้งร่องรอยไว้สามปีเพื่อรอประโยคเดียว ถามเขาตรงๆ แล้วให้คนอื่นเขียนชื่อที่ลืม",
+      "en": "For three years he has left traces, waiting for one sentence. Ask him to his face. Then let the others write down whom they forgot"
+    },
+    "confession-desk": {
+      "th": "ซองเปล่าน่ากลัวกว่าซองที่มีของ ใช้มันให้คุ้ม",
+      "en": "An empty envelope is scarier than a full one. Make the most of it"
+    },
+    "thirty-seven": {
+      "th": "บางคนยังไม่พร้อม แต่ไม่ต้องรอคนเดียวแล้ว",
+      "en": "Some people are not ready yet. But they need not wait alone"
+    },
+    "wrong-man": {
+      "th": "เห็นหมวกวางอยู่บนโต๊ะ แล้วไม่มีใครพูดอะไร",
+      "en": "A cap lay on the table, and nobody said a word"
+    },
+    "dry-night": {
+      "th": "ช่วยให้เขากล้าพูดด้วยปากตัวเอง",
+      "en": "Help him find the courage to say it himself"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-noir-tape-betrayal",
+    "line": {
+      "th": "ก้นตู้ในห้องเก็บเอกสารมีเทปคาสเซ็ตหนึ่งม้วน ไม่มีป้าย มีแค่รูปหมากรุกกับคำว่า \"ฟังหน้า B\"",
+      "en": "At the bottom of a cabinet in the archive lies a cassette. It has no label, only a drawing of a chess piece and the words: “Listen to side B”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ally-lek",
+      "ask": {
+        "th": "ไอ้หนู ขึ้นลิฟต์มาชั้นบนสุดทำไม ดึกป่านนี้",
+        "en": "Kiddo, what brings you to the top floor this late?"
+      },
+      "ideas": [
+        {
+          "th": "มาดูว่าดาวยังอยู่ครบไหม",
+          "en": "checking that the stars are all there"
+        },
+        {
+          "th": "ลิฟต์พามาเอง",
+          "en": "the lift brought me"
+        },
+        {
+          "th": "ตามหาที่กินข้าวเงียบๆ",
+          "en": "looking for a quiet place to eat"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

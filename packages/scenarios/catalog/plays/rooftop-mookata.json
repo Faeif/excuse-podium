@@ -1,0 +1,3231 @@
+{
+  "title": {
+    "th": "สารภาพรักข้างเตาหมูกระทะ",
+    "en": "Confession by the Barbecue"
+  },
+  "tagline": {
+    "th": "ซ้อมมาสามเดือน โดนขัดเจ็ดครั้งในคืนเดียว",
+    "en": "Three months of practice. Seven interruptions in one night"
+  },
+  "synopsis": {
+    "th": "คุณซ้อมบอกรักมาสามเดือน กับกระจก กับแมว กับหมอนข้าง คืนนี้ลมดี ไฟสวย เธอนั่งอยู่ตรงหน้า แล้วแฟนเก่าของเธอก็ลากเก้าอี้มานั่ง พร้อมหมูสามชั้นรูปหัวใจ",
+    "en": "Three months of practice on a mirror, a cat and a pillow. Tonight she is right in front of you. Then her ex pulls up a chair, with pork in the shape of a heart."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "mind",
+      "name": {
+        "th": "มายด์",
+        "en": "Mind"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "อยู่ตึกเดียวกับคุณ ถือแก้วชานมตลอดเวลา จำเรื่องเล็กๆ ได้ทุกเรื่อง และทำกุญแจหล่นบ่อยมาก",
+        "en": "Lives in your building. Never without her milk tea, forgets nothing small, and drops her keys a lot"
+      },
+      "secret": {
+        "th": "รู้มาสามเดือนแล้ว ว่าคุณจะพูดอะไร ทุกคำ",
+        "en": "Has known for three months what you are going to say. Every word"
+      }
+    },
+    {
+      "id": "guy",
+      "name": {
+        "th": "กาย แฟนเก่ามายด์",
+        "en": "Guy, Mind’s Ex"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "หล่อ เก๊ก พูดน้อย แต่ย่างหมูให้ทุกคนเงียบๆ",
+        "en": "Handsome, cool, says little, and quietly grills everybody’s pork"
+      },
+      "secret": {
+        "th": "เคยสารภาพรักได้สมบูรณ์แบบ ด้วยคำพูดที่จ้างคนอื่นเขียน",
+        "en": "Once made a perfect declaration of love, in words he had paid somebody else to write"
+      }
+    },
+    {
+      "id": "palm",
+      "name": {
+        "th": "ปาล์ม เพื่อนแอบถ่าย",
+        "en": "Palm, the Secret Filmer"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ถ่ายทุกอย่าง พูดเหมือนพิธีกรรายการหาคู่ รับสินบนเป็นหมู",
+        "en": "Films everything, talks like the host of a dating show, accepts bribes in pork"
+      },
+      "secret": {
+        "th": "รับสินบนจากทุกคนบนโต๊ะนี้แล้ว รวมถึงคุณ",
+        "en": "Has taken a bribe from everyone at this table, you included"
+      }
+    },
+    {
+      "id": "auntie-lek",
+      "name": {
+        "th": "ป้าเล็ก เจ้าของร้าน",
+        "en": "Auntie Lek, the Owner"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "หัวเราะดังกว่าเสียงน้ำมัน ร้องเพลงวันเกิดให้โต๊ะที่ไม่มีใครเกิด",
+        "en": "Laughs louder than the frying, and sings for birthdays that nobody is having"
+      },
+      "secret": {
+        "th": "มีคนโทรมาสั่งไว้ว่า ต้องร้องตอนไหน",
+        "en": "Somebody rang her up, and told her exactly when to sing"
+      }
+    },
+    {
+      "id": "your-mum",
+      "name": {
+        "th": "แม่ของคุณ",
+        "en": "Your Mum"
+      },
+      "portrait": "character.gen-f9ab95",
+      "about": {
+        "th": "โทรมาตรงจังหวะเสมอ ไม่เคยพูดเบาเป็น",
+        "en": "Always rings at that very moment. Has no quiet voice"
+      },
+      "secret": {
+        "th": "เชียร์คนนี้มานานแล้ว",
+        "en": "Has been rooting for this one for a long time"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "own",
+      "label": {
+        "th": "คำพูดของคุณเอง",
+        "en": "Words of your own"
+      },
+      "start": -3,
+      "goal": 5,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่อพูดด้วยคำของตัวเอง",
+        "en": "Rises when the words are your own"
+      }
+    },
+    {
+      "id": "views",
+      "label": {
+        "th": "คนดูไลฟ์ของปาล์ม",
+        "en": "Palm’s live viewers"
+      },
+      "start": -2,
+      "goal": 5,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อพูดอะไรให้คนดูกรี๊ด",
+        "en": "Rises when you give the viewers something to scream at"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "heart-pork",
+      "name": {
+        "th": "ดาดฟ้า ร้านหมูกระทะ",
+        "en": "The rooftop barbecue"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "สามเดือนที่คุณซ้อมประโยคนี้ กับกระจก กับแมวตรงบันได กับหมอนข้าง คืนนี้เธอนั่งอยู่ตรงหน้า คุณสูดหายใจ",
+            "en": "For three months you have practised this: on the mirror, on the cat on the stairs, on your pillow. Tonight she is right in front of you. You take a breath."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "มายด์... ตั้งแต่วันแรกที่เราเจอกัน—",
+            "en": "Mind... Ever since the first day we met—"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลากเก้าอี้มานั่งแล้ว) ตรงนี้ว่างไหม",
+            "en": "(has already sat down) Is this seat taken?"
+          },
+          "who": "guy",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "stand": [
+              {
+                "who": "guy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "none"
+            },
+            "card": {
+              "th": "ขัดครั้งที่ 1",
+              "en": "Interruption no. 1"
+            },
+            "moves": [
+              {
+                "who": "guy",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.35,
+                    "x": -6,
+                    "y": 0,
+                    "size": 104,
+                    "tilt": -4
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กาย แฟนเก่าของมายด์ ในมือมีหมูสามชั้นหนึ่งจาน จัดเป็นรูปหัวใจ",
+            "en": "Guy. Mind’s ex. He is carrying a plate of pork belly, arranged in the shape of a heart."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดูดชานม ไม่ยอมมองใคร) ...หมูสวยดีเนอะ",
+            "en": "(sips her tea and looks at nobody) ...Nice-looking pork."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใต้โต๊ะ มายด์งอนิ้วลงหนึ่งนิ้ว เหมือนกำลังนับอะไรอยู่",
+          "en": "Under the table Mind folds down one finger, as if she were counting something."
+        },
+        "options": [
+          {
+            "id": "spinach",
+            "label": {
+              "th": "...ตั้งแต่วันแรก เราว่าผักบุ้งร้านนี้สดมาก",
+              "en": "...Ever since the first day, I’ve thought the greens here are very fresh"
+            },
+            "next": "pillow",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าจริงจัง) สดค่ะ... ซึ้งเลย",
+                "en": "(nods gravely) They are... I’m quite moved."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "taken",
+            "label": {
+              "th": "ไม่ว่าง มีคนกำลังจะพูดเรื่องสำคัญนั่งอยู่",
+              "en": "It’s taken. By somebody about to say something important"
+            },
+            "next": "pillow",
+            "reply": {
+              "say": {
+                "th": "งั้นพูดไปกินไป เรื่องสำคัญไม่ไหม้ หมูไหม้",
+                "en": "Then talk while you eat. Important things don’t burn. Pork does."
+              },
+              "who": "guy",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fatty",
+            "label": {
+              "th": "หมูรูปหัวใจ... ตรงกลางนี่มันล้วนเลยนะ",
+              "en": "A heart made of pork... It’s nothing but fat in the middle"
+            },
+            "next": "pillow",
+            "reply": {
+              "say": {
+                "th": "หัวใจคนก็งั้นแหละ",
+                "en": "So are most hearts."
+              },
+              "who": "guy",
+              "pose": "neutral"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mind",
+          "believed": {
+            "next": "pillow",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มที่ขอบแก้ว) อันนี้... ไม่เหมือนที่คิดไว้แฮะ",
+                "en": "(smiles at the rim of her cup) That... wasn’t what I expected."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 2
+            }
+          },
+          "doubted": {
+            "next": "pillow",
+            "reply": {
+              "say": {
+                "th": "กินก่อนไหม... หน้าเธอเหมือนคนจะส่งรายงาน",
+                "en": "Eat something first... You look like you’re handing in a report."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "views": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "mind-keys",
+          "asset": "prop.key-ring",
+          "name": {
+            "th": "พวงกุญแจของมายด์",
+            "en": "Mind’s keys"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "หนักใช้ได้ คลิปหนีบแข็งมาก ต้องใช้สองมือถึงจะปลดออกจากกระเป๋าได้",
+            "en": "Rather heavy. The clip is so stiff that it takes two hands to get it off a bag"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "pillow",
+      "name": {
+        "th": "ดาดฟ้า โต๊ะริมสุด",
+        "en": "The rooftop, the table by the edge"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีค่ะคุณผู้ชม! คืนนี้เรามากับคนสองคน และหนึ่งในนั้นเหงื่อแตกมากค่ะ",
+            "en": "Good evening, viewers! With us tonight are two people, and one of them is sweating a lot!"
+          },
+          "who": "palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "music": "festival",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปาล์มวางมือถือพิงขวดน้ำจิ้ม จะกดถ่าย แต่กดผิดปุ่ม",
+            "en": "She props her phone against the sauce bottle, goes to press Record, and presses something else."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"มายด์... เธอเหมือน... เอ่อ... น้ำจิ้ม... ขาดไม่ได้\"",
+            "en": "“Mind... You’re like... um... the dipping sauce... I can’t do without you.”"
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "through": "phone",
+              "tone": "nervous"
+            },
+            "card": {
+              "th": "ขัดครั้งที่ 2",
+              "en": "Interruption no. 2"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงคุณ ดังไปทั้งดาดฟ้า ตามด้วยเสียงคุณขอโทษหมอนข้าง",
+            "en": "It is your voice, all over the rooftop. Next, your voice says sorry to a pillow."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คีบหมูค้างกลางอากาศ) ...น้ำจิ้มแบบไหน",
+            "en": "(her chopsticks stop in mid-air) ...What kind of sauce?"
+          },
+          "who": "mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งโต๊ะรอฟัง เตาก็เหมือนจะเงียบลงด้วย",
+          "en": "The table waits. Even the grill seems to have gone quiet."
+        },
+        "options": [
+          {
+            "id": "spicy",
+            "label": {
+              "th": "แบบเผ็ด แสบ แต่เลิกกินไม่ได้",
+              "en": "The hot kind. It hurts, and you can’t stop"
+            },
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "ฉันกินเผ็ดไม่เก่งนะ... แต่หัดได้",
+                "en": "I’m no good with hot food... I could learn."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "advert",
+            "label": {
+              "th": "งานพาร์ตไทม์ พากย์โฆษณาน้ำจิ้ม",
+              "en": "It’s a side job. I do adverts for sauce"
+            },
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "ขายดีแน่ค่ะ ตอนนี้คนดูสามร้อยแล้ว!",
+                "en": "It’ll sell! Three hundred people are watching!"
+              },
+              "who": "palm",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "pillow-fault",
+            "label": {
+              "th": "หมอนข้างมันเริ่มก่อน",
+              "en": "The pillow started it"
+            },
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "(กลั้นยิ้ม) แล้วมันตอบว่าไงบ้าง",
+                "en": "(biting back a smile) And what did it say?"
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "mind",
+          "believed": {
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "...เมื่อกี้ เธอคิดสดใช่ไหม",
+                "en": "...You made that up just now, didn’t you?"
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 2
+            }
+          },
+          "doubted": {
+            "next": "cake",
+            "reply": {
+              "say": {
+                "th": "อันนี้ก็ซ้อมมา",
+                "en": "You’ve practised that one too."
+              },
+              "who": "mind",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "views": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cake",
+      "name": {
+        "th": "ดาดฟ้า ไฟดับ",
+        "en": "The rooftop, lights out"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณแอบล้วงกระดาษบทออกมาดูใต้โต๊ะ แค่นั้นแหละ ไฟทั้งดาดฟ้าก็ดับ",
+            "en": "You sneak your speech out of your pocket, to look at it under the table. That is all you do. The lights go out over the whole roof."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["shade"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ร้องเพี้ยนสุดเสียง) สุขสันต์... วันเกิดดด... โต๊ะนี้จ้าาา!",
+            "en": "(at the top of her voice, off key) Happy... biiirthday... to this taaable!"
+          },
+          "who": "auntie-lek",
+          "stage": {
+            "music": "festival",
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "fanfare",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-lek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "ขัดครั้งที่ 3",
+              "en": "Interruption no. 3"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าครับ ไม่มีใครเกิดวันนี้",
+            "en": "Auntie, it’s nobody’s birthday."
+          },
+          "who": "guy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guy",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยวก็มี! เป่าไปก่อน!",
+            "en": "It will be somebody’s! Just blow!"
+          },
+          "who": "auntie-lek",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามโต๊ะรอบๆ ปรบมือ คุณเป่าเทียน ในวันที่ไม่ใช่วันเกิดของใครเลย",
+            "en": "Three tables applaud. You blow out the candles, on a day when nobody was born."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ],
+            "mood": "evening",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กายลุกไปเติมถ่านหลังถังน้ำ ปาล์มกวักมือเรียกคุณจากอีกมุม",
+          "en": "Guy goes behind the water tanks for more charcoal. From the other corner Palm is waving at you."
+        },
+        "options": [
+          {
+            "id": "to-guy",
+            "label": {
+              "th": "ไปช่วยกายขนถ่าน ขอพักจากความรักห้านาที",
+              "en": "I’ll help Guy with the charcoal. I need five minutes off from love"
+            },
+            "next": "charcoal",
+            "reply": {
+              "say": {
+                "th": "(มองตามกาย แล้วมองคุณ) ...อย่าไปต่อยกันนะ",
+                "en": "(looks at him, then at you) ...No fighting."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-palm",
+            "label": {
+              "th": "(ย่องไปหาปาล์ม) คลิปนั้น ลบเท่าไหร่",
+              "en": "(sneak over to Palm) That clip. How much to delete it?"
+            },
+            "next": "bribes",
+            "reply": {
+              "say": {
+                "th": "ลบไม่ได้ค่ะ แต่ต่อราคาได้",
+                "en": "Can’t be deleted. But you can haggle."
+              },
+              "who": "palm",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "charcoal",
+      "name": {
+        "th": "หลังถังน้ำ",
+        "en": "Behind the water tanks"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "(พัดถ่าน) หมูรูปหัวใจน่ะ... ไม่ได้ทำให้มายด์นะ",
+            "en": "(fanning the coals) That heart... I didn’t make it for Mind."
+          },
+          "who": "guy",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "guy",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำให้ใคร",
+            "en": "Then who’s it for?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พวกนายสองคน... พับโคตรยาก",
+            "en": "You two... It’s bloody hard to fold."
+          },
+          "who": "guy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราเคยบอกรักมายด์ ตรงระเบียงนี้แหละ พูดสวยมาก ไม่ติดสักคำ... จ้างเพื่อนเขียน",
+            "en": "I told Mind I loved her once. On this roof. Beautiful speech, not one slip... I’d paid a friend to write it."
+          },
+          "who": "guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คบกันไปครึ่งปี เขาถามว่า ประโยคไหนที่เธอคิดเอง... เราหาไม่เจอสักประโยค",
+            "en": "Six months later she asked me which line was mine... I couldn’t find one."
+          },
+          "who": "guy",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถ่านแดงวาบขึ้นมา กายยังไม่เงยหน้า",
+          "en": "The coals glow red. Guy still does not look up."
+        },
+        "options": [
+          {
+            "id": "two-days",
+            "label": {
+              "th": "เราซ้อมมาสามเดือน... แย่เลยสิ",
+              "en": "I’ve been practising for three months... That’s bad, isn’t it?"
+            },
+            "next": "market",
+            "reply": {
+              "say": {
+                "th": "แย่กว่าเราอีก เราซ้อมสองวัน",
+                "en": "Worse than me. I practised for two days."
+              },
+              "who": "guy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-now",
+            "label": {
+              "th": "แล้วตอนนี้มีสักประโยคหรือยัง ที่เป็นของตัวเอง",
+              "en": "Have you got one now? A line of your own?"
+            },
+            "next": "market",
+            "reply": {
+              "say": {
+                "th": "(มองไปทางปาล์ม) ...มี แต่ยังไม่กล้า",
+                "en": "(looks over towards Palm) ...Yes. I’m still scared of it."
+              },
+              "who": "guy",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "guy-speech",
+          "asset": "prop.love-letter",
+          "name": {
+            "th": "จดหมายเก่าในถังถ่าน",
+            "en": "An old letter in the charcoal box"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ลายมือสวยเป๊ะ ไม่ใช่ลายมือกาย ตรงขอบมีลายมืออีกคน ตัวเล็กๆ \"เพราะนะ ใครเขียน\"",
+            "en": "Lovely handwriting. Not Guy’s. In the margin, in another, smaller hand: “It’s beautiful. Who wrote it?”"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "bribes",
+      "name": {
+        "th": "มุมมืดของดาดฟ้า",
+        "en": "The dark corner of the roof"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "เรตคืนนี้ค่ะ หมูกรอบหนึ่งจาน ลบได้หนึ่งวินาที",
+            "en": "Tonight’s rate: one plate of crispy pork deletes one second."
+          },
+          "who": "palm",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "mystery",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "palm",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คลิปมันยาวสี่นาที",
+            "en": "The clip is four minutes long."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งั้นก็หมูทั้งเล้าค่ะ",
+            "en": "Then that’ll be the farm."
+          },
+          "who": "palm",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ลดกล้องลง) ...คือ จริงๆ มันหลุดไปแล้วแหละ สามเดือนก่อน ฉันส่งผิดห้อง",
+            "en": "(lowers the camera) ...The thing is, it’s out already. Three months ago. I sent it to the wrong chat."
+          },
+          "who": "palm",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผิดไปห้องไหน",
+            "en": "Which chat?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อุ๊ย น้ำแข็งหมด!",
+            "en": "...Oh, look, we’re out of ice!"
+          },
+          "who": "palm",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปาล์มทำเป็นหาน้ำแข็งในกระเป๋ากล้อง",
+          "en": "Palm pretends to look for ice in her camera bag."
+        },
+        "options": [
+          {
+            "id": "crispy",
+            "label": {
+              "th": "(ยื่นหมูกรอบ) พูดมา",
+              "en": "(hold out some crispy pork) Talk"
+            },
+            "next": "market",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยว) อร่อยค่ะ... แต่มีคนจ่ายแพงกว่า จ่ายเป็นชานม",
+                "en": "(chewing) Delicious... But somebody’s paying more. In milk tea."
+              },
+              "who": "palm",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "which-room",
+            "label": {
+              "th": "ปาล์ม... ห้องไหน",
+              "en": "Palm... Which chat?"
+            },
+            "next": "market",
+            "reply": {
+              "say": {
+                "th": "ห้องที่... ติดโบว์สีชมพู",
+                "en": "The one... with a pink bow."
+              },
+              "who": "palm",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "palm-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือสำรองของปาล์ม",
+            "en": "Palm’s spare phone"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "ปาล์ม",
+              "en": "Palm"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "มายด์",
+                  "en": "Mind"
+                },
+                "portrait": "cast.rooftop-mookata.mind.neutral",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ถ้ามันพูดบทที่ซ้อมมา ขัดเลยนะ",
+                      "en": "If it’s the speech, cut in. Right away"
+                    },
+                    "at": "17:20"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "แล้วถ้ามันพูดเอง",
+                      "en": "And if it’s not the speech?"
+                    },
+                    "at": "17:21"
+                  },
+                  {
+                    "text": {
+                      "th": "ห้ามใครขัดเด็ดขาด",
+                      "en": "Then nobody makes a sound"
+                    },
+                    "at": "17:21"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "บัญชีสินบน",
+                  "en": "Bribes"
+                },
+                "text": {
+                  "th": "คุณ: หมูกรอบ 1 / กาย: หมูสามชั้น 1 / ป้าเล็ก: ลดสิบเปอร์เซ็นต์ / มายด์: ชานม 7 แก้ว",
+                  "en": "You: crispy pork x1. Guy: pork belly x1. Auntie Lek: ten percent off. Mind: milk tea x7"
+                }
+              }
+            ]
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "name": {
+        "th": "ตลาดข้างล่าง",
+        "en": "The market downstairs"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "น้ำแข็งหมด มายด์ชวนคุณลงมาซื้อ ถุงละห้ากิโล เธอยืนยันจะถือเอง",
+            "en": "No more ice. Mind asks you to come down with her and buy some. A five-kilo bag. She insists on carrying it."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินช้าลง) นี่... ครั้งแรกที่เราเจอกันน่ะ เราทำอะไรหล่น จำได้ไหม",
+            "en": "(slows down) Hey... The first time we met, I dropped something. Do you remember what?"
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำได้... มายด์ คือตั้งแต่วันแรก—",
+            "en": "I do... Mind, ever since the first day—"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถุงน้ำแข็งแตกดังโพละ ทั้งที่เธอกอดมันไว้แน่น",
+            "en": "The bag of ice bursts, although she has both arms round it."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "strong"
+              }
+            ],
+            "shots": ["drop"],
+            "music": "playful",
+            "card": {
+              "th": "ขัดครั้งที่ 4",
+              "en": "Interruption no. 4"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อุ๊ย! มันแตกเอง!",
+            "en": "Oh no! It just burst!"
+          },
+          "who": "mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "น้ำแข็งไหลไปทั้งตลาด มายด์ยังรอคำตอบอยู่",
+          "en": "Ice slides all over the market. Mind is still waiting for her answer."
+        },
+        "options": [
+          {
+            "id": "on-head",
+            "label": {
+              "th": "กุญแจ หล่นใส่หัวเรา",
+              "en": "Your keys. On my head"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(หยุดเก็บน้ำแข็ง) ...จำได้ด้วย",
+                "en": "(stops picking up ice) ...You do remember."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "which-time",
+            "label": {
+              "th": "ครั้งไหนล่ะ อาทิตย์นั้นเธอทำหล่นตั้งสามรอบ",
+              "en": "Which time? You dropped them three times that week"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(เดินหนีเร็วมาก) น้ำแข็ง! ละลาย!",
+                "en": "(walks off very fast) The ice! It’s melting!"
+              },
+              "who": "mind",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "your-cool",
+            "label": {
+              "th": "มาดของเธอ",
+              "en": "Your cool"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "อันนั้นหล่นทีหลัง",
+                "en": "That came later."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ ชั้นสอง",
+        "en": "The back stairs, second floor"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์เสีย เหลืออีกเจ็ดชั้น ไฟบันไดดับเองทุกสิบวินาที ถ้าไม่มีใครขยับ",
+            "en": "The lift is out. Seven floors to go. On these stairs the light goes off every ten seconds, unless somebody moves."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตรงนี้ไง... ที่เราเจอกัน",
+            "en": "It was here... Where we met."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟดับ ไม่มีใครขยับ",
+            "en": "The light goes off. Nobody moves."
+          },
+          "stage": {
+            "mood": "dark",
+            "effects": [],
+            "ms": 4200,
+            "music": "romantic",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มายด์",
+            "en": "...Mind."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮัลโหล! บอกเขาหรือยังลูก!",
+            "en": "HELLO! Have you told her yet, darling?"
+          },
+          "who": "your-mum",
+          "stage": {
+            "sounds": [
+              {
+                "id": "ring",
+                "at": 0.0
+              }
+            ],
+            "mood": "night",
+            "music": "playful",
+            "voice": {
+              "through": "phone",
+              "tone": "loud",
+              "gap": "none"
+            },
+            "card": {
+              "th": "ขัดครั้งที่ 5",
+              "en": "Interruption no. 5"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มลงพูดใส่โทรศัพท์ในมือคุณ) สวัสดีค่ะแม่... ยังเลยค่ะ",
+            "en": "(bends over the phone in your hand) Good evening, Auntie... Not yet."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สายยังไม่วาง ไฟบันไดกะพริบ รอดูอยู่เหมือนกัน",
+          "en": "The line is still open. The light on the stairs flickers. It wants to know too."
+        },
+        "options": [
+          {
+            "id": "you-know",
+            "label": {
+              "th": "เดี๋ยว... เธอรู้เหรอ",
+              "en": "Wait... You know?"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "(ยืนนิ่ง จนไฟดับพอดี) ...รู้อะไร",
+                "en": "(stands quite still, until the light goes off) ...Know what?"
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "speaker",
+            "label": {
+              "th": "แม่ เปิดลำโพงอยู่",
+              "en": "Mum, you’re on speaker"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "ดี! จะได้ยินกันทั่วๆ มันซ้อมกับหมอนทุกคืนเลยนะหนู!",
+                "en": "Good! Then everyone can hear! Every night, dear, to the pillow!"
+              },
+              "who": "your-mum"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "battery",
+            "label": {
+              "th": "แม่ แค่นี้นะ แบตจะหมด",
+              "en": "Got to go, Mum. Battery’s dying"
+            },
+            "next": "noodles",
+            "reply": {
+              "say": {
+                "th": "แบตแม่เต็ม แม่พูดคนเดียวก็ได้",
+                "en": "Mine’s full. I can do the talking."
+              },
+              "who": "your-mum"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stair-marks",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "รอยบนราวบันได",
+            "en": "Marks on the banister"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "รอยกุญแจกระแทกสามรอย ห่างกันไม่ถึงคืบ ตรงที่คุณนั่งคุยกับแมวทุกเช้าพอดี",
+            "en": "Three dents made by falling keys, a hand’s width apart, exactly where you sit and talk to the cat every morning"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "noodles",
+      "name": {
+        "th": "ดาดฟ้า แผนสอง",
+        "en": "The rooftop, plan B"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "มายด์ไปล้างมือ เรามีสามนาทีค่ะ... ปากใช้ไม่ได้ ก็ไม่ต้องใช้ปาก",
+            "en": "Mind’s washing her hands. We’ve got three minutes... If your mouth doesn’t work, don’t use your mouth."
+          },
+          "who": "palm",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "palm",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนสอง เขียนด้วยวุ้นเส้นลงบนจาน สองคำ \"ชอบเธอ\" คุณทำตัว ช กายทำตัว ธ ปาล์มถ่าย",
+            "en": "Plan B: write it on a plate, in glass noodles. “I like you.” You take the first word. Guy takes the last. Palm films."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "guy",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตัว ธ มันลื่น... จับปลายไว้ให้หน่อย",
+            "en": "The Y keeps slipping... Hold that end for me."
+          },
+          "who": "guy",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางกล้องลง เอานิ้วแตะเส้นไว้) ...แบบนี้เหรอ",
+            "en": "(puts down the camera and lays a finger on the noodle) ...Like this?"
+          },
+          "who": "palm",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กายไม่ตอบ นิ้วสองนิ้วอยู่บนวุ้นเส้นเส้นเดียวกัน ไม่มีใครยกออก",
+            "en": "Guy does not answer. Two fingers rest on one noodle. Neither moves away."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โต๊ะนี้กินเหลือเยอะจัง! ป้าเทลงหม้อให้หมดแล้วนะ!",
+            "en": "You lot leave such a lot! I’ve tipped it all in the pot for you!"
+          },
+          "who": "auntie-lek",
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "strong"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "auntie-lek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "none"
+            },
+            "card": {
+              "th": "ขัดครั้งที่ 5 ครึ่ง",
+              "en": "Interruption no. 5½"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กลับมานั่ง คีบขึ้นมาหนึ่งเส้น) ...เส้นนี้หน้าตาเหมือนตัว ธ",
+            "en": "(sits down again and fishes out one noodle) ...This one looks like a Y."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              },
+              {
+                "who": "auntie-lek",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอวางเส้นนั้นไว้ที่ขอบจานตัวเอง ไม่ยอมกิน",
+          "en": "She lays it on the rim of her own plate, and does not eat it."
+        },
+        "options": [
+          {
+            "id": "alphabet",
+            "label": {
+              "th": "วุ้นเส้นร้านนี้สอนหนังสือด้วย",
+              "en": "The noodles here teach you to read"
+            },
+            "next": "last-pork",
+            "reply": {
+              "say": {
+                "th": "งั้นเหลืออีกห้าตัว... ช่วยกันหาหน่อย",
+                "en": "Then there should be seven more letters... Help me look."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-keep",
+            "label": {
+              "th": "ทำไมไม่กินล่ะ",
+              "en": "Why don’t you eat it?"
+            },
+            "next": "last-pork",
+            "reply": {
+              "say": {
+                "th": "...ก็มีคนตั้งใจทำ",
+                "en": "...Somebody went to a lot of trouble."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "eat-evidence",
+            "label": {
+              "th": "(คีบไปกินเอง) ไม่มีตัว ธ แล้ว",
+              "en": "(snatch it and eat it) What letter?"
+            },
+            "next": "last-pork",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย! อันนั้นของฉัน!",
+                "en": "Hey! That was mine!"
+              },
+              "who": "mind",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "booking",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบจองโต๊ะ",
+            "en": "The booking slip"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "โต๊ะริมสุด เลื่อนมาแล้วสามครั้ง เหตุผลที่เลื่อน \"ลมยังไม่ดี\" หมายเหตุ \"เค้กหนึ่งก้อน ไม่มีใครเกิด\"",
+            "en": "Table by the edge. Moved three times. Reason: “Not enough breeze.” Note: “One cake. It is nobody’s birthday”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "last-pork",
+      "name": {
+        "th": "ดาดฟ้า หมูชิ้นสุดท้าย",
+        "en": "The rooftop, the last piece"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่วงสุดท้ายแล้วค่ะ! หมูหนึ่งชิ้น ตะเกียบสี่คู่ คนดูสามพัน!",
+            "en": "The final round! One piece of pork, four pairs of chopsticks, three thousand viewers!"
+          },
+          "who": "palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "stand": [
+              {
+                "who": "palm",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางตะเกียบลง) เอาไปเถอะ... ชิ้นนี้ไม่ใช่ของเรา",
+            "en": "(lays down his chopsticks) Go on... This one isn’t mine."
+          },
+          "who": "guy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guy",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มายด์ คืนนี้เราไม่ได้มากินหมู ตั้งแต่วันแรก—",
+            "en": "Mind, I didn’t come here for the pork. Ever since the first day—"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝนเม็ดแรกตกลงกลางเตา ฉ่า",
+            "en": "The first raindrop falls into the middle of the grill. Tsss."
+          },
+          "stage": {
+            "mood": "storm",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "strong"
+              },
+              {
+                "id": "thunder",
+                "at": 0.7
+              }
+            ],
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ],
+            "shots": ["closer"],
+            "card": {
+              "th": "ขัดครั้งที่ 6",
+              "en": "Interruption no. 6"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แหงนมองฟ้า) ...อันนี้มาเอง",
+            "en": "(looks up at the sky) ...That one came by itself."
+          },
+          "who": "mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก็บเตา! ใครแขนแข็งแรงมาช่วยป้า!",
+            "en": "Get the grills in! Somebody with arms, come and help!"
+          },
+          "who": "auntie-lek",
+          "stage": {
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนวิ่ง คุณมีเวลาหนึ่งวินาที กับฝาหม้อหนึ่งใบ",
+          "en": "Everybody runs. You have one second, and the lid of a pot."
+        },
+        "options": [
+          {
+            "id": "help-auntie",
+            "label": {
+              "th": "(ยกเตา) ป้าหลบไป เดี๋ยวเรายกเอง",
+              "en": "(pick up a grill) Mind out, Auntie. I’ve got it"
+            },
+            "next": "awning",
+            "reply": {
+              "say": {
+                "th": "แขนแบบนี้สิ! มาทางนี้เลย!",
+                "en": "Now those are arms! This way!"
+              },
+              "who": "auntie-lek"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pot-lid",
+            "label": {
+              "th": "(คว้าฝาหม้อกางเหนือหัวเธอ) มายด์ วิ่ง!",
+              "en": "(hold the lid over her head) Mind, run!"
+            },
+            "next": "alley",
+            "reply": {
+              "say": {
+                "th": "มันมีรูตรงกลาง!",
+                "en": "It’s got a hole in it!"
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "shout-it",
+            "label": {
+              "th": "(ตะโกนแข่งฝน) เราจะบอกว่าาา!",
+              "en": "(shout over the rain) WHAT I WANT TO SAY IS!"
+            },
+            "next": "alley",
+            "reply": {
+              "say": {
+                "th": "(ชี้ที่หู) อะไรนะ! ฝนมันดัง!",
+                "en": "(points at her ear) WHAT? IT’S THE RAIN!"
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "awning",
+      "name": {
+        "th": "ใต้หลังคาครัว",
+        "en": "Under the kitchen roof"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "lines": [
+        {
+          "say": {
+            "th": "คนโต๊ะริมสุดใช่ไหม โต๊ะนั้นวิวดีที่สุดในร้านเลยนะ เขาเลื่อนจองมาสามรอบ รอคืนที่ลมดี",
+            "en": "You’re from the table by the edge? Best view in the house. The booking was moved three times, to get a night with a breeze."
+          },
+          "who": "auntie-lek",
+          "stage": {
+            "cut": "wipe",
+            "mood": "storm",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "auntie-lek",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครจอง",
+            "en": "Who booked it?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็คนติดโบว์ชมพูไง เขาสั่งป้าไว้ด้วย เห็นคนข้างๆ ล้วงกระดาษออกมาเมื่อไหร่ ร้องเพลงวันเกิดเลย",
+            "en": "The one with the pink bow. Gave me orders, too: the moment the person next to her takes out a piece of paper, sing Happy Birthday."
+          },
+          "who": "auntie-lek",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณล้วงกระดาษบทออกมา ฝนละลายหมึกไปหมดแล้ว เหลืออ่านออกอยู่คำเดียว \"น้ำจิ้ม\"",
+            "en": "You take out your speech. The rain has washed the ink away. One word can still be read: “sauce”."
+          },
+          "stage": {
+            "show": "prop.letter-crumpled",
+            "shots": ["hand"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าเล็กมองกระดาษเปียกๆ แล้วมองหน้าคุณ",
+          "en": "Auntie Lek looks at the wet paper, and then at you."
+        },
+        "options": [
+          {
+            "id": "is-she-scared",
+            "label": {
+              "th": "เขาไม่อยากให้เราพูดเหรอ",
+              "en": "Doesn’t she want me to say it?"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "คนไม่อยากฟัง เขาไม่จองโต๊ะสามรอบหรอก",
+                "en": "Somebody who didn’t want to hear it wouldn’t book three times."
+              },
+              "who": "auntie-lek"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "off-key",
+            "label": {
+              "th": "ป้าร้องเพี้ยนมากเลยนะ รู้ตัวไหม",
+              "en": "You sing horribly, Auntie. Did you know?"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "เขาจ้างให้ขัด ไม่ได้จ้างให้เพราะ!",
+                "en": "I was hired to interrupt, not to be good!"
+              },
+              "who": "auntie-lek"
+            },
+            "change": {
+              "views": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alley",
+      "name": {
+        "th": "ซอยหน้าตึก กลางฝน",
+        "en": "The lane, in the rain"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "สองคน ฝาหม้อหนึ่งใบ ซอยยาวสองร้อยเมตร",
+            "en": "Two people, one lid, two hundred metres of lane."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "storm",
+            "music": "action",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "splash"
+              },
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(หัวเราะไม่หยุด) ทางนี้! ไม่ใช่! ทางนั้น!",
+            "en": "(can’t stop laughing) This way! No! That way!"
+          },
+          "who": "mind",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มายด์! ตั้งแต่วันแรก—",
+            "en": "Mind! Ever since the first day—"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แตรมอเตอร์ไซค์ดังลั่นซอย",
+            "en": "A motorbike blasts its horn down the whole length of the lane."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "strong"
+              }
+            ],
+            "shots": ["whip"],
+            "card": {
+              "th": "ขัดครั้งที่ 6 ครึ่ง",
+              "en": "Interruption no. 6½"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อันนี้เราไม่ได้สั่งนะ!",
+            "en": "I didn’t order that one!"
+          },
+          "who": "mind",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอเอามือปิดปาก ช้าไปหนึ่งประโยค",
+          "en": "Her hand flies to her mouth, one sentence too late."
+        },
+        "options": [
+          {
+            "id": "order-what",
+            "label": {
+              "th": "\"อันนี้\" แปลว่าอันอื่นสั่งเหรอ",
+              "en": "“That one”? So you ordered the others?"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "(วิ่งนำไปเลย) ฝนตก! ไม่ได้ยิน!",
+                "en": "(running ahead) It’s raining! Can’t hear you!"
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "tilt-lid",
+            "label": {
+              "th": "(เอียงฝาหม้อไปทางเธอ) ไหล่เธอเปียก",
+              "en": "(tilt the lid towards her) Your shoulder’s wet"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "(มองแขนเสื้อคุณ) ...ของเธอเปียกกว่าอีก",
+                "en": "(looks at your sleeve) ...Yours is wetter."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "laundry",
+      "name": {
+        "th": "ห้องซักผ้าใต้ตึก",
+        "en": "The laundry room downstairs"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "เสื้อผ้าทุกคนหมุนอยู่ในเครื่องอบเครื่องเดียว ทุกคนนั่งห่มผ้าปูโต๊ะลายสก็อตของป้าเล็ก",
+            "en": "Everybody’s clothes are going round in one dryer. Everybody sits wrapped in Auntie Lek’s checked tablecloths."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              },
+              {
+                "who": "guy",
+                "spot": "back-left"
+              },
+              {
+                "who": "palm",
+                "spot": "back-right"
+              }
+            ],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "กุญแจของมายด์ลืมอยู่ในกระเป๋ากางเกง มันหล่นทุกรอบที่เครื่องหมุน แกร๊ง... แกร๊ง...",
+            "en": "Mind has left her keys in a pocket. They fall each time the drum goes round. Clang... Clang..."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin"
+              },
+              {
+                "id": "coin",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เออ เมื่อวานถามว่าพูดกับใคร แกบอกว่า \"{lie}\" ...กลั้นขำแทบตาย ห้องติดกันนะแก",
+            "en": "So when I asked who you were talking to and you said \"{lie}\"... I nearly died. We share a wall."
+          },
+          "who": "palm",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รอบนี้ไม่ได้ทำนะ มันหล่นเอง",
+            "en": "It isn’t me this time. They’re doing it by themselves."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผ้าปูโต๊ะเหมาะกับเธอดีนะ... มีซอสติดอยู่ตรงไหล่ด้วย",
+            "en": "The tablecloth suits you... There’s sauce on the shoulder."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปาล์มอ้าปากจะพูด กายเอามือปิดปากเธอไว้ทัน ทั้งห้องเงียบ ไม่มีใครขัดคุณเลย",
+            "en": "Palm opens her mouth. Guy gets his hand over it just in time. The room is silent. Nobody interrupts you."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["whip"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มมองไหล่ ยิ้มอยู่นาน) ...คืนนี้ฉันต้องไปนอนบ้านแม่นะ รถเมล์เหลืออีกสี่คัน",
+            "en": "(looks down at her shoulder and smiles for a while) ...I’m sleeping at my mum’s tonight. There are four buses left."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เครื่องอบเหลืออีกหนึ่งนาที แกร๊ง... แกร๊ง...",
+          "en": "One minute left on the dryer. Clang... Clang..."
+        },
+        "options": [
+          {
+            "id": "walk-you",
+            "label": {
+              "th": "เดี๋ยวเดินไปส่ง",
+              "en": "I’ll walk you to the stop"
+            },
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "(ลุกทันที ยังห่มผ้าปูโต๊ะอยู่) ไปเลยไหม",
+                "en": "(on her feet at once, still in the tablecloth) Shall we go now?"
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-quiet",
+            "label": {
+              "th": "ทำไมทุกคนเงียบกันหมด",
+              "en": "Why has everyone gone quiet?"
+            },
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "(มือยังปิดปากปาล์มอยู่) ...ฟังเครื่องอบ",
+                "en": "(his hand still over Palm’s mouth) ...We’re listening to the dryer."
+              },
+              "who": "guy",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "four-is-few",
+            "label": {
+              "th": "สี่คันเองเหรอ... เราพูดช้านะ",
+              "en": "Only four?... I’m a slow talker"
+            },
+            "next": "shelter",
+            "reply": {
+              "say": {
+                "th": "งั้นก็เริ่มตั้งแต่คันแรก",
+                "en": "Then start at the first one."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shelter",
+      "name": {
+        "th": "ป้ายรถเมล์",
+        "en": "The bus stop"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "รถเมล์คันแรกมา กายดันปาล์มขึ้นไปด้วยกัน ปาล์มโบกมือจนลับตา ไม่มีใครถามว่าทำไมต้องคันนี้",
+            "en": "The first bus comes. Guy pushes Palm on board and gets on after her. She waves till they are out of sight. Nobody asks why it had to be this bus."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่เหลือใครแล้วนะ",
+            "en": "...There’s nobody left."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มายด์... ตั้งแต่วันแรกที่เราเจอกัน โลกทั้งใบก็—",
+            "en": "Mind... Ever since the first day we met, the whole world has—"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ริมฝีปากเธอขยับตามไปด้วย เร็วกว่าคุณหนึ่งคำ",
+            "en": "Her lips are moving along with yours. They are one word ahead."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีหมู ไม่มีเพลงวันเกิด ไม่มีแม่ ไม่มีใครขัดเลย... คุณหยุดเอง",
+            "en": "No pork. No birthday song. No mother. Nobody interrupts... You stop by yourself."
+          },
+          "stage": {
+            "music": "sad",
+            "effects": [],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "ครั้งที่ 7",
+              "en": "No. 7"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอไม่ช่วยต่อประโยคให้ เธอแค่รอ",
+          "en": "She does not finish the sentence for you. She only waits."
+        },
+        "options": [
+          {
+            "id": "two-hands",
+            "label": {
+              "th": "กุญแจเธอ ต้องใช้สองมือปลด... มันหล่นเองไม่ได้หรอก",
+              "en": "Your keys. It takes two hands to unclip them... They can’t fall by themselves"
+            },
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "(ชานมหยุดอยู่กลางทาง) ...",
+                "en": "(the milk tea stops halfway to her mouth) ..."
+              },
+              "who": "mind",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "own": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["mind-keys"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "no-speech",
+            "label": {
+              "th": "(ขยำบททิ้ง) เอาใหม่... เธอ... เอ่อ... น้ำจิ้ม... โอ๊ย",
+              "en": "(crumple up the speech) Again... You’re... um... sauce... oh, help"
+            },
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มทีละนิด) ...ไปต่อ",
+                "en": "(a slow smile) ...Go on."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "six-you",
+            "label": {
+              "th": "หกครั้งนั้นเป็นเธอ... ครั้งนี้เป็นเราเอง",
+              "en": "Six of them were you... This one was me"
+            },
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "ห้าครั้ง ฝนไม่นับ",
+                "en": "Five. The rain doesn’t count."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "own": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["palm-phone"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nothing",
+            "label": {
+              "th": "เปล่า... ไม่มีอะไร รถเธอมาแล้ว",
+              "en": "It’s... nothing. Here’s your bus"
+            },
+            "next": "keys",
+            "reply": {
+              "say": {
+                "th": "...อ๋อ",
+                "en": "...Oh."
+              },
+              "who": "mind",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "own": -10,
+              "views": -10
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "mind",
+          "believed": {
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "...อันนี้ไม่มีในคลิป",
+                "en": "...That one wasn’t in the clip."
+              },
+              "who": "mind",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "own": 3
+            }
+          },
+          "doubted": {
+            "next": "hers",
+            "reply": {
+              "say": {
+                "th": "หน้าสอง บรรทัดที่สาม... เอาใหม่ เอาของเธอเอง",
+                "en": "Page two, line three... Try again. One of yours."
+              },
+              "who": "mind",
+              "pose": "neutral"
+            },
+            "change": {
+              "views": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hers",
+      "name": {
+        "th": "ป้ายรถเมล์ ฝนยังไม่หยุด",
+        "en": "The bus stop, still raining"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "(พิงเสา หัวเราะ แล้วค่อยๆ เลิกหัวเราะ) เออ... ฉันสั่งให้ทุกคนขัดเองแหละ",
+            "en": "(leans on the post and laughs, and then, slowly, doesn’t) All right... I told everyone to interrupt you."
+          },
+          "who": "mind",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปาล์มส่งคลิปผิดมาหาฉัน เธอพูดกับหมอนข้างดีมาก... ดีจนฉันกลัว",
+            "en": "Palm sent me that clip by mistake. You were so good, talking to that pillow... It scared me."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลัวอะไร",
+            "en": "Scared of what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เคยมีคนพูดเพราะขนาดนั้นกับฉัน เพราะทุกคำเลย... ไม่มีคำไหนเป็นของเขาสักคำ",
+            "en": "Someone made me a speech like that before. Every word was beautiful... Not one of them was his."
+          },
+          "who": "mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันอยากได้แบบห่วยๆ... แบบที่เธอเพิ่งคิดได้เมื่อกี้",
+            "en": "I want a bad one... One you’ve only just thought of."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "ms": 4800,
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถเมล์คันที่สองจอด เปิดประตูรอ เธอไม่หันไปมองมันเลย",
+          "en": "The second bus stops and opens its doors. She does not even turn her head."
+        },
+        "options": [
+          {
+            "id": "too-short",
+            "label": {
+              "th": "เราชอบเธอ... จบแล้ว สั้นไปไหม",
+              "en": "I like you... That’s it. Is it too short?"
+            },
+            "next": "next-bus",
+            "reply": {
+              "say": {
+                "th": "(ส่ายหน้า ตาแดง) ...กำลังดี",
+                "en": "(shakes her head, eyes red) ...It’s just right."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 5
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "headache",
+            "label": {
+              "th": "วันแรกเราจำหน้าเธอไม่ได้เลย จำได้แค่ว่าเจ็บหัว",
+              "en": "That first day I didn’t remember your face. Only that my head hurt"
+            },
+            "next": "next-bus",
+            "reply": {
+              "say": {
+                "th": "(ปิดหน้า) ...มันมีตั้งห้าดอก",
+                "en": "(hides her face) ...There are five keys on it."
+              },
+              "who": "mind",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "own": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "pork-me",
+            "label": {
+              "th": "เราเป็นหมู ไม่มีเธอเราก็สุก แต่มันจืด",
+              "en": "I’m the pork. I’d cook all right without you. But I’d be bland"
+            },
+            "next": "next-bus",
+            "reply": {
+              "say": {
+                "th": "(ทรุดลงไปหัวเราะกับพื้น) ห่วย... ห่วยมาก...",
+                "en": "(slides down the post, laughing) That’s bad... That’s so bad..."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 5
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "mind",
+          "believed": {
+            "next": "next-bus",
+            "reply": {
+              "say": {
+                "th": "...ประโยคนี้ ฉันขอเก็บไว้เองนะ",
+                "en": "...I’m keeping that one."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "own": 5
+            }
+          },
+          "doubted": {
+            "next": "next-bus",
+            "reply": {
+              "say": {
+                "th": "(ขำจนสำลักชานม) ไม่เข้าใจสักคำ... เอาอีก",
+                "en": "(laughs till she chokes on her tea) I didn’t understand a word... Again."
+              },
+              "who": "mind",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "views": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "next-bus",
+      "name": {
+        "th": "ป้ายรถเมล์ หลังคาแคบ",
+        "en": "The bus stop, a narrow roof"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "รถเมล์ปิดประตู แล้วก็ไป",
+            "en": "The bus closes its doors, and goes."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "romantic",
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เขยิบเข้ามาครึ่งก้าว) ...ตรงนั้นหลังคามันรั่ว",
+            "en": "(moves half a step closer) ...The roof leaks over there."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังคาไม่ได้รั่ว",
+            "en": "The roof does not leak."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["rise"],
+            "ms": 4200
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    },
+    {
+      "id": "keys",
+      "name": {
+        "th": "ป้ายรถเมล์ รถจอดรอ",
+        "en": "The bus stop, the bus waiting"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "lines": [
+        {
+          "say": {
+            "th": "กุญแจหล่นจากมือเธอ ลงตรงปลายเท้าคุณพอดี",
+            "en": "Her keys fall from her hand, and land exactly at your feet."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "coin",
+                "power": "strong"
+              }
+            ],
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำตกอีกแล้ว",
+            "en": "You’ve dropped them again."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณก้มเก็บ ส่งคืนให้ เธอรับไป แล้วมองมันอยู่ครู่หนึ่ง",
+            "en": "You pick them up and hand them back. She takes them, and looks at them for a moment."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มีเพื่อนแบบเธอนี่ ดีจังเลยเนอะ",
+            "en": "...It’s so nice to have a friend like you."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอขึ้นรถ นั่งริมหน้าต่างฝั่งที่มองไม่เห็นคุณ",
+            "en": "She gets on, and takes a window seat on the side from which she cannot see you."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mind",
+                "spot": "away"
+              }
+            ],
+            "shots": ["pull"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "cover": {
+    "who": "mind",
+    "backdrop": "backdrop.rooftop-mookata"
+  },
+  "endings": [
+    {
+      "id": "three-times",
+      "title": {
+        "th": "สามครั้งในอาทิตย์เดียว",
+        "en": "Three Times in One Week"
+      },
+      "text": {
+        "th": "ทุกวันนี้กุญแจพวงนั้นยังหล่นหน้าห้องวันละครั้ง ต่างคนต่างทำเป็นไม่เห็น ยืนรอดูว่าใครจะก้มก่อน ห้องข้างๆ เก็บให้ไปแล้วสองหน",
+        "en": "Those keys still fall outside the door once a day. You both pretend not to notice, and wait to see who will bend down first. The people next door have picked them up twice."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ก็ได้ยินเธอคุยกับแมวตรงบันไดทุกเช้า... อยากให้คุยกับฉันบ้าง",
+            "en": "I used to hear you talking to the cat on the stairs, every morning... I wanted you to talk to me."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "mood": "memory",
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลยปากุญแจใส่หัวเราเนี่ยนะ",
+            "en": "So you threw your keys at my head?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เล็งไหล่",
+            "en": "I was aiming for the shoulder."
+          },
+          "who": "mind",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["two-hands"]
+      },
+      "backdrop": "backdrop.stairwell-night"
+    },
+    {
+      "id": "forty-thousand",
+      "title": {
+        "th": "สี่หมื่นคนที่ป้ายรถเมล์",
+        "en": "Forty Thousand at the Bus Stop"
+      },
+      "text": {
+        "th": "ปาล์มลืมมือถือไว้บนม้านั่ง มันยังไลฟ์อยู่ คืนนั้นสี่หมื่นคนได้ฟังคำบอกรักที่ห่วยที่สุดแห่งปี ป้าเล็กออกน้ำจิ้มสูตรใหม่ชื่อ \"ขาดไม่ได้\" มายด์นัดกินอีกวันศุกร์ แค่สองคน",
+        "en": "Palm left her phone on the bench, still live. That night forty thousand people heard the worst declaration of love of the year. Auntie Lek sells a new sauce, “Can’t Do Without”. Mind has booked a table for Friday. For two."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าเพิ่งขยับค่ะ! แสงกำลังสวย!",
+            "en": "Don’t move! The light’s gorgeous!"
+          },
+          "who": "palm",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "views",
+            "min": 4
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "fourth-bus",
+      "title": {
+        "th": "รถเมล์คันที่สี่",
+        "en": "The Fourth Bus"
+      },
+      "text": {
+        "th": "คุณพูดติดสองที่ ลิ้นพันหนึ่งครั้ง มายด์ขอฟังอีกรอบ รถเมล์ผ่านไปครบสี่คัน บนคันแรก กายพูดประโยคของตัวเองออกมาได้หนึ่งประโยค ปาล์มลืมถ่าย",
+        "en": "You get stuck twice and trip over your tongue once. Mind asks to hear it again. All four buses go by. On the first of them Guy has just managed a sentence of his own. Palm forgot to film it."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...น้ำจิ้มก็ขาดหมูไม่ได้เหมือนกันนะ",
+            "en": "...The sauce can’t do without the pork either, you know."
+          },
+          "who": "mind",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "own",
+            "min": 0
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "they-slip",
+      "title": {
+        "th": "มันลื่นน่ะ",
+        "en": "They Slip"
+      },
+      "text": {
+        "th": "สามเดือนต่อมา คุณเดินขึ้นบันได ได้ยินเสียงกุญแจหล่นที่ชั้นบน คุณก้าวเร็วขึ้น แล้วก็ได้ยินเสียงใครอีกคน วิ่งลงไปเก็บให้ก่อน",
+        "en": "Three months later you are on the stairs when you hear keys fall, one floor up. You walk faster. Then you hear somebody else, running to pick them up."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอบคุณค่ะ... มันลื่นน่ะ",
+            "en": "Thank you... They slip."
+          },
+          "who": "mind",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "sad",
+            "shots": ["shade"],
+            "voice": {
+              "tone": "soft",
+              "through": "hall",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.stairwell-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "น้ำจิ้ม",
+        "en": "sauce"
+      },
+      {
+        "th": "กุญแจ",
+        "en": "keys"
+      },
+      {
+        "th": "บันได",
+        "en": "stairs"
+      },
+      {
+        "th": "ลมดี",
+        "en": "breeze"
+      },
+      {
+        "th": "รถเมล์",
+        "en": "bus"
+      },
+      {
+        "th": "หมอนข้าง",
+        "en": "pillow"
+      }
+    ],
+    "banned": [
+      {
+        "th": "รัก",
+        "en": "love"
+      },
+      {
+        "th": "แฟน",
+        "en": "date"
+      },
+      {
+        "th": "หัวใจ",
+        "en": "heart"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ตลอดไป",
+        "en": "forever"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "three-times": {
+      "th": "ลองจับพวงกุญแจของเธอดู แล้วนับว่าเธอทำมันหล่นกี่ครั้ง",
+      "en": "Pick up her keys and feel the clip. Then count how often she has dropped them"
+    },
+    "forty-thousand": {
+      "th": "พูดให้ห่วยที่สุดเท่าที่จะห่วยได้ แล้วอย่าลืมมองม้านั่ง",
+      "en": "Say it as badly as you can. And take a look at the bench"
+    },
+    "fourth-bus": {
+      "th": "ครั้งที่เจ็ด ไม่มีใครขัดคุณเลย นอกจากตัวคุณเอง",
+      "en": "The seventh time, nobody stops you but yourself"
+    },
+    "they-slip": {
+      "th": "บอกเธอว่าไม่มีอะไร แล้วก้มเก็บของให้เหมือนทุกที",
+      "en": "Tell her it is nothing, and pick up what she dropped, as you always do"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-airport-forgotten-birthday",
+    "line": {
+      "th": "กลางดึก เพื่อนอีกคนส่งข้อความมาจากสนามบิน \"มีเทียนวันเกิดเหลือไหม ลืมวันเกิดแฟน มีเวลาห้าชั่วโมง\"",
+      "en": "In the middle of the night a friend texts you from the airport: “Any birthday candles left over? I forgot the big day. I’ve got five hours”"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "palm",
+      "ask": {
+        "th": "เมื่อคืนได้ยินเสียงแกพูดคนเดียวในห้องอะ คุยกับใคร",
+        "en": "I heard you talking in your room last night. To whom?"
+      },
+      "ideas": [
+        {
+          "th": "ซ้อมสั่งหมูกระทะ",
+          "en": "rehearsing my barbecue order"
+        },
+        {
+          "th": "ให้กำลังใจต้นกระบองเพชร",
+          "en": "cheering up the cactus"
+        },
+        {
+          "th": "เถียงกับพยากรณ์อากาศ",
+          "en": "arguing with the weather forecast"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

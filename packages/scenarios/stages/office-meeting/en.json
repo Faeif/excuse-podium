@@ -1,0 +1,55 @@
+{
+  "title": "The Office & the Lift",
+  "tagline": "Surviving work under pressure",
+  "cast": {
+    "hr-head": {
+      "name": "Nok, Head of HR",
+      "criterion": "Belief"
+    },
+    "senior-hype": {
+      "name": "Ball, the Hype Senior",
+      "criterion": "Laughs"
+    },
+    "vip-client": {
+      "name": "Victoria, the VIP Client",
+      "criterion": "Drama"
+    }
+  },
+  "situations": {
+    "s1": "You walk into the intern meeting an hour and a half late, hair a mess, bubble tea in hand",
+    "s2": "You typed gossip about your boss into the wrong chat. The boss is in that one!",
+    "s3": "You are stuck in the lift with the very person you were gossiping about outside its doors 10 seconds ago",
+    "s4": "You deleted the company's production database at noon, and your boss wants to see the log right now",
+    "s5": "You borrowed your dad's car or the company car and scraped a pillar, and the owner is walking over to check it",
+    "s6": "You fell asleep in a Zoom meeting with the camera on, and your snoring made the client jump"
+  },
+  "words": {
+    "must": [
+      "secret mission",
+      "broken GPS",
+      "chaos test",
+      "the pillar moved",
+      "stage play",
+      "resting my eyes"
+    ],
+    "banned": ["overslept", "asleep", "gossip", "deleted", "crash", "sorry"]
+  },
+  "twists": [
+    {
+      "id": "office-t1",
+      "text": "HR just projected the lobby keycard log — your badge scanned two minutes ago!"
+    },
+    {
+      "id": "office-t2",
+      "text": "The meeting notes bot just emailed your whispered gossip to the whole company!"
+    },
+    {
+      "id": "office-t3",
+      "text": "The VIP client just asked if that snoring on Zoom was part of the demo!"
+    },
+    {
+      "id": "office-t4",
+      "text": "IT just walked in holding the audit log with your username in giant letters!"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "timeoutMs": 200000,
+  "pollMs": 4000,
+  "perHour": 10,
+  "maxBytes": 25000000,
+  "models": [
+    {
+      "id": "tbc/mischief-1",
+      "name": "Mischief 1",
+      "coins": 23,
+      "seconds": 5,
+      "hasSound": false,
+      "ask": {
+        "duration": 5,
+        "resolution": "720p"
+      }
+    },
+    {
+      "id": "x-ai/grok-imagine-video-1.5-lite",
+      "name": "Grok Imagine Lite",
+      "coins": 72,
+      "seconds": 5,
+      "hasSound": true,
+      "ask": {
+        "duration": 5,
+        "resolution": "720p"
+      }
+    }
+  ],
+  "prompt": "{wish}. One continuous shot, same drawing style as the picture, no text, no speech, no rapid flashing."
+}
