@@ -117,3 +117,24 @@ CREATE DATABASE
 - All **14 schema tables** (Better Auth + Game Results + Billing/Wallet + Voice Cloning) restored cleanly with **0 errors**.
 - All **8 user-owned tables** (`cloned_voices`, `dm_messages`, `ending_unlocks`, `match_players`, `matches`, `promo_redemptions`, `wallet_accounts`, `wallet_ledger`) retained both `ENABLE ROW LEVEL SECURITY` and `FORCE ROW LEVEL SECURITY` post-restore.
 - Cloud Neon PostgreSQL production/staging branch was also verified to contain all 14 tables with `001_game_tables.sql` and `002_defense_in_depth_rls.sql` applied via `DATABASE_URL_UNPOOLED`.
+
+---
+
+## 4. Live Cloud Functions Gen 2 Verification & Artifact Registry FinOps Audit (`2026-12-28`)
+
+### 4.1 Cloud Functions Gen 2 (`services/ops-fn`) Live OOM Catch & Lazy-Import Fix
+- Deployed both Pub/Sub-triggered Gen 2 functions in `asia-southeast1` under least-privilege `sa-ep-ops-fn` with `DISCORD_WEBHOOK_URL` mounted from Secret Manager:
+  - `ep-ops-game-ended` (`game-ended` topic, `256Mi`)
+  - `ep-ops-billing-alert` (`billing-alerts` topic, `512Mi`)
+- **Production Defect Caught on First Live Run:** Initial live Pub/Sub probes returned HTTP `200`, but Cloud Logging surfaced `Memory limit of 256 MiB exceeded (304 MiB used)` because top-level `from google.cloud import compute_v1` eagerly loaded ~180 MiB of Compute Engine protobuf descriptors even for `game_ended`.
+- **Root-Cause Fix & Verified v2 Results:** Moved `compute_v1` to a lazy import inside `_stop_proxmox_vm()`, added regression test `test_entrypoint_does_not_eagerly_import_compute_v1`, and sized `ep-ops-billing-alert` to `512Mi` for kill-switch headroom:
+
+| Function | Revision | Before (v1 Eager Import) | After (v2 Lazy Import) | Speedup & Status |
+|---|---|---:|---:|---|
+| `ep-ops-game-ended` | `00002-kis` (`256Mi`) | 6.64 s *(304 MiB OOM)* | **1.55 s** *(0 OOM)* | **4.3× faster · HTTP 200** (`msg 23762663918339341`) |
+| `ep-ops-billing-alert` | `00002-fup` (`512Mi`) | 9.78 s *(293 MiB OOM)* | **0.73 s** *(0 OOM)* | **13.4× faster · HTTP 200** (`msg 23861245528589374`) |
+
+### 4.2 Artifact Registry FinOps Cleanup & Zero-Downtime Cloud Build CD
+- **Root Cause of 14.7 GB Storage Bloat:** GCP Artifact Registry `KEEP` policies only exempt versions from a paired `DELETE` policy. Without an explicit `action = "DELETE"` rule in `infra/terraform/storage_pubsub.tf`, stale builds accumulated across 60+ revisions per service plus legacy `api-spike` and `tailscale-sidecar` packages.
+- **Remediation Applied:** Added `delete-stale-images` (`action = "DELETE"`, `older_than = "259200s"`) paired with `keep-recent-images` (`keep_count = 5`) via `terraform apply`, deleted `api-spike` and `tailscale-sidecar`, and pruned ~180 stale digests (leaving only the 3 newest versions per package: `api`, `web`, `worker`).
+- **Cloud Build 2nd-Gen Automated CD:** Linked `Faeif/excuse-podium` (`github-faeif`, `asia-southeast1`) and provisioned two Terraform-managed triggers (`ep-cd-staging-dev` with `ignored_files = ["docs/**", "**/*.md", "loadtest/**"]` and tag-gated `ep-cd-production-tag`) backed by a zero-downtime pre-traffic `--no-traffic --tag=canary` JSON smoke gate in `infra/cloudbuild.yaml`.

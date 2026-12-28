@@ -677,18 +677,18 @@
   #appendix_table(
     columns: (1.05fr, 2.25fr, 1.35fr),
     align: (left, left, center),
-    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบจริงในคลังโค้ด*], [*สถานะหลักฐาน*],
-    [Cat I · Cloud & Serverless], [Cloud Run (0..N), GCS Signed PUT (24h TTL), Cloud Function Gen 2], [โค้ดพร้อม · Deploy ปลาย ธ.ค.],
-    [Cat II · IaC & Hybrid], [Terraform 3 Modules, Docker, Proxmox K3s, Tailscale Benchmark], [มีผลทดลองจริง · K3s รอ Prod],
-    [Cat III · Event-Driven], [1-Sub Redis Pub/Sub SSE, Redis Turn Queue, Cloud Pub/Sub], [ผ่านทดสอบอัตโนมัติ (CI)],
-    [Cat IV · Security], [PostgreSQL FORCE RLS (8 ตาราง), 3 SAs, Nonce Guard, Clamping, CSP, gitleaks, Trivy], [ผ่าน CI + PG16 Test · Trivy รอ Prod],
-    [Cat V · Parallel & Cost], [Redis Lua Lock, ZSET FSM, ThreadPool/ProcessPool, 4-Tier Cost], [ผ่านทดสอบอัตโนมัติ (CI)],
-    [Cat VI · Ops & Scale], [k6 200 VU (mock), /readyz, Discord Alert, PG vzdump Drill], [สคริปต์พร้อม · รอผล Prod],
+    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบจริงในคลังโค้ดและ GCP*], [*สถานะหลักฐาน (28 ธ.ค.)*],
+    [Cat I · Cloud & Serverless], [Cloud Run (api/web/worker), Cloud Build 2nd-Gen CD, GCS 24h TTL, `ops-fn` Gen 2], [Live บน GCP (`ops-fn` 0.73–1.55s, 0 OOM)],
+    [Cat II · IaC & Hybrid], [Terraform (95+ resources + Triggers), Alpine Docker, K3s YAML, Tailscale Spike], [Applied จริง + ผลทดลอง Tailscale 20/20],
+    [Cat III · Event-Driven], [1-Sub Redis SSE (250ms batch), Cloud Pub/Sub + Eventarc, Cloud Run Autoscale], [Live + ผ่านโหลด 534 VU (0% 5xx)],
+    [Cat IV · Security & Ops], [PG FORCE RLS (8 ตาราง), 4 SAs, Trivy 198→0, CSP, Monitoring + Discord Alert], [ผ่านครบ (Trivy 0/0, Discord 200, PG DR)],
+    [Cat V · Parallel & Cost], [Redis Lua 1-RTT, ZSET FSM, ThreadPool/ProcessPool, ฿1,000 Kill-Switch + AR Delete], [ผ่าน CI + ยืนยัน FinOps + Lazy Import Fix],
+    [Cat VI · Others & Scale], [Upstash Redis (3ms), Tailscale Sidecar, k6 30 VU p95 186.9ms / 534 VU + LiveKit 60 VU], [ผ่านครบ 3/3 บนระบบจริง (\$0 AI cost)],
   )
   #v(0.32cm)
   #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 11pt, width: 100%)[
     #text(size: 13pt, fill: c_ink)[
-      *กำหนดการก่อนวันนำเสนอ:* Deploy Production & รัน k6 200 VU (`30–31 ธ.ค.`) $->$ เติมกราฟผลจริงลงรายงานและสไลด์ (`1–2 ม.ค.`) $->$ Code Freeze (`3 ม.ค.`) $->$ ซ้อมห้อง R301 (`4 ม.ค.`)
+      *กำหนดการโค้งสุดท้าย:* Production Dry-Run & เทสต์มือถือจริง (`29 ธ.ค.–2 ม.ค.`) $->$ Code Freeze (`3 ม.ค. 23:59`) $->$ ซ้อมห้อง R301 + อัดวิดีโอสำรอง (`4 ม.ค.`) $->$ นำเสนอจริง (`5 ม.ค.`)
     ]
   ]
 ]
