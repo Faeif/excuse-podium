@@ -177,6 +177,15 @@
   #root {
     @apply h-full bg-ink font-body text-cream;
   }
+  /* Keeps standalone mobile displays clear of device notches and home indicators. */
+  @media (display-mode: standalone) {
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
   /* Keeps a focused field clear of the floating header and the phone menu. */
   html {
     @apply scroll-pt-20 scroll-pb-28 md:scroll-pb-10;
