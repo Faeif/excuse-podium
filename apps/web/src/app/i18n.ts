@@ -1,6 +1,14 @@
-import { normalizeLocale, resources, SOURCE_LOCALE, type SupportedLocale } from '@ep/i18n'
-import i18n from 'i18next'
+import {
+  type Namespace,
+  normalizeLocale,
+  type resources,
+  SOURCE_LOCALE,
+  type SupportedLocale,
+} from '@ep/i18n'
+import i18n, { type BackendModule } from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import thCommon from '../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
+import thEntry from '../../../../packages/i18n/messages/th/entry.json' with { type: 'json' }
 
 const LOCALE_STORAGE_KEY = 'ep.locale.v1'
 
@@ -9,6 +17,59 @@ declare module 'i18next' {
     defaultNS: 'common'
     resources: (typeof resources)[typeof SOURCE_LOCALE]
   }
+}
+
+type JsonModule = { default: Record<string, unknown> }
+type NamespaceLoader = () => Promise<JsonModule>
+
+// Vite splits every (locale, namespace) JSON into its own lazy chunk so QR party players
+// never download Studio/Library/other-language bundles (~400 KB saved from initial JS).
+const LAZY_LOADERS: Record<SupportedLocale, Record<Namespace, NamespaceLoader>> = {
+  th: {
+    common: () => Promise.resolve({ default: thCommon }),
+    entry: () => Promise.resolve({ default: thEntry }),
+    lobby: () => import('../../../../packages/i18n/messages/th/lobby.json'),
+    cards: () => import('../../../../packages/i18n/messages/th/cards.json'),
+    host: () => import('../../../../packages/i18n/messages/th/host.json'),
+    create: () => import('../../../../packages/i18n/messages/th/create.json'),
+    settings: () => import('../../../../packages/i18n/messages/th/settings.json'),
+    solo: () => import('../../../../packages/i18n/messages/th/solo.json'),
+    studio: () => import('../../../../packages/i18n/messages/th/studio.json'),
+    library: () => import('../../../../packages/i18n/messages/th/library.json'),
+    notifications: () => import('../../../../packages/i18n/messages/th/notifications.json'),
+    phone: () => import('../../../../packages/i18n/messages/th/phone.json'),
+  },
+  en: {
+    common: () => import('../../../../packages/i18n/messages/en/common.json'),
+    entry: () => import('../../../../packages/i18n/messages/en/entry.json'),
+    lobby: () => import('../../../../packages/i18n/messages/en/lobby.json'),
+    cards: () => import('../../../../packages/i18n/messages/en/cards.json'),
+    host: () => import('../../../../packages/i18n/messages/en/host.json'),
+    create: () => import('../../../../packages/i18n/messages/en/create.json'),
+    settings: () => import('../../../../packages/i18n/messages/en/settings.json'),
+    solo: () => import('../../../../packages/i18n/messages/en/solo.json'),
+    studio: () => import('../../../../packages/i18n/messages/en/studio.json'),
+    library: () => import('../../../../packages/i18n/messages/en/library.json'),
+    notifications: () => import('../../../../packages/i18n/messages/en/notifications.json'),
+    phone: () => import('../../../../packages/i18n/messages/en/phone.json'),
+  },
+}
+
+const lazyLocaleBackend: BackendModule = {
+  type: 'backend',
+  init() {},
+  read(language, namespace, callback) {
+    const locale = normalizeLocale(language)
+    const loader = LAZY_LOADERS[locale]?.[namespace as Namespace]
+    if (!loader) {
+      callback(null, {})
+      return
+    }
+    loader().then(
+      (mod) => callback(null, mod.default),
+      (err) => callback(err as Error, null),
+    )
+  },
 }
 
 export function resolveInitialLocale(): SupportedLocale {
@@ -35,13 +96,24 @@ function syncDocumentLang(locale: SupportedLocale): void {
 
 const initialLocale = resolveInitialLocale()
 
-void i18n.use(initReactI18next).init({
-  resources,
-  lng: initialLocale,
-  fallbackLng: SOURCE_LOCALE,
-  defaultNS: 'common',
-  interpolation: { escapeValue: false },
-})
+void i18n
+  .use(lazyLocaleBackend)
+  .use(initReactI18next)
+  .init({
+    resources: {
+      th: {
+        common: thCommon,
+        entry: thEntry,
+      },
+    },
+    partialBundledLanguages: true,
+    lng: initialLocale,
+    fallbackLng: SOURCE_LOCALE,
+    defaultNS: 'common',
+    ns: ['common', 'entry'],
+    interpolation: { escapeValue: false },
+    react: { useSuspense: false },
+  })
 
 syncDocumentLang(initialLocale)
 

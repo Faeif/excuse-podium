@@ -56,7 +56,7 @@ export function hasShellNav(location: string): boolean {
 export function AppShell({ children }: { children: ReactNode }) {
   const [location, navigate] = useLocation()
   const search = useSearch()
-  const { t, i18n } = useTranslation()
+  const { t, i18n } = useTranslation(['common', 'entry', 'settings'])
   const { data: session, isPending: sessionPending } = useSession()
   const [storedRoomToken] = useState(findStoredRoomBearerToken)
   const [joinOpen, setJoinOpen] = useState(false)
