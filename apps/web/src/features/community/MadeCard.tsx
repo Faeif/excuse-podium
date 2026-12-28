@@ -1,5 +1,6 @@
 import type { ListedStory } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
+import { EngagementPill } from '../../components/EngagementPill.tsx'
 import { posed } from '../../stage/posed.ts'
 import { Pill } from '../../ui/Pill.tsx'
 import { PosterLink } from '../../ui/PosterLink.tsx'
@@ -10,9 +11,10 @@ export function MadeCard({ story, isPinned = false }: { story: ListedStory; isPi
   const { slug, title, tagline, backdrop, portrait, pose, minutes, adult, creator } = story
   const facts = [
     minutes > 0 && t('wall.minutes', { count: minutes }),
-    story.plays > 0 && t('wall.plays', { count: story.plays }),
     story.hearts > 0 && `♥ ${story.hearts}`,
   ].filter(Boolean)
+  const engagementTurns = (story.turns ?? 0) > 0 ? story.turns : story.plays
+
   return (
     <PosterLink
       href={`/s/${slug}`}
@@ -23,21 +25,30 @@ export function MadeCard({ story, isPinned = false }: { story: ListedStory; isPi
       by={creator && t('creator.byName', { name: creator.name })}
       face={creator && <CreatorFace {...creator} className="size-6" />}
     >
-      {adult && (
-        <span className="absolute top-2 left-2">
-          <Pill tone="onair">{t('age.badge')}</Pill>
-        </span>
+      {(adult || isPinned) && (
+        <div className="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-1.5">
+          {adult ? <Pill tone="onair">{t('age.badge')}</Pill> : <span />}
+          {isPinned && (
+            <span className="ml-auto shrink-0">
+              <Pill tone="marquee">{t('creator.pinned')}</Pill>
+            </span>
+          )}
+        </div>
       )}
-      {isPinned && (
-        <span className="absolute top-2 right-2">
-          <Pill tone="marquee">{t('creator.pinned')}</Pill>
-        </span>
-      )}
-      {facts.length > 0 && (
-        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
-          {facts.join(' · ')}
-        </span>
-      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent"
+      />
+      <div className="pointer-events-none absolute inset-x-2 bottom-2 flex items-end justify-between gap-1.5">
+        {facts.length > 0 ? (
+          <span className="min-w-0 truncate rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
+            {facts.join(' · ')}
+          </span>
+        ) : (
+          <span />
+        )}
+        <EngagementPill turns={engagementTurns} />
+      </div>
     </PosterLink>
   )
 }

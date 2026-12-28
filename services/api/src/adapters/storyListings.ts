@@ -95,20 +95,21 @@ export interface Wanted {
  * A story starts high because it is new and sinks with time, unless people finish and like it.
  * shortcut: works out every listed story on each request, keep the scores when there are thousands.
  */
-const RANKED = `SELECT l.slug,l.version,l.author_id,p.plays,h.hearts,t.as_of,
+const RANKED = `SELECT l.slug,l.version,l.author_id,p.plays,p.turns,h.hearts,t.as_of,
     (CASE WHEN $6='new' THEN extract(epoch FROM l.decided_at)
      ELSE (1+p.plays*$7::float8+p.finished*$8::float8+h.hearts*$9::float8)
        / power(extract(epoch FROM t.as_of-l.decided_at)::float8/3600+2,$10::float8) END)::float8 AS score
   FROM story_listings l
   CROSS JOIN (SELECT COALESCE($3::timestamptz,now()) AS as_of) t
   CROSS JOIN LATERAL (SELECT count(*)::int AS plays,
+      COALESCE(SUM(GREATEST(turns,1)),0)::int AS turns,
       count(ending) FILTER (WHERE updated_at<=t.as_of)::int AS finished
     FROM story_plays WHERE slug=l.slug::text AND started_at<=t.as_of) p
   CROSS JOIN LATERAL (SELECT count(*)::int AS hearts
     FROM story_hearts WHERE slug=l.slug AND created_at<=t.as_of) h
   WHERE l.state='listed' AND l.decided_at<=t.as_of`
 
-const PAGE = `SELECT r.slug,r.version,r.plays,r.hearts,r.score::text AS score,v.story,
+const PAGE = `SELECT r.slug,r.version,r.plays,r.turns,r.hearts,r.score::text AS score,v.story,
     to_char(r.as_of AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS as_of,
     CASE WHEN c.id IS NOT NULL
       THEN json_build_object('id',c.id,'name',c.name,'face',c.face,'frame',c.frame) END AS creator
@@ -144,11 +145,11 @@ export async function listedStories(
   }
 }
 
-type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'hearts' | 'creator'> & {
+type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'turns' | 'hearts' | 'creator'> & {
   version: number
   story: unknown
 }
-type StaticCard = Omit<ListedStory, 'plays' | 'hearts' | 'creator'>
+type StaticCard = Omit<ListedStory, 'plays' | 'turns' | 'hearts' | 'creator'>
 
 /** Published (slug, version) rows are immutable, so compiled card metadata is cached O(1). */
 const CARD_CACHE_LIMIT = 512
@@ -184,11 +185,20 @@ function staticCardOf(slug: string, version: number, kept: unknown): StaticCard 
   return card
 }
 
-function toCard({ slug, version, plays, hearts, creator, story: kept }: ListedRow): ListedStory {
+function toCard({
+  slug,
+  version,
+  plays,
+  turns,
+  hearts,
+  creator,
+  story: kept,
+}: ListedRow): ListedStory {
   return {
     ...staticCardOf(slug, version, kept),
     creator,
     plays,
+    turns: Number(turns ?? 0),
     hearts,
   }
 }
