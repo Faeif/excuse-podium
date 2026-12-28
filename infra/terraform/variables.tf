@@ -100,3 +100,21 @@ variable "story_reviewers" {
   default     = ""
   description = "Comma-separated Better Auth user IDs allowed to review community stories (injected into Cloud Build CD triggers)"
 }
+
+variable "enable_cloud_cdn" {
+  type        = bool
+  default     = false
+  description = "Enable GCP External Global Load Balancer + Cloud CDN + Cloud Armor (keep false until a custom domain is attached; toggle false post-6 Jan 2027 to cut ~$18/mo fixed LB cost)"
+}
+
+variable "cdn_domain" {
+  type        = string
+  default     = ""
+  description = "Custom HTTPS domain for Google-managed SSL certificate when enable_cloud_cdn = true"
+}
+
+variable "web_cloud_run_service" {
+  type        = string
+  default     = "ep-web"
+  description = "Cloud Run service name fronted by Cloud CDN Serverless NEG when enable_cloud_cdn = true"
+}
