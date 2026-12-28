@@ -264,4 +264,46 @@ describe('Soniox Voice Cloning domain & routes', () => {
     expect(persisted.promoBalance).toBe(100)
     expect(persisted.paidBalance).toBe(0)
   })
+
+  it('blocks X-Idempotency-Key replay with 409 (no free second clone and no bogus refund)', async () => {
+    let sonioxCalls = 0
+    let shouldFail = false
+    const fetchMock = vi.fn(async () => {
+      sonioxCalls += 1
+      if (shouldFail) {
+        return new Response(JSON.stringify({ error: 'voice_audio_too_long' }), { status: 400 })
+      }
+      return new Response(
+        JSON.stringify({
+          id: `soniox-voice-${sonioxCalls}`,
+          name: 'Voice',
+          models: [{ model: 'tts-rt-v2', status: 'ready' }],
+        }),
+        { status: 201, headers: { 'Content-Type': 'application/json' } },
+      )
+    }) as unknown as typeof fetch
+
+    const { app, walletStore } = makeTestApp({ fetchFn: fetchMock })
+
+    // 1st clone pays 50 coins -> balance 100 -> 50
+    const first = await app.request('/api/voices/clone', {
+      method: 'POST',
+      headers: { 'X-Idempotency-Key': 'replay-attack-key-1' },
+      body: buildCloneForm({ name: 'Voice 1' }),
+    })
+    expect(first.status).toBe(201)
+    expect(sonioxCalls).toBe(1)
+    expect((await walletStore.getOrInitWallet('user-alice')).totalBalance).toBe(50)
+
+    // Replay same key (even with failing audio!) -> 409 immediately, NO Soniox call, NO +50 refund!
+    shouldFail = true
+    const replay = await app.request('/api/voices/clone', {
+      method: 'POST',
+      headers: { 'X-Idempotency-Key': 'replay-attack-key-1' },
+      body: buildCloneForm({ name: 'Voice 2' }),
+    })
+    expect(replay.status).toBe(409)
+    expect(sonioxCalls).toBe(1)
+    expect((await walletStore.getOrInitWallet('user-alice')).totalBalance).toBe(50)
+  })
 })

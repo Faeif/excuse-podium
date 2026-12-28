@@ -4,6 +4,7 @@ import { z } from 'zod'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
+import { hashNormalizedMailbox } from '../domain/billing.ts'
 import { removeFilm } from '../domain/ownClips.ts'
 import { readPictureRow, removeFiles } from '../domain/ownPictures.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -21,6 +22,7 @@ const DeleteAccountBody = z
 
 export type AccountRouteDeps = {
   pool?: Pool
+  grantSecret?: string | undefined
   stripe?: StripeAccess
   files?: FileStore
   /** Deletes a cloned voice wherever it is kept outside the database. */
@@ -107,8 +109,29 @@ export async function getAccountSummary(pool: Pool, userId: string): Promise<Acc
 export async function deleteAllUserAccountData(
   pool: Pool,
   userId: string,
+  grantSecret?: string,
 ): Promise<AccountDeletionCounts> {
   return withUserScope(pool, userId, async (client) => {
+    // Record one-way normalized mailbox hash before removing user so deleting & re-signing up
+    // cannot infinitely farm welcome Play Bonus, AI Trial, and first-topup x2 grants.
+    if (
+      grantSecret &&
+      (await tableExists(client, 'public."user"')) &&
+      (await tableExists(client, 'public.claimed_free_grants'))
+    ) {
+      const userRes = await client.query<{ email: string }>(
+        'SELECT email FROM "user" WHERE id = $1 LIMIT 1',
+        [userId],
+      )
+      const email = userRes.rows[0]?.email
+      if (email) {
+        await client.query(
+          'INSERT INTO claimed_free_grants (email_hash) VALUES ($1) ON CONFLICT (email_hash) DO NOTHING',
+          [hashNormalizedMailbox(email, grantSecret)],
+        )
+      }
+    }
+
     const deleted: AccountDeletionCounts = {
       clonedVoices: 0,
       endingUnlocks: 0,
@@ -322,7 +345,7 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     if (deps.stripe) await endMemberships(deps.stripe, userId)
     if (deps.files) await removeAllPictures(deps.pool, deps.files, userId)
     if (deps.forgetVoice) await forgetAllVoices(deps.pool, deps.forgetVoice, userId)
-    const deletedCounts = await deleteAllUserAccountData(deps.pool, userId)
+    const deletedCounts = await deleteAllUserAccountData(deps.pool, userId, deps.grantSecret)
     return c.json({ deleted: true, deletedCounts })
   })
 }

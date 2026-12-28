@@ -13,7 +13,10 @@ import { createLogger } from '../src/lib/logger.ts'
 
 const ROOM_SECRET = 'room-secret-for-story-promo-tests-32ch'
 
-function makeApp(walletStore = new InMemoryWalletStore()) {
+function makeApp(
+  walletStore = new InMemoryWalletStore(),
+  authUserId: string | null = 'auth-promo-user',
+) {
   return createApp({
     env: parseApiEnv({
       NODE_ENV: 'test',
@@ -31,7 +34,7 @@ function makeApp(walletStore = new InMemoryWalletStore()) {
     checkPostgres: async () => ({ ok: true, rttMs: 1 }),
     checkRedis: async () => ({ ok: true, rttMs: 1 }),
     authHandler: () => new Response('ok'),
-    billing: { walletStore },
+    billing: { walletStore, getAuthUserId: async () => authUserId },
   })
 }
 
@@ -93,15 +96,25 @@ describe('Dual-Tone Narration/Dialogue, {{player}} templates & Secret Stage Lore
     expect(json.lore.secretDirectorNotes).toBeUndefined()
   })
 
-  test('POST /api/billing/redeem-code credits promo coins once per user and rejects duplicates/invalid codes', async () => {
-    const app = makeApp()
+  test('POST /api/billing/redeem-code requires real auth (rejects anonymous player token) and credits promo once', async () => {
+    const anonApp = makeApp(new InMemoryWalletStore(), null)
     const tok = makeToken('p_promo_99')
-
-    const okRes = await app.request('/api/billing/redeem-code', {
+    const blocked = await anonApp.request('/api/billing/redeem-code', {
       method: 'POST',
       headers: {
         origin: 'http://localhost:5173',
         authorization: `Bearer ${tok}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ code: 'R301DEMO' }),
+    })
+    expect(blocked.status).toBe(401)
+
+    const app = makeApp()
+    const okRes = await app.request('/api/billing/redeem-code', {
+      method: 'POST',
+      headers: {
+        origin: 'http://localhost:5173',
         'content-type': 'application/json',
       },
       body: JSON.stringify({ code: '  r301demo  ' }),
@@ -116,8 +129,7 @@ describe('Dual-Tone Narration/Dialogue, {{player}} templates & Secret Stage Lore
     expect(okJson.redeemed).toBe(true)
     expect(okJson.code).toBe('R301DEMO')
     expect(okJson.coinsAwarded).toBe(50)
-    // Anonymous player:* wallets start at 0 (no free welcome-coin farming), so +50 -> 50.
-    expect(okJson.wallet.totalBalance).toBe(50)
+    expect(okJson.wallet.totalBalance).toBe(150)
 
     // Duplicate redemption blocked (409)
     const dupRes = await app.request('/api/billing/redeem-code', {
